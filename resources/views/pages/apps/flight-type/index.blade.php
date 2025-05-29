@@ -61,17 +61,20 @@
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="flightTypeTable">
             <thead class="text-center">
                 <tr>
-                    <th class="px-1 align-middle w-1">Id</th>
-                    <th class="px-5 align-middle">Code</th>
-                    <th class="px-5 align-middle">Name</th>
-                    <th class="px-5 align-middle">Description</th>
-                    <th class="px-5 align-middle">Application</th>
-                    <th class="px-5 align-middle">Content</th>
-                    <th class="px-5 align-middle">Created By</th>
-                    <th class="px-5 align-middle">Created By Time</th>
-                    <th class="px-5 align-middle">Updated By</th>
-                    <th class="px-5 align-middle">Updated By Time</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Action</th>
+                    <th class="px-1 align-middle w-1"  rowspan="2">No</th>
+                    <th class="px-5 align-middle" rowspan="2">Code</th>
+                    <th class="px-5 align-middle" rowspan="2">Name</th>
+                    <th class="px-5 align-middle" rowspan="2">Description</th>
+                    <th class="px-5 align-middle" rowspan="2">Application</th>
+                    <th class="px-5 align-middle" rowspan="2">Content</th>
+                    <th class="text-nowrap align-middle px-5" colspan="2">Created</th>
+                    <th class="text-nowrap align-middle px-5" colspan="2">Updated</th>
+                    <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
+                <tr>
+                    <th class="px-3">User</th>
+                    <th class="px-3">Time</th>
+                    <th class="px-3">User</th>
+                    <th class="px-3">Time</th>
                 </tr>
             </thead>
             <tbody>
@@ -89,8 +92,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <span id="modalLable">Add Flight Type</span>
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -103,25 +107,25 @@
                                     <input type="text" class="rounded input" id="code" name="code">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px" for="name">Name</label>
                                 <div class="input-group">
                                     <input type="text" class="rounded input" name="name" id="name">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px" for="description">Description</label>
                                 <div class="input-group">
                                     <input type="text" class="rounded input" id="description" name="description">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px" for="application">Application</label>
                                 <div class="input-group">
                                     <input type="text" class="rounded input" id="application" name="application">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px" for="content">Content</label>
                                 <div class="input-group">
                                     <input type="text" class="rounded input" id="content" name="content">
@@ -130,7 +134,7 @@
 
                         </div>
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <div class="d-flex">
                             <button type="submit"
                                 class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0">Save
@@ -153,8 +157,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <span id="modalLable">Edit Flight Type</span>
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -162,7 +167,7 @@
                     <div class="modal-body" id="updateFlightTypeBody">
 
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <div class="d-flex">
                             <button type="submit"
                                 class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1 me-0">Save
@@ -293,7 +298,7 @@
                         const $tableWrapper = $('#flightTypeTable').closest(
                             '.dataTables_wrapper');
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
+                            .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     }
                 });

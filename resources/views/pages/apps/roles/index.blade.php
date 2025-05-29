@@ -12,21 +12,24 @@
         </div>
     </div>
     <div class="add-button  col-11  col-lg-3  text-md-start my-4">
-        <a class="rounded border-0 py-3 px-5 px-lg-4 fw-medium my-3 text-dark bg-gray-200"
-            href="{{ route('admin.roles.create') }}" target="_blank">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add New Role
-        </a>
+        @can('Roles & Permissions Create')
+            <a class="rounded border-0 py-3 px-5 px-lg-4 fw-medium my-3 text-dark bg-gray-200"
+                href="{{ route('admin.roles.create') }}" target="_blank">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add New Role
+            </a>
+        @endcan
+
     </div>
     <div class="row mt-2">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i  >
+                <i>
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
                 <input type="text" data-kt-docs-table-filter="search" id="handlingAirportSearch"
-                    name="datatables-search"  class="input rounded py-2 w-250px ps-4" placeholder="Search "
+                    name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search "
                     fdprocessedid="li852g">
             </div>
         </div>
@@ -41,31 +44,31 @@
                     Export
                 </button>
                 <div id="kt_datatable_export_menu"
-                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                data-kt-menu="true">
-                <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
-                        Clipboard</button>
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
+                            Clipboard</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to
+                            Excel</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to
+                            CSV</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to
+                            PDF</button>
+                    </div>
                 </div>
-                <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns exportExcel">Export to
-                        Excel</button>
-                </div>
-                <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns exportCsv">Export to
-                        CSV</button>
-                </div>
-                <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns exportPdf">Export to
-                        PDF</button>
-                </div>
-            </div>
 
             </div>
         </div>
     </div>
     <div class="data-table table-responsive  ">
-        <table id="rolesGroupsTable" class="table  dataTable mt-4 tableStandard" >
+        <table id="rolesGroupsTable" class="table  dataTable mt-4 tableStandard">
             <thead>
                 <tr>
                     <th class="text-nowrap px-5 align-middle w-1" rowspan="2">No</th>
@@ -74,21 +77,29 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($roles as $index => $role)
+                @foreach ($roles as $index => $role)
                     <tr>
-                        <td class="text-nowrap px-5 align-middle">{{$loop->iteration}}</td>
+                        <td class="text-nowrap px-5 align-middle">{{ $loop->iteration }}</td>
                         <td class="text-nowrap px-5 align-middle">{{ $role->name }}</td>
                         <td class="text-center">
 
                             <div class="btn-group btn-group-sm" role="group">
-                                <a href="{{ route('admin.roles.edit', $role->id) }}"><button  class="editBtn w-45px rounded-start">Edit</button></a>
-                                @if(strpos($role->name, 'admin') === false)
-                                    <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST" class="d-inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="deleteBtn w-45px rounded-end">Delete</button>
-                                    </form>
-                                @endif
+                                @can('Roles & Permissions Edit')
+                                    <a href="{{ route('admin.roles.edit', $role->id) }}"><button
+                                            class="editBtn w-45px rounded-start">Edit</button></a>
+                                @endcan
+
+                                @can('Roles & Permissions Delete')
+                                    @if (strpos($role->name, 'admin') === false)
+                                        <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST"
+                                            class="d-inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="deleteBtn w-45px rounded-end">Delete</button>
+                                        </form>
+                                    @endif
+                                @endcan
+
                             </div>
                         </td>
                     </tr>
@@ -99,20 +110,17 @@
 
 
     @push('scripts')
-
         <script>
-
-
-
-            document.addEventListener("DOMContentLoaded", function () {
+            document.addEventListener("DOMContentLoaded", function() {
                 const searchInput = document.getElementById("handlingAirportSearch");
                 const tableRows = document.querySelectorAll("#rolesGroupsTable tbody tr");
 
-                searchInput.addEventListener("keyup", function () {
+                searchInput.addEventListener("keyup", function() {
                     let filterValue = searchInput.value.toLowerCase();
 
                     tableRows.forEach(row => {
-                        let nameCell = row.querySelector("td:nth-child(2)"); // Adjust column index if needed
+                        let nameCell = row.querySelector(
+                            "td:nth-child(2)"); // Adjust column index if needed
                         if (nameCell) {
                             let text = nameCell.textContent.toLowerCase();
                             row.style.display = text.includes(filterValue) ? "" : "none";
@@ -122,7 +130,7 @@
             });
 
 
-            document.addEventListener("DOMContentLoaded", function () {
+            document.addEventListener("DOMContentLoaded", function() {
                 const table = document.getElementById("rolesGroupsTable");
                 const headers = table.querySelectorAll("th");
                 const tbody = table.querySelector("tbody");
@@ -140,10 +148,12 @@
                             let cellA = rowA.cells[index].textContent.trim().toLowerCase();
                             let cellB = rowB.cells[index].textContent.trim().toLowerCase();
 
-                            if (!isNaN(cellA) && !isNaN(cellB)) { // If numbers, compare as numbers
+                            if (!isNaN(cellA) && !isNaN(
+                                    cellB)) { // If numbers, compare as numbers
                                 return ascending ? cellA - cellB : cellB - cellA;
                             }
-                            return ascending ? cellA.localeCompare(cellB) : cellB.localeCompare(cellA);
+                            return ascending ? cellA.localeCompare(cellB) : cellB.localeCompare(
+                                cellA);
                         });
 
                         tbody.innerHTML = "";
@@ -151,10 +161,7 @@
                     });
                 });
             });
-
         </script>
-
     @endpush
 
 </x-default-layout>
-

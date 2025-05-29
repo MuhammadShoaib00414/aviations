@@ -36,7 +36,7 @@
 
     <div class="navigation my-1 ">
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
-            @can('Airline')
+            @can('Dashboard View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
@@ -44,7 +44,7 @@
                         Dashboard</button>
                 </li>
             @endCan
-            @can('Services')
+            @can('Delayed Flights View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
@@ -60,15 +60,21 @@
         <div class="row p-5">
             <div class="tab-content">
 
-                <div class="tab-pane fade show active tableStandard" id="handlingairport" role="tabpanel"
-                    aria-labelledby="flightsTab-tab">
-                    @include('pages.apps.occ.punctuality.punctuality')
-                </div>
+                @can('Dashboard View')
+                    <div class="tab-pane fade show active tableStandard" id="handlingairport" role="tabpanel"
+                        aria-labelledby="flightsTab-tab">
+                        @include('pages.apps.occ.punctuality.punctuality')
+                    </div>
+                @endcan
+
+                @can('Delayed Flights View')
+                    <div class="tab-pane fade tableStandard" id="tabstaffloc" role="tabpanel"
+                        aria-labelledby="flightsTab-tab">
+                        @include('pages.apps.occ.punctuality.delayed_flights')
+                    </div>
+                @endcan
                 <!-- ------------services tab----------- -->
-                <div class="tab-pane fade tableStandard" id="tabstaffloc" role="tabpanel"
-                    aria-labelledby="flightsTab-tab">
-                    @include('pages.apps.occ.punctuality.delayed_flights')
-                </div>
+
 
             </div>
         </div>

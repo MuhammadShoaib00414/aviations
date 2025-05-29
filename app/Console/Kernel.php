@@ -29,25 +29,29 @@ class Kernel extends ConsoleKernel
         $schedule->command('auto-timeout:employees')->hourly();
         $schedule->command('email:check')->everyTwoMinutes();
         $schedule->command('update:expired-announcements')->daily();
-
-        if (env('TYPE') === 'DH') {
-            // Schedule aircraft scraping command to run once daily
-            $schedule->command('aircraft:scrape-planes-table')->daily();
-            // Schedule flight position scraping to run every 45 minutes
-            $schedule->command('flight:scrape-flight-position')->hourly();
+        // $schedule->command('flight:scrape-flight-position')->everyFifteenMinutes();
+       
+        // if (env('TYPE') === 'DH') {
+        //     // Schedule aircraft scraping command to run once daily
+        //     $schedule->command('aircraft:scrape-planes-table')->daily();
+        //     // Schedule flight position scraping to run every 45 minutes
+        //     $schedule->command('flight:scrape-flight-position')->everyThirtyMinutes();
             
-            // Schedule flight data scraping to run daily
-            $schedule->command('update-flight-data')->daily();
+        //     // Schedule flight data scraping to run daily
+        //     $schedule->command('update-flight-data')->daily();
+
+        //     // Schedule flight position scraping to run every 45 minutes
+        //     $schedule->command('update-flight-position')->everyTwoMinutes();
             
-        }
+        // }
 
-        if (env('TYPE') === 'Live') {
-            // Schedule aircraft scraping command to run once daily
-            $schedule->command('update-aircraft-data')->daily();
-            // Schedule flight position scraping to run every 45 minutes
-            $schedule->command('update-flight-position-data')->hourly();
+        // if (env('TYPE') === 'Live') {
+        //     // Schedule aircraft scraping command to run once daily
+        //     $schedule->command('update-aircraft-data')->daily();
+        //     // Schedule flight position scraping to run every 45 minutes
+        //     $schedule->command('update-flight-position')->everyTwoMinutes();
 
-        }
+        // }
         $schedule->command('app:future-flight-sequences')->everyFifteenMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(1)->toDateString())->everyFiveMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(2)->toDateString())->everyThirtyMinutes();
@@ -80,7 +84,7 @@ class Kernel extends ConsoleKernel
 
 
 
-        $schedule->command('app:send-atd-email')->everyTwoMinutes();
+        // $schedule->command('app:send-atd-email')->everyTwoMinutes();
         $schedule->command('app:flight-data-by-aircraft-reg-7-days')->everyThreeMinutes(); //7-03-2025 Done
 
         // $schedule->command('app:update-schedule-missing-data')->everyMinute(); //7-03-2025
@@ -99,7 +103,7 @@ class Kernel extends ConsoleKernel
 
         $schedule->command('app:schedule-arrival-time-by-etd')->everyMinute();
 
-        $schedule->command('send:delay-notifications')->everyMinute();
+        // $schedule->command('send:delay-notifications')->everyMinute();
 
 
     }

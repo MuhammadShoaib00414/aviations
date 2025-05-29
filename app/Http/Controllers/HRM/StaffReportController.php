@@ -1990,11 +1990,11 @@ class StaffReportController extends Controller
                 $dex = $license ? $license->dex : null;
 
                 if (is_null($dex)) {
-                    return '<div  style="background-color:orange;" class="text-light text-center rounded w-75px fs-8 me-2">UnAssign</div>';
+                    return '<div  style="background-color:orange;" class="text-light text-center rounded w-75px fs-8 me-2">Unassinged</div>';
                 } elseif (Carbon::parse($dex)->lt(Carbon::now())) {
                     return '<div class="bg-danger text-light text-center rounded w-75px fs-8 me-2">Expired</div>';
                 } else {
-                    return '<div class="greenBtn text-light text-center rounded w-75px fs-8 me-2">Valid</div>';
+                    return '<div class="greenBtn text-light text-center rounded w-75px fs-8 me-2 h-15px pb-5">Valid</div>';
                 }
             });
 

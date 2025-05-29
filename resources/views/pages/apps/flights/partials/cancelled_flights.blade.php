@@ -1,16 +1,16 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="row mt-2 pe-0">
-        <div class="col-sm-6 ps-lg-10 d-flex align-items-center">
+        <div class="col-sm-7 ps-lg-10 d-flex align-items-center">
             <input
                 class=" border border-1 border-black me-0 select-all-checkbox h-15px w-15px selectAllCheckbox Cancel-selectAllCheckbox"
                 flight-for="Cancel" type="checkbox" id="selectCancelAllCheckbox" aria-label="Select All">
             <label class="fs-5 mt-n2" for="selectCancelAllCheckbox">Select All</label>
-            <button type="button" class="blueBtn rounded h-30px fs-7 py-1 restoreFlightMultiple ms-9"
+            <button type="button" class="blueBtn rounded h-30px fs-7 py-1 restoreFlightMultiple ms-12"
                 action-from="Cancel">Restore selected flights</button>
             <button type="button" class="editBtn rounded h-30px fs-7 py-1 removeFlightMultiple ms-4"
                 action-from="Cancel">Remove selected flights</button>
         </div>
-        <div class="col-sm-6 mt-1 m-t-1 pe-0">
+        <div class="col-sm-5 mt-1 m-t-1 pe-0">
             <div class="d-flex justify-content-end exportBtns me-5">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">

@@ -146,6 +146,62 @@
         width: 130px !important;
         height: 130px !important;
     }
+
+    /* Profile Image Container */
+    .profile-container {
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+        border-radius: 0.5rem;
+    }
+
+    /* Profile Image */
+    .profile-img {
+        object-fit: cover;
+        transition: all 0.3s ease;
+    }
+
+    /* Hover Overlay */
+    .profile-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        display: none;
+    }
+
+    /* Show overlay on hover */
+    .profile-container:hover .profile-overlay {
+        opacity: 1;
+        display: flex;
+    }
+
+    /* Button styling */
+    .profile-overlay button {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease;
+    }
+
+    .profile-overlay button:hover {
+        transform: scale(1.1);
+    }
+
+
+    /* Optional: Tooltip Styling */
+    .custom-tooltip {
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        border-radius: 5px;
+        padding: 5px;
+    }
 </style>
 <div class="card mt-4">
     <div class=" pb-2 ps-5 pe-0">
@@ -155,7 +211,7 @@
             <div class="col-lg-3 col-sm-6">
                 <div class="my-3 d-flex justify-content-center align-items-center">
                     <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
-                        <div class="d-flex justify-content-center flex-column">
+                    {{-- <div class="d-flex justify-content-center flex-column">
                             @php
                                 if (isset($employee->user) && !empty($employee->user->avatar)) {
                                     $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
@@ -173,8 +229,7 @@
                             <img id="blah" width="100" class="uploadBtn h-150px w-150px bg-transparent"
                                 onclick="document.getElementById('fileInput').click();" data-bs-toggle="tooltip"
                                 data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
-                                data-bs-title="Click here to upload image"
-                                src='{{$profileImage}}' />
+                                data-bs-title="Click here to upload image" src='{{ $profileImage }}' />
                             <input type="file" name="profile" id="fileInput" style="display: none;" />
                             <button type="button" id="delImage" class="deleteBtn rounded mt-2"
                                 data-user-id="{{ $userDetail->user_id }}">
@@ -183,8 +238,56 @@
                                     stroke-width="1.5" stroke="currentColor" class="size-6 h-20px w-20px">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
-                                </svg> --}}
+                                </svg>
                             </button>
+                        </div> --}}
+                        <div class="d-flex justify-content-center align-items-center flex-column">
+                            @php
+                                if (isset($employee->user) && !empty($employee->user->avatar)) {
+                                    $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+                                } else {
+                                    // Check gender and set default image
+                                    if ($employee->gender === 'Male') {
+                                        $profileImage = asset('uploads/avatar/male.jpg');
+                                    } elseif ($employee->gender === 'Female') {
+                                        $profileImage = asset('uploads/avatar/female.jpg');
+                                    } else {
+                                        $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+                                    }
+                                }
+                            @endphp
+                            <div
+                                class="profile-container position-relative w-150px symbol symbol-120px symbol-lg-130px flex-column">
+                                <!-- Profile Image -->
+                                <img id="blah" class="profile-img w-100 h-100" src="{{ $profileImage }}"
+                                    alt="Profile Image" onclick="document.getElementById('fileInput').click();">
+
+                                <!-- Hover Overlay -->
+                                <div class="profile-overlay d-flex justify-content-center align-items-center">
+                                    <!-- Upload Button -->
+                                    <button type="button"
+                                        class="btn btn-sm btn-icon btn-primary rounded-circle me-1 upload-btn"
+                                        onclick="document.getElementById('fileInput').click();" data-bs-toggle="tooltip"
+                                        data-bs-placement="bottom" data-bs-trigger="hover" title="Upload Image">
+                                        <i class="bi bi-upload fs-4"></i>
+                                    </button>
+
+                                    <!-- Delete Button -->
+                                    <button type="button" id="delImage"
+                                        class="btn btn-sm btn-icon btn-danger rounded-circle remove-btn"
+                                        data-user-id="{{ $userDetail->user_id }}" data-bs-toggle="tooltip"
+                                        data-bs-placement="bottom" data-bs-trigger="hover" title="Delete Image">
+                                        <i class="bi bi-trash fs-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <input type="file" name="profile" id="fileInput" style="display: none;"
+                                accept="image/*" />
+                            {{-- <button type="button" id="delImage" class="deleteBtn rounded mt-2"
+                                data-user-id="{{ $userDetail->user_id }}">
+                                Delete Image
+                            </button> --}}
                         </div>
 
                     </div>
@@ -279,8 +382,10 @@
                             @php
                                 $positions = null;
                                 if ($employeesReportingTo) {
-                                    $positions = DB::table('positions')->where('id', $employeesReportingTo->designation_id)
-                                    ->select('name')->first();
+                                    $positions = DB::table('positions')
+                                        ->where('id', $employeesReportingTo->designation_id)
+                                        ->select('name')
+                                        ->first();
                                 }
                             @endphp
                             {{ $positions->name ?? 'N/A' }}
@@ -294,15 +399,16 @@
 
                             @php
                                 if ($employeesReportingTo) {
-//                                    $airports = DB::table('users')
-//                                        ->where('id', $employeesReportingTo->user_id)
-//                                        ->first();
+                                    //                                    $airports = DB::table('users')
+                                    //                                        ->where('id', $employeesReportingTo->user_id)
+                                    //                                        ->first();
 
-                                      $airport_name = DB::table('airports')->where('id', $employeesReportingTo->airport_id)
-                                        ->select('iata_code')->first();
+                                    $airport_name = DB::table('airports')
+                                        ->where('id', $employeesReportingTo->airport_id)
+                                        ->select('iata_code')
+                                        ->first();
 
                                     if ($airport_name) {
-
                                         if ($airport_name) {
                                             echo '<span class="badge text-muted">' .
                                                 $airport_name->iata_code .
@@ -330,14 +436,16 @@
 
 
     <ul class="nav nav-tabs nav-line-tabs ps-3" role="tablist">
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
-                data-bs-toggle="tab" href="#general-info" role="tab">
-                {{ __('General Info') }}
-            </a>
-        </li>
+        @can('Staff Profile General Info')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
+                    data-bs-toggle="tab" href="#general-info" role="tab">
+                    {{ __('General Info') }}
+                </a>
+            </li>
+        @endcan
 
-        @can('Staff List Read & Sign')
+        @can('Staff Profile Read & Sign')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#read-sign" role="tab" id="readSignTab">
@@ -346,7 +454,7 @@
             </li>
         @endcan
 
-        @can('Staff List Service')
+        @can('Staff Profile Service')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#services" role="tab" id="serviceTab">
@@ -355,16 +463,16 @@
             </li>
         @endcan
 
-        @can('Staff List License Approvals')
+        @can('Staff Profile License Approvals')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#license-approvals" role="tab" id="licenseApprovalTab">
-                    {{ __('License Approvals') }}
+                    {{ __('Licenses & Approvals') }}
                 </a>
             </li>
         @endcan
 
-        @can('Staff List License Approvals')
+        @can('Staff Profile License Approvals')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#modules-permissions" role="tab" id="modulePermissionTab">
@@ -372,8 +480,7 @@
                 </a>
             </li>
         @endcan
-
-        @can('Staff List Rosters / Hours')
+        @can('Staff Profile Rosters / Hours')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#rosters-hours" role="tab">
@@ -381,9 +488,10 @@
                 </a>
             </li>
         @endcan
-        @can('Permission')
+        @can('Staff Profile Permission')
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                <a id="PermissionTabBtn"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#permission" role="tab">
                     {{ __('Permissions') }}
                 </a>
@@ -393,45 +501,51 @@
 
     <!-- Tab Content -->
     <div class="tab-content mt-3">
-        <div class="tab-pane fade show active" id="general-info" role="tabpanel">
-            @include('pages.apps.hr-module.staff-list.edit')
-        </div>
+        @can('Staff Profile General Info')
+            <div class="tab-pane fade show active" id="general-info" role="tabpanel">
+                @include('pages.apps.hr-module.staff-list.edit')
+            </div>
+        @endcan
 
-        @can('Staff List Read & Sign')
+
+        @can('Staff Profile Read & Sign')
             <div class="tab-pane fade" id="read-sign" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-redesign')
             </div>
         @endcan
 
-        @can('Staff List Service')
+        @can('Staff Profile Service')
             <div class="tab-pane fade" id="services" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-services')
             </div>
         @endcan
 
-        @can('Staff List License Approvals')
+        @can('Staff Profile License Approvals')
             <div class="tab-pane fade" id="license-approvals" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-license-approval')
 
             </div>
         @endcan
 
-        @can('Staff List License Approvals')
+        @can('Staff Profile License Approvals')
             <div class="tab-pane fade" id="modules-permissions" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.module-permissions')
             </div>
         @endcan
 
-        @can('Staff List Rosters / Hours')
+        @can('Staff Profile Rosters / Hours')
             <div class="tab-pane fade" id="rosters-hours" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-roster-hours')
             </div>
         @endcan
-        @can('Permission')
+
+        @can('Staff Profile Permission')
             <div class="tab-pane fade" id="permission" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-permission')
             </div>
         @endcan
+
+
     </div>
 </div>
 
@@ -492,32 +606,30 @@
     </div>
 </div>
 @push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait a bit to make sure everything is fully rendered
+            setTimeout(function() {
+                let hash = window.location.hash;
+                console.log("Hash detected:", hash);
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // Wait a bit to make sure everything is fully rendered
-        setTimeout(function () {
-            let hash = window.location.hash;
-            console.log("Hash detected:", hash);
-
-            if (hash) {
-                let tabLink = document.querySelector(`a[href="${hash}"]`);
-                if (tabLink) {
-                    console.log("Tab link found:", tabLink);
-                    tabLink.click(); // 👈 trigger tab with a click
-                    console.log("Tab clicked.");
-                } else {
-                    console.log("Tab link not found for:", hash);
+                if (hash) {
+                    let tabLink = document.querySelector(`a[href="${hash}"]`);
+                    if (tabLink) {
+                        console.log("Tab link found:", tabLink);
+                        tabLink.click(); // 👈 trigger tab with a click
+                        console.log("Tab clicked.");
+                    } else {
+                        console.log("Tab link not found for:", hash);
+                    }
                 }
-            }
-        }, 10000); // 13 seconds delay to ensure everything is loaded
-    });
-</script>
+            }, 10000); // 13 seconds delay to ensure everything is loaded
+        });
+    </script>
 
 
 
     <script>
-
         $(document).ready(function() {
             $(document).on('click', '#delImage', function(e) {
                 e.preventDefault(); // Prevent default form submission or behavior

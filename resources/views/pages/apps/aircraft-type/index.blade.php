@@ -27,6 +27,7 @@
                 left: 0;
 
             }
+
             .dataTables_scrollHead tr:first-child th:nth-of-type(2),
             .dataTables_scrollHead tr:nth-child(2) th:nth-of-type(1),
             .dataTables_scrollBody td:nth-child(2),
@@ -66,17 +67,16 @@
 
 
     <div class="row mt-2">
-        @can('Aircraft Type Create')
-            <div class="add-button col-11 col-lg-4 text-md-start">
-
+        <div class="add-button col-11 col-lg-4 text-md-start">
+            @can('Aircraft Type Create')
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addAircraftType">
                     <span class="rounded me-1 text-white pb-1 px-2 greenBtn"
                         style="padding-top: 0.15rem !important;">+</span>
                     Add Aircraft Type
                 </button>
-            </div>
-        @endCan
-        <div class="col-8 mt-1 m-t-1">
+            @endCan
+        </div>
+        <div class="col mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end" fdprocessedid="8c0svi">
@@ -107,29 +107,33 @@
     </div>
 
 
-    <div class="data-table   ">
-        <table class=" tableStandard table-bordered border-dark mt-0 align-middle airtable" id="aircraftTypeTable">
-            <thead class="text-center">
-                <tr class="h-20px">
-                    <th rowspan="2" class="px-1 align-middle">Id</th>
-                    <th rowspan="1" class="px-5 pt-1 align-middle" colspan="4">Aircraft Type</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
-                    <th rowspan="2" class="px-5 align-middle">Body Type</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
-                </tr>
-                <tr class="h-20px">
-                    <th class="px-5 pt-1 align-middle" nowrap="nowrap">Name</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Count</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
 
-                </tr>
-            </thead>
-        </table>
-    </div>
+    @can('Aircraft Type')
+        <div class="data-table   ">
+            <table class=" tableStandard table-bordered border-dark mt-0 align-middle airtable" id="aircraftTypeTable">
+                <thead class="text-center">
+                    <tr class="h-20px">
+                        <th rowspan="2" class="px-1 align-middle">Id</th>
+                        <th rowspan="1" class="px-5 pt-1 align-middle" colspan="4">Aircraft Type</th>
+                        <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
+                        <th rowspan="2" class="px-5 align-middle">Body Type</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
+                    </tr>
+                    <tr class="h-20px">
+                        <th class="px-5 pt-1 align-middle" nowrap="nowrap">Name</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Count</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    @endcan
+
 
     <!-- Add Modal Begin-->
     <div class="modal fade" id="addAircraftTypeModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
@@ -141,8 +145,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <span id="modalLable">Aircraft Type</span>
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -354,14 +359,17 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
-                        <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1" id="actionBtn"
-                            onclick="Aircrafttype_save()">Save <i class="fa-save fa-solid"></i></button>
+                        <button
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1"
+                            id="actionBtn" onclick="Aircrafttype_save()">Save <i
+                                class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
     <!-- Add Modal End-->
+
 
     @push('scripts')
         <script>
@@ -551,12 +559,12 @@
                             "orderable": true,
                         },
                         {
-                            data : 'body_type',
+                            data: 'body_type',
                         },
 
                         {
-                            "data":"action",
-                            "class":"text-center",
+                            "data": "action",
+                            "class": "text-center",
                         }
 
                     ],
@@ -573,8 +581,9 @@
                         const $tableWrapper = $('#aircraftTypeTable').closest(
                             '.dataTables_wrapper');
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
-                        enableHorizontalScrollOnDrag($scrollBody);                        $(window).trigger('resize');
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                        $(window).trigger('resize');
                         this.api().columns.adjust();
                     }
                 });
@@ -616,7 +625,7 @@
                                 if (response.success) {
                                     $('#flash-message-container').html(response.flasher);
                                     $('#aircraftTypeTable').DataTable().ajax.reload();
-                                }else{
+                                } else {
                                     alert('could not delete aircraft type');
                                 }
                             },
@@ -852,7 +861,7 @@
                             $(this).find('input').val('');
                             $('#aircraftTypeTable').DataTable().ajax.reload();
 
-                        }else{
+                        } else {
                             alert('could not save aircraft type');
                         }
 

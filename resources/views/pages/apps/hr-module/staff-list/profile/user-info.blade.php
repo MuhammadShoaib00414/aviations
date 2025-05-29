@@ -50,7 +50,7 @@
 <div class="card-body">
 
     <div class="d-flex flex-wrap flex-sm-nowrap">
-        {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
+        {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
         @csrf
         <div class="row">
 
@@ -65,7 +65,7 @@
                         <div class="col-8">
                             <div class="input-group">
                                 <input class="input rounded h-30px  @error('name') is-invalid @enderror"
-                                    name="first_name" type="text" id="name"
+                                    name="first_name" type="text" id="first_name"
                                     placeholder="{{ __('Enter Your First Name') }}"
                                     value="{{ $userDetail->first_name }}" autocomplete="name">
                                 @error('name')
@@ -85,7 +85,7 @@
                         <div class="col-7 px-0">
                             <div class="input-group">
                                 <input class="input rounded h-30px @error('name') is-invalid @enderror" name="last_name"
-                                    type="text" id="name" placeholder="{{ __('Enter Your Last Name') }}"
+                                    type="text" id="last_name" placeholder="{{ __('Enter Your Last Name') }}"
                                     value="{{ $userDetail->last_name }}" autocomplete="name">
                                 @error('name')
                                     <span class="invalid-feedback text-danger text-xs"
@@ -451,11 +451,14 @@
 
             <input type="hidden" name="user_profile" value="profile_info">
 
-            <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
-            <div class="col-lg-12 text-end">
-                <input type="submit" id="validateAndSubmitBtn" value="{{ __('Save Changes') }}"
-                    class="submitButton submitButton-green" style="width: 8rem !important">
-            </div>
+            <input type="hidden" name="email" id="user_email" value="{{ $userDetail->email }}">
+            @can('General Info Profile Create')
+                <div class="col-lg-12 text-end">
+                    <input type="submit" id="validateAndSubmitBtn" value="{{ __('Save Changes') }}"
+                        class="submitButton submitButton-green" style="width: 8rem !important">
+                </div>
+            @endcan
+
         </div>
         {{ Form::close() }}
     </div>
@@ -474,7 +477,7 @@
                 success: function(response) {
                     if (response.role) {
                         $('#position_role').val(response.role
-                        .name); // Changed from .text() to .val()
+                            .name); // Changed from .text() to .val()
                     } else {
                         $('#position_role').val('N/A'); // Changed from .text() to .val()
                     }

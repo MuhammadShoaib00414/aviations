@@ -17,11 +17,14 @@
     </div>
     <div class="row mt-2 align-items-center">
         <div class="add-button col-lg-3  text-md-start mt-1">
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
-                data-bs-target="#createFhr" fdprocessedid="3g0xk">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                Add New FHR
-            </button>
+            @can('FHR Create')
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
+                    data-bs-target="#createFhr" fdprocessedid="3g0xk">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add New FHR
+                </button>
+            @endcan
+
         </div>
         <div class="col mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
@@ -84,8 +87,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <span id="modal-title">Add FHR</span>
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -242,41 +246,41 @@
                         leftColumns: 3,
                     },
                     buttons: [{
-                        extend: 'excelHtml5',
-                        title: () => "Email-Notification-FHR",
-                        filename: 'Email-Notification-FHR_' + new Date().toISOString().slice(0, 10),
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
+                            extend: 'excelHtml5',
+                            title: () => "Email-Notification-FHR",
+                            filename: 'Email-Notification-FHR_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Email-Notification-FHR"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Email-Notification-FHR",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
                         }
-                    },
-                    {
-                        extend: 'csvHtml5',
-                        text: 'CSV',
-                        title: () => "Email-Notification-FHR"
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        title: () => "Email-Notification-FHR",
-                        orientation: 'landscape',
-                        pageSize: 'A2',
-                        customize: (doc) => {
-                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                            doc.content[1].layout = {
-                                hLineWidth: () => 0.5,
-                                vLineWidth: () => 0.1,
-                                paddingLeft: () => 4,
-                                paddingRight: () => 4
-                            };
-                        }
-                    },
-                    {
-                        extend: 'copyHtml5', // Add Copy Button
-                        text: 'Copy to Clipboard', // Customize button text
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    }
-                ],
+                    ],
                     ajax: "{{ route('admin.FHR.index') }}",
 
                     columns: [{
@@ -343,7 +347,7 @@
                         const $tableWrapper = $('#fhr-table').closest(
                             '.dataTables_wrapper');
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
+                            .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     }
                 });

@@ -66,7 +66,7 @@
             </li>
         @endcan
         @can('Library Airline View')
-            <li class="nav-item-inner" role="presentation">
+            <li class="nav-item-inner ms-2" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                     role="tab" aria-selected="false" href="#tabairline" data-bs-toggle="tab" tabindex="-1">
                     Airline
@@ -79,18 +79,18 @@
             <div class="tab-pane fade show active tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab"
                 id="tabDhs">
 
-                <div class="add-button px-0 col-11 ms-0 col-lg-6  text-md-start d-flex">
+                <div class="add-button px-0 col-11 ms-0  text-md-start d-flex">
                     @can('Add Library Create')
                         <a href="{{ url('/add-library') }}" target="_blank">
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
                                 data-target="#addaircraft">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                                Add Library
+                                Add Document
                             </button></a>
                     @endcan
                     @can('Folder Structure View')
                         <a href="{{ url('/fold-structure') }}" target="_blank">
-                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-3" data-toggle="modal"
                                 data-target="">
                                 Folder Structure
                             </button></a>
@@ -98,14 +98,14 @@
 
                     @can('Read & Sign View')
                         <a href="{{ url('/Read&Sign') }}" target="_blank">
-                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-3" data-toggle="modal"
                                 data-target="">
                                 Read & Sign
                             </button></a>
                     @endcan
 
                     @can('Folder Structure Create')
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-3" data-bs-toggle="modal"
                             data-bs-target="#Create-Folder">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
                             Create Folder
@@ -126,7 +126,7 @@
 
                     @foreach ($folders as $folder)
                         @if ($folder->parent_id === null)
-                            <li class="nav-item-inner" role="presentation">
+                            <li class="nav-item-inner ms-2" role="presentation">
                                 <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 ms-1 text-dark border-0 position-relative"
                                     role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
                                     {{ $folder->name }}
@@ -139,7 +139,7 @@
                 {{-- Second Child --}}
                 <div class="tab-content ">
                     <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
-                        <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subfoldersTabList">
+                        <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subfoldersTabList">
                         </ul>
                     </div>
                 </div>
@@ -148,7 +148,7 @@
 
                 <div class="tab-content ">
                     <div class="tab-pane fade  show active" id="subsfoldersTab" role="tabpanel">
-                        <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subChildfoldersTabList">
+                        <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subChildfoldersTabList">
                         </ul>
                     </div>
                 </div>
@@ -223,17 +223,17 @@
                                     <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
                                 </tr>
                                 <tr>
-                                    <th class="px-5">Datetime
+                                    <th class="px-5">User
+                                    </th>
+                                    <th class="px-5" style="border-right: 1px solid #ddd !important">Time
                                     </th>
                                     <th class="px-5">User
                                     </th>
-                                    <th class="px-5">Datetime
+                                    <th class="px-5" style="border-right: 1px solid #ddd !important">Time
                                     </th>
                                     <th class="px-5">User
                                     </th>
-                                    <th class="px-5">Datetime
-                                    </th>
-                                    <th class="px-5">User
+                                    <th class="px-5" style="border-right: 1px solid #ddd !important">Time
                                     </th>
                                 </tr>
                             </thead>
@@ -309,12 +309,12 @@
                 <div class="modal-body">
 
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Parent directory</label>
+                        <div class="col-sm-12 d-flex">
+                            <label class="w-175px">Parent Folder</label>
                             <div class="input-group">
                                 <select required name="parent_id" id="parent_id" class="input rounded"
                                     data-control="select2">
-                                    <option value="">Select a parent directory</option>
+                                    <option value="">Select a parent folder</option>
                                     @foreach ($folders as $folder)
                                         @if ($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>
@@ -333,14 +333,14 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-6">
                             <label class=" w-175px">Folder</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
                                     class="input rounded" value="" id="folder_name">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-6">
                             <label class=" w-175px">Description</label>
                             <div class="input-group">
                                 <textarea required="" type="text" name="text" autocomplete="off" class="input rounded" value=""
@@ -501,7 +501,7 @@
                         });
 
                         var link = $('<a>', {
-                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0',
+                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab me-2 text-dark rounded border-0',
                             role: 'tab',
                             'data-bs-toggle': 'tab',
                             href: '#subfolder-' + subfolder.id,
@@ -552,7 +552,7 @@
                         });
 
                         var link = $('<a>', {
-                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0',
+                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab me-2 text-dark rounded border-0',
                             role: 'tab',
                             'data-bs-toggle': 'tab',
                             href: '#subfolder-' + subfolder.id,
@@ -652,7 +652,7 @@
                         {
                             data: 'name',
                             name: 'name',
-                            class: 'text-nowrap'
+                            class: 'text-wrap'
                         },
                         {
                             data: 'abbr',
@@ -701,6 +701,11 @@
                             class: 'text-nowrap'
                         },
                         {
+                            data: 'created_by_user',
+                            name: 'created_by_user',
+                            class: 'text-nowrap',
+                        },
+                        {
                             data: 'created_at',
                             name: 'created_at',
                             class: 'text-nowrap',
@@ -710,8 +715,8 @@
                             }
                         },
                         {
-                            data: 'created_by_user',
-                            name: 'created_by_user',
+                            data: 'uploaded_by_user',
+                            name: 'uploaded_by_user',
                             class: 'text-nowrap',
                         },
                         {
@@ -724,8 +729,8 @@
                             }
                         },
                         {
-                            data: 'uploaded_by_user',
-                            name: 'uploaded_by_user',
+                            data: 'updated_by_user',
+                            name: 'updated_by_user',
                             class: 'text-nowrap',
                         },
                         {
@@ -737,42 +742,40 @@
                                     ''; // Ensures updated_at shows up only if updated_by_user exists
                             }
                         },
-                        {
-                            data: 'updated_by_user',
-                            name: 'updated_by_user',
-                            class: 'text-nowrap',
-                        },
 
                         {
                             data: 'document',
                             name: 'attachments',
                             class: 'text-nowrap text-center',
-                            @can('Attach')
+                            @can('Attachment')
                                 render: function(data, type, row, meta) {
                                     if (data === null) {
-                                        return '<button class="uploadBtn w-90px rounded" data-id="' +
-                                            row.id +
-                                            `" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+                                        return `@can('Attachment')<button class="uploadBtn w-90px rounded" data-id="${row.id}" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
   <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-</svg>Upload</button>`;
+</svg>Upload</button>@else${''}@endcan`;
                                     } else {
                                         var viewUrl = data ? data : '';
 
                                         var downloadUrl = '{{ asset('storage/attachment') }}/' + data;
 
                                         return '<div class="btn-group" role="group">' +
-                                            '<a href="javascript:void(0)" data-name="' + row.name +
-                                            '"  data-url="' + viewUrl +
-                                            '"  class="LibraryDocumentViewBtn rounded-start blueBtn px-2 w-65px" style="line-height:2.2">View</a>' +
-                                            '<button class="downloadBtn downloadBtns px-2 w-90px" data-document="' +
-                                            downloadUrl + '">' +
-                                            '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">' +
-                                            '<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />' +
-                                            '</svg>Download</button>' +
+                                            @can('upload View')
+                                                '<a href="javascript:void(0)" data-name="' + row
+                                                    .raw_name +
+                                                    '" data-url="' + viewUrl +
+                                                    '" class="LibraryDocumentViewBtn rounded-start blueBtn px-2 w-65px" style="line-height:2.2">View</a>' +
+                                                    '<button class="downloadBtn downloadBtns px-2 w-90px" data-document="' +
+                                                    downloadUrl + '">' +
+                                                    '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">' +
+                                                    '<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />' +
+                                                    '</svg>Download</button>' +
+                                            @endcan
+                                        @can('upload Delete')
                                             '<button type="button" class="rounded-end deleteBtn w-65px" data-id="' +
                                             row.id + '" onclick="destroy_document(' + row.id +
-                                            ')">Delete</button>' +
-                                            '</div>';
+                                                ')">Delete</button>' +
+                                        @endcan
+                                        '</div>';
 
                                     }
                                 }
@@ -786,6 +789,7 @@
                             searchable: false
                         },
                     ],
+
                     drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)
                         var api = this.api();
@@ -794,18 +798,7 @@
                         }).nodes().each(function(cell, i) {
                             cell.innerHTML = i + 1;
                         });
-                    },
-                    columnDefs: [{
-                            targets: [0],
-                            width: "5%"
-                        },
-                        {
-                            targets: [1],
-                            width: "5%"
-                        },
-                    ],
-
-
+                    }
 
                 });
                 // Export to CSV

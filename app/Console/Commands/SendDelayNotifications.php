@@ -21,8 +21,11 @@ class SendDelayNotifications extends Command
         Log::info('Starting delay notifications process...');
 
         // Fetch all active delay codes with email notification groups
-        $delayCodes = DelayCode::with('emailNotificationGroup')->get();
+        // $delayCodes = DelayCode::with('emailNotificationGroup')->get();
+        $delayCodes = DelayCode::whereHas('emailNotificationGroup')->with('emailNotificationGroup')->get();
+
         Log::info('Fetched ' . $delayCodes->count() . ' delay codes.');
+        // $this->info($delayCodes);
 
         foreach ($delayCodes as $delayCode) {
             Log::info('Processing delay code: ' . $delayCode->id . ' (Numeric Code: ' . $delayCode->numeric_code . ', Alpha Code: ' . $delayCode->alpha_code . ')');
@@ -56,8 +59,13 @@ class SendDelayNotifications extends Command
                         $this->info('Processing flight delay: ' . $flightDelay->id);
 
                         // Fetch flight details
-                        $flight = Flight::find($flightDelay->flight_id);
+                        // $flight = Flight::find($flightDelay->flight_id);
 
+                        $flight = Flight::where('id', $flightDelay->flight_id)
+                        ->where('airline_id', $delayCodes->airline)
+                        ->get();
+                         $this->info($flightDelay->flight_id,$delayCodes->airline);
+                        
                         if ($flight) {
                             Log::info('Flight details found for flight delay: ' . $flightDelay->id);
 

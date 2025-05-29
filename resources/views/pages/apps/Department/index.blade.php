@@ -9,30 +9,54 @@
                 <li><a href="#">HR</a></li>
                 <li><a href="/departments" aria-current="page">Settings</a></li>
 
-                @if (Request::is('departments*'))
-                    <li><a href="{{ url('/departments') }}">Departments</a></li>
-                @endif
-                @if (Request::is('leave-hierarchy*'))
-                    <li><a href="{{ url('leave-hierarchy') }}">Leave Hierarchy</a></li>
-                @endif
-                @if (Request::is('department-organisation*'))
-                    <li><a href="{{ url('department-organisation') }}">Organisation</a></li>
-                @endif
-                @if (Request::is('department-positions*'))
-                    <li><a href="{{ url('department-positions') }}"> Positions</a></li>
-                @endif
-                @if (Request::is('leave-type*'))
-                    <li><a href="{{ url('leave-type') }}"> Leave Type</a></li>
-                @endif
-                @if (Request::is('public-holiday*'))
-                    <li><a href="{{ url('public-holiday') }}"> Public holiday</a></li>
-                @endif
-                @if (Request::is('Shifts*'))
-                    <li><a href="{{ url('Shifts') }}"> Shifts</a></li>
-                @endif
-                @if (Request::is('Device-registration*'))
-                    <li><a href="{{ url('Device-registration') }}"> Device Registration</a></li>
-                @endif
+                @can('Department View')
+                    @if (Request::is('departments*'))
+                        <li><a href="{{ url('/departments') }}">Departments</a></li>
+                    @endif
+                @endcan
+
+                @can('Leave Hierarchy View')
+                    @if (Request::is('leave-hierarchy*'))
+                        <li><a href="{{ url('leave-hierarchy') }}">Leave Hierarchy</a></li>
+                    @endif
+                @endcan
+
+                @can('Organization View')
+                    @if (Request::is('department-organisation*'))
+                        <li><a href="{{ url('department-organisation') }}">Organisation</a></li>
+                    @endif
+                @endcan
+
+                @can('Positions View')
+                    @if (Request::is('department-positions*'))
+                        <li><a href="{{ url('department-positions') }}"> Positions</a></li>
+                    @endif
+                @endcan
+
+                @can('Leave Type View')
+                    @if (Request::is('leave-type*'))
+                        <li><a href="{{ url('leave-type') }}"> Leave Type</a></li>
+                    @endif
+                @endcan
+
+                @can('Departments Public Holiday View')
+                    @if (Request::is('public-holiday*'))
+                        <li><a href="{{ url('public-holiday') }}"> Public holiday</a></li>
+                    @endif
+                @endcan
+
+                @can('Departments Shifts View')
+                    @if (Request::is('Shifts*'))
+                        <li><a href="{{ url('Shifts') }}"> Shifts</a></li>
+                    @endif
+                @endcan
+
+                @can('Device Registration')
+                    @if (Request::is('Device-registration*'))
+                        <li><a href="{{ url('Device-registration') }}"> Device Registration</a></li>
+                    @endif
+                @endcan
+
             </ul>
         </div>
     </div>
@@ -173,26 +197,26 @@
 
 
                                             @if ($department->sub_department == '1')
-                                              ✔️
+                                                ✔️
                                             @else
-                                               ❌
+                                                ❌
                                             @endif
                                         </td>
                                         <td>
                                             @if ($department->library)
-                                              ✔️
+                                                ✔️
                                             @else
-                                               ❌
+                                                ❌
                                             @endif
 
                                         </td>
                                         <td class="text-start">{{ $department->updated_at->format('Y-m-d H:i') }}</td>
                                         <td class="text-center">
-                                            <div class="btn-group btn-group-sx" role="group"
-                                                aria-label="Basic example">
+                                            <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
 
                                                 @can('Department Organization View')
-                                                    <a target="_blank" href="{{ url('organisation-hierarchy?department_id=' . $department->id) }}">
+                                                    <a target="_blank"
+                                                        href="{{ url('organisation-hierarchy?department_id=' . $department->id) }}">
                                                         <button type="button"
                                                             class="blueBtn h-25px rounded-start">Organisation</button>
                                                     </a>
@@ -219,7 +243,8 @@
                                                         style="display:inline;">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button type="submit" class="deleteBtn h-25px rounded-end w-65px">Delete</button>
+                                                        <button type="submit"
+                                                            class="deleteBtn h-25px rounded-end w-65px">Delete</button>
                                                     </form>
                                                 @endcan
 
@@ -1364,8 +1389,9 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Edit Department
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -1439,8 +1465,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Sub department
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -1478,8 +1505,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Postion
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -1535,8 +1563,9 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add New Department
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>

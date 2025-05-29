@@ -189,13 +189,11 @@ class DashboardController extends Controller
                 $subQuery->selectRaw(1)
                     ->from('airline_otp_settings')
                     ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
-                    ->where(function ($inner) {
-                        $inner->whereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.departure_airport_id AS CHAR)))");
-                    })
+                    ->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)
                             ->orWhere(function ($q) {
-                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
                             });
                     });
@@ -212,7 +210,7 @@ class DashboardController extends Controller
             $departureAirportId = $flight->departure_airport_id;
             $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
             $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
-
+            
             if ($actualTime && $scheduledTime) {
                 $this->calculateTimeCategories(
                     $actualTime,
@@ -295,20 +293,16 @@ class DashboardController extends Controller
                 $subQuery->selectRaw(1)
                     ->from('airline_otp_settings')
                     ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
-                    ->where(function ($inner) {
-                        $inner->whereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.departure_airport_id AS CHAR)))");
-                    })
+                    ->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)
                             ->orWhere(function ($q) {
-                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
                             });
                     });
             })
             ->get(['departure_airport_id', 'airline_id', 'atd', 'std']);
-
-
         // For each flight, OTP By Station
         foreach ($flightData as $flight) {
 
@@ -316,6 +310,8 @@ class DashboardController extends Controller
 
             $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
             $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
+
+
 
             if ($actualTime && $scheduledTime) {
                 $this->calculateTimeCategories(
@@ -370,17 +366,7 @@ class DashboardController extends Controller
             ->keyBy('id');
 
         $handlingAirportIds = $handlingAirports->keys()->toArray();
-        $airportData = $handlingAirports->mapWithKeys(fn($airport) => [
-            $airport->id => [
-                'airport_iata' => $airport->iata_code,
-                'on_time' => 0,
-                'within_15_mins' => 0,
-                'within_30_mins' => 0,
-                'within_60_min' => 0,
-                'above_60_mins' => 0,
-                'total_flights' => 0,
-            ]
-        ])->toArray();
+
 
         // Fetch active flights within the date range
         // $flightData = Flight::where('status', 'Active')
@@ -393,6 +379,28 @@ class DashboardController extends Controller
         //             ->orWhereIn('arrival_airport_id', $handlingAirportIds)
         //     )
         //     ->get(['departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
+        // $flightData = Flight::where('status', 'Active')
+        //     ->whereNotNull('airline_id')
+        //     ->whereNull('deleted_at')
+        //     ->whereBetween('flight_datetime', [$startDate, $endDate])
+        //     ->where(function ($query) use ($handlingAirportIds) {
+        //         $query->whereIn('departure_airport_id', $handlingAirportIds)
+        //             ->orWhereIn('arrival_airport_id', $handlingAirportIds);
+        //     })
+        //     ->whereExists(function ($subQuery) {
+        //         $subQuery->selectRaw(1)
+        //             ->from('airline_otp_settings')
+        //             ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
+        //             ->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
+        //             ->where(function ($inner) {
+        //                 $inner->where('airline_otp_settings.call_sign_operator', true)
+        //                     ->orWhere(function ($q) {
+        //                         $q->where('airline_otp_settings.call_sign_operator', false)
+        //                             ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
+        //                     });
+        //             });
+        //     })
+        //     ->get(['departure_airport_id', 'airline_id', 'atd', 'std']);
         $flightData = Flight::where('status', 'Active')
             ->whereNotNull('airline_id')
             ->whereNull('deleted_at')
@@ -406,19 +414,20 @@ class DashboardController extends Controller
                     ->from('airline_otp_settings')
                     ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
                     ->where(function ($inner) {
-                        $inner->whereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.departure_airport_id AS CHAR)))")
-                    ->orWhereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.arrival_airport_id AS CHAR)))");
-;
+                        $inner->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
+                            ->orWhereColumn('airline_otp_settings.airport_id', 'flights.arrival_airport_id');
                     })
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)
                             ->orWhere(function ($q) {
-                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
                             });
                     });
             })
+
             ->get(['departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
+
         //        //OTP By Airline - Arrival
         $arrivalAirlineData = [];
 
@@ -440,6 +449,10 @@ class DashboardController extends Controller
             if (in_array($arrivalAirportId, $handlingAirportIds)) {
                 $actualTime = $flight->ata ? Carbon::parse($flight->ata) : null;
                 $scheduledTime = $flight->sta ? Carbon::parse($flight->sta) : null;
+
+
+
+
                 $this->calculateAirlineTimeCategories(
                     $actualTime,
                     $scheduledTime,
@@ -470,12 +483,16 @@ class DashboardController extends Controller
                     'within_30_min' => 0,
                     'within_60_min' => 0,
                     'above_60_min' => 0,
+
                 ];
             }
 
             if (in_array($departureAirportId, $handlingAirportIds)) {
                 $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
                 $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
+
+
+
 
                 if ($actualTime && $scheduledTime) {
 
@@ -493,6 +510,7 @@ class DashboardController extends Controller
                 }
             }
         }
+
 
 
 
@@ -524,7 +542,8 @@ class DashboardController extends Controller
             ->sortByDesc('total_flights')
             ->toArray();
 
-        //        dd($arrivalAirlineData, $departureAirlineData);
+
+//                dd($arrivalAirlineData, $departureAirlineData);
 
 
 
@@ -592,8 +611,8 @@ class DashboardController extends Controller
 
         //        dd($differenceInMinutes);
 
-        //        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
-        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
+        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
+//        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
             $onTimeCount++;
         } elseif ($differenceInMinutes > 0 && $differenceInMinutes <= 15) {
             $within15MinsCount++;
@@ -616,8 +635,8 @@ class DashboardController extends Controller
 
         //        dd($differenceInMinutes);
 
-        //        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
-        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
+        if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
+//        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
             $onTimeCount++;
         } elseif ($differenceInMinutes > 0 && $differenceInMinutes <= 15) {
             $within15MinsCount++;

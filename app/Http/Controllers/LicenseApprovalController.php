@@ -129,7 +129,7 @@ class LicenseApprovalController extends Controller
             $licenseApproval->created_by_time = now();
             $licenseApproval->save();
 
-            return redirect()->back()->with('success', 'License successfully created');
+            return redirect()->back()->with('success', 'License created');
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'License creation failed');
         }
@@ -188,9 +188,9 @@ class LicenseApprovalController extends Controller
             $license_approval->updated_by_time = now();
             $license_approval->save();
 
-            return redirect()->back()->with('success', 'License updated successfully');
+            return redirect()->back()->with('success', 'License updated');
             //            return response()->json([
-            //              'success' => 'License updated successfully'
+            //              'success' => 'License updated'
             //            ]);
         } catch (\Exception $e) {
             // return redirect()->back()->with('error', 'License update failed');
@@ -201,9 +201,9 @@ class LicenseApprovalController extends Controller
     {
         $license_approval = LicenseApproval::findOrFail($id);
         $license_approval->delete();
-        return redirect()->back()->with('success', 'License approval deleted successfully');
+        return redirect()->back()->with('success', 'License approval deleted');
 
-        //        return redirect()->back()->with('success', 'License approval deleted successfully');
+        //        return redirect()->back()->with('success', 'License approval deleted');
     }
 
     // Show airline Table Data
@@ -562,7 +562,7 @@ class LicenseApprovalController extends Controller
         $attchLicense->service_id = $request->service_id;
         $attchLicense->save();
 
-        Flasher::addSuccess('License attached successfully!');
+        Flasher::addSuccess('License attached!');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -579,7 +579,7 @@ class LicenseApprovalController extends Controller
                 $airlineLicense->delete();
             }
 
-            Flasher::addSuccess('License removed successfully!');
+            Flasher::addSuccess('License removed!');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,

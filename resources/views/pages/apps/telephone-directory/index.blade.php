@@ -56,31 +56,43 @@
     </div>
     <div class="navigation my-1 ">
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
-            <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
-                    href="#AirlineTab" data-bs-toggle="tab" role="tab">
-                    Airline
-                </a>
+            @can('Telephone Directory Airline View')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
+                        href="#AirlineTab" data-bs-toggle="tab" role="tab">
+                        Airline
+                    </a>
 
-            </li>
-            <li class="nav-item-inner px-0 ms-2" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
-                    href="#AirportTab" data-bs-toggle="tab" role="tab">
-                    Airport
-                </a>
-            </li>
-            <li class="nav-item-inner px-0 ms-2" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
-                    href="#VendorsTAb" data-bs-toggle="tab" role="tab">
-                    Vendors/Suppliers
-                </a>
-            </li>
-            <li class="nav-item-inner px-0 ms-2" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
-                    href="#StaffTAb" data-bs-toggle="tab" role="tab">
-                    Staff
-                </a>
-            </li>
+                </li>
+            @endcan
+
+            @can('Airport View')
+                <li class="nav-item-inner px-0 ms-2" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                        href="#AirportTab" data-bs-toggle="tab" role="tab">
+                        Airport
+                    </a>
+                </li>
+            @endcan
+            @can('Vendor / Suppliers View')
+                <li class="nav-item-inner px-0 ms-2" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                        href="#VendorsTAb" data-bs-toggle="tab" role="tab">
+                        Vendors/Suppliers
+                    </a>
+                </li>
+            @endcan
+
+            @can('Staff View')
+                <li class="nav-item-inner px-0 ms-2" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                        href="#StaffTAb" data-bs-toggle="tab" role="tab">
+                        Staff
+                    </a>
+                </li>
+            @endcan
+
+
             {{-- <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                     href="{{ route('admin.telephone-directory-all') }}">
@@ -90,113 +102,137 @@
         </ul>
     </div>
     <div class="tab-content mt-3">
-        <div class="tab-pane fade show active tableStandard" id="AirlineTab" role="tabpanel"
-            aria-labelledby="flightsTab-tab">
-            <div class="add-button  col-lg-3 col-sm-6 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#addairlineNum" fdprocessedid="595jpq">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add Airline Number
-                </button>
-            </div>
-            <div class="data-table table-responsive  ">
-                <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="airlineTelephoneTable">
-                    <thead>
-                        <tr>
-                            <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Airline </th>
-                            <th class="text-center align-middle text-nowrap px-2 w-25px">IATA</th>
-                            <th class="text-center align-middle text-nowrap px-5">Location</th>
-                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Department</th>
-                            <th class="text-center align-middle text-nowrap px-5">Phone</th>
-                            <th class="text-center align-middle text-nowrap px-5">Email</th>
-                            <th class="text-center align-middle text-nowrap px-5">Sita</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                </table>
-            </div>
+        @can('Telephone Directory Airline View')
+            <div class="tab-pane fade show active tableStandard" id="AirlineTab" role="tabpanel"
+                aria-labelledby="flightsTab-tab">
+                <div class="add-button  col-lg-3 col-sm-6 text-md-start">
+                    @can('Telephone Directory Airline Create')
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                            data-bs-target="#addairlineNum" fdprocessedid="595jpq">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Add Airline Number
+                        </button>
+                    @endcan
+                </div>
+                <div class="data-table table-responsive  ">
+                    <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="airlineTelephoneTable">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Airline </th>
+                                <th class="text-center align-middle text-nowrap px-2 w-25px">IATA</th>
+                                <th class="text-center align-middle text-nowrap px-5">Location</th>
+                                <th class="text-center align-middle text-nowrap px-5">Name</th>
+                                <th class="text-center align-middle text-nowrap px-5">Department</th>
+                                <th class="text-center align-middle text-nowrap px-5">Phone</th>
+                                <th class="text-center align-middle text-nowrap px-5">Email</th>
+                                <th class="text-center align-middle text-nowrap px-5">Sita</th>
+                                <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
 
-        </div>
-        <div class="tab-pane fade tableStandard" id="AirportTab" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="add-button  col-lg-3 col-sm-6 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#addairportNum" id="addairportNumButton">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add Airport Number
-                </button>
             </div>
-            <div class="data-table table-responsive  ">
-                <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="airportTelephoneTable">
-                    <thead>
-                        <tr>
-                            <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-2 w-25px">IATA</th>
-                            <th class="text-center align-middle text-nowrap px-5">Airport</th>
-                            <th class="text-center align-middle text-nowrap px-5">Department</th>
-                            <th class="text-center align-middle text-nowrap px-5">Phone</th>
-                            <th class="text-center align-middle text-nowrap px-5">Email</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                </table>
+        @endcan
+
+        @can('Airport View')
+            <div class="tab-pane fade tableStandard" id="AirportTab" role="tabpanel" aria-labelledby="flightsTab-tab">
+                <div class="add-button  col-lg-3 col-sm-6 text-md-start">
+                    @can('Airport Create')
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                            data-bs-target="#addairportNum" id="addairportNumButton">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Add Airport Number
+                        </button>
+                    @endcan
+
+                </div>
+                <div class="data-table table-responsive  ">
+                    <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="airportTelephoneTable">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Name</th>
+                                <th class="text-center align-middle text-nowrap px-2 w-25px">IATA</th>
+                                <th class="text-center align-middle text-nowrap px-5">Airport</th>
+                                <th class="text-center align-middle text-nowrap px-5">Department</th>
+                                <th class="text-center align-middle text-nowrap px-5">Phone</th>
+                                <th class="text-center align-middle text-nowrap px-5">Email</th>
+                                <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-        </div>
-        <div class="tab-pane fade tableStandard" id="VendorsTAb" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="add-button  col-lg-3 col-sm-6 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#addsupplier" id="addSupplierNumButton">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add Supplier Number
-                </button>
+        @endcan
+
+        @can('Vendor / Suppliers View')
+            <div class="tab-pane fade tableStandard" id="VendorsTAb" role="tabpanel" aria-labelledby="flightsTab-tab">
+
+                @can('Vendor / Suppliers Create')
+                    <div class="add-button  col-lg-3 col-sm-6 text-md-start">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                            data-bs-target="#addsupplier" id="addSupplierNumButton">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Add Supplier Number
+                        </button>
+                    </div>
+                @endcan
+
+                <div class="data-table table-responsive  ">
+                    <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="supplierTelephoneTable">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Company Name</th>
+                                <th class="text-center align-middle text-nowrap px-5">Name</th>
+                                <th class="text-center align-middle text-nowrap px-5">Location</th>
+                                <th class="text-center align-middle text-nowrap px-5">Department</th>
+                                <th class="text-center align-middle text-nowrap px-5">Phone</th>
+                                <th class="text-center align-middle text-nowrap px-5">Email</th>
+                                <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
             </div>
-            <div class="data-table table-responsive  ">
-                <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="supplierTelephoneTable">
-                    <thead>
-                        <tr>
-                            <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Company Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Location</th>
-                            <th class="text-center align-middle text-nowrap px-5">Department</th>
-                            <th class="text-center align-middle text-nowrap px-5">Phone</th>
-                            <th class="text-center align-middle text-nowrap px-5">Email</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
-                        </tr>
-                    </thead>
-                </table>
+        @endcan
+
+        @can('Staff View')
+            <div class="tab-pane fade tableStandard" id="StaffTAb" role="tabpanel" aria-labelledby="flightsTab-tab">
+                <div class="add-button  col-lg-3 col-sm-6 text-md-start">
+                    @can('Staff Create')
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                            data-bs-target="#addstaffNum" fdprocessedid="595jpq">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Add Staff Number
+                        </button>
+                    @endcan
+
+                </div>
+                <div class="data-table table-responsive  ">
+                    <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Name</th>
+                                <th class="text-center align-middle text-nowrap px-5">Location</th>
+                                <th class="text-center align-middle text-nowrap px-5">Department</th>
+                                <th class="text-center align-middle text-nowrap px-5">Phone</th>
+                                <th class="text-center align-middle text-nowrap px-5">Email</th>
+                                <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
             </div>
-        </div>
-        <div class="tab-pane fade tableStandard" id="StaffTAb" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="add-button  col-lg-3 col-sm-6 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#addstaffNum" fdprocessedid="595jpq">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add Staff Number
-                </button>
-            </div>
-            <div class="data-table table-responsive  ">
-                <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
-                    <thead>
-                        <tr>
-                            <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Location</th>
-                            <th class="text-center align-middle text-nowrap px-5">Department</th>
-                            <th class="text-center align-middle text-nowrap px-5">Phone</th>
-                            <th class="text-center align-middle text-nowrap px-5">Email</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
-                        </tr>
-                    </thead>
-                </table>
-            </div>
-        </div>
+        @endcan
+
     </div>
     <div class="modal fade" id="addairlineNum" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
@@ -209,8 +245,9 @@
                             Add Airline Number
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -305,8 +342,9 @@
                             Add Airport Number
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -371,8 +409,9 @@
                             Add Supplier / Vendor Number
                         </h5>
                     </div>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -412,8 +451,8 @@
                             <div class="col-sm-12 d-flex  mt-4">
                                 <label class="w-175px">Phone</label>
                                 <div class="input-group">
-                                    <input required="" type="tel" name="phone_number" autocomplete="off" id="suuplierPhone"
-                                        class="input rounded" value="">
+                                    <input required="" type="tel" name="phone_number" autocomplete="off"
+                                        id="suuplierPhone" class="input rounded" value="">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex  mt-4">
@@ -443,8 +482,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add Staff Number
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>

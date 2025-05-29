@@ -192,12 +192,15 @@
     <div class="card my-2">
         <div class="card-body py-3 px-5">
             <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
-                <li class="nav-item-inner px-0" role="presentation">
-                    <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active "
-                        data-bs-toggle="tab" href="#flights" aria-selected="true" role="tab" tabindex="-1">
-                        Flights</button>
-                </li>
+                @can('Flight Tracker Flights View')
+                    <li class="nav-item-inner px-0" role="presentation">
+                        <button
+                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active "
+                            data-bs-toggle="tab" href="#flights" aria-selected="true" role="tab" tabindex="-1">
+                            Flights</button>
+                    </li>
+                @endcan
+
                 @can('Flights Messages View')
                     <li class="nav-item-inner px-0" role="presentation">
                         <button
@@ -209,345 +212,351 @@
             </ul>
 
             <div class="tab-content">
-                <div class="tab-pane show active" id="flights" role="tabpanel">
+                @can('Flight Tracker Flights View')
+                    <div class="tab-pane show active" id="flights" role="tabpanel">
 
-                    <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
-                        <li class="nav-item-inner ms-2" role="presentation">
-                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative active"
-                                role="tab" aria-selected="false" href="#allFlightsTab" data-bs-toggle="tab"
-                                tabindex="-1">
-                                All
-                                <span class="underline"></span>
-                            </a>
-                        </li>
+                        <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
+                            <li class="nav-item-inner ms-2" role="presentation">
+                                <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative active"
+                                    role="tab" aria-selected="false" href="#allFlightsTab" data-bs-toggle="tab"
+                                    tabindex="-1">
+                                    All
+                                    <span class="underline"></span>
+                                </a>
+                            </li>
 
-                        <li class="nav-item-inner ms-2" role="presentation">
-                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative"
-                                role="tab" aria-selected="true" href="#departureTab" data-bs-toggle="tab"
-                                tabindex="-1">
-                                Departure
-                                <span class="underline"></span>
-                            </a>
-                        </li>
-                        <li class="nav-item-inner ms-2" role="presentation">
-                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative"
-                                role="tab" aria-selected="false" href="#arrivalTab" data-bs-toggle="tab"
-                                tabindex="-1">
-                                Arrival
-                                <span class="underline"></span>
-                            </a>
-                        </li>
+                            <li class="nav-item-inner ms-2" role="presentation">
+                                <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative"
+                                    role="tab" aria-selected="true" href="#departureTab" data-bs-toggle="tab"
+                                    tabindex="-1">
+                                    Departure
+                                    <span class="underline"></span>
+                                </a>
+                            </li>
+                            <li class="nav-item-inner ms-2" role="presentation">
+                                <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative"
+                                    role="tab" aria-selected="false" href="#arrivalTab" data-bs-toggle="tab"
+                                    tabindex="-1">
+                                    Arrival
+                                    <span class="underline"></span>
+                                </a>
+                            </li>
 
-                    </ul>
+                        </ul>
 
-                    <div class="tab-content mt-5">
-                        {{-- All Flights Begin --}}
-                        <div class="tab-pane fade show active bg-color-white  w-100" id="allFlightsTab">
-                            <div class="row">
-                                <div class="col-12 mt-1 mb-0">
-                                    <div class="d-flex justify-content-end exportBtns mt-1">
-                                        <button type="button" class="btn btn-primary btn-sm w-95px"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                            <i class="ki-duotone ki-exit-up fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            Export
-                                        </button>
-                                        <div id="kt_datatable_export_menu"
-                                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                            data-kt-menu="true">
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns copyToClipboard1">Copy to
-                                                    Clipboard</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportExcel1">Export to
-                                                    Excel</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportCsv1">Export to
-                                                    CSV</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportPdf1">Export to
-                                                    PDF</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="table-responsive">
-                                <table class="table table-striped table-sm  dataTable tableStandard border-top"
-                                    id="all_flights" role="grid">
-                                    <thead class="text-center">
-                                        <tr>
-                                            <th class="text-center align-middle px-3 text-nowrap">Airline
-                                            </th>
-                                            <th class="text-center align-middle px-3 text-nowrap">Flt No
-                                            </th>
-                                            <th class="text-center align-middle px-3 text-nowrap">Notes
-                                            </th>
-                                            <th class="text-center align-middle px-3 text-nowrap">A/C REG
-                                                (TYPE)</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">STD</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">DEP</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">TIME</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">GATE</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">POS</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">PAX</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
-
-                                            <th class="text-center align-middle px-3 text-nowrap">ADES</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">STA</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">ARR</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">FLT INFO
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                        {{-- All Flights End --}}
-
-                        {{-- Departure Begin --}}
-                        <div class="tab-pane fade show  bg-color-white  w-100" id="departureTab">
-                            <div class="row">
-                                <div class="col-12 mt-1 mb-0">
-                                    <div class="d-flex justify-content-end exportBtns mt-1">
-                                        <button type="button" class="btn btn-primary btn-sm w-95px"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                            <i class="ki-duotone ki-exit-up fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            Export
-                                        </button>
-                                        <div id="kt_datatable_export_menu"
-                                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                            data-kt-menu="true">
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
-                                                    Clipboard</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportExcel2">Export to
-                                                    Excel</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportCsv2">Export to
-                                                    CSV</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportPdf2">Export to
-                                                    PDF</button>
+                        <div class="tab-content mt-5">
+                            {{-- All Flights Begin --}}
+                            <div class="tab-pane fade show active bg-color-white  w-100" id="allFlightsTab">
+                                <div class="row">
+                                    <div class="col-12 mt-1 mb-0">
+                                        <div class="d-flex justify-content-end exportBtns mt-1">
+                                            <button type="button" class="btn btn-primary btn-sm w-95px"
+                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                <i class="ki-duotone ki-exit-up fs-2">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                                Export
+                                            </button>
+                                            <div id="kt_datatable_export_menu"
+                                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                                data-kt-menu="true">
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns copyToClipboard1">Copy to
+                                                        Clipboard</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportExcel1">Export to
+                                                        Excel</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportCsv1">Export to
+                                                        CSV</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportPdf1">Export to
+                                                        PDF</button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-sm  dataTable tableStandard border-top"
+                                        id="all_flights" role="grid">
+                                        <thead class="text-center">
+                                            <tr>
+                                                <th class="text-center align-middle px-3 text-nowrap">Airline
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap">Flt No
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap">Notes
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap">A/C REG
+                                                    (TYPE)</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">STD</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">DEP</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">TIME</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">GATE</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">POS</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">PAX</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
+
+                                                <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">STA</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">ARR</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">FLT INFO
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
+                            {{-- All Flights End --}}
 
-                            <div class="table-responsive">
-                                <table class="table table-striped table-sm  dataTable tableStandard border-top"
-                                    id="departure_all" role="grid">
-                                    <thead class="text-center">
-                                        <tr>
-                                            <th class="text-center align-middle px-3 text-nowrap">Airline
-                                            </th>
-                                            <th class="text-center align-middle px-3 text-nowrap">Flt No
-                                            </th>
-                                            <th class="text-center align-middle px-3 text-nowrap">Notes
-                                            </th>
-                                            <th class="text-center align-middle px-3 text-nowrap">A/C REG
-                                                (TYPE)</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">STD</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">DEP</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">TIME</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">GATE</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">POS</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">PAX</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
-
-                                            <th class="text-center align-middle px-3 text-nowrap">ADES</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">STA</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">ARR</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">FLT INFO
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                        {{-- Departure Begin --}}
-
-                        {{-- Arrival Begin --}}
-                        <div class="tab-pane fade show bg-color-white  w-100" id="arrivalTab">
-                            <div class="row">
-                                <div class="col-12 mt-1 mb-0">
-                                    <div class="d-flex justify-content-end exportBtns mt-1">
-                                        <button type="button" class="btn btn-primary btn-sm w-95px"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                            <i class="ki-duotone ki-exit-up fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            Export
-                                        </button>
-                                        <div id="kt_datatable_export_menu"
-                                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                            data-kt-menu="true">
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to
-                                                    Clipboard</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportExcel3">Export to
-                                                    Excel</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportCsv3">Export to
-                                                    CSV</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportPdf3">Export to
-                                                    PDF</button>
+                            {{-- Departure Begin --}}
+                            <div class="tab-pane fade show  bg-color-white  w-100" id="departureTab">
+                                <div class="row">
+                                    <div class="col-12 mt-1 mb-0">
+                                        <div class="d-flex justify-content-end exportBtns mt-1">
+                                            <button type="button" class="btn btn-primary btn-sm w-95px"
+                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                <i class="ki-duotone ki-exit-up fs-2">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                                Export
+                                            </button>
+                                            <div id="kt_datatable_export_menu"
+                                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                                data-kt-menu="true">
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
+                                                        Clipboard</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportExcel2">Export to
+                                                        Excel</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportCsv2">Export to
+                                                        CSV</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportPdf2">Export to
+                                                        PDF</button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-sm  dataTable tableStandard border-top"
+                                        id="departure_all" role="grid">
+                                        <thead class="text-center">
+                                            <tr>
+                                                <th class="text-center align-middle px-3 text-nowrap">Airline
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap">Flt No
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap">Notes
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap">A/C REG
+                                                    (TYPE)</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">STD</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">DEP</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">TIME</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">GATE</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">POS</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">PAX</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
+
+                                                <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">STA</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">ARR</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">FLT INFO
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
+                            {{-- Departure Begin --}}
 
-                            <div class="table-responsive">
-                                <table class="table table-striped table-sm  dataTable tableStandard border-top"
-                                    id="arrival_all" role="grid">
-                                    <thead class="text-center">
-                                        <tr>
-                                            <th class="text-center align-middle px-3 text-nowrap">Airline
-                                            </th>
-                                            <th class="text-center align-middle px-3 text-nowrap">Flt No
-                                            </th>
-                                            <th class="text-center align-middle px-3 text-nowrap">Notes
-                                            </th>
-                                            <th class="text-center align-middle px-3 text-nowrap">A/C REG
-                                                (TYPE)</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">STD</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">DEP</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">TIME</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">GATE</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">POS</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">PAX</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
+                            {{-- Arrival Begin --}}
+                            <div class="tab-pane fade show bg-color-white  w-100" id="arrivalTab">
+                                <div class="row">
+                                    <div class="col-12 mt-1 mb-0">
+                                        <div class="d-flex justify-content-end exportBtns mt-1">
+                                            <button type="button" class="btn btn-primary btn-sm w-95px"
+                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                <i class="ki-duotone ki-exit-up fs-2">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                                Export
+                                            </button>
+                                            <div id="kt_datatable_export_menu"
+                                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                                data-kt-menu="true">
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to
+                                                        Clipboard</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportExcel3">Export to
+                                                        Excel</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportCsv3">Export to
+                                                        CSV</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportPdf3">Export to
+                                                        PDF</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
-                                            <th class="text-center align-middle px-3 text-nowrap">ADES</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">STA</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">ARR</th>
-                                            <th class="text-center align-middle px-3 text-nowrap">FLT INFO
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-sm  dataTable tableStandard border-top"
+                                        id="arrival_all" role="grid">
+                                        <thead class="text-center">
+                                            <tr>
+                                                <th class="text-center align-middle px-3 text-nowrap">Airline
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap">Flt No
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap">Notes
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap">A/C REG
+                                                    (TYPE)</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">STD</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">DEP</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">TIME</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">GATE</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">POS</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">PAX</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
 
-                                    </tbody>
-                                </table>
+                                                <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">STA</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">ARR</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">FLT INFO
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
+                            {{-- Arrival End --}}
+
+
                         </div>
-                        {{-- Arrival End --}}
-
-
                     </div>
-                </div>
+                @endcan
 
-                <div class="tab-pane" id="flightMessagesTab" role="tabpanel">
-                    <div class="row">
-                        <div class="col-12 mt-1 mb-0">
-                            <div class="d-flex justify-content-end exportBtns mt-1">
-                                <button type="button" class="btn btn-primary btn-sm w-95px"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-exit-up fs-2">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
-                                    Export
-                                </button>
-                                <div id="kt_datatable_export_menu"
-                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                    data-kt-menu="true">
-                                    <div class="menu-item px-3">
-                                        <button class="menu-link px-3 tableExportBtns copyToClipboard4">Copy to
-                                            Clipboard</button>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <button class="menu-link px-3 tableExportBtns exportExcel4">Export to
-                                            Excel</button>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <button class="menu-link px-3 tableExportBtns exportCsv4">Export to
-                                            CSV</button>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <button class="menu-link px-3 tableExportBtns exportPdf4">Export to
-                                            PDF</button>
+
+                @can('Flights Messages View')
+                    <div class="tab-pane" id="flightMessagesTab" role="tabpanel">
+                        <div class="row">
+                            <div class="col-12 mt-1 mb-0">
+                                <div class="d-flex justify-content-end exportBtns mt-1">
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        <i class="ki-duotone ki-exit-up fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                        Export
+                                    </button>
+                                    <div id="kt_datatable_export_menu"
+                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                        data-kt-menu="true">
+                                        <div class="menu-item px-3">
+                                            <button class="menu-link px-3 tableExportBtns copyToClipboard4">Copy to
+                                                Clipboard</button>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <button class="menu-link px-3 tableExportBtns exportExcel4">Export to
+                                                Excel</button>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <button class="menu-link px-3 tableExportBtns exportCsv4">Export to
+                                                CSV</button>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <button class="menu-link px-3 tableExportBtns exportPdf4">Export to
+                                                PDF</button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    {{-- flightmessagestable --}}
-                    <div class="table-responsive">
-                        <table class="table table-striped table-sm  dataTable tableStandard border-top"
-                            id="flightMessages" role="grid" aria-describedby="flightMessages_info">
-                            <thead class="text-center">
-                                <tr>
-                                    <th class="text-center align-middle px-3 text-nowrap"
-                                        aria-controls="flightMessages" rowspan="1" colspan="1"
-                                        aria-label="AIRLINE: activate to sort column ascending">Airline
-                                    </th>
-                                    <th class="text-center align-middle px-3 text-nowrap"
-                                        aria-controls="flightMessages" rowspan="1" colspan="1"
-                                        aria-label="FLT: activate to sort column ascending">Flt. No
-                                    </th>
-                                    <th class="text-center align-middle px-3 text-nowrap"
-                                        aria-controls="flightMessages" rowspan="1" colspan="1"
-                                        aria-label="FLT: activate to sort column ascending">ADEP
-                                    </th>
-                                    <th class="text-center align-middle px-3 text-nowrap"
-                                        aria-controls="flightMessages" rowspan="1" colspan="1"
-                                        aria-label="FLT: activate to sort column ascending">DEP Time
-                                    </th>
-                                    <th class="text-center align-middle px-3 text-nowrap"
-                                        aria-controls="flightMessages" rowspan="1" colspan="1"
-                                        aria-label="FLT: activate to sort column ascending">ADES
-                                    </th>
-                                    <th class="text-center align-middle px-3 text-nowrap"
-                                        aria-controls="flightMessages" rowspan="1" colspan="1"
-                                        aria-label="FLT: activate to sort column ascending">ARR Time
-                                    </th>
-                                    <th class="text-center align-middle px-3 text-nowrap"
-                                        aria-controls="flightMessages" rowspan="1" colspan="1"
-                                        aria-label="FLT: activate to sort column ascending">Messages
-                                    </th>
+                        {{-- flightmessagestable --}}
+                        <div class="table-responsive">
+                            <table class="table table-striped table-sm  dataTable tableStandard border-top"
+                                id="flightMessages" role="grid" aria-describedby="flightMessages_info">
+                                <thead class="text-center">
+                                    <tr>
+                                        <th class="text-center align-middle px-3 text-nowrap"
+                                            aria-controls="flightMessages" rowspan="1" colspan="1"
+                                            aria-label="AIRLINE: activate to sort column ascending">Airline
+                                        </th>
+                                        <th class="text-center align-middle px-3 text-nowrap"
+                                            aria-controls="flightMessages" rowspan="1" colspan="1"
+                                            aria-label="FLT: activate to sort column ascending">Flt. No
+                                        </th>
+                                        <th class="text-center align-middle px-3 text-nowrap"
+                                            aria-controls="flightMessages" rowspan="1" colspan="1"
+                                            aria-label="FLT: activate to sort column ascending">ADEP
+                                        </th>
+                                        <th class="text-center align-middle px-3 text-nowrap"
+                                            aria-controls="flightMessages" rowspan="1" colspan="1"
+                                            aria-label="FLT: activate to sort column ascending">DEP Time
+                                        </th>
+                                        <th class="text-center align-middle px-3 text-nowrap"
+                                            aria-controls="flightMessages" rowspan="1" colspan="1"
+                                            aria-label="FLT: activate to sort column ascending">ADES
+                                        </th>
+                                        <th class="text-center align-middle px-3 text-nowrap"
+                                            aria-controls="flightMessages" rowspan="1" colspan="1"
+                                            aria-label="FLT: activate to sort column ascending">ARR Time
+                                        </th>
+                                        <th class="text-center align-middle px-3 text-nowrap"
+                                            aria-controls="flightMessages" rowspan="1" colspan="1"
+                                            aria-label="FLT: activate to sort column ascending">Messages
+                                        </th>
 
-                                </tr>
-                            </thead>
-                            <tbody>
+                                    </tr>
+                                </thead>
+                                <tbody>
 
-                            </tbody>
-                        </table>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
-                </div>
+                @endcan
+
             </div>
         </div>
     </div>
@@ -1270,12 +1279,12 @@
                                 leftColumns: 2,
                             },
                             initComplete: function() {
-                                    const $tableWrapper = $('#flightMessages').closest(
-                                        '.dataTables_wrapper');
-                                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                                        .first(); // Use first to avoid multiple matches
-                                    enableHorizontalScrollOnDrag($scrollBody);
-                                },
+                                const $tableWrapper = $('#flightMessages').closest(
+                                    '.dataTables_wrapper');
+                                const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                    .first(); // Use first to avoid multiple matches
+                                enableHorizontalScrollOnDrag($scrollBody);
+                            },
                             buttons: [{
                                     extend: 'excelHtml5',
                                     title: () => "Flight-Messages",

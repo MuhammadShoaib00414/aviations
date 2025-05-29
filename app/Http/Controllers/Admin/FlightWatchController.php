@@ -192,17 +192,20 @@ class FlightWatchController extends Controller
         addCssFile('datetimepicker/jquery.datetimepicker.css');
         addCssFile('assets/js/custom/timeline/timeline.css');
         addCssFile('assets/js/custom/timeline/timeline-theme.css');
-        addCssFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.contextMenu.min.css');
+        addCssFile('assets/js/custom/contextmenu/jquery.contextMenu.min.css');
+        // addCssFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.contextMenu.min.css');
         addCssFile('assets/css/custom.mini.css');
 
-        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js');
-        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js');
+        // addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js');
+        // addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js');
         addJavascriptFile('datetimepicker/jquery.datetimepicker.full.min.js');
 
-        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.contextMenu.min.js');
-        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.ui.position.js');
+        addJavascriptFile('assets/js/custom/contextmenu/jquery.contextMenu.min.js');
+        // addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.contextMenu.min.js');
+        // addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.ui.position.js');
+        addJavascriptFile('assets/js/custom/contextmenu/jquery.ui.position.js');
 
-        addJavascriptFile('https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js');
+        // addJavascriptFile('https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js');
         //addJavascriptFile('https://cdn.datatables.net/buttons/2.3.5/js/dataTables.buttons.min.js');
         //addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.70/pdfmake.min.js');
         //addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.70/vfs_fonts.js');

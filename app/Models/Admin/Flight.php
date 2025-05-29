@@ -241,6 +241,11 @@ class Flight extends Model
         return $this->hasMany(Messages::class, 'flight_id');
     }
 
+    public function messageData()
+    {
+        return $this->hasMany(Messages::class, 'flight_id')->orderBy('received_datetime', 'DESC');
+    }
+
     public function ssr()
     {
         return $this->hasOne(SSR::class, 'flight_id');
@@ -268,12 +273,17 @@ class Flight extends Model
 
     public function trcsData()
     {
-        return $this->hasOne(TRC::class, 'flight_id', 'id')->latest('created_at');
+        return $this->hasOne(TRC::class, 'flight_id', 'id')->orderBy('created_at', 'desc');
+    }
+
+    public function arrData()
+    {
+        return $this->hasOne(Arr::class, 'flight_id', 'id')->orderBy('created_at', 'desc');
     }
 
     public function ckin()
     {
-        return $this->hasOne(Ckin::class, 'flight_id', 'id')->latest('created_at');
+        return $this->hasOne(Ckin::class, 'flight_id', 'id')->orderBy('created_at', 'desc');
     }
     public function airline(): BelongsTo
     {

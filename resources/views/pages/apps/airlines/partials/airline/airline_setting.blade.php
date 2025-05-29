@@ -1,11 +1,9 @@
 <x-default-layout>
-
     @section('title')
         Airline Setting
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
-        <!-- Initial message rendering if available -->
     </div>
     <div class="row align-items-center">
         <div class="col-lg-10 col-sm-6">
@@ -31,7 +29,7 @@
                 $imagePath = $GLOBALS['airline'] ? asset('storage/airline_img/' . $GLOBALS['airline']->picture) : null;
             @endphp
 
-            <div class="my-3 d-flex justify-content-end align-items-center">
+            <div class="d-flex justify-content-end align-items-center">
                 <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                     @if ($imagePath)
                         <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn bg-transparent"
@@ -51,55 +49,26 @@
             </div>
         </div>
     </div>
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-
-    <ul class="nav nav-tabs nav-line-tabs justify-content-between" id="airport-filter" role="tablist"
-        style="border-bottom: none;">
-        <div class="d-flex w-50">
-            @foreach ($handling_airports as $index => $handling_airport)
-                <span role="presentation" class="mr-3 nav-item-inner ms-1">
-                    <a role="tab" aria-selected="{{ $index == 0 ? 'true' : 'false' }}" href="javascript:void(0)"
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0  filter-anchor airport-tab {{ $index == 0 ? 'active' : '' }}"
-                        data-airport-id="{{ $handling_airport->id }}" data-airline-id="{{ $airline->id }}"
-                        id="airport-tab-{{ $handling_airport->id }}">
-                        {{ $handling_airport->iata_code }}
-                    </a>
-                </span>
-            @endforeach
-        </div>
-        <!-- Save Changes Button -->
-        <button
-            class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 save-changes">Save
-            Changes <i class="fa-save fa-solid"></i></button>
+    <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+        {{-- @can('By Airline') --}}
+        <li class="nav-item-inner px-0" role="presentation">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active "
+                data-bs-toggle="tab" href="#settingByAirline" aria-selected="true" role="tab">
+                Airline</a>
+        </li>
+        {{-- @endCan --}}
+        {{-- @can('By Airport') --}}
+        <li class="nav-item-inner px-0" role="presentation">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
+                data-bs-toggle="tab" href="#settingByAirport" aria-selected="false" role="tab" tabindex="-1">
+                Airport</a>
+        </li>
+        {{-- @endCan --}}
     </ul>
-
-
-    <div class="tab-content mt-4" id="airport-fields">
-        <div class="airport-form ">
-            <div class="row">
-                <div class="col-lg-3 col-sm-6">
-                    <div class="form-group mb-3">
-                        <label for="delay-tolerance">Airports</label>
-                        <select name="selected_handling_airports" id="selected_handling_airports" class="form-control"
-                            multiple="multiple">
-                            @foreach ($handling_airports as $airport)
-                                <option value="{{ $airport->id }}">{{ $airport->iata_code }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-            </div>
-            <hr class="my-1">
-            <div class="row">
+    <div class="tab-content">
+        <div class="tab-pane fade show active tableStandard" id="settingByAirline" role="tabpanel">
+            <div class="row mt-5">
                 <h3 class="mb-3">General Configration</h3>
-                <div class="col-lg-3 col-sm-6">
-                    <div class="form-group mb-3">
-                        <label for="delay-tolerance">Delay Tolerance (In Minutes)</label>
-                        <input type="number" class="input rounded h-25px" id="delay-tolerance"
-                            placeholder="Enter delay tolerance">
-                    </div>
-                </div>
                 <div class="col-lg-3 col-sm-6">
                     <div class="form-group mb-3">
                         <label for="flight-no-not-parse">Flight No not to parse (Flight numbers)</label>
@@ -133,14 +102,9 @@
                     </div>
                 </div>
                 <div class="col-lg-3 col-sm-6">
-                    <div class="form-group mb-3">
-                        <label for="delay-codes">Airline Operations Type</label>
-                        <select class="input rounded h-25px" id="airline_operations_type"
-                            name="airline_operations_type">
-                            <option value="turnaround">Turnaround</option>
-                            <option value="hub_operations">Hub Operations</option>
-                        </select>
-                    </div>
+                    <button
+                        class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between mt-7 align-items-center text-nowrap px-1 float-end save-changes">Save
+                        Changes <i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
             <hr class="my-1">
@@ -160,9 +124,9 @@
                     <table class="table align-middle w-100 tableStandard">
                         <thead class="text-center">
                             <tr>
-                                <th class="px-11" nowrap="nowrap">Category</th>
-                                <th class="px-2">Symbol</th>
-                                <th class="px-2">Actions</th>
+                                <th class="align-middle px-11" nowrap="nowrap">Category</th>
+                                <th class="align-middle px-2">Symbol</th>
+                                <th class="align-middle px-2">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="firstClassRows">
@@ -177,10 +141,12 @@
                                                     {{ $cabin->category == 'L/H' ? 'selected' : '' }}>Long Haul
                                                 </option>
                                                 <option value="S/H"
-                                                    {{ $cabin->category == 'S/H' ? 'selected' : '' }}>Short Haul
+                                                    {{ $cabin->category == 'S/H' ? 'selected' : '' }}>Short
+                                                    Haul
                                                 </option>
                                                 <option value="M/H"
-                                                    {{ $cabin->category == 'M/H' ? 'selected' : '' }}>Mid Haul</option>
+                                                    {{ $cabin->category == 'M/H' ? 'selected' : '' }}>Mid Haul
+                                                </option>
                                             </select>
                                         </td>
                                         <td style="padding:3px !important">
@@ -257,9 +223,9 @@
                     <table class="table align-middle w-100 tableStandard">
                         <thead class="text-center">
                             <tr>
-                                <th class="px-11" nowrap="nowrap">Category</th>
-                                <th class="px-2">Symbol</th>
-                                <th class="px-2">Actions</th>
+                                <th class="align-middle px-11" nowrap="nowrap">Category</th>
+                                <th class="align-middle px-2">Symbol</th>
+                                <th class="align-middle px-2">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="businessClassRows">
@@ -355,9 +321,9 @@
                     <table class="table align-middle w-100 tableStandard">
                         <thead class="text-center">
                             <tr>
-                                <th class="px-11" nowrap="nowrap">Category</th>
-                                <th class="px-2">Symbol</th>
-                                <th class="px-2">Actions</th>
+                                <th class="align-middle px-11" nowrap="nowrap">Category</th>
+                                <th class="align-middle px-2">Symbol</th>
+                                <th class="align-middle px-2">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="premiumEconomyRows">
@@ -454,9 +420,9 @@
                     <table class="table align-middle w-100 tableStandard">
                         <thead class="text-center">
                             <tr>
-                                <th class="px-11" nowrap="nowrap">Category</th>
-                                <th class="px-2">Symbol</th>
-                                <th class="px-2">Actions</th>
+                                <th class="align-middle px-11" nowrap="nowrap">Category</th>
+                                <th class="align-middle px-2">Symbol</th>
+                                <th class="align-middle px-2">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="economyClassRows">
@@ -544,67 +510,123 @@
 
 
             </div>
-            <hr class="my-1">
-            <div class="row">
-                <h3 class="mb-3">OTP Configuration</h3>
-
-                <div class="col-lg-3 col-sm-6">
-                    <h4 class="mb-0">
-                        <label>
-                            <input type="hidden" name="otp_data" value="0">
-                            <input type="checkbox" id="otp_data" name="otp_data" value="1"
-                                {{ old('otp_data', $otpSetting->otp_data ?? false) ? 'checked' : '' }}
-                                >
-                            OTP Data
-                        </label>
-                    </h4>
+        </div>
+        <!-- ------------services tab----------- -->
+        <div class="tab-pane fade" id="settingByAirport" role="tabpanel">
+            <ul class="nav nav-tabs nav-line-tabs" id="airport-filter" role="tablist">
+                <div class="d-flex w-50">
+                    @foreach ($handling_airports as $index => $handling_airport)
+                        <span role="presentation" class="mr-3 nav-item-inner ms-1">
+                            <a role="tab" aria-selected="{{ $index == 0 ? 'true' : 'false' }}"
+                                href="javascript:void(0)"
+                                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center filter-anchor airport-tab {{ $index == 0 ? 'active' : '' }}"
+                                data-airport-id="{{ $handling_airport->id }}" data-airline-id="{{ $airline->id }}"
+                                id="airport-tab-{{ $handling_airport->id }}">
+                                <span class="underline"></span>
+                                {{ $handling_airport->iata_code }}
+                            </a>
+                        </span>
+                    @endforeach
                 </div>
-
-                <div class="col-lg-3 col-sm-6">
-                    <h4 class="mb-0">
-                        <label>
-                            <input type="hidden" name="other_Operators" value="0">
-                            <input type="checkbox" name="other_Operators" id="other_Operators" value="1"
-                                {{ old('other_Operators', $otpSetting->call_sign_operator ?? false) ? 'checked' : '' }}>
-                            OTP Data of other Operators
-                        </label>
-                    </h4>
-                </div>
-            </div>
-            <hr class="my-1">
-            <div class="row">
-                <h3 class="mb-3">SSR Configration</h3>
-                <div class="col-lg-3 col-sm-6">
-                    <div class="form-group mb-3">
-                        <label>SSR for billing</label>
-                        <select name="ssr_name[]" autocomplete="off" class="input rounded w-lg-25" id="ssr_name"
-                            multiple>
-                            @foreach ($ssrOptions as $ssr)
-                                <option value="{{ $ssr }}"
-                                    {{ isset($ssrData) && in_array($ssr, $ssrData) ? 'selected' : '' }}>
-                                    {{ $ssr }}
-                                </option>
-                            @endforeach
-
-                        </select>
+            </ul>
+            <div class="tab-content" id="airport-fields">
+                <div class="airport-form">
+                    <div class="row justify-content-between">
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="form-group mb-3">
+                                <label for="delay-tolerance">Airports</label>
+                                <select name="selected_handling_airports" id="selected_handling_airports"
+                                    class="form-control" multiple="multiple">
+                                    @foreach ($handling_airports as $airport)
+                                        <option value="{{ $airport->id }}">{{ $airport->iata_code }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <!-- Save Changes Button -->
+                            <button
+                                class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 save-changes float-end mt-6">Save
+                                Changes <i class="fa-save fa-solid"></i></button>
+                        </div>
                     </div>
-                </div>
-                <div class="col-lg-9 col-sm-6">
-                    <button
-                        class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end save-changes">Save
-                        Changes <i class="fa-save fa-solid"></i></button>
+                    <hr class="my-1">
+                    <div class="row mt-5">
+                        <h3 class="mb-3">General Configration</h3>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="form-group mb-3">
+                                <label for="delay-tolerance">Delay Tolerance (In Minutes)</label>
+                                <input type="number" class="input rounded h-25px" id="delay-tolerance"
+                                    placeholder="Enter delay tolerance">
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="form-group mb-3">
+                                <label for="delay-codes">Airline Operations Type</label>
+                                <select class="input rounded h-25px" id="airline_operations_type"
+                                    name="airline_operations_type">
+                                    <option value="turnaround">Turnaround</option>
+                                    <option value="hub_operations">Hub Operations</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="my-1">
+                    <div class="row mt-5">
+                        <h3 class="mb-3">OTP Configuration</h3>
+                        <div class="col-lg-3 col-sm-6">
+                            <h4 class="mb-0">
+                                <label>
+                                    <input type="hidden" name="otp_data" value="0">
+                                    <input type="checkbox" id="otp_data" name="otp_data" value="1"
+                                        {{-- {{ old('otp_data', $otpSetting->otp_data ?? false) ? 'checked' : '' }} --}}
+                                        >
+                                    OTP Data
+                                </label>
+                            </h4>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <h4 class="mb-0">
+                                <label>
+                                    <input type="hidden" name="other_Operators" value="0">
+                                    <input type="checkbox" name="other_Operators" id="other_Operators"
+                                        value="1"
+                                        {{-- {{ old('other_Operators', $otpSetting->call_sign_operator ?? false) ? 'checked' : '' }} --}}
+                                        >
+                                    OTP Data of other Operators
+                                </label>
+                            </h4>
+                        </div>
+                    </div>
+                    <hr class="my-1">
+                    <div class="row mt-5">
+                        <h3 class="mb-3">SSR Configration</h3>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="form-group mb-3">
+                                <label>SSR for billing</label>
+                                <select name="ssr_name[]" autocomplete="off" class="input rounded w-lg-25"
+                                    id="ssr_name" multiple>
+                                    @foreach ($ssrOptions as $ssr)
+                                        <option value="{{ $ssr }}"
+                                            {{ isset($ssrData) && in_array($ssr, $ssrData) ? 'selected' : '' }}>
+                                            {{ $ssr }}
+                                        </option>
+                                    @endforeach
+
+                                </select>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+
     @push('scripts')
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
         <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
         <!-- <script src="{{ asset('vendor/flasher/flasher.min.js') }}"></script> -->
         <script src="https://cdn.jsdelivr.net/npm/@flasher/flasher@1.1.1/dist/flasher.min.js"></script>
-
-
-
 
         <script>
             $(document).ready(function() {
@@ -686,7 +708,8 @@
                             // Populate the fields with the data from the server
                             $('#delay-tolerance').val(response.delay_tolerance);
                             $('#delay-codes').val(response.delay_codes);
-
+                            $('#otp_data').prop('checked', response.otp_data == 1);
+                            $('#other_Operators').prop('checked', response.call_sign_operator == 1);
                             // Split flight_numbers into an array
                             var flightNumbersArray = response.flight_numbers ? response.flight_numbers
                                 .split(',') : [];

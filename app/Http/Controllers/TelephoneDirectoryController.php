@@ -25,7 +25,7 @@ class TelephoneDirectoryController extends Controller
 
         return view(
             'pages.apps.telephone-directory.index',
-            compact('airlines', 'airports','logo')
+            compact('airlines', 'airports', 'logo')
         );
     }
     public function show($id)
@@ -105,10 +105,19 @@ class TelephoneDirectoryController extends Controller
                         return $row->sita ?? '--';
                     })
                     ->addColumn('actions', function ($row) {
-                        $actions = '<div class="btn-group btn-group-sm" role="group">
-                                        <button type="button" data-id="' . $row->id . '" href="' . route('admin.telephone-directory.edit', $row->id) . '" class="rounded-start editBtn text-nowrap w-45px editAirlineTelephone">Edit</button>
-                                        <button type="button" class="deleteBtn deleteAirlineTelephone btn-disable text-nowrap rounded-end w-45px" data-url="' . route('admin.telephone-directory.delete-airline', $row->id) . '" data-id="' . $row->id . '">Delete</button>
-                                    </div>';
+                        $actions = '<div class="btn-group btn-group-sm" role="group">';
+
+                        if (auth()->user()->can('Telephone Directory Airline Edit')) {
+                            $actions .= '<button type="button" data-id="' . $row->id . '" href="' . route('admin.telephone-directory.edit', $row->id) . '" class="rounded-start editBtn text-nowrap w-45px editAirlineTelephone">Edit</button>';
+                        }
+
+                        if (auth()->user()->can('Telephone Directory Airline Delete')) {
+                            $actions .= '<button type="button" class="deleteBtn deleteAirlineTelephone btn-disable text-nowrap rounded-end w-45px" data-url="' . route('admin.telephone-directory.delete-airline', $row->id) . '" data-id="' . $row->id . '">Delete</button>';
+                        }
+
+                        $actions .= '</div>';
+
+
 
                         return $actions;
                     })
@@ -265,19 +274,33 @@ class TelephoneDirectoryController extends Controller
                         return $row->email ?? '--';
                     })
                     ->addColumn('actions', function ($row) {
-                        return '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" data-id="' . $row->id . '"
+
+
+                        $actions = '<div class="btn-group btn-group-sm" role="group">';
+
+                        if (auth()->user()->can('Airport Edit')) {
+
+                            $actions .= '<button type="button" data-id="' . $row->id . '"
                                         data-href="' . route('admin.telephone-directory.edit-airport', $row->id) . '"
                                         class="editBtn editAirportTelephone w-45px rounded-start">
                                         Edit
-                                    </button>
-                                    <button type="button"
+                                    </button>';
+                        }
+
+
+                        if (auth()->user()->can('Airport Delete')) {
+
+                            $actions .= '<button type="button"
                                         class="deleteBtn deleteAirportTelephone w-45px rounded-end"
                                         data-url="' . route('admin.telephone-directory.delete-airport', $row->id) . '"
                                         data-id="' . $row->id . '">
                                         Delete
-                                    </button>
-                                </div>';
+                                    </button>';
+                        }
+
+                        $actions.= '</div>';
+
+                        return $actions;
                     })
                     ->rawColumns(['actions'])
                     ->make(true);
@@ -418,19 +441,31 @@ class TelephoneDirectoryController extends Controller
                         return $row->email ?? '--';
                     })
                     ->addColumn('actions', function ($row) {
-                        return '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" data-id="' . $row->id . '"
+
+                        $actions = '<div class="btn-group btn-group-sm" role="group">';
+
+                        if(auth()->user()->can('Vendor / Suppliers Edit')){
+
+                            $actions.= '<button type="button" data-id="' . $row->id . '"
                                         data-href="' . route('admin.telephone-directory.edit-Supplier', $row->id) . '"
                                         class="editBtn editSupplierTelephone w-45px rounded-start">
                                         Edit
-                                    </button>
-                                    <button type="button"
+                                    </button>';
+                        }
+
+                        if(auth()->user()->can('Vendor / Suppliers Delete')){
+
+                            $actions.= '<button type="button"
                                         class="deleteBtn deleteSupplierTelephone w-45px rounded-end"
                                         data-url="' . route('admin.telephone-directory.delete-Supplier', $row->id) . '"
                                         data-id="' . $row->id . '">
                                         Delete
-                                    </button>
-                                </div>';
+                                    </button>';
+                        }
+
+                        $actions .= '</div>'; 
+
+                        return $actions;
                     })
                     ->rawColumns(['actions'])
                     ->make(true);

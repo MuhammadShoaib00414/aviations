@@ -22,8 +22,6 @@
                 padding-right: 1.25rem !important
             }
         </style>
-        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @endpush
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -37,32 +35,45 @@
         </div>
     </div>
 
-    @can('Trainigs And Office Dutie')
-        <div class="" id="TrainingsandOfficeDuties">
-            <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+    <div class="" id="TrainingsandOfficeDuties">
+        <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+
+            @can('Office Dutie List View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
                         data-bs-toggle="tab" href="#List" aria-selected="false" tabindex="-1" role="tab">List</a>
                 </li>
+            @endcan
+            @can('Query')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                         data-bs-toggle="tab" href="#Query" aria-selected="false" tabindex="-1" role="tab">Query</a>
                 </li>
+            @endcan
+            @can('Condition')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                         data-bs-toggle="tab" href="#Conditions" aria-selected="false" tabindex="-1"
                         role="tab">Condition</a>
                 </li>
-            </ul>
+            @endcan
+            <li class="nav-item-inner" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#logTab" aria-selected="false" tabindex="-1" role="tab">Log</a>
+            </li>
+        </ul>
 
-            <div class="tab-content">
+        <div class="tab-content">
+            @can('Office Dutie List View')
                 <div class="tab-pane fade show active" id="List" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row">
                         <div class="col">
-                            <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 px-lg-4 fw-medium ">
-                                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                                Add New Duty
-                            </button>
+                            @can('Office Dutie Create')
+                                <button type="button" class="addOfficeDuties rounded border-0 py-2 px-5 px-lg-4 fw-medium ">
+                                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                    Add New Duty
+                                </button>
+                            @endcan
                         </div>
                         <div class="col mt-1 ">
                             <div class="d-flex justify-content-end exportBtns">
@@ -130,20 +141,25 @@
                         </table>
                     </div>
                 </div>
-
+            @endcan
+            @can('Query')
                 <div class="tab-pane fade" id="Query">
                     @include('pages.apps.hr-module.trainings-and-office-duties.query')
                 </div>
-
+            @endcan
+            @can('Condition')
                 <div class="tab-pane fade" id="Conditions">
                     <div class="row">
-                        <div class="add-button col-11 col-lg-3 mt-1 text-md-start">
-                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium" data-bs-toggle="modal"
-                                data-bs-target="#CreateCondition">
-                                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                                Add New Condition
-                            </button>
-                        </div>
+                        @can('Condition Create')
+                            <div class="add-button col-11 col-lg-3 mt-1 text-md-start">
+                                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium" data-bs-toggle="modal"
+                                    data-bs-target="#CreateCondition">
+                                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                    Add New Condition
+                                </button>
+                            </div>
+                        @endcan
+
                         <div class="col mt-1 ">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
@@ -188,24 +204,6 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                {{-- @foreach ($conditions as $condition)
-                                    <tr>
-                                        <td>{{ $loop->iteration }}</td>
-                                        <td style="text-align: start !important">{{ $condition->name }}
-                                        </td>
-                                        <td class="text-center">
-                                            <div class="btn-group btn-group-sm" role="group">
-                                                <button class="editBtn rounded-start editCondition"
-                                                    data-id="{{ $condition->id }}" data-name="{{ $condition->name }}"
-                                                    data-bs-toggle="modal" data-bs-target="#CreateCondition">
-                                                    Edit
-                                                </button>
-                                                <button class="deleteBtn rounded-end" data-bs-toggle="modal"
-                                                    data-bs-target="#">Delete</button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @endforeach --}}
                             </tbody>
                         </table>
                     </div>
@@ -266,10 +264,13 @@
                     </div>
 
                 </div>
-
+            @endcan
+            <div class="tab-pane fade" id="logTab">
+                @include('pages.apps.hr-module.trainings-and-office-duties.log')
             </div>
         </div>
-    @endcan
+    </div>
+
 
 
     @push('scripts')
@@ -872,6 +873,7 @@
                     processing: true,
                     searching: true,
                     paging: true,
+                    fixedHeader: true,
                     pageLength: 500,
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
@@ -944,8 +946,14 @@
                             class: 'text-end',
                             title: 'Actions',
                             render: function(data, type, row) {
-                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn editBtnCondition rounded-start w-45px" data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>
-                                        <button class="deleteBtn conditiondlt rounded-end w-45px"data-id="${row.id}" data-name="${row.name}">Delete</button></div>`;
+                                return `<div class="btn-group btn-group-sm" role="group">
+                                        @can('Condition Edit')
+                                        <button class="editBtn editBtnCondition rounded-start w-45px" data-id="${row.id}" data-name="${row.name}" data-abbr="${row.abbr}">Edit</button>
+                                        @endcan
+                                        @can('Condition Delete')
+                                        <button class="deleteBtn conditiondlt rounded-end w-45px"data-id="${row.id}" data-name="${row.name}">Delete</button>
+                                        @endcan
+                                        </div>`;
                             }
                         }
                     ],

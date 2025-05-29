@@ -52,17 +52,15 @@
 @if ($mode === 'edit')
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-center">
         @can('Airline Detail Delay Codes Delete')
-            <div class="col-sm-7 d-flex ps-10">
-                <div class="w-100 d-flex align-items-center">
-                    <div class="col-sm-1 w-90px d-flex">
-                        <input class="border border-1 border-black mt-2 select-all-checkbox h-15px w-15px" flight-for="Live"
+            <div class="col-sm-7 d-flex ps-10 align-items-center">
+                    <div class="w-90px d-flex align-items-center">
+                        <input class="border border-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
                             type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
-                        <label class="mt-2" for="selectAllFNCheckbox">Select All</label>
+                        <label class="mb-3" for="selectAllFNCheckbox">Select All</label>
                     </div>
-                    <div class="col-sm-4 ps-1">
+                    <div class="ps-1">
                         <button type="button" class="deleteBtn rounded fs-7 py-1">Delete selected delay codes</button>
                     </div>
-                </div>
             </div>
         @endCan
         <div class="col-lg-5 col-sm-6">

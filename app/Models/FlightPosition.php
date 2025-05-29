@@ -8,30 +8,32 @@ use Illuminate\Database\Eloquent\Model;
 class FlightPosition extends Model
 {
     use HasFactory;
-    protected $table = 'flight_positions';
 
     protected $fillable = [
         'flight_id',
-        'lat',
-        'long',
-        'last_updated_date',
-        'hex_id',
-        'callsign',
-        'registration',
+        'fr24_id',
+        'label',
         'type',
-        'squawk',
-        'altitude',
-        'speed',
-        'vertical_rate',
-        'distance',
-        'track',
-        'messages',
-        'seen',
-        'rssi',
-        'source',
-        'mil',
-        'wind_direction',
-        'wind_speed',
+        'match',
+        'lat',
+        'lon',
+        'schd_from',
+        'schd_to',
+        'ac_type',
+        'route',
+        'logo',
+        'reg',
+        'callsign',
+        'flight',
+        'operator',
+        'operator_id',
+        'last_updated_date',
     ];
 
+    protected $casts = [
+        'lat' => 'float',
+        'lon' => 'float',
+        'operator_id' => 'integer',
+        'last_updated_date' => 'datetime',
+    ];
 }

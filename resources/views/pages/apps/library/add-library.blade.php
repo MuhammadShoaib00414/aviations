@@ -1,7 +1,7 @@
 <x-default-layout>
 
     @section('title')
-        Add Library
+        Add Document
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -46,7 +46,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
-                <li><a href="#" class="w-175px"> Add Library</a></li>
+                <li><a href="#" class="w-175px"> Add Document</a></li>
             </ul>
         </div>
     </div>
@@ -54,7 +54,7 @@
         <form id="assignForm" class="w-100">
             <div class="row">
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class="w-150px">Location</label>
                     <div class="input-group w-200px">
                         {{-- <select name="locations[]" multiple id="locations" class="multiselect w-100">
@@ -65,7 +65,7 @@
                             @endforeach
                         </select> --}}
                         <select class="input rounded h-25px" id="locations" name="locations[]"
-                            data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
+                            data-close-on-select="false" data-placeholder="Select" data-allow-clear="true"
                             multiple="multiple">
                             <option value="select-all">Select All</option>
                             @foreach ($locations as $codes)
@@ -85,7 +85,7 @@
                 </div>
 
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4" id="nameDiv">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6" id="nameDiv">
                     <label class="w-150px">Name</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -93,7 +93,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Abbr</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -101,7 +101,7 @@
                     </div>
 
                 </div>
-                <div class="col-sm-12 col-sm-6 d-flex mt-4">
+                <div class="col-sm-12 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Folder</label>
                     <div class="input-group me-6 w-200px">
                         <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id"
@@ -129,7 +129,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Type</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -138,7 +138,7 @@
 
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Issue Date</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px datepicker"
@@ -147,7 +147,7 @@
 
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Effective Date</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px datepicker"
@@ -155,7 +155,7 @@
                     </div>
 
                 </div>
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Read & Sign</label>
                     <div class="input-group ms-1 w-25px">
                         <input type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
@@ -163,7 +163,7 @@
                     </div>
 
                 </div>
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Edition No</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -172,7 +172,7 @@
 
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Details / Notes</label>
                     <div class="input-group w-200px">
                         <textarea name="text" autocomplete="off" class="input rounded w-200px" id="details"></textarea>
@@ -193,42 +193,52 @@
                                     height="35px">
                                 Assign Document
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            <button type="button"
+                                class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
                         </div>
-                        <div class="modal-body">
+                        <div class="modal-body pt-2">
 
 
                             <div class="col-12 d-flex mt-3">
                                 <label class="w-150px" for="departmentSelect">Department</label>
-                                <select class="input rounded" id="departmentSelect">
+                                <select class="input rounded h-25px" id="departmentSelect" name="departmentSelect[]"
+                                    data-close-on-select="false" data-placeholder="Select Departments" data-allow-clear="true"
+                                    multiple="multiple">
+                                    {{-- <select class="input rounded" id="departmentSelect"> --}}
                                     <option value="">Select Department</option>
+                                    <option value="select-all">Select All</option>
+                                    @foreach ($departments as $department)
+                                        <option value="{{ $department->id }}">
+                                            {{ $department->name }}
+                                        </option>
+                                    @endforeach
                                 </select>
                             </div>
 
-                            <div class="col-12 d-flex mt-3">
+                            <div class="col-12 d-flex mt-7">
                                 <label class="w-150px" for="positionSelect">Position</label>
                                 <select class="input rounded" id="positionSelect" multiple="multiple">
                                     <option value="">Select Position</option>
                                 </select>
                             </div>
-                            <div class="col-12 d-flex mt-3">
+                            <div class="col-12 d-flex mt-7">
                                 <label class="w-150px" for="employeeSelect">Employee</label>
                                 <select class="input rounded" id="employeeSelect" multiple="multiple">
                                     <option value="">Select Employee</option>
                                     <!-- Employees will be dynamically populated -->
                                 </select>
                             </div>
-                            <div class="col-12 d-flex mt-3">
-                                <label for="timeLimit"class="w-150px">Time Limit:</label>
+                            <div class="col-12 d-flex mt-7">
+                                <label for="timeLimit"class="w-150px">Sign By</label>
                                 <input class="input rounded target-time-limit" id="timeLimit">
                                 {{--                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit"> --}}
                             </div>
                         </div>
-                        <div class="modal-footer pt-0">
-                            <button type="submit" class="submitButton">Assign</button>
+                        <div class="modal-footer py-4">
+                            <button type="submit" class="submitButton me-1">Assign</button>
                         </div>
                     </div>
                 </div>
@@ -301,6 +311,50 @@
                     const allOptions = $select.find('option:not([value="select-all"])');
                     const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
                     const allSelected = selectedOptions === allOptions.length;
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+
+                $('#departmentSelect').select2({
+                    dropdownAutoWidth: true,
+                    closeOnSelect: false
+                });
+                $('#departmentSelect').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                            true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#departmentSelect').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+                    console.log(selectedOptions);
 
                     if (allSelected) {
                         $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
@@ -468,22 +522,31 @@
                     selectAll: true
                 });
                 // Fetch all departments on modal load
-                $.ajax({
-                    url: "{{ url('/library-departments') }}",
-                    method: 'GET',
-                    success: function(departments) {
-                        let departmentDropdown = $('#departmentSelect');
-                        departmentDropdown.empty();
-                        departmentDropdown.append('<option value="">Select Department</option>');
-                        $.each(departments, function(key, department) {
-                            departmentDropdown.append('<option value="' + department.id + '">' +
-                                department.name + '</option>');
-                        });
-                        departmentDropdown.select2({
-                            placeholder: 'Select Department'
-                        });
-                    }
-                });
+                // $.ajax({
+                //     url: "{{ url('/library-departments') }}",
+                //     method: 'GET',
+                //     success: function(departments) {
+                //         let departmentDropdown = $('#departmentSelect');
+                //         departmentDropdown.empty();
+
+                //         // Default option
+                //         departmentDropdown.append('<option value="">Select Department</option>');
+
+                //         // "Select All" option
+                //         departmentDropdown.append('<option value="select-all">Select All</option>');
+
+                //         // Add departments
+                //         $.each(departments, function(key, department) {
+                //             departmentDropdown.append('<option value="' + department.id + '">' +
+                //                 department.name + '</option>');
+                //         });
+
+                //         // Initialize or reinitialize Select2
+                //         departmentDropdown.select2({
+                //             placeholder: 'Select Department'
+                //         });
+                //     }
+                // });
 
                 // Fetch positions when a department is selected
                 $('#departmentSelect').change(function() {

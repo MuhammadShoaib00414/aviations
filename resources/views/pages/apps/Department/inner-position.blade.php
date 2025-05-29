@@ -106,9 +106,9 @@
                         <td> {{ $position->role->name ?? 'N/A' }}</td>
                         <td class="text-center align-middle">
                             @if ($position->is_head)
-                              ✔️
+                                ✔️
                             @else
-                               ❌
+                                ❌
                             @endif
                         </td>
                         <td class="text-center align-middle">{{ $position->type }}</td>
@@ -126,13 +126,18 @@
                                     <button type="button" class="deleteBtn deleteBtns rounded-end w-45px"
                                         data-id="{{ $position->id }}">Delete</button>
                                 @endcan --}}
-                                <form method="POST" action="{{ route('hr.department-positions.destroy', $position->id) }}"
-                                    onsubmit="return confirm('Are you sure you want to delete department {{ $position->name }}?');"
-                                    style="display:inline;">
-                                  @csrf
-                                  @method('DELETE')
-                                  <button type="submit" class="deleteBtn deleteBtns rounded-end w-45px">Delete</button>
-                              </form>
+                                @can('Department Position Delete')
+                                    <form method="POST"
+                                        action="{{ route('hr.department-positions.destroy', $position->id) }}"
+                                        onsubmit="return confirm('Are you sure you want to delete department {{ $position->name }}?');"
+                                        style="display:inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit"
+                                            class="deleteBtn deleteBtns rounded-end w-45px">Delete</button>
+                                    </form>
+                                @endcan
+
                             </div>
                         </td>
                     </tr>
@@ -152,8 +157,9 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Edit Position
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -233,8 +239,9 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add New Position
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -351,12 +358,12 @@
                 [10, 25, 50, 100, 500, "All"]
             ],
             initComplete: function() {
-                        const $tableWrapper = $('#example').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                            .first(); // Use first to avoid multiple matches
-                        enableHorizontalScrollOnDrag($scrollBody);
-                    },
+                const $tableWrapper = $('#example').closest(
+                    '.dataTables_wrapper');
+                const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                enableHorizontalScrollOnDrag($scrollBody);
+            },
             dom: 'lfrtip',
             fixedHeader: true,
             scrollX: true,

@@ -1,7 +1,7 @@
 <x-default-layout>
 
     @section('title')
-        Add Airline Library
+        Add Airline Document
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -46,7 +46,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 <li><a href="{{ url('/airline-library-index/' . $airline->id) }}" aria-current="page">Library</a></li>
-                <li><a href="#" class="w-225px"> Add Airline Library</a></li>
+                <li><a href="#" class="w-250px"> Add Airline Document</a></li>
             </ul>
         </div>
     </div>
@@ -55,7 +55,7 @@
             <div class="row">
 
                 <input type="hidden" id="airline_id" value="{{ $airline->id }}">
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class="w-150px">Location</label>
                     <div class="input-group w-200px">
                         {{-- <select name="locations[]" multiple id="locations" class="multiselect w-100">
@@ -66,7 +66,7 @@
                             @endforeach
                         </select> --}}
                         <select class="input rounded h-25px" id="locations" name="locations[]"
-                            data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
+                            data-close-on-select="false" data-placeholder="Select" data-allow-clear="true"
                             multiple="multiple">
                             <option value="select-all">Select All</option>
                             @foreach ($locations as $codes)
@@ -86,7 +86,7 @@
                 </div>
 
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4" id="nameDiv">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6" id="nameDiv">
                     <label class="w-150px">Name</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -94,7 +94,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-9 col-sm-6 d-flex mt-4">
+                <div class="col-lg-9 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Abbr</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -102,7 +102,7 @@
                     </div>
 
                 </div>
-                <div class="col-sm-12 col-sm-6 d-flex mt-4">
+                <div class="col-sm-12 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Folder</label>
                     <div class="input-group me-6 w-200px">
                         <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id"
@@ -130,7 +130,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Type</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -139,7 +139,7 @@
 
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Issue Date</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px datepicker"
@@ -148,7 +148,7 @@
 
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Effective Date</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off"
@@ -156,7 +156,7 @@
                     </div>
 
                 </div>
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Read & Sign</label>
                     <div class="input-group ms-1 w-25px">
                         <input type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
@@ -164,7 +164,7 @@
                     </div>
 
                 </div>
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Edition No</label>
                     <div class="input-group w-200px">
                         <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -173,7 +173,7 @@
 
                 </div>
 
-                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class=" w-150px">Details / Notes</label>
                     <div class="input-group w-200px">
                         <textarea name="text" autocomplete="off" class="input rounded w-200px" id="details"></textarea>
@@ -199,7 +199,7 @@
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
                         </div>
-                        <div class="modal-body">
+                        <div class="modal-body pt-2">
 
 
                             <div class="col-12 d-flex mt-3">
@@ -209,27 +209,27 @@
                                 </select>
                             </div>
 
-                            <div class="col-12 d-flex mt-3">
+                            <div class="col-12 d-flex mt-7">
                                 <label class="w-150px" for="positionSelect">Position</label>
                                 <select class="input rounded" id="positionSelect" multiple="multiple">
                                     <option value="">Select Position</option>
                                 </select>
                             </div>
-                            <div class="col-12 d-flex mt-3">
+                            <div class="col-12 d-flex mt-7">
                                 <label class="w-150px" for="employeeSelect">Employee</label>
                                 <select class="input rounded" id="employeeSelect" multiple="multiple">
                                     <option value="">Select Employee</option>
                                     <!-- Employees will be dynamically populated -->
                                 </select>
                             </div>
-                            <div class="col-12 d-flex mt-3">
-                                <label for="timeLimit"class="w-150px">Time Limit:</label>
+                            <div class="col-12 d-flex mt-7">
+                                <label for="timeLimit"class="w-150px">Sign By</label>
                                 <input class="input rounded target-time-limit" id="timeLimit">
                                 {{--                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit"> --}}
                             </div>
                         </div>
-                        <div class="modal-footer pt-0">
-                            <button type="submit" class="submitButton">Assign</button>
+                        <div class="modal-footer py-4">
+                            <button type="submit" class="submitButton me-1">Assign</button>
                         </div>
                     </div>
                 </div>

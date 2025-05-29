@@ -2,31 +2,34 @@
     <h5 class="mb-0">{{ __('Leave Request') }}</h5>
 
     </div> --}}
-    @push("styles")
-        <style>
-            .p-20 {
-                padding: 8px 5px !important;
-            }
-        </style>
-    @endpush
-    @php
-        $leavetypes = \App\Models\HRM\LeaveType::get();
-    @endphp
+@push('styles')
+    <style>
+        .p-20 {
+            padding: 8px 5px !important;
+        }
+    </style>
+@endpush
+@php
+    $leavetypes = \App\Models\HRM\LeaveType::get();
+@endphp
 
 <div class="card-body pt-2">
     <div class="row ">
         <div class="col ps-lg-9">
 
-            <button data-url="" data-title="{{ __('Apply for Leave') }}" data-size="lg" data-bs-toggle="modal"
+            @can('General Info Request Leave Create')
+                <button data-url="" data-title="{{ __('Apply for Leave') }}" data-size="lg" data-bs-toggle="modal"
                     data-bs-target="#applyLeave" class="submitButton" data-bs-toggle="tooltip"
                     data-bs-original-title="{{ __('Apply for Leave') }}" style="width: 10rem">
                     Apply For Leave
                 </button>
-            </div>
-            <div class="col-sm-5 mt-1 ">
-                <div class="d-flex justify-content-end exportBtns pe-6">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end" fdprocessedid="9raz7">
+            @endcan
+
+        </div>
+        <div class="col-sm-5 mt-1 ">
+            <div class="d-flex justify-content-end exportBtns pe-6">
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end" fdprocessedid="9raz7">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
@@ -34,8 +37,8 @@
                     Export
                 </button>
                 <div id="kt_datatable_export_menu"
-                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                     data-kt-menu="true">
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
                     <div class="menu-item px-3">
                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
                     </div>
@@ -77,26 +80,27 @@
     </div>
 </div>
 <div class="modal fade" id="applyLeave" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-     aria-hidden="true">
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
         {{ Form::open(['url' => 'hr/leave-management', 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
         <div class="modal-content bg-light">
             @php
-              $airport = \App\Models\HRM\Airport::where('id', $employee->airport_id)->select('iata_code')->first();
-              $airport_iata = $airport->iata_code ?? '';
+                $airport = \App\Models\HRM\Airport::where('id', $employee->airport_id)->select('iata_code')->first();
+                $airport_iata = $airport->iata_code ?? '';
             @endphp
+
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-ligh">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Apply for Leave        {{$employee->name}} {{$airport_iata}}
+                    Apply for Leave {{ $employee->name }} {{ $airport_iata }}
 
                 </h5>
-{{--                {{dd($employee)}}--}}
+                {{--                {{dd($employee)}} --}}
 
-{{--                <span id="modal-employee-station" class="text-white-50"></span>--}}
+                {{--                <span id="modal-employee-station" class="text-white-50"></span> --}}
 
-                <button type="button" class="close w-30px rounded-circle  mt-1 deleteBtn"
-                        data-bs-dismiss="modal"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                <button type="button" class="close w-30px rounded-circle  mt-1 deleteBtn" data-bs-dismiss="modal">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
             <div class="modal-body py-2">
@@ -139,7 +143,8 @@
                     <div class="col-md-12">
                         <div class="form-group">
                             {{ Form::label('total_days_show', __('Total Days'), ['class' => 'col-form-label pb-0']) }}
-                            <input type="text" id="total_days_show" name="total_leave_days" class="input rounded h-25px" readonly>
+                            <input type="text" id="total_days_show" name="total_leave_days"
+                                class="input rounded h-25px" readonly>
                         </div>
                     </div>
                     <div class="col-md-12">
@@ -163,8 +168,8 @@
 
         var leaveRequestTable;
 
-        $(document).on('click','#requestLeaveTab',function(){
-           initializeRequestLeaveDataTable();
+        $(document).on('click', '#requestLeaveTab', function() {
+            initializeRequestLeaveDataTable();
         });
 
         function initializeRequestLeaveDataTable() {
@@ -172,7 +177,7 @@
                 $('#leaveRequestTable').DataTable().destroy();
             }
 
-            leaveRequestTable= $('#leaveRequestTable').DataTable({
+            leaveRequestTable = $('#leaveRequestTable').DataTable({
                 processing: true,
                 searching: true,
                 enableExport: true,
@@ -192,21 +197,48 @@
                 ajax: {
                     url: "{{ url('leave-request-data') }}",
                     type: "GET",
-                    data: function (d) {
+                    data: function(d) {
                         d.staff_id = "{{ $edit_user_id }}";
                     },
                 },
-                columns: [
-                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-                    { data: 'year', name: 'year' },
-                    { data: 'entitlement', name: 'entitlement' },
-                    { data: 'leave_type', name: 'leave_type' },
-                    { data: 'pending', name: 'pending' },
-                    { data: 'used', name: 'used' },
-                    { data: 'balance', name: 'balance' },
-                    { data: 'leave_reason', name: 'leave_reason' }
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'year',
+                        name: 'year'
+                    },
+                    {
+                        data: 'entitlement',
+                        name: 'entitlement'
+                    },
+                    {
+                        data: 'leave_type',
+                        name: 'leave_type'
+                    },
+                    {
+                        data: 'pending',
+                        name: 'pending'
+                    },
+                    {
+                        data: 'used',
+                        name: 'used'
+                    },
+                    {
+                        data: 'balance',
+                        name: 'balance'
+                    },
+                    {
+                        data: 'leave_reason',
+                        name: 'leave_reason'
+                    }
                 ],
-                order: [[1, 'asc']],
+                order: [
+                    [1, 'asc']
+                ],
             });
         }
 
@@ -229,29 +261,29 @@
         // $('#start_dates').val(today);
 
         // Calculate total days function
-        {{--function calculateTotalDays() {--}}
-        {{--    let startDate = $('#start_dates').val();--}}
-        {{--    let endDate = $('#end_dates').val();--}}
+        {{-- function calculateTotalDays() { --}}
+        {{--    let startDate = $('#start_dates').val(); --}}
+        {{--    let endDate = $('#end_dates').val(); --}}
 
-        {{--    if (startDate && endDate) {--}}
-        {{--        $.ajax({--}}
-        {{--            url: '/calculate-total-days',--}}
-        {{--            type: 'POST',--}}
-        {{--            data: {--}}
-        {{--                start_date: startDate,--}}
-        {{--                end_date: endDate,--}}
-        {{--                staff_id = "{{ $edit_user_id }}",--}}
-        {{--                _token: $('meta[name="csrf-token"]').attr('content')--}}
-        {{--            },--}}
-        {{--            success: function(response) {--}}
-        {{--                $('#total_days_show').val(response.total_days);--}}
-        {{--            },--}}
-        {{--            error: function(xhr) {--}}
-        {{--                $('#total_days_show').val('');--}}
-        {{--            }--}}
-        {{--        });--}}
-        {{--    }--}}
-        {{--}--}}
+        {{--    if (startDate && endDate) { --}}
+        {{--        $.ajax({ --}}
+        {{--            url: '/calculate-total-days', --}}
+        {{--            type: 'POST', --}}
+        {{--            data: { --}}
+        {{--                start_date: startDate, --}}
+        {{--                end_date: endDate, --}}
+        {{--                staff_id = "{{ $edit_user_id }}", --}}
+        {{--                _token: $('meta[name="csrf-token"]').attr('content') --}}
+        {{--            }, --}}
+        {{--            success: function(response) { --}}
+        {{--                $('#total_days_show').val(response.total_days); --}}
+        {{--            }, --}}
+        {{--            error: function(xhr) { --}}
+        {{--                $('#total_days_show').val(''); --}}
+        {{--            } --}}
+        {{--        }); --}}
+        {{--    } --}}
+        {{-- } --}}
 
 
         // Trigger total days calculation when dates change
@@ -299,6 +331,4 @@
             }
         }
     });
-
-
 </script>

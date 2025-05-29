@@ -214,8 +214,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Edit Duty
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -678,10 +679,39 @@
 
                     $('#airlines_id').empty().append(
                         data.airlines.map(airline =>
-                            `<option value="${airline.id}">${airline.iata} | ${airline.icao}</option>`
+                            `<option data-icao="${airline.icao}" data-iata="${airline.iata}"  value="${airline.id}">${airline.iata} | ${airline.icao}</option>`
                         )
                     ).val(data.airline_ids).trigger('change');
-                    $('#airlines_id').select2();
+
+                    $('#airlines_id').select2({
+                        templateResult: formatOption, // Customize option appearance
+                        templateSelection: formatSelection // Customize selected item
+                    });
+
+                    function formatOption(option) {
+                        if (!option.id) return option.text; // For placeholder
+                        const iata = $(option.element).data('iata');
+                        const icao = $(option.element).data('icao');
+
+
+                        return $(
+                            `<div style="display: grid; grid-template-columns: 18px 5px 18px 5px 2fr; gap: 4px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+
+                </div>`
+                        );
+                    }
+                    // Format the selected option
+                    function formatSelection(option) {
+                        if (!option.id) return option.text; // For placeholder
+                        const iata = $(option.element).data('iata');
+                        const icao = $(option.element).data('icao');
+
+
+                        return `${iata} | ${icao}`;
+                    }
 
                     $('#shift_ids').empty().append(
                         data.shifts.map(shift =>

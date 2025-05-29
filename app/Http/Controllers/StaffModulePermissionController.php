@@ -21,6 +21,7 @@ use App\Models\HRM\Service;
 use App\Models\HRM\Airline;
 use Flasher\Laravel\Facade\Flasher;
 use App\Models\StaffAirport;
+
 class StaffModulePermissionController extends Controller
 {
 
@@ -40,7 +41,7 @@ class StaffModulePermissionController extends Controller
                 return [
                     'airline_name' => $group->first()->airline->name, // Replace 'name' with the actual column for airline name
                     'airports' => array_unique($group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray()), // Replace 'name' with the actual column for airport name
-                  //  'airports' => $group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray(), // Replace 'name' with the actual column for airport name
+                    //  'airports' => $group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray(), // Replace 'name' with the actual column for airport name
                 ];
             });
 
@@ -281,71 +282,74 @@ class StaffModulePermissionController extends Controller
     // }
 
     public function saveAirlinesAndAirports(Request $request)
-{
-    // Validate the input data
-    $employeeId = $request->input('employee_id');
-    $airlineIds = $request->input('airline_ids');
-    $airportIds = $request->input('airport_ids');
+    {
+        // Validate the input data
+        $employeeId = $request->input('employee_id');
+        $airlineIds = $request->input('airline_ids');
+        $airportIds = $request->input('airport_ids');
 
-    // Prepare the data for insertion
-    $data = [];
-    foreach ($airlineIds as $airlineId) {
-        foreach ($airportIds as $airportId) {
-            // Check if the airline ID is associated with the airport ID
-            $airlineHasAirport = \DB::table('airline_sla')
-                ->where('airline_id', $airlineId)
-                ->where('airport_id', $airportId)
-                ->exists();
-
-            // If the airline-airport pair exists, check if it is already assigned
-            if ($airlineHasAirport) {
-                $exists = DB::table('staff_airport')
-                    ->where('employee_id', $employeeId)
+        // Prepare the data for insertion
+        $data = [];
+        foreach ($airlineIds as $airlineId) {
+            foreach ($airportIds as $airportId) {
+                // Check if the airline ID is associated with the airport ID
+                $airlineHasAirport = \DB::table('airline_sla')
                     ->where('airline_id', $airlineId)
                     ->where('airport_id', $airportId)
                     ->exists();
 
-                // If not already assigned, prepare data for insertion
-                if (!$exists) {
-                    $data[] = [
-                        'employee_id' => $employeeId,
-                        'airline_id' => $airlineId,
-                        'airport_id' => $airportId,
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ];
+                // If the airline-airport pair exists, check if it is already assigned
+                if ($airlineHasAirport) {
+                    $exists = DB::table('staff_airport')
+                        ->where('employee_id', $employeeId)
+                        ->where('airline_id', $airlineId)
+                        ->where('airport_id', $airportId)
+                        ->exists();
+
+                    // If not already assigned, prepare data for insertion
+                    if (!$exists) {
+                        $data[] = [
+                            'employee_id' => $employeeId,
+                            'airline_id' => $airlineId,
+                            'airport_id' => $airportId,
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ];
+                    }
                 }
             }
         }
+
+        // Insert the data if new entries exist
+        if (!empty($data)) {
+            DB::table('staff_airport')->insert($data);
+        }
+
+        // Fetch updated airlines and airports for the response
+        $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
+            ->where('employee_id', $employeeId)
+            ->get()
+            ->groupBy('airline_id')
+            ->map(function ($group) {
+                $first = $group->first();
+                return [
+                    'airline_name' => $first && $first->airline ? $first->airline->name : 'Unknown Airline',
+                    'airports' => $group->map(function ($item) {
+                        return $item->airport ? ($item->airport->icao_code . ' | ' . $item->airport->iata_code) : 'Unknown Airport';
+                    })->toArray(),
+                ];
+            })
+            ->values(); // Ensure it is returned as an array
+
+        Flasher::addSuccess('Staff Airlines saved successfully!');
+
+        // Return success response
+        return response()->json([
+            'airports' => $employeeAirlineAirport,
+            'success' => true,
+            'message' => 'Airlines and Airports assigned successfully!',
+        ]);
     }
-
-    // Insert the data if new entries exist
-    if (!empty($data)) {
-        DB::table('staff_airport')->insert($data);
-    }
-
-    // Fetch updated airlines and airports for the response
-    $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
-        ->where('employee_id', $employeeId)
-        ->get()
-        ->groupBy('airline_id')
-        ->map(function ($group) {
-            return [
-                'airline_name' => $group->first()->airline->name,
-                'airports' => $group->map(fn($item) => $item->airport->icao_code . ' | ' . $item->airport->iata_code)->toArray(),
-            ];
-        })
-        ->values(); // Ensure it is returned as an array
-
-    Flasher::addSuccess('Staff Airlines saved successfully!');
-
-    // Return success response
-    return response()->json([
-        'airports' => $employeeAirlineAirport,
-        'success' => true,
-        'message' => 'Airlines and Airports assigned successfully!',
-    ]);
-}
 
 
 
@@ -361,8 +365,6 @@ class StaffModulePermissionController extends Controller
         $airports = Airport::whereIn('id', $uniqueAirports->pluck('airport_id'))->get(['id', 'icao_code', 'iata_code']);
         //    dd($airports);
         return response()->json(['airports' => $airports]);
-
-
     }
 
 

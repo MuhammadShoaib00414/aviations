@@ -3,15 +3,16 @@
 namespace App\Models\Admin;
 
 use App\Models\User;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\HRM\Employee;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class ReadAndSign extends Model
 {
     use HasFactory;
 
     protected $table = 'read_and_sign';
-    
+
     protected $fillable = [
         'library_id',
         'user_id',
@@ -43,14 +44,20 @@ class ReadAndSign extends Model
     // {
     //     return $this->belongsTo(Library::class, 'library_id');
     // }
-        public function library()
+    public function library()
     {
         return $this->belongsTo(Library::class, 'library_id');
     }
     public function user()
-{
-    return $this->belongsTo(User::class, 'user_id'); // Assuming you have a User model
+    {
+        return $this->belongsTo(User::class, 'user_id'); // Assuming you have a User model
+    }
+    public function employee()
+    {
+        return $this->hasOne(Employee::class);
+    }
+    public function airport()
+    {
+        return $this->belongsTo(Airport::class);
+    }
 }
-    
-}
-

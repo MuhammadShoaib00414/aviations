@@ -17,20 +17,32 @@ use Illuminate\Support\Facades\Log;
 class SyncFlightDataJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
-    public function handle()
-    {
+  public function handle()
+{
+    // try {
         $response = Http::get('https://avsysdev.com/api/sync-flight-data');
-    
+
         if ($response->successful()) {
             $data = $response->json();
-    
-            // Step 1: Truncate the flights table
-            DB::table('flights')->truncate();
-    
-            // Step 2: Insert all flight records (assuming structure matches table columns)
-            DB::table('flights')->insert($data['flight']);
+
+            if (isset($data['flight']) && is_array($data['flight'])) {
+                // Optional: Use transaction for safer bulk update
+                DB::transaction(function () use ($data) {
+                    DB::table('flights')->truncate();
+                    DB::table('flights')->insert($data['flight']);
+                    Log::info('Flight data insert success');
+                });
+            } else {
+                Log::warning('Flight data format invalid', ['response' => $data]);
+            }
+        } else {
+            Log::error('Flight data API request failed', ['status' => $response->status()]);
         }
-    }
+    // } catch (\Exception $e) {
+    //     Log::error('Error syncing flight data', ['exception' => $e->getMessage()]);
+    // }
+}
+
     
 
 }

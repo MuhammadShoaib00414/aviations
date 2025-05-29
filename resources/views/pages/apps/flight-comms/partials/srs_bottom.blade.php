@@ -1,36 +1,38 @@
 <style>
-    .tab-pane#ssr{
+    .tab-pane#ssr {
         height: 300px;
     }
 </style>
 <div class="tab-pane fade bg-color-white editable_div " id="ssr" role="tabpanel">
 
-                <div class="col-lg-3 col-sm-6 ">
-                    <div class="input-group my-4">
-                        <select  name="ssr_name[]" autocomplete="off"
-                                 class="input rounded w-lg-25"   id="ssr_name" multiple>
-                                @if (!empty($ssr))
-                                    @foreach ($ssr as $option)
-                                        <option value="{{ $option }}" >{{ $option }}</option>
-                                    @endforeach
-                                @endif
-                        </select>
+    <div class="col-lg-3 col-sm-6 ">
+        <div class="input-group my-4">
+            <select name="ssr_name[]" autocomplete="off" class="input rounded w-lg-25" id="ssr_name" multiple>
+                @if (!empty($ssr))
+                    @foreach ($ssr as $option)
+                        <option value="{{ $option }}">{{ $option }}</option>
+                    @endforeach
+                @endif
+            </select>
 
-                        <label class="user-label">Select SSR</label>
-                    </div>
-                </div>
-
+            <label class="user-label">Select SSR</label>
+        </div>
+    </div>
 
 
-                <div class="form-group mt-4 ssr_inputs ">
 
-                </div>
+    <div class="form-group mt-4 ssr_inputs ">
 
-                        <div class="d-flex">
-                            <button class="submitButton submitButton-green saveChangesBtn w-100px ms-0 mt-4" onclick="ssr_save()">Save
-                                Changes</button>
-                        </div>
-                    </div>
+    </div>
+
+    @can('SSR Edit')
+        <div class="d-flex">
+            <button class="submitButton submitButton-green saveChangesBtn w-100px ms-0 mt-4" onclick="ssr_save()">Save
+                Changes</button>
+        </div>
+    @endcan
+
+</div>
 
 <script>
     $(document).ready(function() {
@@ -46,12 +48,12 @@
             selectAll: true // Enable "Select All" option
         });
 
-        $('#ssr_name').on('change', function () {
+        $('#ssr_name').on('change', function() {
             // Get all selected values
             var selectedValues = $(this).val() || [];
 
             // Remove fields that are no longer selected
-            $('.ssr_field').each(function () {
+            $('.ssr_field').each(function() {
                 var fieldId = $(this).attr('id').replace('_container', '');
                 if (!selectedValues.includes(fieldId)) {
                     $(this).remove();
@@ -59,7 +61,7 @@
             });
 
 
-            selectedValues.forEach(function (selectedValue) {
+            selectedValues.forEach(function(selectedValue) {
                 if ($(`#${selectedValue}_container`).length === 0) {
                     appendField(selectedValue, selectedValue);
                 }

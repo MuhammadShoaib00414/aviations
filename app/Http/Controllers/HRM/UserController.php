@@ -265,9 +265,8 @@ class UserController extends Controller
     public function updateUserProfile(Request $request)
     {
         // Fetch employee details using email
-        // dd($request->all());
 
-        $employeeData = Employee::where('email', $request->email)->first();
+        $employeeData = Employee::where('id', $request->email)->first();
 
         $employeeUser = User::where('id', $employeeData->user_id)->first();
         if (!$employeeUser) {

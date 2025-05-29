@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('equipment_assignments', function (Blueprint $table) {
-            $table->dropForeign(['employee_id']);
-        });
+        // Schema::table('equipment_assignments', function (Blueprint $table) {
+        //     $table->dropForeign(['employee_id']);
+        // });
 
         Schema::table('equipment_assignments', function (Blueprint $table) {
             $table->string('employee_id')->change();

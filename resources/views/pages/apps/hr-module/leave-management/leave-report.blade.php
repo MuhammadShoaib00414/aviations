@@ -41,6 +41,7 @@
         #tableContainer .dataTables_length {
             padding-right: 1.25rem !important;
         }
+
         #LeaveSummaryTable_wrapper .dataTables_length {
             padding-right: 1.25rem !important;
         }
@@ -54,191 +55,260 @@
         </div>
     </div>
     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
-        <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#ListView" data-bs-toggle="tab"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
-                tabindex="-1">List
-                <span class="underline"></span>
-            </a>
-        </li>
-        <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#dashboardView" data-bs-toggle="tab" id="airline_info"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
-                tabindex="-1">
-                Dashboard
-                <span class="underline"></span>
-            </a>
-        </li>
+        @can('Leave List')
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="false" href="#ListView" data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
+                    tabindex="-1">List
+                    <span class="underline"></span>
+                </a>
+            </li>
+        @endcan
+
+        @can('Leave Dashboard')
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="false" href="#dashboardView" data-bs-toggle="tab" id="airline_info"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
+                    tabindex="-1">
+                    Dashboard
+                    <span class="underline"></span>
+                </a>
+            </li>
+        @endcan
+
     </ul>
     <div class="tab-content">
-        <div class="tab-pane fade show active" id="ListView" role="tabpanel">
-            <form id="filterForm">
-                <div class="card my-2">
-                    <div class="card-body py-3 px-5">
-                        <div class="row">
-                            <h4 class="text-muted">Filter Criteria</h4>
-                            <hr class="m-0">
-                            <div class="col-lg-2 mt-4  ">
-                                <label class="ms-2 mb-0">Department</label>
+        @can('Leave List')
+            <div class="tab-pane fade show active" id="ListView" role="tabpanel">
+                <form id="filterForm">
+                    <div class="card my-2">
+                        <div class="card-body py-3 px-5">
+                            <div class="row">
+                                <h4 class="text-muted">Filter Criteria</h4>
+                                <hr class="m-0">
+                                <div class="col-lg-2 mt-4  ">
+                                    <label class="ms-2 mb-0">Department</label>
 
-                                <select class="input rounded h-25px" id="department" name="department[]"
-                                    multiple="multiple" data-allow-clear="true" data-close-on-select="false"
-                                    data-placeholder="Select Department">
-                                    <option value="select-all" class="department-option">Select All</option>
-                                    @foreach ($departments as $department)
-                                        <option value="{{ $department->id }}" class="department-option">
-                                            {{ $department->name }}</option>
-                                    @endforeach
-                                </select>
-
-                            </div>
-                            <div class="col-lg-2 mt-4  ">
-                                <label class="ms-2 mb-0">Station</label>
-                                <select class="input rounded h-25px" id="airport" name="airport_iata_code[]"
-                                    data-close-on-select="false" data-placeholder="Select Station"
-                                    data-allow-clear="true" multiple="multiple">
-                                    <option value="select-all">Select All</option>
-                                    @foreach ($handling as $codes)
-                                        <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
-                                            data-iata="{{ $codes->iata_code }}">
-                                            {{ $codes->icao_code }} | {{ $codes->iata_code }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-lg-2 col-sm-6 mt-4 ">
-                                <div>
-                                    <label class="fhrLabel fs-7 my-0 ms-lg-9">From</label>
-                                </div>
-                                <div class="d-flex align-items-center">
-                                    <input type="radio" name="filterOption"
-                                        class="form-check-input radio-filter w-17px  h-15px mt-1-3" id="fromTo"
-                                        value="FromToDate">
-                                    <input type="text" class="datepicker input rounded h-25px ms-2" id="fromDate">
-                                </div>
-                            </div>
-                            <div class="col-lg-2 col-sm-6 mt-4   ">
-                                <label class="fhrLabel my-0 ms-2">To </label>
-                                <input type="text" class="datepicker input rounded h-25px" id="toDate">
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-2 col-sm-6 mt-4   ">
-                                <div>
-                                    <label class="fhrLabel fs-7 my-0 ms-2 ms-lg-2">Period</label>
-                                </div>
-                                <div class="d-flex">
-                                    <select id="periodSelectexport" class="input rounded h-25px">
-                                        <option value="monthly">Monthly</option>
-                                        <option value="weekly">Weekly</option>
-                                        <option value="quarterly">Quarterly</option>
-                                        <option value="daily">Daily</option>
-                                        <option value="yearly">Yearly</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-2 col-sm-6 mt-4  ">
-                                <div>
-                                    <label class="fhrLabel fs-7 my-0 ms-2">Month</label>
-                                </div>
-                                <div class="d-flex">
-                                    <div id="selectContainer6" class="input-container content"
-                                        style="display: none; width: 100%">
-                                        <select id="yearSelect1" class="input rounded h-25px" disabled>
-                                            <option>Select</option>
-                                        </select>
-                                    </div>
-                                    <div id="selectContainer5" class="input-container content" style="width: 100%">
-                                        <select name="month[]" id="monthSelect"
-                                            class="input rounded h-25px ms-2 multiselect" multiple>
-                                            <option value="1">Jan</option>
-                                            <option value="2">Feb</option>
-                                            <option value="3">Mar</option>
-                                            <option value="4">Apr</option>
-                                            <option value="5">May</option>
-                                            <option value="6">Jun</option>
-                                            <option value="7">Jul</option>
-                                            <option value="8">Aug</option>
-                                            <option value="9">Sep</option>
-                                            <option value="10">Oct</option>
-                                            <option value="11">Nov</option>
-                                            <option value="12">Dec</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-2 col-sm-6 mt-4  ">
-                                <div>
-                                    <label class="fhrLabel fs-7 my-0 ms-9">Year</label>
-                                </div>
-                                <?php
-                                $currentYear = date('Y');
-                                ?>
-                                <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1 radio-filter1 me-2"
-                                        type="radio" name="filterOption" id="exportradio1" value="YearMonth">
-
-
-                                    <select name="year" id="yearSelect" class="input rounded multiselect h-25px"
-                                        multiple>
-                                        @for ($year = $currentYear; $year >= $currentYear - 3; $year--)
-                                            <option value="{{ $year }}">{{ $year }}</option>
-                                        @endfor
+                                    <select class="input rounded h-25px" id="department" name="department[]"
+                                        multiple="multiple" data-allow-clear="true" data-close-on-select="false"
+                                        data-placeholder="Select Department">
+                                        <option value="select-all" class="department-option">Select All</option>
+                                        @foreach ($departments as $department)
+                                            <option value="{{ $department->id }}" class="department-option">
+                                                {{ $department->name }}</option>
+                                        @endforeach
                                     </select>
 
                                 </div>
+                                <div class="col-lg-2 mt-4  ">
+                                    <label class="ms-2 mb-0">Station</label>
+                                    <select class="input rounded h-25px" id="airport" name="airport_iata_code[]"
+                                        data-close-on-select="false" data-placeholder="Select Station"
+                                        data-allow-clear="true" multiple="multiple">
+                                        <option value="select-all">Select All</option>
+                                        @foreach ($handling as $codes)
+                                            <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
+                                                data-iata="{{ $codes->iata_code }}">
+                                                {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-lg-2 col-sm-6 mt-4 ">
+                                    <div>
+                                        <label class="fhrLabel fs-7 my-0 ms-lg-9">From</label>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <input type="radio" name="filterOption"
+                                            class="form-check-input radio-filter w-17px  h-15px mt-1-3" id="fromTo"
+                                            value="FromToDate">
+                                        <input type="text" class="datepicker input rounded h-25px ms-2" id="fromDate">
+                                    </div>
+                                </div>
+                                <div class="col-lg-2 col-sm-6 mt-4   ">
+                                    <label class="fhrLabel my-0 ms-2">To </label>
+                                    <input type="text" class="datepicker input rounded h-25px" id="toDate">
+                                </div>
                             </div>
-                            <div class="col-lg-2 mt-4  ">
-                                <label class="ms-2 mb-0">Status</label>
-                                <select class="input rounded h-25px" id="status" name="status">
-                                    <option value="approved">Approved</option>
-                                    <option value="approved-pending">Approved & Pending</option>
-                                </select>
+                            <div class="row">
+                                <div class="col-lg-2 col-sm-6 mt-4   ">
+                                    <div>
+                                        <label class="fhrLabel fs-7 my-0 ms-2 ms-lg-2">Period</label>
+                                    </div>
+                                    <div class="d-flex">
+                                        <select id="periodSelectexport" class="input rounded h-25px">
+                                            <option value="monthly">Monthly</option>
+                                            <option value="weekly">Weekly</option>
+                                            <option value="quarterly">Quarterly</option>
+                                            <option value="daily">Daily</option>
+                                            <option value="yearly">Yearly</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-2 col-sm-6 mt-4  ">
+                                    <div>
+                                        <label class="fhrLabel fs-7 my-0 ms-2">Month</label>
+                                    </div>
+                                    <div class="d-flex">
+                                        <div id="selectContainer6" class="input-container content"
+                                            style="display: none; width: 100%">
+                                            <select id="yearSelect1" class="input rounded h-25px" disabled>
+                                                <option>Select</option>
+                                            </select>
+                                        </div>
+                                        <div id="selectContainer5" class="input-container content" style="width: 100%">
+                                            <select name="month[]" id="monthSelect"
+                                                class="input rounded h-25px ms-2 multiselect" multiple>
+                                                <option value="1">Jan</option>
+                                                <option value="2">Feb</option>
+                                                <option value="3">Mar</option>
+                                                <option value="4">Apr</option>
+                                                <option value="5">May</option>
+                                                <option value="6">Jun</option>
+                                                <option value="7">Jul</option>
+                                                <option value="8">Aug</option>
+                                                <option value="9">Sep</option>
+                                                <option value="10">Oct</option>
+                                                <option value="11">Nov</option>
+                                                <option value="12">Dec</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-2 col-sm-6 mt-4  ">
+                                    <div>
+                                        <label class="fhrLabel fs-7 my-0 ms-9">Year</label>
+                                    </div>
+                                    <?php
+                                    $currentYear = date('Y');
+                                    ?>
+                                    <div class="d-flex">
+                                        <input class="form-check-input w-17px h-15px mt-1 radio-filter1 me-2"
+                                            type="radio" name="filterOption" id="exportradio1" value="YearMonth">
+
+
+                                        <select name="year" id="yearSelect" class="input rounded multiselect h-25px"
+                                            multiple>
+                                            @for ($year = $currentYear; $year >= $currentYear - 3; $year--)
+                                                <option value="{{ $year }}">{{ $year }}</option>
+                                            @endfor
+                                        </select>
+
+                                    </div>
+                                </div>
+                                <div class="col-lg-2 mt-4  ">
+                                    <label class="ms-2 mb-0">Status</label>
+                                    <select class="input rounded h-25px" id="status" name="status">
+                                        <option value="approved">Approved</option>
+                                        <option value="approved-pending">Approved & Pending</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer p-3">
+                            <div class="col-sm-12 mt-1 ">
+                                <div class="d-flex justify-content-end">
+                                    <button type="button" id="reset"
+                                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
+                                        fdprocessedid="nkv37y">
+                                        Reset
+                                        <i class="fa-refresh  fa-solid"></i> </button>
+                                    <button type="submit"
+                                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px ms-0"
+                                        fdprocessedid="unnfva">
+                                        Search <i class="fa-search  fa-solid"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="card-footer p-3">
-                        <div class="col-sm-12 mt-1 ">
-                            <div class="d-flex justify-content-end">
-                                <button type="button" id="reset"
-                                    class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
-                                    fdprocessedid="nkv37y">
-                                    Reset
-                                    <i class="fa-refresh  fa-solid"></i> </button>
-                                <button type="submit"
-                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-95px ms-0"
-                                    fdprocessedid="unnfva">
-                                    Search <i class="fa-search  fa-solid"></i>
-                                </button>
+                </form>
+                <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
+                    @can('Leave Detailed Report')
+                        <li class="nav-item-inner" role="presentation">
+                            <a role="tab" aria-selected="true" href="#LeaveDetail" data-bs-toggle="tab"
+                                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
+                                tabindex="-1"> Leave Detailed Report
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                    @endcan
+                    @can('Leave Summary Report')
+                        <li class="nav-item-inner ms-3" role="presentation">
+                            <a role="tab" aria-selected="false" href="#LeaveSummary" data-bs-toggle="tab"
+                                id="airline_info"
+                                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">Leave
+                                Summary Report
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                    @endcan
+
+                </ul>
+                <div class="tab-content">
+                    @can('Leave Detailed Report')
+                        <div class="tab-pane report-tab-pane fade show active" id="LeaveDetail">
+                            <div class="nav nav-tabs nav-line-tabs ps-5" role="tablist" id="monthButtonsContainer">
+                            </div>
+                            <div class="tab-contant">
+                                <div class="tab-pane fade show active" id="january">
+                                    <div class="row mt-2">
+                                        <div class="col mt-1 ">
+                                            <div class="d-flex justify-content-end exportBtns pe-5">
+                                                <button type="button" class="btn btn-primary btn-sm w-95px"
+                                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                    <i class="ki-duotone ki-exit-up fs-2">
+                                                        <span class="path1"></span>
+                                                        <span class="path2"></span>
+                                                    </i>
+                                                    Export
+                                                </button>
+                                                <div id="kt_datatable_export_menu"
+                                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                                    data-kt-menu="true">
+                                                    <div class="menu-item px-3">
+                                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy
+                                                            to
+                                                            clipboard</a>
+                                                    </div>
+                                                    <div class="menu-item px-3">
+                                                        <a href="#" class="menu-link px-3"
+                                                            data-kt-export="excel">Export as
+                                                            Excel</a>
+                                                    </div>
+                                                    <div class="menu-item px-3">
+                                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export
+                                                            as
+                                                            CSV</a>
+                                                    </div>
+                                                    <div class="menu-item px-3">
+                                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export
+                                                            as
+                                                            PDF</a>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="data-table table-responsive" id="tableContainer">
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="Febraury" role="tabpanel">
+                                </div>
+                                <div class="tab-pane fade" id="March" role="tabpanel">
+                                </div>
+                                <div class="tab-pane fade" id="April" role="tabpanel">
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </form>
-            <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist">
-                <li class="nav-item-inner" role="presentation">
-                    <a role="tab" aria-selected="true" href="#LeaveDetail" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
-                        tabindex="-1"> Leave Detailed Report
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-3" role="presentation">
-                    <a role="tab" aria-selected="false" href="#LeaveSummary" data-bs-toggle="tab"
-                        id="airline_info"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">Leave
-                        Summary Report
-                        <span class="underline"></span>
-                    </a>
-                </li>
-            </ul>
-            <div class="tab-content">
-                <div class="tab-pane report-tab-pane fade show active" id="LeaveDetail">
-                    <div class="nav nav-tabs nav-line-tabs ps-5" role="tablist" id="monthButtonsContainer">
-                    </div>
-                    <div class="tab-contant">
-                        <div class="tab-pane fade show active" id="january">
+                    @endcan
+
+                    @can('Leave Summary Report')
+                        <div class="tab-pane report-tab-pane fade" id="LeaveSummary" role="tabpanel">
+                            <div class="nav nav-tabs nav-line-tabs ps-5" role="tablist" id="LeaveSummaryButtonsContainer">
+                            </div>
                             <div class="row mt-2">
                                 <div class="col mt-1 ">
                                     <div class="d-flex justify-content-end exportBtns pe-5">
@@ -259,8 +329,7 @@
                                                     clipboard</a>
                                             </div>
                                             <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3"
-                                                    data-kt-export="excel">Export as
+                                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
                                                     Excel</a>
                                             </div>
                                             <div class="menu-item px-3">
@@ -278,67 +347,21 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="data-table table-responsive" id="tableContainer">
-                            </div>
-                        </div>
-                        <div class="tab-pane fade" id="Febraury" role="tabpanel">
-                        </div>
-                        <div class="tab-pane fade" id="March" role="tabpanel">
-                        </div>
-                        <div class="tab-pane fade" id="April" role="tabpanel">
-                        </div>
-                    </div>
-                </div>
-                <div class="tab-pane report-tab-pane fade" id="LeaveSummary" role="tabpanel">
-                    <div class="nav nav-tabs nav-line-tabs ps-5" role="tablist" id="LeaveSummaryButtonsContainer">
-                    </div>
-                    <div class="row mt-2">
-                        <div class="col mt-1 ">
-                            <div class="d-flex justify-content-end exportBtns pe-5">
-                                <button type="button" class="btn btn-primary btn-sm w-95px"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-exit-up fs-2">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
-                                    Export
-                                </button>
-                                <div id="kt_datatable_export_menu"
-                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                    data-kt-menu="true">
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy
-                                            to
-                                            clipboard</a>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                            Excel</a>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export
-                                            as
-                                            CSV</a>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export
-                                            as
-                                            PDF</a>
-                                    </div>
-                                </div>
+                            <div class="table-responsive" id="LeaveSummaryTableContainer">
 
                             </div>
                         </div>
-                    </div>
-                    <div class="table-responsive" id="LeaveSummaryTableContainer">
+                    @endcan
 
-                    </div>
                 </div>
             </div>
-        </div>
-        <div class="tab-pane fade" id="dashboardView" role="tabpanel">
+        @endcan
 
-        </div>
+        @can('Leave Dashboard')
+            <div class="tab-pane fade" id="dashboardView" role="tabpanel">
+            </div>
+        @endcan
+
     </div>
 
 

@@ -4,8 +4,9 @@
             <div class="d-flex">
                 <label class="text-nowrap">Flight No.</label>
                 <div class="input-group ms-1">
-                    <select type="text" name="text" autocomplete="off" class="input rounded border border-dark border-opacity-50 h-25px"
-                        data-control="select2" id="flight_no">
+                    <select type="text" name="text" autocomplete="off"
+                        class="input rounded border border-dark border-opacity-50 h-25px" data-control="select2"
+                        id="flight_no">
                         <option value="" disabled selected>Select flight no</option>
                         @foreach ($flightNbr as $flight)
                             <option value="{{ $flight->id }}">
@@ -34,7 +35,8 @@
         <div class="col-12 mt-4">
 
             <div class="input-group">
-                <input type="text" name="text" autocomplete="off" class="input rounded border border-dark border-opacity-50 w-100 mb-1 h-25px" id="pax_name">
+                <input type="text" name="text" autocomplete="off"
+                    class="input rounded border border-dark border-opacity-50 w-100 mb-1 h-25px" id="pax_name">
                 <label class="user-label ">PAX NAME</label>
             </div>
 
@@ -45,7 +47,8 @@
             <div class="row">
                 <div class="col">
                     <div class="input-group">
-                        <select type="text" name="text" autocomplete="off" class="input rounded border border-dark border-opacity-50 w-100 h-25px"
+                        <select type="text" name="text" autocomplete="off"
+                            class="input rounded border border-dark border-opacity-50 w-100 h-25px"
                             data-control="select2" id="currency">
                             <option value="" disabled selected>Select currency</option>
                             <option value="EURO">EUR</option>
@@ -56,7 +59,8 @@
                 </div>
                 <div class="col">
                     <div class="input-group">
-                        <input type="text" name="text" autocomplete="off" class="input rounded border border-dark border-opacity-50  mb-1 w-100 h-25px"
+                        <input type="text" name="text" autocomplete="off"
+                            class="input rounded border border-dark border-opacity-50  mb-1 w-100 h-25px"
                             id="amount">
                         <label class="user-label ">AMOUNT</label>
                     </div>
@@ -68,16 +72,17 @@
                 <div class="col-lg-4 col-sm-6 mt-4">
 
                     <div class="input-group">
-                        <input type="text" name="text" autocomplete="off" class="input rounded border border-dark border-opacity-50  mb-1 h-25px"
-                            id="pnr">
+                        <input type="text" name="text" autocomplete="off"
+                            class="input rounded border border-dark border-opacity-50  mb-1 h-25px" id="pnr">
                         <label class="user-label ">PNR</label>
                     </div>
 
                 </div>
                 <div class="col-lg-4 col-sm-6 mt-4">
                     <div class="input-group">
-                        <select type="text" name="text" autocomplete="off" class="input rounded border border-dark border-opacity-50 h-25px"
-                            data-control="select2" id="fop">
+                        <select type="text" name="text" autocomplete="off"
+                            class="input rounded border border-dark border-opacity-50 h-25px" data-control="select2"
+                            id="fop">
                             <option value="" disabled selected>Select FOP</option>
                             <option value="Cash">Cash</option>
                             <option value="Credit Card">Credit Card</option>
@@ -88,8 +93,9 @@
                 </div>
                 <div class="col-lg-4 col-sm-6 mt-4">
                     <div class="input-group">
-                        <select type="text" name="text" autocomplete="off" class="input rounded border border-dark border-opacity-50 h-25px"
-                            data-control="select2" id="service_type">
+                        <select type="text" name="text" autocomplete="off"
+                            class="input rounded border border-dark border-opacity-50 h-25px" data-control="select2"
+                            id="service_type">
                             <option disabled selected>Select Service Type</option>
                             <option value="TKT/EMD - NEW">TKT/EMD - NEW</option>
                             <option value="TKT/EMD - REISSUE">TKT/EMD - REISSUE</option>
@@ -106,10 +112,13 @@
     </div>
 
     <div class="d-flex flex-stack">
-        <div class="d-flex mt-4">
-            <button class="submitButton submitButton-green saveChangesBtn w-100px" onclick="dsr_save()">Save
-                Changes</button>
-        </div>
+        @can('DSR Edit')
+            <div class="d-flex mt-4">
+                <button class="submitButton submitButton-green saveChangesBtn w-100px" onclick="dsr_save()">Save
+                    Changes</button>
+            </div>
+        @endcan
+
     </div>
 </div>
 

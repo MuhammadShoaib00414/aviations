@@ -840,7 +840,7 @@ class LeaveController extends Controller
                 }
 
                 $leave->save();
-// dd($leaveApproval);
+               // dd($leaveApproval);
                     $employees = collect([
                     HRMEmployee::where('user_id', $leaveApproval->leave_approved_by)->first(),
                     // HRMEmployee::where('designation_id', $final_approver->id)->first(),

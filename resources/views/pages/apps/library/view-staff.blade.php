@@ -49,6 +49,9 @@
             background: #f8f9fa;
             border-top: 1px solid #dee2e6;
         }
+            #kt_table_read_and_sign_library_staff tbody tr{
+            height: 35px;
+        }
     </style>
     @section('title', 'View Staff')
     <div class=" d-flex align-items-start">
@@ -75,7 +78,7 @@
 
             <a href="javascript:void(0)" data-name="{{ $library->name }}" data-url="{{ $library->document }}"
                 class="document-view-btn blueBtn text-center rounded-start w-100px pt-1">View</a>
-            <button class="downloadBtns downloadBtn greenBtn rounded-end w-100px"
+            <button class="downloadBtns downloadBtn rounded-end w-100px"
                 data-document="{{ asset('storage/attachment/' . $library->document) }}"><svg
                     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                     stroke="currentColor" class="h-20px">
@@ -152,7 +155,7 @@
                         name: 'staff',
                         class: 'text-nowrap',
                         render: function(data, type, row) {
-                            return '<a href="' + data.staff_url + '">' + data.name + '</a>';
+                            return '<a href="' + data.staff_url + '" target="_blank">' + data.name + '</a>';
                         }
                     },
                     {

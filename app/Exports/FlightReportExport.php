@@ -125,7 +125,7 @@ class FlightReportExport implements FromView, WithStyles, WithTitle ,WithEvents
         //         $drawing->setWorksheet($sheet);
         //     }
         // }       
-         $blueRectanglePath = public_path('images/Rectangle.png'); // Path to the blue rectangle image
+         $blueRectanglePath = public_path('storage/uploads/fhr-images/Rectangle.png'); // Path to the blue rectangle image
         if (file_exists($blueRectanglePath)) {
             $drawing = new Drawing();
             $drawing->setName('Blue Rectangle');
@@ -140,7 +140,7 @@ class FlightReportExport implements FromView, WithStyles, WithTitle ,WithEvents
             $drawing->setWorksheet($sheet);
         }
         
-        $blueRectanglePath1 = public_path('images/Rectangle.png'); // Path to the blue rectangle image
+        $blueRectanglePath1 = public_path('storage/uploads/fhr-images/Rectangle.png'); // Path to the blue rectangle image
         if (file_exists($blueRectanglePath)) {
             $drawing = new Drawing();
             $drawing->setName('Blue Rectangle');
@@ -154,7 +154,7 @@ class FlightReportExport implements FromView, WithStyles, WithTitle ,WithEvents
             $drawing->setWorksheet($sheet);
         }
 
-        $blueRectanglePath2 = public_path('images/Rectangle.png'); // Path to the blue rectangle image
+        $blueRectanglePath2 = public_path('storage/uploads/fhr-images/Rectangle.png'); // Path to the blue rectangle image
         if (file_exists($blueRectanglePath2)) {
             $drawing = new Drawing();
             $drawing->setName('Blue Rectangle');
@@ -168,7 +168,7 @@ class FlightReportExport implements FromView, WithStyles, WithTitle ,WithEvents
             $drawing->setWorksheet($sheet);
         }
 
-        $blueRectanglePath3 = public_path('images/Rectangle.png'); // Path to the blue rectangle image
+        $blueRectanglePath3 = public_path('storage/uploads/fhr-images/Rectangle.png'); // Path to the blue rectangle image
         if (file_exists($blueRectanglePath3)) {
             $drawing = new Drawing();
             $drawing->setName('Blue Rectangle');
@@ -182,13 +182,13 @@ class FlightReportExport implements FromView, WithStyles, WithTitle ,WithEvents
             $drawing->setWorksheet($sheet);
         }
         if(isset($this->data['eic']) ||isset($this->data['transit']) ){
-            $secondblueRectanglePath1 = public_path('images/blue_rectangle_full.png');
+            $secondblueRectanglePath1 = public_path('storage/uploads/fhr-images/blue_rectangle_full.png');
         }else{
-            $secondblueRectanglePath1 = public_path('images/Rectangle.png');
-            $secondblueRectanglePath2 = public_path('images/Rectangle.png');
-            $secondblueRectanglePath3 = public_path('images/Rectangle.png');
-            $secondblueRectanglePath4 = public_path('images/Rectangle.png');
-            $secondblueRectanglePath5 = public_path('images/BigRectangle.png');
+            $secondblueRectanglePath1 = public_path('storage/uploads/fhr-images/Rectangle.png');
+            $secondblueRectanglePath2 = public_path('storage/uploads/fhr-images/Rectangle.png');
+            $secondblueRectanglePath3 = public_path('storage/uploads/fhr-images/Rectangle.png');
+            $secondblueRectanglePath4 = public_path('storage/uploads/fhr-images/Rectangle.png');
+            $secondblueRectanglePath5 = public_path('storage/uploads/fhr-images/BigRectangle.png');
         }
         if (file_exists($secondblueRectanglePath1)) {
             $drawing = new Drawing();

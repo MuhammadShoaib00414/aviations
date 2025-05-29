@@ -23,11 +23,10 @@
         justify-content: center;
         align-items: center;
     }
-
     .plane-animation {
         width: 100px;
         height: 100px;
-        background-image: url('/images/plane-icon.png');
+        background-image: url('/uploads/service-loader/plane-icon.png');
         background-size: contain;
         background-repeat: no-repeat;
         animation: fly-plane 1s linear infinite;
@@ -40,20 +39,20 @@
         }
 
         25% {
-            transform: rotate(-90deg);
+            transform: rotate(90deg);
             /* Negative values for anti-clockwise */
         }
 
         50% {
-            transform: rotate(-180deg);
+            transform: rotate(180deg);
         }
 
         75% {
-            transform: rotate(-270deg);
+            transform: rotate(270deg);
         }
 
         100% {
-            transform: rotate(-360deg);
+            transform: rotate(360deg);
             /* Full anti-clockwise rotation */
         }
     }
@@ -88,12 +87,15 @@
 </div>
 <div class="card p-5">
     <div class="d-flex justify-content-end">
-        <div class="form-check form-switch d-flex align-items-center w-225px">
-            <label class="form-check-label fw-medium w-100 mb-0" for="ahaSwitch">
-                Edit Airline Services
-            </label>
-            <input class="form-check-input" type="checkbox" id="toggleEditBtn">
-        </div>
+        @can('Staff Profile Service Create')
+            <div class="form-check form-switch d-flex align-items-center w-225px">
+                <label class="form-check-label w-150px fw-mediu mb-0" for="ahaSwitch">
+                    Edit Airline Services
+                </label>
+                <input class="form-check-input ms-1 w-40px" type="checkbox" id="toggleEditBtn">
+            </div>
+        @endcan
+
     </div>
     <div class="row mt-1 justify-content-between">
         <div class="col mt-1 ">

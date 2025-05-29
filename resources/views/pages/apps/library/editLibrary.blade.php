@@ -1,8 +1,6 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-
     @section('title')
-        Edit Library
+        Edit Document
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -30,13 +28,13 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
-                <li><a href="#" class="w-175px"> Edit Library</a></li>
+                <li><a href="#" class="w-175px"> Edit Document</a></li>
             </ul>
         </div>
     </div>
     <div class="container-fluid">
         <div class="row">
-            <div class="col-lg-8 col-sm-6 d-flex mt-4">
+            <div class="col-lg-8 col-sm-6 d-flex mt-6">
                 <label class="w-125px">Location</label>
                 @php
                     $selected_locations = $library->libraryLocations->pluck('location_id')->toArray();
@@ -49,7 +47,7 @@
                         @endforeach
                     </select> --}}
                     <select class="input rounded w-100" id="locations" name="locations[]" data-close-on-select="false"
-                        data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
+                        data-placeholder="Select" data-allow-clear="true" multiple="multiple">
                         <option value="select-all">Select All</option>
                         @foreach ($locations as $codes)
                             <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
@@ -68,7 +66,7 @@
             </div>
         </div>
 
-        <div class="col-lg-8 col-sm-6 d-flex mt-4" id="nameDiv">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6" id="nameDiv">
             <label class="w-175px">Name</label>
             <div class="input-group">
                 <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -76,7 +74,7 @@
             </div>
         </div>
 
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-175px">Abbr</label>
             <div class="input-group">
                 <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -84,19 +82,12 @@
             </div>
 
         </div>
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-450px">Folder</label>
             <div class="input-group me-6">
                 <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id"
                     name="folder_id">
                     <option value="" selected>Select Folder</option>
-                    {{--                        @foreach ($folders as $folder) --}}
-                    {{--                            <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $folder->id }}">{{ $folder->name }}</option> --}}
-                    {{--                            @foreach ($folder->children as $child) --}}
-                    {{--                                <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $child->id }}">-- {{ $child->name }}</option> --}}
-                    {{--                            @endforeach --}}
-                    {{--                        @endforeach --}}
-
                     @foreach ($folders as $folder)
                         @if ($folder->parent_id === null)
                             <option {{ $library->folder_id == $folder->id ? 'selected' : '' }}
@@ -121,7 +112,7 @@
             </div>
         </div>
 
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-175px">Type</label>
             <div class="input-group">
                 <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -130,7 +121,7 @@
 
         </div>
 
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-175px">Issue Date</label>
             <div class="input-group">
                 <input type="text" name="text" autocomplete="off" class="input rounded w-200px datepicker"
@@ -139,7 +130,7 @@
 
         </div>
 
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-175px">Effective Date</label>
             <div class="input-group">
                 <input type="text" name="text" autocomplete="off" class="input rounded w-200px datepicker"
@@ -147,7 +138,7 @@
             </div>
 
         </div>
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-125px">Read & Sign</label>
             <div class="input-group ms-6 w-25px">
                 <input type="checkbox" id="toggleInputButton" name="text" value="1" autocomplete="off"
@@ -155,7 +146,7 @@
             </div>
 
         </div>
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-175px">Edition No</label>
             <div class="input-group ">
                 <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
@@ -164,7 +155,7 @@
 
         </div>
 
-        <div class="col-lg-8 col-sm-6 d-flex mt-4">
+        <div class="col-lg-8 col-sm-6 d-flex mt-6">
             <label class=" w-175px">Details / Notes</label>
             <div class="input-group">
                 <textarea name="text" autocomplete="off" class="input rounded w-200px" id="details">{{ $library->details ?? '' }}</textarea>
@@ -190,17 +181,21 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Assign Document
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
-                    <div class="modal-body py-3">
+                    <div class="modal-body pt-2 pb-0">
                         <form id="assignForm">
                             <div class="row">
                                 <div class="col-12 d-flex mt-3">
                                     <label class="w-150px" for="departmentSelect">Department</label>
-                                    <select class="input rounded" id="departmentSelect">
+                                    <select class="input rounded h-25px" id="departmentSelect"
+                                        name="departmentSelect[]" data-close-on-select="false"
+                                        data-placeholder="Select Departments" data-allow-clear="true"
+                                        multiple="multiple">
                                         <option value="">Select Department</option>
                                         @foreach ($departments as $department)
                                             <option value="{{ $department->id }}"
@@ -211,7 +206,7 @@
                                     </select>
                                 </div>
 
-                                <div class="col-12 d-flex mt-3">
+                                <div class="col-12 d-flex mt-7">
                                     <label class="w-150px" for="positionSelect">Position</label>
                                     <select class="input rounded" id="positionSelect" multiple="multiple">
                                         <option value="">Select Position</option>
@@ -224,7 +219,7 @@
                                     </select>
                                 </div>
 
-                                <div class="col-12 d-flex mt-3">
+                                <div class="col-12 d-flex mt-7">
                                     <label class="w-150px" for="employeeSelect">Employee</label>
                                     <select class="input rounded" id="employeeSelect" multiple="multiple">
                                         <option value="">Select Employee</option>
@@ -236,17 +231,15 @@
                                         @endforeach
                                     </select>
                                 </div>
+                                <div class="col-12 d-flex mt-7 mb-5">
+                                    <label class="w-150px" for="timeLimit">Sign By</label>
+
+                                    <input class="input rounded target-time-limit" id="timeLimit"
+                                        value="{{ $library->readAndSign->first()->time_limit ?? '' }}">
+                                </div>
                             </div>
-
-                            <div class="col-12 d-flex mt-3">
-                                <label class="w-150px" for="timeLimit">Time Limit:</label>
-
-                                <input class="input rounded target-time-limit" id="timeLimit"
-                                    value="{{ $library->readAndSign->first()->time_limit ?? '' }}">
-                            </div>
-
-                            <div class="modal-footer p-0">
-                                <button type="submit" class="submitButton">Assign</button>
+                            <div class="modal-footer px-0 py-4">
+                                <button type="submit" class="submitButton me-0">Assign</button>
                             </div>
                         </form>
                     </div>
@@ -267,67 +260,95 @@
 
             $(document).ready(function() {
                 $('#departmentSelect').select2({
-                    placeholder: "Select Folder",
-                });
-                $('#folder_id').select2({
-                    placeholder: "Select Folder",
+                    placeholder: "Select Deparment",
                 });
 
-                var selectAllCheckbox = document.getElementById('selectAll');
-                var locationCheckboxes = document.querySelectorAll('.dropdown-item:not(#selectAll)');
-                var locationInput = document.getElementById('location');
-                var folderSelect = document.getElementById('folder_id');
+            $('#departmentSelect').on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                const allSelected = selectedOptions === allOptions.length;
+                console.log(selectedOptions);
 
-                // Function to update the input field with selected locations
-                function updateLocationInput() {
-                    var selectedLocations = [];
-                    locationCheckboxes.forEach(function(checkbox) {
-                        if (checkbox.checked) {
-                            var label = checkbox.nextElementSibling.textContent;
-                            selectedLocations.push(label);
-                        }
-                    });
-                    locationInput.value = selectedLocations.join(', ');
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
                 }
 
-                // Function to set the selected folder in the dropdown
-                function updateFolderSelect() {
-                    // Set the folder dropdown to the selected folder
-                    var selectedFolderId = "{{ $library->folder_id ?? '' }}";
-                    if (selectedFolderId) {
-                        folderSelect.value = selectedFolderId;
-                    }
+                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                if (anyOptionUnselected) {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
                 }
 
-                // Initialize the input field with selected locations
-                updateLocationInput();
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                    );
+                } else {
+                    $select.next('span.select2').find('ul').html('');
+                }
+            });
+            $('#folder_id').select2({
+                placeholder: "Select Folder",
+            });
 
-                // Initialize the folder select with the selected folder
-                updateFolderSelect();
+            var selectAllCheckbox = document.getElementById('selectAll');
+            var locationCheckboxes = document.querySelectorAll('.dropdown-item:not(#selectAll)');
+            var locationInput = document.getElementById('location');
+            var folderSelect = document.getElementById('folder_id');
 
-                selectAllCheckbox.addEventListener('change', function() {
-                    locationCheckboxes.forEach(function(checkbox) {
-                        checkbox.checked = selectAllCheckbox.checked;
-                    });
-                    updateLocationInput(); // Update the input field when "Select All" is toggled
-                });
-
+            // Function to update the input field with selected locations
+            function updateLocationInput() {
+                var selectedLocations = [];
                 locationCheckboxes.forEach(function(checkbox) {
-                    checkbox.addEventListener('change', function() {
-                        if (!this.checked) {
-                            selectAllCheckbox.checked = false;
-                        } else {
-                            var allChecked = true;
-                            locationCheckboxes.forEach(function(locationCheckbox) {
-                                if (!locationCheckbox.checked) {
-                                    allChecked = false;
-                                }
-                            });
-                            selectAllCheckbox.checked = allChecked;
-                        }
-                        updateLocationInput(); // Update the input field when any checkbox is toggled
-                    });
+                    if (checkbox.checked) {
+                        var label = checkbox.nextElementSibling.textContent;
+                        selectedLocations.push(label);
+                    }
                 });
+                locationInput.value = selectedLocations.join(', ');
+            }
+
+            // Function to set the selected folder in the dropdown
+            function updateFolderSelect() {
+                // Set the folder dropdown to the selected folder
+                var selectedFolderId = "{{ $library->folder_id ?? '' }}";
+                if (selectedFolderId) {
+                    folderSelect.value = selectedFolderId;
+                }
+            }
+
+            // Initialize the input field with selected locations
+            updateLocationInput();
+
+            // Initialize the folder select with the selected folder
+            updateFolderSelect();
+
+            selectAllCheckbox.addEventListener('change', function() {
+                locationCheckboxes.forEach(function(checkbox) {
+                    checkbox.checked = selectAllCheckbox.checked;
+                });
+                updateLocationInput(); // Update the input field when "Select All" is toggled
+            });
+
+            locationCheckboxes.forEach(function(checkbox) {
+            checkbox.addEventListener('change', function() {
+                if (!this.checked) {
+                    selectAllCheckbox.checked = false;
+                } else {
+                    var allChecked = true;
+                    locationCheckboxes.forEach(function(locationCheckbox) {
+                        if (!locationCheckbox.checked) {
+                            allChecked = false;
+                        }
+                    });
+                    selectAllCheckbox.checked = allChecked;
+                }
+                updateLocationInput(); // Update the input field when any checkbox is toggled
+            });
+            });
             });
 
             $('#toggleInputButton').change(function() {

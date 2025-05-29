@@ -83,12 +83,15 @@
                 </div>
 
                 <div class="col-lg-7 col-sm-6 pe-0 d-flex justify-content-end align-items-center">
-                    <div class="mt-3">
-                        <label class="form-check-label fw-medium" for="approvedStaffSwitch"
-                            style="color: var(--bs-body-color)">Edit </label>
-                        <input class="form-check-input" style="margin-bottom: 7px;" type="checkbox" role="switch"
-                            id="approvedStaffSwitch">
-                    </div>
+                    @can('Airline Detail Approved Staff Edit')
+                        <div class="mt-3">
+                            <label class="form-check-label fw-medium" for="approvedStaffSwitch"
+                                style="color: var(--bs-body-color)">Edit </label>
+                            <input class="form-check-input" style="margin-bottom: 7px;" type="checkbox" role="switch"
+                                id="approvedStaffSwitch">
+                        </div>
+                    @endcan
+
 
                     <button type="button" id="submitSelection"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0 w-95px d-none">Save

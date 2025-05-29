@@ -27,10 +27,20 @@ class SafetyController extends Controller
                 ->addIndexColumn()
                 ->addColumn('action', function ($row) {
                     $id = $row->id;
-                    return '<div class="btn-group btn-group-sm" role="group">
-                            <button data-id="' . $id . '" class="editBtn rounded-start w-45px">Edit</button>
-                            <button data-id="' . $id . '" class="deleteBtn rounded-end w-45px">Delete</button>
-                        </div>';
+                    $button = '<div class="btn-group btn-group-sm" role="group">';
+
+                    if (auth()->user()->can('Safety & Security Edit')) {
+
+                        $button .= '<button data-id="' . $id . '" class="editBtn rounded-start w-45px">Edit</button>';
+                    }
+
+                    if (auth()->user()->can('Safety & Security Edit')) {
+
+                        $button .= '<button data-id="' . $id . '" class="deleteBtn rounded-end w-45px">Delete</button>';
+                    }
+
+                    $button .= '</div>';
+                    return $button;
                 })->rawColumns(['action'])->make(true);
         }
     }
@@ -114,7 +124,6 @@ class SafetyController extends Controller
             "status" => true,
             "flasher" => Flasher::render(),
         ]);
-
     }
 
 
@@ -140,7 +149,5 @@ class SafetyController extends Controller
             "status" => true,
             "flasher" => Flasher::render(),
         ]);
-
-
     }
 }

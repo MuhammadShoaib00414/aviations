@@ -403,10 +403,19 @@ class AttendaceController extends Controller
                         </button>';
             })
             ->addColumn('action', function ($row) {
-                return '<div class="btn-group btn-group-sm" role="group">
-                        <button class="editBtn editAttendanceBtn rounded-start w-45px" data-id="' . $row->id . '">Edit</button>
-                        <button class="deleteBtn delAttendanceBtn rounded-end w-45px" data-id="' . $row->id . '">Delete</button>
-                    </div>';
+
+                $button = '<div class="btn-group btn-group-sm" role="group">';
+
+                if (auth()->user()->can('General Info Attendance Edit')) {
+                    $button .= '<button class="editBtn editAttendanceBtn rounded-start w-45px" data-id="' . $row->id . '">Edit</button>';
+                }
+                if (auth()->user()->can('General Info Attendance Delete')) {
+
+                    $button .= '<button class="deleteBtn delAttendanceBtn rounded-end w-45px" data-id="' . $row->id . '">Delete</button>';
+                }
+
+                $button .= '</div>';
+                return $button;
             })
             ->rawColumns(['attendance_info', 'action']);
 
@@ -484,9 +493,9 @@ class AttendaceController extends Controller
     {
 
         $query = StaffAttendance::with([
-                'employee:id,name',
-                'station:id,iata_code'
-            ])
+            'employee:id,name',
+            'station:id,iata_code'
+        ])
             ->orderBy('date', 'asc')
             ->orderBy('employee_id', 'asc');
 

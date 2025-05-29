@@ -10,11 +10,14 @@
             <div class="row mt-2">
 
                 <div class="add-button  col-11  col-lg-3 mt-1 text-md-start">
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                        data-bs-target="#addNewLeaveType">
-                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                        Create Leave Type
-                    </button>
+                    @can('Leave Type Create')
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                            data-bs-target="#addNewLeaveType">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Create Leave Type
+                        </button>
+                    @endcan
+
                 </div>
                 <div class="col mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
@@ -72,16 +75,22 @@
                                 <td class="Action text-center">
                                     <span>
                                         <div class="btn-group btn-group-sx">
-                                            <button type="button" class="editBtn rounded-start w-45px"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#editLeaveType{{ $leavetype->id }}">Edit</button>
-                                            <form action="{{ route('hr.leave-type-delete', $leavetype->id) }}"
-                                                method="POST" class="d-inline"
-                                                onsubmit="return confirm('Are you sure you want to delete leave type: {{ $leavetype->title }}?');">
-                                                @csrf
-                                                @method('GET')
-                                                <button type="submit" class="deleteBtn rounded-end">Delete</button>
-                                            </form>
+                                            @can('Leave Type Edit')
+                                                <button type="button" class="editBtn rounded-start w-45px"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#editLeaveType{{ $leavetype->id }}">Edit</button>
+                                            @endcan
+
+                                            @can('Leave Type Delete')
+                                                <form action="{{ route('hr.leave-type-delete', $leavetype->id) }}"
+                                                    method="POST" class="d-inline"
+                                                    onsubmit="return confirm('Are you sure you want to delete leave type: {{ $leavetype->title }}?');">
+                                                    @csrf
+                                                    @method('GET')
+                                                    <button type="submit" class="deleteBtn rounded-end">Delete</button>
+                                                </form>
+                                            @endcan
+
                                         </div>
                                     </span>
                                 </td>

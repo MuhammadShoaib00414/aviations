@@ -130,238 +130,256 @@
 
     <div class="navigation mt-1 ">
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
-            <li class="nav-item-inner px-0" role="presentation">
-                <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
-                    data-bs-toggle="tab" href="#modulesList" aria-selected="true" role="tab" tabindex="-1">
-                    Module List</button>
-            </li>
-            <li class="nav-item-inner px-0" role="presentation">
-                <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0  "
-                    data-bs-toggle="tab" id="service_sla" href="#modulesMap" aria-selected="false" role="tab"
-                    tabindex="-1">
-                    Module Map</button>
-            </li>
+            @can('Module List')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <button
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active "
+                        data-bs-toggle="tab" href="#modulesList" aria-selected="true" role="tab" tabindex="-1">
+                        Module List</button>
+                </li>
+            @endcan
+
+            @can('Module Map')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <button
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0  "
+                        data-bs-toggle="tab" id="service_sla" href="#modulesMap" aria-selected="false" role="tab"
+                        tabindex="-1">
+                        Module Map</button>
+                </li>
+            @endcan
+
         </ul>
     </div>
 
     <div class="tab-content">
-        <div class="tab-pane fade show active tableStandard" id="modulesList" role="tabpanel"
-            aria-labelledby="flightsTab-tab">
-            <div class="row mt-2">
-                <div class="col">
-                    <div class="add-button mt-1 text-md-start">
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                            data-bs-target="#addNewModule">
-                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New Module
-                        </button>
+        @can('Module List')
+            <div class="tab-pane fade show active tableStandard" id="modulesList" role="tabpanel"
+                aria-labelledby="flightsTab-tab">
+                <div class="row mt-2">
+                    <div class="col">
+                        <div class="add-button mt-1 text-md-start">
+                            @can('Module List Create')
+                                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                                    data-bs-target="#addNewModule">
+                                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                    Add New Module
+                                </button>
+                            @endcan
+
+                        </div>
                     </div>
-                </div>
-                <div class="col-sm-6 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
-                                    Clipboard</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                    <div class="col-sm-6 mt-1 ">
+                        <div class="d-flex justify-content-end exportBtns">
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-exit-up fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Export
+                            </button>
+                            <div id="kt_datatable_export_menu"
+                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                data-kt-menu="true">
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
+                                        Clipboard</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+                <div class="data-table table-responsive  ">
+                    <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="masterModulesTable">
+                        <thead>
+                            <tr>
+                                <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Name</th>
+                                <th class="text-center align-middle text-nowrap px-5">Hidden</th>
+                                <th class="text-center align-middle text-nowrap px-5">Parent Module</th>
+                                <th class="text-center align-middle text-nowrap px-5">Permissions</th>
+                                <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
             </div>
-            <div class="data-table table-responsive  ">
-                <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="masterModulesTable">
-                    <thead>
-                        <tr>
-                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Hidden</th>
-                            <th class="text-center align-middle text-nowrap px-5">Parent Module</th>
-                            <th class="text-center align-middle text-nowrap px-5">Permissions</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
-                        </tr>
-                    </thead>
-                </table>
-            </div>
-        </div>
+        @endcan
+
         <!-- ------------services tab----------- -->
-        <div class="tab-pane fade tableStandard" id="modulesMap" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-3" id="newModuleBtn">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                Add New Module
-            </button>
-            <div class="row">
-                <div class="col-5">
-                    <ul class="tree-container" id="treeRoot"></ul>
-                </div>
-                <div class="col">
-                    <!-- Settings Icon (Fixed Button) -->
-                    <div id="settingsToggleBtn"
-                        class="position-fixed top-50 end-0 translate-middle-y bg-dark text-white p-2 rounded-start shadow"
-                        style="cursor:pointer; z-index: 1050;">
-                        <i class="fa fa-cog fa-lg"></i>
+        @can('Module Map')
+            <div class="tab-pane fade tableStandard" id="modulesMap" role="tabpanel" aria-labelledby="flightsTab-tab">
+                @can('Module Map Create')
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-3" id="newModuleBtn">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Module
+                    </button>
+                @endcan
+
+                <div class="row">
+                    <div class="col-5">
+                        <ul class="tree-container" id="treeRoot"></ul>
                     </div>
+                    <div class="col">
+                        <!-- Settings Icon (Fixed Button) -->
+                        <div id="settingsToggleBtn"
+                            class="position-fixed top-50 end-0 translate-middle-y bg-dark text-white p-2 rounded-start shadow"
+                            style="cursor:pointer; z-index: 1050;">
+                            <i class="fa fa-cog fa-lg"></i>
+                        </div>
 
-                    <!-- Right Sidebar -->
-                    <div id="settingsSidebar" class="position-fixed top-0 end-0 h-100 bg-light shadow-lg p-4"
-                        style="width: 300px; transform: translateX(100%); transition: transform 0.3s ease; z-index: 1049;">
-                        <!-- Sidebar Options Panel -->
-                        <button class="btn-close position-absolute top-0 end-0 m-3" id="closeSidebar"></button>
+                        <!-- Right Sidebar -->
+                        <div id="settingsSidebar" class="position-fixed top-0 end-0 h-100 bg-light shadow-lg p-4"
+                            style="width: 300px; transform: translateX(100%); transition: transform 0.3s ease; z-index: 1049;">
+                            <!-- Sidebar Options Panel -->
+                            <button class="btn-close position-absolute top-0 end-0 m-3" id="closeSidebar"></button>
 
-                        <div class="p-3">
-                            <div class="d-flex justify-content-between align-items-center mb-3">
-                                <h6 class="fw-bold mb-0">Sidebar Options</h6>
-                                <button class="btn btn-dark btn-sm rounded-pill px-3" id="restoreDefault">Restore
-                                    Default</button>
-                            </div>
-
-                            <div class="border p-3 rounded shadow-sm">
-                                <p class="text-primary text-center fw-semibold mb-2">Choose Background Color</p>
-
-                                <!-- Preset Color Circles -->
-                                <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
-                                    <!-- First Row -->
-                                    <span
-                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-primary"
-                                        data-color="#0d6efd"></span>
-                                    <span
-                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-secondary"
-                                        data-color="#6c757d"></span>
-                                    <span
-                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-success"
-                                        data-color="#198754"></span>
-                                    <span
-                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-warning"
-                                        data-color="#ffc107"></span>
-                                    <span
-                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-danger"
-                                        data-color="#dc3545"></span>
-                                    <span
-                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-light border"
-                                        data-color="#f8f9fa"></span>
-                                    <span
-                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-dark"
-                                        data-color="#212529"></span>
-                                    <span
-                                        class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-purple"
-                                        style="background-color: #6f42c1;" data-color="#6f42c1"></span>
-                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
-                                        style="background-color: #343a40;" data-color="#343a40"></span>
-                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
-                                        style="background-color: #495057;" data-color="#495057"></span>
-                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
-                                        style="background-color: #adb5bd;" data-color="#adb5bd"></span>
-                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
-                                        style="background-color: #f1c0e8;" data-color="#f1c0e8"></span>
-                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
-                                        style="background-color: #d1e7dd;" data-color="#d1e7dd"></span>
-                                    <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
-                                        style="background-color: #ffffff; border: 1px solid #ccc;"
-                                        data-color="#ffffff"></span>
+                            <div class="p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="fw-bold mb-0">Sidebar Options</h6>
+                                    <button class="btn btn-dark btn-sm rounded-pill px-3" id="restoreDefault">Restore
+                                        Default</button>
                                 </div>
 
-                                <!-- Custom Color Picker -->
-                                <div class="text-center mt-3">
-                                    <p class="text-primary text-center fw-semibold mb-2">Custom Selection</p>
-                                    <div class="d-flex justify-content-center mb-3">
-                                        <input type="color" id="customColor"
-                                            class="form-control form-control-color rounded-circle border h-30px w-30px"
-                                            value="#ffffff"
-                                            title="Choose custom color"style="border: 1px solid #ccc;box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);">
+                                <div class="border p-3 rounded shadow-sm">
+                                    <p class="text-primary text-center fw-semibold mb-2">Choose Background Color</p>
+
+                                    <!-- Preset Color Circles -->
+                                    <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
+                                        <!-- First Row -->
+                                        <span
+                                            class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-primary"
+                                            data-color="#0d6efd"></span>
+                                        <span
+                                            class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-secondary"
+                                            data-color="#6c757d"></span>
+                                        <span
+                                            class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-success"
+                                            data-color="#198754"></span>
+                                        <span
+                                            class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-warning"
+                                            data-color="#ffc107"></span>
+                                        <span
+                                            class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-danger"
+                                            data-color="#dc3545"></span>
+                                        <span
+                                            class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-light border"
+                                            data-color="#f8f9fa"></span>
+                                        <span
+                                            class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-dark"
+                                            data-color="#212529"></span>
+                                        <span
+                                            class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-purple"
+                                            style="background-color: #6f42c1;" data-color="#6f42c1"></span>
+                                        <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                            style="background-color: #343a40;" data-color="#343a40"></span>
+                                        <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                            style="background-color: #495057;" data-color="#495057"></span>
+                                        <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                            style="background-color: #adb5bd;" data-color="#adb5bd"></span>
+                                        <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                            style="background-color: #f1c0e8;" data-color="#f1c0e8"></span>
+                                        <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                            style="background-color: #d1e7dd;" data-color="#d1e7dd"></span>
+                                        <span class="color-dot h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                            style="background-color: #ffffff; border: 1px solid #ccc;"
+                                            data-color="#ffffff"></span>
+                                    </div>
+
+                                    <!-- Custom Color Picker -->
+                                    <div class="text-center mt-3">
+                                        <p class="text-primary text-center fw-semibold mb-2">Custom Selection</p>
+                                        <div class="d-flex justify-content-center mb-3">
+                                            <input type="color" id="customColor"
+                                                class="form-control form-control-color rounded-circle border h-30px w-30px"
+                                                value="#ffffff"
+                                                title="Choose custom color"style="border: 1px solid #ccc;box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);">
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div class="border p-3 rounded shadow-sm mt-3">
-                                <p class="text-primary text-center fw-semibold mb-2">Choose Text Color</p>
+                                <div class="border p-3 rounded shadow-sm mt-3">
+                                    <p class="text-primary text-center fw-semibold mb-2">Choose Text Color</p>
 
-                                <!-- Preset Color Circles -->
-                                <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
-                                    <!-- First Row -->
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-primary"
-                                        data-color="#0d6efd"></span>
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-secondary"
-                                        data-color="#6c757d"></span>
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-success"
-                                        data-color="#198754"></span>
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-warning"
-                                        data-color="#ffc107"></span>
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-danger"
-                                        data-color="#dc3545"></span>
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-light border"
-                                        data-color="#f8f9fa"></span>
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-dark"
-                                        data-color="#212529"></span>
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-purple"
-                                        style="background-color: #6f42c1;" data-color="#6f42c1"></span>
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
-                                        style="background-color: #343a40;" data-color="#343a40"></span>
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
-                                        style="background-color: #495057;" data-color="#495057"></span>
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
-                                        style="background-color: #adb5bd;" data-color="#adb5bd"></span>
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
-                                        style="background-color: #f1c0e8;" data-color="#f1c0e8"></span>
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
-                                        style="background-color: #d1e7dd;" data-color="#d1e7dd"></span>
-                                    <span
-                                        class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
-                                        style="background-color: #ffffff; border: 1px solid #ccc;"
-                                        data-color="#ffffff"></span>
-                                </div>
+                                    <!-- Preset Color Circles -->
+                                    <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
+                                        <!-- First Row -->
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-primary"
+                                            data-color="#0d6efd"></span>
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-secondary"
+                                            data-color="#6c757d"></span>
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-success"
+                                            data-color="#198754"></span>
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-warning"
+                                            data-color="#ffc107"></span>
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-danger"
+                                            data-color="#dc3545"></span>
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-light border"
+                                            data-color="#f8f9fa"></span>
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-dark"
+                                            data-color="#212529"></span>
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block bg-purple"
+                                            style="background-color: #6f42c1;" data-color="#6f42c1"></span>
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                            style="background-color: #343a40;" data-color="#343a40"></span>
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                            style="background-color: #495057;" data-color="#495057"></span>
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                            style="background-color: #adb5bd;" data-color="#adb5bd"></span>
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                            style="background-color: #f1c0e8;" data-color="#f1c0e8"></span>
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                            style="background-color: #d1e7dd;" data-color="#d1e7dd"></span>
+                                        <span
+                                            class="color-dot-text h-30px w-30px rounded-circle cursor-pointer d-inline-block"
+                                            style="background-color: #ffffff; border: 1px solid #ccc;"
+                                            data-color="#ffffff"></span>
+                                    </div>
 
-                                <!-- Custom Color Picker -->
-                                <div class="text-center mt-3">
-                                    <p class="text-primary text-center fw-semibold mb-2">Custom Selection</p>
-                                    <div class="d-flex justify-content-center mb-3">
-                                        <input type="color" id="customTextColor"
-                                            class="form-control form-control-color rounded-circle border h-30px w-30px"
-                                            value="#ffffff"
-                                            title="Choose custom color"style="border: 1px solid #ccc;box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);">
+                                    <!-- Custom Color Picker -->
+                                    <div class="text-center mt-3">
+                                        <p class="text-primary text-center fw-semibold mb-2">Custom Selection</p>
+                                        <div class="d-flex justify-content-center mb-3">
+                                            <input type="color" id="customTextColor"
+                                                class="form-control form-control-color rounded-circle border h-30px w-30px"
+                                                value="#ffffff"
+                                                title="Choose custom color"style="border: 1px solid #ccc;box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);">
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+
+
+
                     </div>
-
-
-
                 </div>
             </div>
-        </div>
+        @endcan
+
     </div>
     <div class="modal fade" id="addNewModule" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -371,8 +389,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Module
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -503,8 +522,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Module
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -593,8 +613,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Permissions
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -637,8 +658,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Permission
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -1412,9 +1434,18 @@
                                 var deleteBtnId = 'deleteBtn_' + row.id;
                                 return `
                                                                                                                                                                                                                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                                                                                                                                                                                                                @can('Module List Edit')
+                                                                                                                                                                                                                                    
                                                                                                                                                                                                                                 <button id="${editBtnId}" class="editBtn w-45px rounded-start" data-bs-toggle="modal" data-bs-target="#editNewModule" onclick="editModule(${row.id})">Edit</button>
+                                                                                                                                                                                                                                @endcan
+                                                                                                                                                                                                                                @can('Edit Permissions')
+                                                                                                                                                                                                                                    
                                                                                                                                                                                                                                 <button id="${editPermBtnId}" class="greenBtn" data-module-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editPermissions" onclick="editPermissions(${row.id})">Edit Permissions</button>
+                                                                                                                                                                                                                                @endcan
+                                                                                                                                                                                                                                @can('Module List Edit')
+                                                                                                                                                                                                                                    
                                                                                                                                                                                                                                 <button id="${deleteBtnId}" class="deleteBtn w-45px rounded-end" onclick="deleteModule(${row.id})">Delete</button>
+                                                                                                                                                                                                                                @endcan
                                                                                                                                                                                                                             </div>`;
                             }
                         }

@@ -41,16 +41,22 @@
 
     <div class="tab-content tableStandard">
 
-        <div class="tab-pane fade show active " id="tabEntitlements" role="tabpanel" aria-labelledby="flightsTab-tab">
+        @can('Entitlements View')
+            <div class="tab-pane fade show active " id="tabEntitlements" role="tabpanel" aria-labelledby="flightsTab-tab">
 
-            @include('pages.apps.hr-module.leave-management.partials.entitlement')
+                @include('pages.apps.hr-module.leave-management.partials.entitlement')
 
-        </div>
+            </div>
+        @endcan
+
+        @can('Leave Requests View')
+            <div class="tab-pane fade " id="tabLeaveRequest" role="tabpanel" aria-labelledby="flightsTab-tab">
+                @include('pages.apps.hr-module.leave-management.partials.leave-request')
+            </div>
+        @endcan
 
 
-        <div class="tab-pane fade " id="tabLeaveRequest" role="tabpanel" aria-labelledby="flightsTab-tab">
-            @include('pages.apps.hr-module.leave-management.partials.leave-request')
-        </div>
+
     </div>
 
 
@@ -391,7 +397,8 @@
                             console.log(data);
                             $('#employee-name').text(data.employee.name || '');
                             $('#employee-department').text(data.employee.department?.name || '');
-                            $('#employee-position').text(data.employee.devicedesignation?.name || '');
+                            $('#employee-position').text(data.employee.devicedesignation?.name ||
+                                '');
                             $('#leave-type').text(data.leavetype.title || '');
                             $('#applied-on').text(formatDate(data.leave.applied_on));
                             $('#start-date').text(formatDate(data.leave.start_date));
@@ -482,7 +489,7 @@
                     // submitForm('Declined');
                 });
 
-                $('#rejectLeaveModal').on('show.bs.modal', function () {
+                $('#rejectLeaveModal').on('show.bs.modal', function() {
                     $('#rejectRemark').val('');
                     $('#rejectRemarkError').hide();
                 });
@@ -1300,7 +1307,7 @@
                 });
 
 
-                $(document).on('click', '.approveSave-btn', function () {
+                $(document).on('click', '.approveSave-btn', function() {
                     const leaveId = $(this).data('id');
 
                     if (!confirm('Are you sure you want to approve this leave?')) return;
@@ -1314,14 +1321,14 @@
 
                             _token: $('meta[name="csrf-token"]').attr('content')
                         },
-                        success: function (response) {
+                        success: function(response) {
                             if (response.success) {
                                 $('#flash-message-container').html(response.flasher);
                                 pendingLeaveTable.ajax.reload();
                                 allLeaveTable.ajax.reload();
                             }
                         },
-                        error: function (xhr) {
+                        error: function(xhr) {
                             alert('Something went wrong. Please try again.');
                         }
                     });

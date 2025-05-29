@@ -53,32 +53,31 @@
     </div>
     <ul class="nav nav-tabs nav-line-tabs " role="tablist">
     </ul>
-    @can('Library Gsrm View')
         <div class="add-button px-0 ms-0 text-md-start d-flex justify-content-between my-2">
             <div>
-                @can('Add Library Create')
+                @can('Airline Detail Library Create')
                     <a href="{{ url('/add-airline-library/' . $airline->id) }}" target="_blank">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
                             data-target="#addaircraft">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                            Add Library
+                            Add Document
                         </button></a>
                 @endcan
-                @can('Folder Structure View')
+                @can('Airline Detail Library Folder View')
                     <a href="{{ url('/airline-fold-structure/' . $airline->id) }}" target="_blank">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
                             data-target="">
                             Folder Structure
                         </button></a>
                 @endcan
-                @can('Read & Sign View')
+                @can('Airline Library Read & Sign')
                     <a href="{{ url('/airline/read-sign/' . $airline->id) }}" target="_blank">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
                             data-target="">
                             Read & Sign
                         </button></a>
                 @endcan
-                @can('Folder Structure Create')
+                @can('Airline Detail Library Folder Create')
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
                         data-bs-target="#Create-Folder">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
@@ -93,7 +92,7 @@
         <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
-                    class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 subTab ms-1 text-dark rounded border-0">
+                    class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab text-dark rounded border-0 me-3">
                     All
                     <span class="underline"></span>
                 </a>
@@ -102,7 +101,7 @@
             @foreach ($folders as $folder)
                 @if ($folder->parent_id === null)
                     <li class="nav-item-inner" role="presentation">
-                        <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 subTab ms-1 text-dark rounded border-0"
+                        <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-3 text-dark rounded border-0"
                             role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
                             {{ $folder->name }}
                             <span class="underline"></span>
@@ -114,14 +113,14 @@
         {{-- Second Child --}}
         <div class="tab-content ">
             <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
-                <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subfoldersTabList">
+                <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subfoldersTabList">
                 </ul>
             </div>
         </div>
         {{-- Third Child --}}
         <div class="tab-content ">
             <div class="tab-pane fade  show active" id="subsfoldersTab" role="tabpanel">
-                <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subChildfoldersTabList">
+                <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subChildfoldersTabList">
                 </ul>
             </div>
         </div>
@@ -185,17 +184,17 @@
                             <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
                         </tr>
                         <tr>
-                            <th class="px-5">Datetime
+                            <th class="px-5">User
+                            </th>
+                            <th class="px-5" style="border-right: 1px solid #ddd !important">Time
                             </th>
                             <th class="px-5">User
                             </th>
-                            <th class="px-5">Datetime
+                            <th class="px-5" style="border-right: 1px solid #ddd !important">Time
                             </th>
                             <th class="px-5">User
                             </th>
-                            <th class="px-5">Datetime
-                            </th>
-                            <th class="px-5">User
+                            <th class="px-5" style="border-right: 1px solid #ddd !important">Time
                             </th>
                         </tr>
                     </thead>
@@ -205,7 +204,7 @@
                 </table>
             </div>
         </div>
-    @endcan
+
     <div class="modal fade" id="Create-Folder" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -225,12 +224,12 @@
 
                     <div class="row">
                         <input type="hidden" id="airline_id" value="{{ $airline->id }}">
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Parent directory</label>
+                        <div class="col-sm-12 d-flex">
+                            <label class="w-175px">Parent Folder</label>
                             <div class="input-group">
                                 <select required name="parent_id" id="parent_id" class="input rounded"
                                     data-control="select2">
-                                    <option value="">Select a parent directory</option>
+                                    <option value="">Select a parent Folder</option>
                                     @foreach ($folders as $folder)
                                         @if ($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>
@@ -249,14 +248,14 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-6">
                             <label class=" w-175px">Folder</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
                                     class="input rounded" value="" id="folder_name">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-6">
                             <label class=" w-175px">Description</label>
                             <div class="input-group">
                                 <textarea required="" type="text" name="text" autocomplete="off" class="input rounded" value=""
@@ -413,7 +412,7 @@
                         });
 
                         var link = $('<a>', {
-                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0',
+                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab me-2 text-dark rounded border-0',
                             role: 'tab',
                             'data-bs-toggle': 'tab',
                             href: '#subfolder-' + subfolder.id,
@@ -464,7 +463,7 @@
                         });
 
                         var link = $('<a>', {
-                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0',
+                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab me-2 text-dark rounded border-0',
                             role: 'tab',
                             'data-bs-toggle': 'tab',
                             href: '#subfolder-' + subfolder.id,
@@ -608,6 +607,11 @@
                             class: 'text-nowrap'
                         },
                         {
+                            data: 'created_by_user',
+                            name: 'created_by_user',
+                            class: 'text-nowrap',
+                        },
+                        {
                             data: 'created_at',
                             name: 'created_at',
                             class: 'text-nowrap',
@@ -616,8 +620,8 @@
                             }
                         },
                         {
-                            data: 'created_by_user',
-                            name: 'created_by_user',
+                            data: 'uploaded_by_user',
+                            name: 'uploaded_by_user',
                             class: 'text-nowrap',
                         },
                         {
@@ -630,8 +634,8 @@
                             }
                         },
                         {
-                            data: 'uploaded_by_user',
-                            name: 'uploaded_by_user',
+                            data: 'updated_by_user',
+                            name: 'updated_by_user',
                             class: 'text-nowrap',
                         },
                         {
@@ -642,11 +646,6 @@
                                 return row.updated_by_user !== null ? data : '';
                             }
                         },
-                        {
-                            data: 'updated_by_user',
-                            name: 'updated_by_user',
-                            class: 'text-nowrap',
-                        },
 
                         {
                             data: 'document',
@@ -654,12 +653,29 @@
                             class: 'text-nowrap text-center',
                             render: function(data, type, row, meta) {
                                 if (data === null) {
-                                    return '<button class="rounded uploadBtn w-90px" data-id="' +
-                                        row.id +
-                                        `" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-</svg>
-Upload</button>`;
+                                    let ButtonHTML = `@can('Airline Library Attachments')
+                                            <button class="rounded uploadBtn w-90px"
+                                                    data-id="${row.id}"
+                                                    id="uploadButton"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#uploadModal">
+                                                <svg xmlns="http://www.w3.org/2000/svg"
+                                                    fill="none"
+                                                    viewBox="0 0 24 24"
+                                                    stroke-width="1.5"
+                                                    stroke="currentColor"
+                                                    class="h-20px">
+                                                    <path stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                                                </svg>
+                                                Upload
+                                            </button>
+                                            @endcan`;
+
+                                    return ButtonHTML ? ButtonHTML : '';
+
+
                                 } else {
                                     var viewUrl = data ? data : '';
                                     var downloadUrl =
@@ -671,9 +687,9 @@ Upload</button>`;
                                         '" class="LibraryDocumentViewBtn rounded-start blueBtn w-65px">View</button>' +
                                         '<a href="' + downloadUrl +
                                         `"  download><button class="downloadBtn w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-</svg>
-Download</button></a>` +
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+        </svg>
+        Download</button></a>` +
                                         '<button type="button" class="rounded-end deleteBtn w-65px" data-id="' +
                                         row.id + '" onclick="destroy_document(' + row.id +
                                         ')">Delete</button>' +
@@ -752,8 +768,8 @@ Download</button></a>` +
 
                     if (ext == "pdf") {
                         html = `<object class="pdfViewer" data="" type="application/pdf"
-                 style="width: 100%; height: 550px;">
-              </object>`;
+                         style="width: 100%; height: 550px;">
+                      </object>`;
                         $("#ViewerModalBody").html(html);
                         $('.pdfViewer').attr('data', fileUrl);
 
@@ -782,17 +798,17 @@ Download</button></a>` +
                     } else if (ext == "doc" || ext == "docx" || ext == "xls" || ext == "xlsx" || ext == "ppt" ||
                         ext == "pptx") {
                         html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}"
-                style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
+                        style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
                         $("#ViewerModalBody").html(html);
 
                     } else if (ext == "csv") {
                         html = `<div class="csv-preview-container" style="max-height: 550px; overflow: auto;">
-              <table class="table table-striped table-hover table-bordered" id="csvTable">
-                  <thead class="thead-dark"></thead>
-                  <tbody></tbody>
-              </table>
-              <div class="csv-info mt-2 text-muted small"></div>
-            </div>`;
+                      <table class="table table-striped table-hover table-bordered" id="csvTable">
+                          <thead class="thead-dark"></thead>
+                          <tbody></tbody>
+                      </table>
+                      <div class="csv-info mt-2 text-muted small"></div>
+                    </div>`;
                         $("#ViewerModalBody").html(html);
 
                         $.ajax({
@@ -849,8 +865,8 @@ Download</button></a>` +
                         });
                     } else {
                         html = `<div class="alert alert-warning" style="width: 100%; height: 550px; display: flex; align-items: center; justify-content: center;">
-                  <h4>Preview not available for .${ext} files</h4>
-                </div>`;
+                          <h4>Preview not available for .${ext} files</h4>
+                        </div>`;
                         $("#ViewerModalBody").html(html);
                     }
 
