@@ -28,7 +28,7 @@
     //    dd($symbols);
 @endphp
 <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist" style="border-bottom: none;">
-    @can('Airline Detail A/c Type')
+    @can('Airline Detail A/C Type View')
         <li class="nav-item-inner cursor-pointer" role="presentation">
             <a role="tab" aria-selected="true" id="subTabActype" href="#tabactype" data-bs-toggle="tab"
                 class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active">
@@ -37,7 +37,7 @@
             </a>
         </li>
     @endCan
-    @can('Airline Detail Sub Fleet')
+    @can('Airline Detail Sub Fleet View')
         <li class="nav-item-inner ms-2 cursor-pointer" role="presentation">
             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                 id="subTabSubfleet" role="tab" aria-selected="false" href="#tabsubfleet" data-bs-toggle="tab"
@@ -72,14 +72,20 @@
 </ul>
 
 <div class="tab-content mb-2">
-    <div class="tab-pane fade active show" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
+    @can('Airline Detail A/C Type View')
+        <div class="tab-pane fade active show" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
 
-        @include('pages.apps.airlines.partials.airline.partials.aircraft_type')
-    </div>
+            @include('pages.apps.airlines.partials.airline.partials.aircraft_type')
+        </div>
+    @endcan
 
-    <div class="tab-pane fade" id="tabsubfleet" role="tabpanel" aria-labelledby="flightsTab-tab">
-        @include('pages.apps.airlines.partials.airline.partials.subfleet')
-    </div>
+
+    @can('Airline Detail Sub Fleet View')
+        <div class="tab-pane fade" id="tabsubfleet" role="tabpanel" aria-labelledby="flightsTab-tab">
+            @include('pages.apps.airlines.partials.airline.partials.subfleet')
+        </div>
+    @endcan
+
 
     {{--    <div class="tab-pane fade" id="tabreg" role="tabpanel" aria-labelledby="flightsTab-tab"> --}}
 

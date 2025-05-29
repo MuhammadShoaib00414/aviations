@@ -133,11 +133,20 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Delete'
                     ],
                     'Airline Detail A/C Registration' => [
-                        'Create',
-                        'View',
-                        'Edit',
-                        'Delete'
+                        'Airline Detail A/C Registration Bulk Change' => [
+                            'View',
+                        ],
+                        'Airline Detail A/C Registrations' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete'
+                        ],
+                        'Airline Detail A/c Registrations Show Flight' => [
+                            'View'
+                        ]
                     ],
+
                     'Airline Detail Delay Codes' => [
                         'Create',
                         'View',
@@ -168,7 +177,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete'
                     ],
-                    
+
                     'Airline Detail Contact' => [
                         'Create',
                         'View',
@@ -296,6 +305,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Flight' => [
                     'Live' => [
                         'View',
+                        'Edit',
                         'Delete',
                     ],
                     'Cancelled' => [
@@ -318,11 +328,19 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ],
                 ],
                 'General Announcement' => [
-                    'Create',
-                    'Export',
-                    'View',
-                    'Edit',
-                    'Delete',
+                    'Announcements' => [
+                        'Create',
+                        'Export',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Announcement Attachment' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ]
                 ],
                 'Logs' => [
                     'View'
@@ -337,7 +355,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'upload' => [
                             'View',
                             'Delete',
-                            
+
                         ],
                     ],
                     'Add Library' => [

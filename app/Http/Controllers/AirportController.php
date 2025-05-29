@@ -995,8 +995,8 @@ class AirportController extends Controller
                     return $row->body_type ?: '-';
                 })
                 ->addColumn('action', function ($row) {
-                    $canEdit = \Auth::user()->can('Aircraft Type Edit');
-                    $canDelete = \Auth::user()->can('Aircraft Type Delete');
+                    $canEdit = \Auth::user()->can('Airline Detail A/C Type Edit');
+                    $canDelete = \Auth::user()->can('Airline Detail A/C Type Delete');
 
 
                     $buttons = '';

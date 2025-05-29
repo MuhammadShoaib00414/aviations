@@ -162,14 +162,34 @@ class AnnouncementController extends Controller
                         $filePath = $attachment['file_path']; // adjust if needed
                         $fileId = $attachment['id']; // for edit/delete actions
 
-                        $html .= '
-                         <div style="display: flex; flex-direction: column;">
-                            <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
-                            <button class="editBtn w-45px attachment-edit-btn editDocument rounded-start" data-id="' . $fileId . '">Edit</button>
-                                <button class="blueBtn w-45px attachment-view-btn viewDocument" data-name="' . $row->title . '" data-url="' . $filePath . '">View</button>
-                                <button class="deleteBtn w-45px attachment-delete-btn deleteDocument rounded-end" data-id="' . $fileId . '">Delete</button>
-                            </div>
-                         </div>';
+                        $html .= '<div style="display: flex; flex-direction: column;">
+                        <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
+                          ';
+
+                        if (auth()->user()->can('Announcement Attachment Edit')) {
+
+                            $html .= '<button class="editBtn w-45px attachment-edit-btn editDocument rounded-start" data-id="' . $fileId . '">Edit</button>';
+                        }
+
+                        if (auth()->user()->can('Announcement Attachment View')) {
+
+                            $html .= '<button class="blueBtn w-45px attachment-view-btn viewDocument" data-name="' . $row->title . '" data-url="' . $filePath . '">View</button>';
+                        }
+
+                        if (auth()->user()->can('Announcement Attachment Delete')) {
+
+                            $html .= '<button class="deleteBtn w-45px attachment-delete-btn deleteDocument rounded-end" data-id="' . $fileId . '">Delete</button>';
+                        }
+
+                        $html .= '</div></div>';
+
+                        //  <div style="display: flex; flex-direction: column;">
+                        //     <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
+                        //     <button class="editBtn w-45px attachment-edit-btn editDocument rounded-start" data-id="' . $fileId . '">Edit</button>
+                        //         <button class="blueBtn w-45px attachment-view-btn viewDocument" data-name="' . $row->title . '" data-url="' . $filePath . '">View</button>
+                        //         <button class="deleteBtn w-45px attachment-delete-btn deleteDocument rounded-end" data-id="' . $fileId . '">Delete</button>
+                        //     </div>
+                        //  </div>';
                     }
 
                     return $html;
@@ -241,14 +261,14 @@ class AnnouncementController extends Controller
                     $buttons = '<div class="btn-group btn-group-sm" role="group">';
 
                     // Edit Button - Only if user has permission
-                    if (auth()->user()->can('General Announcement Edit')) {
+                    if (auth()->user()->can('Announcements Edit')) {
                         $buttons .= '<button data-id="' . $id . '" 
                 class="editBtn announcement-edit-btn rounded-start w-45px">
                 Edit</button>';
                     }
 
                     // Delete Button - Only if user has permission
-                    if (auth()->user()->can('General Announcement Delete')) {
+                    if (auth()->user()->can('Announcements Delete')) {
                         $buttons .= '<button data-id="' . $id . '" 
                 class="deleteBtn announcement-delete-btn rounded-end w-45px">
                 Delete</button>';

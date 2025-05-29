@@ -18,7 +18,7 @@
             'Business class' => 'config_c',
             'Premium economy' => 'config_w',
             'Economy class' => 'config_y',
-       ];
+        ];
 
         $configColumns = [];
 
@@ -29,8 +29,7 @@
             }
         }
 
-
-      // For Model Data
+        // For Model Data
 
         $datamap = [
             'First class' => [
@@ -38,28 +37,28 @@
                 'config' => 'config_a',
                 'code' => 'F',
                 'id' => 'firstclass',
-                'prefix' => 'f_'
+                'prefix' => 'f_',
             ],
             'Business class' => [
                 'class' => 'Business Class',
                 'config' => 'config_c',
                 'code' => 'B',
                 'id' => 'businessclass',
-                'prefix' => 'b_'
+                'prefix' => 'b_',
             ],
             'Premium economy' => [
                 'class' => 'Premium Class',
                 'config' => 'config_w',
                 'code' => 'W',
                 'id' => 'premiumeconomyclass',
-                'prefix' => 'p_'
+                'prefix' => 'p_',
             ],
             'Economy class' => [
                 'class' => 'Economy Class',
                 'config' => 'config_y',
                 'code' => 'Y',
                 'id' => 'economyclass',
-                'prefix' => 'e_'
+                'prefix' => 'e_',
             ],
         ];
 
@@ -74,12 +73,10 @@
             }
         }
 
-
-    // If no classes are available, set defaults (all classes)
-    if (empty($availableClasses)) {
-        $availableClasses = array_values($datamap);
-    }
-
+        // If no classes are available, set defaults (all classes)
+        if (empty($availableClasses)) {
+            $availableClasses = array_values($datamap);
+        }
 
     @endphp
 
@@ -108,17 +105,16 @@
 
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="true" href="#tabactype2" data-bs-toggle="tab"
-               class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative text-center active"
-               tabindex="-1"> Airline
+                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative text-center active"
+                tabindex="-1"> Airline
                 <span class="underline"></span>
             </a>
         </li>
 
 
         <li class="nav-item-inner ms-1" role="presentation">
-            <a role="tab" aria-selected="false" href="#other_operator_tab" data-bs-toggle="tab"
-               id="other_operator"
-               class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative text-center ">
+            <a role="tab" aria-selected="false" href="#other_operator_tab" data-bs-toggle="tab" id="other_operator"
+                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative text-center ">
                 Other Operators
                 <span class="underline"></span>
             </a>
@@ -141,13 +137,19 @@
                     </div> --}}
                 <div class="col mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="submitButton mt-0 submitButton-red me-3" id="bulk-delete-btn">
-                            Delete
-                        </button>
-                        <button type="button" class="submitButton mt-0 submitButton-orange me-4 w-125px"
-                            id="bulk-change-btn">
-                            Bulk Change
-                        </button>
+                        @can('Airline Detail A/C Registrations Delete')
+                            <button type="button" class="submitButton mt-0 submitButton-red me-3" id="bulk-delete-btn">
+                                Delete
+                            </button>
+                        @endcan
+
+                        @can('Airline Detail A/C Registration Bulk Change View')
+                            <button type="button" class="submitButton mt-0 submitButton-orange me-4 w-125px"
+                                id="bulk-change-btn">
+                                Bulk Change
+                            </button>
+                        @endcan
+
 
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
@@ -181,50 +183,51 @@
                 </div>
             </div>
             <div class="table-responsive">
-                <table class="table mt-4 align-middle tableStandard"
-                       id="kt_table_handling_aircraft_registration">
+                <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_aircraft_registration">
                     <thead class="text-center h-20px">
-                    <tr>
-                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap"><input type="checkbox" id="selectAll"> Sel</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">No</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">AC Reg</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
-                        <th colspan="4" class="text-center align-middle px-5 text-nowrap">Type</th>
-                        <th colspan="3" class="text-center align-middle px-5 text-nowrap">Airline</th>
-                        <th colspan="{{ count($symbols) ?: 1 }}" class="text-center align-middle px-5 text-nowrap" >Configuration</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Flexi Config
-                        </th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Body Type</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Engine</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Delivered
-                        </th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MSN</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Line Number
-                        </th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">First Flight
-                        </th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Status</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Email
-                            Forwarding
-                        </th>
-                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
-                    </tr>
-                    <tr>
-                        <th class="text-center align-middle px-5 text-nowrap">Name</th>
-                        <th class="text-center align-middle px-5 text-nowrap">IATA</th>
-                        <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
-                        <th class="text-center align-middle px-5 text-nowrap">Subfleet</th>
-                        <th class="text-center align-middle px-5 text-nowrap">Name</th>
-                        <th class="text-center align-middle px-5 text-nowrap">IATA</th>
-                        <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
-                        @forelse($symbols as $item)
-                            <th class="px-5 align-middle" nowrap="nowrap">{{ $item['symbol'] }}</th>
-                        @empty
-                            <th class="px-5 align-middle" nowrap="nowrap">-</th>
-                        @endforelse
+                        <tr>
+                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap"><input type="checkbox"
+                                    id="selectAll"> Sel</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">No</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">AC Reg</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
+                            <th colspan="4" class="text-center align-middle px-5 text-nowrap">Type</th>
+                            <th colspan="3" class="text-center align-middle px-5 text-nowrap">Airline</th>
+                            <th colspan="{{ count($symbols) ?: 1 }}" class="text-center align-middle px-5 text-nowrap">
+                                Configuration</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Flexi Config
+                            </th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Body Type</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Engine</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Delivered
+                            </th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MSN</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Line Number
+                            </th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">First Flight
+                            </th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Status</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Email
+                                Forwarding
+                            </th>
+                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
+                        </tr>
+                        <tr>
+                            <th class="text-center align-middle px-5 text-nowrap">Name</th>
+                            <th class="text-center align-middle px-5 text-nowrap">IATA</th>
+                            <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
+                            <th class="text-center align-middle px-5 text-nowrap">Subfleet</th>
+                            <th class="text-center align-middle px-5 text-nowrap">Name</th>
+                            <th class="text-center align-middle px-5 text-nowrap">IATA</th>
+                            <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
+                            @forelse($symbols as $item)
+                                <th class="px-5 align-middle" nowrap="nowrap">{{ $item['symbol'] }}</th>
+                            @empty
+                                <th class="px-5 align-middle" nowrap="nowrap">-</th>
+                            @endforelse
 
-                    </tr>
+                        </tr>
                     </thead>
                 </table>
             </div>
@@ -271,46 +274,48 @@
             <div class="table-responsive">
                 <table class="table mt-4 align-middle tableStandard" id="kt_table_other_operator">
                     <thead class="text-center h-25px">
-                    <tr>
-                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap"><input type="checkbox" id="selectAllOperator"> Sel</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">No</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">AC Reg</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
-                        <th colspan="4" class="text-center align-middle px-5 text-nowrap">Type</th>
-                        <th colspan="3" class="text-center align-middle px-5 text-nowrap">Owner
-                            Operator
-                        </th>
-                        <th colspan="{{ count($symbols) ?: 1 }}" class="text-center align-middle px-5 text-nowrap" >Configuration</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Flexi Config</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Engine</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Delivered
-                        </th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MSN</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Line Number
-                        </th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">First Flight
-                        </th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Status</th>
-                        <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Email
-                            Forwarding
-                        </th>
-                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
-                    </tr>
-                    <tr>
-                        <th class="text-center align-middle px-5 text-nowrap">Name</th>
-                        <th class="text-center align-middle px-5 text-nowrap">IATA</th>
-                        <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
-                        <th class="text-center align-middle px-5 text-nowrap">Subfleet</th>
-                        <th class="text-center align-middle px-5 text-nowrap">Name</th>
-                        <th class="text-center align-middle px-5 text-nowrap">IATA</th>
-                        <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
-                        @forelse($symbols as $item)
-                            <th class="px-5 align-middle" nowrap="nowrap">{{ $item['symbol'] }}</th>
-                        @empty
-                            <th class="px-5 align-middle" nowrap="nowrap">-</th>
-                        @endforelse
-                    </tr>
+                        <tr>
+                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap"><input type="checkbox"
+                                    id="selectAllOperator"> Sel</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">No</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">AC Reg</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
+                            <th colspan="4" class="text-center align-middle px-5 text-nowrap">Type</th>
+                            <th colspan="3" class="text-center align-middle px-5 text-nowrap">Owner
+                                Operator
+                            </th>
+                            <th colspan="{{ count($symbols) ?: 1 }}"
+                                class="text-center align-middle px-5 text-nowrap">Configuration</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Flexi Config</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Engine</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Delivered
+                            </th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MSN</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Line Number
+                            </th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">First Flight
+                            </th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Status</th>
+                            <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Email
+                                Forwarding
+                            </th>
+                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
+                        </tr>
+                        <tr>
+                            <th class="text-center align-middle px-5 text-nowrap">Name</th>
+                            <th class="text-center align-middle px-5 text-nowrap">IATA</th>
+                            <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
+                            <th class="text-center align-middle px-5 text-nowrap">Subfleet</th>
+                            <th class="text-center align-middle px-5 text-nowrap">Name</th>
+                            <th class="text-center align-middle px-5 text-nowrap">IATA</th>
+                            <th class="text-center align-middle px-5 text-nowrap">ICAO</th>
+                            @forelse($symbols as $item)
+                                <th class="px-5 align-middle" nowrap="nowrap">{{ $item['symbol'] }}</th>
+                            @empty
+                                <th class="px-5 align-middle" nowrap="nowrap">-</th>
+                            @endforelse
+                        </tr>
                     </thead>
                 </table>
             </div>
@@ -329,8 +334,9 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Edit Aircraft Registration
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -535,52 +541,53 @@
 
                             <div class="col-sm-12 col-lg-7">
                                 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
-                                    @foreach($availableClasses as $index => $class)
-
-                                        <li class="nav-item-inner {{ $index > 0 ? 'ms-2' : '' }}" role="presentation">
-                                            <a role="tab"
-                                               aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
-                                               href="#{{ $class['id'] }}"
-                                               data-bs-toggle="tab"
-                                               class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative {{ $index === 0 ? 'active' : '' }}">
-                                                {{$class['class']}}
+                                    @foreach ($availableClasses as $index => $class)
+                                        <li class="nav-item-inner {{ $index > 0 ? 'ms-2' : '' }}"
+                                            role="presentation">
+                                            <a role="tab" aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
+                                                href="#{{ $class['id'] }}" data-bs-toggle="tab"
+                                                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative {{ $index === 0 ? 'active' : '' }}">
+                                                {{ $class['class'] }}
                                                 <span class="underline"></span>
                                             </a>
                                         </li>
                                     @endforeach
                                 </ul>
 
-                                @foreach($availableClasses as $index => $class)
+                                @foreach ($availableClasses as $index => $class)
                                     <div class="tab-content">
                                         <div class="tab-pane fade {{ $index === 0 ? 'show active' : '' }}"
-                                             id="{{ $class['id'] }}"
-                                             role="tabpanel"
-                                             aria-labelledby="flightsTab-tab">
+                                            id="{{ $class['id'] }}" role="tabpanel"
+                                            aria-labelledby="flightsTab-tab">
                                             <div class="row">
-                                                <input type="hidden" id="{{ strtolower(str_replace(' ', '_', array_search($class, $typeMap))) }}"
-                                                       value="{{ strtolower(str_replace(' ', '_', array_search($class, $typeMap))) }}">
+                                                <input type="hidden"
+                                                    id="{{ strtolower(str_replace(' ', '_', array_search($class, $typeMap))) }}"
+                                                    value="{{ strtolower(str_replace(' ', '_', array_search($class, $typeMap))) }}">
 
                                                 <div class="col-sm-10 d-flex mt-4">
                                                     <label class="w-375px">Capacity</label>
                                                     <div class="input-group">
-                                                        <input type="text" id="{{ $class['prefix'] }}capacity" name="text"
-                                                               autocomplete="off" class="input rounded w-200px" value="">
+                                                        <input type="text" id="{{ $class['prefix'] }}capacity"
+                                                            name="text" autocomplete="off"
+                                                            class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
                                                 <div class="col-sm-10 d-flex mt-4">
                                                     <label class="w-375px">Row Starts</label>
                                                     <div class="input-group">
-                                                        <input type="text" id="{{ $class['prefix'] }}row_starts" name="text"
-                                                               autocomplete="off" class="input rounded w-200px" value="">
+                                                        <input type="text" id="{{ $class['prefix'] }}row_starts"
+                                                            name="text" autocomplete="off"
+                                                            class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
                                                 <div class="col-sm-10 d-flex mt-4">
                                                     <label class="w-375px">Row End</label>
                                                     <div class="input-group">
-                                                        <input type="text" id="{{ $class['prefix'] }}row_end" name="text"
-                                                               autocomplete="off" class="input rounded w-200px" value="">
+                                                        <input type="text" id="{{ $class['prefix'] }}row_end"
+                                                            name="text" autocomplete="off"
+                                                            class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
@@ -588,16 +595,22 @@
                                                     <label class="w-225px">Seat Letters</label>
                                                     <div class="d-flex align-items-center">
                                                         <div class="input-group w-80px">
-                                                            <input type="text" id="{{ $class['prefix'] }}seat_letters_1" name="text"
-                                                                   autocomplete="off" class="input rounded h-25px w-40px" value="">
+                                                            <input type="text"
+                                                                id="{{ $class['prefix'] }}seat_letters_1"
+                                                                name="text" autocomplete="off"
+                                                                class="input rounded h-25px w-40px" value="">
                                                         </div>
                                                         <div class="input-group w-80px">
-                                                            <input type="text" id="{{ $class['prefix'] }}seat_letters_2" name="text"
-                                                                   autocomplete="off" class="input rounded h-25px w-40px" value="">
+                                                            <input type="text"
+                                                                id="{{ $class['prefix'] }}seat_letters_2"
+                                                                name="text" autocomplete="off"
+                                                                class="input rounded h-25px w-40px" value="">
                                                         </div>
                                                         <div class="input-group w-80px">
-                                                            <input type="text" id="{{ $class['prefix'] }}seat_letters_3" name="text"
-                                                                   autocomplete="off" class="input rounded h-25px w-40px" value="">
+                                                            <input type="text"
+                                                                id="{{ $class['prefix'] }}seat_letters_3"
+                                                                name="text" autocomplete="off"
+                                                                class="input rounded h-25px w-40px" value="">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -605,48 +618,55 @@
                                                 <div class="col-sm-10 d-flex mt-4">
                                                     <label class="w-375px">Empty Rows</label>
                                                     <div class="input-group">
-                                                        <input type="text" id="{{ $class['prefix'] }}empty_rows" name="text"
-                                                               autocomplete="off" class="input rounded w-200px" value="">
+                                                        <input type="text" id="{{ $class['prefix'] }}empty_rows"
+                                                            name="text" autocomplete="off"
+                                                            class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
                                                 <div class="col-sm-10 d-flex mt-4">
                                                     <label class="w-375px">Empty Seats</label>
                                                     <div class="input-group">
-                                                        <input type="text" id="{{ $class['prefix'] }}empty_seats" name="text"
-                                                               autocomplete="off" class="input rounded w-200px" value="">
+                                                        <input type="text" id="{{ $class['prefix'] }}empty_seats"
+                                                            name="text" autocomplete="off"
+                                                            class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
                                                 <div class="col-sm-10 d-flex mt-4">
                                                     <label class="w-375px">Extra Space</label>
                                                     <div class="input-group">
-                                                        <input type="text" id="{{ $class['prefix'] }}extra_seat" name="text"
-                                                               autocomplete="off" class="input rounded w-200px" value="">
+                                                        <input type="text" id="{{ $class['prefix'] }}extra_seat"
+                                                            name="text" autocomplete="off"
+                                                            class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
                                                 <div class="col-sm-10 d-flex mt-4">
                                                     <label class="w-225px">Flexi Config</label>
                                                     <div class="form-check form-switch">
-                                                        <input class="form-check-input" id="{{ $class['prefix'] }}flexi_config"
-                                                               type="checkbox" role="switch">
+                                                        <input class="form-check-input"
+                                                            id="{{ $class['prefix'] }}flexi_config" type="checkbox"
+                                                            role="switch">
                                                     </div>
                                                 </div>
 
                                                 <div class="col-sm-10 d-flex mt-4">
                                                     <label class="w-375px">Number Of Decks</label>
                                                     <div class="input-group">
-                                                        <input type="text" id="{{ $class['prefix'] }}number_decks" name="text"
-                                                               autocomplete="off" class="input rounded w-200px" value="">
+                                                        <input type="text" id="{{ $class['prefix'] }}number_decks"
+                                                            name="text" autocomplete="off"
+                                                            class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
                                                 <div class="col-sm-10 d-flex mt-4">
-                                                    <label class="w-375px">Set As Aircraft Default Configuration</label>
+                                                    <label class="w-375px">Set As Aircraft Default
+                                                        Configuration</label>
                                                     <div class="input-group">
-                                                        <input type="checkbox" id="{{ $class['prefix'] }}default_configuration"
-                                                               name="text" class="input rounded w-20px h-20px">
+                                                        <input type="checkbox"
+                                                            id="{{ $class['prefix'] }}default_configuration"
+                                                            name="text" class="input rounded w-20px h-20px">
                                                     </div>
                                                 </div>
                                             </div>
@@ -752,12 +772,13 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 @forelse($symbols as $item)
                                     <div class="col-lg-3">
-                                        <label class="w-150px" for="{{ strtolower($item['symbol']) }}Input">{{ $item['symbol'] }}</label>
+                                        <label class="w-150px"
+                                            for="{{ strtolower($item['symbol']) }}Input">{{ $item['symbol'] }}</label>
                                         <div class="input-group">
                                             <input type="number" class="rounded input w-85px me-2 config-input"
-                                                   id="{{ strtolower($item['type']) }}"
-                                                   name="config[{{ strtolower($item['symbol']) }}]"
-                                                   data-symbol="{{ $item['type'] }}">
+                                                id="{{ strtolower($item['type']) }}"
+                                                name="config[{{ strtolower($item['symbol']) }}]"
+                                                data-symbol="{{ $item['type'] }}">
                                         </div>
                                     </div>
                                 @empty
@@ -816,16 +837,16 @@
                     const icao = $(option.element).data('icao');
                     const name = $(option.element).data('name');
 
-                        return $(
-                            `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
                                     <span>${iata}</span>
                                     <span>|</span>
                                     <span>${icao}</span>
                                     <span>|</span>
                                     <span>${name}</span>
                             </div>`
-                                        );
-                    }
+                    );
+                }
 
                 // Format the selected option
                 function formatbulkSelection(option) {
@@ -981,15 +1002,15 @@
                             data: 'airline_icao'
                         },
 
-                        @foreach($configColumns as $configKey)
+                        @foreach ($configColumns as $configKey)
                             {
                                 data: '{{ $configKey }}',
                                 name: '{{ $configKey }}',
                                 className: 'text-center'
                             },
-                                @endforeach
+                        @endforeach
 
-                                @if (count($configColumns) === 0)
+                        @if (count($configColumns) === 0)
                             {
                                 data: 'config_placeholder',
                                 name: 'config_placeholder',
@@ -1098,10 +1119,10 @@
 
                                 var action = '';
 
-                                var canEdit = @json(auth()->user()->can('Aircraft Registration Edit'));
-                                var canDelete = @json(auth()->user()->can('Aircraft Registration Delete'));
-                                var showFlight = @json(auth()->user()->can('Show Flight View'));
-                                var view = @json(auth()->user()->can('Aircraft Registration View'));
+                                var canEdit = @json(auth()->user()->can('Airline Detail A/C Registrations Edit'));
+                                var canDelete = @json(auth()->user()->can('Airline Detail A/C Registrations Delete'));
+                                var showFlight = @json(auth()->user()->can('Airline Detail A/c Registrations Show Flight View'));
+                                var view = @json(auth()->user()->can('Airline Detail A/C Registrations View'));
 
                                 if (showFlight) {
                                     action += '<a href="/admin/aircraft_registration/show-flight/' + row
@@ -1481,22 +1502,22 @@
                             }
                         },
 
-                            @foreach($configColumns as $configKey)
-                        {
-                            data: '{{ $configKey }}',
-                            name: '{{ $configKey }}',
-                            className: 'text-center'
-                        },
-                            @endforeach
+                        @foreach ($configColumns as $configKey)
+                            {
+                                data: '{{ $configKey }}',
+                                name: '{{ $configKey }}',
+                                className: 'text-center'
+                            },
+                        @endforeach
 
-                            @if (count($configColumns) === 0)
-                        {
-                            data: 'config_placeholder',
-                            name: 'config_placeholder',
-                            defaultContent: '-',
-                            className: 'text-center'
-                        },
-                            @endif
+                        @if (count($configColumns) === 0)
+                            {
+                                data: 'config_placeholder',
+                                name: 'config_placeholder',
+                                defaultContent: '-',
+                                className: 'text-center'
+                            },
+                        @endif
 
                         {
                             data: "flexi_config",
@@ -1581,10 +1602,10 @@
 
                                 var action = '';
 
-                                var canEdit = @json(auth()->user()->can('Aircraft Registration Edit'));
-                                var canDelete = @json(auth()->user()->can('Aircraft Registration Delete'));
-                                var showFlight = @json(auth()->user()->can('Show Flight View'));
-                                var view = @json(auth()->user()->can('Aircraft Registration View'));
+                                var canEdit = @json(auth()->user()->can('Airline Detail A/C Registrations Edit'));
+                                var canDelete = @json(auth()->user()->can('Airline Detail A/C Registrations Delete'));
+                                var showFlight = @json(auth()->user()->can('Airline Detail A/c Registrations Show Flight View'));
+                                var view = @json(auth()->user()->can('Airline Detail A/C Registrations View'));
 
                                 if (showFlight) {
                                     action += '<a href="/admin/aircraft_registration/show-flight/' + row
@@ -1995,9 +2016,6 @@
                     }
                 });
             }
-
-
-
         </script>
     @endpush
 
