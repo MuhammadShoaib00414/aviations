@@ -43,6 +43,9 @@ class FlightPositionController extends Controller
         $today = $currentDate->format('l, d F Y');
         $loginLocations = DB::table('flight_positions')
             ->leftJoin('flights', 'flight_positions.flight_id', '=', 'flights.id')
+            ->leftJoin('airline', 'flights.airline_id',  '=', 'airline.id')
+            ->leftJoin('aircraft', 'flights.aircraft_id', '=', 'aircraft.id')
+            ->leftJoin('aircraft_types', 'aircraft_types.id', '=', 'flights.aircraft_type_id')
             ->select(
                 'flight_positions.lat',
                 'flight_positions.lon',
@@ -58,14 +61,20 @@ class FlightPositionController extends Controller
                 'flight_positions.schd_to',
                 'flight_positions.last_updated_date',
                 'flights.flight_info',
+                'flights.call_sign',
+                'flights.std',
+                'flights.sta',
                 'flights.flight_number_id',
                 'flights.scheduled_arrival_time',
-                'flights.scheduled_departure_time'
+                'flights.scheduled_departure_time',
+                'airline.picture', 
+                'aircraft.name',
+                'aircraft_types.icao'
             )
             ->whereIn('flight_positions.flight_id', $flights_id)
             ->orderByDesc('flight_positions.created_at')
             ->get();
-       
+    
         $airports = Airport::where('handling_airport', 1)->get();
         return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports'));
     }
