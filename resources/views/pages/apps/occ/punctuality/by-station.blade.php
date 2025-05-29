@@ -272,9 +272,9 @@
 
     </div>
 
-    {{-- <div id="otpByAirline">
+    <div id="otpByAirline">
 
-    </div> --}}
+    </div>
 
 
     @push('scripts')
@@ -550,19 +550,19 @@
                     event.preventDefault(); // Default submit ko rokna
 
                     let formData = $(this).serialize();
-                    // $.ajax({
-                    //     url: '/otp-airline-data',
-                    //     method: 'GET',
-                    //     data: formData,
+                    $.ajax({
+                        url: '/otp-airline-data',
+                        method: 'GET',
+                        data: formData,
 
-                    //     success: function(response) {
+                        success: function(response) {
 
-                    //         jQuery('#otpByAirline').html(response);
-                    //     },
-                    //     error: function() {
-                    //         alert("Failed to fetch records. Please try again.");
-                    //     }
-                    // });
+                            jQuery('#otpByAirline').html(response);
+                        },
+                        error: function() {
+                            alert("Failed to fetch records. Please try again.");
+                        }
+                    });
                     $.ajax({
                         url: "otp-station-data", // Laravel API endpoint
                         type: "GET",
