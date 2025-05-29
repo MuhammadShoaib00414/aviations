@@ -1243,6 +1243,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/admin/services/edit/{id}', [ServiceController::class, 'edit'])->name('services.edit');
             Route::delete('/admin/airline/service/delete/{id}', [ServiceController::class, 'delete'])->name('airline-service.delete')->middleware('can:Services Delete');;
             Route::get('/admin/airline/service/edit/{id}', [ServiceController::class, 'edit'])->name('airline-service.edit')->middleware('can:Services Edit');
+            Route::get('/admin/services-logs', [ServiceController::class, 'getServiceLog'])->name('services.getServiceLog')->middleware('can:Services');
 
             //SLA-Crud Operation
             Route::post('/admin/airline/update/{id}', [SlaController::class, 'update'])->name('airline.update');
