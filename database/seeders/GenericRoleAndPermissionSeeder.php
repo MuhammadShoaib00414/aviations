@@ -1170,6 +1170,14 @@ class GenericRoleAndPermissionSeeder extends Seeder
                             'View'
                         ],
                     ],
+                    'Networks' => [
+                        'Networks Dashboard' => [
+                            'View'
+                        ],
+                        'Networks Delayed Flights' => [
+                            'View'
+                        ],
+                    ],
                 ],
                 'SCM Report' => [
                     'SCM Report List' => [

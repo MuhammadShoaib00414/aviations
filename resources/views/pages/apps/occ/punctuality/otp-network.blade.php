@@ -142,10 +142,13 @@
                                     <option value="6" {{ $currentMonth == 6 ? 'selected' : '' }}>June</option>
                                     <option value="7" {{ $currentMonth == 7 ? 'selected' : '' }}>July</option>
                                     <option value="8" {{ $currentMonth == 8 ? 'selected' : '' }}>August</option>
-                                    <option value="9" {{ $currentMonth == 9 ? 'selected' : '' }}>September</option>
+                                    <option value="9" {{ $currentMonth == 9 ? 'selected' : '' }}>September
+                                    </option>
                                     <option value="10" {{ $currentMonth == 10 ? 'selected' : '' }}>October</option>
-                                    <option value="11" {{ $currentMonth == 11 ? 'selected' : '' }}>November</option>
-                                    <option value="12" {{ $currentMonth == 12 ? 'selected' : '' }}>December</option>
+                                    <option value="11" {{ $currentMonth == 11 ? 'selected' : '' }}>November
+                                    </option>
+                                    <option value="12" {{ $currentMonth == 12 ? 'selected' : '' }}>December
+                                    </option>
                                 </select>
                             </div>
                         </div>
@@ -224,75 +227,88 @@
 
 
     <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
-        <li class="nav-item-inner px-0" role="presentation">
-            <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
-                data-bs-toggle="tab" href="#dashboard" aria-selected="true" role="tab" tabindex="-1">
-                Dashboard
-            </button>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <button
-                class="nav-link top-button pt-0 pb-1 ms-2 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" id="service_sla" href="#delayedflights" aria-selected="false" role="tab"
-                tabindex="-1">
-                Delayed Flights
-            </button>
-        </li>
+        @can('Networks Dashboard View')
+            <li class="nav-item-inner px-0" role="presentation">
+                <button
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                    data-bs-toggle="tab" href="#dashboard" aria-selected="true" role="tab" tabindex="-1">
+                    Dashboard
+                </button>
+            </li>
+        @endcan
+
+        @can('Networks Delayed Flights View')
+            <li class="nav-item-inner px-0" role="presentation">
+                <button
+                    class="nav-link top-button pt-0 pb-1 ms-2 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    data-bs-toggle="tab" id="service_sla" href="#delayedflights" aria-selected="false" role="tab"
+                    tabindex="-1">
+                    Delayed Flights
+                </button>
+            </li>
+        @endcan
+
+
     </ul>
     <div class="tab-content">
-        <div class="tab-pane show active" id="dashboard" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="row">
-                <div class="col-6 mt-4" id="punctualityTable">
-                    @include('pages.apps.occ.punctuality.partials.punctuality-table')
+        @can('Networks Dashboard View')
+            <div class="tab-pane show active" id="dashboard" role="tabpanel" aria-labelledby="flightsTab-tab">
+                <div class="row">
+                    <div class="col-6 mt-4" id="punctualityTable">
+                        @include('pages.apps.occ.punctuality.partials.punctuality-table')
 
-                </div>
-                <div class="col-6 mt-4" id="delayTable">
-                    @include('pages.apps.occ.punctuality.partials.delay-table')
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-6 mt-4">
-                    <div class="BlueBg px-2 py-1 text-light">Punctuality</div>
-                    <div id="kt_charts_widget_27_500" class="min-h-auto mb-3 h-250px">
+                    </div>
+                    <div class="col-6 mt-4" id="delayTable">
+                        @include('pages.apps.occ.punctuality.partials.delay-table')
                     </div>
                 </div>
-                <div class="col-6 mt-4">
-                    <div class="BlueBg px-2 py-1 text-light">Reasons Of Delay</div>
-                    <div class="card-body pt-2 pb-4">
-                        {{--                        <div class="d-flex justify-content-center w-100"> --}}
-                        {{--                            <div class="d-flex fs-6 fw-semibold align-items-center"> --}}
-                        {{--                                <div class="bullet w-8px h-6px rounded-2 bg-danger me-3"></div> --}}
-                        {{--                                <div class="text-gray-500 flex-grow-1 me-4">BA RA</div> --}}
-                        {{--                            </div> --}}
-                        {{--                            <div class="d-flex fs-6 fw-semibold align-items-center my-3"> --}}
-                        {{--                                <div class="bullet w-8px h-6px rounded-2 bg-success me-3"></div> --}}
-                        {{--                                <div class="text-gray-500 flex-grow-1 me-4">BA GA</div> --}}
-                        {{--                            </div> --}}
-                        {{--                            <div class="d-flex fs-6 fw-semibold align-items-center"> --}}
-                        {{--                                <div class="bullet w-8px h-6px rounded-2 me-3" style="background-color: #E4E6EF"> --}}
-                        {{--                                </div> --}}
-                        {{--                                <div class="text-gray-500 flex-grow-1 me-4">Others</div> --}}
-                        {{--                            </div> --}}
-                        {{--                        </div> --}}
-                        <div class="d-flex flex-center me-5 pt-2">
-                            {{--                            <div id="kt_card_widget_4_chart" style="min-width: 200px; min-height: 200px" --}}
-                            {{--                                 data-kt-size="200" data-kt-line="50"> --}}
-                            {{--                                <span></span> --}}
-                            {{--                                <canvas height="20" width="10"></canvas> --}}
+                <div class="row">
+                    <div class="col-6 mt-4">
+                        <div class="BlueBg px-2 py-1 text-light">Punctuality</div>
+                        <div id="kt_charts_widget_27_500" class="min-h-auto mb-3 h-250px">
+                        </div>
+                    </div>
+                    <div class="col-6 mt-4">
+                        <div class="BlueBg px-2 py-1 text-light">Reasons Of Delay</div>
+                        <div class="card-body pt-2 pb-4">
+                            {{--                        <div class="d-flex justify-content-center w-100"> --}}
+                            {{--                            <div class="d-flex fs-6 fw-semibold align-items-center"> --}}
+                            {{--                                <div class="bullet w-8px h-6px rounded-2 bg-danger me-3"></div> --}}
+                            {{--                                <div class="text-gray-500 flex-grow-1 me-4">BA RA</div> --}}
                             {{--                            </div> --}}
-                            <div id="kt_card_widget_4_chart" style="min-width: 200px; min-height: 200px"
-                                data-kt-size="200" data-kt-line="50">
-                                <canvas id="myChart" width="200" height="200"></canvas>
+                            {{--                            <div class="d-flex fs-6 fw-semibold align-items-center my-3"> --}}
+                            {{--                                <div class="bullet w-8px h-6px rounded-2 bg-success me-3"></div> --}}
+                            {{--                                <div class="text-gray-500 flex-grow-1 me-4">BA GA</div> --}}
+                            {{--                            </div> --}}
+                            {{--                            <div class="d-flex fs-6 fw-semibold align-items-center"> --}}
+                            {{--                                <div class="bullet w-8px h-6px rounded-2 me-3" style="background-color: #E4E6EF"> --}}
+                            {{--                                </div> --}}
+                            {{--                                <div class="text-gray-500 flex-grow-1 me-4">Others</div> --}}
+                            {{--                            </div> --}}
+                            {{--                        </div> --}}
+                            <div class="d-flex flex-center me-5 pt-2">
+                                {{--                            <div id="kt_card_widget_4_chart" style="min-width: 200px; min-height: 200px" --}}
+                                {{--                                 data-kt-size="200" data-kt-line="50"> --}}
+                                {{--                                <span></span> --}}
+                                {{--                                <canvas height="20" width="10"></canvas> --}}
+                                {{--                            </div> --}}
+                                <div id="kt_card_widget_4_chart" style="min-width: 200px; min-height: 200px"
+                                    data-kt-size="200" data-kt-line="50">
+                                    <canvas id="myChart" width="200" height="200"></canvas>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="tab-pane fade " id="delayedflights" role="tabpanel" aria-labelledby="flightsTab-tab">
-            @include('pages.apps.occ.punctuality.partials.delay-flights')
-        </div>
+        @endcan
+
+        @can('Networks Delayed Flights View')
+            <div class="tab-pane fade " id="delayedflights" role="tabpanel" aria-labelledby="flightsTab-tab">
+                @include('pages.apps.occ.punctuality.partials.delay-flights')
+            </div>
+        @endcan
+
     </div>
 
 
@@ -789,11 +805,9 @@
                         `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
                 }
             });
-
         </script>
 
         <script>
-            
             $(document).ready(function() {
 
 
@@ -952,50 +966,52 @@
 
 
             });
-            document.addEventListener("DOMContentLoaded", function () {
-    setTimeout(() => {
-        const monthSelect = document.getElementById('monthSelect');
-        const yearSelect = document.getElementById('yearSelect');
-        const periodSelect = document.getElementById('periodSelect');
+            document.addEventListener("DOMContentLoaded", function() {
+                setTimeout(() => {
+                    const monthSelect = document.getElementById('monthSelect');
+                    const yearSelect = document.getElementById('yearSelect');
+                    const periodSelect = document.getElementById('periodSelect');
 
-        const currentDate = new Date();
-        const currentYear = currentDate.getFullYear();
-        const currentMonth = currentDate.getMonth() + 1;
-        const currentDay = currentDate.getDate();
+                    const currentDate = new Date();
+                    const currentYear = currentDate.getFullYear();
+                    const currentMonth = currentDate.getMonth() + 1;
+                    const currentDay = currentDate.getDate();
 
-        // Set year and month after DOM is fully ready
-        yearSelect.value = currentYear;
-        monthSelect.value = currentMonth;
+                    // Set year and month after DOM is fully ready
+                    yearSelect.value = currentYear;
+                    monthSelect.value = currentMonth;
 
-        function updatePeriodOptions(selectedYear, selectedMonth) {
-            periodSelect.innerHTML = '<option value="" selected disabled>Select Period</option>';
+                    function updatePeriodOptions(selectedYear, selectedMonth) {
+                        periodSelect.innerHTML = '<option value="" selected disabled>Select Period</option>';
 
-            const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
+                        const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
 
-            const monthlyOption = new Option('Monthly', `monthly-${selectedYear}-${selectedMonth}`);
-            const biMonthly1 = new Option('Bi-Monthly 1-15', `bi-monthly-1-15-${selectedYear}-${selectedMonth}`);
-            const biMonthly2 = new Option(`Bi-Monthly 16-${daysInMonth}`, `bi-monthly-16-${daysInMonth}-${selectedYear}-${selectedMonth}`);
+                        const monthlyOption = new Option('Monthly', `monthly-${selectedYear}-${selectedMonth}`);
+                        const biMonthly1 = new Option('Bi-Monthly 1-15',
+                            `bi-monthly-1-15-${selectedYear}-${selectedMonth}`);
+                        const biMonthly2 = new Option(`Bi-Monthly 16-${daysInMonth}`,
+                            `bi-monthly-16-${daysInMonth}-${selectedYear}-${selectedMonth}`);
 
-            periodSelect.add(monthlyOption);
-            periodSelect.add(biMonthly1);
-            periodSelect.add(biMonthly2);
+                        periodSelect.add(monthlyOption);
+                        periodSelect.add(biMonthly1);
+                        periodSelect.add(biMonthly2);
 
-            if (selectedYear === currentYear && selectedMonth === currentMonth) {
-                periodSelect.value = currentDay <= 15 ? biMonthly1.value : biMonthly2.value;
-            }
-        }
+                        if (selectedYear === currentYear && selectedMonth === currentMonth) {
+                            periodSelect.value = currentDay <= 15 ? biMonthly1.value : biMonthly2.value;
+                        }
+                    }
 
-        yearSelect.addEventListener('change', () => {
-            updatePeriodOptions(parseInt(yearSelect.value), parseInt(monthSelect.value));
-        });
+                    yearSelect.addEventListener('change', () => {
+                        updatePeriodOptions(parseInt(yearSelect.value), parseInt(monthSelect.value));
+                    });
 
-        monthSelect.addEventListener('change', () => {
-            updatePeriodOptions(parseInt(yearSelect.value), parseInt(monthSelect.value));
-        });
+                    monthSelect.addEventListener('change', () => {
+                        updatePeriodOptions(parseInt(yearSelect.value), parseInt(monthSelect.value));
+                    });
 
-        updatePeriodOptions(currentYear, currentMonth);
-    }, 50); // Delay to let everything else (like Livewire/Blade re-render) settle
-});
+                    updatePeriodOptions(currentYear, currentMonth);
+                }, 50); // Delay to let everything else (like Livewire/Blade re-render) settle
+            });
         </script>
     @endpush
 </x-default-layout>
