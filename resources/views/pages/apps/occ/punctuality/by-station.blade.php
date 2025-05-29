@@ -228,47 +228,55 @@
         @include('pages.apps.occ.punctuality.partials.otp_table')
     </div>
 
-    <div class="card-body d-flex  py-0 px-3">
+ <div class="card-body d-flex flex-column py-0 px-3">
 
-        <div class="row">
-            <div class="col ps-0">
-                <div class="card m-2 ms-0">
-
-                    <h4 class="p-5">On-Time</h4>
-                    <div id="kt_charts_widget_38chart" class="h-200px w-400px">
-                    </div>
-                </div>
-
-            </div>
-            <div class="col ps-0">
-                <div class="card m-2 ms-0">
-
-                    <h4 class="p-5">Within 30 min</h4>
-                    <div id="kt_charts_widget_38chart_2" class="h-200px w-400px">
-                    </div>
-                </div>
+    <div class="row">
+        <div class="col-6">
+            <div class="card m-2">
+                <h4 class="p-5">On-Time</h4>
+                <div id="kt_charts_widget_38chart" class="h-200px w-100"></div>
             </div>
         </div>
-        <div class="row">
-            <div class="col pe-0">
-                <div class="card m-2 me-0">
-
-                    <h4 class="p-5">Within 15 min</h4>
-                    <div id="kt_charts_widget_38chart_1" class="h-200px w-400px">
-                    </div>
-                </div>
-
-            </div>
-            <div class="col pe-0">
-                <div class="card m-2 me-0">
-
-                    <h4 class="p-5">Above 1 hr</h4>
-                    <div id="kt_charts_widget_38chart_3" class="h-200px w-400px">
-                    </div>
-                </div>
+        <div class="col-6">
+            <div class="card m-2">
+                <h4 class="p-5">Within 30 min</h4>
+                <div id="kt_charts_widget_38chart_2" class="h-200px w-100"></div>
             </div>
         </div>
     </div>
+
+    <div class="row">
+        <div class="col-6">
+            <div class="card m-2">
+                <h4 class="p-5">Within 15 min</h4>
+                <div id="kt_charts_widget_38chart_1" class="h-200px w-100"></div>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="card m-2">
+                <h4 class="p-5">Above 1 hr</h4>
+                <div id="kt_charts_widget_38chart_3" class="h-200px w-100"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-6">
+            <div class="card m-2">
+                <h4 class="p-5">Within 60 min</h4>
+                <div id="kt_charts_widget_38chart_4" class="h-200px w-100"></div>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="card m-2">
+                <h4 class="p-5">Other</h4>
+                <div id="kt_charts_widget_38chart_5" class="h-200px w-100"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
 
 
 
@@ -556,6 +564,10 @@
                                 '--bs-orange', response.chart.within_30_mins, airportLabels);
                             loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr',
                                 '--bs-pink', response.chart.above_60_mins, airportLabels);
+                            loadStationGraph('kt_charts_widget_38chart_4', 'Within 60 min',
+                                '--bs-red', response.chart.within_60_mins, airportLabels);
+                            loadStationGraph('kt_charts_widget_38chart_5', 'Other',
+                                '--bs-grey', response.chart.other, airportLabels);
                         },
                         error: function() {
                             console.log("Request failed");
