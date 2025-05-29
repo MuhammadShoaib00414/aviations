@@ -738,8 +738,6 @@ class OTPNetworkController extends Controller
                 'within_60_mins' => 0,
                 'above_60_mins' => 0,
                 'total_flights' => 0,
-                'other' => 0,
-
             ]
         ])->toArray();
 
@@ -850,11 +848,11 @@ class OTPNetworkController extends Controller
                 if (in_array($departureAirportId, $handlingAirportIds)) {
                     $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
                     $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
-                    if (!$actualTime || !$scheduledTime) {
-                        $airportData[$departureAirportId]['other']++;
-                        $airportData[$departureAirportId]['total_flights']++;
-                        continue;
-                    }
+                    // if (!$actualTime || !$scheduledTime) {
+                    //     $airportData[$departureAirportId]['other']++;
+                    //     $airportData[$departureAirportId]['total_flights']++;
+                    //     continue;
+                    // }
                     $this->calculateTimeCategories(
                         $actualTime,
                         $scheduledTime,
@@ -872,11 +870,11 @@ class OTPNetworkController extends Controller
                 if (in_array($arrivalAirportId, $handlingAirportIds)) {
                     $actualTime = $flight->ata ? Carbon::parse($flight->ata) : null;
                     $scheduledTime = $flight->sta ? Carbon::parse($flight->sta) : null;
-                    if (!$actualTime || !$scheduledTime) {
-                        $airportData[$arrivalAirportId]['other']++;
-                        $airportData[$arrivalAirportId]['total_flights']++;
-                        continue;
-                    }
+                    // if (!$actualTime || !$scheduledTime) {
+                    //     $airportData[$arrivalAirportId]['other']++;
+                    //     $airportData[$arrivalAirportId]['total_flights']++;
+                    //     continue;
+                    // }
                     $this->calculateTimeCategories(
                         $actualTime,
                         $scheduledTime,
@@ -922,11 +920,11 @@ class OTPNetworkController extends Controller
                 'count' => array_sum(array_column($airportData, 'above_60_mins')),
                 'percentage' => round((array_sum(array_column($airportData, 'above_60_mins')) / $totalFlights) * 100, 2),
             ],
-            [
-                'time_category' => 'Other',
-                'count' => array_sum(array_column($airportData, 'other')),
-                'percentage' => round((array_sum(array_column($airportData, 'other')) / $totalFlights) * 100, 2),
-            ],
+            // [
+            //     'time_category' => 'Other',
+            //     'count' => array_sum(array_column($airportData, 'other')),
+            //     'percentage' => round((array_sum(array_column($airportData, 'other')) / $totalFlights) * 100, 2),
+            // ],
         ];
 
         // Create chart data
@@ -1039,8 +1037,7 @@ class OTPNetworkController extends Controller
         $itineraries = Flight::whereNotNull('itinerary')->distinct()->pluck('itinerary');
         $flights = Flight::select('id', 'flight_datetime', 'flight_info', 'itinerary')->get();
 
-        return view(
-            'pages.apps.occ.punctuality.by-station',
+        return view('pages.apps.occ.punctuality.by-station',
             compact('airlines', 'airports', 'itineraries', 'flights')
         );
     }
@@ -1186,11 +1183,11 @@ class OTPNetworkController extends Controller
                 if (in_array($departureAirportId, $handlingAirportIds)) {
                     $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
                     $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
-                    if (!$actualTime || !$scheduledTime) {
-                        $airportData[$departureAirportId]['other']++;
-                        $airportData[$departureAirportId]['total_flights']++;
-                        continue;
-                    }
+                    // if (!$actualTime || !$scheduledTime) {
+                    //     $airportData[$departureAirportId]['other']++;
+                    //     $airportData[$departureAirportId]['total_flights']++;
+                    //     continue;
+                    // }
                     $this->calculateTimeCategories(
                         $actualTime,
                         $scheduledTime,
@@ -1208,11 +1205,11 @@ class OTPNetworkController extends Controller
                 if (in_array($arrivalAirportId, $handlingAirportIds)) {
                     $actualTime = $flight->ata ? Carbon::parse($flight->ata) : null;
                     $scheduledTime = $flight->sta ? Carbon::parse($flight->sta) : null;
-                    if (!$actualTime || !$scheduledTime) {
-                        $airportData[$arrivalAirportId]['other']++;
-                        $airportData[$arrivalAirportId]['total_flights']++;
-                        continue;
-                    }
+                    // if (!$actualTime || !$scheduledTime) {
+                    //     $airportData[$arrivalAirportId]['other']++;
+                    //     $airportData[$arrivalAirportId]['total_flights']++;
+                    //     continue;
+                    // }
                     $this->calculateTimeCategories(
                         $actualTime,
                         $scheduledTime,
@@ -1234,7 +1231,7 @@ class OTPNetworkController extends Controller
         $within30MinData = array_column($airportData, 'within_30_mins');
         $within60MinData = array_column($airportData, 'within_60_mins');
         $above60MinData = array_column($airportData, 'above_60_mins');
-        $other = array_column($airportData, 'other');
+        // $other = array_column($airportData, 'other');
         $totalFlightsData = array_column($airportData, 'total_flights');
 
 
@@ -1248,7 +1245,7 @@ class OTPNetworkController extends Controller
             'within_30_mins' => $within30MinData,
             'above_60_mins' => $above60MinData,
             'within_60_mins' => $within60MinData,
-            'other' => $other,
+            // 'other' => $other,
             'total_flights' => $totalFlightsData,
         ];
 
@@ -1262,7 +1259,7 @@ class OTPNetworkController extends Controller
             'within30MinData',
             'within60MinData',
             'above60MinData',
-            'other'
+            // 'other'
         ))->render();
 
         return response()->json([
@@ -1672,5 +1669,176 @@ class OTPNetworkController extends Controller
         });
 
         return response()->json(['data' => $flightsData]);
+    }
+
+       public function otpByAirline(Request $request)
+    {
+        $startDate = '2025-04-30';
+        $endDate = '2025-05-10';
+
+        $handlingAirports = Airport::where('handling_airport', 1)
+            ->get(['id', 'iata_code'])
+            ->keyBy('id');
+
+        $handlingAirportIds = $handlingAirports->keys()->toArray();
+
+        $flightData = Flight::where('status', 'Active')
+            ->whereNotNull('airline_id')
+            ->whereNull('deleted_at')
+            ->whereBetween('flight_datetime', [$startDate, $endDate])
+            ->where(function ($query) use ($handlingAirportIds) {
+                $query->whereIn('departure_airport_id', $handlingAirportIds)
+                    ->orWhereIn('arrival_airport_id', $handlingAirportIds);
+            })
+            ->whereExists(function ($subQuery) {
+                $subQuery->selectRaw(1)
+                    ->from('airline_otp_settings')
+                    ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
+                    ->where(function ($inner) {
+                        $inner->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
+                            ->orWhereColumn('airline_otp_settings.airport_id', 'flights.arrival_airport_id');
+                    })
+                    ->where(function ($inner) {
+                        $inner->where('airline_otp_settings.call_sign_operator', true)
+                            ->orWhere(function ($q) {
+                                $q->where('airline_otp_settings.call_sign_operator', true)
+                                    ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
+                            });
+                    });
+            })
+
+            ->get(['departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
+
+        //        //OTP By Airline - Arrival
+        $arrivalAirlineData = [];
+
+        foreach ($flightData as $flight) {
+            $airlineId = $flight->airline_id;
+            $arrivalAirportId = $flight->arrival_airport_id;
+
+            if (!isset($arrivalAirlineData[$airlineId])) {
+                $arrivalAirlineData[$airlineId] = [
+                    'total_flights' => 0,
+                    'on_time' => 0,
+                    'within_15_min' => 0,
+                    'within_30_min' => 0,
+                    'within_60_min' => 0,
+                    'above_60_min' => 0,
+                    'other' => 0,
+                ];
+            }
+
+            if (in_array($arrivalAirportId, $handlingAirportIds)) {
+                $actualTime = $flight->ata ? Carbon::parse($flight->ata) : null;
+                $scheduledTime = $flight->sta ? Carbon::parse($flight->sta) : null;
+
+                if (!$actualTime || !$scheduledTime) {
+                    $arrivalAirlineData[$airlineId]['other']++;
+                    $arrivalAirlineData[$airlineId]['total_flights']++;
+                    continue;
+                }
+
+
+                $this->calculateAirlineTimeCategories(
+                    $actualTime,
+                    $scheduledTime,
+                    $arrivalAirlineData[$airlineId]['on_time'],
+                    $arrivalAirlineData[$airlineId]['within_15_min'],
+                    $arrivalAirlineData[$airlineId]['within_30_min'],
+                    $arrivalAirlineData[$airlineId]['within_60_min'],
+                    $arrivalAirlineData[$airlineId]['above_60_min']
+                );
+
+                $arrivalAirlineData[$airlineId]['total_flights']++;
+            }
+        }
+
+
+        // OTP By Airline - Departure
+        $departureAirlineData = [];
+
+        foreach ($flightData as $flight) {
+            $airlineId = $flight->airline_id;
+            $departureAirportId = $flight->departure_airport_id; // Fixed typo
+
+            if (!isset($departureAirlineData[$airlineId])) {
+                $departureAirlineData[$airlineId] = [
+                    'total_flights' => 0,
+                    'on_time' => 0,
+                    'within_15_min' => 0,
+                    'within_30_min' => 0,
+                    'within_60_min' => 0,
+                    'above_60_min' => 0,
+                    'other' => 0,
+
+                ];
+            }
+
+            if (in_array($departureAirportId, $handlingAirportIds)) {
+                $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
+                $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
+
+                if (!$actualTime || !$scheduledTime) {
+                    $departureAirlineData[$airlineId]['other']++;
+                    $departureAirlineData[$airlineId]['total_flights']++;
+                    continue;
+                }
+
+
+                if ($actualTime && $scheduledTime) {
+
+                    $this->calculateAirlineTimeCategories(
+                        $actualTime,
+                        $scheduledTime,
+                        $departureAirlineData[$airlineId]['on_time'],
+                        $departureAirlineData[$airlineId]['within_15_min'],
+                        $departureAirlineData[$airlineId]['within_30_min'],
+                        $departureAirlineData[$airlineId]['within_60_min'],
+                        $departureAirlineData[$airlineId]['above_60_min']
+                    );
+
+                    $departureAirlineData[$airlineId]['total_flights']++;
+                }
+            }
+        }
+
+
+
+
+
+        // Filter out airlines with zero flights
+
+        $arrivalAirlineData = collect($arrivalAirlineData)
+            ->filter(function ($data) {
+                return $data['total_flights'] > 0;
+            })
+            ->map(function ($data, $airlineId) {
+                $airline = Airline::where('id', $airlineId)->select('name')->first();
+                $data['airline_name'] = $airline ? $airline->name : '-';
+                return $data;
+            })
+            ->sortByDesc('total_flights')
+            ->toArray();
+
+
+        $departureAirlineData = collect($departureAirlineData)
+            ->filter(function ($data) {
+                return $data['total_flights'] > 0;
+            })
+            ->map(function ($data, $airlineId) {
+                $airline =  Airline::where('id', $airlineId)->select('name')->first();
+                $data['airline_name'] = $airline ? $airline->name : '-';
+                return $data;
+            })
+            ->sortByDesc('total_flights')
+            ->toArray();
+
+
+        return view('pages.dashboards.partials.otp_by_airline', compact(
+            'arrivalAirlineData',
+            'departureAirlineData',
+            'startDate',
+            'endDate'
+        ));
     }
 }
