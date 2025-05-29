@@ -210,12 +210,7 @@ class DashboardController extends Controller
             $departureAirportId = $flight->departure_airport_id;
             $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
             $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
-
-            if (!$actualTime || !$scheduledTime) {
-                $airportData[$departureAirportId]['total_flights']++;
-                continue;
-            }
-
+            
             if ($actualTime && $scheduledTime) {
                 $this->calculateTimeCategories(
                     $actualTime,
@@ -316,10 +311,7 @@ class DashboardController extends Controller
             $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
             $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
 
-            if (!$actualTime || !$scheduledTime) {
-                $airportData[$departureAirportId]['total_flights']++;
-                continue;
-            }
+
 
             if ($actualTime && $scheduledTime) {
                 $this->calculateTimeCategories(
@@ -451,7 +443,6 @@ class DashboardController extends Controller
                     'within_30_min' => 0,
                     'within_60_min' => 0,
                     'above_60_min' => 0,
-                    'other' => 0,
                 ];
             }
 
@@ -459,11 +450,7 @@ class DashboardController extends Controller
                 $actualTime = $flight->ata ? Carbon::parse($flight->ata) : null;
                 $scheduledTime = $flight->sta ? Carbon::parse($flight->sta) : null;
 
-                if (!$actualTime || !$scheduledTime) {
-                    $arrivalAirlineData[$airlineId]['other']++;
-                    $arrivalAirlineData[$airlineId]['total_flights']++;
-                    continue;
-                }
+
 
 
                 $this->calculateAirlineTimeCategories(
@@ -496,7 +483,6 @@ class DashboardController extends Controller
                     'within_30_min' => 0,
                     'within_60_min' => 0,
                     'above_60_min' => 0,
-                    'other' => 0,
 
                 ];
             }
@@ -505,11 +491,7 @@ class DashboardController extends Controller
                 $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
                 $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
 
-                if (!$actualTime || !$scheduledTime) {
-                    $departureAirlineData[$airlineId]['other']++;
-                    $departureAirlineData[$airlineId]['total_flights']++;
-                    continue;
-                }
+
 
 
                 if ($actualTime && $scheduledTime) {

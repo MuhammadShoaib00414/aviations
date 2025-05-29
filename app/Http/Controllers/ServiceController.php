@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Service;
+use App\Models\Module;
+use App\Models\User;
+use App\Models\UserActivity;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
@@ -16,8 +19,8 @@ class ServiceController extends Controller
      */
     public function index(Request $request)
     {
-            addJavascriptFile('assets/js/custom/lodash.min.js');
-            addJavascriptFile('assets/js/custom/crud.js');
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
             $instance = Service::query()
@@ -42,10 +45,10 @@ class ServiceController extends Controller
                     return $row->turn_staff_min ?: ' ';
                 })
                 ->addColumn('turn_report_time', function ($row) {
-                    return $row->turn_report_time?formatMinutes($row->turn_report_time):null;
+                    return $row->turn_report_time ? formatMinutes($row->turn_report_time) : null;
                 })
                 ->addColumn('turn_release_time', function ($row) {
-                    return $row->turn_release_time?formatMinutes($row->turn_release_time):null;
+                    return $row->turn_release_time ? formatMinutes($row->turn_release_time) : null;
                 })
                 ->editColumn('tur_duration', function ($row) {
                     $turn_report_time = $row->turn_report_time ? $row->turn_report_time : null;
@@ -55,18 +58,16 @@ class ServiceController extends Controller
                         return null; // Show null instead of 0
                     }
 
-                    if($row->turn_report_type == "Before Arrival" && $row->turn_release_type == "Before Departure") {
+                    if ($row->turn_report_type == "Before Arrival" && $row->turn_release_type == "Before Departure") {
                         $tur_duration =  abs($turn_report_time - $turn_release_time);
                         return formatMinutes($tur_duration);
-                     }elseif($row->turn_report_type == "After Arrival" && $row->turn_release_type == "After Departure") {
+                    } elseif ($row->turn_report_type == "After Arrival" && $row->turn_release_type == "After Departure") {
                         $tur_duration = abs($turn_report_time - $turn_release_time);
                         return formatMinutes($tur_duration);
-                    }
-                    else{
+                    } else {
                         $tur_duration = ($turn_report_time + $turn_release_time);
                         return formatMinutes($tur_duration);
                     }
-
                 })
 
                 ->editColumn('arr_staff_req', function ($row) {
@@ -76,10 +77,10 @@ class ServiceController extends Controller
                     return $row->arr_staff_min ?: '  ';
                 })
                 ->addColumn('arr_report_time', function ($row) {
-                    return $row->arr_report_time?formatMinutes($row->arr_report_time):null;
+                    return $row->arr_report_time ? formatMinutes($row->arr_report_time) : null;
                 })
                 ->addColumn('arr_release_time', function ($row) {
-                    return $row->arr_release_time?formatMinutes($row->arr_release_time):null;
+                    return $row->arr_release_time ? formatMinutes($row->arr_release_time) : null;
                 })
                 ->addColumn('arr_duration', function ($row) {
                     $arr_report_time = $row->arr_report_time ? $row->arr_report_time : null;
@@ -97,11 +98,10 @@ class ServiceController extends Controller
 
                         $arr_duration = abs($arr_report_time - $arr_release_time);
                         return formatMinutes($arr_duration);
-                    }else{
+                    } else {
                         $arr_duration = ($arr_report_time + $arr_release_time);
                         return formatMinutes($arr_duration);
                     }
-
                 })
 
                 ->editColumn('dep_staff_req', function ($row) {
@@ -111,10 +111,10 @@ class ServiceController extends Controller
                     return $row->dep_staff_min ?: '  ';
                 })
                 ->addColumn('dep_report_time', function ($row) {
-                    return $row->dep_report_time?formatMinutes($row->dep_report_time):null;
+                    return $row->dep_report_time ? formatMinutes($row->dep_report_time) : null;
                 })
                 ->addColumn('dep_release_time', function ($row) {
-                    return $row->dep_release_time?formatMinutes($row->dep_release_time):null;
+                    return $row->dep_release_time ? formatMinutes($row->dep_release_time) : null;
                 })
                 ->editColumn('dep_duration', function ($row) {
 
@@ -125,20 +125,17 @@ class ServiceController extends Controller
                         return null; // Show null instead of 0
                     }
 
-                    if($row->dep_report_type == "Before Departure" && $row->dep_release_type == "Before Departure" ) {
+                    if ($row->dep_report_type == "Before Departure" && $row->dep_release_type == "Before Departure") {
 
                         $dep_duration =  abs($dep_report_time - $dep_release_time);
                         return formatMinutes($dep_duration);
-                    }elseif ($row->dep_release_type == "After Departure" &&  $row->dep_report_type == "After Departure") {
+                    } elseif ($row->dep_release_type == "After Departure" &&  $row->dep_report_type == "After Departure") {
                         $dep_duration = abs($dep_report_time - $dep_release_time);
                         return formatMinutes($dep_duration);
-
-                    }else{
+                    } else {
                         $dep_duration =  ($dep_report_time + $dep_release_time);
                         return formatMinutes($dep_duration);
                     }
-
-
                 })
 
                 ->editColumn('effective_from', function ($row) {
@@ -180,12 +177,93 @@ class ServiceController extends Controller
                 })
 
 
-                ->rawColumns(['id', 'turn_report_time','turn_release_time','tur_duration','arr_report_time','arr_release_time','arr_duration','dep_duration','dep_report_time','dep_release_time','actions'])
+                ->rawColumns(['id', 'turn_report_time', 'turn_release_time', 'tur_duration', 'arr_report_time', 'arr_release_time', 'arr_duration', 'dep_duration', 'dep_report_time', 'dep_release_time', 'actions'])
                 ->make();
         }
     }
 
-    public function create(){
+
+    public function getServiceLog()
+    {
+        $module = Module::where('name', 'Airline Service')->first();
+        $serviceLogs = UserActivity::where('module_id', $module->id)->get();
+
+        $data = $serviceLogs->map(function ($log) {
+            $createdValue = json_decode($log->created_value, true);
+            $updatedValue = json_decode($log->updated_value, true);
+            $createdValueFormattedData = "";
+            $updatedValueFormattedData = "";
+
+            if (is_array($createdValue)) {
+                foreach ($createdValue as $item) {
+                    if (isset($item['key']) && isset($item['value'])) {
+                        $key = str_replace('_', ' ', $item['key']);
+                        $value = $item['value'];
+
+
+                        if (is_bool($value)) {
+                            $value = $value ? 'True' : 'False';
+                        }
+
+
+                        if ($value !== "" && $value !== null) {
+                            $createdValueFormattedData .= strtoupper($key) . ": " . $value . "<br>";
+                        }
+                    }
+                }
+            }
+
+            if (is_array($updatedValue)) {
+                foreach ($updatedValue as $item) {
+                    if (isset($item['key']) && isset($item['value'])) {
+                        $key = str_replace('_', ' ', $item['key']);
+                        $value = $item['value'];
+
+
+                        if (is_bool($value)) {
+                            $value = $value ? 'True' : 'False';
+                        }
+
+
+                        if ($value !== "" && $value !== null) {
+                            $updatedValueFormattedData .= strtoupper($key) . ": " . $value . "<br>";
+                        }
+                    }
+                }
+            }
+
+            $action = '';
+
+            if ($log->action == 'Created') {
+                $action = '<span class="text-success">Created</span>';
+            } else if ($log->action == 'Updated') {
+                $action = '<span class="text-info">Updated</span>';
+            } else if ($log->action == 'Deleted') {
+                $action = '<span class="text-danger">Deleted</span>';
+            }
+
+            $user = User::find($log->user_id);
+
+
+
+            return [
+                'sla' => $log->service_name ?? '-',
+                'previous_value' => $updatedValueFormattedData ? $createdValueFormattedData : '-',
+                'new_value' => $updatedValueFormattedData ?  $updatedValueFormattedData : $createdValueFormattedData,
+                'action' => $action,
+                'user' => ucwords($user->name),
+                'time' => $log->time  ? Carbon::parse($log->time)->format('Y-m-d H:i') : '-',
+            ];
+        });
+
+        return datatables()->of($data)
+            ->addIndexColumn()
+            ->rawColumns(['action', 'previous_value', 'new_value'])
+            ->make(true);
+    }
+
+    public function create()
+    {
         return view('pages.apps.airlines.partials.addService');
     }
 
@@ -259,33 +337,155 @@ class ServiceController extends Controller
 
         try {
             if ($id) {
+                $service = Service::findOrFail($id);
+
+                $oldValues = [
+                    'ABBR' => $service->abbr,
+                    'Name' => $service->name,
+                    'INCLUDE_ALL_STATIONS' => $service->include_all_stations ? "True" : "False",
+
+                    'DEPARTURE_SERVICE' => (bool)$service->departure_service,
+                    'DEP_STAFF_REQ' => $service->dep_staff_req ? $service->dep_staff_req : '',
+                    'DEP_STAFF_MIN' => $service->dep_staff_min ? $service->dep_staff_min : '',
+                    'DEP_REPORT_TIME' => $service->dep_report_time ? $service->dep_report_time . ' Minutes ' . $service->dep_report_type : '',
+                    'DEP_RELEASE_TIME' => $service->dep_release_time ?  $service->dep_release_time . ' Minutes ' . $service->dep_release_type : '',
+
+                    'ARRIVAL_SERVICE' => (bool)$service->arrival_service,
+                    'ARR_STAFF_REQ' => $service->arr_staff_req ? $service->arr_staff_req : '',
+                    'ARR_STAFF_MIN' => $service->arr_staff_min ? $service->arr_staff_min : '',
+                    'ARR_REPORT_TIME' => $service->arr_report_time ? $service->arr_report_time . ' Minutes ' . $service->arr_report_type : '',
+                    'ARR_RELEASE_TIME' => $service->arr_release_time ?  $service->arr_release_time . ' Minutes ' . $service->arr_release_type : '',
+
+                    'TURNAROUND_SERVICE' => (bool)$service->turnaround_service,
+                    'TURN_STAFF_REQ' => $service->turn_staff_req ? $service->turn_staff_req : '',
+                    'TURN_STAFF_MIN' => $service->turn_staff_min ? $service->turn_staff_min : '',
+                    'TURN_REPORT_TIME' => $service->turn_report_time ? $service->turn_report_time . ' Minutes ' . $service->turn_report_type : '',
+                    'TURN_RELEASE_TIME' => $service->turn_release_time ? $service->turn_release_time . ' Minutes ' . $service->turn_release_type : ''
+                ];
+
+                // Naye values prepare karo (new values)
+                $newValues = [
+                    'ABBR' => $request->abbr,
+                    'Name' => $request->name,
+                    'INCLUDE_ALL_STATIONS' => $request->input('include_all_stations') ? "True" : "False",
+
+                    'DEPARTURE_SERVICE' => (bool)$request->input('departure_service'),
+                    'DEP_STAFF_REQ' => $request->input('departure_service') ? $request->input('dep_staff_req') : '',
+                    'DEP_STAFF_MIN' => $request->input('departure_service') ? $request->input('dep_staff_min') : '',
+                    'DEP_REPORT_TIME' => $request->input('departure_service') ? $request->input('dep_report_time') . ' Minutes ' . $request->input('dep_report_type') : '',
+                    'DEP_RELEASE_TIME' => $request->input('departure_service') ? $request->input('dep_release_time') . ' Minutes ' . $request->input('dep_release_type') : '',
+
+                    'ARRIVAL_SERVICE' => (bool)$request->input('arrival_service'),
+                    'ARR_STAFF_REQ' => $request->input('arrival_service') ? $request->input('arr_staff_req') : '',
+                    'ARR_STAFF_MIN' => $request->input('arrival_service') ? $request->input('arr_staff_min') : '',
+                    'ARR_REPORT_TIME' => $request->input('arrival_service') ? $request->input('arr_report_time') . ' Minutes ' . $request->input('arr_report_type') : '',
+                    'ARR_RELEASE_TIME' => $request->input('arrival_service') ? $request->input('arr_release_time') . ' Minutes ' . $request->input('arr_release_type') : '',
+
+                    'TURNAROUND_SERVICE' => (bool)$request->input('turnaround_service'),
+                    'TURN_STAFF_REQ' => $request->input('turnaround_service') ? $request->input('turn_staff_req') : '',
+                    'TURN_STAFF_MIN' => $request->input('turnaround_service') ? $request->input('turn_staff_min') : '',
+                    'TURN_REPORT_TIME' => $request->input('turnaround_service') ? $request->input('turn_report_time') . ' Minutes ' . $request->input('turn_report_type') : '',
+                    'TURN_RELEASE_TIME' => $request->input('turnaround_service') ? $request->input('turn_release_time') . ' Minutes ' . $request->input('turn_release_type') : ''
+                ];
+
+                $changedValues = [];
+
+                foreach ($newValues as $key => $newValue) {
+                    if ($oldValues[$key] != $newValue) {
+                        $changedValues[] = [
+                            'key' => $key,
+                            'old_value' => $oldValues[$key],
+                            'new_value' => $newValue
+                        ];
+                    }
+                }
+                if (!empty($changedValues)) {
+                    $module = Module::where('name', 'Airline Service')->first();
+
+                    
+                    $previousValues = [];
+                    $updatedValues = [];
+
+                    foreach ($changedValues as $change) {
+                        $previousValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['old_value']
+                        ];
+
+                        $updatedValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['new_value']
+                        ];
+                    }
+
+                    SaveUserActivity(
+                        $module->id,
+                        'Updated',
+                        $previousValues,   
+                        $updatedValues,    
+                        $request->abbr
+                    );
+                }
+
                 Service::where('id', $id)->update($data);
                 Flasher::addSuccess('Service successfully updated!');
-//                $message = 'Service successfully updated';
+                //                $message = 'Service successfully updated';
             } else {
                 Service::create($data);
+
+
+                $CreatedValue = [
+                    ['key' => 'ABBR', 'value' => $request->abbr],
+                    ['key' => 'Name', 'value' => $request->name],
+                    ['key' => 'INCLUDE_ALL_STATIONS', 'value' => $request->input('include_all_stations') ? "True" : 'False'],
+
+                    ['key' => 'DEPARTURE_SERVICE', 'value' => (bool) $request->input('departure_service')],
+                    ['key' => 'DEP_STAFF_REQ', 'value' => $request->input('departure_service') ? $request->input('dep_staff_req') : ''],
+                    ['key' => 'DEP_STAFF_MIN', 'value' => $request->input('departure_service') ? $request->input('dep_staff_min') : ''],
+                    ['key' => 'DEP_REPORT_TIME', 'value' => $request->input('departure_service') ? $request->input('dep_report_time') . ' Minutes ' . $request->input('dep_report_type')  : ''],
+                    ['key' => 'DEP_RELEASE_TIME', 'value' => $request->input('departure_service') ? $request->input('dep_release_time') . ' Minutes ' . $request->input('dep_release_type')  : ''],
+
+                    ['key' => 'ARRIVAL_SERVICE', 'value' => (bool) $request->input('arrival_service')],
+                    ['key' => 'ARR_STAFF_REQ', 'value' => $request->input('arrival_service') ? $request->input('arr_staff_req') : ''],
+                    ['key' => 'ARR_STAFF_MIN', 'value' => $request->input('arrival_service') ? $request->input('arr_staff_min') : ''],
+                    ['key' => 'ARR_REPORT_TIME', 'value' => $request->input('arrival_service') ? $request->input('arr_report_time') . ' Minutes ' . $request->input('arr_report_type')  : ''],
+                    ['key' => 'ARR_RELEASE_TIME', 'value' => $request->input('arrival_service') ? $request->input('arr_release_time') . ' Minutes ' . $request->input('arr_release_type')  : ''],
+
+                    ['key' => 'TURNAROUND_SERVICE', 'value' => (bool) $request->input('turnaround_service')],
+                    ['key' => 'TURN_STAFF_REQ', 'value' => $request->input('turnaround_service') ? $request->input('turn_staff_req') : ''],
+                    ['key' => 'TURN_STAFF_MIN', 'value' => $request->input('turnaround_service') ? $request->input('turn_staff_min') : ''],
+                    ['key' => 'TURN_REPORT_TIME', 'value' => $request->input('turnaround_service') ? $request->input('turn_report_time') . ' Minutes ' . $request->input('turn_report_type')  : ''],
+                    ['key' => 'TURN_RELEASE_TIME', 'value' => $request->input('turnaround_service') ? $request->input('turn_release_time') . ' Minutes ' . $request->input('turn_release_type') : ''],
+                ];
+
+                $module = Module::where('name', 'Airline Service')->first();
+
+                SaveUserActivity($module->id, 'Created', $CreatedValue, null, $request->abbr);
+
+
                 Flasher::addSuccess('Service successfully created!');
-//                $message = 'Service successfully created';
+                //                $message = 'Service successfully created';
             }
             DB::commit();
             return response()->json([
-                'flasher' =>Flasher::render(),
+                'flasher' => Flasher::render(),
                 'success' => true,
             ]);
 
-//            return response()->json(['message' => $message, 'redirect' => url('/admin/airlines')]);
+            //            return response()->json(['message' => $message, 'redirect' => url('/admin/airlines')]);
         } catch (\Exception $e) {
 
             DB::rollback();
             Flasher::addError('Error creating/updating record: ' . $e->getMessage());
             return response()->json([
-                'flasher' =>Flasher::render(),
+                'flasher' => Flasher::render(),
                 'error' => true,
             ]);
 
-//            return response()->json(['message' => 'Error creating/updating record: ' . $e->getMessage()], 500);
+            //            return response()->json(['message' => 'Error creating/updating record: ' . $e->getMessage()], 500);
         }
     }
+
 
     public function edit($id)
     {
@@ -303,6 +503,10 @@ class ServiceController extends Controller
     public function delete($id)
     {
         $service = Service::find($id);
+        $module = Module::where('name', 'Airline Service')->first();
+
+        SaveUserActivity($module->id, 'Deleted', null, null, $service->abbr);
+
         if (!$service) {
             return redirect()->back()->with('error', 'Service not found!');
         }
