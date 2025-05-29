@@ -10,7 +10,7 @@
     @endCan
     @can('Services Log View')
         <li class="nav-item-inner ms-3" role="presentation">
-            <a role="tab" aria-selected="false" href="#tablog" data-bs-toggle="tab" id="airline_info"
+            <a role="tab" aria-selected="false" href="#tablog" data-bs-toggle="tab" id="ServiceLog"
                 class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
                 Log
                 <span class="underline"></span>
@@ -126,85 +126,21 @@
     </div>
     <div class="tab-pane fade" role="tabpanel" id="tablog">
         <div class="table-responsive">
-            <table class="table mt-1 tableStandard">
-                <thead class="text-center h-20px">
+            <table class="table mt-1 tableStandard" id="ServiceLogTable">
+                <thead class="text-center">
                     <tr>
-                        <th class="px-5 align-middle text-center" rowspan="2">No.</th>
-                        <th class="px-5 align-middle text-center" rowspan="2">SLA</th>
-                        <th class="px-5 align-middle text-center" rowspan="2">Previous Values</th>
-                        <th class="px-5 align-middle text-center" rowspan="2">New Values</th>
-                        <th class="px-5 align-middle text-center" rowspan="2">Action</th>
-                        <th class="px-5 align-middle text-center" colspan="2">Created / Updated</th>
-                    </tr>
-                    <tr>
+                        <th class="px-5 align-middle text-center">No.</th>
+                        <th class="px-5 align-middle text-center">SLA</th>
+                        <th class="px-5 align-middle text-center">Previous Values</th>
+                        <th class="px-5 align-middle text-center">New Values</th>
+                        <th class="px-5 align-middle text-center">Action</th>                    
                         <th class="px-5 align-middle text-center">User</th>
                         <th class="px-5 align-middle text-center">Time</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Existing Ops Duty Row -->
-                    <tr>
-                        <td>1</td>
-                        <td>CKIN</td>
-                        <td>
-                            INCLUDE ALL STATIONS: False<br>
-                            DEPARTURE SERVICE: True<br>
-                            DEP STAFF REQ: 2<br>
-                            DEP STAFF MIN: 1<br>
-                            DEP REPORT TIME: 90<br>
-                            DEP RELEASE TIME: 15<br>
-                            ARRIVAL SERVICE: True<br>
-                            ARR STAFF REQ: 2<br>
-                            ARR STAFF MIN: 1<br>
-                            ARR REPORT TIME: 45<br>
-                            ARR RELEASE TIME: 15<br>
-                            TURNAROUND SERVICE: True<br>
-                            TURN STAFF REQ: 1<br>
-                            TURN STAFF MIN: 1<br>
-                            TURN REPORT TIME: 60<br>
-                            TURN RELEASE TIME: 15
-                        </td>
-                        <td>
-                            INCLUDE ALL STATIONS: False<br>
-                            DEPARTURE SERVICE: True<br>
-                            DEP STAFF REQ: 2<br>
-                            DEP STAFF MIN: 1<br>
-                            DEP REPORT TIME: 90<br>
-                            DEP RELEASE TIME: 15<br>
-                            ARRIVAL SERVICE: True<br>
-                            ARR STAFF REQ: 2<br>
-                            ARR STAFF MIN: 1<br>
-                            ARR REPORT TIME: 45<br>
-                            ARR RELEASE TIME: 15<br>
-                            TURNAROUND SERVICE: True<br>
-                            TURN STAFF REQ: 1<br>
-                            TURN STAFF MIN: 1<br>
-                            TURN REPORT TIME: 60<br>
-                            TURN RELEASE TIME: 15
-                        </td>
-                        <td class="text-info">Updated</td>
-                        <td>John Doe</td>
-                        <td>2025-05-01 10:30</td>
-                    </tr>
-
-                    <!-- New QH-GATE Row -->
-                    <tr>
-                        <td>2</td>
-                        <td>GATE</td>
-                        <td></td>
-                        <td>
-                            INCLUDE ALL STATIONS: False<br>
-                            DEPARTURE SERVICE: True<br>
-                            DEP STAFF REQ: 2<br>
-                            DEP STAFF MIN: 1<br>
-                            DEP REPORT TIME: 60<br>
-                            DEP RELEASE TIME: 0<br>
-                            ARRIVAL SERVICE: False
-                        </td>
-                        <td class="text-success">Created</td>
-                        <td>Cecilia Schumacher</td>
-                        <td>2025-05-06 08:47</td>
-                    </tr>
+                    
+                   
                 </tbody>
             </table>
         </div>
@@ -469,6 +405,82 @@
                     }
 
                 });
+
+                function ServiceLogDataFetch() {
+                    ServiceLogTable = $('#ServiceLogTable').DataTable({
+                        processing: true,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        pageLength: 500,
+                       
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        scrollX: true,
+                        fixedHeader: true,
+                        fixedColumns: {
+                            leftColumns: 2,
+                        },
+                        ajax: {
+                            url: "{{ route('admin.services.getServiceLog') }}",
+                            data: {
+                                filter_status: 'Y',
+                            },
+                            type: "GET",
+                        },
+                        columns: [{
+                                data: 'DT_RowIndex',
+                                searchable: false,
+                                sortable: false,
+                                class: 'fw-bold'
+                            },
+                            {
+                                data: 'sla',
+                                class: 'text-nowrap text-start'
+                            },
+                            {
+                                data: 'previous_value',
+                                class: 'text-nowrap  text-start'
+                            },
+                            {
+                                data: 'new_value',
+                                class: 'text-nowrap  text-start'
+                            },
+                            {
+                                data: 'action',
+                                class: 'text-nowrap  text-start'
+                            },
+                            {
+                                data: 'user',
+                                class: 'text-nowrap  text-start'
+                            },
+                            {
+                                data: 'time',
+                                class: 'text-nowrap  text-start'
+                            },
+
+                        ],
+                        initComplete: function() {
+                            const $tableWrapper = $('#ServiceLogTable').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        }
+
+                    });
+                }
+
+                let ServiceLogTableInitialize = false
+                $('#ServiceLog').on('click', function() {
+                    if (!ServiceLogTableInitialize) {
+                        ServiceLogDataFetch()
+                        ServiceLogTableInitialize = true;
+                    }
+                })
 
 
                 $('.btn-filter-reset, .btn-filter-apply').on('click', (e) => {

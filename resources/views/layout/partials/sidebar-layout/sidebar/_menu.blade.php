@@ -1559,9 +1559,9 @@ class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('occ.*') || requ
                 }
                 @endphp
 
-                {{-- Network --}}
                 @php
-                    $module = \App\Models\Module::where('name','Network')->with(['childModules.permission'])->first();
+                    $module = \App\Models\Module::where('name','Networks')->with(['childModules.permission'])->first();
+                    
                     $user = auth()->user();
                     $hasPermission = $user->hasPermissionTo($module->name) ||
                         $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));

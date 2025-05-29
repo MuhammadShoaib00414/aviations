@@ -20,7 +20,6 @@
                         ['Within 30 mins', 'bg-danger bg-opacity-25', $within30MinData],
                         ['Within 60 mins', 'bg-danger bg-opacity-50', $within60MinData],
                         ['Above 60 mins', 'bg-danger', $above60MinData],
-                        ['Other', 'bg-secondary bg-opacity-50', $other],
                     ];
                 @endphp
 

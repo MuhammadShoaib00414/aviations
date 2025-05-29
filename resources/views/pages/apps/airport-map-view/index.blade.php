@@ -245,7 +245,7 @@
                         <div class="">
                             ARRIVALS
                         </div>
-                        <div>
+                        <div class="selected-airport">
                             ALL
                         </div>
                     </div>
@@ -335,15 +335,14 @@
 
                 <div class="flightSearchContainer d-none">
                     <form class="w-100 position-relative py-3 px-2" autocomplete="off">
-                        <input type="text" class="py-2 w-100 px-2 rounded" id="searchArrivalsFlight" name="search"
+                        <input type="text" class="py-2 w-100 px-2 rounded" id="searchAllFlights" name="search"
                             placeholder="Search">
                     </form>
                 </div>
             </div>
             <div class="map position-relative w-100">
                 <div style="position: relative; padding-bottom:87%; height: 0; overflow: hidden;">
-                    <div id="map"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
+                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
                     </div>
 
                 </div>
@@ -358,15 +357,15 @@
                         <div class="">
                             DEPARTURES
                         </div>
-                        <div>
+                        <div class="selected-airport">
                             ALL
                         </div>
                     </div>
                     <div class="tab-pane active bg-color-white w-100 departureFlightTab" id="DeparturesFlightTab">
-                        <form class="w-100 position-relative py-3 px-2" autocomplete="off">
+                        <!-- <form class="w-100 position-relative py-3 px-2" autocomplete="off">
                             <input type="text" class="py-2 w-100 px-2 rounded" id="searchDeparturesFlight"
                                 name="search" value="" placeholder="Search">
-                        </form>
+                        </form> -->
                         <div class="card-body p-1 " id="kt_chat_contacts_body">
                             <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
                                 data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
@@ -394,7 +393,9 @@
     </div>
     @push('scripts')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+        <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
@@ -431,7 +432,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -446,7 +447,7 @@
 
                 $('#dep-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchDeparturesFlight').on('keyup', function() {
+                $('#searchDeparturesFlight').on('keyup', function () {
                     depFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -468,7 +469,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -483,7 +484,7 @@
 
                 $('#arr-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchArrivalsFlight').on('keyup', function() {
+                $('#searchArrivalsFlight').on('keyup', function () {
                     arrFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -505,7 +506,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -520,7 +521,7 @@
 
                 $('#all-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchAllFlight').on('keyup', function() {
+                $('#searchAllFlight').on('keyup', function () {
                     allFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -542,7 +543,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -557,7 +558,7 @@
 
                 $('#cancelled-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchCancelledFlight').on('keyup', function() {
+                $('#searchCancelledFlight').on('keyup', function () {
                     cancelledFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -567,35 +568,39 @@
                 depTotalRecords = data.departure_flights.length;
                 depFlightsTable.clear();
                 depFlightsTable.rows.add(data.departure_flights);
-                var searchDeparturesFlight = $("#searchDeparturesFlight").val();
-                depFlightsTable.search(searchDeparturesFlight).draw();
+                var searchValue = $("#searchAllFlights").val();
+                depFlightsTable.search(searchValue).draw();
 
                 arrTotalRecords = data.arrival_flights.length;
                 arrFlightsTable.clear();
                 arrFlightsTable.rows.add(data.arrival_flights);
-                var searchArrivalsFlight = $("#searchArrivalsFlight").val();
-                arrFlightsTable.search(searchArrivalsFlight).draw();
+                arrFlightsTable.search(searchValue).draw();
 
                 allTotalRecords = data.all_flights.length;
                 allFlightsTable.clear();
                 allFlightsTable.rows.add(data.all_flights);
-                var searchAllFlight = $("#searchAllFlight").val();
-                allFlightsTable.search(searchAllFlight).draw();
+                allFlightsTable.search(searchValue).draw();
 
                 cancelledTotalRecords = data.cancelled_flights.length;
                 cancelledFlightsTable.clear();
                 cancelledFlightsTable.rows.add(data.cancelled_flights);
-                var searchCancelledFlight = $("#searchCancelledFlight").val();
-                cancelledFlightsTable.search(searchCancelledFlight).draw();
+                cancelledFlightsTable.search(searchValue).draw();
             }
 
-            $(document).ready(function() {
-                $('.searchFlight').on('click', function() {
+            $(document).ready(function () {
+                $('.searchFlight').on('click', function () {
                     $('.flightSearchContainer').toggleClass('d-none');
                 });
                 anyChange();
 
-                $('#btn_prev_date').off('click').on('click', function() {
+                // Update search functionality to handle both tables
+                $('#searchAllFlights').on('keyup', function () {
+                    var searchValue = $(this).val();
+                    depFlightsTable.search(searchValue).draw();
+                    arrFlightsTable.search(searchValue).draw();
+                });
+
+                $('#btn_prev_date').off('click').on('click', function () {
                     $('#searchAllFlight').val("");
                     $('#searchArrivalsFlight').val("");
                     $('#searchDeparturesFlight').val("");
@@ -608,7 +613,7 @@
                     anyChange();
                 });
 
-                $('#btn_next_date').off('click').on('click', function() {
+                $('#btn_next_date').off('click').on('click', function () {
                     $('#searchAllFlight').val("");
                     $('#searchArrivalsFlight').val("");
                     $('#searchDeparturesFlight').val("");
@@ -621,7 +626,7 @@
                     anyChange();
                 });
 
-                $(".dateSubmitButton").off('click').on("click", function() {
+                $(".dateSubmitButton").off('click').on("click", function () {
                     $('#searchAllFlight').val("");
                     $('#searchArrivalsFlight').val("");
                     $('#searchDeparturesFlight').val("");
@@ -630,7 +635,7 @@
                     anyChange();
                 });
 
-                $("#refresh").off('click').on("click", function() {
+                $("#refresh").off('click').on("click", function () {
                     $('#searchAllFlight').val("");
                     $('#searchArrivalsFlight').val("");
                     $('#searchDeparturesFlight').val("");
@@ -638,7 +643,7 @@
                     anyChange();
                 });
 
-                $("#today_flights").off('click').on("click", function() {
+                $("#today_flights").off('click').on("click", function () {
                     $('#searchAllFlight').val("");
                     $('#searchArrivalsFlight').val("");
                     $('#searchDeparturesFlight').val("");
@@ -653,7 +658,7 @@
                     anyChange();
                 });
 
-                $(document).off('click').on("click", ".nav-tabs a[role='tab']", function() {
+                $(document).off('click').on("click", ".nav-tabs a[role='tab']", function () {
                     let tab = getQueryParam('tab');
                     if (tab != null) {
                         var id = $(this).attr('id');
@@ -665,7 +670,7 @@
                     }
                 });
 
-                $(document).on('click', '.flightwatchTab', function() {
+                $(document).on('click', '.flightwatchTab', function () {
                     var clickTab = $(this).attr('href');
                     switch (clickTab) {
                         case '#chkin':
@@ -699,17 +704,20 @@
                 });
 
                 // Modify the airport link click handler
-                $(document).on('click', '.airport-link', function(e) {
+                $(document).on('click', '.airport-link', function (e) {
                     e.preventDefault();
 
                     let airportId = $(this).data('airport-id');
+                    let airportText = airportId === 'all' ? 'ALL' : $(this).text();
+
+                    // Update the airport display in both sections
+                    $('.selected-airport').text(airportText);
 
                     // Update URL with the selected airport ID
                     let currentUrl = window.location.href;
                     let url = new URL(currentUrl);
 
                     if (airportId === 'all') {
-                        // Remove airport_id parameter when ALL is clicked
                         url.searchParams.delete('airport_id');
                         airportId = '2738'; // Set for data loading only
                     } else {
@@ -729,7 +737,7 @@
                         loadFlights();
                     }
 
-                    loadFlightsInterval = setInterval(function() {
+                    loadFlightsInterval = setInterval(function () {
                         loadFlights(true);
                     }, 5000000);
                 });
@@ -791,7 +799,7 @@
                 } else {
                     loadFlights();
                 }
-                loadFlightsInterval = setInterval(function() {
+                loadFlightsInterval = setInterval(function () {
                     loadFlights(true);
                 }, 5000000);
             }
@@ -814,7 +822,7 @@
                         flight_id: flight_id,
                         airport_id: airport_id
                     },
-                    success: function(data) {
+                    success: function (data) {
                         if (updateOnly && depFlightsTable) {
                             updateDataTable(data);
                         } else {
@@ -907,7 +915,7 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function(response) {
+                    success: function (response) {
                         $('.flightcommdetailget').empty();
                         $('.flightcommdetailget').html(response);
 
@@ -919,12 +927,12 @@
                         get_chat(flight_id);
                         seenMessage(flight_id);
                         // get_attach(flight_id);
-                        loadChatsInterval = setInterval(function() {
+                        loadChatsInterval = setInterval(function () {
                             get_chat(flight_id);
                         }, 5000000);
 
                     },
-                    error: function() {
+                    error: function () {
                         alert('An error occurred while fetching flight details.');
                     },
                 });
@@ -932,15 +940,15 @@
         </script>
     @endpush
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             // Center coordinates for Germany (Berlin)
-            var centerLat = 51.351;
-            var centerLng = 10.454;
+            var centerLat = 48.5;  // Adjusted south to show more of Southern Europe
+            var centerLng = 8.5;   // Adjusted to center between France and Germany
 
             // Initialize map centered on Germany
             var map = L.map('map', {
                 attributionControl: false // We'll add our own attribution control
-            }).setView([centerLat, centerLng], 6);
+            }).setView([centerLat, centerLng], 4);  // Reduced zoom level to show more of Europe
 
             // Add OSMap branding and attribution
             var attribution = L.control.attribution({
@@ -954,7 +962,7 @@
             var osMapTitle = L.control({
                 position: 'topright'
             });
-            osMapTitle.onAdd = function(map) {
+            osMapTitle.onAdd = function (map) {
                 var div = L.DomUtil.create('div', 'osmap-title');
                 div.innerHTML = '<span style="font-size: 18px; font-weight: 500; color: #0077b6;">osMap</span>';
                 return div;
@@ -981,7 +989,7 @@
             var customZoomControl = L.control({
                 position: 'bottomright'
             });
-            customZoomControl.onAdd = function(map) {
+            customZoomControl.onAdd = function (map) {
                 var div = L.DomUtil.create('div', 'custom-zoom-control');
                 div.innerHTML = `
                     <div class="zoom-button" title="Zoom In">
@@ -991,11 +999,11 @@
                         <button class="zoom-btn" id="zoom-out-btn">-</button>
                     </div>
                 `;
-                setTimeout(function() {
-                    document.getElementById('zoom-in-btn').addEventListener('click', function() {
+                setTimeout(function () {
+                    document.getElementById('zoom-in-btn').addEventListener('click', function () {
                         map.setZoom(map.getZoom() + 1);
                     });
-                    document.getElementById('zoom-out-btn').addEventListener('click', function() {
+                    document.getElementById('zoom-out-btn').addEventListener('click', function () {
                         map.setZoom(map.getZoom() - 1);
                     });
                 }, 100);
@@ -1004,17 +1012,15 @@
             customZoomControl.addTo(map);
 
             // Create aircraft icon function
-            function createAircraftIcon(color) {
-                return L.divIcon({
-                    html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="${color}">
-                          <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-                        </svg>`,
-                    className: 'aircraft-icon',
-                    iconSize: [24, 24],
-                    iconAnchor: [12, 12]
+            function createAircraftIcon() {
+                return L.icon({
+                    iconUrl: '/aircraft.png', // Assuming this is in the public directory
+                    iconSize: [28, 28],       // Adjust size as needed
+                    iconAnchor: [14, 14],     // Center anchor
+                    className: 'aircraft-icon'
                 });
             }
-
+            // transform: translate3d(692px, -57px, 0px) rotate(20deg);
             // Aircraft icon colors
             var purpleIcon = createAircraftIcon('#FEBE10');
             var blueIcon = createAircraftIcon('#FEBE10');
@@ -1023,8 +1029,24 @@
             // Flight data - use existing data if available
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
 
+            function formatDayHourMinute(timestamp) {
+                if (!timestamp) return '--';
+                const date = new Date(timestamp);
+                if (isNaN(date)) return '--';
+
+                const day = String(date.getDate()).padStart(2, '0'); // "29"
+                const hours = String(date.getHours()).padStart(2, '0'); // "08"
+                const minutes = String(date.getMinutes()).padStart(2, '0'); // "25"
+
+                return `${day} ${hours}:${minutes}`;
+            }
+
             // Add aircraft markers to the map
-            flightData.forEach(function(point, index) {
+            flightData.forEach(function (point, index) {
+                console.log(point);
+                var std = formatDayHourMinute(point.std);
+                var sta = formatDayHourMinute(point.sta);
+
                 if (point.lat && point.lon) { // Changed from point.long to point.lon
                     // Alternate between different colored icons
                     var icon;
@@ -1040,38 +1062,49 @@
                     }
 
                     // Create aircraft marker with rotation
-                    var marker = L.marker([point.lat, point.lon], { // Changed from point.long to point.lon
+                    // var marker = L.marker([point.lat, point.lon], { // Changed from point.long to point.lon
+                    //     icon: icon,
+                    //     rotationAngle: Math.floor(Math.random() * 360) // Random rotation for demo
+                    // }).addTo(map);
+
+                    var marker = L.marker([point.lat, point.lon], {
                         icon: icon,
-                        rotationAngle: Math.floor(Math.random() * 360) // Random rotation for demo
+                        rotationAngle: Math.floor(Math.random() * 360), // Degrees
+                        rotationOrigin: 'center center' // Optional, defaults to 'bottom center'
                     }).addTo(map);
+
 
                     // Format timestamp
                     var timestamp = point.last_updated_date;
-
-                    // Popup content with new field names
                     var popupContent = `
-                        <div style="background: #fff; color: #111; padding: 10px; border-radius: 6px; min-width: 150px; font-size: 13px; border: 1px solid #ccc; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-                            <div><b>Flight:</b> ${point.flight || point.flight_info || 'N/A'}</div>
-                            <div><b>Callsign:</b> ${point.callsign || 'N/A'}</div>
-                            <div><b>Registration:</b> ${point.reg || 'N/A'}</div>
-                            <div><b>Aircraft Type:</b> ${point.ac_type || 'N/A'}</div>
-                            <div><b>Route:</b> ${point.route || `${point.schd_from || ''} → ${point.schd_to || ''}` || 'N/A'}</div>
-                            <div><b>Operator:</b> ${point.operator || 'N/A'}</div>
-                            <div><b>Position:</b> ${point.lat}°, ${point.lon}°</div>
-                            <div><b>Last Updated:</b> ${timestamp}</div>
-                        </div>
-                    `;
+                        <div class="fs-8 pt-0" style="background: #fff; color: #111; padding: 15px; border-radius: 6px; min-width: 150px; font-size: 13px; border: 1px solid #ccc; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                            <img src="storage/airline_img/${point.picture}" class="w-60px mb-2" style="margin-top: 10px;" alt="" />
+                            <br>
+                            <div class="w-150px ms-2"> ${point.flight_info} |  ${point.call_sign}</div>
+                            <div class="w-150px ms-2">
+                            ${point.schd_from || ''} 
+                            <img src="http://ams.test/assets/media/1.png" class="w-20px mx-3" alt="" />
+                            ${point.schd_to || ''}
+                            </div>
+                            ${point.name ?? ''}${point.name ? ' | ' : ''}${point.icao ?? ''}
+                            <br>
+                            STD <span style="color: black; font-size: 10px">${std}</span> |
+                            <span class="text-danger">STA <span style="color: black; font-size: 10px">${sta}</span></span>
+                            <br>
+                             <div style="color: black; font-size: 10px; margin-top: 10px;">Last Updated: ${timestamp}</div>
+                        </div>`;
+
                     var popup = L.popup({
                         closeButton: false,
                         autoClose: false,
                         className: 'aircraft-popup'
                     }).setContent(popupContent);
                     // Show popup on hover
-                    marker.on('mouseover', function(e) {
+                    marker.on('mouseover', function (e) {
                         this.bindPopup(popup).openPopup();
                     });
                     // Hide popup on mouseout
-                    marker.on('mouseout', function(e) {
+                    marker.on('mouseout', function (e) {
                         this.closePopup();
                     });
                 }
