@@ -309,7 +309,7 @@
                 initializeStaffAirportDataTable();
             });
         });
-        $(document).on('click', '.btn-disable', function(e) {
+        $(document).on('click', '.StaffLocationRemoveBtn', function(e) {
             e.preventDefault();
             const $btn = $(this);
             const url = $btn.data('url');
