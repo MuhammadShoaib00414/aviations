@@ -1531,11 +1531,7 @@ function getElementProps(selector) {
 
 
 
-function toggleClassOnScrollDirection({
-  selector,
-  className = 'active',
-  threshold = 0
-}) {
+function toggleClassOnScrollDirection({ selector, className = 'active', threshold = 0 }) {
   const original = document.querySelector(selector);
   if (!original) {
     console.warn(`Element not found for selector: ${selector}`);
