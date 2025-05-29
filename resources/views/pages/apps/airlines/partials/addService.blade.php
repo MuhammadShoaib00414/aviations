@@ -1,11 +1,11 @@
 <x-default-layout>
 
     @section('title')
-    Add Service
+        Add Service
     @endsection
-        <div id="flash-message-container">
-            {!! Flasher::render() !!} <!-- Initial message rendering if available -->
-        </div>
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
 
     @section('breadcrumbs')
     @endsection
@@ -26,15 +26,15 @@
                 <div class="row mb-3 align-items-center">
                     <div class="col-2 ps-0">
                         <div class="input-group">
-                            <input type="text" name="abbr" id="abbr" autocomplete="off" class="input rounded" value=""
-                                 oninput="capitalizeInput(this)">
+                            <input type="text" name="abbr" id="abbr" autocomplete="off" class="input rounded"
+                                value="" oninput="capitalizeInput(this)">
                             <label class="user-label" for="abbr">Abbrivation*</label>
                         </div>
                     </div>
                     <div class="col-3">
                         <div class="input-group">
-                            <input type="text" name="name" id="name" autocomplete="off" class="input rounded" value=""
-                                 oninput="capitalizeInput(this)">
+                            <input type="text" name="name" id="name" autocomplete="off" class="input rounded"
+                                value="" oninput="capitalizeInput(this)">
                             <label class="user-label" for="name">Name*</label>
                         </div>
                     </div>
@@ -52,7 +52,9 @@
                         </div>
                     </div>
                     <div class="col-1 pe-0">
-                        <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap float-end me-0 btnsla" type="button">Save <i class="fa-save fa-solid"></i></button>
+                        <button
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap float-end me-0 btnsla"
+                            type="button">Save <i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
                 <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-1">
@@ -77,14 +79,17 @@
                         <div class="row">
                             <div class="col-3">
                                 <div class="input-group">
-                                    <input type="number" name="arr_staff_req" autocomplete="off" class="input rounded w-250px"  value="" >
+                                    <input type="number" name="arr_staff_req" autocomplete="off"
+                                        class="input rounded w-250px" value="">
                                     <label class="user-label">Staff Required</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input  type="number" name="arr_report_time" id="arr_report_time" autocomplete="off" min="0" class="input  rounded-start rounded-0 h-25px w-lg-60px ms-1">
-                                    <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton " for="arr_report_time">
+                                    <input type="number" name="arr_report_time" id="arr_report_time" autocomplete="off"
+                                        min="0" class="input  rounded-start rounded-0 h-25px w-lg-60px ms-1">
+                                    <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton "
+                                        for="arr_report_time">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
                                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -109,13 +114,14 @@
                             </div>
                             <div class="col-3">
                                 <div class="input-group">
-                                    <input type="number" name="arr_staff_min" autocomplete="off" class="input rounded w-250px" value="" >
+                                    <input type="number" name="arr_staff_min" autocomplete="off"
+                                        class="input rounded w-250px" value="">
                                     <label class="user-label">Staff Minimum</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
-                                    <input  type="number" min="0" name="arr_release_time" autocomplete="off"
+                                    <input type="number" min="0" name="arr_release_time" autocomplete="off"
                                         class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -168,13 +174,14 @@
                         <div class="row">
                             <div class="col-3">
                                 <div class="input-group">
-                                    <input type="number" name="turn_staff_req" autocomplete="off" class="input rounded w-250px" value="" >
+                                    <input type="number" name="turn_staff_req" autocomplete="off"
+                                        class="input rounded w-250px" value="">
                                     <label class="user-label">Staff Required</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input  type="number" min="0" name="turn_report_time" autocomplete="off"
+                                    <input type="number" min="0" name="turn_report_time" autocomplete="off"
                                         class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -201,14 +208,14 @@
                             </div>
                             <div class="col-3">
                                 <div class="input-group">
-                                    <input type="number" name="turn_staff_min" autocomplete="off" class="input rounded w-250px"
-                                        value="" >
+                                    <input type="number" name="turn_staff_min" autocomplete="off"
+                                        class="input rounded w-250px" value="">
                                     <label class="user-label">Staff Minimum</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
-                                    <input  type="number" min="0" name="turn_release_time" autocomplete="off"
+                                    <input type="number" min="0" name="turn_release_time" autocomplete="off"
                                         class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -228,7 +235,8 @@
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-1">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="turn_release_type" id="turn_release_type_ad" value="After Departure">
+                                            name="turn_release_type" id="turn_release_type_ad"
+                                            value="After Departure">
                                         <label class="form-check-label serviceLabel w-100px text-nowrap"
                                             for="turn_release_type_ad">After Departure</label>
                                     </div>
@@ -261,13 +269,14 @@
                         <div class="row">
                             <div class="col-3">
                                 <div class="input-group">
-                                    <input type="number" name="dep_staff_req" autocomplete="off" class="input rounded w-250px" value="" >
+                                    <input type="number" name="dep_staff_req" autocomplete="off"
+                                        class="input rounded w-250px" value="">
                                     <label class="user-label">Staff Required</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input  type="number" min="0" name="dep_report_time" autocomplete="off"
+                                    <input type="number" min="0" name="dep_report_time" autocomplete="off"
                                         class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -294,13 +303,14 @@
                             </div>
                             <div class="col-3">
                                 <div class="input-group">
-                                    <input type="number" name="dep_staff_min" autocomplete="off" class="input rounded w-250px" value="" >
+                                    <input type="number" name="dep_staff_min" autocomplete="off"
+                                        class="input rounded w-250px" value="">
                                     <label class="user-label">Staff Minimum</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
-                                    <input  type="number" min="0" name="dep_release_time" autocomplete="off"
+                                    <input type="number" min="0" name="dep_release_time" autocomplete="off"
                                         class="rounded-start rounded-0 h-25px w-lg-60px ms-1">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -313,7 +323,8 @@
                                 <div class="optionss mt-2 d-flex align-items-center">
                                     <div class="form-check form-check-inline h-20px ms-1 d-flex ps-8 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="dep_release_type" id="dep_release_type_bd" value="Before Departure">
+                                            name="dep_release_type" id="dep_release_type_bd"
+                                            value="Before Departure">
                                         <label class="form-check-label serviceLabel w-100px text-nowrap"
                                             for="dep_release_type_bd">Before Departure</label>
                                     </div>
@@ -330,14 +341,16 @@
                 </div>
             </form>
 
-            <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap float-end me-n3 btnsla" type="button">Save <i class="fa-save fa-solid"></i></button>
+            <button
+                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap float-end me-n3 btnsla"
+                type="button">Save <i class="fa-save fa-solid"></i></button>
 
         </div>
     </div>
 
-    @push("scripts")
+    @push('scripts')
         <script>
-            $(document).ready(function () {
+            $(document).ready(function() {
                 function getCurrentUTCTime() {
                     const now = new Date();
                     const hours = now.getUTCHours();
@@ -347,13 +360,13 @@
                     return `${formattedHours}:${formattedMinutes}`;
                 }
 
-                $('.getTimeButton').click(function () {
+                $('.getTimeButton').click(function() {
                     const utcTime = getCurrentUTCTime();
                     let parentDiv = $(this).parent();
                     parentDiv.find('.utcTimeInput').val(utcTime);
                 });
 
-                $(".btnsla").on("click", function () {
+                $(".btnsla").on("click", function() {
                     // Check specific fields for emptiness
                     var emptyFields = [];
 
@@ -367,7 +380,9 @@
                         emptyFields.push('Include All Stations');
                     }
 
-                    if ($("input[name='arrival_service']:checked").val() === undefined && $("input[name='departure_service']:checked").val() === undefined && $("input[name='turnaround_service']:checked").val() === undefined) {
+                    if ($("input[name='arrival_service']:checked").val() === undefined && $(
+                            "input[name='departure_service']:checked").val() === undefined && $(
+                            "input[name='turnaround_service']:checked").val() === undefined) {
                         emptyFields.push('Arrival or Departure or Turnaround Service');
                     }
 
@@ -375,7 +390,8 @@
                         Swal.fire({
                             icon: 'error',
                             title: 'Error',
-                            html: 'Please fill in the following required fields:<br>' + emptyFields.join('<br>'),
+                            html: 'Please fill in the following required fields:<br>' + emptyFields
+                                .join('<br>'),
                             showConfirmButton: false,
                             timer: 30000
                         });
@@ -388,13 +404,13 @@
                         type: "POST",
                         url: "{{ route('admin.services.store') }}",
                         data: formData,
-                        success: function (response) {
+                        success: function(response) {
                             if (response.success) {
                                 $('#flash-message-container').html(response.flasher);
                                 window.location.href = "{{ url('admin/airlines') }}";
                             }
                         },
-                        error: function (error) {
+                        error: function(error) {
                             console.error("Error:", error);
                             $('#flash-message-container').html(response.flasher);
                             // toastr.error('An error occurred while processing your request. Please try again. ' + (error.responseJSON ? error.responseJSON.message : ''));
@@ -406,4 +422,3 @@
         </script>
     @endpush
 </x-default-layout>
-
