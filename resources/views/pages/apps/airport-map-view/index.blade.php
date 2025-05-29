@@ -1091,6 +1091,7 @@
                             STD <span style="color: black; font-size: 10px">${std}</span> |
                             <span class="text-danger">STA <span style="color: black; font-size: 10px">${sta}</span></span>
                             <br>
+                             <div style="color: black; font-size: 10px; margin-top: 10px;">Last Updated: ${timestamp}</div>
                         </div>`;
 
                     var popup = L.popup({
