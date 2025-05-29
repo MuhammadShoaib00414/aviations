@@ -152,9 +152,9 @@
         @foreach ($folders as $folder)
             @if ($folder->parent_id === null)
                 <div class="accordion-header-container d-flex justify-content-between align-items-center">
-                    <button class="step1 accordion-header rounded-start mb-4 d-flex"
+                    <button class="step1 accordion-header rounded-start mb-4 d-flex h-35px"
                         onclick="toggleAccordion('folder-{{ $folder->id }}')">
-                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3"
+                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3 h-35px"
                             style="color: black !important;"></i> {{ $folder->name }}
                     </button>
                     <div class="step1 buttons1 rounded-end mb-4">
@@ -178,9 +178,9 @@
                             <div class="accordion-item nested">
                                 <div
                                     class="accordion-header-container d-flex justify-content-between align-items-center">
-                                    <button class="step2 accordion-header rounded-start mb-4 d-flex"
+                                    <button class="step2 accordion-header rounded-start mb-4 d-flex h-35px"
                                         onclick="toggleAccordion('subfolder-{{ $subfolder->id }}')">
-                                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3"
+                                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3 h-35px"
                                             style="color: rgb(0, 0, 0) !important;"></i>{{ $subfolder->name }}
                                     </button>
                                     <div class="step2 buttons1 rounded-end mb-4">
@@ -207,9 +207,9 @@
                                             <div class="accordion-item nested">
                                                 <div
                                                     class="accordion-header-container d-flex justify-content-between align-items-center">
-                                                    <button class="step3 accordion-header rounded-start mb-4 d-flex"
+                                                    <button class="step3 accordion-header rounded-start mb-4 d-flex h-35px"
                                                         onclick="toggleAccordion('subchild-{{ $subchild->id }}')">
-                                                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3"
+                                                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3 h-35px"
                                                             style="color: rgb(255, 255, 255) !important;"></i>{{ $subchild->name }}
                                                     </button>
                                                     <div class="step3 buttons1 rounded-end mb-4">

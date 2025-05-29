@@ -84,7 +84,7 @@
                         </div>
                         <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                             <label class="mb-0 w-60px ms-2">Type</label>
-                            <select class="input rounded h-25px type" name="type">
+                            <select class="input rounded h-25px type" name="type" id="type">
                                 <option value="All" selected>All</option>
                                 <option value="Departure">Departure</option>
                                 <option value="Arrival">Arrival</option>
@@ -326,7 +326,8 @@
                     toDate: $('#toDate').val(),
                     year: $('#yearSelect').val(),
                     month: $('#monthSelect').val(),
-                    period: $('#periodSelect').val()
+                    period: $('#periodSelect').val(),
+                    type: $('#type').val(),
                 };
             }
             // Initialize DataTable only when necessary
@@ -389,6 +390,7 @@
                         type: 'GET',
                         data: function(d) {
                             const filters = getFilterData();
+                            console.log(filters);
                             d.airlines_ids = filters.airlines_ids;
                             d.airport_iata_code = filters.airport_iata_code;
                             d.fromDate = filters.fromDate;
@@ -396,6 +398,7 @@
                             d.year = filters.year;
                             d.month = filters.month;
                             d.period = filters.period;
+                            d.type = filters.type;
                         },
                         error: function(xhr) {
                             const response = xhr.responseJSON;

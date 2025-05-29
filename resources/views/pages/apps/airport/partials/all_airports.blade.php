@@ -32,7 +32,7 @@
 @endcan
 <div class="row align-items-center mt-4">
     @can('All Airport Delete')
-        <div class="col-lg-5 col-sm-6 d-flex align-items-center ps-10">
+        <div class="col d-flex align-items-center ps-10">
             <input
                 class="form-check-input border border-1 border-black me-0 select-all-checkbox h-15px w-15px aaSelectAllCheckbox"
                 flight-for="Live" type="checkbox" id="aaSelectAllCheckbox" aria-label="Select All">

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\AircraftType;
+use App\Models\Admin\AirlinePtsField;
 use App\Models\Admin\AirlineSSRSetting;
 use App\Models\Admin\FlightNumber;
 use App\Models\Arr;
@@ -25,6 +26,7 @@ use App\Models\Admin\AirlineSlaService;
 use App\Models\Admin\Airline;
 use Carbon\Carbon;
 use App\Models\Admin\Flight;
+use App\Models\Admin\AirlineFhrField;
 use Illuminate\Http\Request;
 use App\Helpers\RESTAPIHelper;
 use Illuminate\Support\Facades\DB;
@@ -1193,7 +1195,7 @@ class FlightCommController extends Controller
      * )
      */
 
-     public function sendTrc(Request $request)
+     public function sendTrc(Request $request, FlightChatNotifier $notifier)
      {
          $validator = Validator::make($request->all(),[
              'flight_id' => 'required|integer',
@@ -1206,77 +1208,76 @@ class FlightCommController extends Controller
              }
          }
 
-         $flight_id = $request->flight_id;
-
-         $flight = Flight::find($flight_id);
-
-         if ($flight) {
-             $flight->aircraft_id       = $request->aircraft_id;
-             $flight->baggage           = $request->baggage_belt;
-             $flight->aircraft_type_id  = $request->aircraft_type_id;
-             $flight->gate              = $request->gate;
-             $flight->pos               = $request->stand;
-             $flight->save();
+         $trc = trc_save($request, $notifier);
+         if ($trc) {
+             $data = [
+                 'sender_id'     => Auth::user()->id,
+                 'message_from'  => 'TRC',
+             ];
+             return RESTAPIHelper::response($data, true, 'TRC sent successfully!');
          }
 
+         return RESTAPIHelper::response([], false, 'Failed to send TRC data');
 
-
-
-
-         $trc = TRC::firstOrNew(['flight_id' => $flight_id]);
-
-         $fields = [
-             'crew', 'mobile','doi_trc', 'captain', 'trip', 'uplifted', 'altn',
-             'tof_fuel','rtow', 'name', 'dow', 'block', 'mtow',
-             'after_departure', 'remarks', 'before_departure', 'eet',
-             'before_arrival', 'taxi', 'pantry'
-         ];
-
-         foreach ($fields as $field) {
-             if ($request->has($field)) {
-                 $trc->$field = $request->$field;
-             }
-         }
-
-         $trc->save();
-
-
-         $chat = [
-             'crew', 'mobile', 'aircraft_id', 'doi_trc', 'captain', 'trip', 'uplifted', 'altn',
-             'tof_fuel', 'baggage_belt', 'rtow', 'gate', 'name', 'dow', 'block', 'mtow',
-             'after_departure', 'remarks', 'before_departure', 'eet', 'stand', 'aircraft_type_id',
-             'before_arrival', 'taxi', 'pantry'
-         ];
-
-         $data = [
-             'flight_id'     => $flight_id,
-             'sender_id'     => Auth::user()->id,
-             'message_from'  => 'TRC',
-             'json_chat'     => json_encode($request->only($chat)),
-
-         ];
-
-
-         $chat = Chat::create($data);
-
-         if ($chat) {
-             $users = User::select('id')->get();
-             foreach ($users as $user) {
-                 if ($user->id != Auth::user()->id) {
-                     ChatRecipient::create([
-                         'chat_id'       => $chat->id,
-                         'recipient_id'  => $user->id,
-                     ]);
-                 }
-             }
-         }
-
-         return RESTAPIHelper::response($data, true, 'TRC sent successfully!');
 
 
      }
 
     // End TRC In Chat
+
+
+    // Send Ckin In Chat
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/send-ckin",
+     *     operationId="CkinSend",
+     *     tags={"Flight Comm"},
+     *     summary="Send Check-In in Chat",
+     *     description="Send Check-In in Chat",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *              @OA\Property(property="aircraft_type_id", type="integer", example= 35),
+     *              @OA\Property(property="aircraft_id", type="integer", example= 236),
+     *              @OA\Property(property="gate", type="string", example="b431"),
+     *              @OA\Property(property="stand", type="integer", example=12),
+     *              @OA\Property(property="baggage_belt", type="integer", example=122),
+
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Trc Send Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Trc Send Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
 
 
     // SRR Start
@@ -1413,7 +1414,6 @@ class FlightCommController extends Controller
         $validator = Validator::make($request->all(),[
             'flight_id' => 'required|integer',
         ]);
-
         if($validator->fails()){
             $errors = $validator->errors()->toArray();
             foreach($errors as $error){
@@ -1421,18 +1421,13 @@ class FlightCommController extends Controller
             }
         }
 
-
         $ssr = ssr_save($request, $notifier);
-
         if ($ssr) {
-
             $data = [
                 'sender_id'     => Auth::user()->id,
                 'message_from'  => 'SSR',
-
             ];
             return RESTAPIHelper::response($data, true, 'SSR sent successfully!');
-
         }
 
         return RESTAPIHelper::response([], false, 'Failed to send SSR data');
@@ -1525,6 +1520,197 @@ class FlightCommController extends Controller
     }
 
      // End Send Arr
+
+
+    // PTS Start
+
+    // Fetch PTS Dropdown Option From Airline FHR Setting
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/fetch-pts-options",
+     *     operationId="fetchPTSFields",
+     *     tags={"Flight Comm"},
+     *     summary="Fetch PTS option fields from FHR Settings in Airline",
+     *     description="Fetch PTS option fields from FHR Settings in Airline",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="58213"
+     *                 ),
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="SSR Options Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="SSR Options Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+     public function fetchPTSOptions(Request $request){
+
+         $validator = Validator::make($request->all(),[
+             'flight_id' => 'required|integer',
+         ]);
+         if($validator->fails()){
+             $errors = $validator->errors()->toArray();
+             foreach($errors as $error){
+                 return RESTAPIHelper::response($error[0], false, 'validation_error');
+             }
+         }
+
+         $flight_id = $request->flight_id;
+         $flight = Flight::select('airline_id')->where('id', $flight_id)->first();
+         $airline_pts_fields = AirlinePtsField::where('airline_id', $flight->airline_id)->pluck('field_name')->toArray();
+
+         return RESTAPIHelper::response($airline_pts_fields, true, 'PTS fields fetched successfully!');
+
+     }
+
+    // End PTS Dropdown Option From Airline FHR Setting
+
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/pts-send",
+     *     operationId="sendPTS",
+     *     tags={"Flight Comm"},
+     *     summary="Send PTS in Chat",
+     *     description="Send PTS in Chat",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="58213"
+     *                 ),
+     *                @OA\Property(property="jetway_steps", type="string", enum={"J", "S"}, example="J"),
+     *                @OA\Property(property="jetway_on", type="string", example="18:42"),
+     *                @OA\Property(property="back_steps_used", type="string", enum={"Yes", "No"}, example="Yes"),
+     *                @OA\Property(property="first_pax_off", type="string", example="18:42"),
+     *                @OA\Property(property="last_pax_off", type="string", example="18:42"),
+     *                @OA\Property(property="clearners_on_board", type="string", example="18:42"),
+     *                @OA\Property(property="clearners_off_board", type="string", example="18:42"),
+     *                @OA\Property(property="fueling_start", type="string", example="18:42"),
+     *                @OA\Property(property="fueling_completed", type="string", example="18:42"),
+     *                @OA\Property(property="gate_open", type="string", example="18:42"),
+     *                @OA\Property(property="crew_at_gate", type="string", example="12:00"),
+     *                @OA\Property(property="first_pax_on_board", type="string", example="18:42"),
+     *                @OA\Property(property="last_pax_on_board", type="string", example="18:42"),
+     *                @OA\Property(property="first_bag_loaded", type="string", example="18:42"),
+     *                @OA\Property(property="last_bag_loaded", type="string", example="18:42"),
+     *                @OA\Property(property="first_bag_offloaded", type="string", example="18:42"),
+     *                @OA\Property(property="last_bag_offloaded", type="string", example="18:42"),
+     *                @OA\Property(property="bag_search_started", type="string", example="18:42"),
+     *                @OA\Property(property="bag_search_finished", type="string", example="18:42"),
+     *                @OA\Property(property="loadsheet_on_board", type="string", example="11:55"),
+     *                @OA\Property(property="all_doors_closed", type="string", example="12:00"),
+     *                @OA\Property(property="jetway_steps_off", type="string", example="18:42"),
+     *                @OA\Property(property="tug_connected", type="string", example="12:00"),
+     *                @OA\Property(property="final_walk_around", type="string", example="18:42"),
+     *                @OA\Property(property="pilot_headset", type="string", example="12:00"),
+     *                @OA\Property(property="ready_to_go", type="string", example="12:00"),
+     *                @OA\Property(property="pushback", type="string", example="18:42"),
+     *                @OA\Property(property="cabin_bags_at_checkin", type="string", example="18:42"),
+     *                @OA\Property(property="cabin_bags_at_gate", type="string", example="12:00"),
+     *                @OA\Property(property="all_doors_and_panels_are_closed", type="string", enum={"Yes", "No"}, example="Yes"),
+     *                @OA\Property(property="ckin_open", type="string", example="12:00"),
+     *                @OA\Property(property="ckin_closed", type="string", example="12:05"),
+     *                @OA\Property(property="catering_start", type="string", example="12:00"),
+     *                @OA\Property(property="catering_end", type="string", example="12:00"),
+     *                @OA\Property(property="accepted_pax", type="string", example="12:00"),
+     *                @OA\Property(property="boarding_start_time", type="string", example="12:00"),
+     *                @OA\Property(property="pre_boarding_started", type="string", example="12:00"),
+     *                @OA\Property(property="first_pax_boarding_at_gate", type="string", example="12:00"),
+     *                @OA\Property(property="last_pax_boarding_at_gate", type="string", example="12:00"),
+     *                @OA\Property(property="gate_bags_collects_by_loading_team", type="string", example="12:00"),
+     *                @OA\Property(property="first_bag_baggage_belt", type="string", example="18:44"),
+     *                @OA\Property(property="last_bag_baggage_belt", type="string", example="12:00"),
+     *                @OA\Property(property="mhb_ahl", type="string", example="a"),
+     *                @OA\Property(property="mhb_ohd", type="string", example="s"),
+     *                @OA\Property(property="mhb_dhr", type="string", example="d"),
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="PTS send Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="PTS send Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function sendPTS(Request $request, FlightChatNotifier $notifier){
+
+        $validator = Validator::make($request->all(),[
+            'flight_id' => 'required|integer',
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+        $pts = pts_save($request, $notifier);
+
+        if ($pts) {
+
+            $data = [
+                'sender_id'     => Auth::user()->id,
+                'message_from'  => 'PTS',
+
+            ];
+            return RESTAPIHelper::response($data, true, 'PTS sent successfully!');
+
+        }
+
+        return RESTAPIHelper::response([], false, 'Failed to send PTS data');
+    }
+
+    // PTS End
 
 
     // DSR Start
@@ -1696,9 +1882,6 @@ class FlightCommController extends Controller
      * )
      */
 
-
-
-
     public function sendDSR(Request $request, FlightChatNotifier $notifier)
     {
         $validator = Validator::make($request->all(),[
@@ -1735,13 +1918,15 @@ class FlightCommController extends Controller
 
     // Send FHR in Chat
 
+    // Get Fhr feilds from FHR Setting
+
     /**
      * @OA\Post(
-     *     path="/api/v1/flight-comm/fhr-send",
-     *     operationId="sendFhr",
+     *     path="/api/v1/flight-comm/fetch-fhr-fields",
+     *     operationId="fetchFHRFields",
      *     tags={"Flight Comm"},
-     *     summary="Send FHR in Chat",
-     *     description="Send FHR in Chat",
+     *     summary="Fetch FHR option fields from FHR Settings in Airline",
+     *     description="Fetch FHR option fields from FHR Settings in Airline",
      *     security={{ "bearerAuth": {} }},
      *     @OA\RequestBody(
      *         required=true,
@@ -1755,54 +1940,93 @@ class FlightCommController extends Controller
      *                     format="int",
      *                     example="2380"
      *                 ),
-     *              @OA\Property(
-     *                      property="MISSED_ARTSG_5_EXPLANATION",
-     *                      type="string",
-     *                      description="Explanation for missed ARTG-5 compliance",
-     *                      example="Crew arrival delayed, GSE unserviceable."
-     *                  ),
-     *
-     *               @OA\Property(
-     *                      property="DELAY_EXPLANATION",
-     *                      type="string",
-     *                      description="Overall explanation for the delay",
-     *                      example="Security clearance delay from local authorities."
-     *                  ),
-     *                @OA\Property(
-     *                      property="CHECK-IN/TKTG ISSUES",
-     *                      type="string",
-     *                      description="Issues during check-in or ticketing",
-     *                      example="System down for 15 mins during peak check-in."
-     *                  ),
-     *                 @OA\Property(
-     *                      property="RAMP/CREWDISRUPTIVE PAX ETC",
-     *                      type="string",
-     *                      description="Ramp issues or disruptive passengers",
-     *                      example="Ramp congestion + one disruptive pax had to be offloaded."
-     *                  ),
-     *
-     *                  @OA\Property(
-     *                      property="SAFETY/SECURITY/SYSTEM",
-     *                      type="string",
-     *                      description="Safety, security, or system-related issues",
-     *                      example="SITA system crash triggered security protocol."
-     *                  ),
-     *                  @OA\Property(
-     *                      property="OTHER",
-     *                      type="string",
-     *                      description="Other miscellaneous issues",
-     *                      example="Late positioning of aircraft."
-     *                  ),
-     *
-     *                  @OA\Property(
-     *                      property="INVOL DENIED BOARDING",
-     *                      type="string",
-     *                      description="Involuntary denied boarding cases and reasons",
-     *                      example="Overbooking resulted in 2 IDBs due to misconnects."
-     *                  )
      *
      *             )
      *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="SSR Options Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="SSR Options Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function fetchFHRFields(Request $request){
+        $validator = Validator::make($request->all(), [
+            'flight_id' => 'required|integer',
+        ]);
+
+        if ($validator->fails()) {
+            $errors = $validator->errors()->toArray();
+            return RESTAPIHelper::response($errors[array_key_first($errors)][0], false, 'validation_error');
+        }
+
+        $flight = Flight::select('airline_id')->where('id', $request->flight_id)->first();
+
+        if (!$flight) {
+            return RESTAPIHelper::response([], false, 'Flight not found!');
+        }
+
+        $airline_fhr_fields = AirlineFhrField::where('airline_id', $flight->airline_id)->get();
+
+        $data = $airline_fhr_fields->map(function ($field) {
+            return [
+                'id' => $field->id,
+                'name' => $field->field_name,
+            ];
+        });
+
+        return RESTAPIHelper::response($data, true, 'FHR fields fetched successfully!');
+    }
+
+
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/fhr-send",
+     *     operationId="sendFhr",
+     *     tags={"Flight Comm"},
+     *     summary="Send FHR in Chat",
+     *     description="Send FHR in Chat",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *          @OA\MediaType(
+     *              mediaType="application/json",
+     *              @OA\Schema(
+     *                  required={"flight_id", "records"},
+     *                  @OA\Property(
+     *                      property="flight_id",
+     *                      type="number",
+     *                      format="int",
+     *                      example=2380
+     *                  ),
+     *                  @OA\Property(
+     *                      property="records",
+     *                      type="array",
+     *                      @OA\Items(
+     *                          type="object",
+     *                          @OA\Property(property="name", type="string", example="MISSED ARTG-5 EXPLANATION"),
+     *                          @OA\Property(property="value", type="string", example="dd")
+     *                      ),
+     *                      description="List of name-value explanation pairs"
+     *                  )
+     *              )
+     *          )
+
      *     ),
      *     @OA\Response(
      *         response=200,
@@ -1825,7 +2049,32 @@ class FlightCommController extends Controller
      */
 
     public function sendFhr(Request $request, FlightChatNotifier $notifier){
-            return $request;
+
+        $validator = Validator::make($request->all(),[
+            'flight_id' => 'required|integer',
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+        $fhr = fhr_save($request, $notifier);
+
+        if ($fhr) {
+
+            $data = [
+                'sender_id'     => Auth::user()->id,
+                'message_from'  => 'FHR',
+
+            ];
+            return RESTAPIHelper::response($data, true, 'FHR sent successfully!');
+
+        }
+
+        return RESTAPIHelper::response([], false, 'Failed to send FHR data');
     }
 
 
@@ -2395,6 +2644,9 @@ class FlightCommController extends Controller
 
 
      }
+
+
+
 
 
 

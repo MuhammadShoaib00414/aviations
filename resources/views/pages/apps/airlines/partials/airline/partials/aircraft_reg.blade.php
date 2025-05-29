@@ -1589,7 +1589,7 @@
                                 if (showFlight) {
                                     action += '<a href="/admin/aircraft_registration/show-flight/' + row
                                         .id +
-                                        '"><button class="blueBtn rounded-start">Show Flight</button></a>';
+                                        '"><button class="greenBtn rounded-start">Show Flight</button></a>';
                                 }
 
                                 if (canEdit) {

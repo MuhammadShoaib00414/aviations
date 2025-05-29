@@ -2286,11 +2286,11 @@ if (!function_exists('PNLHandler')) {
             if ($destination_airport_id) {
                 $flight_exist->departure_airport_id = $destination_airport_id;
             }
-            if ($flight_exist->created_by_email == 0) {
+            /*if ($flight_exist->created_by_email == 0) {
                 $flight_exist->created_by_email = 13;
             } elseif ($flight_exist->created_by_email == 1) {
                 $flight_exist->created_by_email = 13;
-            }
+            }*/
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {
@@ -2528,11 +2528,11 @@ if (!function_exists('PRLHandler')) {
             if ($destination_airport_id) {
                 $flight_exist->departure_airport_id = $destination_airport_id;
             }
-            if ($flight_exist->created_by_email == 0) {
+            /*if ($flight_exist->created_by_email == 0) {
                 $flight_exist->created_by_email = 13;
             } elseif ($flight_exist->created_by_email == 1) {
                 $flight_exist->created_by_email = 13;
-            }
+            }*/
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {
@@ -2801,11 +2801,11 @@ if (!function_exists('PALHandler')) {
             if ($destination_airport_id) {
                 $flight_exist->departure_airport_id = $destination_airport_id;
             }
-            if ($flight_exist->created_by_email == 0) {
+            /*if ($flight_exist->created_by_email == 0) {
                 $flight_exist->created_by_email = 13;
             } elseif ($flight_exist->created_by_email == 1) {
                 $flight_exist->created_by_email = 13;
-            }
+            }*/
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {
@@ -3058,11 +3058,11 @@ if (!function_exists('CALHandler')) {
             if ($destination_airport_id) {
                 $flight_exist->departure_airport_id = $destination_airport_id;
             }
-            if ($flight_exist->created_by_email == 0) {
+            /*if ($flight_exist->created_by_email == 0) {
                 $flight_exist->created_by_email = 13;
             } elseif ($flight_exist->created_by_email == 1) {
                 $flight_exist->created_by_email = 13;
-            }
+            }*/
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {
@@ -3301,11 +3301,11 @@ if (!function_exists('PSMHandler')) {
             if ($destination_airport_id) {
                 $flight_exist->departure_airport_id = $destination_airport_id;
             }
-            if ($flight_exist->created_by_email == 0) {
+            /*if ($flight_exist->created_by_email == 0) {
                 $flight_exist->created_by_email = 13;
             } elseif ($flight_exist->created_by_email == 1) {
                 $flight_exist->created_by_email = 13;
-            }
+            }*/
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {
@@ -3545,11 +3545,11 @@ if (!function_exists('PTMHandler')) {
             if ($destination_airport_id) {
                 $flight_exist->departure_airport_id = $destination_airport_id;
             }
-            if ($flight_exist->created_by_email == 0) {
-                $flight_exist->created_by_email = 13;
-            } elseif ($flight_exist->created_by_email == 1) {
-                $flight_exist->created_by_email = 13;
-            }
+            // if ($flight_exist->created_by_email == 0) {
+            //     $flight_exist->created_by_email = 13;
+            // } elseif ($flight_exist->created_by_email == 1) {
+            //     $flight_exist->created_by_email = 13;
+            // }
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {
@@ -3796,11 +3796,11 @@ if (!function_exists('TPMHandler')) {
                 $flight_exist->arrival_airport_id = $final_destination_airport_id;
                 // $flight_exist->arrival_date = $flightDateTime;
             }
-            if ($flight_exist->created_by_email == 0) {
+            /*if ($flight_exist->created_by_email == 0) {
                 $flight_exist->created_by_email = 13;
             } elseif ($flight_exist->created_by_email == 1) {
                 $flight_exist->created_by_email = 13;
-            }
+            }*/
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {

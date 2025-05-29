@@ -50,9 +50,9 @@
                     @endcan
             </div>
         </div>
-        <div class="col-sm-5 mt-1 m-t-1">
+        <div class="col-sm-5 my-1">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
@@ -91,7 +91,7 @@
             </div>
         @endcan
         @can('Delay Codes Edit')
-            <div class="col-lg-5 col-sm-6">
+            <div class="col">
                 <div class="d-flex justify-content-end">
                     <label class="w-150px">Notification Group</label>
                     <select name="email_notification_group" class="w-150px input rounded h-30px ms-lg-2">

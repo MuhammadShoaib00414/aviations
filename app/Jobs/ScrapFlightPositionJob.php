@@ -41,7 +41,6 @@ class ScrapFlightPositionJob implements ShouldQueue
     public function handle()
     {
         $curl = curl_init();
-
         curl_setopt_array($curl, [
             CURLOPT_URL => "https://flightradar24-com.p.rapidapi.com/v2/flights/search?query={$this->name}",
             CURLOPT_RETURNTRANSFER => true,
@@ -52,26 +51,31 @@ class ScrapFlightPositionJob implements ShouldQueue
             CURLOPT_CUSTOMREQUEST => "GET",
             CURLOPT_HTTPHEADER => [
                 "x-rapidapi-host: flightradar24-com.p.rapidapi.com",
-                "x-rapidapi-key: 7caae90581mshb323103b2bfa87dp176409jsncc9d6bd28316"
+                // paid key
+                "x-rapidapi-key: 550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488"
+                // free key
+                // "x-rapidapi-key: d55f1e3125msh941df03a21296c3p155fd1jsn93fb7c1fdf12"
             ],
         ]);
-
+        // free keys
+        // 7caae90581mshb323103b2bfa87dp176409jsncc9d6bd28316
+        // end key
+        // curl --request GET \
+        // --url 'https://flightradar24-com.p.rapidapi.com/v2/flights/get-playback?flightId=35cc7a02&timestamp=1719059208' \
+        // --header 'x-rapidapi-host: flightradar24-com.p.rapidapi.com' \
+        // --header 'x-rapidapi-key: 550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488'
         $response = curl_exec($curl);
         $err = curl_error($curl);
         curl_close($curl);
-
         if ($err) {
             Log::error("Flight scraping error for {$this->name}: $err");
             return;
         }
-
         $data = json_decode($response, true);
-
         if (!isset($data['results']) || !is_array($data['results'])) {
             Log::warning("Unexpected API response for {$this->name}: " . $response);
             return;
         }
-
         // Filter only 'live' type result
         $liveFlights = array_filter($data['results'], function ($flight) {
             return $flight['type'] === 'live';
@@ -83,7 +87,6 @@ class ScrapFlightPositionJob implements ShouldQueue
                 Log::info("Missing detail data for flight.");
                 continue;
             }
-
             FlightPosition::updateOrCreate(
                 [
                     'flight_id' => $this->flightId,
@@ -110,7 +113,6 @@ class ScrapFlightPositionJob implements ShouldQueue
                 ]
             );
         }
-
         // dd($this->name);
         // set_time_limit(0);
 

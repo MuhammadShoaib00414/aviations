@@ -842,12 +842,12 @@ class LibraryController extends Controller
 
             if ($readsign) {
                 if ($readsign->viewed_at) {
-                    $status = '<span class="badge badge-success">Viewed</span>';
+                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
             } else {
-                $status = '<span class="badge badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
             }
 
             return [
@@ -916,12 +916,12 @@ class LibraryController extends Controller
 
             if ($readsign) {
                 if ($readsign->viewed_at) {
-                    $status = '<span class="badge badge-success">Viewed</span>';
+                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
             } else {
-                $status = '<span class="badge badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
             }
 
 
@@ -1228,12 +1228,12 @@ class LibraryController extends Controller
 
             if ($readsign) {
                 if ($readsign->viewed_at) {
-                    $status = '<span class="badge badge-success">Viewed</span>';
+                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
             } else {
-                $status = '<span class="badge badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
             }
 
             return [
@@ -1314,12 +1314,12 @@ class LibraryController extends Controller
 
                 if ($readsign) {
                     if ($readsign->viewed_at) {
-                        $status = '<span class="badge badge-success">Viewed</span>';
+                        $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                     } else {
-                        $status = '<span class="badge badge-danger">Pending</span>';
+                        $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                     }
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
 
 
@@ -1389,12 +1389,12 @@ class LibraryController extends Controller
 
             if ($readsign) {
                 if ($readsign->viewed_at) {
-                    $status = '<span class="badge badge-success">Viewed</span>';
+                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
             } else {
-                $status = '<span class="badge badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
             }
 
 
@@ -1461,12 +1461,12 @@ class LibraryController extends Controller
 
             if ($readsign) {
                 if ($readsign->viewed_at) {
-                    $status = '<span class="badge badge-success">Viewed</span>';
+                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
             } else {
-                $status = '<span class="badge badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
             }
 
             return [
@@ -1530,12 +1530,12 @@ class LibraryController extends Controller
 
             if ($readsign) {
                 if ($readsign->viewed_at) {
-                    $status = '<span class="badge badge-success">Viewed</span>';
+                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
                 } else {
-                    $status = '<span class="badge badge-danger">Pending</span>';
+                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
                 }
             } else {
-                $status = '<span class="badge badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
             }
 
             return [

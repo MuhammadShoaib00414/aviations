@@ -16,6 +16,7 @@ use Laravel\Dusk\Chrome\ChromeProcess;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\ScrapeAircraftDataJob;
+use App\Models\Admin\Airport;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
@@ -36,7 +37,7 @@ class ScrapeFlightPosition extends Command
      */
     protected $description = 'Command description';
 
-   public function handle()
+    public function handle()
     {
 
         // SELECT `id` AS `flight_id`, `aircraft_id`, `flight_info`
@@ -57,22 +58,26 @@ class ScrapeFlightPosition extends Command
         // First retrieve id and aircraft_id from flights table
         $now = Carbon::now();
         $date = $now->toDateString(); // e.g., '2025-05-15'
+        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
         $flights = DB::table('flights')
             ->whereDate('scheduled_departure_time', $date)
             ->whereDate('scheduled_arrival_time', $date)
             ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
             ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString())
-            ->whereNotNull('aircraft_id')
-            ->where('aircraft_id', '!=', 0)
-            ->select('id as flight_id', 'aircraft_id', 'flight_info')
+            ->where('airline_id', '=', 49)
+            ->select('id as flight_id', 'flight_info')
             // ->limit(1)
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
+            })
+
             ->get()->toArray();
 
-        //  dd(count($flights));
         Log::info("Flights count: " . count($flights));
         foreach ($flights as $flight) {
-          
+
             // Look up aircraft_id in the aircraft table to get name
             // $aircraft = DB::table('aircraft')
             //     ->where('id', $flight->aircraft_id)
@@ -85,13 +90,13 @@ class ScrapeFlightPosition extends Command
             }
 
             $icaoCode = preg_replace('/\s+/', '', $flight->flight_info);
-            
+
             $this->info("Dispatching Flight Position scraping job for flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
 
             Log::info("Dispatching Flight Position scraping job for flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
 
             dispatch(new ScrapFlightPositionJob($icaoCode, $flight->flight_id))
-                ->onQueue('flight-position-scraping');
+                ->onQueue(queue: 'flight-position-scraping');
         }
 
         $this->info("Dispatched Flights scraping jobs successfully.");
