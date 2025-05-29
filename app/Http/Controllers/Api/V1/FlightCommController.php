@@ -1228,6 +1228,80 @@ class FlightCommController extends Controller
 
     // Send Ckin In Chat
 
+    // Get Staff for Ckin
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/fetch-staff",
+     *     operationId="fetchStaff",
+     *     tags={"Flight Comm"},
+     *     summary="Fetch Staffs for Check-In",
+     *     description="Fetch Staffs for Check-In",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="2380"
+     *                 ),
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Staff Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Staff Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function fetchStaff(Request $request)
+    {
+        $validator = Validator::make($request->all(),[
+            'flight_id' => 'required|integer',
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+        $flight_id = $request->flight_id;
+
+        $flight = Flight::select('id','airline_id')
+            ->where('id', $flight_id)
+            ->first();
+
+        if (!$flight) {
+            return RESTAPIHelper::response([], false, 'Flight not found');
+        }
+
+        // Fetch staff based on flight's airline and airport
+        $staffs = Employee::select('id', 'name')->get();
+        return RESTAPIHelper::response($staffs, true, 'Staff fetched successfully!');
+    }
+
     /**
      * @OA\Post(
      *     path="/api/v1/flight-comm/send-ckin",
@@ -1253,6 +1327,7 @@ class FlightCommController extends Controller
      *              @OA\Property(property="gate", type="string", example="b431"),
      *              @OA\Property(property="stand", type="integer", example=12),
      *              @OA\Property(property="baggage_belt", type="integer", example=122),
+     *              
 
      *
      *             )
@@ -1277,6 +1352,31 @@ class FlightCommController extends Controller
      *     @OA\Response(response=404, description="Resource Not Found"),
      * )
      */
+
+    public function sendCkin(Request $request, FlightChatNotifier $notifier)
+    {
+        $validator = Validator::make($request->all(),[
+            'flight_id' => 'required|integer',
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+        $ckin = ckin_save($request, $notifier);
+        if ($ckin) {
+            $data = [
+                'sender_id'     => Auth::user()->id,
+                'message_from'  => 'Ckin',
+            ];
+            return RESTAPIHelper::response($data, true, 'Ckin sent successfully!');
+        }
+
+        return RESTAPIHelper::response([], false, 'Failed to send Ckin data');
+    }
 
 
 
