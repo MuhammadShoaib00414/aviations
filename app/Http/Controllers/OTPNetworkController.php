@@ -30,13 +30,13 @@ class OTPNetworkController extends Controller
                     ->from('airline_otp_settings')
                     ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
                     ->where(function ($inner) {
-                        $inner->whereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.departure_airport_id AS CHAR)))")
-                            ->orWhereRaw("JSON_CONTAINS(airline_otp_settings.airport_id, JSON_QUOTE(CAST(flights.arrival_airport_id AS CHAR)))");
+                        $inner->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
+                            ->orWhereColumn('airline_otp_settings.airport_id', 'flights.arrival_airport_id');
                     })
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)
                             ->orWhere(function ($q) {
-                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
                             });
                     });
@@ -701,7 +701,7 @@ class OTPNetworkController extends Controller
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)
                             ->orWhere(function ($q) {
-                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
                             });
                     });
@@ -759,7 +759,7 @@ class OTPNetworkController extends Controller
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)
                             ->orWhere(function ($q) {
-                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
                             });
                     });
@@ -1089,7 +1089,7 @@ class OTPNetworkController extends Controller
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)
                             ->orWhere(function ($q) {
-                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
                             });
                     });
@@ -1435,7 +1435,7 @@ class OTPNetworkController extends Controller
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)
                             ->orWhere(function ($q) {
-                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
                             });
                     });
