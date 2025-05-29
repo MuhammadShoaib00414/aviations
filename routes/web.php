@@ -1031,6 +1031,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('/by-station-report', [OTPNetworkController::class, 'otpByStationReport'])->name('by-station');
             Route::get('otp-station-data', [OTPNetworkController::class, 'filterOTPStationData']);
+            Route::get('/otp-airline-data', [OTPNetworkController::class, 'otpByAirline']);
 
             Route::get('/otp-network-report', [OTPNetworkController::class, 'otpNetworkReport'])->name('otp-network-report');
             Route::get('otp-network-data', [OTPNetworkController::class, 'filterOTPNetworkData']);
