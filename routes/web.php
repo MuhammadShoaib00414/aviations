@@ -725,7 +725,7 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::get('get-deleteStaff-data', [StaffController::class, 'getDeleteStaffData']);
                 Route::get('get-terminateStaff-data', [StaffController::class, 'getTerminatedStaffData']);
                 // ->middleware('can:Staff List Create');
-                Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Add New Staff');
+                Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create');
                 Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store');
                 Route::get('/get-position-role/{position}', [StaffController::class, 'getRole']);
                 Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
@@ -1244,6 +1244,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/admin/services/edit/{id}', [ServiceController::class, 'edit'])->name('services.edit');
             Route::delete('/admin/airline/service/delete/{id}', [ServiceController::class, 'delete'])->name('airline-service.delete')->middleware('can:Services Delete');;
             Route::get('/admin/airline/service/edit/{id}', [ServiceController::class, 'edit'])->name('airline-service.edit')->middleware('can:Services Edit');
+            Route::get('/admin/services-logs', [ServiceController::class, 'getServiceLog'])->name('services.getServiceLog')->middleware('can:Services');
 
             //SLA-Crud Operation
             Route::post('/admin/airline/update/{id}', [SlaController::class, 'update'])->name('airline.update');

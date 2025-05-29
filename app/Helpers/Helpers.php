@@ -55,6 +55,7 @@ use PhpOffice\PhpSpreadsheet\Shared\Date;
 use Symfony\Component\DomCrawler\Crawler;
 use App\Jobs\SendFlightUpdateNotification;
 use App\Models\AircraftRegistrationPrefix;
+use App\Models\UserActivity;
 use GuzzleHttp\Exception\RequestException;
 
 //if (!function_exists('getCabinSymbolsByAirline')) {
@@ -888,7 +889,7 @@ if (!function_exists('LDMHandler')) {
     function LDMHandler($parsed_LDM, $message)
     {
         if ((!isset($parsed_LDM['flight_details']) and !empty($parsed_LDM['flight_details'])) || !isset($parsed_LDM['flight_details']['flight_date'])) {
-            \Log::info('Flight details not found in LDM message '.json_encode($message));
+            \Log::info('Flight details not found in LDM message ' . json_encode($message));
             return true;
         }
 
@@ -1002,7 +1003,7 @@ if (!function_exists('LDMHandler')) {
                     case 'S':
                         $flight->capacity_s = $class['custom_format'] ?? null;
                         break;
-                     case 'R':
+                    case 'R':
                         $flight->capacity_r = $class['custom_format'] ?? null;
                         break;
                     default:
@@ -2017,9 +2018,9 @@ if (!function_exists("checkFRFlightExist")) {
     function checkFRFlightExist($flightDetail)
     {
 
-         $departure_airport = Airport::select('id','iata_code','icao_code')->where('id',$flightDetail['departure_airport_id'])->first();
+        $departure_airport = Airport::select('id', 'iata_code', 'icao_code')->where('id', $flightDetail['departure_airport_id'])->first();
 
-         $arrival_airport = Airport::select('id','iata_code','icao_code')->where('id',$flightDetail['arrival_airport_id'])->first();
+        $arrival_airport = Airport::select('id', 'iata_code', 'icao_code')->where('id', $flightDetail['arrival_airport_id'])->first();
 
 
         $date   = $flightDetail['flight_datetime'];
@@ -2099,12 +2100,12 @@ if (!function_exists("checkFRFlightExist")) {
                     return $item;
                 });
                 if (!empty($departure_airport)) {
-                    $data = $data->where("from",$departure_airport->iata_code);   
+                    $data = $data->where("from", $departure_airport->iata_code);
                 }
                 if (!empty($arrival_airport)) {
-                    $data = $data->where("to",$arrival_airport->iata_code);   
+                    $data = $data->where("to", $arrival_airport->iata_code);
                 }
-                
+
                 $datum     = $data->where('date', $date)->first();
                 if (isset($datum) && count($datum) > 0) {
                     return true;
@@ -2117,7 +2118,7 @@ if (!function_exists("checkFRFlightExist")) {
                 return false;
             }
         } catch (Exception $e) {
-            \Log::info('flightDiverted Error :'.json_encode($flightDetail) . $e->getMessage());
+            \Log::info('flightDiverted Error :' . json_encode($flightDetail) . $e->getMessage());
             return false;
         }
     }
@@ -2390,7 +2391,7 @@ if (!function_exists('PRLHandler')) {
         $departure_airport = "";
         $arrival_airport = "";
         $parsedMessage['received_datetime'] = $message->received_datetime;
-     
+
         if ($destination_airport_code) {
             $departure_airport = Airport::where('iata_code', $destination_airport_code)
                 ->orWhere('icao_code', $destination_airport_code)
@@ -2412,19 +2413,19 @@ if (!function_exists('PRLHandler')) {
         }
 
         //Convert TimeZone
-            $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
-            $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
-            $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
-            if (!empty($departure_airport) && ($departure_airport->handling_airport != 1)) {
-                $flightDateTimeParse = Carbon::parse($flightDateTime);
-                $destination_airport_timezone = $departure_airport->tz_database_time_zone ?? "";
-                if (!empty($destination_airport_timezone)) {
-                    $toTimezone = 'UTC';
-                    $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
-                    $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
-                    $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
-                }
+        $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
+        $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
+        $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
+        if (!empty($departure_airport) && ($departure_airport->handling_airport != 1)) {
+            $flightDateTimeParse = Carbon::parse($flightDateTime);
+            $destination_airport_timezone = $departure_airport->tz_database_time_zone ?? "";
+            if (!empty($destination_airport_timezone)) {
+                $toTimezone = 'UTC';
+                $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
+                $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
+                $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
             }
+        }
         //Convert TimeZone
 
         $flight_exist = Flight::where('flight_info', $flight_info_new)
@@ -2623,11 +2624,11 @@ if (!function_exists('PALHandler')) {
         $flight = null;
         $flight_details = $parsedMessage['flight_details'] ?? [];
         $flight_number = $parsedMessage['flight_details']['flight_number'] ?? '';
-        
+
         // $flightDate = $parsedMessage['flight_details']['flight_date'] ?? date('Y-m-d');
         //$aircraft_config                    = $parsedMessage['flight_details']['aircraft_config'] ?? '';
         // $flightDay = (int) $parsedMessage['flight_details']['flight_day'] ?? date('d');
-        
+
         $destination_airport_code = $parsedMessage['flight_details']['destination'] ?? '';
         $final_destination_airport_code = $parsedMessage['flight_details']['final_destination'] ?? '';
         $airline_iata = substr($flight_number, 0, 2);
@@ -2644,7 +2645,7 @@ if (!function_exists('PALHandler')) {
 
         // $received_time = Carbon::parse($message->received_datetime)->format('H:i:s');
         // $flightDateTime = Carbon::parse($flightDate)->setTimeFromTimeString($received_time)->format('Y-m-d H:i:s');
-        
+
         $flight_info_new = trim($airline_iata . ' ' . ltrim(substr($flight_number, $charCount), 0));
         $flight_info_new_nospace = trim($airline_iata . ltrim(substr($flight_number, $charCount), 0));
 
@@ -2675,19 +2676,19 @@ if (!function_exists('PALHandler')) {
         }
 
         //Convert TimeZone
-            $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
-            $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
-            $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
-            if (!empty($departure_airport) && ($departure_airport->handling_airport != 1)) {
-                $flightDateTimeParse = Carbon::parse($flightDateTime);
-                $destination_airport_timezone = $departure_airport->tz_database_time_zone ?? "";
-                if (!empty($destination_airport_timezone)) {
-                    $toTimezone = 'UTC';
-                    $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
-                    $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
-                    $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
-                }
+        $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
+        $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
+        $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
+        if (!empty($departure_airport) && ($departure_airport->handling_airport != 1)) {
+            $flightDateTimeParse = Carbon::parse($flightDateTime);
+            $destination_airport_timezone = $departure_airport->tz_database_time_zone ?? "";
+            if (!empty($destination_airport_timezone)) {
+                $toTimezone = 'UTC';
+                $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
+                $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
+                $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
             }
+        }
         //Convert TimeZone
 
         $flight_exist = Flight::where('flight_info', $flight_info_new)
@@ -2746,7 +2747,7 @@ if (!function_exists('PALHandler')) {
                 })
                 ->first();
         }
-        
+
         /*if ($flight_exist and $flight_exist->std) {
             $flight_std = Carbon::parse($flight_exist->std);
             if ($destination_airport_id) {
@@ -2792,7 +2793,7 @@ if (!function_exists('PALHandler')) {
                     ->first();
             }
         }*/
-        
+
         if ($flight_exist) {
             if ($final_destination_airport_id) {
                 $flight_exist->arrival_airport_id = $final_destination_airport_id;
@@ -2878,11 +2879,11 @@ if (!function_exists('CALHandler')) {
         $flight = null;
         $flight_details = $parsedMessage['flight_details'] ?? [];
         $flight_number = $parsedMessage['flight_details']['flight_number'] ?? '';
-        
+
         // $flightDate = $parsedMessage['flight_details']['flight_date'] ?? date('Y-m-d');
         //$aircraft_config                    = $parsedMessage['flight_details']['aircraft_config'] ?? '';
         // $flightDay = (int) $parsedMessage['flight_details']['flight_day'] ?? date('d');
-        
+
         $destination_airport_code = $parsedMessage['flight_details']['destination'] ?? '';
         $final_destination_airport_code = $parsedMessage['flight_details']['final_destination'] ?? '';
         $airline_iata = substr($flight_number, 0, 2);
@@ -2929,19 +2930,19 @@ if (!function_exists('CALHandler')) {
         }
 
         //Convert TimeZone
-            $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
-            $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
-            $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
-            if (!empty($departure_airport) && ($departure_airport->handling_airport != 1)) {
-                $flightDateTimeParse = Carbon::parse($flightDateTime);
-                $destination_airport_timezone = $departure_airport->tz_database_time_zone ?? "";
-                if (!empty($destination_airport_timezone)) {
-                    $toTimezone = 'UTC';
-                    $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
-                    $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
-                    $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
-                }
+        $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
+        $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
+        $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
+        if (!empty($departure_airport) && ($departure_airport->handling_airport != 1)) {
+            $flightDateTimeParse = Carbon::parse($flightDateTime);
+            $destination_airport_timezone = $departure_airport->tz_database_time_zone ?? "";
+            if (!empty($destination_airport_timezone)) {
+                $toTimezone = 'UTC';
+                $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
+                $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
+                $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
             }
+        }
         //Convert TimeZone
 
         $flight_exist = Flight::where('flight_info', $flight_info_new)
@@ -3136,11 +3137,11 @@ if (!function_exists('PSMHandler')) {
         $flight = null;
         $flight_details = $parsedMessage['flight_details'] ?? [];
         $flight_number = $parsedMessage['flight_details']['flight_number'] ?? '';
-        
+
         // $flightDate = $parsedMessage['flight_details']['flight_date'] ?? date('Y-m-d');
         //$aircraft_config                    = $parsedMessage['flight_details']['aircraft_config'] ?? '';
         // $flightDay = (int) $parsedMessage['flight_details']['flight_day'] ?? date('d');
-        
+
         $destination_airport_code = $parsedMessage['flight_details']['destination'] ?? '';
         $final_destination_airport_code = $parsedMessage['flight_details']['final_destination'] ?? '';
         $airline_iata = substr($flight_number, 0, 2);
@@ -3185,19 +3186,19 @@ if (!function_exists('PSMHandler')) {
         }
 
         //Convert TimeZone
-            $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
-            $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
-            $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
-            if (!empty($departure_airport) && ($departure_airport->handling_airport != 1)) {
-                $flightDateTimeParse = Carbon::parse($flightDateTime);
-                $destination_airport_timezone = $departure_airport->tz_database_time_zone ?? "";
-                if (!empty($destination_airport_timezone)) {
-                    $toTimezone = 'UTC';
-                    $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
-                    $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
-                    $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
-                }
+        $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
+        $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
+        $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
+        if (!empty($departure_airport) && ($departure_airport->handling_airport != 1)) {
+            $flightDateTimeParse = Carbon::parse($flightDateTime);
+            $destination_airport_timezone = $departure_airport->tz_database_time_zone ?? "";
+            if (!empty($destination_airport_timezone)) {
+                $toTimezone = 'UTC';
+                $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
+                $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
+                $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
             }
+        }
         //Convert TimeZone
 
         $flight_exist = Flight::where('flight_info', $flight_info_new)
@@ -3377,11 +3378,11 @@ if (!function_exists('PTMHandler')) {
         $flight = null;
         $flight_details = $parsedMessage['flight_details'] ?? [];
         $flight_number = $parsedMessage['flight_details']['flight_number'] ?? '';
-        
+
         // $flightDate = $parsedMessage['flight_details']['flight_date'] ?? date('Y-m-d');
         // //$aircraft_config                    = $parsedMessage['flight_details']['aircraft_config'] ?? '';
         // $flightDay = (int) $parsedMessage['flight_details']['flight_day'] ?? date('d');
-        
+
         $destination_airport_code = $parsedMessage['flight_details']['destination'] ?? '';
         $final_destination_airport_code = $parsedMessage['flight_details']['final_destination'] ?? '';
         $airline_iata = substr($flight_number, 0, 2);
@@ -3428,19 +3429,19 @@ if (!function_exists('PTMHandler')) {
         }
 
         //Convert TimeZone
-            $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
-            $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
-            $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
-            if (!empty($departure_airport) && ($departure_airport->handling_airport != 1)) {
-                $flightDateTimeParse = Carbon::parse($flightDateTime);
-                $destination_airport_timezone = $departure_airport->tz_database_time_zone ?? "";
-                if (!empty($destination_airport_timezone)) {
-                    $toTimezone = 'UTC';
-                    $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
-                    $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
-                    $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
-                }
+        $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
+        $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
+        $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
+        if (!empty($departure_airport) && ($departure_airport->handling_airport != 1)) {
+            $flightDateTimeParse = Carbon::parse($flightDateTime);
+            $destination_airport_timezone = $departure_airport->tz_database_time_zone ?? "";
+            if (!empty($destination_airport_timezone)) {
+                $toTimezone = 'UTC';
+                $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
+                $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
+                $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
             }
+        }
         //Convert TimeZone
 
         $flight_exist = Flight::where('flight_info', $flight_info_new)
@@ -3622,11 +3623,11 @@ if (!function_exists('TPMHandler')) {
         $flight = null;
         $flight_details = $parsedMessage['flight_details'] ?? [];
         $flight_number = $parsedMessage['flight_details']['flight_number'] ?? '';
-        
+
         // $flightDate = $parsedMessage['flight_details']['flight_date'] ?? date('Y-m-d');
         //$aircraft_config                    = $parsedMessage['flight_details']['aircraft_config'] ?? '';
         // $flightDay = (int) $parsedMessage['flight_details']['flight_day'] ?? date('d');
-        
+
         $destination_airport_code = $parsedMessage['flight_details']['destination'] ?? '';
         $final_destination_airport_code = $parsedMessage['flight_details']['final_destination'] ?? '';
         $airline_iata = substr($flight_number, 0, 2);
@@ -3672,28 +3673,28 @@ if (!function_exists('TPMHandler')) {
         }
 
         //Convert TimeZone
-            $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
-            $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
-            $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
-            if (!empty($departure_airport) && ($departure_airport->handling_airport != 1)) {
-                $flightDateTimeParse = Carbon::parse($flightDateTime);
-                $destination_airport_timezone = $departure_airport->tz_database_time_zone ?? "";
-                if (!empty($destination_airport_timezone)) {
-                    $toTimezone = 'UTC';
-                    $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
-                    $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
-                    $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
-                }
-            } elseif (!empty($arrival_airport) && ($arrival_airport->handling_airport == 1)) {
-                $flightDateTimeParse = Carbon::parse($flightDateTime);
-                $destination_airport_timezone = $arrival_airport->tz_database_time_zone ?? "";
-                if (!empty($destination_airport_timezone)) {
-                    $toTimezone = 'UTC';
-                    $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
-                    $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
-                    $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
-                }
+        $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
+        $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
+        $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
+        if (!empty($departure_airport) && ($departure_airport->handling_airport != 1)) {
+            $flightDateTimeParse = Carbon::parse($flightDateTime);
+            $destination_airport_timezone = $departure_airport->tz_database_time_zone ?? "";
+            if (!empty($destination_airport_timezone)) {
+                $toTimezone = 'UTC';
+                $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
+                $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
+                $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
             }
+        } elseif (!empty($arrival_airport) && ($arrival_airport->handling_airport == 1)) {
+            $flightDateTimeParse = Carbon::parse($flightDateTime);
+            $destination_airport_timezone = $arrival_airport->tz_database_time_zone ?? "";
+            if (!empty($destination_airport_timezone)) {
+                $toTimezone = 'UTC';
+                $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
+                $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
+                $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
+            }
+        }
         //Convert TimeZone
 
         $flight_exist = Flight::where('flight_info', $flight_info_new)
@@ -4529,10 +4530,10 @@ if (!function_exists('registerAircraft')) {
                 ->first();
             if ($prefix) {
                 $aircraft_regis_prefix = $prefix->prefix . '-' . substr($aircraftRegistration, strlen($prefix->prefix));
-                $aircraft_attr = ['prefix_id' => $prefix->id, 'name' => $aircraft_regis_prefix,'icao_code' => $aircraft_regis_prefix, 'airline_id' => $airline_id];
+                $aircraft_attr = ['prefix_id' => $prefix->id, 'name' => $aircraft_regis_prefix, 'icao_code' => $aircraft_regis_prefix, 'airline_id' => $airline_id];
             } else {
                 $aircraft_regis_prefix = substr($aircraftRegistration, 0, 2) . '-' . substr($aircraftRegistration, 2);
-                $aircraft_attr = ['prefix_id' => null, 'name' => $aircraft_regis_prefix,'icao_code' => $aircraft_regis_prefix, 'airline_id' => $airline_id];
+                $aircraft_attr = ['prefix_id' => null, 'name' => $aircraft_regis_prefix, 'icao_code' => $aircraft_regis_prefix, 'airline_id' => $airline_id];
             }
             $aircraft = Aircraft::firstOrCreate($aircraft_attr, $aircraft_attr);
         } else {
@@ -6126,7 +6127,8 @@ if (!function_exists('flightCreateByFlightInfo')) {
 }
 
 if (!function_exists('flightStatusFromFightRadar')) {
-    function flightStatusFromFightRadar($flight,$flight_data){
+    function flightStatusFromFightRadar($flight, $flight_data)
+    {
         $date   = $flight->flight_datetime;
         $date   =  Carbon::parse($date)->format('Y-m-d');
         $flight_info = strtolower(str_replace([' ', '-'], '', $flight->flight_info));
@@ -6203,12 +6205,12 @@ if (!function_exists('flightStatusFromFightRadar')) {
                     $item['tdn'] = $new_tdn;
                     return $item;
                 });
-              
+
                 if ($flight_data['origin']) {
-                    $data = $data->where('from',$flight_data['origin']['code_iata']);
+                    $data = $data->where('from', $flight_data['origin']['code_iata']);
                 }
                 if ($flight_data['destination']) {
-                    $data = $data->where('to',$flight_data['destination']['code_iata']);
+                    $data = $data->where('to', $flight_data['destination']['code_iata']);
                 }
                 $datum     = $data->where('date', $date)->first();
                 if (isset($datum) && count($datum) > 0) {
@@ -6218,7 +6220,6 @@ if (!function_exists('flightStatusFromFightRadar')) {
                     } else {
                         return false;
                     }
-
                 } else {
                     \Log::info("flightStatusFromFightRadar Empty 2 Flight No# : " . $flight->flight_info . " ID# " . $flight->id);
                     return false;
@@ -6310,7 +6311,7 @@ if (!function_exists('updateFlightData12AM')) {
                                 $ata_val = "";
 
                                 if (!empty($flight_data) && $flight_data['cancelled'] === true) {
-                                    $r = flightStatusFromFightRadar($flight_q,$flight_data);
+                                    $r = flightStatusFromFightRadar($flight_q, $flight_data);
                                     if ($r) {
                                         $update_data['status'] = 'Cancelled';
                                         $update_data['cancellation_reason'] = 'By Crawler';
@@ -7156,7 +7157,7 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                         dispatch(new SendFlightUpdateNotification($flight_id, 'Flight eta recived'))
                             ->delay(now()->addMinutes(1))->onQueue('flight-notificaton-updates');
                     }
-                    
+
                     if (!empty($flight_data) && !empty($flight_data['route'])) {
                         $update_data['route']   =   $flight_data['route'];
                     }
@@ -7399,15 +7400,15 @@ if (!function_exists('notifyFlightUpdates')) {
             $users = Employee::whereIn('id', $employeeIds)
                 ->with('user:id,name,fcm_token')
                 ->get()
-                ->pluck('user') 
-                ->filter(); 
+                ->pluck('user')
+                ->filter();
         } else {
             // Get users via favorite flights
             $users = FavoriteFlight::where('flight_id', $flightId)
                 ->with('user:id,name,fcm_token')
                 ->get()
                 ->pluck('user')
-                ->filter(); 
+                ->filter();
         }
         $flight = Flight::select('id', 'flight_info')->find($flightId);
         $firebaseService = app(FirebaseService::class);
@@ -7437,7 +7438,7 @@ if (!function_exists('notifyFlightUpdates')) {
 if (!function_exists('updateFlight')) {
     function updateFlight($flight_id, $call_function)
     {
-        $flight     =   Flight::with('departureAirport','arrivalAirport')->where('id', $flight_id)->first();
+        $flight     =   Flight::with('departureAirport', 'arrivalAirport')->where('id', $flight_id)->first();
         $date   = $flight->flight_datetime;
         $date   =  Carbon::parse($date)->format('Y-m-d');
         $flight_info = strtolower(str_replace([' ', '-'], '', $flight->flight_info));
@@ -7517,10 +7518,10 @@ if (!function_exists('updateFlight')) {
                     return $item;
                 });
                 if (!empty($flight->departureAirport)) {
-                    $data = $data->where("from",$flight->departureAirport->iata_code);   
+                    $data = $data->where("from", $flight->departureAirport->iata_code);
                 }
                 if (!empty($flight->arrivalAirport)) {
-                    $data = $data->where("to",$flight->arrivalAirport->iata_code);   
+                    $data = $data->where("to", $flight->arrivalAirport->iata_code);
                 }
                 $result     = $data->where('date', $date)->first();
                 if (isset($result) && count($result) > 0) {
@@ -7609,7 +7610,7 @@ if (!function_exists('updateFlight')) {
                     if (!empty($tdn) && Str::contains($tdn, ['Diverted to'])) {
                         $d_arrival_airport_code = str_replace("Diverted to", "", $tdn);
                         $d_arrival_airport_code = trim($d_arrival_airport_code);
-                            dd($d_arrival_airport_code);
+                        dd($d_arrival_airport_code);
                         if (!empty($d_arrival_airport_code)) {
                             $arrival_airport = Airport::where('iata_code', $d_arrival_airport_code)
                                 ->orWhere('icao_code', $d_arrival_airport_code)
@@ -7895,7 +7896,8 @@ if (!function_exists('updateFlight')) {
 }
 
 if (!function_exists("createFlightByFlightRadar")) {
-    function createFlightByFlightRadar($flight,$fr_result){
+    function createFlightByFlightRadar($flight, $fr_result)
+    {
         $departure_airport_id = 0;
         $arrival_airport_id = 0;
         $my_date = Carbon::parse($fr_result['date'])->format('d');
@@ -7920,7 +7922,7 @@ if (!function_exists("createFlightByFlightRadar")) {
         $flight_info = $flight->flight_info;
         $is_exist = Flight::where("flight_info", $flight_info)
             ->where('flight_day', intval($my_date))
-            ->where(['departure_airport_id' => $departure_airport_id,'arrival_airport_id' => $arrival_airport_id])
+            ->where(['departure_airport_id' => $departure_airport_id, 'arrival_airport_id' => $arrival_airport_id])
             ->whereDate('flight_datetime', $flight_date)
             ->count();
         $airline_id = $flight->airline_id ?? 0;
@@ -7984,7 +7986,7 @@ if (!function_exists("createFlightByFlightRadar")) {
 if (!function_exists("flightDiverted")) {
     function flightDiverted($flight_id)
     {
-        $flight     =   Flight::with('departureAirport','arrivalAirport')->where('id', $flight_id)->first();
+        $flight     =   Flight::with('departureAirport', 'arrivalAirport')->where('id', $flight_id)->first();
         $date   = $flight->flight_datetime;
         $date   =  Carbon::parse($date)->format('Y-m-d');
         $flight_info = strtolower(str_replace([' ', '-'], '', $flight->flight_info));
@@ -8062,9 +8064,9 @@ if (!function_exists("flightDiverted")) {
                     return $item;
                 });
                 if (!empty($flight->departureAirport)) {
-                    $data = $data->where("from",$flight->arrivalAirport->iata_code);   
+                    $data = $data->where("from", $flight->arrivalAirport->iata_code);
                 }
-                
+
                 $datum     = $data->where('date', $date)->first();
                 if (isset($datum) && count($datum) > 0) {
 
@@ -8092,7 +8094,7 @@ if (!function_exists("flightDiverted")) {
                     $flight_info = $flight->flight_info;
                     $is_exist = Flight::where("flight_info", $flight_info)
                         ->where('flight_day', intval($my_date))
-                        ->where(['departure_airport_id' => $departure_airport_id,'arrival_airport_id' => $arrival_airport_id])
+                        ->where(['departure_airport_id' => $departure_airport_id, 'arrival_airport_id' => $arrival_airport_id])
                         ->whereDate('flight_datetime', $flight_date)
                         ->count();
                     $airline_id = $flight->airline_id ?? 0;
@@ -8147,7 +8149,7 @@ if (!function_exists("flightDiverted")) {
                             'type' => 'RF',
                         ]);
                         $callFrom   =   'UpdateMissingData';
-                        updateFlight($flight_new->id,$callFrom);
+                        updateFlight($flight_new->id, $callFrom);
                         // flightSequenceByFlightNumber($flight_new->flight_datetime);
 
                         // $attribute_message = [
@@ -8169,19 +8171,19 @@ if (!function_exists("flightDiverted")) {
                         // );
                     }
 
-    
+
 
                     \Log::info("flightDiverted Update Missing Data Flight#" . $flight->id . " " . $flight->flight_info);
                 } else {
-                  
+
                     \Log::info("flightDiverted Empty 2 Flight No# : " . $flight->flight_info . " ID# " . $flight->id);
                 }
             } else {
-                
+
                 \Log::info("flightDiverted Empty 1 Flight No# : " . $flight->flight_info . " ID# " . $flight->id);
             }
         } catch (Exception $e) {
-           
+
             \Log::info('flightDiverted Error 1 occurred Flight No# : ' . $flight->flight_info . ' ID# ' . $flight->id . ' ' . $e->getMessage());
         }
     }
@@ -10568,7 +10570,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                         ->where(function ($query) use ($h_airport) {
                             $query->where('departure_airport_id', $h_airport)
                                 ->orWhere('arrival_airport_id', $h_airport)
-                                ->orWhere("status","Diverted");
+                                ->orWhere("status", "Diverted");
                         })
                         ->orderBy('scheduled_departure_time', 'ASC')
                         ->orderByRaw('CAST(SUBSTRING(flight_info, 3) AS UNSIGNED)')
@@ -12354,4 +12356,21 @@ if (!function_exists('getStuttgartAirportData')) {
         }
     }
 }
+
+
+// User Activities Store Function Here
+
+function SaveUserActivity($moduleId, $action, $createdValue, $updatedValue, $name)
+{
+    UserActivity::create([
+        'module_id' => $moduleId,
+        'user_id' => auth()->user()->id,
+        'action' => $action,
+        'created_value' => $createdValue ? json_encode($createdValue) : null,
+        'updated_value' => $updatedValue ? json_encode($updatedValue) : null,
+        'time' => now(),
+        'service_name' =>  $name,
+    ]);
+}
+
 // Example usage:
