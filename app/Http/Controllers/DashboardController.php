@@ -193,7 +193,7 @@ class DashboardController extends Controller
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)
                             ->orWhere(function ($q) {
-                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
                             });
                     });
@@ -302,7 +302,7 @@ class DashboardController extends Controller
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)
                             ->orWhere(function ($q) {
-                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
                             });
                     });
@@ -387,28 +387,28 @@ class DashboardController extends Controller
         //             ->orWhereIn('arrival_airport_id', $handlingAirportIds)
         //     )
         //     ->get(['departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
-        $flightData = Flight::where('status', 'Active')
-            ->whereNotNull('airline_id')
-            ->whereNull('deleted_at')
-            ->whereBetween('flight_datetime', [$startDate, $endDate])
-            ->where(function ($query) use ($handlingAirportIds) {
-                $query->whereIn('departure_airport_id', $handlingAirportIds)
-                    ->orWhereIn('arrival_airport_id', $handlingAirportIds);
-            })
-            ->whereExists(function ($subQuery) {
-                $subQuery->selectRaw(1)
-                    ->from('airline_otp_settings')
-                    ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
-                    ->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
-                    ->where(function ($inner) {
-                        $inner->where('airline_otp_settings.call_sign_operator', true)
-                            ->orWhere(function ($q) {
-                                $q->where('airline_otp_settings.call_sign_operator', false)
-                                    ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
-                            });
-                    });
-            })
-            ->get(['departure_airport_id', 'airline_id', 'atd', 'std']);
+        // $flightData = Flight::where('status', 'Active')
+        //     ->whereNotNull('airline_id')
+        //     ->whereNull('deleted_at')
+        //     ->whereBetween('flight_datetime', [$startDate, $endDate])
+        //     ->where(function ($query) use ($handlingAirportIds) {
+        //         $query->whereIn('departure_airport_id', $handlingAirportIds)
+        //             ->orWhereIn('arrival_airport_id', $handlingAirportIds);
+        //     })
+        //     ->whereExists(function ($subQuery) {
+        //         $subQuery->selectRaw(1)
+        //             ->from('airline_otp_settings')
+        //             ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
+        //             ->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
+        //             ->where(function ($inner) {
+        //                 $inner->where('airline_otp_settings.call_sign_operator', true)
+        //                     ->orWhere(function ($q) {
+        //                         $q->where('airline_otp_settings.call_sign_operator', false)
+        //                             ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
+        //                     });
+        //             });
+        //     })
+        //     ->get(['departure_airport_id', 'airline_id', 'atd', 'std']);
         $flightData = Flight::where('status', 'Active')
             ->whereNotNull('airline_id')
             ->whereNull('deleted_at')
@@ -428,7 +428,7 @@ class DashboardController extends Controller
                     ->where(function ($inner) {
                         $inner->where('airline_otp_settings.call_sign_operator', true)
                             ->orWhere(function ($q) {
-                                $q->where('airline_otp_settings.call_sign_operator', false)
+                                $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
                             });
                     });

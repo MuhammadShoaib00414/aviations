@@ -20,7 +20,7 @@
 
         <div class="card p-5">
             <form id="dateRangeForm">
-                <div class="row">
+                <div class="row ps-5">
                     <div class="col  ">
                         <div>
                             <label class=" fs-7 my-0 ms-2">Period</label>
@@ -89,12 +89,16 @@
                         <input class="datetimepicker-input input  rounded h-25px" id="ros_date_to">
                     </div>
                     <div class="col mt-3">
-                        <button type="submit" class="rosterBtn submitButton float-end mb-0">Submit</button>
+                        <button type="submit"
+                            class="submitButton h-30px d-flex justify-content-between align-items-center w-95px rosterBtn">
+                            Search
+                            <i class="fa-search  fa-solid"></i>
+                        </button>
                     </div>
                 </div>
             </form>
 
-            <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+            <ul class="nav nav-tabs nav-line-tabs mb-3 ps-5" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="true" href="#roster" data-bs-toggle="tab"
                         class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative">
@@ -116,8 +120,8 @@
                     <div class="row">
                         <div class="col mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                                    data-kt-menu-placement="bottom-end">
+                                <button type="button" class="btn btn-primary btn-sm w-95px"
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -176,8 +180,8 @@
                     <div class="row">
                         <div class="col mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                                    data-kt-menu-placement="bottom-end">
+                                <button type="button" class="btn btn-primary btn-sm w-95px"
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -242,8 +246,8 @@
                     <div class="row">
                         <div class="col mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                                    data-kt-menu-placement="bottom-end">
+                                <button type="button" class="btn btn-primary btn-sm w-95px"
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>

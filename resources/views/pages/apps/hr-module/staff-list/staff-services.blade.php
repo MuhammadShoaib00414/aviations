@@ -89,10 +89,10 @@
     <div class="d-flex justify-content-end">
         @can('Staff Profile Service Create')
             <div class="form-check form-switch d-flex align-items-center w-225px">
-                <label class="form-check-label fw-medium w-100 mb-0" for="ahaSwitch">
+                <label class="form-check-label w-150px fw-mediu mb-0" for="ahaSwitch">
                     Edit Airline Services
                 </label>
-                <input class="form-check-input" type="checkbox" id="toggleEditBtn">
+                <input class="form-check-input ms-1 w-40px" type="checkbox" id="toggleEditBtn">
             </div>
         @endcan
 

@@ -45,7 +45,7 @@
                     <input type="hidden" name="airline_id" value="{{ $airline_id }}">
                     @if (isset($records) && count($records) > 0)
                         @foreach ($records as $record)
-                            <div class="row mt-4">
+                            <div class="row mt-2 mb-4">
                                 <div class="col-9 p-0">
                                     <div class="input-group">
                                         <input type="text" name="fhr_fields[]" autocomplete="off"
@@ -77,7 +77,7 @@
                         @endforeach
                     @else
                         @foreach ($fhr_fields as $record)
-                            <div class="row mt-4">
+                            <div class="row mt-2 mb-4">
                                 <div class="col-9 p-0">
                                     <div class="input-group">
                                         <input type="text" name="fhr_fields[]" autocomplete="off"
