@@ -589,6 +589,7 @@ class StaffController extends Controller
         $employees = $employeesQuery->paginate(500);
 
         $canEdit = auth()->user()->can('Staff List');
+        $EditPermission = null;
 
         // Precompute URLs outside loop
         $editRoutes = [];
@@ -620,47 +621,49 @@ class StaffController extends Controller
                 : "<i class='ti ti-lock'></i>";
 
             if ($isActive && $canEdit) {
-        //         if ($request->filled('airport_id') || $request->airport_id == null) {
-        //             if (auth()->user()->can('Staff By Station Edit')) {
-        //                 $actionButtons .= "<a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>";
-        //             }
+                if ($request->filled('airport_id') || $request->request_type == 'by_station') {
+                    if (auth()->user()->can('Staff By Station Edit')) {
+                        $actionButtons .= "<a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>";
+                    }
 
-        //             if (auth()->user()->can('Staff By Station Delete')) {
-        //                 $actionButtons .= "<form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
-        //     " . csrf_field() . method_field('DELETE') . "
-        //     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
-        //         data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
-        //         data-form-id='{$employee->id}' title='Delete'>Delete</button>
-        // </form>";
-        //             }
-        //             $actionButtons .= "</div>";
-        //         } else if ($request->filled('department_id') || $request->department_id == null) {
+                    if (auth()->user()->can('Staff By Station Delete')) {
+                        $actionButtons .= "<form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
+            " . csrf_field() . method_field('DELETE') . "
+            <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
+                data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
+                data-form-id='{$employee->id}' title='Delete'>Delete</button>
+        </form>";
+                    }
+                    $actionButtons .= "</div>";
+                    $EditPermission = auth()->user()->can('Staff By Station Edit');
+                } else if ($request->filled('department_id') || $request->request_type == 'by_department') {
 
-        //             if (auth()->user()->can('Staff By Department Edit')) {
-        //                 $actionButtons .= "<a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>";
-        //             }
+                    if (auth()->user()->can('Staff By Department Edit')) {
+                        $actionButtons .= "<a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>";
+                    }
 
-        //             if (auth()->user()->can('Staff By Department Delete')) {
-        //                 $actionButtons .= "<form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
-        //     " . csrf_field() . method_field('DELETE') . "
-        //     <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
-        //         data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
-        //         data-form-id='{$employee->id}' title='Delete'>Delete</button>
-        // </form>";
-        //             }
-        //             $actionButtons .= "</div>";
-        //         }
+                    if (auth()->user()->can('Staff By Department Delete')) {
+                        $actionButtons .= "<form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
+            " . csrf_field() . method_field('DELETE') . "
+            <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
+                data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
+                data-form-id='{$employee->id}' title='Delete'>Delete</button>
+        </form>";
+                    }
+                    $actionButtons .= "</div>";
+                    $EditPermission = auth()->user()->can('Staff By Department Edit');
+                }
 
-                $actionButtons .= "
-                <a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>
-                <form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
-                    " . csrf_field() . method_field('DELETE') . "
-                    <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
-                            data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
-                            data-form-id='{$employee->id}' title='Delete'>Delete</button>
-                </form>
-            ";
-                $actionButtons .= "</div>";
+                //     $actionButtons .= "
+                //     <a href='{$editRoutes[$employee->id]}' target='_blank'><button class='editBtn text-white rounded-start w-50px text-center'>Edit</button></a>
+                //     <form method='POST' action='{$deleteRoutes[$employee->id]}' id='delete-form-{$employee->id}' style='display: inline;'>
+                //         " . csrf_field() . method_field('DELETE') . "
+                //         <button type='button' class='bs-pass-para deleteBtn text-white rounded-end w-50px text-center'
+                //                 data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
+                //                 data-form-id='{$employee->id}' title='Delete'>Delete</button>
+                //     </form>
+                // ";
+                //     $actionButtons .= "</div>";
             }
 
             return [
@@ -674,9 +677,9 @@ class StaffController extends Controller
                 'department' => $employee->department?->name ?? '',
                 'position' => $employee->position?->name ?? '',
                 'staff_no' => '#EMP00' . $employee->id,
-                'email' => "<span>{$employee->user?->email}<br>
-                        <a href='{$impersonateRoutes[$employee->user_id]}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>
-                    </span>",
+                'email' => "<span>{$employee->user?->email}<br>" .
+                    ($EditPermission ? " <a href='{$impersonateRoutes[$employee->user_id]}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>Login as user</a>"  : "") .
+                    "</span>",
                 'company_doj' => $employee->company_doj ?? 'N/A',
                 'min_hours' => $employee->min_hours ?? 0,
                 'max_hours' => $employee->max_hours ?? 0,

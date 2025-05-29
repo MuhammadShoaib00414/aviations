@@ -166,6 +166,7 @@
                     type: "GET",
                     data: function(d) {
                         d.airport_id = airportId; // Send airport ID in the request
+                        d.request_type = 'by_station';
                     }
                 },
                 columns: [
