@@ -2,6 +2,15 @@
         @section('title')
             Logs
         @endsection
+        <style>
+            #LogTable tr {
+                background: white !important
+            }
+
+            #LogTable td {
+                border: 1px solid #ddd !important
+            }
+        </style>
         <div class=" d-flex align-items-start">
             <div aria-label="Breadcrumb" class="steps rounded">
                 <ul class="d-flex mb-0 list-style-none ps-0">
@@ -68,68 +77,265 @@
         </div>
         <div class="table-responsive">
             <table class="table mt-4 tableStandard" id="LogTable">
-                <thead class="text-center h-20px">
+                <thead class="text-center">
                     <tr>
-                        <th class="px-3 align-middle text-center" rowspan="2">S.No</th>
-                        <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Module</th>
-                        <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Detail</th>
-                        <th class="px-5 align-middle" colspan="2" nowrap="nowrap">Created</th>
-                        <th class="px-5 align-middle" colspan="2" nowrap="nowrap">Updated</th>
-                        <th class="px-5 align-middle" colspan="2" nowrap="nowrap">Deleted</th>
-                    </tr>
-                    <tr>
-                            <th nowrap="nowrap" class="px-5 align-middle">By</th>
-                            <th nowrap="nowrap" class="px-5 align-middle">At</th>
-                            <th nowrap="nowrap" class="px-5 align-middle">By</th>
-                            <th nowrap="nowrap" class="px-5 align-middle">At</th>
-                            <th nowrap="nowrap" class="px-5 align-middle">By</th>
-                            <th nowrap="nowrap" class="px-5 align-middle">At</th>
+                        <th class="px-3 align-middle text-center" >S.No</th>
+                        <th class="px-5 align-middle"  nowrap="nowrap">Module</th>
+                        <th class="px-5 align-middle"  nowrap="nowrap">Detail</th>
+                        <th class="px-5 align-middle text-center" >Previous Values</th>
+                        <th class="px-5 align-middle text-center" >New Values</th>
+                        <th class="px-5 align-middle text-center" >Action</th>
+                        <th class="px-5 align-middle text-center">User</th>
+                        <th class="px-5 align-middle text-center">Time</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>1</td>
-                        <td>Flight Number</td>
-                        <td>A3 508</td>
+                        <td>Flights</td>
+                        <td>X3 FRA S24</td>
                         <td></td>
-                        <td></td>
-                        <td>Adelina Gutui</td>
-                        <td>2025-05-12 20:33</td>
-                        <td></td>
-                        <td></td>
+                        <td>SCHEDULE: X3 FRA S24<br>
+                            FLIGHT: X3-2128 (STD: 03:30:00 - STA:05:45:00)<br>
+                            AIRCRAFT TYPE ID: 756<br>
+                            AC:<span class="text-danger"> Removed</span> <br>CAPACITY C<br>
+                            CAPACITY Y:<br>
+                            FLIGHT NUMBER ID: 2097<br>
+                            PTD: <span class="text-success">20-Aug-24 03:30</span><br>
+                            STD: <span class="text-success">20-Aug-24 03:30</span><br>
+                            DEPARTURE DATE: <span class="text-success">2024-08-20</span><br>
+                            PTA: <span class="text-success">20-Aug-24 05:45</span><br>
+                            STA: <span class="text-success">20-Aug-24 05:45</span><br>
+                            ARRIVAL DATE:<span class="text-success"> 2024-08-20</span><br>
+                            PAX C BOOKED:<br>
+                            PAXY BOOKED:<br>
+                            REMARK<br>
+                            ID: 56980<br>
+                        </td>
+                        <td class="text-success">Created</td>
+                        <td> Leo morica
+                        </td>
+                        <td>2023-12-17 14:28
+                        </td>
                     </tr>
                     <tr>
                         <td>2</td>
-                        <td>Airline</td>
-                        <td>Air India</td>
-                        <td>Brayan Castillo</td>
-                        <td>2025-05-10 15:10</td>
-                        <td>Brayan Castillo</td>
-                        <td>2025-05-19 13:52</td>
-                        <td></td>
-                        <td></td>
+                        <td>Flights</td>
+                        <td> X3 FRA S24</td>
+                        <td>SCHEDULE: X3 FRA S24<br>
+                            FLIGHT: X3-2128 (STD: 03:30:00 - STA:05:45:00)<br>
+                            AIRCRAFT TYPE ID: 756<br>
+                        </td>
+                        <td>SCHEDULE: X3 FRA-LHR S24<br>
+                            FLIGHT: X3-2128 (STD: 03:30:00 - STA:05:45:00)<br>
+                            AIRCRAFT TYPE ID: 756<br>
+                        </td>
+                        <td class="text-info">Updated</td>
+                        <td> Leo morica
+                        </td>
+                        <td>2023-12-17 14:28
+                        </td>
                     </tr>
                     <tr>
                         <td>3</td>
-                        <td>Assets</td>
-                        <td>Car-001 </td>
-                        <td>Carsten Folker</td>
-                        <td>2025-04-10 16:23</td>
-                        <td>Carsten Folker</td>
-                        <td>2025-05-05 20:41</td>
-                        <td>Ammar Ahmad</td>
-                        <td>2025-05-16 09:57</td>
+                        <td>Flights</td>
+                        <td> X3 FRA S24</td>
+                        <td>
+                        </td>
+                        <td>
+                        </td>
+                        <td class="text-danger">Deleted</td>
+                        <td>Savash Aley
+                        </td>
+                        <td>2024-01-12 12:00
+                        </td>
                     </tr>
                     <tr>
                         <td>4</td>
-                        <td>Library</td>
-                        <td>QUICK REFERENCE GUIDE </td>
+                        <td>Services</td>
+                        <td>CKIN</td>
+                        <td>
+                            INCLUDE ALL STATIONS: False<br>
+                            DEPARTURE SERVICE: True<br>
+                            DEP STAFF REQ: 2<br>
+                            DEP STAFF MIN: 1<br>
+                            DEP REPORT TIME: 90<br>
+                            DEP RELEASE TIME: 15<br>
+                            ARRIVAL SERVICE: True<br>
+                            ARR STAFF REQ: 2<br>
+                            ARR STAFF MIN: 1<br>
+                            ARR REPORT TIME: 45<br>
+                            ARR RELEASE TIME: 15<br>
+                            TURNAROUND SERVICE: True<br>
+                            TURN STAFF REQ: 1<br>
+                            TURN STAFF MIN: 1<br>
+                            TURN REPORT TIME: 60<br>
+                            TURN RELEASE TIME: 15
+                        </td>
+                        <td>
+                            INCLUDE ALL STATIONS: False<br>
+                            DEPARTURE SERVICE: True<br>
+                            DEP STAFF REQ: 2<br>
+                            DEP STAFF MIN: 1<br>
+                            DEP REPORT TIME: 90<br>
+                            DEP RELEASE TIME: 15<br>
+                            ARRIVAL SERVICE: True<br>
+                            ARR STAFF REQ: 2<br>
+                            ARR STAFF MIN: 1<br>
+                            ARR REPORT TIME: 45<br>
+                            ARR RELEASE TIME: 15<br>
+                            TURNAROUND SERVICE: True<br>
+                            TURN STAFF REQ: 1<br>
+                            TURN STAFF MIN: 1<br>
+                            TURN REPORT TIME: 60<br>
+                            TURN RELEASE TIME: 15
+                        </td>
+                        <td class="text-info">Updated</td>
+                        <td>John Doe</td>
+                        <td>2025-05-01 10:30</td>
+                    </tr>
+
+                    <!-- New QH-GATE Row -->
+                    <tr>
+                        <td>5</td>
+                        <td>Services</td>
+
+                        <td>GATE</td>
+                        <td></td>
+                        <td>
+                            INCLUDE ALL STATIONS: False<br>
+                            DEPARTURE SERVICE: True<br>
+                            DEP STAFF REQ: 2<br>
+                            DEP STAFF MIN: 1<br>
+                            DEP REPORT TIME: 60<br>
+                            DEP RELEASE TIME: 0<br>
+                            ARRIVAL SERVICE: False
+                        </td>
+                        <td class="text-success">Created</td>
+                        <td>Cecilia Schumacher</td>
+                        <td>2025-05-06 08:47</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Training And Ofice Duty</td>
+                        <td>OPS Duty</td>
+                        <td>
+                            CONDITION FROM: 14-May-25<br>
+                            CONDITION TO: 14-May-25
+                        </td>
+                        <td>
+                            CONDITION FROM: 14-May-25<br>
+                            CONDITION TO: 14-May-25
+                        </td>
+                        <td class="text-info">Updated</td>
+                        <td>John Smith</td>
+                        <td>2025-05-27 10:00</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Training And Ofice Duty</td>
+                        <td>Admin Duty</td>
+                        <td>
+                            CONDITION FROM: 25-Apr-25<br>
+                            CONDITION TO: 25-Apr-25
+                        </td>
+                        <td>
+                            CONDITION FROM: 25-Apr-25<br>
+                            CONDITION TO: 25-Apr-25
+                        </td>
+                        <td class="text-info">Updated</td>
+                        <td>Sarah Johnson</td>
+                        <td>2025-05-27 10:01</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Training And Ofice Duty</td>
+                        <td>William Smith,Finance Duty</td>
+                        <td>
+
+                        </td>
+                        <td>
+                            CONDITION: TRAINING<br>
+                            AIRLINE: Removed<br>
+                            CONDITION FROM: 05-May-25<br>
+                            CONDITION TO: 05-May-25<br>
+                            NOTES: airport college
+                        </td>
+                        <td class="text-success">Created</td>
                         <td>Carsten Folker</td>
-                        <td>2025-04-10 16:23</td>
-                        <td>Carsten Folker</td>
-                        <td>2025-05-05 20:41</td>
-                        <td>Ammar Ahmad</td>
-                        <td>2025-05-16 09:57</td>
+                        <td>2025-05-27 10:02</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Training And Ofice Duty</td>
+                        <td>William Smith,Ground Service</td>
+                        <td>
+
+                        </td>
+                        <td>
+                            CONDITION: TRAINING<br>
+                            AIRLINE: Removed<br>
+                            CONDITION FROM: 18-Apr-25<br>
+                            CONDITION TO: 18-Apr-25<br>
+                            NOTES: DGR9/10
+                        </td>
+                        <td class="text-success">Created</td>
+                        <td>Anjaleena Baburaj</td>
+                        <td>2025-05-27 10:03</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Training And Ofice Duty </td>
+                        <td>William Smith,Ramp Duty</td>
+                        <td>
+
+                        </td>
+                        <td>
+                            CONDITION: TRAINING<br>
+                            AIRLINE: Removed<br>
+                            CONDITION FROM: 17-Apr-25<br>
+                            CONDITION TO: 17-Apr-25<br>
+                            NOTES: 11.2.6/SMS
+                        </td>
+                        <td class="text-success">Created</td>
+                        <td>Raza Hussain</td>
+                        <td>2025-05-27 10:04</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>Training And Ofice Duty </td>
+                        <td>William Smith,CKIN Duty</td>
+                        <td>
+
+                        </td>
+                        <td>
+                            CONDITION: TRAINING<br>
+                            AIRLINE: Removed<br>
+                            CONDITION FROM: 16-Apr-25<br>
+                            CONDITION TO: 16-Apr-25<br>
+                            NOTES: 11.2.3.8
+                        </td>
+                        <td class="text-success">Created</td>
+                        <td>Wajiha Siddiqui</td>
+                        <td>2025-05-27 10:05</td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>Training And Ofice Duty </td>
+                        <td>William Smith,TRC Duty</td>
+                        <td>
+
+                        </td>
+                        <td>
+                            CONDITION: TRAINING<br>
+                            AIRLINE: Removed<br>
+                            CONDITION FROM: 24-Apr-25<br>
+                            CONDITION TO: 24-Apr-25<br>
+                            NOTES: BA training Dennis
+                        </td>
+                        <td class="text-success">Created</td>
+                        <td>Faraz Noor</td>
+                        <td>2025-05-27 10:06</td>
                     </tr>
                 </tbody>
             </table>
