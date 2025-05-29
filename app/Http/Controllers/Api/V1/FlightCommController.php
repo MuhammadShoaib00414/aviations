@@ -1327,7 +1327,7 @@ class FlightCommController extends Controller
      *              @OA\Property(property="gate", type="string", example="b431"),
      *              @OA\Property(property="stand", type="integer", example=12),
      *              @OA\Property(property="baggage_belt", type="integer", example=122),
-     *              
+     *
 
      *
      *             )
