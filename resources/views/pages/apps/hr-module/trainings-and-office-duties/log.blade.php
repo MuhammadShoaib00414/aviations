@@ -1,13 +1,13 @@
     <div class="row mt-2">
         <div class="col searchCol ps-12">
-            <div class="d-flex align-items-center position-relative my-1">
+            {{-- <div class="d-flex align-items-center position-relative my-1">
                 <i>
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
                     class="input rounded py-2 h-30px w-250px ps-4" placeholder="Search">
-            </div>
+            </div> --}}
         </div>
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
@@ -38,24 +38,24 @@
             </div>
         </div>
     </div>
-<div class="table-responsive">
-    <table class="table mt-1 tableStandard">
-        <thead class="text-center h-20px">
-            <tr>
-                <th class="px-5 align-middle text-center" rowspan="2">No.</th>
-                <th class="px-5 align-middle text-center" rowspan="2">Type</th>
-                <th class="px-5 align-middle text-center" rowspan="2">Duty/Condition Name</th>
-                <th class="px-5 align-middle text-center" rowspan="2">Staff Name</th>
-                <th class="px-5 align-middle text-center" rowspan="2">Action</th>
-                <th class="px-5 align-middle text-center" colspan="2">Created / Updated</th>
-            </tr>
-            <tr>
-                <th class="px-5 align-middle text-center">User</th>
-                <th class="px-5 align-middle text-center">Time</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
+    <div class="table-responsive">
+        <table class="table mt-1 tableStandard" id="TanningsAndOfficeDutyLog">
+            <thead class="text-center h-20px">
+                <tr>
+                    <th class="px-5 align-middle text-center" rowspan="2">No.</th>
+                    <th class="px-5 align-middle text-center" rowspan="2">Type</th>
+                    <th class="px-5 align-middle text-center" rowspan="2">Duty/Condition Name</th>
+                    <th class="px-5 align-middle text-center" rowspan="2">Staff Name</th>
+                    <th class="px-5 align-middle text-center" rowspan="2">Action</th>
+                    <th class="px-5 align-middle text-center" colspan="2">Created / Updated</th>
+                </tr>
+                <tr>
+                    <th class="px-5 align-middle text-center">User</th>
+                    <th class="px-5 align-middle text-center">Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{-- <tr>
                 <td>1</td>
                 <td>Office Duty</td>
                 <td>Flight Operation</td>
@@ -153,8 +153,99 @@
                 <td class="text-success">Created</td>
                 <td>Ahmed Yilmaz</td>
                 <td>2025-05-23 08:50</td>
-            </tr>
+            </tr> --}}
 
-        </tbody>
-    </table>
-</div>
+            </tbody>
+        </table>
+    </div>
+
+    @push('scripts')
+        <script>
+            $(document).ready(function() {
+
+
+                function TanningsAndOfficeDutyLogDataTable() {
+
+                    ServiceLogTable = $('#TanningsAndOfficeDutyLog').DataTable({
+                        processing: true,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        pageLength: 500,
+
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        scrollX: true,
+                        fixedHeader: true,
+                        fixedColumns: {
+                            leftColumns: 2,
+                        },
+                        ajax: {
+                            url: "{{ route('hr.TrainingsAndOfficeDutiesLogs') }}",
+                            data: {
+                                filter_status: 'Y',
+                            },
+                            type: "GET",
+                        },
+                        columns: [{
+                                data: 'DT_RowIndex',
+                                searchable: false,
+                                sortable: false,
+                                class: 'fw-bold'
+                            },
+                            {
+                                data: 'type',
+                                class: 'text-nowrap text-start'
+                            },
+                            {
+                                data: 'name',
+                                class: 'text-nowrap  text-start'
+                            },
+                            {
+                                data: 'staff',
+                                class: 'text-nowrap  text-start'
+                            },
+                            {
+                                data: 'action',
+                                class: 'text-nowrap  text-start'
+                            },
+                            {
+                                data: 'user',
+                                class: 'text-nowrap  text-start'
+                            },
+                            {
+                                data: 'time',
+                                class: 'text-nowrap  text-start'
+                            },
+
+                        ],
+                        initComplete: function() {
+                            const $tableWrapper = $('#TanningsAndOfficeDutyLog').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        }
+
+                    });
+
+                }
+                // TanningsAndOfficeDutyLogDataTable()
+
+                $(document).on('click', '#LogTabButton', function() {
+
+                    var table = $('#TanningsAndOfficeDutyLog').DataTable();
+
+                    if ($.fn.DataTable.isDataTable('#TanningsAndOfficeDutyLog')) {
+                        table.destroy();
+                        $('#TanningsAndOfficeDutyLog tbody').empty();
+                    }
+
+                    TanningsAndOfficeDutyLogDataTable();
+                })
+            })
+        </script>
+    @endpush

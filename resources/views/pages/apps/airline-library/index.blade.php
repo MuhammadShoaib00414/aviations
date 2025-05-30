@@ -685,11 +685,7 @@
                                     return '<div class="btn-group" role="group">' +
                                         '<button data-name="' + row.name + '" data-url="' + viewUrl +
                                         '" class="LibraryDocumentViewBtn rounded-start blueBtn w-65px">View</button>' +
-                                        '<a href="' + downloadUrl +
-                                        `"  download><button class="downloadBtn w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-        </svg>
-        Download</button></a>` +
+                                        `<a href="{{ asset('storage/attachment/') }}/${viewUrl}" download><button class="downloadBtn w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>Download</button></a>` +
                                         '<button type="button" class="rounded-end deleteBtn w-65px" data-id="' +
                                         row.id + '" onclick="destroy_document(' + row.id +
                                         ')">Delete</button>' +
@@ -1008,14 +1004,14 @@
             }
 
 
-            // Download Document
-            $(document).on('click', '.downloadBtn', function() {
-                var fileUrl = $(this).data('document');
-                var link = document.createElement('a');
-                link.href = fileUrl;
-                link.download = '';
-                link.click();
-            });
+            // // Download Document
+            // $(document).on('click', '.downloadBtn', function() {
+            //     var fileUrl = $(this).data('document');
+            //     var link = document.createElement('a');
+            //     link.href = fileUrl;
+            //     link.download = '';
+            //     link.click();
+            // });
         </script>
     @endpush
 </x-default-layout>

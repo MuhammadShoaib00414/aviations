@@ -21,6 +21,10 @@ use function Laravel\Prompts\select;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use App\Models\HRM\RosterServiceClient;
+use App\Models\Module;
+use App\Models\User;
+use App\Models\UserActivity;
+use Carbon\Carbon;
 
 class TrainingsAndOfficeController extends Controller
 {
@@ -98,9 +102,55 @@ class TrainingsAndOfficeController extends Controller
         return response()->json([
             'status' => true,
             'flasher' => Flasher::render(),
-            'assigned' =>$exists
+            'assigned' => $exists
         ]);
         // return response()->json(['assigned' => $exists]);
+    }
+
+
+    // Trainings and Office Duties Log Data 
+
+    public function TrainingsAndOfficeDutiesLogs()
+    {
+        $modules = Module::whereIn('name', ['Condition', 'Query', 'Office Dutie Create'])->pluck('id', 'subname')->toArray();
+        $Logs = UserActivity::whereIn('module_id', array_values($modules))->with(['module'])->get();
+
+        $data = $Logs->map(function ($log) {
+
+
+            $action = '';
+
+            if ($log->action == 'Created') {
+                $action = '<span class="text-success">Created</span>';
+            } else if ($log->action == 'Updated') {
+                $action = '<span class="text-info">Updated</span>';
+            } else if ($log->action == 'Deleted') {
+                $action = '<span class="text-danger">Deleted</span>';
+            }
+
+            $user = User::find($log->user_id);
+            $employee = null;
+
+            if ($log->staff_id) {
+                $employee = Employee::find($log->staff_id);
+            }
+
+
+
+            return [
+                'name' => ucwords($log->name) ?? '-',
+                'type' => ucwords($log->module->subname),
+                'staff' => $employee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $employee->name . '</a>' : '-',
+                'action' => $action,
+                'user' => ucwords($user->name),
+                'time' => $log->time  ? Carbon::parse($log->time)->format('Y-m-d H:i') : '-',
+            ];
+        });
+
+        return datatables()->of($data)
+            ->addIndexColumn()
+            ->rawColumns(['action', 'staff'])
+            ->make(true);
     }
 
     /**

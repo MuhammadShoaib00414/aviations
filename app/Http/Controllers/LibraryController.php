@@ -294,6 +294,7 @@ class LibraryController extends Controller
 
     public function download_document($libraryId)
     {
+        
         $library = Library::findOrFail($libraryId);
 
         if ($library->document) {
