@@ -59,6 +59,8 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
       Route::post('dsr-send', [FlightCommController::class, 'sendDSR']);
       Route::post('fetch-fhr-fields', [FlightCommController::class, 'fetchFHRFields']);
       Route::post('fhr-send', [FlightCommController::class, 'sendFhr']);
+      Route::post('get-staff-data', [FlightCommController::class, 'getStaffData']);
+      Route::post('staff-send', [FlightCommController::class, 'sendStaffData']);
       Route::post('get-aircraft-type', [FlightCommController::class, 'aircraftType']);
       Route::post('get-aircraft-reg', [FlightCommController::class, 'aircraftRegistration']);
       Route::post('get-flight-no', [FlightCommController::class, 'flightNumber']);
