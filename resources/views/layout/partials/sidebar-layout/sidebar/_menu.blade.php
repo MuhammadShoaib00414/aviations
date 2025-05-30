@@ -1659,11 +1659,12 @@ class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('Operations.*') 
                 <span class="menu-arrow"></span>
             </span>
             <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg" kt-hidden-height="209"
-                style="display: none; overflow: hidden;">
+                
+                style="display: {{ request()->routeIs('Irops.*') ? 'block' : 'none' }};">
 
                 <div class="menu-item pt-1">
-                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('Irops.under-construction') ? 'active' : ''}}"
-                    href="{{url('/under-construction')}}" target="_blank">
+                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('Irops.under-construction4') ? 'active' : ''}}"
+                    href="{{url('/under-construction4')}}" target="_blank">
                         <span class="menu-bullet ms-8">
                             <span class="bullet bullet-dot"></span>
                         </span>
@@ -1673,7 +1674,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('Operations.*') 
 
 
                 <div class="menu-item pt-1">
-                    <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/under-construction')}}"
+                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('Irops.under-construction1') ? 'active' : ''}}" href="{{url('/under-construction1')}}"
                         target="_blank">
                         <span class="menu-bullet ms-8">
                             <span class="bullet bullet-dot"></span>
@@ -1684,8 +1685,8 @@ class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('Operations.*') 
 
 
                 <div class="menu-item pt-1">
-                    <a class="menu-link border border-light pe-2 rounded-0"
-                        href="{{url('/under-construction')}}" target="_blank">
+                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('Irops.under-construction2') ? 'active' : ''}}"
+                        href="{{url('/under-construction2')}}" target="_blank">
                         <span class="menu-bullet ms-8">
                             <span class="bullet bullet-dot"></span>
                         </span>
@@ -1697,7 +1698,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('Operations.*') 
         </div>
         <div class="menu-item pt-1">
             <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('Operations.under-construction3') ? 'active' : ''}}"
-            href="{{url('/under-construction')}}"
+            href="{{url('/under-construction3')}}"
                 target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
@@ -1720,7 +1721,7 @@ $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
 if($hasPermission){
 @endphp
 <div data-kt-menu-trigger="click"
-class="menu-item pt-1 menu-accordion pe-1 {{request()->routeIs('settings.*') ? 'here show' : '' }}">
+class="menu-item pt-1 menu-accordion pe-1 {{request()->routeIs('Security.*') || request()->routeIs('System-Control.*') ? 'here show' : '' }}">
     <span class="menu-link border border-light pe-2 rounded-0">
         <span class="menu-icon">
             <i class="fa fa-lg fa-fw fa-solid fa-shield-halved"></i>
@@ -1739,11 +1740,11 @@ class="menu-item pt-1 menu-accordion pe-1 {{request()->routeIs('settings.*') ? '
                 <span class="menu-arrow"></span>
             </span>
             <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg" kt-hidden-height="209"
-                style="display: none; overflow: hidden;">
+               style="display: {{ request()->routeIs('System-Control.*') ? 'block' : 'none' }};">
 
                 <div class="menu-item pt-1">
-                    <a class="menu-link border border-light pe-2 rounded-0"
-                        href="{{url('/under-construction')}}" target="_blank">
+                    <a class="menu-link border border-light pe-2 rounded-0  {{ request()->routeIs('System-Control.under-construction6') ? 'active' : ''}}"
+                        href="{{url('/under-construction6')}}" target="_blank">
                         <span class="menu-bullet ms-8">
                             <span class="bullet bullet-dot"></span>
                         </span>
@@ -1753,7 +1754,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{request()->routeIs('settings.*') ? '
             </div>
         </div>
         <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/under-construction')}}"
+            <a class="menu-link border border-light pe-2 rounded-0  {{ request()->routeIs('Security.under-construction5') ? 'active' : ''}}" href="{{url('/under-construction5')}}"
                 target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
