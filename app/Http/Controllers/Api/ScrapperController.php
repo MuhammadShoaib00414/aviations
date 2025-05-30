@@ -483,6 +483,7 @@ class ScrapperController extends Controller
         $arrival_tz_database_time_zone = "";
         if ($request->arrival == "LON") {
             $arrival    =   $request->arrival;
+            $arrival_tz_database_time_zone = "Europe/London";
         } else {
             $arrival_airport_id     =   $request->arrival;
             $getArrivalAirport = Airport::select('id','iata_code','timezone','tz_database_time_zone')->where('id',$arrival_airport_id)->first();
@@ -499,6 +500,7 @@ class ScrapperController extends Controller
         $departure_tz_database_time_zone = "";
         if ($request->departure == "LON") {
             $departure    =   $request->departure;
+            $departure_tz_database_time_zone = "Europe/London";
         } else {
             $departure_airport_id     =   $request->departure;
             $getDepAirport = Airport::select('id','iata_code','timezone','tz_database_time_zone')->where('id',$departure_airport_id)->first();
@@ -781,57 +783,38 @@ class ScrapperController extends Controller
                 $scheduled_departure_time = Carbon::parse($date . ' ' . trim($departure_time));
                 $scheduled_arrival_time = Carbon::parse($date . ' ' . trim($arrival_time));
 
+                $c_scheduled_departure_time = Carbon::parse($scheduled_departure_time);
+                $c_scheduled_arrival_time = Carbon::parse($scheduled_arrival_time);
+
                 // Adjust departure time based on timezone offset
-                    if ($params['departure'] != "LON") {
+                    // if ($params['departure'] != "LON") {
                         $toTimezone = 'UTC';       // Destination timezone
-                        // $convertedTime = $scheduled_departure_time->tz('Europe/London')->format('Y-m-d H:i:s');
+                        $convertedTime = $this->convertTimezone($c_scheduled_departure_time, $departure_tz_database_time_zone, $toTimezone);
+                        $c_scheduled_departure_time = Carbon::parse($convertedTime);
+                    // }
+                    $c_scheduled_departure_time = $c_scheduled_departure_time->toDateTimeString();
+                    /*if ($params['departure'] != "LON") {
+                        $toTimezone = 'UTC';       // Destination timezone
                         $convertedTime = $this->convertTimezone($scheduled_departure_time, $departure_tz_database_time_zone, $toTimezone);
                         $scheduled_departure_time = Carbon::parse($convertedTime);
-
-
-                        // if ($params['departure_timezone'] > 0) {
-                        //     $time_1 = $params['departure_timezone'];
-                        //     $hours_1 = (int) $time_1;
-                        //     $minutes_1 = ($time_1 - $hours_1) * 60;
-
-                        //     $scheduled_departure_time->subHours($hours_1)->subMinutes($minutes_1);
-                        // } elseif ($params['departure_timezone'] < 0) {
-                        //     $time_1 = abs($params['departure_timezone']);
-                        //     $hours_1 = (int) $time_1;
-                        //     $minutes_1 = ($time_1 - $hours_1) * 60;
-
-                        //     $scheduled_departure_time->addHours($hours_1)->addMinutes($minutes_1);
-                        // }
-                    }
+                    }*/
                     $scheduled_departure_time = $scheduled_departure_time->toDateTimeString();
                 // Adjust departure time based on timezone offset
 
                 // Adjust arrival time based on timezone offset
-                    if ($params['arrival'] != "LON") {
+                    // if ($params['arrival'] != "LON") {
                         $toTimezone = 'UTC';       // Destination timezone
-                        $convertedTime = $this->convertTimezone($scheduled_arrival_time, $arrival_tz_database_time_zone, $toTimezone);
-                        $scheduled_arrival_time = Carbon::parse($convertedTime);
-
-                        // if ($params['arrival_timezone'] > 0) {
-                        //     $time = $params['arrival_timezone'];
-                        //     $hours = (int) $time; // Extracts 5 hours
-                        //     $minutes = ($time - $hours) * 60; // Converts 0.50 to minutes
-
-                        //     $scheduled_arrival_time->subHours($hours)->subMinutes($minutes);
-                        // } elseif ($params['arrival_timezone'] < 0) {
-                        //     $time = abs($params['arrival_timezone']);
-                        //     $hours = (int) $time;
-                        //     $minutes = ($time - $hours) * 60;
-
-                        //     $scheduled_arrival_time->addHours($hours)->addMinutes($minutes);
-                        // }
-                    }
+                        $convertedTime = $this->convertTimezone($c_scheduled_arrival_time, $arrival_tz_database_time_zone, $toTimezone);
+                        $c_scheduled_arrival_time = Carbon::parse($convertedTime);
+                    // }
                 // Adjust arrival time based on timezone offset
 
                 if (!empty($next_day)) {
                     $scheduled_arrival_time->addDay();
+                    $c_scheduled_arrival_time->addDay();
                 }
                 $scheduled_arrival_time = $scheduled_arrival_time->toDateTimeString();
+                $c_scheduled_arrival_time = $c_scheduled_arrival_time->toDateTimeString();
 
                 $flights[]  =   [
                     'master_id'             =>  $master_id,
@@ -840,12 +823,14 @@ class ScrapperController extends Controller
                     'arrival_airport_id'    =>  $arrival_airport_id,
                     'airline_id'            =>  $params['airline_id'],
                     'aircraft_type_id'      =>  $aircraft_type_id,
-                    'scheduled_departure_time'  =>  $scheduled_departure_time,
-                    'scheduled_arrival_time'  =>  $scheduled_arrival_time,
+                    'scheduled_departure_time'  =>  $c_scheduled_departure_time,
+                    'scheduled_arrival_time'  =>  $c_scheduled_arrival_time,
+                    'pr_scheduled_departure_time'   =>  $scheduled_departure_time,
+                    'pr_scheduled_arrival_time' =>  $scheduled_arrival_time,
                     'flight_day'            =>  Carbon::parse($date)->day,
                     'flight_datetime'       =>  $date.' 00:00:00',
-                    'std'   =>  $scheduled_departure_time,
-                    'sta'   =>  $scheduled_arrival_time,
+                    'std'   =>  $c_scheduled_departure_time,
+                    'sta'   =>  $c_scheduled_arrival_time,
                     'departure_airport' =>  $departure_airport,
                     'arrival_airport' =>  $arrival_airport,
                     'ac_type' =>  $ac_type,
@@ -1215,8 +1200,6 @@ class ScrapperController extends Controller
         if (is_string($flights)) {
             $flights = json_decode($flights, true);
         }
-
-        // $bulkInsertData = [];
         $insertCount = 0;
         $updateCount = 0;
         foreach ($flights as $flight) {
@@ -1243,6 +1226,10 @@ class ScrapperController extends Controller
                     'flight_datetime'       =>  $flight['flight_datetime'],
                     'std'   =>  $flight['scheduled_departure_time'],
                     'sta'   =>  $flight['scheduled_arrival_time'],
+
+                    'pr_std' => $flight['pr_scheduled_departure_time'],
+                    'pr_sta' => $flight['pr_scheduled_arrival_time'],
+
                     'created_at'    =>  now(),
                     'updated_at'    =>  now(),
                 ];
@@ -1273,6 +1260,10 @@ class ScrapperController extends Controller
                     'flight_datetime'           =>  $flight['flight_datetime'],
                     'std'                       =>  $flight['scheduled_departure_time'],
                     'sta'                       =>  $flight['scheduled_arrival_time'],
+
+                    'pr_std' => $flight['pr_scheduled_departure_time'],
+                    'pr_sta' => $flight['pr_scheduled_arrival_time'],
+
                     'updated_at'                =>  now(),
                 ];
                 $result = $flight_exist->update($flight_record);
