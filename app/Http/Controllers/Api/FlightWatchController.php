@@ -587,8 +587,7 @@ class FlightWatchController extends Controller
                         </div>
                      </div>";
         } else {
-            return "<div id='flight-{$data['flight_id']}' class='row fw-flight-item' role='button' tabindex='0'
-        onclick='openModal({$data['flight_id']})' data-bs-toggle='tooltip' data-bs-html='true' title=\"" . e($data['tooltip_html']) . "\"><span class='flight_number_box_left {$data['departure_class']}'>{$data['departureAirport']}{$data['depBlueBlink']}</span><span class='flight_number_box_center'><div class='flight_info_top'>{$data['flight_info']}</div><div class='flight_info_bottom'>{$data['aircraft_regisration']}{$data['aircraft_type_icao']}</div></span><span class='flight_number_box_right {$data['arrival_class']}'>{$data['arrBlueBlink']}{$data['arrivalAirport']}</span></div>";
+            return "<div id='flight-{$data['flight_id']}' class='row fw-flight-item context-menu-one' role='button' tabindex='0' onclick='openModal({$data['flight_id']})' data-bs-toggle='tooltip' data-bs-html='true' title=\"" . e($data['tooltip_html']) . "\"><span class='flight_number_box_left {$data['departure_class']}'>{$data['departureAirport']}{$data['depBlueBlink']}</span><span class='flight_number_box_center'><div class='flight_info_top'>{$data['flight_info']}</div><div class='flight_info_bottom'>{$data['aircraft_regisration']}{$data['aircraft_type_icao']}</div></span><span class='flight_number_box_right {$data['arrival_class']}'>{$data['arrBlueBlink']}{$data['arrivalAirport']}</span></div>";
         }
     }
 
