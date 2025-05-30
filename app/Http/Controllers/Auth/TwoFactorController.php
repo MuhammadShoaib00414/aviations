@@ -108,6 +108,7 @@ class TwoFactorController extends Controller
 
             }
             session(['fingerprint' => $fingerprint]);
+            session(['login_time' => now()]);
 
           
 
