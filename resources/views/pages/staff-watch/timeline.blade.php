@@ -447,6 +447,12 @@
                 }
                 $('#loader').hide();
                 handleDragAndDrop(".timeline-event");
+                
+                setTimeout(() => {
+                    staffToggleClassOnScrollDirection({ selector: '.crName2', className: '_', threshold: 220 });
+                    staffToggleClassOnScrollDirection({ selector: '.s1', className: '_', threshold: 220 });
+                }, 2000);
+
             });
             request.fail(function(jqXHR, textStatus) {
                 $('#loader').hide();
@@ -558,6 +564,73 @@
         }
 
         $(function() {
+             $.contextMenu({
+                selector: '.sidebarList',
+                callback: function(key, options) {
+                    
+                    console.log("clicked key", key);
+
+                    let dataEleme = options.$trigger
+                    let dataId = options.$trigger.attr('data-id');
+                    let alredyCopied = $(dataEleme).hasClass("copied");
+
+
+                    if (key === "paste") {
+                        $('#loader').hide();
+                        console.log("Paste action ids", selectedStaffIds);
+
+                        if(true) {
+
+                            let fromItemPayLoad = {
+                                selectedStaffIds: selectedStaffIds,
+                            }
+
+                            let pastePayload = {
+                                ...fromItemPayLoad,
+                                test: "staff: box-to-sidebar"
+                            };
+
+                            $.ajax({
+                                url: "{{url('api/staff-box-to-sidebar')}}",
+                                method: 'POST',
+                                data: pastePayload,
+                                success: function(response) {
+                                    if (response.success) {
+                                        console.log("done");
+                                        toastr.success("Success", `${response.message}`, 'Success');
+                                    } else {
+                                        toastr.error(`${response.message}`);
+                                    }
+                                    activeElementSidebar = null;
+                                    MOVED_CAN_CALL_API_SIDEBAR = false;
+                                    resetStaffClipboard();
+                                    $('#loader').hide();
+                                },
+                                error: function(xhr) {
+                                    console.log("err", xhr)
+                                    toastr.error(`${xhr.responseJSON.message}`);
+                                    resetStaffClipboard();
+                                    $('#loader').hide();
+                                }
+                            });
+
+                        } 
+
+                    }
+
+                },
+                items: {
+                    // "cut": { name: "Cut", icon: "copy" },
+                    // "clear": { name: "Clear", icon: "copy" },
+                    "paste": { name: "Paste", icon: "paste" }
+                }
+            });
+
+            // Optionally, prevent the default context menu from appearing
+            $('.sidebarList').on('contextmenu', function(e) {
+                e.preventDefault(); // Disable the default browser context menu
+            });
+
             $('#timeline_range').on('change', function() {
                 var timelineRangeValueNew = parseInt($(this).val());
                 timeline_range = timelineRangeValueNew;
@@ -839,6 +912,55 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
         });
          
 }
+
+
+
+function staffToggleClassOnScrollDirection({ selector, className = 'active', threshold = 0 }) {
+  const original = document.querySelector(selector);
+  if (!original) {
+    console.warn(`Element not found for selector: ${selector}`);
+    return;
+  }
+
+  let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
+  let clone = null;
+
+  const rect = original.getBoundingClientRect();
+  const leftPos = rect.left + window.scrollX;
+  const widthPos = rect.width;
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY || document.documentElement.scrollTop;
+
+    if (currentScroll > lastScrollTop && currentScroll > threshold) {
+      // Scrolling down - create a clone if it doesn't exist
+      if (!clone) {
+        clone = original.cloneNode(true); // deep clone
+        clone.classList.add(className);
+        clone.style.position = 'fixed';
+        clone.style.top = '0';
+        clone.style.left = `${leftPos}px`;
+        clone.style.width = `${widthPos}px`;
+        clone.style.zIndex = '100';
+        clone.style.color = 'red';
+        clone.style.overFlow = 'hidden';
+        clone.style.pointerEvents = 'none'; // prevent interaction if needed
+        document.body.appendChild(clone);
+        clone.classList.add('isclone'); // Add the 'isclone' class
+
+      }
+    } else if (currentScroll < threshold) {
+      // Scrolling up - remove clone
+      if (clone && clone.parentNode) {
+        clone.parentNode.removeChild(clone);
+        clone = null;
+      }
+    }
+
+    lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+  });
+}
+
 
     </script>
 @endpush
