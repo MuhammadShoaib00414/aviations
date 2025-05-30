@@ -1,44 +1,44 @@
 @php
 
-  $userId = Auth::user()->id;
-  $today = now()->format('Y-m-d');
+    $userId = Auth::user()->id;
+    $today = now()->format('Y-m-d');
 
-  $employee = \DB::table('hrm_employees')->where('user_id', $userId)->first();
-  $attendance = \DB::table('staff_attendance')
-    ->where('employee_id', $employee->id)
-     ->where('date', $today)->
-     orderBy('id', 'desc')->first();
+    $employee = \DB::table('hrm_employees')->where('user_id', $userId)->first();
+    $attendance = \DB::table('staff_attendance')
+        ->where('employee_id', $employee->id)
+        ->where('date', $today)
+        ->orderBy('id', 'desc')
+        ->first();
 
-  $config = \App\Models\ClientConfiguration::select('location_required')->first();
-
-
+    $config = \App\Models\ClientConfiguration::select('location_required')->first();
 
 @endphp
-<div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-color fw-semibold py-4 fs-6 w-275px" data-kt-menu="true">
+<div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-color fw-semibold py-4 fs-6 w-275px"
+    data-kt-menu="true">
     <div class="menu-item px-3">
         <div class="menu-content d-flex align-items-center px-3">
             <div class="symbol symbol-50px me-5">
-                @if(Auth::user()->profile_photo_url)
-                    <img alt="Logo" src="{{ Auth::user()->profile_photo_url }}"/>
+                @if (Auth::user()->profile_photo_url)
+                    <img alt="Logo" src="{{ Auth::user()->profile_photo_url }}" />
                 @else
-                    <div class="symbol-label fs-3 {{ app(\App\Actions\GetThemeType::class)->handle('bg-primary text-white', Auth::user()->name) }}">
+                    <div
+                        class="symbol-label fs-3 {{ app(\App\Actions\GetThemeType::class)->handle('bg-primary text-white', Auth::user()->name) }}">
                         {{ substr(Auth::user()->name, 0, 1) }}
                     </div>
                 @endif
             </div>
             <div class="d-flex flex-column">
-                <div class="fw-bold d-flex align-items-center fs-5">{{ Auth::user()->name}}</div>
+                <div class="fw-bold d-flex align-items-center fs-5">{{ Auth::user()->name }}</div>
                 <a href="#" class="fw-semibold text-muted text-hover-primary fs-7">{{ Auth::user()->email }}</a>
-                <span class="badge badge-light-success fw-bold fs-8 text-uppercase px-2 py-1">{{ Auth::user()->roles->pluck('name')[0] ?? 'N/A' }}</span>
+                <span
+                    class="badge badge-light-success fw-bold fs-8 text-uppercase px-2 py-1">{{ Auth::user()->roles->pluck('name')[0] ?? 'N/A' }}</span>
                 <div class="d-flex flex-column">
                     <div class="d-flex">
-                        @if(!$attendance || $attendance->status == 'time_out')
-
+                        @if (!$attendance || $attendance->status == 'time_out')
                             <button type="button" class="submitButton submitButton-green" onclick="timeIn()">
                                 Time In
                             </button>
                         @elseif($attendance->status == 'time_in')
-
                             <button type="button" class="submitButton submitButton-red" onclick="timeOut()">
                                 Time Out
                             </button>
@@ -53,41 +53,84 @@
     <div class="menu-item px-5">
 
         @php
-            $employee = \DB::table('hrm_employees')->where('user_id',\Auth::user()->id)->first()
+            $employee = \DB::table('hrm_employees')
+                ->where('user_id', \Auth::user()->id)
+                ->first();
         @endphp
 
 
-        <a href="{{ route('hr.profile.user', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}" class="menu-link px-5">My Profile</a>
+        <a href="{{ route('hr.profile.user', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
+            class="menu-link px-5">My Profile</a>
         {{-- <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}" class="menu-link px-5">My Profile</a> --}}
     </div>
-    <div class="menu-item px-5" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="left-start" data-kt-menu-offset="-15px, 0">
+    <div class="menu-item px-5" data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
+        data-kt-menu-placement="left-start" data-kt-menu-offset="-15px, 0">
         <a href="#" class="menu-link px-5">
-			<span class="menu-title position-relative">Mode
-			<span class="ms-5 position-absolute translate-middle-y top-50 end-0">{!! getIcon('night-day', 'theme-light-show fs-2') !!} {!! getIcon('moon', 'theme-dark-show fs-2') !!}</span></span>
-		</a>
-		@include('partials/theme-mode/__menu')
-	</div>
-    <div class="menu-item px-5 my-1">
-        <a href="{{ route('account.setting')}}" class="menu-link px-5">Account Settings</a>
+            <span class="menu-title position-relative">Mode
+                <span class="ms-5 position-absolute translate-middle-y top-50 end-0">{!! getIcon('night-day', 'theme-light-show fs-2') !!}
+                    {!! getIcon('moon', 'theme-dark-show fs-2') !!}</span></span>
+        </a>
+        @include('partials/theme-mode/__menu')
     </div>
+    <div class="menu-item px-5 my-1">
+        <a href="{{ route('account.setting') }}" class="menu-link px-5">Account Settings</a>
+    </div>
+    {{-- <div class="menu-item px-5">
+        <a class="button-ajax menu-link px-5" href="#" id="logout-button"
+         data-action="{{ route('logout') }}"
+         data-method="post" data-csrf="{{ csrf_token() }}" data-reload="true" onclick="handleLogout()">
+            Sign Out
+        </a>
+    </div> --}}
     <div class="menu-item px-5">
-        <a class="button-ajax menu-link px-5" href="#" data-action="{{ route('logout') }}" data-method="post" data-csrf="{{ csrf_token() }}" data-reload="true" onclick="handleLogout()">
+        <a href="#" class="menu-link px-5" onclick="handleLogout(event)">
             Sign Out
         </a>
     </div>
 </div>
-
-
+@php
+    $loginTime = session('login_time');
+@endphp
 <script>
-    function handleLogout() {
-      sessionStorage.removeItem('lastVisited');
-      localStorage.removeItem('fcmToken');
-      localStorage.removeItem('fcmTokenSent');
+    function handleLogout(e) {
+        sessionStorage.removeItem('lastVisited');
+        localStorage.removeItem('fcmToken');
+        localStorage.removeItem('fcmTokenSent');
+        e.preventDefault();
+
+        const loginTime = new Date("{{ $loginTime }}");
+        const now = new Date();
+        const hoursLoggedIn = (now - loginTime) / (1000 * 60 * 60);
+
+        const csrfToken = '{{ csrf_token() }}';
+
+        if (hoursLoggedIn >= 8) {
+            fetch("{{ route('logout') }}", {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": csrfToken,
+                    "Accept": "application/json",
+                    "Content-Type": "application/json"
+                }
+            }).then(() => {
+                window.location.href = "{{ route('login') }}";
+            });
+        } else {
+
+            fetch("{{ route('autoLogout') }}", {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": csrfToken,
+                    "Accept": "application/json",
+                    "Content-Type": "application/json"
+                }
+            }).then(() => {
+                window.location.href = "{{ route('login') }}";
+            });
+        }
     }
-    </script>
+</script>
 <script>
-
-
     function timeIn() {
         let locationRequired = "{{ $config->location_required }}";
 
@@ -150,16 +193,16 @@
             });
         }
 
-        {{--$.ajax({--}}
-        {{--    url: '/time-in',  // Define the route for time-in--}}
-        {{--    method: 'POST',--}}
-        {{--    data: {--}}
-        {{--        _token: '{{ csrf_token() }}'--}}
-        {{--    },--}}
+        // {{-- $.ajax({ --}}
+        // {{--    url: '/time-in',  // Define the route for time-in --}}
+        // {{--    method: 'POST', --}}
+        // {{--    data: { --}}
+        // {{--        _token: '{{ csrf_token() }}' --}}
+        // {{--    }, --}}
 
 
 
-        {{--});--}}
+        // {{-- }); --}}
 
         // location.reload();
     }
@@ -181,39 +224,39 @@
                 let latitude = position.coords.latitude;
                 let longitude = position.coords.longitude;
                 // Send AJAX request with location data
-                 sendtimeOutRequest();
+                sendtimeOutRequest();
 
             }, function(error) {
                 // Location access denied or error
                 alert("Please enable location services in your browser to mark Time In.");
                 return;
             });
-        }else {
+        } else {
 
             sendtimeOutRequest();
         }
 
-        {{--$.ajax({--}}
-        {{--    url: '/time-out',  // Define the route for time-out--}}
-        {{--    method: 'POST',--}}
-        {{--    data: {--}}
-        {{--        _token: '{{ csrf_token() }}'--}}
-        {{--    },--}}
-        {{--    // success: function (response) {--}}
-        {{--    //     if (response.success) {--}}
-        {{--    //         $('#flash-message-container').html(response.flasher);--}}
-        {{--    //         // location.reload(); // Reload the page--}}
-        {{--    //     }else{--}}
-        {{--    //         alert('something went wrong');--}}
-        {{--    //     }--}}
-        {{--    // },--}}
-        {{--    // error: function (xhr) {--}}
-        {{--    //     alert("Error: " + xhr.responseJSON.message);--}}
-        {{--    // }--}}
-        {{--});--}}
+        // {{-- $.ajax({ --}}
+        // {{--    url: '/time-out',  // Define the route for time-out --}}
+        // {{--    method: 'POST', --}}
+        // {{--    data: { --}}
+        // {{--        _token: '{{ csrf_token() }}' --}}
+        // {{--    }, --}}
+        // {{--    // success: function (response) { --}}
+        // {{--    //     if (response.success) { --}}
+        // {{--    //         $('#flash-message-container').html(response.flasher); --}}
+        // {{--    //         // location.reload(); // Reload the page --}}
+        // {{--    //     }else{ --}}
+        // {{--    //         alert('something went wrong'); --}}
+        // {{--    //     } --}}
+        // {{--    // }, --}}
+        // {{--    // error: function (xhr) { --}}
+        // {{--    //     alert("Error: " + xhr.responseJSON.message); --}}
+        // {{--    // } --}}
+        // {{-- }); --}}
     }
 
-    function sendtimeOutRequest(){
+    function sendtimeOutRequest() {
         $.ajax({
             url: '/time-out',
             method: 'POST',
@@ -228,7 +271,8 @@
                 }
             },
             error: function(xhr) {
-                let errorMessage = xhr.responseJSON?.message || "Something went wrong while marking Time Out.";
+                let errorMessage = xhr.responseJSON?.message ||
+                    "Something went wrong while marking Time Out.";
                 $('#flash-message-container').html(`<div class="alert alert-danger">${errorMessage}</div>`);
             }
         });
