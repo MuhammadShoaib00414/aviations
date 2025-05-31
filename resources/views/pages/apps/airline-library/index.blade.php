@@ -341,7 +341,14 @@
         <script>
             $('#parent_id').select2({});
 
+            $(document).ready(function() {
+                $('#parent_id').select2({
+                    dropdownParent: $('#Create-Folder'),
+                });
 
+                // Tool Tip initialize
+                $('[data-bs-toggle="tooltip"]').tooltip();
+            });
 
             document.querySelectorAll('.nav-link').forEach(function(link) {
                 link.addEventListener('click', function(e) {

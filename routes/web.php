@@ -548,21 +548,23 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/Pax-report-detail-date', [PaxReportController::class, 'PaxReportDetailData'])->name("occ.pax-report-detail-date");
 
         Route::name('Operations.')->group(function () {
-            Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction3');
+            Route::view('/under-construction3', 'pages.apps.under-construction.index')->name('under-construction3');
+        });
+        Route::name('Irops.')->group(function () {
+            Route::view('/under-construction4', 'pages.apps.under-construction.index')->name('under-construction4');
+            Route::view('/under-construction1', 'pages.apps.under-construction.index')->name('under-construction1');
+            Route::view('/under-construction2', 'pages.apps.under-construction.index')->name('under-construction2');
+        });
+        Route::name('Security.')->group(function () {
+            Route::view('/under-construction5', 'pages.apps.under-construction.index')->name('under-construction5');
+        });
+        Route::name('System-Control.')->group(function () {
+            Route::view('/under-construction6', 'pages.apps.under-construction.index')->name('under-construction6');
         });
         Route::get('security-dashboard', [SystemSecurityController::class, 'index'])->name('settings.security-dashboard.index');
 
         Route::view('/login-history', 'pages.apps.security.login-history')->name('settings.login-history');
         Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings.live-traffic');
-
-        // Route::name('Irops.')->group(function() {
-        //     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction');
-        //     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction1');
-        //     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction2');
-        // });
-
-
-
         Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
         Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('occ.flight-tracker.index');
         Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('occ.monthlystatics');
@@ -1721,7 +1723,7 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::get('/getEmployeesByService/{id}', [FlightCommController::class, 'getEmployeesByService']);
     Route::any('/flight-comm/get_arr_form', [FlightCommController::class, 'get_upperARR_form']);
     Route::post('/flights/{flight}/toggle-favorite', [FlightCommController::class, 'toggleFavorite'])->name('flights.toggleFavorite');
-
+    Route::get('/delete-message/{id}', [FlightCommController::class, 'deleteChatMessage']);
 
     Route::get('/update-sequence/{date}', function ($date) {
         // FlightSequence::truncate();

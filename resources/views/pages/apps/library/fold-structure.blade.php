@@ -61,6 +61,72 @@
             </ul>
         </div>
     </div>
+    <div class="modal fade" id="Create-Folder" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Create Folder
+                    </h5>
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-sm-12 d-flex">
+                            <label class="w-175px">Parent Folder</label>
+                            <div class="input-group">
+                                <select required name="parent_id" id="parent_id" class="input rounded addfolder"
+                                    data-control="select2">
+                                    <option value="">Select a parent folder</option>
+                                    @foreach ($folders as $folder)
+                                        @if ($folder->parent_id === null)
+                                            <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                            @foreach ($folder->subfolders as $subfolder)
+                                                <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}
+                                                </option>
+
+                                                @foreach ($subfolder->subfolders as $subsubfolder)
+                                                    <option value="{{ $subsubfolder->id }}">
+                                                        ---{{ $subsubfolder->name }}</option>
+                                                @endforeach
+                                            @endforeach
+                                        @endif
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 d-flex mt-6">
+                            <label class=" w-175px">Folder</label>
+                            <div class="input-group">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded" value="" id="folder_name">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-6">
+                            <label class=" w-175px">Description</label>
+                            <div class="input-group">
+                                <textarea required="" type="text" name="text" autocomplete="off" class="input rounded" value=""
+                                    id="description"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer pt-1">
+                    <button onclick="folder_save()"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                        <i class="fa-save fa-solid"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="modal fade" id="Create-Folder2" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -89,10 +155,12 @@
                                         @if ($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>
                                             @foreach ($folder->subfolders as $subfolder)
-                                                <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}</option>
+                                                <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}
+                                                </option>
 
                                                 @foreach ($subfolder->subfolders as $subsubfolder)
-                                                    <option value="{{ $subsubfolder->id }}">---{{ $subsubfolder->name }}
+                                                    <option value="{{ $subsubfolder->id }}">
+                                                        ---{{ $subsubfolder->name }}
                                                     </option>
                                                 @endforeach
                                             @endforeach
@@ -146,7 +214,8 @@
                         <div class="folder-icons d-flex align-items-center">
                             <i class="fas fa-edit icon text-dark mx-2" onclick="editFolder({{ $folder->id }})"></i>
                             @if ($folder->type !== 'gsrm')
-                                <i class="fas fa-trash icon text-dark" onclick="deleteFolder({{ $folder->id }})"></i>
+                                <i class="fas fa-trash icon text-dark"
+                                    onclick="deleteFolder({{ $folder->id }})"></i>
                             @endif
                         </div>
                     </div>
@@ -181,7 +250,8 @@
                                             <div class="accordion-item nested">
                                                 <div
                                                     class="accordion-header-container d-flex justify-content-between align-items-center">
-                                                    <button class="step3 accordion-header rounded-start mb-4 d-flex h-35px"
+                                                    <button
+                                                        class="step3 accordion-header rounded-start mb-4 d-flex h-35px"
                                                         onclick="toggleAccordion('subchild-{{ $subchild->id }}')">
                                                         <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3 h-35px"
                                                             style="color: rgb(255, 255, 255) !important;"></i>{{ $subchild->name }}
@@ -221,11 +291,51 @@
     <script>
         $(document).ready(function() {
             $('.folder_select').select2({
+                dropdownParent: $('#Create-Folder2'),
                 placeholder: 'Select a parent folder',
                 width: '100%',
 
             });
+
+            $('.addfolder').select2({
+                dropdownParent: $('#Create-Folder'),
+            });
+
         });
+           function folder_save() {
+                var name = document.getElementById('folder_name').value;
+                var parent_id = document.getElementById('parent_id').value;
+                var description = document.getElementById('description').value;
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'library/folder_save',
+                    data: {
+                        name: name,
+                        parent_id: parent_id,
+                        description: description,
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+
+                        if (response.success) {
+                            $('#Create-Folder').modal('hide');
+                            $('#flash-message-container').html(response.flasher);
+                            location.reload();
+                        } else {
+                            $('#Create-Folder').modal('hide');
+                            $('#flash-message-container').html(response.flasher);
+                        }
+
+                    },
+                    error: function() {
+
+                    },
+                });
+            }
+
     </script>
 
 

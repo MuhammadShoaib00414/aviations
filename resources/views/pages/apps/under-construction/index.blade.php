@@ -1,9 +1,11 @@
 <x-default-layout>
-
+ @section('title')
+      Coming Soon
+    @endsection
     <div onload="myLoader()" style="margin:0;">
 
-        <div id="loader" class="d-flex justify-content-center" style="background: #4c56cd;height: 80vh;">
-            <img src="{{ asset('storage/uploads/sample/loader.gif') }}">
+        <div id="loader" class="d-flex justify-content-center align-items-center" style="background: skyblue;height: 80vh;">
+            <img src="{{ asset('storage/uploads/sample/loader.gif') }}" height="350px">
         </div>
     </div>
     <script>
