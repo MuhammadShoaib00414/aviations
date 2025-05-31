@@ -29,13 +29,22 @@
                             <div class="colorBox w-60px h-20px {{ $color }}"></div>
                         </td>
                         <td class="text-start">{{ $label }}</td>
-                        @foreach ($dataArray as $index => $value)
+                        {{-- @foreach ($dataArray as $index => $value)
                             <td>{{ $value }}</td>
-                            {{-- <td>{{ $value > 0 ? round(($value / array_sum($onTimeData)) * 100, 2) : 0 }}%</td> --}}
+                             <td>{{ $value > 0 ? round(($value / array_sum($onTimeData)) * 100, 2) : 0 }}%</td> 
 
                             @php $total = array_sum($onTimeData); @endphp
                             <td>{{ $total > 0 ? round(($value / $total) * 100, 2) : 0 }}%</td>
+                        @endforeach --}}
+                        @php
+                            $total = array_sum($dataArray);
+                        @endphp
+
+                        @foreach ($dataArray as $index => $value)
+                            <td>{{ $value }}</td>
+                            <td>{{ $total > 0 ? round(($value / $total) * 100, 2) : 0 }}%</td>
                         @endforeach
+
                     </tr>
                 @endforeach
         </tbody>
