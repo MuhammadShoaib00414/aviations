@@ -2411,13 +2411,13 @@ if (!function_exists('arr_save')) {
 
 
             $arrData = [
-                'lofo' => $lofo,
-                'lofo_remarks' => $lofo_remarks,
-                'start_time' => $start_time,
-                'end_time' => $end_time,
-                'mhb_ahl' => $mhb_ahl,
-                'ohd' => $ohd,
-                'dpr' => $dpr,
+                'Lofo Staff' => $lofo,
+                'Lofo Remarks' => $lofo_remarks,
+                'Start Time' => $start_time,
+                'End Time' => $end_time,
+                'MHB AHL' => $mhb_ahl,
+                'OHD' => $ohd,
+                'DPR' => $dpr,
             ];
         }
 
@@ -2426,7 +2426,7 @@ if (!function_exists('arr_save')) {
             'sender_id' => Auth::user()->id,
             'other' => "<div class='rounded'>$group</div>",
             'message_from' => 'ARR',
-            'json_chat'    => json_encode($arrData),
+            'json_chat'    => json_encode($arrData, JSON_UNESCAPED_UNICODE),
         ];
 
         if ($arr_exist) {
