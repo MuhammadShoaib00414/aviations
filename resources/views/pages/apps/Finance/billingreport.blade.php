@@ -316,14 +316,6 @@
                     <div class="row">
                         <div class="col-lg-3 col-sm-6 mt-4 ">
                             <label class="mb-0 w-60px ms-2">Airline</label>
-                            {{-- <select class="input rounded h-25px multiselect" id="airline_idexport" name="airlines_ids" multiple>
-                                @foreach ($airlines as $airline)
-                                    <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
-                                        data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
-                                        {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
-                                    </option>
-                                @endforeach
-                            </select> --}}
                             <select autocomplete="off" class="input rounded" name="airlines_ids[]"
                                 data-close-on-select="false" data-placeholder="Select Options"
                                 data-allow-clear="true" id="airline_idexport" multiple="multiple">
