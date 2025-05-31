@@ -12558,16 +12558,44 @@ if (!function_exists('getStuttgartAirportData')) {
 
 // User Activities Store Function Here
 
-function SaveUserActivity($moduleId, $action, $createdValue, $updatedValue, $name)
+// function SaveUserActivity($moduleId, $action, $createdValue, $updatedValue, $name , $staffId)
+// {
+//     UserActivity::create([
+//         'module_id' => $moduleId,
+//         'user_id' => auth()->user()->id,
+//         'action' => $action,
+//         'created_value' => $createdValue ? json_encode($createdValue) : null,
+//         'updated_value' => $updatedValue ? json_encode($updatedValue) : null,
+//         'time' => now(),
+//         'name' =>  $name,
+//         'staff_id' => $staffId,
+//     ]);
+// }
+
+function SaveUserActivity(array $params)
 {
+    
+    $defaults = [
+        'moduleId' => null,
+        'action' => null,
+        'createdValue' => null,
+        'updatedValue' => null,
+        'name' => null,
+        'staffId' => null,
+    ];
+
+    
+    $mergedParams = array_merge($defaults, $params);
+
     UserActivity::create([
-        'module_id' => $moduleId,
+        'module_id' => $mergedParams['moduleId'],
         'user_id' => auth()->user()->id,
-        'action' => $action,
-        'created_value' => $createdValue ? json_encode($createdValue) : null,
-        'updated_value' => $updatedValue ? json_encode($updatedValue) : null,
+        'action' => $mergedParams['action'],
+        'created_value' => $mergedParams['createdValue'] ? json_encode($mergedParams['createdValue']) : null,
+        'updated_value' => $mergedParams['updatedValue'] ? json_encode($mergedParams['updatedValue']) : null,
         'time' => now(),
-        'service_name' => $name,
+        'name' => $mergedParams['name'],
+        'staff_id' => $mergedParams['staffId'],
     ]);
 }
 

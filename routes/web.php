@@ -118,6 +118,7 @@ use App\Http\Controllers\EmailNotificationFhrController;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+use App\Http\Controllers\Admin\LogsController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\Occ\PaxReportController;
@@ -570,8 +571,11 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('occ.monthlystatics');
 
         Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay')->name('admin.upload-delay-codes');
+
+        Route::get('/Logs', [LogsController::class, 'index'])->name('admin.logs');
+        Route::post('/Logs-data', [LogsController::class, 'LogData'])->name('admin.logs.data');
         // Route::view('/announcement', 'pages.apps.announcement.index');
-        Route::view('/Logs', 'pages.apps.log.index');
+        // Route::view('/Logs', 'pages.apps.log.index');
         Route::view('/Safety', 'pages.apps.safety.index');
         Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
         Route::view('/Create-Schedule', 'pages.apps.flight-schedule.Create-Schedule');
@@ -867,6 +871,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/conditions', [HRMDepartmentController::class, 'condition_store'])->name('condition.store');
             // In web.php
             Route::get('/conditions-data', [HRMDepartmentController::class, 'getConditionsData'])->name('conditions.data');
+            Route::get('/trainings-and-office-duties-log-data', [TrainingsAndOfficeController::class, 'TrainingsAndOfficeDutiesLogs'])->name('TrainingsAndOfficeDutiesLogs');
 
             Route::put('/conditions/update/{id}', [HRMDepartmentController::class, 'condition_update'])->name('condition.update');
             Route::delete('/conditions-delete/{id}', [HRMDepartmentController::class, 'Conditiondestroy'])->name('delete.condition');

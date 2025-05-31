@@ -123,11 +123,16 @@
         <div class="news-ticker-container mb-2 cursor-pointer" id="newsTicker">
             @foreach ($CriticalAnnouncements as $announcement)
                 <div class="news-ticker-item w-100">
-                    <span class="title rounded py-1 ">{{ $announcement->title }}</span>
-                    <div class="w-100 d-flex">
-                        <span class="date w-175px">{{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}</span>
-                        <span class="announcement w-100 text-start">{{ $announcement->announcement }}</span>
-                    </div>
+
+                    <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}" class="w-100 text-light" target="_blank">
+                        <span class="title rounded py-1 ">{{ $announcement->title }}</span>
+
+                        <div class="w-100 d-flex">
+                            <span
+                                class="date w-175px">{{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}</span>
+                            <span class="announcement w-100 text-start">{{ $announcement->announcement }}</span>
+                        </div>
+                    </a>
                 </div>
             @endforeach
         </div>
