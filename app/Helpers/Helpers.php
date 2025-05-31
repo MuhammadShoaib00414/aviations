@@ -1333,8 +1333,21 @@ if (!function_exists('MVTHandler')) {
         if (($message->message_type == "CPM" && substr($parsedMessage['flight_info'], 0, 2) === "AI") || ($message->message_type == "LDS" && $parsedMessage['msg_for'] == "AI")) {
             $aFlight = explode("/", $parsedMessage['flight_info']);
             $flightInfo = $aFlight[0];
-            $flightDay = (int) str_pad($aFlight[1], 2, "0", STR_PAD_LEFT);
-            $flightDate = $parsedMessage['flight_date'];
+            
+            // $flightDay = (int) str_pad($aFlight[1], 2, "0", STR_PAD_LEFT);
+            // $flightDate = $parsedMessage['flight_date'];
+            $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
+            $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
+            $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
+
+            $toTimezone = 'UTC';
+            $destination_airport_timezone = "Asia/Calcutta";
+            $flightDateTimeParse = Carbon::parse($flightDateTime);
+            $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
+            $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
+            $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
+            
+
             $airline_iata = substr($flightInfo, 0, 2);
             $airline_icao = substr($flightInfo, 0, 3) ?? null;
             $airline = Airline::where('iata', $airline_iata)->orWhere('icao', $airline_icao)->first();
