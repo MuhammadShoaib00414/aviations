@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use App\Models\HRM\Condition;
 use Flasher\Laravel\Facade\Flasher;
 use App\Http\Controllers\Controller;
+use App\Models\Module;
 use Illuminate\Support\Facades\Validator;
 use Yajra\DataTables\Facades\DataTables;
 use Spatie\Permission\Models\Role as ModelsRole;
@@ -229,11 +230,29 @@ class DepartmentController extends Controller
             'condition_name' => 'required|string|max:255',
             // 'condition_abbr' => 'required|string|max:255',
         ]);
+
         $condition = Condition::create([
             'name' => $request->input('condition_name'),
             'abbr' => strtoupper($request->input('condition_abbr')),
             'user_name' => auth()->user()->name,
         ]);
+
+
+        $CreatedValue = [
+            ['key' => 'Name', 'value' => $request->condition_name ? $request->condition_name : ''],
+            ['key' => 'ABBR', 'value' => $request->condition_abbr ? $request->condition_abbr : ''],
+        ];
+
+        $module = Module::where('name', 'Condition')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' => $request->condition_name
+            ]
+        );
 
         // session()->flash('success', 'Condition successfully added!');
 
@@ -262,10 +281,66 @@ class DepartmentController extends Controller
         ]);
 
         $condition = Condition::findOrFail($id);
+
+        $OLdValues = [
+            'ABBR' => $condition->name ? $condition->name : '',
+            'Name' => $condition->abbr ? $condition->abbr : '',
+
+        ];
+
+        $NewValues = [
+            'ABBR' => $request->condition_name ? $request->condition_name : '',
+            'Name' => $request->condition_abbr ? $request->condition_abbr : '',
+        ];
+
+
+        $changedValues = [];
+
+        foreach ($NewValues as $key => $newValue) {
+            if ($OLdValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $OLdValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+        if (!empty($changedValues)) {
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            $module = Module::where('name', 'Condition')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $request->condition_name
+                ]
+            );
+        }
+
         $condition->update([
             'name' => $request->input('condition_name'),
             'abbr' => strtoupper($request->input('condition_abbr')),
         ]);
+
+
 
         Flasher::addSuccess("Condition updated");
         return response()->json([
@@ -283,6 +358,16 @@ class DepartmentController extends Controller
     public function Conditiondestroy($id)
     {
         $item = Condition::findOrFail($id);
+
+        $module = Module::where('name', 'Condition')->first();
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' => $item->name
+            ]
+        );
+
         $item->delete();
 
         Flasher::addSuccess("Condition Deleted");

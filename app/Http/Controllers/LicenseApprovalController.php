@@ -12,6 +12,7 @@ use App\Models\ClientConfiguration;
 use Flasher\Laravel\Facade\Flasher;
 use App\Models\Admin\AirlineLicense;
 use App\Models\Admin\LicenseApproval;
+use App\Models\Module;
 use Carbon\Carbon;
 
 class LicenseApprovalController extends Controller
@@ -129,6 +130,55 @@ class LicenseApprovalController extends Controller
             $licenseApproval->created_by_time = now();
             $licenseApproval->save();
 
+            // Save User Activity Here
+            $CreatedValue = [
+                ['key' => 'Name', 'value' => ucwords($request->name)],
+                ['key' => 'ABBR', 'value' => $request->abbr],
+                ['key' => 'Type', 'value' => ucwords($request->type)],
+
+
+            ];
+
+            if (!empty($airportIds)) {
+                $airports = Airport::whereIn('id', $airportIds)->pluck('iata_code')->toArray();
+                $CreatedValue[] = [
+                    'key' => 'Airports',
+                    'value' => implode(', ', $airports)
+                ];
+            }
+
+            if ($request->isPositionRequired) {
+                $positionIds = $request->position_id;
+                $positions = Position::whereIn('id', $positionIds)->pluck('name')->toArray();
+
+                $CreatedValue[] = [
+                    'key' => 'Positions',
+                    'value' => implode(', ', $positions)
+                ];
+            }
+
+            if ($request->isServiceRequired) {
+                $serviceIds = $request->service_id;
+                $services = Service::whereIn('id', $serviceIds)->pluck('abbr')->toArray();
+
+                $CreatedValue[] = [
+                    'key' => 'Services',
+                    'value' => implode(', ', $services)
+                ];
+            }
+
+            $module = Module::where('name', 'License Approval')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' => ucwords($request->name)
+                ]
+            );
+
             return redirect()->back()->with('success', 'License created');
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'License creation failed');
@@ -174,7 +224,108 @@ class LicenseApprovalController extends Controller
         ]);
 
         try {
+
             $license_approval = LicenseApproval::findOrFail($id);
+
+            // User Activity Store Here
+            $oldValues = [
+                'Name' => ucwords($license_approval->name),
+                'ABBR' => $license_approval->abbr,
+                'Type' => ucwords($license_approval->type)
+
+            ];
+
+            if (!empty($license_approval->airport_ids)) {
+                $oldairports = Airport::whereIn('id', $license_approval->airport_ids)->pluck('iata_code')->toArray();
+                $oldValues['Airports'] = implode(', ', $oldairports);
+            }
+
+
+            if ($license_approval->require_position) {
+                $oldpositionIds = json_decode($license_approval->position_id);
+                $oldpositions = Position::whereIn('id', $oldpositionIds)->pluck('name')->toArray();
+                $oldValues['Positions'] = implode(', ', $oldpositions);
+            }
+
+
+            if ($license_approval->require_service) {
+                $oldserviceIds = json_decode($license_approval->service_id);
+                $oldservices = Service::whereIn('id', $oldserviceIds)->pluck('abbr')->toArray();
+                $oldValues['Services'] = implode(', ', $oldservices);
+            }
+
+
+
+
+            $newValues = [
+                'Name' => ucwords($request->name),
+                'ABBR' => $request->abbr,
+                'Type' => ucwords($request->type)
+
+            ];
+
+            if (!empty($airportIds)) {
+                $newairports = Airport::whereIn('id', $airportIds)->pluck('iata_code')->toArray();
+                $newValues['Airports'] = implode(', ', $newairports);
+            }
+
+            if ($request->isPositionRequired) {
+                $newpositionIds = $request->position_id;
+                $newpositions = Position::whereIn('id', $newpositionIds)->pluck('name')->toArray();
+                $newValues['Positions'] = implode(', ', $newpositions);
+            }
+
+            if ($request->isServiceRequired) {
+                $newserviceIds = $request->service_id;
+                $newservices = Service::whereIn('id', $newserviceIds)->pluck('abbr')->toArray();
+                $newValues['Services'] = implode(', ', $newservices);
+            }
+
+            $changedValues = [];
+
+
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'License Approval')->first();
+
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => ucwords($request->name)
+                    ]
+                );
+            }
+
+
             $license_approval->name = $request->name;
             $license_approval->abbr = $request->abbr;
             $license_approval->type = $request->type;
@@ -188,10 +339,12 @@ class LicenseApprovalController extends Controller
             $license_approval->updated_by_time = now();
             $license_approval->save();
 
+
+
             return redirect()->back()->with('success', 'License updated');
-            //            return response()->json([
-            //              'success' => 'License updated'
-            //            ]);
+            //    return response()->json([
+            //      'success' => 'License updated'
+            //    ]);
         } catch (\Exception $e) {
             // return redirect()->back()->with('error', 'License update failed');
         }
@@ -200,6 +353,16 @@ class LicenseApprovalController extends Controller
     public function delete($id)
     {
         $license_approval = LicenseApproval::findOrFail($id);
+        $module = Module::where('name', 'License Approval')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' => ucwords($license_approval->name),
+            ]
+        );
+
         $license_approval->delete();
         return redirect()->back()->with('success', 'License approval deleted');
 

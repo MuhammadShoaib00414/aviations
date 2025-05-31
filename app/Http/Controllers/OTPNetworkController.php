@@ -1800,6 +1800,7 @@ class OTPNetworkController extends Controller
                     'within_30_min' => 0,
                     'within_60_min' => 0,
                     'above_60_min' => 0,
+                    'consolidated_15_min'=>0
                 ];
             }
 
@@ -1825,6 +1826,7 @@ class OTPNetworkController extends Controller
                 );
 
                 $arrivalAirlineData[$airlineId]['total_flights']++;
+                $arrivalAirlineData[$airlineId]['consolidated_15_min'] = $arrivalAirlineData[$airlineId]['within_15_min']+$arrivalAirlineData[$airlineId]['on_time'];
             }
         }
 
@@ -1870,8 +1872,9 @@ class OTPNetworkController extends Controller
                         $departureAirlineData[$airlineId]['within_60_min'],
                         $departureAirlineData[$airlineId]['above_60_min']
                     );
-
                     $departureAirlineData[$airlineId]['total_flights']++;
+                    $departureAirlineData[$airlineId]['consolidated_15_min'] = $departureAirlineData[$airlineId]['within_15_min']+$departureAirlineData[$airlineId]['on_time'];
+
                 }
             }
         }

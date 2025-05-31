@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\OtherOperator;
+use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
@@ -15,7 +16,7 @@ class OtherOperatorController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $operators = OtherOperator::select(['id','name', 'iata', 'icao']);
+            $operators = OtherOperator::select(['id', 'name', 'iata', 'icao']);
             return DataTables::of($operators)
                 ->addIndexColumn()
                 ->addColumn('action', function ($row) {
@@ -43,19 +44,51 @@ class OtherOperatorController extends Controller
             'iata' => $request->iata,
         ]);
 
+        // Save User Activity Here
+
+        $CreatedValue = [
+            ['key' => 'Name', 'value' => ucwords($request->name)],
+            ['key' => 'Icao', 'value' => $request->icao],
+            ['key' => 'Iata', 'value' => $request->iata],
+        ];
+
+        $module = Module::where('name', 'Airline Operator')->first();
+
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' => ucwords($request->name)
+            ]
+        );
+
         Flasher::addSuccess('Operator successfully added!');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
         ];
         return response()->json($response);
-
     }
 
     public function delete($id)
     {
         $operator = OtherOperator::find($id);
         if ($operator) {
+
+            // Save User Activity Here
+            $module = Module::where('name', 'Airline Operator')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Deleted',
+                    'name' => ucwords($operator->name),
+                ]
+            );
+
             $operator->delete();
             Flasher::addSuccess('Operator successfully deleted!');
             $response = [
@@ -64,7 +97,6 @@ class OtherOperatorController extends Controller
             ];
             return response()->json($response);
         }
-
     }
 
     public function edit($id)
@@ -86,6 +118,63 @@ class OtherOperatorController extends Controller
             return response()->json(['success' => false, 'message' => 'Operator not found'], 404);
         }
 
+        // Save User Activity Here
+
+        $oldValues = [
+            'Name' => ucwords($operator->name),
+            'Icao' => $operator->icao,
+            'Iata' => $operator->iata,
+        ];
+
+        $newValues = [
+            'Name' => ucwords($request->name),
+            'Icao' => $request->icao,
+            'Iata' => $request->iata,
+        ];
+
+        $changedValues = [];
+
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Airline Operator')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => ucwords($request->name)
+                ]
+            );
+        }
+
+
         $operator->update([
             'name' => $request->name,
             'icao' => $request->icao,
@@ -99,6 +188,4 @@ class OtherOperatorController extends Controller
         ];
         return response()->json($response);
     }
-
-
 }

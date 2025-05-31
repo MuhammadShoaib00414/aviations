@@ -16,6 +16,12 @@ class UserActivity extends Model
         'created_value',
         'updated_value',
         'time',
-        'service_name',
+        'staff_id',
+        'name',
     ];
+
+    public function module()
+    {
+        return $this->belongsTo(Module::class, 'module_id', 'id');
+    }
 }

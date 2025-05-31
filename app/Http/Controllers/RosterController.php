@@ -25,6 +25,7 @@ use App\Models\HRM\Shift;
 use App\Models\HRM\Condition;
 use App\Models\HRM\Airline;
 use App\Models\Admin\AirlineSlaService;
+use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 
@@ -632,6 +633,86 @@ class RosterController extends Controller
                 ->where('service_id', $request->sla_id)
                 ->first();
         }
+
+        // User Activity Log Store Here
+
+        $condition = $rosterServiceClient->condition_id ? Condition::find($rosterServiceClient->condition_id) : null;
+        $service =   $rosterServiceClient->sla_id ? Service::find($rosterServiceClient->sla_id) : null;
+        $airline = $rosterServiceClient->airline_id ? Airline::find($rosterServiceClient->airline_id) : null;
+        $shift = $rosterServiceClient->shift_id ? Shift::find($rosterServiceClient->shift_id) : null;
+
+
+
+
+        $oldValues = [
+            'Condition' => $condition ? $condition->name : '',
+            'Service' => $service ? $service->name : '',
+            'Airline' => $airline ? $airline->iata . " | " . $airline->icao : '',
+            'Shift' => $shift ? $shift->shift_name : '',
+            'Time In' => $rosterServiceClient->time_in ? Carbon::parse($rosterServiceClient->time_in)->format('Y-m-d H:i') : '',
+            'Time Out' => $rosterServiceClient->time_out ? Carbon::parse($rosterServiceClient->time_out)->format('Y-m-d H:i') : '',
+        ];
+
+        $newCondition = $request->condition_id ? Condition::find($request->condition_id) : null;
+        $newservice =   $request->sla_id ? Service::find($request->sla_id) : null;
+        $newAirline = $request->airline_id ? Airline::find($request->airline_id) : null;
+        $newShift = $request->shift_id ? Shift::find($request->shift_id) : null;
+
+
+
+        $NewValues = [
+            'Condition' => $newCondition ? $newCondition->name : '',
+            'Service' => $newservice ? $newservice->name : '',
+            'Airline' => $newAirline ? $newAirline->iata . " | " . $newAirline->icao : '',
+            'Shift' => $newShift ? $newShift->shift_name : '',
+            'Time In' => $request->start ? Carbon::parse($request->start)->format('Y-m-d H:i') : '',
+            'Time Out' => $request->end ? Carbon::parse($request->end)->format('Y-m-d H:i') : '',
+        ];
+
+        $changedValues = [];
+
+        foreach ($NewValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Query')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $newCondition ? $newCondition->name : null,
+                    'staffId' => $rosterServiceClient->employee_id,
+                ]
+            );
+        }
+
+
         // dd($request->all(), $sla);
         $rosterServiceClient->condition_id = $request->condition_id;
         $rosterServiceClient->sla_id = ($rosterServiceClient->roster_type_id == 2 && $sla) ? $sla->id : $request->sla_id;
@@ -644,6 +725,8 @@ class RosterController extends Controller
 
         $rosterServiceClient->save();
 
+
+
         Flasher::addSuccess("Office Duty Updated!");
 
         return response()->json([
@@ -655,6 +738,24 @@ class RosterController extends Controller
     public function deleteQueryData($id)
     {
         $rosterServiceClient = RosterServiceClient::findOrFail($id);
+
+        $name = '';
+        if ($rosterServiceClient->condition_id != null) {
+            $condition = Condition::where('id', $rosterServiceClient->condition_id)->first();
+            $name = $condition->name;
+        }
+
+        $module = Module::where('name', 'Query')->first();
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' => $name,
+                'staffId' => $rosterServiceClient->employee_id,
+            ]
+        );
+
+
         $rosterServiceClient->delete();
 
         Flasher::addSuccess("Office Duty Deleted!");
@@ -1748,6 +1849,47 @@ class RosterController extends Controller
                 'department_id' => $departmentId,
             ]);
         }
+
+        // Save User Activity Here 
+        // dd($request->all());
+
+        $airport = Airport::find($request->airport_id);
+        $airline = Airline::find($request->airline_id[0]);
+        $staff = Employee::find($request->employee_id[0]);
+        $condition = Condition::find($request->condition_id[0]);
+        $service = Service::find($request->sla_id[0]);
+        $flight = Flight::find($request->flight_id[0]);
+        $shift = Shift::find($request->shift_id[0]);
+
+
+
+
+        $CreatedValue = [
+            ['key' => 'Airport', 'value' => $airport ? $airport->iata_code . ' | ' . $airport->icao_code  : ''],
+            ['key' => 'Airline', 'value' => $airline ? $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name : ''],
+            ['key' => 'Staff', 'value' => $staff ? ucwords($staff->first_name) . ' ' . ucwords($staff->last_name)  : ''],
+            ['key' => 'Condition', 'value' => $condition ? ucwords($condition->name) : ''],
+            ['key' => 'Service', 'value' => $service ? $service->abbr : ''],
+            ['key' => 'Remark', 'value' => $request->remarks[0] ? $request->remarks[0] : ''],
+            ['key' => 'Flight', 'value' => $flight ?  $flight->flight_info : ''],
+            ['key' => 'Dates', 'value' => implode(' | ', $request->dates)],
+            ['key' => 'Shift', 'value' => $shift ? ucwords($shift->shift_name)  : ''],
+            ['key' => 'Time In', 'value' => $request->time_in[0] ?? ''],
+            ['key' => 'Time Out', 'value' => $request->time_out[0] ?? ''],
+        ];
+
+        $module = Module::where('name', 'Office Dutie Create')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' => $condition ? $condition->name : '',
+                'staffId' => $staff->id,
+            ]
+        );
+
 
         return redirect()->back()->with('success', 'Office Duties Added');
     }
