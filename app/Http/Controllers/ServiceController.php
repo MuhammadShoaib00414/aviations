@@ -463,7 +463,7 @@ class ServiceController extends Controller
 
                 $module = Module::where('name', 'Airline Service')->first();
 
-                // SaveUserActivity($module->id, 'Created', $CreatedValue, null, $request->abbr);
+                
 
                 SaveUserActivity(
                     [
