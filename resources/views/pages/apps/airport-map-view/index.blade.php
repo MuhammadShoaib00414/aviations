@@ -269,7 +269,7 @@
             }
 
             .time-span-position {
-                font-size: 0.85rem !important;
+                font-size: 0.75rem !important;
                 margin-top: 5px;
             }
 
@@ -292,6 +292,9 @@
             }
             .one.fs-xxl-8.fs-9.text-dark.ps-1.inline-flex{
                 font-size: 0.75rem !important;
+            }
+            .favorite-icon{
+                top: 1px !important
             }
         </style>
     @endpush
