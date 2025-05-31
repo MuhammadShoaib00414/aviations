@@ -2061,14 +2061,14 @@
                 ]
             }
         },
-        "/api/v1/flight-comm/get-aircraft-type": {
+        "/api/v1/flight-comm/get-staff-data": {
             "post": {
                 "tags": [
                     "Flight Comm"
                 ],
-                "summary": "Get Aircraft Type",
-                "description": "Get Aircraft Type",
-                "operationId": "getAircraftType",
+                "summary": "Fetch Staff Data",
+                "description": "Fetch Staff Data",
+                "operationId": "fetchStaffData",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -2091,7 +2091,7 @@
                 },
                 "responses": {
                     "200": {
-                        "description": "Aircraft Type Get Successfully",
+                        "description": "SSR Options Get Successfully",
                         "content": {
                             "application/json": {
                                 "schema": {}
@@ -2099,7 +2099,7 @@
                         }
                     },
                     "201": {
-                        "description": "Aircraft Type Get Successfully",
+                        "description": "SSR Options Get Successfully",
                         "content": {
                             "application/json": {
                                 "schema": {}
@@ -2119,6 +2119,226 @@
                     },
                     "404": {
                         "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/flight-comm/staff-send": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "Staff send in Chat",
+                "description": "Staff send in Chat",
+                "operationId": "submitStaff",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "airport_id",
+                                    "date",
+                                    "airline_id",
+                                    "flight_id",
+                                    "services"
+                                ],
+                                "properties": {
+                                    "flight_id": {
+                                        "type": "integer",
+                                        "example": 58213
+                                    },
+                                    "airport_id": {
+                                        "description": "Airport ID where the flight operates",
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "date": {
+                                        "description": "Flight operation date",
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2024-12-01"
+                                    },
+                                    "airline_id": {
+                                        "description": "Airline ID",
+                                        "type": "integer",
+                                        "example": 5
+                                    },
+                                    "flight_scheduled_arrival_time": {
+                                        "description": "Flight scheduled arrival time",
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "2024-12-01 14:30:00"
+                                    },
+                                    "flight_scheduled_departure_time": {
+                                        "description": "Flight scheduled departure time",
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "2024-12-01 16:45:00"
+                                    },
+                                    "sendChat": {
+                                        "description": "Whether to send chat notification",
+                                        "type": "boolean",
+                                        "example": true
+                                    },
+                                    "services": {
+                                        "description": "Array of employee service assignments",
+                                        "type": "array",
+                                        "items": {
+                                            "required": [
+                                                "service_id",
+                                                "employee_id",
+                                                "department_id"
+                                            ],
+                                            "properties": {
+                                                "service_id": {
+                                                    "description": "Service ID",
+                                                    "type": "integer",
+                                                    "example": 10
+                                                },
+                                                "departure_service": {
+                                                    "description": "Departure service flag (0 or 1)",
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "arrival_service": {
+                                                    "description": "Arrival service flag (0 or 1)",
+                                                    "type": "integer",
+                                                    "example": 0
+                                                },
+                                                "turnaround_service": {
+                                                    "description": "Turnaround service flag (0 or 1)",
+                                                    "type": "integer",
+                                                    "example": 0
+                                                },
+                                                "employee_id": {
+                                                    "description": "Employee ID to assign",
+                                                    "type": "integer",
+                                                    "example": 25
+                                                },
+                                                "department_id": {
+                                                    "description": "Department ID of the employee",
+                                                    "type": "integer",
+                                                    "example": 3
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "example": [
+                                            {
+                                                "service_id": 10,
+                                                "departure_service": 1,
+                                                "arrival_service": 0,
+                                                "turnaround_service": 0,
+                                                "employee_id": 25,
+                                                "department_id": 3
+                                            },
+                                            {
+                                                "service_id": 12,
+                                                "departure_service": 0,
+                                                "arrival_service": 1,
+                                                "turnaround_service": 0,
+                                                "employee_id": 30,
+                                                "department_id": 4
+                                            }
+                                        ]
+                                    },
+                                    "serviceTimes": {
+                                        "description": "Array of service time schedules",
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "startTimeSla": {
+                                                    "description": "SLA start time",
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": "2024-12-01 13:30:00"
+                                                },
+                                                "startTimeAct": {
+                                                    "description": "Actual start time",
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": "2024-12-01 13:35:00"
+                                                },
+                                                "startTimePln": {
+                                                    "description": "Planned start time",
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": "2024-12-01 13:30:00"
+                                                },
+                                                "releaseTimeSla": {
+                                                    "description": "SLA release time",
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": "2024-12-01 15:00:00"
+                                                },
+                                                "releaseTimePln": {
+                                                    "description": "Planned release time",
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": "2024-12-01 15:00:00"
+                                                },
+                                                "releaseTimeAct": {
+                                                    "description": "Actual release time",
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": "2024-12-01 15:05:00"
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "example": [
+                                            {
+                                                "startTimeSla": "2024-12-01 13:30:00",
+                                                "startTimeAct": "2024-12-01 13:35:00",
+                                                "startTimePln": "2024-12-01 13:30:00",
+                                                "releaseTimeSla": "2024-12-01 15:00:00",
+                                                "releaseTimePln": "2024-12-01 15:00:00",
+                                                "releaseTimeAct": "2024-12-01 15:05:00"
+                                            },
+                                            {
+                                                "startTimeSla": "2024-12-01 14:45:00",
+                                                "startTimeAct": "2024-12-01 14:50:00",
+                                                "startTimePln": "2024-12-01 14:45:00",
+                                                "releaseTimeSla": "2024-12-01 16:15:00",
+                                                "releaseTimePln": "2024-12-01 16:15:00",
+                                                "releaseTimeAct": "2024-12-01 16:20:00"
+                                            }
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "SSR Submitted Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Flight Not Found"
                     }
                 },
                 "security": [
