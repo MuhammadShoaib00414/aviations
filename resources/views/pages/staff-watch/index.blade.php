@@ -966,9 +966,6 @@ function resetStaffClipboard() {
                                     var airlines = jQuery('#airline').val();
                                     var airport = jQuery('#airport').val();
                                     customMethod(inputDate, airlines, airport);
-                                    toastr.success("Success",
-                                        "Employee removed from service successfully.",
-                                        'Success');
                                     renderFlasher(
                                     'success', // Type (success/error/warning/info)
                                     'Staff Watch', // Title
