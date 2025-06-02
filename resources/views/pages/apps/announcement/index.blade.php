@@ -575,6 +575,11 @@
                         "width": "0px",
                         "height": "0px"
                     });
+                    $('#CardImage').html("");
+                    $('#CardImage').css({
+                        "width": "0px",
+                        "height": "0px"
+                    });
                     $('#tempFileContainer').html("");
                     $('#position_id').removeAttr('data-selected-positions');
                     $('#ModelTitle').html(function(_, html) {
@@ -670,7 +675,7 @@
                         var html = `<div class="col-4" id="row-image-${response.FileId}">
                      <div class="card">
                      <input type="hidden" name="file_array[]" value="${response.FileId}">
-                     <img src="{{ asset('assets/media/logo/icon') }}/${icon}" class="card-img-top" alt="...">
+                     <img src="{{ asset('storage/uploads/sample/icon') }}/${icon}" class="card-img-top" alt="...">
                      <div class="card-body">
                      <span>${response.FileName}</span>
                      <a href="javascript:void(0)" data-id="${response.FileId}"  class="Deletefile btn btn-danger">Delete</a>
