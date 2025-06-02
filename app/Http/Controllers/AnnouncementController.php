@@ -253,7 +253,14 @@ class AnnouncementController extends Controller
                     return  $employee ? $employee->name : '';
                 })
                 ->addColumn('updated_by_date', function ($row) {
-                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('d M Y') : '';
+                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('d M Y H:i') : '';
+                })
+                ->addColumn('created_by', function ($row) {
+                    $employee = Employee::where('user_id', $row->created_by)->first(["id", "name"]);
+                    return  $employee ? $employee->name : '';
+                })
+                ->addColumn('created_by_date', function ($row) {
+                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('d M Y H:i') : '';
                 })
 
                 ->addColumn('action', function ($row) {
@@ -415,6 +422,8 @@ class AnnouncementController extends Controller
         $announcement->station_id = json_encode($request->station_id);
         $announcement->announcement_date = $request->announcement_date;
         $announcement->end_date = $request->end_date;
+        $announcement->created_by = auth()->user()->id;
+        $announcement->created_by_time = now();
         $announcement->save();
 
 
@@ -534,7 +543,7 @@ class AnnouncementController extends Controller
         $announcement->end_date = $request->end_date;
         $announcement->announcement_date = $request->announcement_date;
         $announcement->updated_by = auth()->user()->id;
-        $announcement->updated_by_time = now()->format('Y-m-d');
+        $announcement->updated_by_time = now();
 
         if ($request->hasFile('thumbnail')) {
             $oldThumbnailImage = $announcement->thumbnail;

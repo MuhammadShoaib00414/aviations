@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('announcements', function (Blueprint $table) {
-            $table->unsignedBigInteger('created_by')->after('status');
-            $table->timestamp('created_by_time')->after('created_by');
-            $table->timestamp('updated_by_time')->change();
+            $table->unsignedBigInteger('created_by')->nullable()->after('status');
+            $table->timestamp('created_by_time')->nullable()->after('created_by');
+            $table->timestamp('updated_by_time')->nullable()->change();
         });
     }
 

@@ -128,13 +128,17 @@
                     {{-- <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th> --}}
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Announcement Date</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">End Date</th>
-                    <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
+                    <th colspan="2" class="text-center align-middle text-nowrap px-5" colspan="2">Created</th>
+                    <th colspan="2" class="text-center align-middle text-nowrap px-5" colspan="2">Updated</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
                 </tr>
                 <tr>
                     <th class="px-5">User</th>
                     <th class="px-5">Time</th>
+                    <th class="px-5">User</th>
+                    <th class="px-5">Time</th>
                 </tr>
+                
             </thead>
             <tbody>
             </tbody>
@@ -901,6 +905,14 @@
                         {
                             data: 'end_date',
                             name: 'end_date'
+                        },
+                        {
+                            data: 'created_by',
+                            name: 'created_by'
+                        },
+                        {
+                            data: 'created_by_date',
+                            name: 'created_by_date'
                         },
                         {
                             data: 'updated_by',
