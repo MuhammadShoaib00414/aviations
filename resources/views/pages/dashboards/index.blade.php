@@ -8,7 +8,7 @@
     <style>
         .news-ticker-container {
             position: relative;
-            min-height: 95px;
+            min-height: 155px;
             overflow: hidden;
             background-color: transparent;
             display: flex;
