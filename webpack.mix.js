@@ -73,6 +73,11 @@ mix.minify('resources/custom/css/*.css', 'public/assets/css/custom.mini.css');
     mix.css(file, output);
 });
 
+(glob.sync(`${dir}/js/custom/**/*.woff2`) || []).forEach(file => {
+    var output = `public/assets/${file.replace(`${dir}/`, '')}`;
+    mix.copy(file, output);
+});
+
 // Build media
 mix.copyDirectory(`${dir}/media`, `public/assets/media`);
 
