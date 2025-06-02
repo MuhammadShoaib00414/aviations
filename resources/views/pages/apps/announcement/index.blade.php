@@ -632,11 +632,12 @@
                                 this).val() === "";
                         });
 
-
-                        $('#position_id')
-                            .html(filteredPositions)
-                            .val("")
-                            .show()
+                        var firstOption = $('#position_id option:first');
+                        $('#position_id').empty() 
+                            .append(firstOption) 
+                            .append(filteredPositions) 
+                            .val("") 
+                            .show() 
                             .trigger('change');
                         $("#position_id").prop("disabled", false);
 
@@ -934,20 +935,29 @@
                     $('#title').val(rowData.title);
                     $('#announcement').val(rowData.announcement);
                     $('#ThumbnailImage').html(rowData.thumbnail);
-                    $('#ThumbnailImage').css({
-                        "width": "100px",
-                        "height": "100px"
-                    });
+                    if (rowData.thumbnail) {
+                        $('#ThumbnailImage').css({
+                            "width": "100px",
+                            "height": "100px"
+                        });
+                    }
+
                     $('#bannerImage').html(rowData.banner)
-                    $('#bannerImage').css({
-                        "width": "100px",
-                        "height": "100px"
-                    });
+                    if (rowData.banner) {
+                        $('#bannerImage').css({
+                            "width": "100px",
+                            "height": "100px"
+                        });
+                    }
+
                     $('#CardImage').html(rowData.card)
-                    $('#CardImage').css({
-                        "width": "100px",
-                        "height": "100px"
-                    });
+                    if (rowData.card) {
+                        $('#CardImage').css({
+                            "width": "100px",
+                            "height": "100px"
+                        });
+                    }
+
                     $('#announcement_date').val(rowData.announcement_date_input);
                     $('#end_date').val(rowData.end_date_input);
                     $('#AnnouncementId').val(rowData.id);
