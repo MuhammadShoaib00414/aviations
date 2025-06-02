@@ -207,7 +207,7 @@ class AnnouncementController extends Controller
                     $ids = is_array($ids) ? $ids : explode(',', $row->station_id);
                     $ids = array_filter((array) $ids);
                     $names = Airport::whereIn('id', $ids)->pluck('iata_code')->toArray();
-                    return '<div style="display: flex; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
+                    return '<div style="display: flex; gap: 8px;">' . implode(' | ', $names) . '</div>';
                 })
                 ->addColumn('station_id', function ($row) {
                     return html_entity_decode($row->station_id);;
@@ -217,8 +217,8 @@ class AnnouncementController extends Controller
                     $ids = json_decode($row->departments_id, true);
                     $ids = is_array($ids) ? $ids : explode(',', $row->departments_id);
                     $ids = array_filter((array) $ids);
-                    $names = Department::whereIn('id', $ids)->pluck('name')->toArray();
-                    return '<div style="display: flex; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
+                    $names = Department::whereIn('id', $ids)->pluck('abbr')->toArray();
+                    return '<div style="display: flex; gap: 8px;">' . implode(' | ', $names) . '</div>';
                 })
 
                 ->addColumn('department_id', function ($row) {
@@ -278,7 +278,23 @@ class AnnouncementController extends Controller
 
                     return $buttons;
                 })
+                ->addColumn('critical_announcement',function($row){
 
+                    if($row->critical_announcement == 'yes'){
+
+                        return '✔️';
+                    }
+                    else if($row->critical_announcement == 'no'){
+                        return '❌';
+                    }
+                    else {
+                        return '';
+
+                    }
+
+                })
+
+                
                 ->rawColumns(['station_id', 'station', 'departments', 'positions', 'department_id', 'position_id', 'action', 'thumbnail', 'banner', 'card', 'attachments'])
                 ->make(true);
         }
