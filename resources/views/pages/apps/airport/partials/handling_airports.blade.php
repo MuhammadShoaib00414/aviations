@@ -9,7 +9,7 @@
 <div class="row mt-2">
     <div class="add-button col-sm-6 col-lg-2  text-md-start">
         @can('Hanling Airport Create')
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 addAirport">
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-1 addAirport">
                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                 Add Airport
             </button>
@@ -83,11 +83,11 @@
                         data-bs-dismiss="modal" aria-label="Close"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body py-2">
+                <div class="modal-body modal-body pb-2 pt-0">
                     <input type="hidden" name="terminal_airport_id" id="terminal_airport_id">
                     <div id="oldAirportTerminals"></div>
                     <div class="row newAirports">
-                        <div class="col-sm-12 d-flex my-2">
+                        <div class="col-sm-12 d-flex mt-7">
 
                             <label class="w-100px">Terminal:</label>
                             <div class="input-group">
@@ -105,7 +105,7 @@
                         </div>
                     </div>
                     <a href="javascript:void(0)"
-                        class="button border-0 bg-transparent addMoreTerminal float-end h-25px w-25px"
+                        class="button border-0 bg-transparent addMoreTerminal mt-7 float-end h-25px w-25px"
                         fdprocessedid="r7bcqs" style="padding-left: 0.05rem">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                             <path
@@ -147,7 +147,7 @@
                 <div class="modal-body py-2" id="editAirportsFormBody">
 
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button type="submit"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
                         Changes<i class="fa-save fa-solid"></i></button>
