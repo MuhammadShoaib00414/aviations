@@ -1118,12 +1118,10 @@ private function calculateFlightInfo($schedule)
         $flightSchedules    = Flight::with(
             'sector_ldm',
             'airline:id,name,iata,icao,callsign,flag_mvt_ldm,picture',
-            'departureAirport:id,country_id,name,city,icao_code,iata_code',
-            'arrivalAirport:id,country_id,name,city,icao_code,iata_code',
+            'departureAirport:id,country_id,name,city,icao_code,iata_code,timezone',
+            'arrivalAirport:id,country_id,name,city,icao_code,iata_code,timezone',
             'aircraft:id,name,aircraft_type_id',
             'aircraft.aircraftType:id,icao,iata_name,config_a,config_c,config_w,config_y',
-            'departureAirport.country:id,name',
-            'arrivalAirport.country:id,name',
             'trcs'
         )
             //->whereNotNull('arrival_airport_id')
@@ -1141,7 +1139,9 @@ private function calculateFlightInfo($schedule)
                 'departure_airport_id',
                 'arrival_airport_id',
                 'scheduled_departure_time',
+                'std_offset',
                 'scheduled_arrival_time',
+                'sta_offset',
                 'flight_info',
                 'flight_day',
                 'std',
@@ -1219,10 +1219,6 @@ private function calculateFlightInfo($schedule)
 
         $flight_delays_master      = FlightDelays::where('flight_id', '=', $flight_id)->get();
 
-
-
-
-
         $flight_delays = [];
 
         foreach ($flight_delays_master as $flight_delay) {
@@ -1289,10 +1285,6 @@ private function calculateFlightInfo($schedule)
             ->whereNull('flights.deleted_at');
 
         $flights = $firstQuery->unionAll($secondQuery)->unionAll($thirdQuery)->get();
-
-//        dd($airport_id,$datetime,$date,$startDate,$endDate);
-
-
 
         return view('partials.modals.flight_details_popup_data', compact('flight_details', 'flight_messages', 'flight_delays', 'tab','groupedFlightRosters','current_flight_id',
             'flights', 'startDate', 'endDate'));
