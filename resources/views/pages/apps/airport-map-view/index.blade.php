@@ -18,19 +18,19 @@
         <style>
             .last_updated_date_class {
                 display: inline-block;
-    padding: 0px 0px;
-    border-radius: 0px;
-    background: linear-gradient(#003f00, #007107);
-    border-color: #000;
-    border-width: 2px /*border-radius: 5px;*/;
-    color: white;
-    font-weight: bold;
-    font-family: Arial, sans-serif;
-    border: 1px solid black;
-    text-align: center;
-    min-width: 160px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-}
+                padding: 0px 0px;
+                border-radius: 0px;
+                background: linear-gradient(#003f00, #007107);
+                border-color: #000;
+                border-width: 2px;
+                color: white;
+                font-weight: bold;
+                font-family: Arial, sans-serif;
+                border: 1px solid black;
+                text-align: center;
+                min-width: 160px;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            }
 
             #map {
                 height: 500px;
@@ -363,8 +363,8 @@
             }
 
             /*.tab-pane {
-                                                                    animation: slideIn 0.5s ease-in-out;
-                                                                }*/
+                                                                        animation: slideIn 0.5s ease-in-out;
+                                                                    }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -503,7 +503,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                                                                    min-width: 315px;*/
+                                                                        min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -601,14 +601,14 @@
             }
 
             /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                                                                    content: "";
-                                                                    position: absolute;
-                                                                    width: 6px;
-                                                                    min-height: 46px;
-                                                                    background-color: #0040ff;
-                                                                    top: 0px;
-                                                                    left: 0px;
-                                                                }*/
+                                                                        content: "";
+                                                                        position: absolute;
+                                                                        width: 6px;
+                                                                        min-height: 46px;
+                                                                        background-color: #0040ff;
+                                                                        top: 0px;
+                                                                        left: 0px;
+                                                                    }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -847,10 +847,10 @@
             .leftPanelItemActive {
                 background: pink;
                 /* background: #4b0004;
-                        background: linear-gradient(#750000, #4b0004);
-                        border-color: #000;
-                        border-width: 2px;
-                        /* border-radius: 5px; */
+                            background: linear-gradient(#750000, #4b0004);
+                            border-color: #000;
+                            border-width: 2px;
+                            /* border-radius: 5px; */
                 /* box-shadow: 1px 2px 1px rgba(0, 0, 0, .5);  */
 
             }
@@ -1217,8 +1217,8 @@
 
             /* Additional styling */
             /*.scroll-y {
-                                                                    overflow-y: auto;
-                                                                }*/
+                                                                        overflow-y: auto;
+                                                                    }*/
 
             /* Make card-header sticky */
             .sticky {
@@ -1267,9 +1267,9 @@
             }
 
             /*.cfgHeading, .bkdHeading, .actHeading {
-                                                                    font-weight:700!important;
-                                                                    color: rgb(12, 175, 85)!important;
-                                                                }*/
+                                                                        font-weight:700!important;
+                                                                        color: rgb(12, 175, 85)!important;
+                                                                    }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1608,7 +1608,7 @@
                             ALL
                         </div>
                     </div>
-                    
+
                     <div class="tab-pane active bg-color-white w-100 departureFlightTab" id="DeparturesFlightTab">
                         <div class="card-body p-1 " id="kt_chat_contacts_body">
                             <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
@@ -2418,6 +2418,40 @@
                     background: transparent;
                     border: none;
                 }
+                    .custom-zoom-control {
+    margin-top: 10px;
+}
+.zoom-button {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+    width: 30px;
+    height: 30px;
+    text-align: center;
+    line-height: 15px;
+     position: relative;
+      margin: 10px;
+}
+.zoom-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    outline: none;
+}
+
+.zoom-btn:hover {
+    background-color: #f4f4f4;
+    border-radius: 20px;
+}
+ button#zoom-in-btn.zoom-btn {
+        font-family: Inter !important;
+    }
+ button#zoom-out-btn.zoom-btn {
+        font-family: monospace !important;
+    }
                    
             `;
             document.head.appendChild(style);
