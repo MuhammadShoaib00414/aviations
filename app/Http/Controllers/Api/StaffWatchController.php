@@ -112,13 +112,16 @@ class StaffWatchController extends Controller
             })
             ->where('is_active', 1)
             ->get();
+            // dd($employees);
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $a = 0;
         $i = 0;
         $lastEmpId = null;
         foreach ($employees as $key => $employee) {
-            $employee_name  = $airport_name . " | " . $employee->first_name . ' ' . $employee->last_name;
+            $airport      = Airport::where('id', $employee->airport_id)->select('iata_code','icao_code')->first();
+            $airportname = $airport->iata_code ?? $airport->icao_code ?? "-";
+            $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id ?? 0;
             $is_unassigned  = true;
             $roster_service = null;
