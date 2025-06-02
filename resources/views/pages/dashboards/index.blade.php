@@ -537,7 +537,7 @@
                         <div class="d-flex align-items-center">
                             <a class="text-dark fw-bold fs-6">{{ $key + 1 }}.</a>
                             <div class="w-40px ms-2">
-                                @if ($announcement->thumbnail != null && file_exists(asset('announcementFiles/thumbnail/' . $announcement->thumbnail)))
+                                @if ($announcement->thumbnail && file_exists(public_path('announcementFiles/thumbnail/' . $announcement->thumbnail)))
                                     <img src="{{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}"
                                         height="40px">
                                 @else
