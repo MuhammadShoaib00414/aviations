@@ -1,8 +1,8 @@
 <div class="row">
     <input type="hidden" name="id" id="e_id" value="{{ $flight_number->id }}">
     <div class="col-sm-12 d-flex mt-4">
-        <label class="w-175px" for="e_airline_id">Airline</label>
-        <div class="input-group">
+        <label class="w-125px" for="e_airline_id">Airline</label>
+        <div class="input-group w-325px ps-2">
             @foreach ($airlines ?? [] as $airline)
                 @if ($airline->id == $flight_number->airline_id)
                     <input type="hidden" name="airline_id" id="e_airline_id" value="{{ $flight_number->airline_id }}">
@@ -22,8 +22,8 @@
     </div>
 
     <div class="col-sm-12 d-flex mt-4">
-        <label class="w-175px" for="e_flight_number">Flight Number</label>
-        <div class="input-group">
+        <label class="w-125px" for="e_flight_number">Flight Number</label>
+        <div class="input-group w-325px">
             @php
                 $flt_num = '';
                 if (!empty($flight_number->flight_number)) {
@@ -38,8 +38,8 @@
     </div>
 
     <div class="col-sm-12 d-flex mt-4">
-        <label class="w-175px" for="e_direction">Direction</label>
-        <div class="input-group">
+        <label class="w-125px" for="e_direction">Direction</label>
+        <div class="input-group w-325px">
             <select name="direction" id="e_direction" class="input rounded" required>
                 <option value="">Select Direction</option>
                 <option {{ $flight_number->bound == 'In Bound' ? 'selected' : '' }} value="In Bound">In-Bound</option>
@@ -52,8 +52,8 @@
     @if ($flight_number->bound == 'In Bound')
         <!-- Departure Airport Dropdown -->
         <div class="col-sm-12 d-flex mt-4">
-            <label class="w-175px" for="e_departure_airport">Departure Airport</label>
-            <div class="input-group">
+            <label class="w-125px" for="e_departure_airport">Departure Airport</label>
+            <div class="input-group w-325px">
                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true"
                     data-placeholder="Select" id="e_departure_airport" name="departure_airport" required>
                     <option value="">Select</option>
@@ -73,8 +73,8 @@
 
         <!-- Arrival Airport Dropdown -->
         <div class="col-sm-12 d-flex mt-4">
-            <label class="w-175px" for="e_arrival_airport">Arrival Airport</label>
-            <div class="input-group">
+            <label class="w-125px" for="e_arrival_airport">Arrival Airport</label>
+            <div class="input-group w-325px">
                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true"
                     data-placeholder="Select" id="e_arrival_airport" name="arrival_airport" required>
                     <option value="">Select</option>
@@ -94,8 +94,8 @@
     @else
         <!-- Departure Airport Dropdown -->
         <div class="col-sm-12 d-flex mt-4">
-            <label class="w-175px" for="e_departure_airport">Departure Airport</label>
-            <div class="input-group">
+            <label class="w-125px" for="e_departure_airport">Departure Airport</label>
+            <div class="input-group w-325px">
                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true"
                     data-placeholder="Select" id="e_departure_airport" name="departure_airport" required>
                     <option value="">Select</option>
@@ -115,8 +115,8 @@
 
         <!-- Arrival Airport Dropdown -->
         <div class="col-sm-12 d-flex mt-4">
-            <label class="w-175px" for="e_arrival_airport">Arrival Airport</label>
-            <div class="input-group">
+            <label class="w-125px" for="e_arrival_airport">Arrival Airport</label>
+            <div class="input-group w-325px">
                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true"
                     data-placeholder="Select" id="e_arrival_airport" name="arrival_airport" required>
                     <option value="">Select</option>
@@ -136,16 +136,16 @@
     @endif
 
     <div class="col-sm-12 d-flex mt-4">
-        <label class="w-175px" for="e_distance">Distance (km)</label>
-        <div class="input-group">
+        <label class="w-125px" for="e_distance">Distance (km)</label>
+        <div class="input-group w-325px">
             <input type="number" name="distance" id="e_distance" value="{{ $flight_number->distance }}"
                 class="input rounded" />
         </div>
     </div>
 
     <div class="col-sm-12 d-flex mt-4">
-        <label class="w-175px" for="e_flight_type_id">Flight Type</label>
-        <div class="input-group ">
+        <label class="w-125px" for="e_flight_type_id">Flight Type</label>
+        <div class="input-group w-325px">
             <select class=" fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true"
                 data-placeholder="Select" id="e_flight_type_id" name="flight_type_id">
                 <option value="">Select</option>
