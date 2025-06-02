@@ -7,7 +7,8 @@
         #tabreports .select2-container--bootstrap5 .select2-selection__clear {
             right: 1rem !important;
         }
-               div.dataTables_wrapper div.dataTables_length {
+
+        div.dataTables_wrapper div.dataTables_length {
             padding-right: 1.25rem !important
         }
     </style>
@@ -92,15 +93,6 @@
     @endcan
 
     <div class="row mt-3">
-        <div class="col-sm-5 d-flex align-items-center ps-9">
-            <input class="border border-1 ms-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
-                type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
-            <label class="fs-5" for="selectAllFNCheckbox">Select All</label>
-            @can('Flight Numbers Delete')
-                <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px" id="deleteAllCheckedFN">Delete
-                    selected flight numbers</button>
-            @endcan
-        </div>
         <div class="col-lg-7 col-sm-6 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns me-5">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
@@ -131,6 +123,31 @@
         </div>
     </div>
 
+    <div class="delete-data fw-medium fs-5 dc-desk row align-items-center">
+        <div class="col-sm-5 d-flex align-items-center ps-9">
+            <input class="border border-1 ms-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
+                type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
+            <label class="fs-5" for="selectAllFNCheckbox">Select All</label>
+            @can('Flight Numbers Delete')
+                <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px" id="deleteAllCheckedFN">Delete
+                    selected flight numbers</button>
+            @endcan
+
+        </div>
+        <div class="col-lg-5 col-sm-6">
+            <div class="d-flex justify-content-end">
+                <label class="w-150px">Flight Type</label>
+                <select name="flight_type" id="FlightTypeApply" class="w-150px input rounded h-30px ms-lg-2">
+                    <option value="" selected>Select</option>
+                    @foreach ($flighttypes as $flighttype)
+                        <option value="{{ $flighttype->id }}">{{ $flighttype->code }}</option>
+                    @endforeach
+                </select>
+                <button type="button" class="ms-lg-2 btn btn-primary btn-sm apply-selected-btn"
+                    id="FlightTypeApplyBtn">Apply</button>
+            </div>
+        </div>
+    </div>
     <div>
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="flightNumberTable">
             <thead class="text-center">
@@ -162,8 +179,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Flight Number
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -283,8 +301,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">Edit
                         Flight Number
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -439,8 +458,10 @@
                     }
                 });
 
+                var flightNumberTable = null;
+
                 function DatatableIntialize() {
-                    var flightNumberTable = $('#flightNumberTable').DataTable({
+                    flightNumberTable = $('#flightNumberTable').DataTable({
                         processing: true,
                         searching: true,
                         enableExport: true,
@@ -820,6 +841,50 @@
                         });
                     }
                 });
+
+                // Apply Select Flight Type To Selected Flight Number Work Here
+                $('#FlightTypeApplyBtn').on('click', function() {
+                    var selectedIds = [];
+                    var FlightTypeId = $('#FlightTypeApply').val();
+
+                    $('input[class^="select-fn-checkbox"]:checked').each(function() {
+                        selectedIds.push($(this).val());
+                    });
+
+                    if (selectedIds.length === 0) {
+                        alert('Please select at least one flight number to delete');
+                        return;
+                    }
+                    if (FlightTypeId == "") {
+                        alert('Please select at least one flight Type');
+                        return;
+                    }
+
+
+                    $.ajax({
+                        url: "{{ route('admin.airline.flight-number.flight_type_update') }}",
+                        type: 'POST',
+                        data: {
+                            ids: selectedIds,
+                            FlightTypeId: FlightTypeId,
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                flightNumberTable.ajax.reload();
+                                $('#selectAllFNCheckbox').prop('checked', false)
+                                $('#FlightTypeApply').val('')
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+                        }
+                    });
+
+                });
                 //Bulk Delete End
 
                 $(document).on("submit", '#addFlightNumberForm', function(e) {
@@ -978,12 +1043,12 @@
                     }
 
 
-                    $('#updateFlightNumberForm [data-control="select2"]').select2({
-                        dropdownParent: "#editFlightNumberModal",
-                        dropdownAutoWidth: true,
-                        templateResult: formatOption, // Customize option appearance
-                        templateSelection: formatSelection // Customize selected item
-                    });
+                    // $('#updateFlightNumberForm [data-control="select2"]').select2({
+                    //     dropdownParent: "#editFlightNumberModal",
+                    //     dropdownAutoWidth: true,
+                    //     templateResult: formatOption, // Customize option appearance
+                    //     templateSelection: formatSelection // Customize selected item
+                    // });
                 });
 
                 $(document).on("change", "#e_departure_airport,#e_arrival_airport", function() {
@@ -1052,7 +1117,7 @@
                                     $("#editFlightNumberModal").modal('hide');
                                     $("#updateFlightNumberForm")[0].reset();
                                     $('#flash-message-container').html(response.flasher);
-                                    FlightNumberTable.ajax.reload();
+                                    flightNumberTable.ajax.reload();
                                 }
                             },
                             error: function(xhr, status, error) {
