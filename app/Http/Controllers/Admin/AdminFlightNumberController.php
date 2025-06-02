@@ -135,7 +135,7 @@ class AdminFlightNumberController extends Controller
         $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->orderBy('iata', 'asc')->get();
         $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
         $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
-        $flighttypes = Flighttype::all();
+        $flighttypes = Flighttype::orderBy('code')->get();
 
         $data   =   [
             'airlines'          =>  $airlines,

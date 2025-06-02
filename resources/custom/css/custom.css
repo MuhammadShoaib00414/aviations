@@ -74,58 +74,79 @@ h3#m_arrv_airport {
 }
 span.label.bg-color-blue {
     font-size: 0.6rem;
+    height: 20px;
+    display: inline-block;
+    line-height: 20px;
     margin: 2px;
     color: white;
     background: #1b70dd;
-    padding: 3px;
+    padding: 0px 6px !important;
     border-radius: 5px;
 }
 span.label.bg-color-green {
     font-size: 0.6rem;
+    height: 20px;
+    display: inline-block;
+    line-height: 20px;
     margin: 2px;
     color: white;
     background: #009100 !important;
-    padding: 3px;
+    padding: 0px 6px !important;
     border-radius: 5px;
 }
 span.label.bg-color-yellow {
     font-size: 0.6rem;
+    height: 20px;
+    display: inline-block;
+    line-height: 20px;
     margin: 2px;
     color: white;
     background: #eda82c;
-    padding: 3px;
+    padding: 0px 6px !important;
     border-radius: 5px;
 }
 span.label.bg-color-pink {
     font-size: 0.6rem;
+    height: 20px;
+    display: inline-block;
+    line-height: 20px;
     margin: 2px;
     color: white;
     background: #eb73e2;
-    padding: 3px;
+    padding: 0px 6px !important;
     border-radius: 5px;
 }
 span.label.bg-color-grayDark {
     font-size: 0.6rem;
+    height: 20px;
+    display: inline-block;
+    line-height: 20px;
     margin: 2px;
     color: white;
     background: #6f6f6f;
-    padding: 3px;
+    padding: 0px 6px !important;
     border-radius: 5px;
 }
 span.label.bg-color-red {
     font-size: 0.6rem;
+    height: 20px;
+    display: inline-block;
+    line-height: 20px;
     margin: 2px;
     color: white;
     background: rgb(196, 2, 2) !important;
-    padding: 3px;
+    padding: 0px 6px !important;
     border-radius: 5px;
 }
 span.label.bg-color-purple {
     font-size: 0.6rem;
+    height: 20px;
+    display: inline-block;
+    line-height: 20px;
     color: white;
     background: #65406a;
-    padding: 3px;
-    border-radius: 5px;
+    padding: 0px 6px !important;
+    border-radius: 5px !important;
     margin: 2px;
 }
 input.form-control[type="checkbox"],
@@ -660,7 +681,7 @@ textarea:valid ~ label {
     display: inline-block;
     border-radius: 3px;
     color: white;
-    line-height: 15px;
+    line-height: 20px;
     position: relative;
     content: "✔";
     text-align: center;

@@ -196,20 +196,20 @@ use App\Http\Controllers\Occ\PaxReportController;
 //         }
 //     });
 
-   
-    Route::get('timezone', function () {
-        $airports = \App\Models\Admin\Airport::all();
-        foreach ($airports as $key => $airport) {
-            if (!empty($airport->tz_database_time_zone)) {
-                $carbon = Carbon::now(new DateTimeZone($airport->tz_database_time_zone));
-                $offset = $carbon->format('P');
-                if (!empty($offset)) {
-                    $offset = convertTimeZoneOffsetToFloat($offset);
-                    $airport->update(['timezone' => $offset]);
-                }
+
+Route::get('timezone', function () {
+    $airports = \App\Models\Admin\Airport::all();
+    foreach ($airports as $key => $airport) {
+        if (!empty($airport->tz_database_time_zone)) {
+            $carbon = Carbon::now(new DateTimeZone($airport->tz_database_time_zone));
+            $offset = $carbon->format('P');
+            if (!empty($offset)) {
+                $offset = convertTimeZoneOffsetToFloat($offset);
+                $airport->update(['timezone' => $offset]);
             }
         }
-    });
+    }
+});
 
 Route::get('/flight-aw/{id}', [ApiTestingController::class, 'flightAware'])->name('updateFlightAware');
 Route::get('/flight-ra/{id}', [ApiTestingController::class, 'flightRadar'])->name('updateFlightRadar');
@@ -1237,6 +1237,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/admin/airline/flight-number/update', [FlightNumberController::class, 'update'])->name('airline-flight-number.update')->middleware('can:Flight Numbers Edit');
             Route::delete('/admin/airline/flight-number/delete/{id}', [FlightNumberController::class, 'delete'])->name('airline.flight-number.delete')->middleware('can:Flight Numbers Delete');
             Route::delete('/admin/airline/flight-number/delete', [FlightNumberController::class, 'delete_selected'])->name('airline.flight-number.delete_selected')->middleware('can:Flight Numbers Delete');
+            Route::post('/admin/airline/flight-number/FlightTypeUpdate', [FlightNumberController::class, 'flight_type_update'])->name('airline.flight-number.flight_type_update')->middleware('can:Flight Numbers Delete');
 
 
             //Admin Flight Numbers Begin

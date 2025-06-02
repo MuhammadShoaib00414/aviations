@@ -106,12 +106,12 @@ class LibraryController extends Controller
                     $editUrl = route('admin.editLibrary', $row->id);
 
                     $action = '';
-                    //                    if (auth()->user()->can('Library List Edit')) {
-                    $action = '<button class="editBtn w-45px rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
-                    //                    }
-                    //                    if (auth()->user()->can('Library List Delete')) {
-                    $action .= '<button class="deleteBtn w-45px rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
-                    //                    }
+                    if (auth()->user()->can('Library List Edit')) {
+                        $action = '<button class="editBtn w-45px rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
+                    }
+                    if (auth()->user()->can('Library List Delete')) {
+                        $action .= '<button class="deleteBtn w-45px rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                    }
                     return $action;
                 })
                 ->rawColumns(['actions', 'name'])
