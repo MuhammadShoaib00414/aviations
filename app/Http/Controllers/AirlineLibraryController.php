@@ -25,7 +25,7 @@ use App\Models\HRM\Employee as HRMEmployee;
 use App\Models\Module;
 use Carbon\Carbon;
 
-class AirlineLibraryController extends Controller
+class airlineLibraryIndex extends Controller
 {
     protected $firebaseService;
     public function __construct(FirebaseService $firebaseService)
@@ -198,6 +198,11 @@ class AirlineLibraryController extends Controller
             'details' => $validatedData['details'] ?? null,
         ];
 
+        
+        // Old Folder Id Save Here
+
+        $OldFolderID = $validatedData['folder_id'];
+
         // Handle folder creation or selection
         $folderId = $validatedData['folder_id'];
         if (!is_null($validatedData['new_folder'])) {
@@ -213,6 +218,8 @@ class AirlineLibraryController extends Controller
         // Create or update the library record
         if ($request->filled('id')) {
             $library = Library::findOrFail($request->input('id'));
+
+            // Save User Activity Here
 
             $oldLocation = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->ToArray();
             $oldairports = Airport::whereIn('id', $oldLocation)->pluck('iata_code')->toArray();
@@ -252,7 +259,7 @@ class AirlineLibraryController extends Controller
             ];
 
             $newairport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
-            $newlibraryClosure = LibraryClosure::find($folderId);
+            $newlibraryClosure = LibraryClosure::find($OldFolderID);
             $newdepartment = !empty($request->department_id) ? Department::find($request->department_id) : null;
             $newposition = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
             $newReademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
@@ -326,7 +333,7 @@ class AirlineLibraryController extends Controller
             // Save User Activity Here
 
             $airport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
-            $libraryClosure = LibraryClosure::find($folderId);
+            $libraryClosure = LibraryClosure::find($OldFolderID);
             $department = !empty($request->department_id) ? Department::find($request->department_id) : null;
             $position = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
             $Reademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
@@ -727,6 +734,7 @@ class AirlineLibraryController extends Controller
     {
 
         $library = Library::findOrFail($id);
+
         // Save User Activity Here
         $module = Module::where('name', 'Airline Detail Library')->first();
 
