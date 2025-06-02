@@ -264,6 +264,73 @@
                 ]
             }
         },
+        "/api/v1/flight-comm/mark-favourite": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "Mark Flight Favourite",
+                "description": "Mark Flight Favourite",
+                "operationId": "markFlightFavourite",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "flight_id"
+                                ],
+                                "properties": {
+                                    "flight_id": {
+                                        "type": "number",
+                                        "format": "int",
+                                        "example": "58213"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Flight mark Favourite Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Flight mark Favourite Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/flight-comm/get-chat": {
             "post": {
                 "tags": [
@@ -331,23 +398,21 @@
                 ]
             }
         },
-        "/api/v1/flight-comm/attachment-send": {
+        "/api/v1/flight-comm/send-message": {
             "post": {
                 "tags": [
                     "Flight Comm"
                 ],
-                "summary": "Upload an attachment with type and message",
-                "description": "Upload an attachment with type and message",
-                "operationId": "sendAttachment",
+                "summary": "Send Message in Chat",
+                "description": "Send Message in Chat",
+                "operationId": "sendMessage",
                 "requestBody": {
                     "required": true,
                     "content": {
                         "multipart/form-data": {
                             "schema": {
                                 "required": [
-                                    "flight_id",
-                                    "type",
-                                    "file"
+                                    "flight_id"
                                 ],
                                 "properties": {
                                     "flight_id": {
@@ -356,7 +421,7 @@
                                         "example": "2380"
                                     },
                                     "type": {
-                                        "description": "Attachment type (e.g. Cargo, Docs, Ramp)",
+                                        "description": "Attachment type (select from dropdown or leave empty)",
                                         "type": "string",
                                         "enum": [
                                             "Cargo",
@@ -369,7 +434,9 @@
                                             "Lir",
                                             "Mics",
                                             "Ramp"
-                                        ]
+                                        ],
+                                        "example": null,
+                                        "nullable": true
                                     },
                                     "file": {
                                         "description": "File to upload",
@@ -377,7 +444,7 @@
                                         "format": "binary"
                                     },
                                     "message": {
-                                        "description": "Optional message attached with the file",
+                                        "description": "Send Message ",
                                         "type": "string"
                                     }
                                 },
@@ -2156,35 +2223,30 @@
                                     "airport_id": {
                                         "description": "Airport ID where the flight operates",
                                         "type": "integer",
-                                        "example": 1
+                                        "example": 337
                                     },
                                     "date": {
                                         "description": "Flight operation date",
                                         "type": "string",
                                         "format": "date",
-                                        "example": "2024-12-01"
+                                        "example": "2025-05-25"
                                     },
                                     "airline_id": {
                                         "description": "Airline ID",
                                         "type": "integer",
-                                        "example": 5
+                                        "example": 49
                                     },
                                     "flight_scheduled_arrival_time": {
                                         "description": "Flight scheduled arrival time",
                                         "type": "string",
                                         "format": "date-time",
-                                        "example": "2024-12-01 14:30:00"
+                                        "example": "04:40"
                                     },
                                     "flight_scheduled_departure_time": {
                                         "description": "Flight scheduled departure time",
                                         "type": "string",
                                         "format": "date-time",
-                                        "example": "2024-12-01 16:45:00"
-                                    },
-                                    "sendChat": {
-                                        "description": "Whether to send chat notification",
-                                        "type": "boolean",
-                                        "example": true
+                                        "example": "16:45"
                                     },
                                     "services": {
                                         "description": "Array of employee service assignments",
@@ -2199,7 +2261,7 @@
                                                 "service_id": {
                                                     "description": "Service ID",
                                                     "type": "integer",
-                                                    "example": 10
+                                                    "example": 433
                                                 },
                                                 "departure_service": {
                                                     "description": "Departure service flag (0 or 1)",
@@ -2219,32 +2281,32 @@
                                                 "employee_id": {
                                                     "description": "Employee ID to assign",
                                                     "type": "integer",
-                                                    "example": 25
+                                                    "example": 57
                                                 },
                                                 "department_id": {
                                                     "description": "Department ID of the employee",
                                                     "type": "integer",
-                                                    "example": 3
+                                                    "example": 1
                                                 }
                                             },
                                             "type": "object"
                                         },
                                         "example": [
                                             {
-                                                "service_id": 10,
+                                                "service_id": 434,
                                                 "departure_service": 1,
                                                 "arrival_service": 0,
                                                 "turnaround_service": 0,
-                                                "employee_id": 25,
-                                                "department_id": 3
+                                                "employee_id": 391,
+                                                "department_id": 1
                                             },
                                             {
-                                                "service_id": 12,
+                                                "service_id": 435,
                                                 "departure_service": 0,
                                                 "arrival_service": 1,
                                                 "turnaround_service": 0,
-                                                "employee_id": 30,
-                                                "department_id": 4
+                                                "employee_id": 413,
+                                                "department_id": 1
                                             }
                                         ]
                                     },
@@ -2257,57 +2319,57 @@
                                                     "description": "SLA start time",
                                                     "type": "string",
                                                     "format": "date-time",
-                                                    "example": "2024-12-01 13:30:00"
+                                                    "example": "2025-05-25 02:10"
                                                 },
                                                 "startTimeAct": {
                                                     "description": "Actual start time",
                                                     "type": "string",
                                                     "format": "date-time",
-                                                    "example": "2024-12-01 13:35:00"
+                                                    "example": ""
                                                 },
                                                 "startTimePln": {
                                                     "description": "Planned start time",
                                                     "type": "string",
                                                     "format": "date-time",
-                                                    "example": "2024-12-01 13:30:00"
+                                                    "example": "2025-05-25 02:10"
                                                 },
                                                 "releaseTimeSla": {
                                                     "description": "SLA release time",
                                                     "type": "string",
                                                     "format": "date-time",
-                                                    "example": "2024-12-01 15:00:00"
+                                                    "example": "2025-05-25 03:40"
                                                 },
                                                 "releaseTimePln": {
                                                     "description": "Planned release time",
                                                     "type": "string",
                                                     "format": "date-time",
-                                                    "example": "2024-12-01 15:00:00"
+                                                    "example": "2025-05-25 03:40"
                                                 },
                                                 "releaseTimeAct": {
                                                     "description": "Actual release time",
                                                     "type": "string",
                                                     "format": "date-time",
-                                                    "example": "2024-12-01 15:05:00"
+                                                    "example": ""
                                                 }
                                             },
                                             "type": "object"
                                         },
                                         "example": [
                                             {
-                                                "startTimeSla": "2024-12-01 13:30:00",
-                                                "startTimeAct": "2024-12-01 13:35:00",
-                                                "startTimePln": "2024-12-01 13:30:00",
-                                                "releaseTimeSla": "2024-12-01 15:00:00",
-                                                "releaseTimePln": "2024-12-01 15:00:00",
-                                                "releaseTimeAct": "2024-12-01 15:05:00"
+                                                "startTimeSla": "2025-05-25 02:10",
+                                                "startTimeAct": "2025-05-25 02:15",
+                                                "startTimePln": "2025-05-25 03:40",
+                                                "releaseTimeSla": "2025-05-25 03:40",
+                                                "releaseTimePln": "2025-05-25 03:40",
+                                                "releaseTimeAct": "2025-05-25 03:40"
                                             },
                                             {
-                                                "startTimeSla": "2024-12-01 14:45:00",
-                                                "startTimeAct": "2024-12-01 14:50:00",
-                                                "startTimePln": "2024-12-01 14:45:00",
-                                                "releaseTimeSla": "2024-12-01 16:15:00",
-                                                "releaseTimePln": "2024-12-01 16:15:00",
-                                                "releaseTimeAct": "2024-12-01 16:20:00"
+                                                "startTimeSla": "2025-05-25 02:10",
+                                                "startTimeAct": "2025-05-25 02:15",
+                                                "startTimePln": "2025-05-25 02:10",
+                                                "releaseTimeSla": "2025-05-25 03:40",
+                                                "releaseTimePln": "2025-05-25 03:40",
+                                                "releaseTimeAct": "2025-05-25 03:40"
                                             }
                                         ]
                                     }

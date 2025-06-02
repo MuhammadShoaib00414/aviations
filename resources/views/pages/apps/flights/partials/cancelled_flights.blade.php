@@ -57,10 +57,10 @@
                 <th nowrap="nowrap" class="px-5" rowspan="2">A/C Type</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Aircraft</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">SVC Type</th>
-                <th nowrap="nowrap" class="px-5 text-center" colspan="5">
+                <th nowrap="nowrap" class="px-5 text-center" colspan="4">
                     Departure Time
                 </th>
-                <th nowrap="nowrap" class="px-5 text-center" colspan="5">
+                <th nowrap="nowrap" class="px-5 text-center" colspan="4">
                     Arrival Time
                 </th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Messages</th>
@@ -84,8 +84,8 @@
                 </th>
                 <th nowrap="nowrap" class="px-13">ABN
                 </th>
-                <th nowrap="nowrap" class="px-13">OTP
-                </th>
+                {{-- <th nowrap="nowrap" class="px-13">OTP
+                </th> --}}
                 <th nowrap="nowrap" class="px-13">STA
                 </th>
                 <!-- <th nowrap="nowrap" class="px-13">PTA</th> -->
@@ -95,8 +95,8 @@
                 </th>
                 <th nowrap="nowrap" class="px-13">ATA
                 </th>
-                <th nowrap="nowrap" class="px-13">OTP
-                </th>
+                {{-- <th nowrap="nowrap" class="px-13">OTP
+                </th> --}}
                 <th nowrap="nowrap" class="px-13">User
                 </th>
                 <th nowrap="nowrap" class="px-13">Date
@@ -268,10 +268,10 @@
                         data: 'abn',
                         class: 'text-nowrap'
                     },
-                    {
-                        data: 'dep_otp',
-                        class: 'text-nowrap'
-                    },
+                    // {
+                    //     data: 'dep_otp',
+                    //     class: 'text-nowrap'
+                    // },
                     {
                         data: 'sta',
                         class: 'text-nowrap'
@@ -289,10 +289,10 @@
                         data: 'ata',
                         class: 'text-nowrap'
                     },
-                    {
-                        data: 'arr_otp',
-                        class: 'text-nowrap'
-                    },
+                    // {
+                    //     data: 'arr_otp',
+                    //     class: 'text-nowrap'
+                    // },
                     {
                         data: 'messages',
                         class: 'text-start text-nowrap'

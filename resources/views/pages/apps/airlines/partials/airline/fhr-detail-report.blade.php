@@ -219,8 +219,29 @@
                                                         $inbound_pairing_flight->flight_id,
                                                     )->get();
                                                     $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
-                                                    $totalDelayFormatted =
-                                                        $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
+                                                    // $totalDelayFormatted =
+                                                    //     $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
+
+                                                    $sta = $flight_inbound->sta
+                                                        ? \Carbon\Carbon::parse($flight_inbound->sta)
+                                                        : null;
+                                                    $ata = $flight_inbound->ata
+                                                        ? \Carbon\Carbon::parse($flight_inbound->ata)
+                                                        : null;
+
+                                                    $totalDelayFormatted = '';
+
+                                                    if ($sta && $ata) {
+                                                        $differenceInMinutes = $ata->diffInMinutes($sta, false); // false gives signed diff
+
+                                                        $hours = floor(abs($differenceInMinutes) / 60);
+                                                        $minutes = abs($differenceInMinutes) % 60;
+
+                                                        $sign = $differenceInMinutes > 0 ? '-' : '';
+
+                                                        $totalDelayFormatted =
+                                                            $sign . sprintf('%02d:%02d', $hours, $minutes);
+                                                    }
                                                 @endphp
                                                 <table>
 
@@ -301,10 +322,15 @@
 
                                                         </td>
                                                     </tr>
+                                                    @php
+                                                        $isDelayed =
+                                                            !empty($totalDelayFormatted) &&
+                                                            str_starts_with($totalDelayFormatted, '-') === false;
+                                                    @endphp
                                                     <tr>
                                                         @if (!empty($totalDelayFormatted))
                                                             <td class="fs-xxl-7 fs-lg-8 w-100px"> Arrival Delay</td>
-                                                            <td class="fs-xxl-7 fs-lg-8">{{ $totalDelayFormatted }}
+                                                            <td class="fs-xxl-7 fs-lg-8 {{ $isDelayed ? 'text-danger' : '' }}">{{ $totalDelayFormatted }}
                                                             </td>
                                                         @endif
                                                     </tr>
@@ -2251,7 +2277,7 @@
         const formData = new FormData();
         formData.append('graphImage', blob, 'graph.png');
         formData.append('_token', document.querySelector('meta[name="csrf-token"]').getAttribute(
-        'content')); // Add CSRF token
+            'content')); // Add CSRF token
 
         // Submit the form via AJAX
         fetch("{{ route('admin.fhrdetailexport.flights', $flight->id) }}", {

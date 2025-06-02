@@ -419,7 +419,6 @@ class FlightCommController extends Controller
      * )
      */
 
-
     public function flightDetails(Request $request)
     {
         $request->validate([
@@ -917,8 +916,94 @@ class FlightCommController extends Controller
 
     }
 
-    // Get Chat
+   // End Get Flight Details
 
+   // Mark Flight Favourite
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/mark-favourite",
+     *     operationId="markFlightFavourite",
+     *     tags={"Flight Comm"},
+     *     summary="Mark Flight Favourite",
+     *     description="Mark Flight Favourite",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"flight_id"},
+     *                 @OA\Property(
+     *                     property="flight_id",
+     *                     type="number",
+     *                     format="int",
+     *                     example="58213"
+     *                 ),
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Flight mark Favourite Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Flight mark Favourite Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function markFavourite(Request $request){
+
+        $validator = Validator::make($request->all(), [
+            'flight_id' => 'required|integer',
+        ]);
+
+        if ($validator->fails()) {
+            $errors = $validator->errors()->toArray();
+            foreach ($errors as $error) {
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+        $userId = auth()->id();
+        $flightId = $request->flight_id;
+
+
+        $favorite = FavoriteFlight::where('user_id', $userId)
+            ->where('flight_id', $flightId)
+            ->first();
+
+        if ($favorite) {
+            $favorite->delete();
+            return RESTAPIHelper::response('Favorite removed successfully.', true, 'Favorite removed');
+        } else {
+            FavoriteFlight::updateOrCreate(
+                ['user_id' => $userId, 'flight_id' => $flightId],
+                []
+            );
+            return RESTAPIHelper::response('Favorite added successfully.', true, 'Favorite added');
+        }
+
+
+    }
+
+   // End Mark Flight Favourite
+
+
+
+    // Get Chat
     /**
      * @OA\Post(
      *     path="/api/v1/flight-comm/get-chat",
@@ -1007,15 +1092,15 @@ class FlightCommController extends Controller
     }
 
 
-    // Send Attachment
+    // Send Message
 
     /**
      * @OA\Post(
-     *     path="/api/v1/flight-comm/attachment-send",
-     *     operationId="sendAttachment",
+     *     path="/api/v1/flight-comm/send-message",
+     *     operationId="sendMessage",
      *     tags={"Flight Comm"},
-     *     summary="Upload an attachment with type and message",
-     *     description="Upload an attachment with type and message",
+     *     summary="Send Message in Chat",
+     *     description="Send Message in Chat",
      *     security={{ "bearerAuth": {} }},
      *
      *     @OA\RequestBody(
@@ -1023,19 +1108,21 @@ class FlightCommController extends Controller
      *         @OA\MediaType(
      *             mediaType="multipart/form-data",
      *             @OA\Schema(
-     *                 required={"flight_id","type", "file"},
+     *                 required={"flight_id"},
      *                 @OA\Property(
      *                      property="flight_id",
      *                      type="number",
      *                      format="int",
      *                      example="2380"
      *                  ),
-     *                 @OA\Property(
-     *                     property="type",
-     *                     type="string",
-     *                     description="Attachment type (e.g. Cargo, Docs, Ramp)",
-     *                     enum={"Cargo","Ckin","Docs","Fpln","Fuel","Gate","Lds","Lir","Mics","Ramp"}
-     *                 ),
+     *                  @OA\Property(
+     *                    property="type",
+     *                    type="string",
+     *                    nullable=true,
+     *                    description="Attachment type (select from dropdown or leave empty)",
+     *                    enum={"Cargo","Ckin","Docs","Fpln","Fuel","Gate","Lds","Lir","Mics","Ramp"},
+     *                    example=null
+     *                   ),
      *                 @OA\Property(
      *                     property="file",
      *                     type="string",
@@ -1045,7 +1132,7 @@ class FlightCommController extends Controller
      *                 @OA\Property(
      *                     property="message",
      *                     type="string",
-     *                     description="Optional message attached with the file"
+     *                     description="Send Message "
      *                 )
      *             )
      *         )
@@ -1071,13 +1158,87 @@ class FlightCommController extends Controller
      * )
      */
 
-    public function attachmentSend(Request $request)
+//    public function sendMessage(Request $request, FlightChatNotifier $notifier)
+//    {
+//        $validator = Validator::make($request->all(), [
+//            'flight_id' => 'required|integer',
+//        ]);
+//
+//        if ($validator->fails()) {
+//            $errors = $validator->errors()->toArray();
+//            foreach ($errors as $error) {
+//                return RESTAPIHelper::response($error[0], false, 'validation_error');
+//            }
+//        }
+//
+//
+//        if ($request->hasFile('file')) {
+//            $file = $request->file('file');
+//            $file_name = time() . '_' . $file->getClientOriginalName();
+//
+//            $destinationPath = 'storage/attachment/';
+//            $file->move($destinationPath, $file_name);
+//
+//            $chat = new Chat;
+//            $chat->flight_id = $request->flight_id;
+//            $chat->sender_id = Auth::user()->id;
+//            $chat->attachment = $destinationPath . $file_name;
+//            $chat->file_name = $file->getClientOriginalName();
+//            $chat->type = $request->type;
+//            $chat->message = $request->message;
+//            $chat->save();
+//
+//            $data = [
+//                'sender_id' => Auth::user()->name,
+//                'attachment' => $destinationPath . $file_name,
+//                'file_name' => $file->getClientOriginalName(),
+//                'type' => $request->type,
+//                'message' => $request->message,
+//            ];
+//
+//            return RESTAPIHelper::response($data, true, 'Attachment Send Successfully!');
+//        }else{
+//
+//            $chat_message = trim($request->message) ?? "";
+//            if (!empty($chat_message)) {
+//                $chat = new Chat;
+//                $chat->message = $request->chat_message;
+//                $chat->flight_id = $request->flight_id;
+//                $chat->sender_id = Auth::user()->id;
+//                $chat->save();
+//                if (!empty($chat)) {
+//                    $users = User::select('id')->get();
+//                    foreach ($users as $key => $user) {
+//                        // $is_seen    =   0;
+//                        if (Auth::user()->id != $user->id) {
+//                            ChatRecipient::create([
+//                                'chat_id' => $chat->id,
+//                                'recipient_id' => $user->id,
+//                            ]);
+//                        }
+//                    }
+//                }
+//            }
+//            $notifier->notify($chat);
+//
+//            $data = [
+//                'sender_id' => Auth::user()->name,
+//                'message' => $request->message,
+//            ];
+//            return RESTAPIHelper::response($data, true, 'Message sent successfully!');
+//
+//        }
+//
+//
+//
+//
+//
+//    }
+
+    public function sendMessage(Request $request, FlightChatNotifier $notifier)
     {
         $validator = Validator::make($request->all(), [
             'flight_id' => 'required|integer',
-            'type' => 'required|in:Cargo,Ckin,Docs,Fpln,Fuel,Gate,Lds,Lir,Mics,Ramp',
-            'file' => 'required|file|max:5120', // 5MB limit
-            'message' => 'nullable|string|max:1000',
         ]);
 
         if ($validator->fails()) {
@@ -1087,36 +1248,52 @@ class FlightCommController extends Controller
             }
         }
 
+        $chat = new Chat;
+        $chat->flight_id = $request->flight_id;
+        $chat->sender_id = Auth::id();
 
         if ($request->hasFile('file')) {
             $file = $request->file('file');
             $file_name = time() . '_' . $file->getClientOriginalName();
-
             $destinationPath = 'storage/attachment/';
             $file->move($destinationPath, $file_name);
 
-            $chat = new Chat;
-            $chat->flight_id = $request->flight_id;
-            $chat->sender_id = Auth::user()->id;
             $chat->attachment = $destinationPath . $file_name;
             $chat->file_name = $file->getClientOriginalName();
-            $chat->type = $request->type;
-            $chat->message = $request->message;
-            $chat->save();
         }
 
-        $data = [
-            'flight_id' => $request->flight_id,
-            'sender_id' => Auth::user()->id,
-            'attachment' => $destinationPath . $file_name,
-            'file_name' => $file->getClientOriginalName(),
-            'type' => $request->type,
-            'message' => $request->message,
+        if (!empty($request->message)) {
+            $chat->message = trim($request->message);
+        }
+
+        if (!empty($request->type)) {
+            $chat->type = $request->type;
+        }
+
+        $chat->save();
+
+        // Notify all other users
+        $users = User::select('id')->where('id', '!=', Auth::id())->get();
+        foreach ($users as $user) {
+            ChatRecipient::create([
+                'chat_id' => $chat->id,
+                'recipient_id' => $user->id,
+            ]);
+        }
+
+        $notifier->notify($chat);
+
+        $responseData = [
+            'sender_name'  => Auth::user()->name,
+            'message'    => $chat->message,
+            'attachment' => $chat->attachment ?? null,
+            'file_name'  => $chat->file_name ?? null,
+            'type'       => $chat->type ?? null,
         ];
 
-        return RESTAPIHelper::response($data, true, 'Flight Details Get Successfully!');
-
+        return RESTAPIHelper::response($responseData, true, 'Message sent successfully!');
     }
+
 
     // End Attachment
 
@@ -2574,7 +2751,6 @@ class FlightCommController extends Controller
         return RESTAPIHelper::response($data, true, 'Staff data fetched successfully!');
     }
 
-
     // Send Staff Data in Chat
 
     /**
@@ -2601,41 +2777,36 @@ class FlightCommController extends Controller
      *                     property="airport_id",
      *                     type="integer",
      *                     description="Airport ID where the flight operates",
-     *                     example=1
+     *                     example=337
      *                 ),
      *                 @OA\Property(
      *                     property="date",
      *                     type="string",
      *                     format="date",
      *                     description="Flight operation date",
-     *                     example="2024-12-01"
+     *                     example="2025-05-25"
      *                 ),
      *                 @OA\Property(
      *                     property="airline_id",
      *                     type="integer",
      *                     description="Airline ID",
-     *                     example=5
+     *                     example=49
      *                 ),
      *                 @OA\Property(
      *                     property="flight_scheduled_arrival_time",
      *                     type="string",
      *                     format="date-time",
      *                     description="Flight scheduled arrival time",
-     *                     example="2024-12-01 14:30:00"
+     *                     example="04:40"
      *                 ),
      *                 @OA\Property(
      *                     property="flight_scheduled_departure_time",
      *                     type="string",
      *                     format="date-time",
      *                     description="Flight scheduled departure time",
-     *                     example="2024-12-01 16:45:00"
+     *                     example="16:45"
      *                 ),
-     *                 @OA\Property(
-     *                     property="sendChat",
-     *                     type="boolean",
-     *                     description="Whether to send chat notification",
-     *                     example=true
-     *                 ),
+
      *                 @OA\Property(
      *                     property="services",
      *                     type="array",
@@ -2647,7 +2818,7 @@ class FlightCommController extends Controller
      *                             property="service_id",
      *                             type="integer",
      *                             description="Service ID",
-     *                             example=10
+     *                             example=433
      *                         ),
      *                         @OA\Property(
      *                             property="departure_service",
@@ -2671,31 +2842,31 @@ class FlightCommController extends Controller
      *                             property="employee_id",
      *                             type="integer",
      *                             description="Employee ID to assign",
-     *                             example=25
+     *                             example=57
      *                         ),
      *                         @OA\Property(
      *                             property="department_id",
      *                             type="integer",
      *                             description="Department ID of the employee",
-     *                             example=3
+     *                             example=1
      *                         )
      *                     ),
      *                     example={
      *                         {
-     *                             "service_id": 10,
+     *                             "service_id": 434,
      *                             "departure_service": 1,
      *                             "arrival_service": 0,
      *                             "turnaround_service": 0,
-     *                             "employee_id": 25,
-     *                             "department_id": 3
+     *                             "employee_id": 391,
+     *                             "department_id": 1
      *                         },
      *                         {
-     *                             "service_id": 12,
+     *                             "service_id": 435,
      *                             "departure_service": 0,
      *                             "arrival_service": 1,
      *                             "turnaround_service": 0,
-     *                             "employee_id": 30,
-     *                             "department_id": 4
+     *                             "employee_id": 413,
+     *                             "department_id": 1
      *                         }
      *                     }
      *                 ),
@@ -2710,60 +2881,60 @@ class FlightCommController extends Controller
      *                             type="string",
      *                             format="date-time",
      *                             description="SLA start time",
-     *                             example="2024-12-01 13:30:00"
+     *                             example="2025-05-25 02:10"
      *                         ),
      *                         @OA\Property(
      *                             property="startTimeAct",
      *                             type="string",
      *                             format="date-time",
      *                             description="Actual start time",
-     *                             example="2024-12-01 13:35:00"
+     *                             example=""
      *                         ),
      *                         @OA\Property(
      *                             property="startTimePln",
      *                             type="string",
      *                             format="date-time",
      *                             description="Planned start time",
-     *                             example="2024-12-01 13:30:00"
+     *                             example="2025-05-25 02:10"
      *                         ),
      *                         @OA\Property(
      *                             property="releaseTimeSla",
      *                             type="string",
      *                             format="date-time",
      *                             description="SLA release time",
-     *                             example="2024-12-01 15:00:00"
+     *                             example="2025-05-25 03:40"
      *                         ),
      *                         @OA\Property(
      *                             property="releaseTimePln",
      *                             type="string",
      *                             format="date-time",
      *                             description="Planned release time",
-     *                             example="2024-12-01 15:00:00"
+     *                             example="2025-05-25 03:40"
      *                         ),
      *                         @OA\Property(
      *                             property="releaseTimeAct",
      *                             type="string",
      *                             format="date-time",
      *                             description="Actual release time",
-     *                             example="2024-12-01 15:05:00"
+     *                             example=""
      *                         )
      *                     ),
      *                     example={
      *                         {
-     *                             "startTimeSla": "2024-12-01 13:30:00",
-     *                             "startTimeAct": "2024-12-01 13:35:00",
-     *                             "startTimePln": "2024-12-01 13:30:00",
-     *                             "releaseTimeSla": "2024-12-01 15:00:00",
-     *                             "releaseTimePln": "2024-12-01 15:00:00",
-     *                             "releaseTimeAct": "2024-12-01 15:05:00"
+     *                             "startTimeSla": "2025-05-25 02:10",
+     *                             "startTimeAct": "2025-05-25 02:15",
+     *                             "startTimePln": "2025-05-25 03:40",
+     *                             "releaseTimeSla": "2025-05-25 03:40",
+     *                             "releaseTimePln": "2025-05-25 03:40",
+     *                             "releaseTimeAct": "2025-05-25 03:40"
      *                         },
      *                         {
-     *                             "startTimeSla": "2024-12-01 14:45:00",
-     *                             "startTimeAct": "2024-12-01 14:50:00",
-     *                             "startTimePln": "2024-12-01 14:45:00",
-     *                             "releaseTimeSla": "2024-12-01 16:15:00",
-     *                             "releaseTimePln": "2024-12-01 16:15:00",
-     *                             "releaseTimeAct": "2024-12-01 16:20:00"
+     *                             "startTimeSla": "2025-05-25 02:10",
+     *                             "startTimeAct": "2025-05-25 02:15",
+     *                             "startTimePln": "2025-05-25 02:10",
+     *                             "releaseTimeSla": "2025-05-25 03:40",
+     *                             "releaseTimePln": "2025-05-25 03:40",
+     *                             "releaseTimeAct": "2025-05-25 03:40"
      *                         }
      *                     }
      *                 )
@@ -2786,9 +2957,24 @@ class FlightCommController extends Controller
      */
 
      public function sendStaffData(Request $request){
-        return $request->all();
+//        return $request->all();
 
-         $date = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
+         $validator = Validator::make($request->all(), [
+             'flight_id' => 'required|integer',
+             'airport_id' => 'required|integer',
+             'date' => 'required|date',
+             'airline_id' => 'required|integer',
+         ]);
+
+         if ($validator->fails()) {
+             $errors = $validator->errors()->toArray();
+             foreach ($errors as $error) {
+                 return RESTAPIHelper::response($error[0], false, 'validation_error');
+             }
+         }
+
+         $date = $request->date;
+
          $airport_id = $request->airport_id;
          $airline_id = $request->airline_id;
          $flight_id = $request->flight_id;
@@ -2900,10 +3086,9 @@ class FlightCommController extends Controller
              }
          }
 
-         if (isset($request->sendChat) && $request->sendChat == 1) {
-             $chat  = $this->sendChat($request);
-             //                dd($chat);
-         }
+
+         $chat  = $this->sendChat($request);
+
 
          return RESTAPIHelper::response('Staff data sent successfully!', true, 'staff_data_sent');
      }
@@ -3450,6 +3635,8 @@ class FlightCommController extends Controller
     {
         if (!empty($request->services)) {
             $group = '';
+            $staff_data = [];
+
             $group .= '<table class="table chat-table">
             <thead>
                 <tr>
@@ -3466,10 +3653,12 @@ class FlightCommController extends Controller
                 $serviceName = $service ? $service->abbr : 'Unknown';
 
                 $isFirstRow = true;
+                $employees = [];
 
                 foreach ($serviceGroup as $entry) {
                     $employee = Employee::find($entry['employee_id']);
                     $employeeName = $employee ? $employee->first_name . ' ' . $employee->last_name : 'Unknown';
+                    $employees[] = $employeeName;
 
                     $group .= '<tr>';
                     $group .= $isFirstRow ? '<td>' . $serviceName . '</td>' : '<td></td>';
@@ -3478,6 +3667,11 @@ class FlightCommController extends Controller
 
                     $isFirstRow = false;
                 }
+
+                $staff_data[] = [
+                    'Service Name' => $serviceName,
+                    'Employee Name' =>$employees,
+                ];
             }
 
             $group .= '</tbody></table>';
@@ -3489,6 +3683,7 @@ class FlightCommController extends Controller
                 'sender_id' => \Illuminate\Support\Facades\Auth::user()->id,
                 'other' => "<div class='rounded'>{$group}</div>",
                 'message_from' => 'STAFF',
+                'json_chat'  => json_encode($staff_data),
             ];
 
             $chat = Chat::create($data);

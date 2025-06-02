@@ -115,7 +115,7 @@
         <table class="table dataTable no-footer mt-4 tableStandard" id="AnnouncementTable">
             <thead class="h-20px">
                 <tr>
-                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Title</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Announcement</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Critical Announcement</th>
@@ -125,7 +125,7 @@
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Attachment</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
-                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
+                    {{-- <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th> --}}
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Announcement Date</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">End Date</th>
                     <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
@@ -141,10 +141,11 @@
         </table>
     </div>
 
-    <div class="modal fade" id="addNewAnnouncement" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-md" role="document">
-            <div class="modal-content bg-light">
+    <div class="modal fade" id="addNewAnnouncement" tabindex="-1" aria-modal="true" role="dialog"
+        aria-labelledby="toddlersLabel">
+        <div class="modal-dialog modal-dialog-scrollable modal-lg">
+            <div class="modal-content bg-light" style="max-height: 95vh; overflow: hidden;">
+
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold" id="ModelTitle">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
@@ -156,12 +157,13 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <form action="" name="AnnouncementForm" id="AnnouncementForm" method="post"
-                    enctype="multipart/form-data">
-                    @csrf
-                    <input type="hidden" id="AnnouncementId" name="AnnouncementId" value="">
-                    <input type="hidden" id="AnnouncementType" name="AnnouncementType" value="add">
-                    <div class="modal-body py-2">
+                <div class="modal-body py-2" style="overflow-y: auto;">
+                    <form action="" name="AnnouncementForm" id="AnnouncementForm" method="post"
+                        enctype="multipart/form-data">
+                        @csrf
+                        <input type="hidden" id="AnnouncementId" name="AnnouncementId" value="">
+                        <input type="hidden" id="AnnouncementType" name="AnnouncementType" value="add">
+
                         <div class="row">
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-200px">Title</label>
@@ -225,7 +227,7 @@
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-200px">Attachment</label>
                                     <div class="input-group">
-                                        <div id="attachment" class="dropzone dz-clickable" style="width: 100%">
+                                        <div id="attachment" class="dropzone dz-clickable p-2" style="width: 100%">
                                             <div class="dz-message needsclick">
                                                 <br>Drop files here or click to upload.<br><br>
                                             </div>
@@ -310,12 +312,12 @@
                             </div>
 
                         </div>
-                    </div>
-                    <div class="modal-footer pt-0">
-                        <button type="submit" id="BtnSubmit"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
-                            <i class="fa-save fa-solid"></i></button>
-                    </div>
+                </div>
+                <div class="modal-footer pt-0">
+                    <button type="submit" id="BtnSubmit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                        <i class="fa-save fa-solid"></i></button>
+                </div>
                 </form>
 
             </div>
@@ -575,6 +577,11 @@
                         "width": "0px",
                         "height": "0px"
                     });
+                    $('#CardImage').html("");
+                    $('#CardImage').css({
+                        "width": "0px",
+                        "height": "0px"
+                    });
                     $('#tempFileContainer').html("");
                     $('#position_id').removeAttr('data-selected-positions');
                     $('#ModelTitle').html(function(_, html) {
@@ -623,13 +630,16 @@
 
                         const filteredPositions = allPositions.filter(function() {
 
-                            return departmentIds.includes($(this).data('department').toString()) || $(
+                            const isSelectAllOption = $(this).val() === "select-all" || $(this).text().toLowerCase().includes("select-all");
+            
+                            return !isSelectAllOption  && departmentIds.includes($(this).data('department').toString()) || $(
                                 this).val() === "";
                         });
 
-
-                        $('#position_id')
-                            .html(filteredPositions)
+                        var firstOption = $('#position_id option:first');
+                        $('#position_id').empty()
+                            .append(firstOption)
+                            .append(filteredPositions)
                             .val("")
                             .show()
                             .trigger('change');
@@ -670,7 +680,7 @@
                         var html = `<div class="col-4" id="row-image-${response.FileId}">
                      <div class="card">
                      <input type="hidden" name="file_array[]" value="${response.FileId}">
-                     <img src="{{ asset('assets/media/logo/icon') }}/${icon}" class="card-img-top" alt="...">
+                     <img src="{{ asset('storage/uploads/sample/icon') }}/${icon}" class="card-img-top" alt="...">
                      <div class="card-body">
                      <span>${response.FileName}</span>
                      <a href="javascript:void(0)" data-id="${response.FileId}"  class="Deletefile btn btn-danger">Delete</a>
@@ -862,16 +872,17 @@
                         },
                         {
                             data: 'station',
-                            name: 'station'
+                            name: 'station',
+                            class: 'text-nowrap'
                         },
                         {
                             data: 'departments',
                             name: 'departments'
                         },
-                        {
-                            data: 'positions',
-                            name: 'positions'
-                        },
+                        // {
+                        //     data: 'positions',
+                        //     name: 'positions'
+                        // },
                         {
                             data: 'announcement_date',
                             name: 'announcement_date'
@@ -929,20 +940,35 @@
                     $('#title').val(rowData.title);
                     $('#announcement').val(rowData.announcement);
                     $('#ThumbnailImage').html(rowData.thumbnail);
-                    $('#ThumbnailImage').css({
-                        "width": "100px",
-                        "height": "100px"
-                    });
+                    if (rowData.thumbnail) {
+                        $('#ThumbnailImage').css({
+                            "width": "100px",
+                            "height": "100px",
+                            "margin-left":"157px",
+                            "margin-top":"10px"
+                        });
+                    }
+
                     $('#bannerImage').html(rowData.banner)
-                    $('#bannerImage').css({
-                        "width": "100px",
-                        "height": "100px"
-                    });
+                    if (rowData.banner) {
+                        $('#bannerImage').css({
+                            "width": "100px",
+                            "height": "50px",
+                            "margin-left":"157px",
+                            "margin-top":"10px"
+                        });
+                    }
+
                     $('#CardImage').html(rowData.card)
-                    $('#CardImage').css({
-                        "width": "100px",
-                        "height": "100px"
-                    });
+                    if (rowData.card) {
+                        $('#CardImage').css({
+                            "width": "100px",
+                            "height": "100px",
+                            "margin-left":"157px",
+                            "margin-top":"10px"
+                        });
+                    }
+
                     $('#announcement_date').val(rowData.announcement_date_input);
                     $('#end_date').val(rowData.end_date_input);
                     $('#AnnouncementId').val(rowData.id);
@@ -953,7 +979,7 @@
 
                     $('#department_id').val(departmentIds).trigger('change');
                     $('#station_id').val(stationIds).trigger('change');
-                    if (rowData.critical_announcement == "yes") {
+                    if (rowData.critical_announcement_value == "yes") {
                         $('#critical_announcement').prop('checked', true);
                     }
 

@@ -96,6 +96,20 @@ use GuzzleHttp\Exception\RequestException;
 //    }
 //}
 
+if (!function_exists('convertTimeZoneOffsetToFloat')) {
+    function convertTimeZoneOffsetToFloat($offset)
+    {
+        preg_match('/([+-])(\d{2}):(\d{2})/', $offset, $matches);
+        if (!$matches) {
+            return 0;
+        }
+        $sign = $matches[1] === '-' ? -1 : 1;
+        $hours = (int) $matches[2];
+        $minutes = (int) $matches[3];
+        return $sign * ($hours + ($minutes / 60));
+    }
+}
+
 if (!function_exists('getCabinSymbolsByAirline')) {
     function getCabinSymbolsByAirline($airline_id)
     {
@@ -1333,8 +1347,21 @@ if (!function_exists('MVTHandler')) {
         if (($message->message_type == "CPM" && substr($parsedMessage['flight_info'], 0, 2) === "AI") || ($message->message_type == "LDS" && $parsedMessage['msg_for'] == "AI")) {
             $aFlight = explode("/", $parsedMessage['flight_info']);
             $flightInfo = $aFlight[0];
-            $flightDay = (int) str_pad($aFlight[1], 2, "0", STR_PAD_LEFT);
-            $flightDate = $parsedMessage['flight_date'];
+            
+            // $flightDay = (int) str_pad($aFlight[1], 2, "0", STR_PAD_LEFT);
+            // $flightDate = $parsedMessage['flight_date'];
+            $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
+            $flightDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
+            $flightDay = (int) Carbon::parse($message->received_datetime)->format('d');
+
+            $toTimezone = 'UTC';
+            $destination_airport_timezone = "Asia/Calcutta";
+            $flightDateTimeParse = Carbon::parse($flightDateTime);
+            $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
+            $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
+            $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
+            
+
             $airline_iata = substr($flightInfo, 0, 2);
             $airline_icao = substr($flightInfo, 0, 3) ?? null;
             $airline = Airline::where('iata', $airline_iata)->orWhere('icao', $airline_icao)->first();
@@ -7633,6 +7660,18 @@ if (!function_exists('notifyFlightUpdates')) {
     }
 }
 
+if (!function_exists('getTimezoneOffsetAt')) {
+    function getTimezoneOffsetAt($timezone, $dateTime)
+    {
+        $date = new DateTime($dateTime, new DateTimeZone($timezone));
+        $offset = $date->format('P');
+        // if (!empty($offset)) {
+        //     $offset = convertTimeZoneOffsetToFloat($offset);
+        // }
+        return $offset;
+    }
+}
+
 if (!function_exists('updateFlight')) {
     function updateFlight($flight_id, $call_function)
     {
@@ -7749,14 +7788,14 @@ if (!function_exists('updateFlight')) {
                         ->first();
                     if (!empty($departure_airport)) {
                         $departure_airport_id = $departure_airport->id;
-                        $da_timezone = $departure_airport->timezone;
+                        $da_timezone = $departure_airport->tz_database_time_zone;
                     }
                     $arrival_airport = Airport::where('iata_code', $result['to'])
                         ->orWhere('icao_code', $result['to'])
                         ->first();
                     if (!empty($arrival_airport)) {
                         $arrival_airport_id = $arrival_airport->id;
-                        $aa_timezone = $arrival_airport->timezone;
+                        $aa_timezone = $arrival_airport->tz_database_time_zone;
                     }
 
                     if (!empty($flight->departure_airport_id) && $flight->departure_airport_id === $arrival_airport_id) {
@@ -7842,6 +7881,15 @@ if (!function_exists('updateFlight')) {
 
 
                     if ($call_function == "UpdateMissingData") {
+                        if (!empty($da_timezone)) {
+                            $std_offset = getTimezoneOffsetAt($da_timezone, $flight->scheduled_departure_time);
+                            $update_data['std_offset']  =   $std_offset;
+                        }
+                        if (!empty($aa_timezone)) {
+                            $sta_offset = getTimezoneOffsetAt($aa_timezone, $flight->scheduled_arrival_time);
+                            $update_data['sta_offset']  =   $sta_offset;
+                        }
+
                         if (!empty($std) && $std != "—" && ($flight->std === "" || $flight->std === null)) {
                             $update_data['std'] = $result['date'] . " " . $std;
                             if ($flight->created_by_email === 0) {
@@ -12558,16 +12606,44 @@ if (!function_exists('getStuttgartAirportData')) {
 
 // User Activities Store Function Here
 
-function SaveUserActivity($moduleId, $action, $createdValue, $updatedValue, $name)
+// function SaveUserActivity($moduleId, $action, $createdValue, $updatedValue, $name , $staffId)
+// {
+//     UserActivity::create([
+//         'module_id' => $moduleId,
+//         'user_id' => auth()->user()->id,
+//         'action' => $action,
+//         'created_value' => $createdValue ? json_encode($createdValue) : null,
+//         'updated_value' => $updatedValue ? json_encode($updatedValue) : null,
+//         'time' => now(),
+//         'name' =>  $name,
+//         'staff_id' => $staffId,
+//     ]);
+// }
+
+function SaveUserActivity(array $params)
 {
+    
+    $defaults = [
+        'moduleId' => null,
+        'action' => null,
+        'createdValue' => null,
+        'updatedValue' => null,
+        'name' => null,
+        'staffId' => null,
+    ];
+
+    
+    $mergedParams = array_merge($defaults, $params);
+
     UserActivity::create([
-        'module_id' => $moduleId,
+        'module_id' => $mergedParams['moduleId'],
         'user_id' => auth()->user()->id,
-        'action' => $action,
-        'created_value' => $createdValue ? json_encode($createdValue) : null,
-        'updated_value' => $updatedValue ? json_encode($updatedValue) : null,
+        'action' => $mergedParams['action'],
+        'created_value' => $mergedParams['createdValue'] ? json_encode($mergedParams['createdValue']) : null,
+        'updated_value' => $mergedParams['updatedValue'] ? json_encode($mergedParams['updatedValue']) : null,
         'time' => now(),
-        'service_name' => $name,
+        'name' => $mergedParams['name'],
+        'staff_id' => $mergedParams['staffId'],
     ]);
 }
 

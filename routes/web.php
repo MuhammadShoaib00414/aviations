@@ -118,6 +118,7 @@ use App\Http\Controllers\EmailNotificationFhrController;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+use App\Http\Controllers\Admin\LogsController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\Occ\PaxReportController;
@@ -196,14 +197,19 @@ use App\Http\Controllers\Occ\PaxReportController;
 //     });
 
 
-
-//     Route::get('scrapper', function () {
-//         $flights = scrappedfetchFlights("FRA", "LHR", "BA", "04/10/2025", "04/10/2025");
-
-//         echo "<pre>";
-//         print_r($flights);
-//         echo "</pre>";
-//     });
+Route::get('timezone', function () {
+    $airports = \App\Models\Admin\Airport::all();
+    foreach ($airports as $key => $airport) {
+        if (!empty($airport->tz_database_time_zone)) {
+            $carbon = Carbon::now(new DateTimeZone($airport->tz_database_time_zone));
+            $offset = $carbon->format('P');
+            if (!empty($offset)) {
+                $offset = convertTimeZoneOffsetToFloat($offset);
+                $airport->update(['timezone' => $offset]);
+            }
+        }
+    }
+});
 
 Route::get('/flight-aw/{id}', [ApiTestingController::class, 'flightAware'])->name('updateFlightAware');
 Route::get('/flight-ra/{id}', [ApiTestingController::class, 'flightRadar'])->name('updateFlightRadar');
@@ -212,6 +218,7 @@ Route::get('future-flight-sequences', [ApiTestingController::class, 'futureFligh
 Route::get('sync-aircraft-types', [ApiTestingController::class, 'syncAircraftTypes'])->name('syncAircraftTypes');
 Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('readExcel');
 Route::get('imap-message-parse', [ApiTestingController::class, 'imapMessageParse'])->name('imapMessageParse');
+Route::get('delete-raw-flights', [ApiTestingController::class, 'deleteRawFlights'])->name('deleteRawFlights');
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
 //     $cutoffTime = Carbon::now()->addMinutes(15);
@@ -570,8 +577,11 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('occ.monthlystatics');
 
         Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay')->name('admin.upload-delay-codes');
+
+        Route::get('/Logs', [LogsController::class, 'index'])->name('admin.logs');
+        Route::post('/Logs-data', [LogsController::class, 'LogData'])->name('admin.logs.data');
         // Route::view('/announcement', 'pages.apps.announcement.index');
-        Route::view('/Logs', 'pages.apps.log.index');
+        // Route::view('/Logs', 'pages.apps.log.index');
         Route::view('/Safety', 'pages.apps.safety.index');
         Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
         Route::view('/Create-Schedule', 'pages.apps.flight-schedule.Create-Schedule');
@@ -867,6 +877,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/conditions', [HRMDepartmentController::class, 'condition_store'])->name('condition.store');
             // In web.php
             Route::get('/conditions-data', [HRMDepartmentController::class, 'getConditionsData'])->name('conditions.data');
+            Route::get('/trainings-and-office-duties-log-data', [TrainingsAndOfficeController::class, 'TrainingsAndOfficeDutiesLogs'])->name('TrainingsAndOfficeDutiesLogs');
 
             Route::put('/conditions/update/{id}', [HRMDepartmentController::class, 'condition_update'])->name('condition.update');
             Route::delete('/conditions-delete/{id}', [HRMDepartmentController::class, 'Conditiondestroy'])->name('delete.condition');
@@ -1226,6 +1237,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/admin/airline/flight-number/update', [FlightNumberController::class, 'update'])->name('airline-flight-number.update')->middleware('can:Flight Numbers Edit');
             Route::delete('/admin/airline/flight-number/delete/{id}', [FlightNumberController::class, 'delete'])->name('airline.flight-number.delete')->middleware('can:Flight Numbers Delete');
             Route::delete('/admin/airline/flight-number/delete', [FlightNumberController::class, 'delete_selected'])->name('airline.flight-number.delete_selected')->middleware('can:Flight Numbers Delete');
+            Route::post('/admin/airline/flight-number/FlightTypeUpdate', [FlightNumberController::class, 'flight_type_update'])->name('airline.flight-number.flight_type_update')->middleware('can:Flight Numbers Delete');
 
 
             //Admin Flight Numbers Begin
