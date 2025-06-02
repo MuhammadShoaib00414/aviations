@@ -138,7 +138,7 @@
                     <th class="px-5">User</th>
                     <th class="px-5">Time</th>
                 </tr>
-                
+
             </thead>
             <tbody>
             </tbody>
@@ -200,8 +200,8 @@
                                     <label class="mb-0 fs-9">Preffered Size 40px * 40px</label>
                                 </div>
                                 <div class="input-group ps-2">
-                                    <input type="file" autocomplete="off" class="input rounded h-25px" value=""
-                                        name="thumbnail" id="thumbnail">
+                                    <input type="file" autocomplete="off" class="input rounded h-25px"
+                                        value="" name="thumbnail" id="thumbnail">
                                     <span class="error-span"></span>
                                 </div>
                             </div>
@@ -214,8 +214,8 @@
                                     <label class="mb-0 fs-9">Preffered Size 225px * 200px</label>
                                 </div>
                                 <div class="input-group ps-2">
-                                    <input type="file" autocomplete="off" class="input rounded h-25px" value=""
-                                        name="card_img" id="card_img">
+                                    <input type="file" autocomplete="off" class="input rounded h-25px"
+                                        value="" name="card_img" id="card_img">
                                     <span class="error-span"></span>
                                 </div>
                             </div>
@@ -228,8 +228,8 @@
                                     <label class="mb-0 fs-9">Preffered Size 1000px * 400px</label>
                                 </div>
                                 <div class="input-group ps-2">
-                                    <input type="file" autocomplete="off" class="input rounded h-25px" value=""
-                                        name="banner_image" id="banner_image">
+                                    <input type="file" autocomplete="off" class="input rounded h-25px"
+                                        value="" name="banner_image" id="banner_image">
                                     <span class="error-span"></span>
                                 </div>
                             </div>
@@ -326,7 +326,7 @@
 
                         </div>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button type="submit" id="BtnSubmit"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                         <i class="fa-save fa-solid"></i></button>
@@ -364,8 +364,9 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="submit" class="submitButton submitButton-green"
-                            id="saveAttachment">Save</button>
+                        <button type="submit" id="saveAttachment"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            <i class="fa-save fa-solid"></i></button>
                     </div>
                 </form>
             </div>
