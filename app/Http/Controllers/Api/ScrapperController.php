@@ -1279,7 +1279,7 @@ class ScrapperController extends Controller
                 }
             }
         }
-        futureFlightSequenceByFlightNumber();
+        // futureFlightSequenceByFlightNumber();
         // $result = Flight::insertOrIgnore($bulkInsertData);
         Flasher::addSuccess('Total Create Flights '.$insertCount.'. Total Update Flights '.$updateCount);
         return response()->json('Total Create Flights '.$insertCount.'. Total Update Flights '.$updateCount);

@@ -8,7 +8,7 @@
     <style>
         .news-ticker-container {
             position: relative;
-            min-height: 95px;
+            min-height: 155px;
             overflow: hidden;
             background-color: transparent;
             display: flex;
@@ -16,6 +16,7 @@
             justify-content: center;
             font-weight: bold;
             color: #fff;
+            margin-top: -50px
         }
 
         .news-ticker-item {
@@ -123,11 +124,16 @@
         <div class="news-ticker-container mb-2 cursor-pointer" id="newsTicker">
             @foreach ($CriticalAnnouncements as $announcement)
                 <div class="news-ticker-item w-100">
-                    <span class="title rounded py-1 ">{{ $announcement->title }}</span>
-                    <div class="w-100 d-flex">
-                        <span class="date w-175px">{{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}</span>
-                        <span class="announcement w-100 text-start">{{ $announcement->announcement }}</span>
-                    </div>
+
+                    <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}" class="w-100 text-light" target="_blank">
+                        <span class="title rounded py-1 ">{{ $announcement->title }}</span>
+
+                        <div class="w-100 d-flex">
+                            <span
+                                class="date w-175px">{{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}</span>
+                            <span class="announcement w-100 text-start">{{ $announcement->announcement }}</span>
+                        </div>
+                    </a>
                 </div>
             @endforeach
         </div>
@@ -532,7 +538,7 @@
                         <div class="d-flex align-items-center">
                             <a class="text-dark fw-bold fs-6">{{ $key + 1 }}.</a>
                             <div class="w-40px ms-2">
-                                @if ($announcement->thumbnail != null && file_exists(asset('announcementFiles/thumbnail/' . $announcement->thumbnail)))
+                                @if ($announcement->thumbnail && file_exists(public_path('announcementFiles/thumbnail/' . $announcement->thumbnail)))
                                     <img src="{{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}"
                                         height="40px">
                                 @else
@@ -542,7 +548,7 @@
 
                             </div>
                             <div class="d-flex flex-column w-75 ms-xxl-4 ms-lg-2">
-                                <div class="d-flex">
+                                <div class="d-flex justify-content-between">
                                     <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
                                         class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
                                     <span class="text-gray-600 fw-semibold w-25 mt-1 pe-3 text-end ">

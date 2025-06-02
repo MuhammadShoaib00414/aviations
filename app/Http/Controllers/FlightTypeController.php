@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Flighttype;
+use App\Models\Module;
 use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 
 class FlightTypeController extends Controller
 {
-    const FLIGHT_TYPE_ADDED_SUCCESSFULLY = "Flight type added successfully";
+    const FLIGHT_TYPE_ADDED_SUCCESSFULLY = "Flight type added";
 
     public function index()
     {
@@ -105,7 +106,7 @@ class FlightTypeController extends Controller
         $data   =   [];
         DB::beginTransaction();
         try {
-            
+
             $flight_type = Flighttype::create([
                 'name'  =>  $request->name,
                 'code'  =>  $request->code ?? null,
@@ -115,10 +116,34 @@ class FlightTypeController extends Controller
                 'created_by'  =>  auth()->user()->id,
                 'created_by_time' => now(),
             ]);
+
+            // Save User Activity Here
+
+            $CreatedValue = [
+                ['key' => 'Name', 'value' => $request->name],
+                ['key' => 'Code', 'value' => $request->code ? $request->code : ''],
+                ['key' => 'Description', 'value' => $request->description ? ucwords($request->description) : ''],
+                ['key' => 'Application', 'value' => $request->application ? ucwords($request->application) : ''],
+                ['key' => 'Content', 'value' => $request->content ? ucwords($request->content) : ''],
+
+            ];
+
+            $module = Module::where('name', 'Flight Type')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' => ucwords($request->name),
+                ]
+            );
+
             if (!empty($flight_type)) {
                 $reply  =   1;
-                Flasher::addSuccess('Flight type added successfully!');
-                //                $msg    =   "Flight type added successfully";
+                Flasher::addSuccess('Flight type added');
+                //                $msg    =   "Flight type added";
             } else {
                 Flasher::addError('Flight type not creat!');
                 //                $msg    =   "Flight type not creat.";
@@ -174,6 +199,67 @@ class FlightTypeController extends Controller
         $data   =   [];
         DB::beginTransaction();
         try {
+
+            $FlightType = Flighttype::where('id', $request->id)->first();
+            // Save User Activity Here
+            $oldValues = [
+                'Name' => ucwords($FlightType->name),
+                'Code' => $FlightType->code ? $FlightType->code : '',
+                'Description' => $FlightType->description ? ucwords($FlightType->description) : '',
+                'Application' => $FlightType->application ? ucwords($FlightType->application) : '',
+                'Content' => $FlightType->content ? ucwords($FlightType->content) : '',
+            ];
+
+            // Naye values prepare karo (new values)
+            $newValues = [
+                'Name' => ucwords($request->name),
+                'Code' => $request->code ? $request->code : '',
+                'Description' => $request->description ? ucwords($request->description) : '',
+                'Application' => $request->application ? ucwords($request->application) : '',
+                'Content' => $request->content ? ucwords($request->content) : '',
+            ];
+
+            $changedValues = [];
+
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'Flight Type')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => ucwords($request->name),
+                    ]
+                );
+            }
             $flight_type = Flighttype::where('id', $request->id)->update([
                 'name'  =>  $request->name,
                 'code'  =>  $request->code ?? null,
@@ -184,8 +270,8 @@ class FlightTypeController extends Controller
                 'updated_by_time' => now(),
             ]);
             $reply  =   1;
-            Flasher::addSuccess('Flight type update successfully!');
-            //            $msg    =   "Flight type update successfully";
+            Flasher::addSuccess('Flight type update');
+            //            $msg    =   "Flight type update";
         } catch (\Exception $e) {
             DB::rollback();
             Flasher::addError('Flight number not creat!');
@@ -231,10 +317,20 @@ class FlightTypeController extends Controller
         $data   =   [];
         DB::beginTransaction();
         try {
+            $FlightType = Flighttype::where('id', $request->id)->first();
+            $module = Module::where('name', 'Flight Type')->first();
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Deleted',
+                    'name' => ucwords($FlightType->name)
+                ]
+            );
+
             Flighttype::where('id', $request->id)->delete();
             $reply  =   1;
-            Flasher::addSuccess('Flight type delete successfully!');
-            //            $msg    =   "Flight type delete successfully";
+            Flasher::addSuccess('Flight type delete');
+            //            $msg    =   "Flight type delete";
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json([

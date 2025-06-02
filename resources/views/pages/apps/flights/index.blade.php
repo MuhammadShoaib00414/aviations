@@ -166,7 +166,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mx-1 mt-4">
+                    {{-- <div class="col mx-1 mt-4">
                         <label class="mb-0 w-60px ms-2">OTP</label>
                         <div class="input-group">
                             <select class="input rounded h-25px type" id="otp" name="otp">
@@ -179,7 +179,7 @@
                                 <option value="others">Others</option>
                             </select>
                         </div>
-                    </div>
+                    </div> --}}
                     <div class="col mx-1 mt-4">
                         <div>
                             <label class=" fs-7 ms-2 mb-0 mt-1" for="from_date">From</label>
@@ -222,11 +222,11 @@
     </div>
 
 
-    <ul class="nav nav-tabs nav-line-tabs mt-2 ps-3" role="tablist">
+    <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
         @can('Live')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" href="#liveFlights" id="liveFlightsTab" data-bs-toggle="tab"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab text-dark rounded border-0 active"
                     tabindex="-1">
                     Live
                 </a>
@@ -236,7 +236,7 @@
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#cancelFlights" id="cancelFlightsTab"
                     data-bs-toggle="tab"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-3 text-dark rounded border-0"
                     tabindex="-1">
                     Cancelled
                 </a>
@@ -246,7 +246,7 @@
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#removeFlights" id="removeFlightsTab"
                     data-bs-toggle="tab"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-3 text-dark rounded border-0"
                     tabindex="-1">
                     Removed
                 </a>
@@ -254,7 +254,7 @@
         @endcan
         @can('Manually Created')
             <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-3 text-dark rounded border-0"
                     role="tab" aria-selected="false" id="manualCreatedFlightsTab" href="#manualCreatedFlights"
                     data-bs-toggle="tab" tabindex="-1">
                     Manually Created
@@ -263,7 +263,7 @@
         @endcan
         @can('Auto Created')
             <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-3 text-dark rounded border-0"
                     id="autoCreatedFlightsTab" role="tab" aria-selected="false" href="#autoCreatedFlights"
                     data-bs-toggle="tab" tabindex="-1">
                     Auto Created

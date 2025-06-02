@@ -1,12 +1,12 @@
 <div class="row">
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-200px" for="name">Name</label>
         <div class="input-group">
             <input type="text" name="name" id="name" autocomplete="off" class="input rounded" value="">
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-200px" for="iata_code">IATA</label>
         <div class="input-group">
             <input type="text" name="iata_code" id="iata_code" autocomplete="off" class="input rounded"
@@ -14,7 +14,7 @@
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-200px" for="icao_code">ICAO</label>
         <div class="input-group">
             <input type="text" name="icao_code" id="icao_code" autocomplete="off" class="input rounded"
@@ -22,7 +22,7 @@
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-200px" for="local_code">LID</label>
         <div class="input-group">
             <input type="text" name="local_code" id="local_code" autocomplete="off" class="input rounded"
@@ -30,7 +30,7 @@
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-200px" for="elevation_ft">Elevation</label>
         <div class="input-group">
             <input type="text" name="elevation_ft" id="elevation_ft" autocomplete="off" class="input rounded"
@@ -38,7 +38,7 @@
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-200px" for="country_id">Country</label>
         <div class="input-group">
             <select class="input rounded  h-25px" data-control="select2" data-close-on-select="false"
@@ -51,14 +51,14 @@
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-200px" for="city">City</label>
         <div class="input-group">
             <input type="text" name="city" id="city" autocomplete="off" class="input rounded" value="">
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-200px" for="latitude">Latitude</label>
         <div class="input-group">
             <input type="text" name="latitude" id="latitude" autocomplete="off" class="input rounded"
@@ -66,7 +66,7 @@
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-200px" for="longitude">Longitude</label>
         <div class="input-group">
             <input type="text" name="longitude" id="longitude" autocomplete="off" class="input rounded"
@@ -74,7 +74,7 @@
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-200px" for="timezone_id">Time-zone</label>
         <div class="input-group">
             <select class="input rounded  h-25px" data-control="select2" data-close-on-select="false"
@@ -88,7 +88,7 @@
     </div>
 
     <div class="row newAirports3" style="margin:0px;padding: 0px;">
-        <div class="col-sm-12 d-flex mt-5">
+        <div class="col-sm-12 d-flex mt-6">
 
             <label class="w-200px t-lable">Terminal:</label>
             <div class="input-group ps-3">
@@ -117,14 +117,14 @@
 
 
 
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-175px" for="handling_airport">Handling Airport</label>
         <div class="input-group ps-5">
             <input type="checkbox" name="handling_airport" id="handling_airport" autocomplete="off"
                 class="input rounded w-15px h-20px" value="1">
         </div>
     </div>
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-175px" for="operated">Operated</label>
         <div class="input-group ps-5">
             <input type="checkbox" name="operated" id="operated" autocomplete="off" class="input rounded w-15px h-20px"
@@ -133,7 +133,7 @@
     </div>
 
 
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-175px" for="flight_watch">Flight Watch</label>
         <div class="input-group ps-5">
             <input type="checkbox" name="flight_watch" id="flight_watch" autocomplete="off" class="input rounded w-15px h-20px"
@@ -141,7 +141,7 @@
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-175px" for="email_hub">Email Hub</label>
         <div class="input-group ps-5">
             <input type="checkbox" name="email_hub" id="email_hub" autocomplete="off" class="input rounded w-15px h-20px"
@@ -149,7 +149,7 @@
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-5">
+    <div class="col-sm-12 d-flex mt-6">
         <label class="w-175px" for="stop_emails">Stop Email Forwarding</label>
         <div class="input-group ps-5">
             <input type="checkbox" name="stop_emails" id="stop_emails" autocomplete="off" class="input rounded w-15px h-20px"

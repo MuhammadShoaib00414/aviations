@@ -162,7 +162,7 @@ class AnnouncementController extends Controller
                         $filePath = $attachment['file_path']; // adjust if needed
                         $fileId = $attachment['id']; // for edit/delete actions
 
-                        $html .= '<div style="display: flex; flex-direction: column;">
+                        $html .= '<div style="display: flex;">
                         <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
                           ';
 
@@ -183,7 +183,7 @@ class AnnouncementController extends Controller
 
                         $html .= '</div></div>';
 
-                        //  <div style="display: flex; flex-direction: column;">
+                        //  <div style="display: flex;">
                         //     <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
                         //     <button class="editBtn w-45px attachment-edit-btn editDocument rounded-start" data-id="' . $fileId . '">Edit</button>
                         //         <button class="blueBtn w-45px attachment-view-btn viewDocument" data-name="' . $row->title . '" data-url="' . $filePath . '">View</button>
@@ -207,7 +207,7 @@ class AnnouncementController extends Controller
                     $ids = is_array($ids) ? $ids : explode(',', $row->station_id);
                     $ids = array_filter((array) $ids);
                     $names = Airport::whereIn('id', $ids)->pluck('iata_code')->toArray();
-                    return '<div style="display: flex; flex-direction: column; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
+                    return '<div style="display: flex; gap: 8px;">' . implode(' | ', $names) . '</div>';
                 })
                 ->addColumn('station_id', function ($row) {
                     return html_entity_decode($row->station_id);;
@@ -217,8 +217,8 @@ class AnnouncementController extends Controller
                     $ids = json_decode($row->departments_id, true);
                     $ids = is_array($ids) ? $ids : explode(',', $row->departments_id);
                     $ids = array_filter((array) $ids);
-                    $names = Department::whereIn('id', $ids)->pluck('name')->toArray();
-                    return '<div style="display: flex; flex-direction: column; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
+                    $names = Department::whereIn('id', $ids)->pluck('abbr')->toArray();
+                    return '<div style="display: flex; gap: 8px;">' . implode(' | ', $names) . '</div>';
                 })
 
                 ->addColumn('department_id', function ($row) {
@@ -230,7 +230,7 @@ class AnnouncementController extends Controller
                     $ids = is_array($ids) ? $ids : explode(',', $row->position_id);
                     $ids = array_filter((array) $ids);
                     $names = Position::whereIn('id', $ids)->pluck('name')->toArray();
-                    return '<div style="display: flex; flex-direction: column; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
+                    return '<div style="display: flex; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
                 })
 
                 ->addColumn('position_id', function ($row) {
@@ -253,7 +253,14 @@ class AnnouncementController extends Controller
                     return  $employee ? $employee->name : '';
                 })
                 ->addColumn('updated_by_date', function ($row) {
-                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('d M Y') : '';
+                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('d M Y H:i') : '';
+                })
+                ->addColumn('created_by', function ($row) {
+                    $employee = Employee::where('user_id', $row->created_by)->first(["id", "name"]);
+                    return  $employee ? $employee->name : '';
+                })
+                ->addColumn('created_by_date', function ($row) {
+                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('d M Y H:i') : '';
                 })
 
                 ->addColumn('action', function ($row) {
@@ -278,7 +285,29 @@ class AnnouncementController extends Controller
 
                     return $buttons;
                 })
+                ->addColumn('critical_announcement',function($row){
 
+                    if($row->critical_announcement == 'yes'){
+
+                        return '✔️';
+                    }
+                    else if($row->critical_announcement == 'no'){
+                        return '❌';
+                    }
+                    else {
+                        return '';
+
+                    }
+
+                })
+                ->addColumn('critical_announcement_value',function($row){
+
+                    return $row->critical_announcement;  
+                    
+
+                })
+
+                
                 ->rawColumns(['station_id', 'station', 'departments', 'positions', 'department_id', 'position_id', 'action', 'thumbnail', 'banner', 'card', 'attachments'])
                 ->make(true);
         }
@@ -393,6 +422,8 @@ class AnnouncementController extends Controller
         $announcement->station_id = json_encode($request->station_id);
         $announcement->announcement_date = $request->announcement_date;
         $announcement->end_date = $request->end_date;
+        $announcement->created_by = auth()->user()->id;
+        $announcement->created_by_time = now();
         $announcement->save();
 
 
@@ -436,7 +467,7 @@ class AnnouncementController extends Controller
             }
         }
 
-        Flasher::addSuccess("Announcement Created Successfully");
+        Flasher::addSuccess("Announcement Created");
 
         return response()->json([
             'status' => true,
@@ -467,9 +498,9 @@ class AnnouncementController extends Controller
             'announcement' => ['required', 'min:3'],
             'critical_announcement' => ['nullable', 'in:yes,no'],
             'department_id' => ['required', 'array'],
-            'thumbnail' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
-            'banner_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
-            'card_img' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp'],
+            'thumbnail' => ['nullable', 'image'],
+            'banner_image' => ['nullable', 'image'],
+            'card_img' => ['nullable', 'image'],
             'position_id' => ['required'],
             'station_id' => ['required'],
             'announcement_date' => ['required', 'date'],
@@ -512,7 +543,7 @@ class AnnouncementController extends Controller
         $announcement->end_date = $request->end_date;
         $announcement->announcement_date = $request->announcement_date;
         $announcement->updated_by = auth()->user()->id;
-        $announcement->updated_by_time = now()->format('Y-m-d');
+        $announcement->updated_by_time = now();
 
         if ($request->hasFile('thumbnail')) {
             $oldThumbnailImage = $announcement->thumbnail;
@@ -614,7 +645,7 @@ class AnnouncementController extends Controller
 
 
 
-        Flasher::addSuccess("Announcement Updated Successfully");
+        Flasher::addSuccess("Announcement Updated");
 
         return response()->json([
             'status' => true,
@@ -663,7 +694,7 @@ class AnnouncementController extends Controller
 
         $announcement->delete();
 
-        Flasher::addSuccess("Announcement Deleted Successfully");
+        Flasher::addSuccess("Announcement Deleted");
 
         return response()->json([
             "status" => true,
@@ -691,7 +722,7 @@ class AnnouncementController extends Controller
 
         $attachment->delete();
 
-        Flasher::addSuccess("Attachment Deleted Successfully");
+        Flasher::addSuccess("Attachment Deleted");
 
         return response()->json([
             "status" => true,
@@ -746,7 +777,7 @@ class AnnouncementController extends Controller
             $attachment->file_path = $ImageName;
             $attachment->update();
 
-            Flasher::addSuccess("Attachment File Updated Successfully");
+            Flasher::addSuccess("Attachment File Updated");
             return response()->json([
                 "status" => true,
                 "flasher" => Flasher::render(),
