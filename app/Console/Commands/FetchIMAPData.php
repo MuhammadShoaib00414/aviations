@@ -17,6 +17,7 @@ use Webklex\IMAP\Commands\ImapIdleCommand;
 use Webklex\PHPIMAP\Message;
 use App\Models\Admin\IMAPMsgs;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\File;
 
 class FetchIMAPData extends ImapIdleCommand
 {
@@ -49,16 +50,17 @@ class FetchIMAPData extends ImapIdleCommand
     {
         $message_body       = $message->getTextBody() ?: $message->getHTMLBody();
         $message_body       = trim($message_body);
-        $message_datetime   = trim($message->getDate());
-        if($message?->getHeader()?->delivery_date) {
-            $message_datetime = trim($message->getHeader()->delivery_date);
-        }
+        $message_received   = trim($message->getDate());
+        // if($message?->getHeader()?->delivery_date) {
+        //     $message_datetime = trim($message->getHeader()->delivery_date);
+        // }
         $message_id         = trim($message->getUid());
         $message_subject    = trim($message->getSubject());
         $message_source     = trim($message->getFrom()[0]->mail);
-        $message_received   = Carbon::parse($message_datetime)->setTimezone('UTC')->toDateTimeString();
+        // $message_received   = Carbon::parse($message_datetime)->setTimezone('UTC')->toDateTimeString();
         $attachments        = $message->getAttachments();
 
+        \Log::info("FetchIMAPData  ".$message->getDate()." ".$message_subject);
 
         if ($attachments->count() > 0) {
             foreach ($attachments as $attachment) {

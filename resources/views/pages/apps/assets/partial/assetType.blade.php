@@ -144,7 +144,7 @@
                 type: 'GET',
                 success: function(response) {
                     const assetType = response.assetType;
-                    $("#name").val(assetType.name);
+                    $("#asset-type #name").val(assetType.name);
                     $("#actionType").val("edit");
                     $("#assetTypeId").val(assetType.id);
                     $('#addNewType').modal('show');

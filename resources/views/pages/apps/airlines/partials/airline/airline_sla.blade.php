@@ -74,7 +74,7 @@
     </div>
 @endif
 
-<ul class="nav nav-tabs nav-line-tabs ps-3" id='airport-filter' role="tablist" style="border-bottom: none;">
+<ul class="nav nav-tabs nav-line-tabs ps-5" id='airport-filter' role="tablist" style="border-bottom: none;">
     <div class="d-flex w-50">
         @php
             $uniqueAirports = collect($slaData ?? [])->unique('airport_id');

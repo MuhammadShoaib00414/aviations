@@ -1669,6 +1669,7 @@
     var flight_id;
     $(document).ready(function() {
         flight_id = document.getElementById('c_flight_id').value;
+        ckin_web = document.getElementById('ckin_web').value;
 
         let currentIndex = -1;
         let images = [];
@@ -2052,10 +2053,23 @@
 
 
     function check_in_save() {
-        checkInFieldsArray.push({
-            name: 'flight_id',
-            value: flight_id
-        });
+
+        // checkInFieldsArray.push({
+        //     name: 'flight_id',
+        //     value: flight_id,
+        //
+        // });
+
+        checkInFieldsArray.push(
+            {
+                name: 'flight_id',
+                value: flight_id,
+            },
+            {
+                name: 'ckin_web',
+                value: ckin_web,
+            }
+        );
 
 
         $.ajax({

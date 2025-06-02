@@ -264,6 +264,73 @@
                 ]
             }
         },
+        "/api/v1/flight-comm/mark-favourite": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "Mark Flight Favourite",
+                "description": "Mark Flight Favourite",
+                "operationId": "markFlightFavourite",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "flight_id"
+                                ],
+                                "properties": {
+                                    "flight_id": {
+                                        "type": "number",
+                                        "format": "int",
+                                        "example": "58213"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Flight mark Favourite Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Flight mark Favourite Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/flight-comm/get-chat": {
             "post": {
                 "tags": [
@@ -331,23 +398,21 @@
                 ]
             }
         },
-        "/api/v1/flight-comm/attachment-send": {
+        "/api/v1/flight-comm/send-message": {
             "post": {
                 "tags": [
                     "Flight Comm"
                 ],
-                "summary": "Upload an attachment with type and message",
-                "description": "Upload an attachment with type and message",
-                "operationId": "sendAttachment",
+                "summary": "Send Message in Chat",
+                "description": "Send Message in Chat",
+                "operationId": "sendMessage",
                 "requestBody": {
                     "required": true,
                     "content": {
                         "multipart/form-data": {
                             "schema": {
                                 "required": [
-                                    "flight_id",
-                                    "type",
-                                    "file"
+                                    "flight_id"
                                 ],
                                 "properties": {
                                     "flight_id": {
@@ -356,7 +421,7 @@
                                         "example": "2380"
                                     },
                                     "type": {
-                                        "description": "Attachment type (e.g. Cargo, Docs, Ramp)",
+                                        "description": "Attachment type (select from dropdown or leave empty)",
                                         "type": "string",
                                         "enum": [
                                             "Cargo",
@@ -369,7 +434,9 @@
                                             "Lir",
                                             "Mics",
                                             "Ramp"
-                                        ]
+                                        ],
+                                        "example": null,
+                                        "nullable": true
                                     },
                                     "file": {
                                         "description": "File to upload",
@@ -377,7 +444,7 @@
                                         "format": "binary"
                                     },
                                     "message": {
-                                        "description": "Optional message attached with the file",
+                                        "description": "Send Message ",
                                         "type": "string"
                                     }
                                 },
@@ -709,6 +776,415 @@
                                     "baggage_belt": {
                                         "type": "integer",
                                         "example": 122
+                                    },
+                                    "ckin_staff": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "example": [
+                                            26,
+                                            396
+                                        ]
+                                    },
+                                    "gate_staff": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "example": [
+                                            389,
+                                            396
+                                        ]
+                                    },
+                                    "gate_spvr": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "example": [
+                                            389,
+                                            396
+                                        ]
+                                    },
+                                    "spvr": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "integer"
+                                        },
+                                        "example": [
+                                            389,
+                                            396
+                                        ]
+                                    },
+                                    "spvr_remarks": {
+                                        "type": "string",
+                                        "example": "b431"
+                                    },
+                                    "flight_special": {
+                                        "type": "string",
+                                        "example": "Wheelchair assistance required"
+                                    },
+                                    "flight_booking_status": {
+                                        "type": "string",
+                                        "example": "Fully Booked - No Show x2"
+                                    },
+                                    "flight_schedule_info": {
+                                        "type": "string",
+                                        "example": "Revised ETA: 20:45 due to weather"
+                                    },
+                                    "flight_docs_check": {
+                                        "type": "string",
+                                        "example": "Checked by Ops Supervisor"
+                                    },
+                                    "flight_ramp": {
+                                        "type": "string",
+                                        "example": "Ramp Team alerted for wheelchair"
+                                    },
+                                    "flight_other": {
+                                        "type": "string",
+                                        "example": "Passenger brought excess baggage"
+                                    },
+                                    "cfg_capacity_f": {
+                                        "description": "First class capacity",
+                                        "type": "integer",
+                                        "example": 8,
+                                        "nullable": true
+                                    },
+                                    "cfg_capacity_j": {
+                                        "description": "Business class capacity",
+                                        "type": "integer",
+                                        "example": 12,
+                                        "nullable": true
+                                    },
+                                    "cfg_capacity_c": {
+                                        "description": "Corporate/Compact Business capacity (fallback if J is null)",
+                                        "type": "integer",
+                                        "example": 10,
+                                        "nullable": true
+                                    },
+                                    "cfg_capacity_s": {
+                                        "description": "Premium Economy or Special Economy class",
+                                        "type": "integer",
+                                        "example": 20,
+                                        "nullable": true
+                                    },
+                                    "cfg_capacity_w": {
+                                        "description": "Fallback for S — sometimes W is used for Premium",
+                                        "type": "integer",
+                                        "example": 18,
+                                        "nullable": true
+                                    },
+                                    "cfg_capacity_y": {
+                                        "description": "Economy class",
+                                        "type": "integer",
+                                        "example": 120,
+                                        "nullable": true
+                                    },
+                                    "cfg_capacity_m": {
+                                        "description": "Alternate economy class field used for non-flag MVT airlines",
+                                        "type": "integer",
+                                        "example": 100,
+                                        "nullable": true
+                                    },
+                                    "baggage_gate_pcs": {
+                                        "description": "Number of baggage pieces loaded at the gate",
+                                        "type": "integer",
+                                        "example": 12
+                                    },
+                                    "baggage_gate_wt": {
+                                        "description": "Total weight of baggage at the gate in KG",
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 180.5
+                                    },
+                                    "baggage_ckin_pcs": {
+                                        "description": "Number of baggage pieces checked in",
+                                        "type": "integer",
+                                        "example": 110
+                                    },
+                                    "baggage_ckin_wt": {
+                                        "description": "Total weight of checked-in baggage in KG",
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 1500.75
+                                    },
+                                    "pax_a_booked": {
+                                        "description": "Booked passengers in First class (A / F)",
+                                        "type": "integer",
+                                        "example": 6,
+                                        "nullable": true
+                                    },
+                                    "pax_c_booked": {
+                                        "description": "Booked passengers in Business or Compact Business class (C / J)",
+                                        "type": "integer",
+                                        "example": 12,
+                                        "nullable": true
+                                    },
+                                    "pax_w_booked": {
+                                        "description": "Booked passengers in Premium Economy (S or W depending on configuration)",
+                                        "type": "integer",
+                                        "example": 18,
+                                        "nullable": true
+                                    },
+                                    "pax_y_booked": {
+                                        "description": "Booked passengers in Economy class (M or Y depending on airline setup)",
+                                        "type": "integer",
+                                        "example": 120,
+                                        "nullable": true
+                                    },
+                                    "pax_inf_booked": {
+                                        "description": "Booked infants not occupying a seat",
+                                        "type": "integer",
+                                        "example": 3,
+                                        "nullable": true
+                                    },
+                                    "pax_a_actual": {
+                                        "description": "Actual PAX in F class",
+                                        "type": "integer",
+                                        "example": 8
+                                    },
+                                    "pax_c_actual": {
+                                        "description": "Actual PAX in C/J class",
+                                        "type": "integer",
+                                        "example": 12
+                                    },
+                                    "pax_w_actual": {
+                                        "description": "Actual PAX in W/S class",
+                                        "type": "integer",
+                                        "example": 16
+                                    },
+                                    "pax_y_actual": {
+                                        "description": "Actual PAX in Y/M class",
+                                        "type": "integer",
+                                        "example": 142
+                                    },
+                                    "pax_inf_actual": {
+                                        "description": "Infant passengers",
+                                        "type": "integer",
+                                        "example": 3
+                                    },
+                                    "pax_jmp_actual": {
+                                        "description": "Jump seat passengers",
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "ckin_desk_no": {
+                                        "description": "Check-in desk numbers",
+                                        "type": "string",
+                                        "example": "A3, A4"
+                                    },
+                                    "ckin_desk_used": {
+                                        "description": "Number of desks used",
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "ckin_secured": {
+                                        "description": "All material secured at check-in",
+                                        "type": "boolean",
+                                        "example": true
+                                    },
+                                    "secured_gate": {
+                                        "description": "All material secured at gate",
+                                        "type": "boolean",
+                                        "example": true
+                                    },
+                                    "ckin_opened": {
+                                        "description": "Check-in opened (UTC)",
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "09:30"
+                                    },
+                                    "ckin_closed": {
+                                        "description": "Check-in closed (UTC)",
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "09:30"
+                                    },
+                                    "bdg_gate_opened": {
+                                        "description": "Gate opened (UTC)",
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "09:30"
+                                    },
+                                    "bdg_gate_started": {
+                                        "description": "Boarding started (UTC)",
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "09:30"
+                                    },
+                                    "bdg_gate_completed": {
+                                        "description": "Boarding completed (UTC)",
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "09:30"
+                                    },
+                                    "bdg_gate_closed": {
+                                        "description": "Gate closed (UTC)",
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "09:30"
+                                    },
+                                    "departure_arrival_iata": {
+                                        "description": "Departure and arrival airport IATA codes concatenated, e.g. 'LHR-JFK'",
+                                        "type": "string",
+                                        "example": "LHR-JFK"
+                                    },
+                                    "pax_adults_actual": {
+                                        "description": "Number of adult passengers",
+                                        "type": "integer",
+                                        "example": 120
+                                    },
+                                    "pax_m_actual": {
+                                        "description": "Number of male passengers",
+                                        "type": "integer",
+                                        "example": 60
+                                    },
+                                    "pax_f_actual": {
+                                        "description": "Number of female passengers",
+                                        "type": "integer",
+                                        "example": 60
+                                    },
+                                    "pax_ch_actual": {
+                                        "description": "Number of child passengers",
+                                        "type": "integer",
+                                        "example": 10
+                                    },
+                                    "pax_total": {
+                                        "description": "Total passengers (adults+m+f+ch)",
+                                        "type": "integer",
+                                        "readOnly": true,
+                                        "example": 250
+                                    },
+                                    "oa": {
+                                        "description": "Number of passengers seated in zone OA",
+                                        "type": "integer",
+                                        "example": 10
+                                    },
+                                    "ob": {
+                                        "description": "Number of passengers seated in zone OB",
+                                        "type": "integer",
+                                        "example": 15
+                                    },
+                                    "oc": {
+                                        "description": "Number of passengers seated in zone OC",
+                                        "type": "integer",
+                                        "example": 12
+                                    },
+                                    "od": {
+                                        "description": "Number of passengers seated in zone OD",
+                                        "type": "integer",
+                                        "example": 8
+                                    },
+                                    "oe": {
+                                        "description": "Number of passengers seated in zone OE",
+                                        "type": "integer",
+                                        "example": 5
+                                    },
+                                    "cargo_pcs": {
+                                        "description": "Cargo pieces",
+                                        "type": "integer",
+                                        "example": 35
+                                    },
+                                    "cargo": {
+                                        "description": "Cargo weight (kg)",
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 1220
+                                    },
+                                    "baggage_pcs": {
+                                        "description": "Baggage pieces",
+                                        "type": "integer",
+                                        "example": 120
+                                    },
+                                    "baggage": {
+                                        "description": "Baggage weight (kg)",
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 1420
+                                    },
+                                    "mail_pcs": {
+                                        "description": "Mail pieces",
+                                        "type": "integer",
+                                        "example": 25
+                                    },
+                                    "mail": {
+                                        "description": "Mail weight (kg)",
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 300
+                                    },
+                                    "eic_pcs": {
+                                        "description": "EIC (Electronic Item Cargo) pieces",
+                                        "type": "integer",
+                                        "example": 5
+                                    },
+                                    "eic": {
+                                        "description": "EIC weight (kg)",
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 155
+                                    },
+                                    "transit_pcs": {
+                                        "description": "Transit cargo pieces",
+                                        "type": "integer",
+                                        "example": 10
+                                    },
+                                    "transit": {
+                                        "description": "Transit cargo weight (kg)",
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 200
+                                    },
+                                    "std_meal_f": {
+                                        "type": "integer",
+                                        "example": 4,
+                                        "nullable": true
+                                    },
+                                    "std_meal_c": {
+                                        "type": "integer",
+                                        "example": 6,
+                                        "nullable": true
+                                    },
+                                    "std_meal_w": {
+                                        "type": "integer",
+                                        "example": 10,
+                                        "nullable": true
+                                    },
+                                    "std_meal_y": {
+                                        "type": "integer",
+                                        "example": 80,
+                                        "nullable": true
+                                    },
+                                    "std_meal_inf": {
+                                        "type": "integer",
+                                        "example": 2,
+                                        "nullable": true
+                                    },
+                                    "spcl_meal_f": {
+                                        "description": "Special meals in First class",
+                                        "type": "integer",
+                                        "example": 2
+                                    },
+                                    "spcl_meal_c": {
+                                        "description": "Special meals in Business/Club class",
+                                        "type": "integer",
+                                        "example": 3
+                                    },
+                                    "spcl_meal_w": {
+                                        "description": "Special meals in Premium Economy/W class",
+                                        "type": "integer",
+                                        "example": 5
+                                    },
+                                    "spcl_meal_y": {
+                                        "description": "Special meals in Economy class",
+                                        "type": "integer",
+                                        "example": 10
+                                    },
+                                    "spcl_meal_inf": {
+                                        "description": "Special meals for infants",
+                                        "type": "integer",
+                                        "example": 1
                                     }
                                 },
                                 "type": "object"
@@ -1652,14 +2128,14 @@
                 ]
             }
         },
-        "/api/v1/flight-comm/get-aircraft-type": {
+        "/api/v1/flight-comm/get-staff-data": {
             "post": {
                 "tags": [
                     "Flight Comm"
                 ],
-                "summary": "Get Aircraft Type",
-                "description": "Get Aircraft Type",
-                "operationId": "getAircraftType",
+                "summary": "Fetch Staff Data",
+                "description": "Fetch Staff Data",
+                "operationId": "fetchStaffData",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -1682,7 +2158,7 @@
                 },
                 "responses": {
                     "200": {
-                        "description": "Aircraft Type Get Successfully",
+                        "description": "SSR Options Get Successfully",
                         "content": {
                             "application/json": {
                                 "schema": {}
@@ -1690,7 +2166,7 @@
                         }
                     },
                     "201": {
-                        "description": "Aircraft Type Get Successfully",
+                        "description": "SSR Options Get Successfully",
                         "content": {
                             "application/json": {
                                 "schema": {}
@@ -1710,6 +2186,221 @@
                     },
                     "404": {
                         "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/flight-comm/staff-send": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "Staff send in Chat",
+                "description": "Staff send in Chat",
+                "operationId": "submitStaff",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "airport_id",
+                                    "date",
+                                    "airline_id",
+                                    "flight_id",
+                                    "services"
+                                ],
+                                "properties": {
+                                    "flight_id": {
+                                        "type": "integer",
+                                        "example": 58213
+                                    },
+                                    "airport_id": {
+                                        "description": "Airport ID where the flight operates",
+                                        "type": "integer",
+                                        "example": 337
+                                    },
+                                    "date": {
+                                        "description": "Flight operation date",
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-05-25"
+                                    },
+                                    "airline_id": {
+                                        "description": "Airline ID",
+                                        "type": "integer",
+                                        "example": 49
+                                    },
+                                    "flight_scheduled_arrival_time": {
+                                        "description": "Flight scheduled arrival time",
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "04:40"
+                                    },
+                                    "flight_scheduled_departure_time": {
+                                        "description": "Flight scheduled departure time",
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "16:45"
+                                    },
+                                    "services": {
+                                        "description": "Array of employee service assignments",
+                                        "type": "array",
+                                        "items": {
+                                            "required": [
+                                                "service_id",
+                                                "employee_id",
+                                                "department_id"
+                                            ],
+                                            "properties": {
+                                                "service_id": {
+                                                    "description": "Service ID",
+                                                    "type": "integer",
+                                                    "example": 433
+                                                },
+                                                "departure_service": {
+                                                    "description": "Departure service flag (0 or 1)",
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "arrival_service": {
+                                                    "description": "Arrival service flag (0 or 1)",
+                                                    "type": "integer",
+                                                    "example": 0
+                                                },
+                                                "turnaround_service": {
+                                                    "description": "Turnaround service flag (0 or 1)",
+                                                    "type": "integer",
+                                                    "example": 0
+                                                },
+                                                "employee_id": {
+                                                    "description": "Employee ID to assign",
+                                                    "type": "integer",
+                                                    "example": 57
+                                                },
+                                                "department_id": {
+                                                    "description": "Department ID of the employee",
+                                                    "type": "integer",
+                                                    "example": 1
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "example": [
+                                            {
+                                                "service_id": 434,
+                                                "departure_service": 1,
+                                                "arrival_service": 0,
+                                                "turnaround_service": 0,
+                                                "employee_id": 391,
+                                                "department_id": 1
+                                            },
+                                            {
+                                                "service_id": 435,
+                                                "departure_service": 0,
+                                                "arrival_service": 1,
+                                                "turnaround_service": 0,
+                                                "employee_id": 413,
+                                                "department_id": 1
+                                            }
+                                        ]
+                                    },
+                                    "serviceTimes": {
+                                        "description": "Array of service time schedules",
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "startTimeSla": {
+                                                    "description": "SLA start time",
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": "2025-05-25 02:10"
+                                                },
+                                                "startTimeAct": {
+                                                    "description": "Actual start time",
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": ""
+                                                },
+                                                "startTimePln": {
+                                                    "description": "Planned start time",
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": "2025-05-25 02:10"
+                                                },
+                                                "releaseTimeSla": {
+                                                    "description": "SLA release time",
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": "2025-05-25 03:40"
+                                                },
+                                                "releaseTimePln": {
+                                                    "description": "Planned release time",
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": "2025-05-25 03:40"
+                                                },
+                                                "releaseTimeAct": {
+                                                    "description": "Actual release time",
+                                                    "type": "string",
+                                                    "format": "date-time",
+                                                    "example": ""
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "example": [
+                                            {
+                                                "startTimeSla": "2025-05-25 02:10",
+                                                "startTimeAct": "2025-05-25 02:15",
+                                                "startTimePln": "2025-05-25 03:40",
+                                                "releaseTimeSla": "2025-05-25 03:40",
+                                                "releaseTimePln": "2025-05-25 03:40",
+                                                "releaseTimeAct": "2025-05-25 03:40"
+                                            },
+                                            {
+                                                "startTimeSla": "2025-05-25 02:10",
+                                                "startTimeAct": "2025-05-25 02:15",
+                                                "startTimePln": "2025-05-25 02:10",
+                                                "releaseTimeSla": "2025-05-25 03:40",
+                                                "releaseTimePln": "2025-05-25 03:40",
+                                                "releaseTimeAct": "2025-05-25 03:40"
+                                            }
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "SSR Submitted Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Flight Not Found"
                     }
                 },
                 "security": [

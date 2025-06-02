@@ -266,9 +266,9 @@
     <div
         class="timeline-item d-flex flex-column {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{ $flight_id == $item->id ? 'leftPanelItemActive' : '' }} {{ $item->status == 'Cancelled' ? 'min-h-65px' : 'min-h-45px' }} pb-1">
         @if ($item->status == 'Cancelled')
-            <div class="cancel-badge redBtn2 ms-12 ps-2 mt-1">
+            <!-- <div class="cancel-badge  redBtn2 ms-12 ps-2 mt-1">
                 FLIGHT CANCELLED
-            </div>
+            </div> -->
         @endif
         <div class="d-flex">
             <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-45px">
@@ -303,7 +303,9 @@
                     </div>
                     <div class="one fs-xxl-8 fs-9 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
 
-                    <div class="one fs-xxl-8 fs-9 text-dark ms-2 inline-flex" id="msg-count-{{ $item->id }}"
+                    <div class="one fs-xxl-8 fs-9 text-dark ms-2 inline-flex cursor-pointer" 
+                        id="msg-count-{{ $item->id }}"
+                        onclick="window.location.href='/flight-comms?date=' + getCurrentDate() + '&flight_id={{ $item->id }}'"
                         style="height:20px;position:absolute;right: 20px;">
                         @if ($item->unseen_chats_count > 0)
                             <div class="badge badge-success "
@@ -416,4 +418,13 @@
 //     })
 //     .catch(error => console.error('Error:', error));
 // }
+
+function getCurrentDate() {
+    const date = new Date();
+    const day = String(date.getDate()).padStart(2, '0');
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const month = monthNames[date.getMonth()];
+    const year = date.getFullYear();
+    return `${day}-${month}-${year}`;
+}
 </script>

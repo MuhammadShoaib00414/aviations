@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Announcement Datail
+        Announcement Detail
     @endsection
     <style>
         .innerbanner {
@@ -127,7 +127,7 @@
                                         <div class="card">
                                             <div
                                                 class="card-body p-3 d-flex justify-content-center align-items-center flex-column">
-                                                <img src="{{ asset('assets/media/logo/icon/' . $icon) }}" height="100px"
+                                                <img src="{{ asset('storage/uploads/sample/icon/' . $icon) }}" height="100px"
                                                     width="110px">
                                             </div>
                                             <div class="card-footer p-3 d-flex justify-content-between">

@@ -1338,7 +1338,7 @@
 
 <div class="modal fade" id="AssetviewDocument" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog modal-xl" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-bold">
@@ -1368,7 +1368,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold" id="AssetTypeModelTitle">
+                    <h5 class="modal-title fs-6 text-white fw-bold" >
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add Asset Type
                     </h5>
@@ -2228,7 +2228,7 @@
                               <button class="editBtn w-70px editDocument" data-id="${row.id}">Edit</button>
                               <button class="deleteBtn w-70px deleteDocument rounded-end" data-id="${row.id}">Delete</button>
                           </div>`;
-                                } else if (row.department_acc) {
+                                } else if (row.department_acc && row.hasAssignment) {
                                     return `<button class="uploadBtn rounded uploadDocument" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
   <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
 </svg>Upload</button>`;
@@ -2276,7 +2276,7 @@
             <button class="editBtn w-70px editDocumentE" data-id="${row.id}">Edit</button>
             <button class="deleteBtn w-70px deleteDocumentE rounded-end" data-id="${row.id}">Delete</button>
             </div>`;
-                                } else if (row.employee) {
+                                } else if (row.employee && row.hasAssignment) {
                                     return `<button class="uploadBtn rounded uploadDocumentE" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
   <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
 </svg>Upload</button>`;

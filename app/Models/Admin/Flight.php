@@ -44,7 +44,11 @@ class Flight extends Model
         'departure_airport_id',
         'arrival_airport_id',
         'scheduled_arrival_time',
+        'pr_sta',
+        'sta_offset',
         'scheduled_departure_time',
+        'pr_std',
+        'std_offset',
         'flight_datetime',
         'departure_date',
         'std',
@@ -285,6 +289,12 @@ class Flight extends Model
     {
         return $this->hasOne(Ckin::class, 'flight_id', 'id')->orderBy('created_at', 'desc');
     }
+
+    public function ptsData()
+    {
+        return $this->hasOne(Pts::class, 'flight_id', 'id')->orderBy('created_at', 'desc');
+    }
+
     public function airline(): BelongsTo
     {
         return $this->belongsTo(Airline::class, 'airline_id');

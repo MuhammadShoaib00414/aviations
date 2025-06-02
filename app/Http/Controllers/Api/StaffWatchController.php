@@ -100,19 +100,28 @@ class StaffWatchController extends Controller
             ->where('status', '1')
             ->get();
 
-        $employees      = Employee::with(['leaves', 'notAvailable'])
-            ->wherehas('user', function ($query) use ($airportId_id) {
-                $query->where('airport_id', $airportId_id);
+        // $employees      = Employee::with(['leaves', 'notAvailable'])
+        //     ->wherehas('user', function ($query) use ($airportId_id) {
+        //         $query->where('airport_id', $airportId_id);
+        //     })
+        //     ->where('is_active', 1)
+        //     ->get();
+            $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
+            ->whereHas('staffAirports', function ($query) use ($airportId_id) {
+                $query->where('airport_id', $airportId_id); 
             })
             ->where('is_active', 1)
             ->get();
+            // dd($employees);
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $a = 0;
         $i = 0;
         $lastEmpId = null;
         foreach ($employees as $key => $employee) {
-            $employee_name  = $airport_name . " | " . $employee->first_name . ' ' . $employee->last_name;
+            $airport      = Airport::where('id', $employee->airport_id)->select('iata_code','icao_code')->first();
+            $airportname = $airport->iata_code ?? $airport->icao_code ?? "-";
+            $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id ?? 0;
             $is_unassigned  = true;
             $roster_service = null;
@@ -218,7 +227,7 @@ class StaffWatchController extends Controller
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                                 "group" => "<a data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$numb} {$employee_name}</a>",
                                 'className' => $abbr,
-                                'content' => "<div id='employee-{$employee->id}' data-airline_id='{$airline_id}' data-department_id='{$department_id}' data-name='{$employee_name}' data-roster_service_client_id='{$roster_service_data->id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'>{$display}</div>"
+                                'content' => "<div id='employee-{$employee->id}' data-item='employee' data-airline_id='{$airline_id}' data-department_id='{$department_id}' data-name='{$employee_name}' data-roster_service_client_id='{$roster_service_data->id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'>{$display}</div>"
                             ];
                             $is_unassigned = false;
                         }
@@ -229,11 +238,11 @@ class StaffWatchController extends Controller
             // Process Not Available
             if ($employee->notAvailable->count() > 0) {
                 if (isset($roster_services) && $roster_services->count() > 0) {
-                    $group = "data-id='{$employee->id}' data-uname='{$employee_name}'";
+                    $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
                     //$i=$i-1;
                 } else {
                     $numb = $a = $a + 1;
-                    $group = "data-uname='{$employee_name}' data-id='{$employee->id}'";
+                    $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
                 }
                 foreach ($employee->notAvailable as $not_avilable) {
                     $na_start_time = Carbon::parse($not_avilable->from);
