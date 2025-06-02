@@ -62,13 +62,44 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
             'last_pax_boarding_at_gate',
         ];
 
+        $ramp = [
+            'jetway_steps',
+            'jetway_on',
+            'back_steps_used',
+            'jetway_steps_off',
+            'first_pax_off',
+            'last_pax_off',
+            'clearners_on_board',
+            'clearners_off_board',
+            'fueling_start',
+            'fueling_completed',
+            'first_bag_loaded',
+            'last_bag_loaded',
+            'last_bag_offloaded',
+            'bag_search_started',
+            'bag_search_finished',
+            'cabin_bags_at_checkin',
+            'cabin_bags_at_gate',
+            'gate_bags_collects_by_loading_team',
+            'catering_start',
+            'catering_end',
+            'all_doors_closed',
+            'tug_connected',
+            'final_walk_around',
+            'pilot_headset',
+            'ready_to_go',
+            'pushback',
+            'loadsheet_on_board',
+        ];
+
         $pts = $this->data['pts'];
 
         $cAndbCount = collect($checkinandBording)
             ->filter(fn($key) => !is_null($pts[$key] ?? null))
             ->count();
-
-        // dd($cAndbCount);
+        $Rampcount = collect($ramp)
+            ->filter(fn($key) => !is_null($pts[$key] ?? null))
+            ->count();
         // Apply black borders to specific ranges
         $styleArray = [
             'borders' => [
@@ -119,11 +150,21 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
             $thirdBox = 'B41';
             $thirdBox2 = 'G41';
             $graphP = 'G42';
+            $blueRectanglePath3 = public_path('storage/uploads/fhr-images/ramp.png');
         } else {
             $cAndbCount = 200;
             $thirdBox = 'B37';
             $thirdBox2 = 'G37';
             $graphP = 'G39';
+        }
+        if($Rampcount > 24){
+           $blueRectanglePath3 = public_path('storage/uploads/fhr-images/ramp.png');
+           $rampheight = 560;
+           $feedback = 'B71';
+        }else{
+           $blueRectanglePath3 = public_path('storage/uploads/fhr-images/Rectangle.png');
+           $rampheight = 290;
+           $feedback = 'B52';
         }
         if (isset($this->data['companyLogoPath']) && file_exists($this->data['companyLogoPath'])) {
             $drawing = new Drawing();
@@ -231,7 +272,7 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
             $drawing->setWorksheet($sheet);
         }
 
-        $blueRectanglePath3 = public_path('storage/uploads/fhr-images/Rectangle.png'); // Path to the blue rectangle image
+        
         if (file_exists($blueRectanglePath3)) {
             $drawing = new Drawing();
             $drawing->setName('Blue Rectangle');
@@ -241,7 +282,7 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
             $drawing->setOffsetX(-5); // Move 10 pixels left
             $drawing->setResizeProportional(false);
             $drawing->setWidth(310); // Width of the rectangle (in pixels)
-            $drawing->setHeight(290); // Height of the rectangle (in pixels)
+            $drawing->setHeight($rampheight); // Height of the rectangle (in pixels)
             $drawing->setWorksheet($sheet);
         }
         if (isset($this->data['eic']) || isset($this->data['transit'])) {
@@ -307,7 +348,7 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
             $drawing->setName('Blue Rectangle');
             $drawing->setDescription('A blue rectangle shape');
             $drawing->setPath($secondblueRectanglePath5);
-            $drawing->setCoordinates('B52'); // Position the shape at cell A2
+            $drawing->setCoordinates($feedback); // Position the shape at cell A2
             $drawing->setOffsetX(-10); // Move 10 pixels left
             $drawing->setResizeProportional(false);
             $drawing->setWidth(640);
@@ -369,7 +410,7 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
                     37 => 16,
                     38 => 16,
                     39 => 16,
-                    40 => 20,
+                    40 => 16,
                     41 => 16,
                     42 => 16,
                     43 => 16,

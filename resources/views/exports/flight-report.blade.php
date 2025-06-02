@@ -872,6 +872,16 @@
             })
             ->sortBy('abbr'); // Sorting by abbreviation (A to Z)
     @endphp
+    @php
+    $events = [
+        ['label' => 'Cleaning', 'keys' => ['clearners_on_board', 'clearners_off_board'], 'time' => $totalCleaningTime],
+        ['label' => 'Boarding', 'keys' => ['boarding_start_time', 'last_pax_boarding_at_gate'], 'time' => $totalBoardingTime],
+        ['label' => 'Fueling', 'keys' => ['fueling_start', 'fueling_completed'], 'time' => $totalFuelingTime],
+        ['label' => 'Cargo/Baggage Loading', 'keys' => ['first_bag_loaded', 'last_bag_loaded'], 'time' => $totalLoadingTime],
+        ['label' => 'Cargo/Baggage Unloading', 'keys' => ['first_bag_offloaded', 'last_bag_offloaded'], 'time' => $totalUnloadingTime],
+        ['label' => 'Catering', 'keys' => ['catering_start', 'catering_end'], 'time' => $totalCateringTime],
+    ];
+@endphp
     <tbody>
         <tr>
             <th></th>
@@ -891,11 +901,11 @@
                     <td colspan="1"
                         style="text-align: center; white-space:normal; word-wrap:break-word; ">
                         {{ $sortedStaffs[0]['employee_count'] }}</td>
-                    <td colspan="6" style="white-space:normal; word-wrap:break-word;">
+                    <td colspan="5" style="white-space:normal; word-wrap:break-word;">
                         {{ $sortedStaffs[0]['employees']->implode(' , ') }}
                     </td>
                 @else
-                    <td colspan="9">{{ $sortedStaffs[0]['employee_count'] }}</td>
+                    <td colspan="5">{{ $sortedStaffs[0]['employee_count'] }}</td>
                 @endif
             @endif
 
@@ -937,7 +947,7 @@
                     <td colspan="1" style="text-align: center">{{ $sortedStaffs[1]['employee_count'] }}</td>
                     <td colspan="5">{{ $sortedStaffs[1]['employees']->implode(' , ') }}</td>
                 @else
-                    <td colspan="9">{{ $sortedStaffs[1]['employee_count'] }}</td>
+                    <td colspan="5">{{ $sortedStaffs[1]['employee_count'] }}</td>
                 @endif
             @endif
         @endif
@@ -962,6 +972,8 @@
             </tr>
         @else
             @if (!empty($sortedStaffs) && isset($sortedStaffs[2]))
+            <tr>
+                <td colspan="6"></td>
                 <td colspan="1">{{ $sortedStaffs[2]['abbr'] }}</td>
                 @if (isset($staff_option) && $staff_option->field_name === 'name')
                     <td colspan="1" style="text-align: center">{{ $sortedStaffs[2]['employee_count'] }}</td>
@@ -969,6 +981,7 @@
                 @else
                     <td colspan="5">{{ $sortedStaffs[2]['employee_count'] }}</td>
                 @endif
+                 </tr>
             @endif
         @endif
 
@@ -992,6 +1005,7 @@
             </tr>
         @else
             @if (!empty($sortedStaffs) && isset($sortedStaffs[3]))
+            <tr>
                 <td colspan="1">{{ $sortedStaffs[3]['abbr'] }}</td>
                 @if (isset($staff_option) && $staff_option->field_name === 'name')
                     <td colspan="1" style="text-align: center">{{ $sortedStaffs[3]['employee_count'] }}</td>
@@ -1000,6 +1014,7 @@
                     <td colspan="5">{{ $sortedStaffs[3]['employee_count'] }}</td>
                 @endif
             @endif
+            </tr>
         @endif
 
         @if (!empty($pts->first_bag_loaded) || !empty($pts->last_bag_loaded))
@@ -1704,7 +1719,7 @@
 
 <table style="border: 1px solid black; border-collapse: collapse;">
     <thead>
-        <tr></tr>
+        {{-- <tr></tr> --}}
         <tr>
             <th></th>
             <th colspan="12" style="text-align: center">
