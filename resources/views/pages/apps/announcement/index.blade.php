@@ -128,13 +128,17 @@
                     {{-- <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th> --}}
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Announcement Date</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">End Date</th>
-                    <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
+                    <th colspan="2" class="text-center align-middle text-nowrap px-5" colspan="2">Created</th>
+                    <th colspan="2" class="text-center align-middle text-nowrap px-5" colspan="2">Updated</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
                 </tr>
                 <tr>
-                    <th class="px-5">By</th>
-                    <th class="px-5">Datetime</th>
+                    <th class="px-5">User</th>
+                    <th class="px-5">Time</th>
+                    <th class="px-5">User</th>
+                    <th class="px-5">Time</th>
                 </tr>
+                
             </thead>
             <tbody>
             </tbody>
@@ -165,7 +169,7 @@
                         <input type="hidden" id="AnnouncementType" name="AnnouncementType" value="add">
 
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Title</label>
                                 <div class="input-group">
                                     <input required="" name="title" id="title" type="text"
@@ -173,7 +177,7 @@
                                     <span class="error-span"></span>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Announcement</label>
                                 <div class="input-group">
                                     <textarea required="" name="announcement" id="announcement" type="text" autocomplete="off"
@@ -181,7 +185,7 @@
                                     <span class="error-span"></span>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <input class="h-15px w-15px" type="checkbox" name="critical_announcement"
                                     id="critical_announcement" value="yes">
                                 <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
@@ -190,10 +194,13 @@
                                 </label>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-200px">Thumbnail</label>
-                                <div class="input-group">
-                                    <input type="file" autocomplete="off" class="input rounded" value=""
+                            <div class="col-sm-12 d-flex mt-6">
+                                <div class="w-150px">
+                                    <label class="w-200px">Thumbnail</label>
+                                    <label class="mb-0 fs-9">Preffered Size 40px * 40px</label>
+                                </div>
+                                <div class="input-group ps-2">
+                                    <input type="file" autocomplete="off" class="input rounded h-25px" value=""
                                         name="thumbnail" id="thumbnail">
                                     <span class="error-span"></span>
                                 </div>
@@ -201,10 +208,13 @@
                             <div id="ThumbnailImage">
 
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-200px">Card Image</label>
-                                <div class="input-group">
-                                    <input type="file" autocomplete="off" class="input rounded" value=""
+                            <div class="col-sm-12 d-flex mt-6">
+                                <div class="w-150px">
+                                    <label class="w-200px">Card Image</label>
+                                    <label class="mb-0 fs-9">Preffered Size 225px * 200px</label>
+                                </div>
+                                <div class="input-group ps-2">
+                                    <input type="file" autocomplete="off" class="input rounded h-25px" value=""
                                         name="card_img" id="card_img">
                                     <span class="error-span"></span>
                                 </div>
@@ -212,10 +222,13 @@
                             <div id="CardImage">
 
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-200px">Banner Image</label>
-                                <div class="input-group">
-                                    <input type="file" autocomplete="off" class="input rounded" value=""
+                            <div class="col-sm-12 d-flex mt-6">
+                                <div class="w-150px">
+                                    <label class="w-200px">Banner Image</label>
+                                    <label class="mb-0 fs-9">Preffered Size 1000px * 400px</label>
+                                </div>
+                                <div class="input-group ps-2">
+                                    <input type="file" autocomplete="off" class="input rounded h-25px" value=""
                                         name="banner_image" id="banner_image">
                                     <span class="error-span"></span>
                                 </div>
@@ -224,7 +237,7 @@
 
                             </div>
                             @can('Announcement Attachment Create')
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-6">
                                     <label class="w-200px">Attachment</label>
                                     <div class="input-group">
                                         <div id="attachment" class="dropzone dz-clickable p-2" style="width: 100%">
@@ -242,7 +255,7 @@
                                 </div>
                             @endcan
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Station</label>
                                 <div class="input-group">
                                     <select autocomplete="off" name="station_id[]" id="station_id"
@@ -258,7 +271,7 @@
                                 </div>
 
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Department</label>
                                 <div class="input-group">
                                     <select autocomplete="off" multiple="multiple" name="department_id[]"
@@ -273,7 +286,7 @@
                                     <span class="error-span"></span>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Position</label>
                                 <div class="input-group">
                                     <select autocomplete="off" disabled multiple="multiple" name="position_id[]"
@@ -293,7 +306,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Announcement Date</label>
                                 <div class="input-group">
                                     <input required="" type="text" name="announcement_date"
@@ -302,7 +315,7 @@
                                     <span class="error-span"></span>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">End date</label>
                                 <div class="input-group">
                                     <input required="" type="text" name="end_date" id="end_date"
@@ -630,9 +643,11 @@
 
                         const filteredPositions = allPositions.filter(function() {
 
-                            const isSelectAllOption = $(this).val() === "select-all" || $(this).text().toLowerCase().includes("select-all");
-            
-                            return !isSelectAllOption  && departmentIds.includes($(this).data('department').toString()) || $(
+                            const isSelectAllOption = $(this).val() === "select-all" || $(this).text()
+                                .toLowerCase().includes("select-all");
+
+                            return !isSelectAllOption && departmentIds.includes($(this).data(
+                                'department').toString()) || $(
                                 this).val() === "";
                         });
 
@@ -677,13 +692,13 @@
 
                         const icon = iconMap[fileExt] ?? 'default.png';
 
-                        var html = `<div class="col-4" id="row-image-${response.FileId}">
+                        var html = `<div class="col-2" id="row-image-${response.FileId}">
                      <div class="card">
                      <input type="hidden" name="file_array[]" value="${response.FileId}">
-                     <img src="{{ asset('storage/uploads/sample/icon') }}/${icon}" class="card-img-top" alt="...">
-                     <div class="card-body">
+                     <img src="{{ asset('storage/uploads/sample/icon') }}/${icon}" class="card-img-top" height="100px" width="100px" alt="...">
+                     <div class="card-body p-1">
                      <span>${response.FileName}</span>
-                     <a href="javascript:void(0)" data-id="${response.FileId}"  class="Deletefile btn btn-danger">Delete</a>
+                     <a href="javascript:void(0)" data-id="${response.FileId}"  class="Deletefile"><button class="submitButton submitButton-red">Delete</button></a>
                      </div>
                      </div>
                      </div>`
@@ -892,6 +907,14 @@
                             name: 'end_date'
                         },
                         {
+                            data: 'created_by',
+                            name: 'created_by'
+                        },
+                        {
+                            data: 'created_by_date',
+                            name: 'created_by_date'
+                        },
+                        {
                             data: 'updated_by',
                             name: 'updated_by'
                         },
@@ -944,8 +967,8 @@
                         $('#ThumbnailImage').css({
                             "width": "100px",
                             "height": "100px",
-                            "margin-left":"157px",
-                            "margin-top":"10px"
+                            "margin-left": "157px",
+                            "margin-top": "10px"
                         });
                     }
 
@@ -954,8 +977,8 @@
                         $('#bannerImage').css({
                             "width": "100px",
                             "height": "50px",
-                            "margin-left":"157px",
-                            "margin-top":"10px"
+                            "margin-left": "157px",
+                            "margin-top": "10px"
                         });
                     }
 
@@ -964,8 +987,8 @@
                         $('#CardImage').css({
                             "width": "100px",
                             "height": "100px",
-                            "margin-left":"157px",
-                            "margin-top":"10px"
+                            "margin-left": "157px",
+                            "margin-top": "10px"
                         });
                     }
 

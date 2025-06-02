@@ -816,6 +816,9 @@ class EquipmentsController extends Controller
             ->map(function ($equipment) {
 
                 $EquipmentsAssign = $equipment->EquipmentsAssign;
+                $hasAssignment = !empty($equipment->EquipmentsAssign);
+                
+                
                 // Assuming this is a relationship returning one or many assignments
                 //
                 // Check if $EquipmentsAssign exists
@@ -894,6 +897,7 @@ class EquipmentsController extends Controller
                     'mileage_usage' => $equipment->asset_life_span ?? 'N/A',
                     'fuel_consumption' => $equipment->asset_life_span ?? 'N/A',
                     'equipment_status' => $equipment->equipment_status ?? 'N/A',
+                    'hasAssignment' => $hasAssignment, 
 
                 ];
             });
