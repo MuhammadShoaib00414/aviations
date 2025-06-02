@@ -74,7 +74,9 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
    });
 
     Route::prefix('leave')->group(function () {
+        Route::post('get-leave-types', [LeaveController::class, 'getLeaveTypes']);
         Route::post('calculate-totalDays', [LeaveController::class, 'calculateLeaveTotalDays']);
+        Route::post('request-leave', [LeaveController::class, 'requestLeave']);
 
     });
 });
