@@ -96,6 +96,20 @@ use GuzzleHttp\Exception\RequestException;
 //    }
 //}
 
+if (!function_exists('convertTimeZoneOffsetToFloat')) {
+    function convertTimeZoneOffsetToFloat($offset)
+    {
+        preg_match('/([+-])(\d{2}):(\d{2})/', $offset, $matches);
+        if (!$matches) {
+            return 0;
+        }
+        $sign = $matches[1] === '-' ? -1 : 1;
+        $hours = (int) $matches[2];
+        $minutes = (int) $matches[3];
+        return $sign * ($hours + ($minutes / 60));
+    }
+}
+
 if (!function_exists('getCabinSymbolsByAirline')) {
     function getCabinSymbolsByAirline($airline_id)
     {
@@ -7646,6 +7660,18 @@ if (!function_exists('notifyFlightUpdates')) {
     }
 }
 
+if (!function_exists('getTimezoneOffsetAt')) {
+    function getTimezoneOffsetAt($timezone, $dateTime)
+    {
+        $date = new DateTime($dateTime, new DateTimeZone($timezone));
+        $offset = $date->format('P');
+        // if (!empty($offset)) {
+        //     $offset = convertTimeZoneOffsetToFloat($offset);
+        // }
+        return $offset;
+    }
+}
+
 if (!function_exists('updateFlight')) {
     function updateFlight($flight_id, $call_function)
     {
@@ -7762,14 +7788,14 @@ if (!function_exists('updateFlight')) {
                         ->first();
                     if (!empty($departure_airport)) {
                         $departure_airport_id = $departure_airport->id;
-                        $da_timezone = $departure_airport->timezone;
+                        $da_timezone = $departure_airport->tz_database_time_zone;
                     }
                     $arrival_airport = Airport::where('iata_code', $result['to'])
                         ->orWhere('icao_code', $result['to'])
                         ->first();
                     if (!empty($arrival_airport)) {
                         $arrival_airport_id = $arrival_airport->id;
-                        $aa_timezone = $arrival_airport->timezone;
+                        $aa_timezone = $arrival_airport->tz_database_time_zone;
                     }
 
                     if (!empty($flight->departure_airport_id) && $flight->departure_airport_id === $arrival_airport_id) {
@@ -7855,6 +7881,15 @@ if (!function_exists('updateFlight')) {
 
 
                     if ($call_function == "UpdateMissingData") {
+                        if (!empty($da_timezone)) {
+                            $std_offset = getTimezoneOffsetAt($da_timezone, $flight->scheduled_departure_time);
+                            $update_data['std_offset']  =   $std_offset;
+                        }
+                        if (!empty($aa_timezone)) {
+                            $sta_offset = getTimezoneOffsetAt($aa_timezone, $flight->scheduled_arrival_time);
+                            $update_data['sta_offset']  =   $sta_offset;
+                        }
+
                         if (!empty($std) && $std != "—" && ($flight->std === "" || $flight->std === null)) {
                             $update_data['std'] = $result['date'] . " " . $std;
                             if ($flight->created_by_email === 0) {
