@@ -1181,6 +1181,7 @@ links.Timeline.prototype.repaintAxisCharacters = function () {
         characterMajor.style.paddingLeft = "0px";
         characterMajor.style.paddingRight = "0px";
         axis.frame.appendChild(characterMajor);
+        axis.frame.className = "staff_header_crName2";
 
         axis.characterMajor = characterMajor;
         needsReflow = true;
@@ -1927,11 +1928,13 @@ links.Timeline.prototype.repaintGroups = function() {
     if (!dom.groups.background) {
         // create the axis grid line background
         var background = document.createElement("DIV");
-        background.className = "timeline-axis";
+        background.className = "timeline-axis staff_header_s1";
         background.style.position = "absolute";
         background.style.left = "0px";
         background.style.width = "100%";
         background.style.border = "none";
+        background.style.padding = "14px";
+        background.innerHTML = "Sidebar";
 
         frame.appendChild(background);
         dom.groups.background = background;
