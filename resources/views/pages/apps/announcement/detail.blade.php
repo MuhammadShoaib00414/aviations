@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Announcement Datail
+        Announcement Detail
     @endsection
     <style>
         .innerbanner {
