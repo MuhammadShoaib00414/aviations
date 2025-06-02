@@ -297,8 +297,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Device
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -346,8 +347,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Device
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -395,8 +397,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Temporary Register Device
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -479,6 +482,11 @@
             });
             // $(window).on('load', function() {
             function initializeDevicesTable() {
+                
+                if ($.fn.DataTable.isDataTable('#devicesTable')) {
+                    let table = $('#devicesTable').DataTable();
+                    table.destroy();
+                }
 
                 devicesTable = $('#devicesTable').DataTable({
                     ajax: '/user-devices?status=approved',
@@ -614,6 +622,10 @@
 
             function initializePendingDevicesTable() {
 
+                if ($.fn.DataTable.isDataTable('#pendingDevicesTable')) {
+                    let table = $('#pendingDevicesTable').DataTable();
+                    table.destroy();
+                }
 
                 pendingDevicesTable = $('#pendingDevicesTable').DataTable({
                     ajax: '/user-devices?status=pending',
@@ -735,6 +747,11 @@
             }
 
             function initializetemporaryDevicesTable() {
+
+                if ($.fn.DataTable.isDataTable('#temporaryDevicesTable')) {
+                    let table = $('#temporaryDevicesTable').DataTable();
+                    table.destroy();
+                }
 
                 temporaryDevicesTable = $('#temporaryDevicesTable').DataTable({
                     ajax: '/user-devices?status=temporary',
@@ -859,6 +876,11 @@
             }
 
             function initializerejectedDevicesTable() {
+
+                if ($.fn.DataTable.isDataTable('#rejectedDevicesTable')) {
+                    let table = $('#rejectedDevicesTable').DataTable();
+                    table.destroy();
+                }
 
                 rejectedDevicesTable = $('#rejectedDevicesTable').DataTable({
                     ajax: '/user-devices?status=rejected',
@@ -990,9 +1012,20 @@
                     success: function(response) {
                         $('#flash-message-container').html(response.flasher);
 
-                        $('#rejectedDevicesTable').DataTable().ajax.reload();
-                        $('#pendingDevicesTable').DataTable().ajax.reload();
-                        $('#devicesTable').DataTable().ajax.reload();
+                        if ($.fn.DataTable.isDataTable('#rejectedDevicesTable')) {
+                            $('#rejectedDevicesTable').DataTable().ajax.reload();
+                        }
+                        if ($.fn.DataTable.isDataTable('#pendingDevicesTable')) {
+                            $('#pendingDevicesTable').DataTable().ajax.reload();
+                        }
+
+                        if ($.fn.DataTable.isDataTable('#devicesTable')) {
+                            $('#devicesTable').DataTable().ajax.reload();
+                        }
+
+                        initializedTabs.pending = false;
+                        initializedTabs.registered = false;
+                        initializedTabs.rejected = false;
 
                     },
                     error: function(xhr) {
@@ -1014,9 +1047,27 @@
                     },
                     success: function(response) {
                         $('#flash-message-container').html(response.flasher);
-                        $('#rejectedDevicesTable').DataTable().ajax.reload();
-                        $('#pendingDevicesTable').DataTable().ajax.reload();
-                        $('#devicesTable').DataTable().ajax.reload();
+
+                        // $('#rejectedDevicesTable').DataTable().ajax.reload();
+                        // $('#pendingDevicesTable').DataTable().ajax.reload();
+                        // $('#devicesTable').DataTable().ajax.reload();
+
+                        if ($.fn.DataTable.isDataTable('#rejectedDevicesTable')) {
+                            $('#rejectedDevicesTable').DataTable().ajax.reload();
+                        }
+                        if ($.fn.DataTable.isDataTable('#pendingDevicesTable')) {
+                            $('#pendingDevicesTable').DataTable().ajax.reload();
+                        }
+
+                        if ($.fn.DataTable.isDataTable('#devicesTable')) {
+                            $('#devicesTable').DataTable().ajax.reload();
+                        }
+
+
+                        initializedTabs.pending = false;
+                        initializedTabs.registered = false;
+                        initializedTabs.rejected = false;
+
                     },
                     error: function() {
                         alert('Failed to approve device');
@@ -1037,9 +1088,26 @@
                         success: function(response) {
                             $('#flash-message-container').html(response.flasher);
 
-                            $('#rejectedDevicesTable').DataTable().ajax.reload();
-                            $('#pendingDevicesTable').DataTable().ajax.reload();
-                            $('#devicesTable').DataTable().ajax.reload();
+                            // $('#rejectedDevicesTable').DataTable().ajax.reload();
+                            // $('#pendingDevicesTable').DataTable().ajax.reload();
+                            // $('#devicesTable').DataTable().ajax.reload();
+
+                            if ($.fn.DataTable.isDataTable('#rejectedDevicesTable')) {
+                                $('#rejectedDevicesTable').DataTable().ajax.reload();
+                            }
+                            if ($.fn.DataTable.isDataTable('#pendingDevicesTable')) {
+                                $('#pendingDevicesTable').DataTable().ajax.reload();
+                            }
+
+                            if ($.fn.DataTable.isDataTable('#devicesTable')) {
+                                $('#devicesTable').DataTable().ajax.reload();
+                            }
+
+
+                            initializedTabs.pending = false;
+                            initializedTabs.registered = false;
+                            initializedTabs.rejected = false;
+
                         },
                         error: function(xhr) {
                             alert(xhr.responseJSON.message || 'Something went wrong.');
@@ -1061,7 +1129,13 @@
                         success: function(response) {
                             $('#flash-message-container').html(response.flasher);
 
-                            $('#devicesTable').DataTable().ajax.reload();
+                            if ($.fn.DataTable.isDataTable('#devicesTable')) {
+                                $('#devicesTable').DataTable().ajax.reload();
+                            }
+
+
+
+
                         },
                         error: function(xhr) {
                             alert(xhr.responseJSON.message || 'Error occurred');

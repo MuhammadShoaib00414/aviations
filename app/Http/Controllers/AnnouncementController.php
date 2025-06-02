@@ -162,7 +162,7 @@ class AnnouncementController extends Controller
                         $filePath = $attachment['file_path']; // adjust if needed
                         $fileId = $attachment['id']; // for edit/delete actions
 
-                        $html .= '<div style="display: flex; flex-direction: column;">
+                        $html .= '<div style="display: flex;">
                         <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
                           ';
 
@@ -183,7 +183,7 @@ class AnnouncementController extends Controller
 
                         $html .= '</div></div>';
 
-                        //  <div style="display: flex; flex-direction: column;">
+                        //  <div style="display: flex;">
                         //     <div class="btn-group btn-group-sm" role="group" style="margin-top:10px;">
                         //     <button class="editBtn w-45px attachment-edit-btn editDocument rounded-start" data-id="' . $fileId . '">Edit</button>
                         //         <button class="blueBtn w-45px attachment-view-btn viewDocument" data-name="' . $row->title . '" data-url="' . $filePath . '">View</button>
@@ -207,7 +207,7 @@ class AnnouncementController extends Controller
                     $ids = is_array($ids) ? $ids : explode(',', $row->station_id);
                     $ids = array_filter((array) $ids);
                     $names = Airport::whereIn('id', $ids)->pluck('iata_code')->toArray();
-                    return '<div style="display: flex; flex-direction: column; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
+                    return '<div style="display: flex; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
                 })
                 ->addColumn('station_id', function ($row) {
                     return html_entity_decode($row->station_id);;
@@ -218,7 +218,7 @@ class AnnouncementController extends Controller
                     $ids = is_array($ids) ? $ids : explode(',', $row->departments_id);
                     $ids = array_filter((array) $ids);
                     $names = Department::whereIn('id', $ids)->pluck('name')->toArray();
-                    return '<div style="display: flex; flex-direction: column; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
+                    return '<div style="display: flex; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
                 })
 
                 ->addColumn('department_id', function ($row) {
@@ -230,7 +230,7 @@ class AnnouncementController extends Controller
                     $ids = is_array($ids) ? $ids : explode(',', $row->position_id);
                     $ids = array_filter((array) $ids);
                     $names = Position::whereIn('id', $ids)->pluck('name')->toArray();
-                    return '<div style="display: flex; flex-direction: column; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
+                    return '<div style="display: flex; gap: 8px;">' . implode('</div><div>', $names) . '</div>';
                 })
 
                 ->addColumn('position_id', function ($row) {
