@@ -69,7 +69,7 @@
                         {{ $flight_details['departure_airport']['iata_code'] }}</h3>
                     <p class="text-danger mb-0 fw-bold mt-n1">
                         {{ $flight_details['departure_airport']['icao_code'] }}</p>
-                    <p class="text-dark mt-n1 mb-0" style="font-size: 8px"><I>UTC -4:00</I></p>
+                    <p class="text-dark mt-n1 mb-0" style="font-size: 8px"><I>{{ $flight_details['flight']['std_offset']}}</I></p>
 
                 </div>
                 <div class="col p-0">
@@ -158,7 +158,7 @@
                         <p class="text-danger mb-0 fw-bold mt-n1">
                             {{ $flight_details['arrival_airport']['icao_code'] }}
                         </p>
-                          <p class="text-dark mt-n1 mb-0" style="font-size: 8px"><I>UTC -2:00</I></p>
+                          <p class="text-dark mt-n1 mb-0" style="font-size: 8px"><I>{{ $flight_details['flight']['sta_offset']}}</I></p>
                     </div>
                 </div>
             </div>

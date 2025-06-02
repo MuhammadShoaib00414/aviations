@@ -60,14 +60,14 @@ class FetchIMAPManual extends Command
                     $message_body    = trim($attachment_body);
                 }
             }
-            $message_datetime   = trim($message->getDate());
-            if($message?->getHeader()?->delivery_date) {
-                $message_datetime = trim($message->getHeader()->delivery_date);
-            }
+            $message_received   = trim($message->getDate());
+            // if($message?->getHeader()?->delivery_date) {
+            //     $message_datetime = trim($message->getHeader()->delivery_date);
+            // }
             $message_id         = trim($message->getUid());
             $message_subject    = trim($message->getSubject());
             $message_source     = trim($message->getFrom()[0]->mail ?? "");
-            $message_received   = Carbon::parse($message_datetime)->setTimezone('UTC')->toDateTimeString();
+            // $message_received   = Carbon::parse($message_datetime)->setTimezone('UTC')->toDateTimeString();
             $message_body       = str_replace(["<br />","<br>","<br/>"], ["\n","\n","\n"], $message_body);
             $message_body       = strip_tags($message_body);
 

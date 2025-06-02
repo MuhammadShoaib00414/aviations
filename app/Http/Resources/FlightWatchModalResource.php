@@ -56,6 +56,15 @@ class FlightWatchModalResource extends JsonResource
             $aircraft_aircraft_gate .= " | {$capacityString}";
         }
 
+        $std_offset     =   !empty($this->std_offset)?"UTC ".$this->std_offset:"";
+        $sta_offset     =   !empty($this->sta_offset)?"UTC ".$this->sta_offset:"";
+        if (empty($this->std_offset) && !empty($this->departureAirport)) {
+            $std_offset     =   "UTC ".$this->departureAirport->timezone;
+        }
+        if (empty($sta_offset) && !empty($this->arrivalAirport)) {
+            $sta_offset     =   "UTC ".$this->arrivalAirport->timezone;
+        }
+
         return [
             'id' => $this->id,
             'flight_id' => $this->flight_id,
@@ -127,7 +136,6 @@ class FlightWatchModalResource extends JsonResource
                 ],
             ],
             'flight' => [
-
                 'sector_ldm'            => $this->sector_ldm ,
                 'gate'                  => $this->gate ?? '',
                 'gate_dep'              =>  $this->gate_dep?? '',
@@ -141,6 +149,8 @@ class FlightWatchModalResource extends JsonResource
                 'call_sign'             => $this->call_sign,
                 'flight_number_id'      => $this->flight_number_id,
                 'master_id'             =>  $this->master_id,
+                'std_offset'            =>  $std_offset,
+                'sta_offset'            =>  $sta_offset,
                 'std'                   => formatTimestamps($this->std),
                 'ptd'                   => formatTimestamps($this->ptd),
                 'etd'                   => formatTimestamps($this->etd),

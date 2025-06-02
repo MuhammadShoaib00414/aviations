@@ -196,15 +196,20 @@ use App\Http\Controllers\Occ\PaxReportController;
 //         }
 //     });
 
-
-
-//     Route::get('scrapper', function () {
-//         $flights = scrappedfetchFlights("FRA", "LHR", "BA", "04/10/2025", "04/10/2025");
-
-//         echo "<pre>";
-//         print_r($flights);
-//         echo "</pre>";
-//     });
+   
+    Route::get('timezone', function () {
+        $airports = \App\Models\Admin\Airport::all();
+        foreach ($airports as $key => $airport) {
+            if (!empty($airport->tz_database_time_zone)) {
+                $carbon = Carbon::now(new DateTimeZone($airport->tz_database_time_zone));
+                $offset = $carbon->format('P');
+                if (!empty($offset)) {
+                    $offset = convertTimeZoneOffsetToFloat($offset);
+                    $airport->update(['timezone' => $offset]);
+                }
+            }
+        }
+    });
 
 Route::get('/flight-aw/{id}', [ApiTestingController::class, 'flightAware'])->name('updateFlightAware');
 Route::get('/flight-ra/{id}', [ApiTestingController::class, 'flightRadar'])->name('updateFlightRadar');
@@ -213,6 +218,7 @@ Route::get('future-flight-sequences', [ApiTestingController::class, 'futureFligh
 Route::get('sync-aircraft-types', [ApiTestingController::class, 'syncAircraftTypes'])->name('syncAircraftTypes');
 Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('readExcel');
 Route::get('imap-message-parse', [ApiTestingController::class, 'imapMessageParse'])->name('imapMessageParse');
+Route::get('delete-raw-flights', [ApiTestingController::class, 'deleteRawFlights'])->name('deleteRawFlights');
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
 //     $cutoffTime = Carbon::now()->addMinutes(15);
