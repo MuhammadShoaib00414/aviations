@@ -229,11 +229,11 @@ class StaffWatchController extends Controller
             // Process Not Available
             if ($employee->notAvailable->count() > 0) {
                 if (isset($roster_services) && $roster_services->count() > 0) {
-                    $group = "data-id='{$employee->id}' data-uname='{$employee_name}'";
+                    $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
                     //$i=$i-1;
                 } else {
                     $numb = $a = $a + 1;
-                    $group = "data-uname='{$employee_name}' data-id='{$employee->id}'";
+                    $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
                 }
                 foreach ($employee->notAvailable as $not_avilable) {
                     $na_start_time = Carbon::parse($not_avilable->from);
