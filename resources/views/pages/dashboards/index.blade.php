@@ -16,6 +16,7 @@
             justify-content: center;
             font-weight: bold;
             color: #fff;
+            margin-top: -50px
         }
 
         .news-ticker-item {
@@ -547,7 +548,7 @@
 
                             </div>
                             <div class="d-flex flex-column w-75 ms-xxl-4 ms-lg-2">
-                                <div class="d-flex">
+                                <div class="d-flex justify-content-between">
                                     <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
                                         class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
                                     <span class="text-gray-600 fw-semibold w-25 mt-1 pe-3 text-end ">
