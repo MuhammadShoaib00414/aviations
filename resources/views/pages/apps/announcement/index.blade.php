@@ -115,7 +115,7 @@
         <table class="table dataTable no-footer mt-4 tableStandard" id="AnnouncementTable">
             <thead class="h-20px">
                 <tr>
-                    <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                    <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Title</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Announcement</th>
                     <th rowspan="2" class="text-center align-middle text-nowrap px-5">Critical Announcement</th>
@@ -941,7 +941,9 @@
                     if (rowData.thumbnail) {
                         $('#ThumbnailImage').css({
                             "width": "100px",
-                            "height": "100px"
+                            "height": "100px",
+                            "margin-left":"157px",
+                            "margin-top":"10px"
                         });
                     }
 
@@ -949,7 +951,9 @@
                     if (rowData.banner) {
                         $('#bannerImage').css({
                             "width": "100px",
-                            "height": "100px"
+                            "height": "50px",
+                            "margin-left":"157px",
+                            "margin-top":"10px"
                         });
                     }
 
@@ -957,7 +961,9 @@
                     if (rowData.card) {
                         $('#CardImage').css({
                             "width": "100px",
-                            "height": "100px"
+                            "height": "100px",
+                            "margin-left":"157px",
+                            "margin-top":"10px"
                         });
                     }
 
