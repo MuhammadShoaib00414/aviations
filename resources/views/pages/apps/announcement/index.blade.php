@@ -165,7 +165,7 @@
                         <input type="hidden" id="AnnouncementType" name="AnnouncementType" value="add">
 
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Title</label>
                                 <div class="input-group">
                                     <input required="" name="title" id="title" type="text"
@@ -173,7 +173,7 @@
                                     <span class="error-span"></span>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Announcement</label>
                                 <div class="input-group">
                                     <textarea required="" name="announcement" id="announcement" type="text" autocomplete="off"
@@ -181,7 +181,7 @@
                                     <span class="error-span"></span>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <input class="h-15px w-15px" type="checkbox" name="critical_announcement"
                                     id="critical_announcement" value="yes">
                                 <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
@@ -190,7 +190,7 @@
                                 </label>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Thumbnail</label>
                                 <div class="input-group">
                                     <input type="file" autocomplete="off" class="input rounded" value=""
@@ -201,7 +201,7 @@
                             <div id="ThumbnailImage">
 
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Card Image</label>
                                 <div class="input-group">
                                     <input type="file" autocomplete="off" class="input rounded" value=""
@@ -212,7 +212,7 @@
                             <div id="CardImage">
 
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Banner Image</label>
                                 <div class="input-group">
                                     <input type="file" autocomplete="off" class="input rounded" value=""
@@ -224,7 +224,7 @@
 
                             </div>
                             @can('Announcement Attachment Create')
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-6">
                                     <label class="w-200px">Attachment</label>
                                     <div class="input-group">
                                         <div id="attachment" class="dropzone dz-clickable p-2" style="width: 100%">
@@ -242,7 +242,7 @@
                                 </div>
                             @endcan
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Station</label>
                                 <div class="input-group">
                                     <select autocomplete="off" name="station_id[]" id="station_id"
@@ -258,7 +258,7 @@
                                 </div>
 
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Department</label>
                                 <div class="input-group">
                                     <select autocomplete="off" multiple="multiple" name="department_id[]"
@@ -273,7 +273,7 @@
                                     <span class="error-span"></span>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Position</label>
                                 <div class="input-group">
                                     <select autocomplete="off" disabled multiple="multiple" name="position_id[]"
@@ -293,7 +293,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">Announcement Date</label>
                                 <div class="input-group">
                                     <input required="" type="text" name="announcement_date"
@@ -302,7 +302,7 @@
                                     <span class="error-span"></span>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-6">
                                 <label class="w-200px">End date</label>
                                 <div class="input-group">
                                     <input required="" type="text" name="end_date" id="end_date"
