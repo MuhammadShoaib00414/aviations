@@ -363,7 +363,6 @@ class ServiceController extends Controller
                     'TURN_RELEASE_TIME' => $service->turn_release_time ? $service->turn_release_time . ' Minutes ' . $service->turn_release_type : ''
                 ];
 
-                // Naye values prepare karo (new values)
                 $newValues = [
                     'ABBR' => $request->abbr,
                     'Name' => $request->name,
@@ -515,9 +514,11 @@ class ServiceController extends Controller
     public function delete($id)
     {
         $service = Service::find($id);
+
+        // Save User Activity Here
+         
         $module = Module::where('name', 'Airline Service')->first();
 
-        // SaveUserActivity($module->id, 'Deleted', null, null, $service->abbr);
         SaveUserActivity(
             [
                 'moduleId' =>  $module->id,
