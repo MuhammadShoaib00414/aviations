@@ -123,6 +123,7 @@ use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\Occ\PaxReportController;
 
+
 //     use Webklex\IMAP\Facades\Client;
 //     use App\Models\Admin\IMAPMsgs;
 //     use App\libraries\MVTMessageParser;
@@ -197,6 +198,11 @@ use App\Http\Controllers\Occ\PaxReportController;
 //     });
 
 
+Route::get('/test-aero', function () {
+    $testData = '5178';
+    $result = processAeroDataBox($testData);
+    return $result;
+});
 Route::get('timezone', function () {
     $airports = \App\Models\Admin\Airport::all();
     foreach ($airports as $key => $airport) {
@@ -1256,7 +1262,8 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/admin/services/create', [ServiceController::class, 'create'])->name('services.create')->middleware('can:Services Create');
             Route::post('admin/airline/service/add', [ServiceController::class, 'store'])->name('services.store');
             Route::get('/admin/services/edit/{id}', [ServiceController::class, 'edit'])->name('services.edit');
-            Route::delete('/admin/airline/service/delete/{id}', [ServiceController::class, 'delete'])->name('airline-service.delete')->middleware('can:Services Delete');;
+            Route::delete('/admin/airline/service/delete/{id}', [ServiceController::class, 'delete'])->name('airline-service.delete')->middleware('can:Services Delete');
+            ;
             Route::get('/admin/airline/service/edit/{id}', [ServiceController::class, 'edit'])->name('airline-service.edit')->middleware('can:Services Edit');
             Route::get('/admin/services-logs', [ServiceController::class, 'getServiceLog'])->name('services.getServiceLog')->middleware('can:Services');
 
