@@ -166,7 +166,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mx-1 mt-4">
+                    {{-- <div class="col mx-1 mt-4">
                         <label class="mb-0 w-60px ms-2">OTP</label>
                         <div class="input-group">
                             <select class="input rounded h-25px type" id="otp" name="otp">
@@ -179,7 +179,7 @@
                                 <option value="others">Others</option>
                             </select>
                         </div>
-                    </div>
+                    </div> --}}
                     <div class="col mx-1 mt-4">
                         <div>
                             <label class=" fs-7 ms-2 mb-0 mt-1" for="from_date">From</label>

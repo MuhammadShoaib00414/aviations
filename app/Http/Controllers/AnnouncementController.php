@@ -293,6 +293,12 @@ class AnnouncementController extends Controller
                     }
 
                 })
+                ->addColumn('critical_announcement_value',function($row){
+
+                    return $row->critical_announcement;  
+                    
+
+                })
 
                 
                 ->rawColumns(['station_id', 'station', 'departments', 'positions', 'department_id', 'position_id', 'action', 'thumbnail', 'banner', 'card', 'attachments'])
