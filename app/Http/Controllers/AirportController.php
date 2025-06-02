@@ -96,63 +96,39 @@ class AirportController extends Controller
                 })
                 ->addColumn('handling_airports', function ($row) {
                     if ($row->handling_airport) {
-                        return '<div class="text-center">
-                        <i class="fa-solid fa-check" style="color: #28a745 !important;">
-                            <span class="d-none">✓</span>
-                        </i>
-                    </div>';
+                        return '✔️';
                     } else {
                         return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
-                                    <span class="d-none">x</span>
-                                </i>
+                               ❌
                             </div>';
                     }
                 })
                 ->addColumn('staff_locations', function ($row) {
 
                     if ($row->staff_locations == 'Active') {
-                        return '<div class="text-center">
-                        <i class="fa-solid fa-check" style="color: #28a745 !important;">
-                            <span class="d-none">✓</span>
-                        </i>
-                    </div>';
+                        return '✔️';
                     } else {
                         return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
-                                    <span class="d-none">x</span>
-                                </i>
+                               ❌
                             </div>';
                     }
                 })
                 ->addColumn('flight_watch', function ($row) {
                     if ($row->flight_watch == 1) {
-                        return '<div class="text-center">
-                                    <i class="fa-solid fa-check" style="color: #28a745 !important;">
-                                        <span class="d-none">✓</span>
-                                    </i>
-                                </div>';
+                        return '✔️';
                     } else {
                         return '<div class="text-center">
-                                    <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
-                                        <span class="d-none">x</span>
-                                    </i>
+                                 ❌
                                 </div>';
                     }
                 })
                 ->addColumn('email_fordwarding', function ($row) {
                     if ($row->stop_emails == 1) {
                         return '<div class="text-center">
-                                    <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
-                                        <span class="d-none">x</span>
-                                    </i>
+                                 ❌
                                 </div>';
                     } else {
-                        return '<div class="text-center">
-                                    <i class="fa-solid fa-check" style="color: #28a745 !important;">
-                                        <span class="d-none">✓</span>
-                                    </i>
-                                </div>';
+                        return '✔️';
                     }
                 })
                 ->addColumn('actions', function ($row) {
@@ -858,7 +834,7 @@ class AirportController extends Controller
             foreach ($airportTerminals as $key => $airportTerminal) {
                 $terminal_name = ltrim($airportTerminal->terminal_name, 'T-');
                 $result .= '<div class="row">
-                    <div class="col-sm-12 d-flex my-2">
+                    <div class="col-sm-12 d-flex mt-7">
 
                         <label class="w-100px">Terminal:</label>
                         <div class="input-group">
