@@ -287,6 +287,12 @@ class Flight extends Model
     {
         return $this->hasOne(Ckin::class, 'flight_id', 'id')->orderBy('created_at', 'desc');
     }
+
+    public function ptsData()
+    {
+        return $this->hasOne(Pts::class, 'flight_id', 'id')->orderBy('created_at', 'desc');
+    }
+
     public function airline(): BelongsTo
     {
         return $this->belongsTo(Airline::class, 'airline_id');

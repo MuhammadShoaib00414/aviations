@@ -437,6 +437,7 @@ class FlightCommController extends Controller
             'zone_seating:id,flight_id,oa,ob,oc,od,oe',
             'catering:id,flight_id,std_meal_f,spcl_meal_f,std_meal_c,spcl_meal_c,std_meal_w,spcl_meal_w,std_meal_y,spcl_meal_y,std_meal_inf,spcl_meal_inf',
             'arrData:id,flight_id,lofo,lofo_remarks,start_time,end_time,mhb_ahl,ohd,dpr',
+            'ptsData',
             'messageData'
 
 
@@ -868,6 +869,55 @@ class FlightCommController extends Controller
 
             ] : null,
 
+            'pts' => $flight->ptsData ? [
+                'jetway steps' => $flight->ptsData->jetway_steps,
+                'jetway on' => $flight->ptsData->jetway_on,
+                'back steps used' => $flight->ptsData->back_steps_used,
+                'first pax off' => $flight->ptsData->first_pax_off,
+                'last pax off' => $flight->ptsData->last_pax_off,
+                'cleaners on board' => $flight->ptsData->clearners_on_board,
+                'cleaners off board' => $flight->ptsData->clearners_off_board,
+                'fuelling start' => $flight->ptsData->fueling_start,
+                'fuelling completed' => $flight->ptsData->fueling_completed,
+                'gate open' => $flight->ptsData->gate_open,
+                'crew at gate' => $flight->ptsData->crew_at_gate,
+                'first pax on board' => $flight->ptsData->first_pax_on_board,
+                'last pax on board' => $flight->ptsData->last_pax_on_board,
+                'first bag loaded' => $flight->ptsData->first_bag_loaded,
+                'last bag loaded' => $flight->ptsData->last_bag_loaded,
+                'first bag offloaded' => $flight->ptsData->first_bag_offloaded,
+                'last bag offloaded' => $flight->ptsData->last_bag_offloaded,
+                'bag search started' => $flight->ptsData->bag_search_started,
+                'bag search finished' => $flight->ptsData->bag_search_finished,
+                'loadsheet on board' => $flight->ptsData->loadsheet_on_board,
+                'all doors closed' => $flight->ptsData->all_doors_closed,
+                'jetway steps off' => $flight->ptsData->jetway_steps_off,
+                'tug connected' => $flight->ptsData->tug_connected,
+                'final walk around' => $flight->ptsData->final_walk_around,
+                'pilot headset' => $flight->ptsData->pilot_headset,
+                'ready to go' => $flight->ptsData->ready_to_go,
+                'pushback' => $flight->ptsData->pushback,
+                'cabin bags at checkin' => $flight->ptsData->cabin_bags_at_checkin,
+                'cabin bags at gate' => $flight->ptsData->cabin_bags_at_gate,
+                'all doors and panels are closed' => $flight->ptsData->all_doors_and_panels_are_closed,
+                'ckin open' => $flight->ptsData->ckin_open,
+                'ckin closed' => $flight->ptsData->ckin_closed,
+                'catering start'=> $flight->ptsData->catering_start,
+                'catering end' => $flight->ptsData->catering_end,
+                'accepted pax' => $flight->ptsData->accepted_pax,
+                'boarding start time' => $flight->ptsData->boarding_start_time,
+                'pre boarding started' => $flight->ptsData->pre_boarding_started,
+                'first pax boarded gate' => $flight->ptsData->first_pax_boarding_at_gate,
+                'last pax boarded gate' => $flight->ptsData->last_pax_boarding_at_gate,
+                'gate bags collected by loading team' => $flight->ptsData->gate_bags_collected_by_loading_team,
+                'first bag baggage belt' => $flight->ptsData->first_bag_baggage_belt,
+                'last bag baggage belt' => $flight->ptsData->last_bag_baggage_belt,
+                'mhb ahl' => $flight->ptsData->mhb_ahl,
+                'mhb ohd' => $flight->ptsData->mhb_ohd,
+                'mhb dhr' => $flight->ptsData->mhb_dhr,
+
+            ] : null,
+
             'pic' => $pic,
             'messages' => [
                 'mvt_departure' => $flight->messageData
@@ -1158,82 +1208,7 @@ class FlightCommController extends Controller
      * )
      */
 
-//    public function sendMessage(Request $request, FlightChatNotifier $notifier)
-//    {
-//        $validator = Validator::make($request->all(), [
-//            'flight_id' => 'required|integer',
-//        ]);
-//
-//        if ($validator->fails()) {
-//            $errors = $validator->errors()->toArray();
-//            foreach ($errors as $error) {
-//                return RESTAPIHelper::response($error[0], false, 'validation_error');
-//            }
-//        }
-//
-//
-//        if ($request->hasFile('file')) {
-//            $file = $request->file('file');
-//            $file_name = time() . '_' . $file->getClientOriginalName();
-//
-//            $destinationPath = 'storage/attachment/';
-//            $file->move($destinationPath, $file_name);
-//
-//            $chat = new Chat;
-//            $chat->flight_id = $request->flight_id;
-//            $chat->sender_id = Auth::user()->id;
-//            $chat->attachment = $destinationPath . $file_name;
-//            $chat->file_name = $file->getClientOriginalName();
-//            $chat->type = $request->type;
-//            $chat->message = $request->message;
-//            $chat->save();
-//
-//            $data = [
-//                'sender_id' => Auth::user()->name,
-//                'attachment' => $destinationPath . $file_name,
-//                'file_name' => $file->getClientOriginalName(),
-//                'type' => $request->type,
-//                'message' => $request->message,
-//            ];
-//
-//            return RESTAPIHelper::response($data, true, 'Attachment Send Successfully!');
-//        }else{
-//
-//            $chat_message = trim($request->message) ?? "";
-//            if (!empty($chat_message)) {
-//                $chat = new Chat;
-//                $chat->message = $request->chat_message;
-//                $chat->flight_id = $request->flight_id;
-//                $chat->sender_id = Auth::user()->id;
-//                $chat->save();
-//                if (!empty($chat)) {
-//                    $users = User::select('id')->get();
-//                    foreach ($users as $key => $user) {
-//                        // $is_seen    =   0;
-//                        if (Auth::user()->id != $user->id) {
-//                            ChatRecipient::create([
-//                                'chat_id' => $chat->id,
-//                                'recipient_id' => $user->id,
-//                            ]);
-//                        }
-//                    }
-//                }
-//            }
-//            $notifier->notify($chat);
-//
-//            $data = [
-//                'sender_id' => Auth::user()->name,
-//                'message' => $request->message,
-//            ];
-//            return RESTAPIHelper::response($data, true, 'Message sent successfully!');
-//
-//        }
-//
-//
-//
-//
-//
-//    }
+
 
     public function sendMessage(Request $request, FlightChatNotifier $notifier)
     {
@@ -1273,13 +1248,31 @@ class FlightCommController extends Controller
         $chat->save();
 
         // Notify all other users
-        $users = User::select('id')->where('id', '!=', Auth::id())->get();
-        foreach ($users as $user) {
-            ChatRecipient::create([
+//        $users = User::select('id')->where('id', '!=', Auth::id())->get();
+        $currentUserId = Auth::id();
+
+        $userIds = User::where('id', '!=', $currentUserId)
+            ->pluck('id')
+            ->toArray();
+
+        $recipientData = array_map(function($userId) use ($chat) {
+            return [
                 'chat_id' => $chat->id,
-                'recipient_id' => $user->id,
-            ]);
+                'recipient_id' => $userId,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }, $userIds);
+
+        if (!empty($recipientData)) {
+            ChatRecipient::insert($recipientData);
         }
+//        foreach ($users as $user) {
+//            ChatRecipient::create([
+//                'chat_id' => $chat->id,
+//                'recipient_id' => $user->id,
+//            ]);
+//        }
 
         $notifier->notify($chat);
 
