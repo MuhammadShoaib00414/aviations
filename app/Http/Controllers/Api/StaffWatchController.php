@@ -100,9 +100,15 @@ class StaffWatchController extends Controller
             ->where('status', '1')
             ->get();
 
-        $employees      = Employee::with(['leaves', 'notAvailable'])
-            ->wherehas('user', function ($query) use ($airportId_id) {
-                $query->where('airport_id', $airportId_id);
+        // $employees      = Employee::with(['leaves', 'notAvailable'])
+        //     ->wherehas('user', function ($query) use ($airportId_id) {
+        //         $query->where('airport_id', $airportId_id);
+        //     })
+        //     ->where('is_active', 1)
+        //     ->get();
+            $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
+            ->whereHas('staffAirports', function ($query) use ($airportId_id) {
+                $query->where('airport_id', $airportId_id); 
             })
             ->where('is_active', 1)
             ->get();

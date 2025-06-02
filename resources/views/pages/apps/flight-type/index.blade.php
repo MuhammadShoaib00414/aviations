@@ -243,7 +243,7 @@
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {
-                        leftColumns: 2
+                        leftColumns: 3
                     },
                     "columns": [{
                             data: 'DT_RowIndex',
