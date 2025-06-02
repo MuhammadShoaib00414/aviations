@@ -521,7 +521,7 @@ class RosterController extends Controller
                 'airlineSlaService',
                 'createdByUser',
                 'updatedByUser'
-            ])->where('deleted_at', null)
+            ])->where('is_active', 1)
 
             ->when($request->roster_type_id, function ($q) use ($request) {
                 $typeIds = (array) $request->roster_type_id;
