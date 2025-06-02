@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 
 class FlightTypeController extends Controller
 {
-    const FLIGHT_TYPE_ADDED_SUCCESSFULLY = "Flight type added successfully";
+    const FLIGHT_TYPE_ADDED_SUCCESSFULLY = "Flight type added";
 
     public function index()
     {
@@ -142,8 +142,8 @@ class FlightTypeController extends Controller
 
             if (!empty($flight_type)) {
                 $reply  =   1;
-                Flasher::addSuccess('Flight type added successfully!');
-                //                $msg    =   "Flight type added successfully";
+                Flasher::addSuccess('Flight type added');
+                //                $msg    =   "Flight type added";
             } else {
                 Flasher::addError('Flight type not creat!');
                 //                $msg    =   "Flight type not creat.";
@@ -270,8 +270,8 @@ class FlightTypeController extends Controller
                 'updated_by_time' => now(),
             ]);
             $reply  =   1;
-            Flasher::addSuccess('Flight type update successfully!');
-            //            $msg    =   "Flight type update successfully";
+            Flasher::addSuccess('Flight type update');
+            //            $msg    =   "Flight type update";
         } catch (\Exception $e) {
             DB::rollback();
             Flasher::addError('Flight number not creat!');
@@ -329,8 +329,8 @@ class FlightTypeController extends Controller
 
             Flighttype::where('id', $request->id)->delete();
             $reply  =   1;
-            Flasher::addSuccess('Flight type delete successfully!');
-            //            $msg    =   "Flight type delete successfully";
+            Flasher::addSuccess('Flight type delete');
+            //            $msg    =   "Flight type delete";
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json([

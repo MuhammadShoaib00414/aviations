@@ -475,15 +475,15 @@ class AirportController extends Controller
                         }
                     }
                 }
-                // Flasher::addSuccessr('Airport update successfully!');
+                // Flasher::addSuccessr('Airport update!');
 
-                // return redirect()->back()->with('success', 'Airport update successfully');
+                // return redirect()->back()->with('success', 'Airport update');
                 // return response()->json([
                 //     'success' => true,
                 //     'flasher' =>Flasher::render(),
                 // ]);
-                //                Flasher::addSuccess('Airport update successfully!');
-                ////                $msg = "Airport update successfully.";
+                //                Flasher::addSuccess('Airport update!');
+                ////                $msg = "Airport update.";
                 //                $reply = 1;
             } else {
                 Flasher::addError('No Airport found');
@@ -492,7 +492,7 @@ class AirportController extends Controller
 
             DB::commit();
 
-            return redirect()->back()->with('success', 'Airport update successfully');
+            return redirect()->back()->with('success', 'Airport update');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -508,7 +508,7 @@ class AirportController extends Controller
 
         if ($reply == 1) {
             DB::commit();
-            return redirect()->back()->with('success', 'Airport update successfully');
+            return redirect()->back()->with('success', 'Airport update');
 
             return response()->json([
                 'flasher' => Flasher::render(),
@@ -648,7 +648,7 @@ class AirportController extends Controller
             if (!empty($airport)) {
                 $airport->delete();
                 Flasher::addSuccess('Airport delete');
-                //                $msg = "Airport delete successfully.";
+                //                $msg = "Airport delete.";
                 $reply = 1;
             }
         } catch (\Exception $e) {
@@ -696,7 +696,7 @@ class AirportController extends Controller
         DB::beginTransaction();
         try {
             Airport::whereIn('id', $request->airport_ids)->delete();
-            $msg = "Airports deleted successfully.";
+            $msg = "Airports deleted.";
             $reply = 1;
         } catch (\Exception $e) {
             DB::rollback();
@@ -1412,11 +1412,11 @@ class AirportController extends Controller
     public function update_airport_status($status, Airport $airport)
     {
         try {
-            $message = "Airport Disabled Successfully!";
+            $message = "Airport Disabled";
             $airport->status = trim($status);
             $airport->save();
             if ($status == "Active") {
-                $message = "Airport Enabled Successfully!";
+                $message = "Airport Enabled";
             }
             return response()->json(['status' => 'success', 'message' => $message]);
         } catch (\Exception $exception) {
