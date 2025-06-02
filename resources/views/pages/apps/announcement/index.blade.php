@@ -630,7 +630,9 @@
 
                         const filteredPositions = allPositions.filter(function() {
 
-                            return departmentIds.includes($(this).data('department').toString()) || $(
+                            const isSelectAllOption = $(this).val() === "select-all" || $(this).text().toLowerCase().includes("select-all");
+            
+                            return !isSelectAllOption  && departmentIds.includes($(this).data('department').toString()) || $(
                                 this).val() === "";
                         });
 
@@ -977,7 +979,7 @@
 
                     $('#department_id').val(departmentIds).trigger('change');
                     $('#station_id').val(stationIds).trigger('change');
-                    if (rowData.critical_announcement == "yes") {
+                    if (rowData.critical_announcement_value == "yes") {
                         $('#critical_announcement').prop('checked', true);
                     }
 
