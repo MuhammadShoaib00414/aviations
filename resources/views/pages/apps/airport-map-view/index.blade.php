@@ -16,6 +16,22 @@
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <style>
+            .last_updated_date_class {
+                display: inline-block;
+    padding: 0px 0px;
+    border-radius: 0px;
+    background: linear-gradient(#003f00, #007107);
+    border-color: #000;
+    border-width: 2px /*border-radius: 5px;*/;
+    color: white;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    border: 1px solid black;
+    text-align: center;
+    min-width: 160px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
             #map {
                 height: 500px;
             }
@@ -39,6 +55,10 @@
 
             .topHead {
                 background-color: #90cdff59
+            }
+
+            .last_updated_date_class .last_updated_date {
+                display: none !important;
             }
 
             @media (min-width: 992px) {
@@ -294,10 +314,12 @@
             .text-dark.align-items:where(:not(:has(*))) {
                 width: 90px !important;
             }
-            .one.fs-xxl-8.fs-9.text-dark.ps-1.inline-flex{
+
+            .one.fs-xxl-8.fs-9.text-dark.ps-1.inline-flex {
                 font-size: 0.75rem !important;
             }
-            .favorite-icon{
+
+            .favorite-icon {
                 top: 1px !important
             }
         </style>
@@ -341,8 +363,8 @@
             }
 
             /*.tab-pane {
-                                                            animation: slideIn 0.5s ease-in-out;
-                                                        }*/
+                                                                    animation: slideIn 0.5s ease-in-out;
+                                                                }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -481,7 +503,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                                                            min-width: 315px;*/
+                                                                    min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -579,14 +601,14 @@
             }
 
             /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                                                            content: "";
-                                                            position: absolute;
-                                                            width: 6px;
-                                                            min-height: 46px;
-                                                            background-color: #0040ff;
-                                                            top: 0px;
-                                                            left: 0px;
-                                                        }*/
+                                                                    content: "";
+                                                                    position: absolute;
+                                                                    width: 6px;
+                                                                    min-height: 46px;
+                                                                    background-color: #0040ff;
+                                                                    top: 0px;
+                                                                    left: 0px;
+                                                                }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -825,10 +847,10 @@
             .leftPanelItemActive {
                 background: pink;
                 /* background: #4b0004;
-                background: linear-gradient(#750000, #4b0004);
-                border-color: #000;
-                border-width: 2px;
-                /* border-radius: 5px; */
+                        background: linear-gradient(#750000, #4b0004);
+                        border-color: #000;
+                        border-width: 2px;
+                        /* border-radius: 5px; */
                 /* box-shadow: 1px 2px 1px rgba(0, 0, 0, .5);  */
 
             }
@@ -1195,8 +1217,8 @@
 
             /* Additional styling */
             /*.scroll-y {
-                                                            overflow-y: auto;
-                                                        }*/
+                                                                    overflow-y: auto;
+                                                                }*/
 
             /* Make card-header sticky */
             .sticky {
@@ -1245,9 +1267,9 @@
             }
 
             /*.cfgHeading, .bkdHeading, .actHeading {
-                                                            font-weight:700!important;
-                                                            color: rgb(12, 175, 85)!important;
-                                                        }*/
+                                                                    font-weight:700!important;
+                                                                    color: rgb(12, 175, 85)!important;
+                                                                }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1417,6 +1439,48 @@
             .numInputWrapper span:after {
                 right: 1px !important;
             }
+
+            .flight-badges-container {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.9);
+                padding: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                max-height: 100px;
+                overflow-y: auto;
+                z-index: 1000;
+            }
+
+            .flight-badge {
+                padding: 5px 10px;
+                background: #fff;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                font-size: 12px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            }
+
+            .flight-badge:hover {
+                background: #f8f9fa;
+            }
+
+            .flight-badge.active {
+                border-color: #0077b6;
+                background: #e6f3f8;
+            }
+
+            .flight-badge img {
+                width: 16px;
+                height: 16px;
+            }
         </style>
     @endpush
     <input class="form-control py-0 px-1 h-30px dateFilter" id="input_date" name="go_to_date"
@@ -1526,10 +1590,8 @@
             </div>
             <div class="map position-relative w-100">
                 <div style="position: relative; padding-bottom:75%; height: 0; overflow: hidden;">
-                    <div id="map"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
+                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
                     </div>
-
                 </div>
             </div>
 
@@ -1546,6 +1608,7 @@
                             ALL
                         </div>
                     </div>
+                    
                     <div class="tab-pane active bg-color-white w-100 departureFlightTab" id="DeparturesFlightTab">
                         <div class="card-body p-1 " id="kt_chat_contacts_body">
                             <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
@@ -1575,7 +1638,8 @@
     @push('scripts')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
         <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
@@ -1613,7 +1677,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -1628,7 +1692,7 @@
 
                 $('#dep-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchDeparturesFlight').on('keyup', function() {
+                $('#searchDeparturesFlight').on('keyup', function () {
                     depFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -1650,7 +1714,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -1665,7 +1729,7 @@
 
                 $('#arr-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchArrivalsFlight').on('keyup', function() {
+                $('#searchArrivalsFlight').on('keyup', function () {
                     arrFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -1687,7 +1751,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -1702,7 +1766,7 @@
 
                 $('#all-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchAllFlight').on('keyup', function() {
+                $('#searchAllFlight').on('keyup', function () {
                     allFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -1724,7 +1788,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -1739,7 +1803,7 @@
 
                 $('#cancelled-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchCancelledFlight').on('keyup', function() {
+                $('#searchCancelledFlight').on('keyup', function () {
                     cancelledFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -1768,12 +1832,12 @@
                 cancelledFlightsTable.search(searchValue).draw();
             }
 
-            $(document).ready(function() {
+            $(document).ready(function () {
                 const $searchContainer = $('.flightSearchContainer');
                 const $searchIcon = $('.searchFlight');
 
                 // Toggle visibility on icon click
-                $searchIcon.on('click', function(e) {
+                $searchIcon.on('click', function (e) {
                     e.stopPropagation();
 
                     const isVisible = !$searchContainer.hasClass('d-none');
@@ -1785,9 +1849,9 @@
 
                         // Use setTimeout to let this click finish before listening to outside clicks
                         setTimeout(() => {
-                            $(document).one('click.closeSearch', function(event) {
+                            $(document).one('click.closeSearch', function (event) {
                                 if (!$(event.target).closest(
-                                        '.flightSearchContainer, .searchFlight').length) {
+                                    '.flightSearchContainer, .searchFlight').length) {
                                     $searchContainer.addClass('d-none');
                                 }
                             });
@@ -1796,12 +1860,12 @@
                 });
 
                 // Prevent click inside input from closing
-                $searchContainer.on('click', function(e) {
+                $searchContainer.on('click', function (e) {
                     e.stopPropagation();
                 });
 
                 // ESC closes search
-                $(document).on('keydown', function(e) {
+                $(document).on('keydown', function (e) {
                     if (e.key === 'Escape') {
                         $searchContainer.addClass('d-none');
                     }
@@ -1810,13 +1874,13 @@
                 anyChange();
 
                 // Update search functionality to handle both tables
-                $('#searchAllFlights').on('keyup', function() {
+                $('#searchAllFlights').on('keyup', function () {
                     var searchValue = $(this).val();
                     depFlightsTable.search(searchValue).draw();
                     arrFlightsTable.search(searchValue).draw();
                 });
 
-                $('#btn_prev_date').off('click').on('click', function() {
+                $('#btn_prev_date').off('click').on('click', function () {
                     $('#searchAllFlight').val("");
                     $('#searchArrivalsFlight').val("");
                     $('#searchDeparturesFlight').val("");
@@ -1829,7 +1893,7 @@
                     anyChange();
                 });
 
-                $('#btn_next_date').off('click').on('click', function() {
+                $('#btn_next_date').off('click').on('click', function () {
                     $('#searchAllFlight').val("");
                     $('#searchArrivalsFlight').val("");
                     $('#searchDeparturesFlight').val("");
@@ -1842,7 +1906,7 @@
                     anyChange();
                 });
 
-                $(".dateSubmitButton").off('click').on("click", function() {
+                $(".dateSubmitButton").off('click').on("click", function () {
                     $('#searchAllFlight').val("");
                     $('#searchArrivalsFlight').val("");
                     $('#searchDeparturesFlight').val("");
@@ -1851,7 +1915,7 @@
                     anyChange();
                 });
 
-                $("#refresh").off('click').on("click", function() {
+                $("#refresh").off('click').on("click", function () {
                     $('#searchAllFlight').val("");
                     $('#searchArrivalsFlight').val("");
                     $('#searchDeparturesFlight').val("");
@@ -1859,7 +1923,7 @@
                     anyChange();
                 });
 
-                $("#today_flights").off('click').on("click", function() {
+                $("#today_flights").off('click').on("click", function () {
                     $('#searchAllFlight').val("");
                     $('#searchArrivalsFlight').val("");
                     $('#searchDeparturesFlight').val("");
@@ -1874,7 +1938,7 @@
                     anyChange();
                 });
 
-                $(document).off('click').on("click", ".nav-tabs a[role='tab']", function() {
+                $(document).off('click').on("click", ".nav-tabs a[role='tab']", function () {
                     let tab = getQueryParam('tab');
                     if (tab != null) {
                         var id = $(this).attr('id');
@@ -1886,7 +1950,7 @@
                     }
                 });
 
-                $(document).on('click', '.flightwatchTab', function() {
+                $(document).on('click', '.flightwatchTab', function () {
                     var clickTab = $(this).attr('href');
                     switch (clickTab) {
                         case '#chkin':
@@ -1920,7 +1984,7 @@
                 });
 
                 // Modify the airport link click handler
-                $(document).on('click', '.airport-link', function(e) {
+                $(document).on('click', '.airport-link', function (e) {
                     e.preventDefault();
 
                     let airportId = $(this).data('airport-id');
@@ -1953,7 +2017,7 @@
                         loadFlights();
                     }
 
-                    loadFlightsInterval = setInterval(function() {
+                    loadFlightsInterval = setInterval(function () {
                         loadFlights(true);
                     }, 5000000);
                 });
@@ -2015,7 +2079,7 @@
                 } else {
                     loadFlights();
                 }
-                loadFlightsInterval = setInterval(function() {
+                loadFlightsInterval = setInterval(function () {
                     loadFlights(true);
                 }, 5000000);
             }
@@ -2038,7 +2102,7 @@
                         flight_id: flight_id,
                         airport_id: airport_id
                     },
-                    success: function(data) {
+                    success: function (data) {
                         if (updateOnly && depFlightsTable) {
                             updateDataTable(data);
                         } else {
@@ -2131,7 +2195,7 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function(response) {
+                    success: function (response) {
                         $('.flightcommdetailget').empty();
                         $('.flightcommdetailget').html(response);
 
@@ -2143,12 +2207,12 @@
                         get_chat(flight_id);
                         seenMessage(flight_id);
                         // get_attach(flight_id);
-                        loadChatsInterval = setInterval(function() {
+                        loadChatsInterval = setInterval(function () {
                             get_chat(flight_id);
                         }, 5000000);
 
                     },
-                    error: function() {
+                    error: function () {
                         alert('An error occurred while fetching flight details.');
                     },
                 });
@@ -2204,20 +2268,12 @@
             var osMapTitle = L.control({
                 position: 'topright'
             });
-            osMapTitle.onAdd = function(map) {
+            osMapTitle.onAdd = function (map) {
                 var div = L.DomUtil.create('div', 'osmap-title');
                 div.innerHTML = '<span style="font-size: 18px; font-weight: 500; color: #0077b6;">osMap</span>';
                 return div;
             };
             // osMapTitle.addTo(map);
-
-            // Use OpenStreetMap with light styling (English is default for OSM tiles)
-            // L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            //     maxZoom: 19,
-            //     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            // }).addTo(map);
-
-
             L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
                 maxZoom: 19,
                 attribution: '&copy; <a href="https://carto.com/attributions">CARTO</a> | &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -2231,7 +2287,7 @@
             var customZoomControl = L.control({
                 position: 'bottomright'
             });
-            customZoomControl.onAdd = function(map) {
+            customZoomControl.onAdd = function (map) {
                 var div = L.DomUtil.create('div', 'custom-zoom-control');
                 div.innerHTML = `
                     <div class="zoom-button" title="Zoom In">
@@ -2241,11 +2297,11 @@
                         <button class="zoom-btn" id="zoom-out-btn">-</button>
                     </div>
                 `;
-                setTimeout(function() {
-                    document.getElementById('zoom-in-btn').addEventListener('click', function() {
+                setTimeout(function () {
+                    document.getElementById('zoom-in-btn').addEventListener('click', function () {
                         map.setZoom(map.getZoom() + 1);
                     });
-                    document.getElementById('zoom-out-btn').addEventListener('click', function() {
+                    document.getElementById('zoom-out-btn').addEventListener('click', function () {
                         map.setZoom(map.getZoom() - 1);
                     });
                 }, 100);
@@ -2256,13 +2312,13 @@
             // Create aircraft icon function
             function createAircraftIcon() {
                 return L.icon({
-                    iconUrl: '/aircraft.png', // Assuming this is in the public directory
-                    iconSize: [28, 28], // Adjust size as needed
-                    iconAnchor: [14, 14], // Center anchor
+                    iconUrl: '/aircraft.png',
+                    iconSize: [28, 28],
+                    iconAnchor: [14, 14],
                     className: 'aircraft-icon'
                 });
             }
-            // transform: translate3d(692px, -57px, 0px) rotate(20deg);
+
             // Aircraft icon colors
             var purpleIcon = createAircraftIcon('#FEBE10');
             var blueIcon = createAircraftIcon('#FEBE10');
@@ -2270,189 +2326,99 @@
 
             // Flight data - use existing data if available
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
+            var markers = {};
 
-            function formatDayHourMinute(timestamp) {
-                if (!timestamp) return '--';
-                const date = new Date(timestamp);
-                if (isNaN(date)) return '--';
+            function createMarkerWithLabel(point, icon) {
+                console.log('point createMarkerWithLabel', point.tooltip_html_2);
+                // Create a div element for the marker label
+                const labelDiv = document.createElement('div');
+                labelDiv.className = 'marker-label';
 
-                const day = String(date.getDate()).padStart(2, '0'); // "29"
-                const hours = String(date.getHours()).padStart(2, '0'); // "08"
-                const minutes = String(date.getMinutes()).padStart(2, '0'); // "25"
+                // Extract flight info from the content
+                const contentDiv = document.createElement('div');
+                contentDiv.innerHTML = point.content;
+                const flightInfo = contentDiv.querySelector('.flight_info_top, .flightStandard')?.textContent?.trim() || 'Flight Info N/A';
 
-                return `${day} ${hours}:${minutes}`;
+                // Create marker
+                const marker = L.marker([point.flight_position.lat, point.flight_position.lon], {
+                    icon: icon,
+                    rotationAngle: Math.floor(Math.random() * 360),
+                    rotationOrigin: 'center center'
+                });
+
+                // Create label using L.divIcon
+                const label = L.marker([point.flight_position.lat, point.flight_position.lon], {
+                    icon: L.divIcon({
+                        className: 'flight-label',
+                        html: point.tooltip_html_2,
+                        iconSize: [100, 20],
+                        iconAnchor: [50, -10]
+                    })
+                });
+
+                // Create a layer group to keep marker and label together
+                const group = L.layerGroup([marker, label]);
+
+                // Add popup to marker
+                const tooltipContent = $(point.content).attr('title');
+                marker.bindPopup(tooltipContent || point.content, {
+                    maxWidth: 300,
+                    autoPan: true,
+                    className: 'custom-popup'
+                });
+
+                marker.on('mouseover', function (e) {
+                    this.openPopup();
+                    label.getElement().style.zIndex = '1000';
+                });
+
+                marker.on('mouseout', function (e) {
+                    this.closePopup();
+                    label.getElement().style.zIndex = '';
+                });
+
+                return group;
             }
 
-            // Add aircraft markers to the map
-            // flightData.forEach(function (point, index) {
-            //     console.log(point);
-            //     var std = formatDayHourMinute(point.flight_position.schd_from);
-            //     var sta = formatDayHourMinute(point.flight_position.sta);
-
-            //     if (point.flight_position.lat && point.flight_position.lon) { // Changed from point.long to point.lon
-            //         // Alternate between different colored icons
-            //         var icon;
-            //         switch (index % 3) {
-            //             case 0:
-            //                 icon = purpleIcon;
-            //                 break;
-            //             case 1:
-            //                 icon = blueIcon;
-            //                 break;
-            //             default:
-            //                 icon = cyanIcon;
-            //         }
-            //         // Create aircraft marker with rotation
-            //         // var marker = L.marker([point.lat, point.lon], { // Changed from point.long to point.lon
-            //         //     icon: icon,
-            //         //     rotationAngle: Math.floor(Math.random() * 360) // Random rotation for demo
-            //         // }).addTo(map);
-            //         var marker = L.marker([point.flight_position.lat, point.lon], {
-            //             icon: icon,
-            //             rotationAngle: Math.floor(Math.random() * 360), // Degrees
-            //             rotationOrigin: 'center center' // Optional, defaults to 'bottom center'
-            //         }).addTo(map);
-
-            //         // Format timestamp
-
-            //         var popupContent = `
-            //             <div class="fs-8 pt-0" style="background: #fff; color: #111; padding: 15px; border-radius: 6px; min-width: 150px; font-size: 13px; border: 1px solid #ccc; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-            //                 <img src="storage/airline_img/${point.flight_position.picture}" class="w-60px mb-2" style="margin-top: 10px;" alt="" />
-            //                 <br>
-            //                 <div class="w-150px ms-2"> ${point.flight_position.flight_info} |  ${point.flight_position.call_sign}</div>
-            //                 <div class="w-150px ms-2">
-            //                 ${point.flight_position.schd_from || ''} 
-            //                 <img src="http://ams.test/assets/media/1.png" class="w-20px mx-3" alt="" />
-            //                 ${point.flight_position.schd_to || ''}
-            //                 </div>
-            //                 ${point.flight_position.name ?? ''}${point.flight_position.name ? ' | ' : ''}${point.flight_position.icao ?? ''}
-            //                 <br>
-            //                 STD <span style="color: black; font-size: 10px">${std}</span> |
-            //                 <span class="text-danger">STA <span style="color: black; font-size: 10px">${sta}</span></span>
-            //                  <div style="color: black; font-size: 10px; margin-top: 10px;">Last Updated: ${timestamp}</div>
-            //             </div>`;
-            //         var popup = L.popup({
-            //             closeButton: false,
-            //             autoClose: false,
-            //             className: 'aircraft-popup'
-            //         }).setContent(popupContent);
-            //         // Show popup on hover
-            //         marker.on('mouseover', function (e) {
-            //             this.bindPopup(popup).openPopup();
-            //         });
-            //         // Hide popup on mouseout
-            //         marker.on('mouseout', function (e) {
-            //             this.closePopup();
-            //         });
-            //     }
-            // });
-            // // Add CSS for aircraft icons and popups
+            // Add markers with labels to map
             flightData.forEach(function (point, index) {
-
-                const content = (point.content);
-
                 if (point.flight_position?.lat && point.flight_position?.lon) {
-                    var timestamp = point.last_updated_date;
-                    // Choose icon
                     let icon;
                     switch (index % 3) {
                         case 0: icon = purpleIcon; break;
                         case 1: icon = blueIcon; break;
                         default: icon = cyanIcon;
                     }
-                    // Create marker at flight position
-                    const marker = L.marker([point.flight_position.lat, point.flight_position.lon], {
-                        icon: icon,
-                        rotationAngle: Math.floor(Math.random() * 360),
-                        rotationOrigin: 'center center'
-                    }).addTo(map);
 
-                    // Remove Bootstrap tooltip initialization
-                    const tooltipContent = $(content).attr('title');
-
-                    // Bind the detailed tooltip content directly
-                    marker.bindPopup(tooltipContent || content, {
-                        maxWidth: 300,
-                        autoPan: true,
-                        className: 'custom-popup'
-                    });
-
-                    // Show popup on hover
-                    marker.on('mouseover', function (e) {
-                        this.openPopup();
-                    });
-
-                    // Hide popup when mouse leaves
-                    marker.on('mouseout', function (e) {
-                        this.closePopup();
-                    });
+                    const markerGroup = createMarkerWithLabel(point, icon);
+                    markerGroup.addTo(map);
+                    markers[point.flight_id] = markerGroup;
                 }
             });
 
-
-
             var style = document.createElement('style');
             style.textContent = `
-                .aircraft-icon {
+                ${style.textContent}
+                .flight-label {
                     background: transparent;
                     border: none;
                 }
-                .aircraft-popup .leaflet-popup-content-wrapper {
-                    padding: 0;
-                    background: transparent;
-                    box-shadow: none;
-                    border: none;
-                }
-                .aircraft-popup .leaflet-popup-tip-container {
-                    display: none;
-                }
-                .aircraft-popup .leaflet-popup-content {
-                    margin: 0;
-                }
-                .osmap-title {
-                    background: white;
-                    padding: 4px 8px;
+                .flight-label-content {
+                    background: rgba(255, 255, 255, 0.9);
+                    padding: 2px 6px;
                     border-radius: 4px;
-                    margin: 10px;
-                    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
-                }
-                .search-control {
-                    margin-top: 10px;
-                }
-                .custom-zoom-control {
-                    margin-top: 10px;
-                }
-                .zoom-button {
-                    background: white;
-                    border-radius: 20px;
-                    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
-                    width: 30px;
-                    height: 30px;
+                    font-size: 11px;
+                    white-space: nowrap;
+                    border: 1px solid #ddd;
+                    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
                     text-align: center;
-                    line-height: 15px;
-                     position: relative;
-                      margin: 10px;
+                    pointer-events: none;
                 }
-                .zoom-btn {
-                    background: none;
+                .leaflet-div-icon {
+                    background: transparent;
                     border: none;
-                    font-size: 28px;
-                    padding: 0;
-                    width: 100%;
-                    height: 100%;
-                    outline: none;
                 }
-
-                .zoom-btn:hover {
-                    background-color: #f4f4f4;
-                    border-radius: 20px;
-                }
-                 button#zoom-in-btn.zoom-btn {
-                        font-family: Inter !important;
-                    }
-                 button#zoom-out-btn.zoom-btn {
-                        font-family: monospace !important;
-                    }
+                   
             `;
             document.head.appendChild(style);
         });

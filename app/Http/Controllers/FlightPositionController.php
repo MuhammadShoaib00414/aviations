@@ -94,6 +94,7 @@ class FlightPositionController extends Controller
         //     $tooltip_timings = $timingData['tooltip_timings'];
         // }
         $airports = Airport::where('handling_airport', 1)->get();
+        // dd($loginLocations);
         return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports','country_name'));
     }
 
@@ -273,11 +274,29 @@ class FlightPositionController extends Controller
                 'total_bags' => $total_bags
             ]);
 
+
+            $tooltip_html_2 = $this->buildTooltipHtml2([
+                'tooltip_cross_class' => $tooltip_cross_class,
+                'airline_picture' => $airline_picture,
+                'flight_info' => $flight_info,
+                'call_sign' => $flight->call_sign ?? '-',
+                'departureAirport' => $departureAirport,
+                'arrivalAirport' => $arrivalAirport,
+                'aircraft_regisration' => $aircraft_regisration,
+                'aircraft_type_icao' => $aircraft_type_icao,
+                'tooltip_timings' => $tooltip_timings,
+                'delays_html' => $delays_html,
+                'pax_tooltip' => $pax_tooltip,
+                'total_bags' => $total_bags
+            ]);
+
+          
             // Determine content based on flight duration
             $differenceInMinutes = $departureTime->diffInMinutes($arrivalTime);
             $content = $this->buildFlightContent([
                 'flight_id' => $flight->id,
                 'tooltip_html' => $tooltip_html,
+                // 'tooltip_html_2' => $tooltip_html_2,
                 'differenceInMinutes' => $differenceInMinutes,
                 'flight_info' => $flight_info,
                 'departureAirport' => $departureAirport,
@@ -289,8 +308,9 @@ class FlightPositionController extends Controller
                 'aircraft_regisration' => $aircraft_regisration,
                 'aircraft_type_icao' => $aircraft_type_icao
             ]);
-
+// dd($tooltip_html_2);
             $data[] = [
+                'tooltip_html_2' => $tooltip_html_2,
                 'flight_position' => $schedule->flightPosition,
                 'start_date' => $start_datetime,
                 'end_date' => $end_datetime,
@@ -412,6 +432,28 @@ class FlightPositionController extends Controller
                     <!--PCL : 1WCHS | 1VIP | 1UMNR-->
                   </div>';
     }
+    private function buildTooltipHtml2($data)
+    {
+        $aircraft_info = '';
+        if (!empty($data['aircraft_regisration'])) {
+            $aircraft_info .= $data['aircraft_regisration'] . " | ";
+        }
+        $aircraft_info .= str_replace(['(', ')'], ['', ''], $data['aircraft_type_icao']);
+    
+        $bags_info = !empty($data['total_bags']) ? 'BAGS: ' . $data['total_bags'] . ' PCs' : '';
+    
+        // Conditionally show tooltip_timings only if it contains "ETA"
+        $timings_html = '';
+        if (strpos($data['tooltip_timings'], 'ETA') !== false) {
+            $timings_html = $data['tooltip_timings'] . '<br>';
+        }
+    
+        return '<div class="fs-8 pt-0 last_updated_date_class '.$data['tooltip_cross_class'].'">
+                    <div class="w-150px ms-2">' . $data['flight_info'] . ' | ' . $aircraft_info . '</div>
+                    ' . $timings_html . $data['delays_html'] . '
+                </div>';
+    }
+    
 
     private function buildFlightContent($data)
     {
@@ -436,7 +478,7 @@ class FlightPositionController extends Controller
         if (in_array($flight->departure_airport_id, $h_airports)) {
             // Departure airport handling
             if ($flight->std && $flight->std != "--") {
-                $tooltip_timings .= 'STD <span style="color: black; font-size: 10px">' . formatTimestamps($flight->std)['day_time'] . '</span> ';
+                $tooltip_timings .= 'STD <span class="fixed-style" style="color: black; font-size: 10px">' . formatTimestamps($flight->std)['day_time'] . '</span> ';
             }
 
             if ($flight->atd && $flight->atd != "--") {
@@ -454,18 +496,18 @@ class FlightPositionController extends Controller
                         $delayTime = $stdC->diff($atdC)->format('%H:%I');
                     }
                 }
-                $tooltip_timings .= '| <span class="' . $text_clr_class . '">ATD <span style="color: black; font-size: 10px">' . formatTimestamps($flight->atd)['day_time'] . '</span></span>';
+                $tooltip_timings .= '| <span class="' . $text_clr_class . '">ATD <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->atd)['day_time'] . '</span></span>';
             } elseif ($flight->etd && $flight->etd != "--") {
-                $tooltip_timings .= '| <span class="text-warning">ETD <span style="color: black; font-size: 10px">' . formatTimestamps($flight->etd)['day_time'] . '</span></span>';
+                $tooltip_timings .= '| <span class="text-warning">ETD <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->etd)['day_time'] . '</span></span>';
             } elseif ($flight->ptd && $flight->ptd != "--") {
-                $tooltip_timings .= '| PTD <span style="color: black; font-size: 10px">' . formatTimestamps($flight->ptd)['day_time'] . '</span>';
+                $tooltip_timings .= '| PTD <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->ptd)['day_time'] . '</span>';
             } elseif ($flight->sta && $flight->sta != "--") {
-                $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($flight->sta)['day_time'] . '</span>';
+                $tooltip_timings .= '| STA <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->sta)['day_time'] . '</span>';
             }
         } elseif (in_array($flight->arrival_airport_id, $h_airports)) {
             // Arrival airport handling
             if ($flight->sta && $flight->sta != "--") {
-                $tooltip_timings .= 'STA <span style="color: black; font-size: 10px">' . formatTimestamps($flight->sta)['day_time'] . '</span> ';
+                $tooltip_timings .= 'STA <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->sta)['day_time'] . '</span> ';
             }
 
             if ($flight->ata && $flight->ata != "--") {
@@ -504,16 +546,16 @@ class FlightPositionController extends Controller
                         }
                     }
                 }
-                $tooltip_timings .= '| <span class="text-warning">ETA <span style="color: black; font-size: 10px">' . formatTimestamps($flight->eta)['day_time'] . '</span></span>';
+                $tooltip_timings .= '| <span class="text-warning">ETA <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->eta)['day_time'] . '</span></span>';
             } elseif ($flight->pta && $flight->pta != "--") {
-                $tooltip_timings .= '| PTA <span style="color: black; font-size: 10px">' . formatTimestamps($flight->pta)['day_time'] . '</span>';
+                $tooltip_timings .= '| PTA <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->pta)['day_time'] . '</span>';
             } else {
                 $tooltip_timings = "";
                 if ($flight->std && $flight->std != "--") {
-                    $tooltip_timings .= 'STD <span style="color: black; font-size: 10px">' . formatTimestamps($flight->std)['day_time'] . '</span> ';
+                    $tooltip_timings .= 'STD <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->std)['day_time'] . '</span> ';
                 }
                 if ($flight->sta && $flight->sta != "--") {
-                    $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($flight->sta)['day_time'] . '</span>';
+                    $tooltip_timings .= '| STA <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->sta)['day_time'] . '</span>';
                 }
                
             }
@@ -521,7 +563,7 @@ class FlightPositionController extends Controller
 
         // Append last update time to tooltip if available
         if ($last_updated_date && $last_updated_date != "--") {
-            $tooltip_timings .= '<br> Last Updated: <span style="color: black; font-size: 11px; margin-top: 5px;">  ' . formatTimestamps($last_updated_date)['day_time'] . '</span>';
+            $tooltip_timings .= '<span class="last_updated_date"><br> Last Updated: <span style="color: black; font-size: 11px; margin-top: 5px;">  ' . formatTimestamps($last_updated_date)['day_time'] . '</span></span>';
         }
 
         return [
