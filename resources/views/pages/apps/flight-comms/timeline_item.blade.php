@@ -303,7 +303,9 @@
                     </div>
                     <div class="one fs-xxl-8 fs-9 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
 
-                    <div class="one fs-xxl-8 fs-9 text-dark ms-2 inline-flex" id="msg-count-{{ $item->id }}"
+                    <div class="one fs-xxl-8 fs-9 text-dark ms-2 inline-flex cursor-pointer" 
+                        id="msg-count-{{ $item->id }}"
+                        onclick="window.location.href='/flight-comms?date=' + getCurrentDate() + '&flight_id={{ $item->id }}'"
                         style="height:20px;position:absolute;right: 20px;">
                         @if ($item->unseen_chats_count > 0)
                             <div class="badge badge-success "
@@ -416,4 +418,13 @@
 //     })
 //     .catch(error => console.error('Error:', error));
 // }
+
+function getCurrentDate() {
+    const date = new Date();
+    const day = String(date.getDate()).padStart(2, '0');
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const month = monthNames[date.getMonth()];
+    const year = date.getFullYear();
+    return `${day}-${month}-${year}`;
+}
 </script>
