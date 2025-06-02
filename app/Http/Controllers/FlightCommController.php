@@ -907,7 +907,8 @@ class FlightCommController extends Controller
     {
 
         $flight_id = $request->flight_id;
-        $chats = Chat::with('user', 'user.airport')->where('flight_id', $flight_id)->orderBy('created_at')->get();
+        $chats = Chat::with('user', 'user.airport')->where('flight_id', $flight_id)
+           ->orderBy('created_at')->get();
         // $data=[];
         // foreach($chat_flight as $item){
 
@@ -1668,5 +1669,21 @@ class FlightCommController extends Controller
         }
 
         return response()->json(['status' => 'success']);
+    }
+
+    // Delete Chat Message
+
+    public function deleteChatMessage($id)
+    {
+        $chat = Chat::findOrFail($id);
+
+        if ($chat->sender_id !== auth()->id()) {
+            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
+        }
+
+        $chat->deleted_at = now();
+        $chat->save();
+
+        return response()->json(['success' => true]);
     }
 }

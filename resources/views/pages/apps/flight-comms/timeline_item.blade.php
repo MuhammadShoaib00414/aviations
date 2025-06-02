@@ -266,9 +266,9 @@
     <div
         class="timeline-item d-flex flex-column {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{ $flight_id == $item->id ? 'leftPanelItemActive' : '' }} {{ $item->status == 'Cancelled' ? 'min-h-65px' : 'min-h-45px' }} pb-1">
         @if ($item->status == 'Cancelled')
-            <div class="cancel-badge redBtn2 ms-12 ps-2 mt-1">
+            <!-- <div class="cancel-badge  redBtn2 ms-12 ps-2 mt-1">
                 FLIGHT CANCELLED
-            </div>
+            </div> -->
         @endif
         <div class="d-flex">
             <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-45px">

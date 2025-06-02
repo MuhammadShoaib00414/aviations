@@ -118,6 +118,7 @@ use App\Http\Controllers\EmailNotificationFhrController;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+use App\Http\Controllers\Admin\LogsController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\Occ\PaxReportController;
@@ -195,15 +196,20 @@ use App\Http\Controllers\Occ\PaxReportController;
 //         }
 //     });
 
-
-
-//     Route::get('scrapper', function () {
-//         $flights = scrappedfetchFlights("FRA", "LHR", "BA", "04/10/2025", "04/10/2025");
-
-//         echo "<pre>";
-//         print_r($flights);
-//         echo "</pre>";
-//     });
+   
+    Route::get('timezone', function () {
+        $airports = \App\Models\Admin\Airport::all();
+        foreach ($airports as $key => $airport) {
+            if (!empty($airport->tz_database_time_zone)) {
+                $carbon = Carbon::now(new DateTimeZone($airport->tz_database_time_zone));
+                $offset = $carbon->format('P');
+                if (!empty($offset)) {
+                    $offset = convertTimeZoneOffsetToFloat($offset);
+                    $airport->update(['timezone' => $offset]);
+                }
+            }
+        }
+    });
 
 Route::get('/flight-aw/{id}', [ApiTestingController::class, 'flightAware'])->name('updateFlightAware');
 Route::get('/flight-ra/{id}', [ApiTestingController::class, 'flightRadar'])->name('updateFlightRadar');
@@ -212,6 +218,7 @@ Route::get('future-flight-sequences', [ApiTestingController::class, 'futureFligh
 Route::get('sync-aircraft-types', [ApiTestingController::class, 'syncAircraftTypes'])->name('syncAircraftTypes');
 Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('readExcel');
 Route::get('imap-message-parse', [ApiTestingController::class, 'imapMessageParse'])->name('imapMessageParse');
+Route::get('delete-raw-flights', [ApiTestingController::class, 'deleteRawFlights'])->name('deleteRawFlights');
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
 //     $cutoffTime = Carbon::now()->addMinutes(15);
@@ -548,28 +555,33 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/Pax-report-detail-date', [PaxReportController::class, 'PaxReportDetailData'])->name("occ.pax-report-detail-date");
 
         Route::name('Operations.')->group(function () {
-            Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction3');
+            Route::view('/under-construction3', 'pages.apps.under-construction.index')->name('under-construction3');
+        });
+        Route::name('Irops.')->group(function () {
+            Route::view('/under-construction4', 'pages.apps.under-construction.index')->name('under-construction4');
+            Route::view('/under-construction1', 'pages.apps.under-construction.index')->name('under-construction1');
+            Route::view('/under-construction2', 'pages.apps.under-construction.index')->name('under-construction2');
+        });
+        Route::name('Security.')->group(function () {
+            Route::view('/under-construction5', 'pages.apps.under-construction.index')->name('under-construction5');
+        });
+        Route::name('System-Control.')->group(function () {
+            Route::view('/under-construction6', 'pages.apps.under-construction.index')->name('under-construction6');
         });
         Route::get('security-dashboard', [SystemSecurityController::class, 'index'])->name('settings.security-dashboard.index');
 
         Route::view('/login-history', 'pages.apps.security.login-history')->name('settings.login-history');
         Route::view('/live-traffic', 'pages.apps.security.live-traffic')->name('settings.live-traffic');
-
-        // Route::name('Irops.')->group(function() {
-        //     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction');
-        //     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction1');
-        //     Route::view('/under-construction', 'pages.apps.under-construction.index')->name('under-construction2');
-        // });
-
-
-
         Route::get('/OPS-report', [OpsReportController::class, 'index'])->name('occ.opsreport');
         Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('occ.flight-tracker.index');
         Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('occ.monthlystatics');
 
         Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay')->name('admin.upload-delay-codes');
+
+        Route::get('/Logs', [LogsController::class, 'index'])->name('admin.logs');
+        Route::post('/Logs-data', [LogsController::class, 'LogData'])->name('admin.logs.data');
         // Route::view('/announcement', 'pages.apps.announcement.index');
-        Route::view('/Logs', 'pages.apps.log.index');
+        // Route::view('/Logs', 'pages.apps.log.index');
         Route::view('/Safety', 'pages.apps.safety.index');
         Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
         Route::view('/Create-Schedule', 'pages.apps.flight-schedule.Create-Schedule');
@@ -865,6 +877,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/conditions', [HRMDepartmentController::class, 'condition_store'])->name('condition.store');
             // In web.php
             Route::get('/conditions-data', [HRMDepartmentController::class, 'getConditionsData'])->name('conditions.data');
+            Route::get('/trainings-and-office-duties-log-data', [TrainingsAndOfficeController::class, 'TrainingsAndOfficeDutiesLogs'])->name('TrainingsAndOfficeDutiesLogs');
 
             Route::put('/conditions/update/{id}', [HRMDepartmentController::class, 'condition_update'])->name('condition.update');
             Route::delete('/conditions-delete/{id}', [HRMDepartmentController::class, 'Conditiondestroy'])->name('delete.condition');
@@ -1721,7 +1734,7 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::get('/getEmployeesByService/{id}', [FlightCommController::class, 'getEmployeesByService']);
     Route::any('/flight-comm/get_arr_form', [FlightCommController::class, 'get_upperARR_form']);
     Route::post('/flights/{flight}/toggle-favorite', [FlightCommController::class, 'toggleFavorite'])->name('flights.toggleFavorite');
-
+    Route::get('/delete-message/{id}', [FlightCommController::class, 'deleteChatMessage']);
 
     Route::get('/update-sequence/{date}', function ($date) {
         // FlightSequence::truncate();

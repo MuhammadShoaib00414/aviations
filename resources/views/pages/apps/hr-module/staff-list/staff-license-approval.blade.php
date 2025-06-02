@@ -49,7 +49,7 @@
 <div class="row">
     <div class="col-xl-12">
         <div class="card p-5">
-            @can('staff-list-license-approvals-create')
+            @can('Staff Profile License Approvals Create')
 
                     <div class="row">
                         <div class="col ps-8">

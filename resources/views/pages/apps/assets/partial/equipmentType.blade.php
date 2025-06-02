@@ -152,7 +152,7 @@
                     const equipmentType = response.equipmentType;
 
                     if (equipmentType) {
-                        $("#Ename").val(equipmentType.name);
+                        $("#Equipment_type #Ename").val(equipmentType.name);
                         $("#ActionMethod").val("edit");
                         $("#equipmentTypeId").val(equipmentType.id);
                         $('#addEquipmentsNewType').modal('show');
