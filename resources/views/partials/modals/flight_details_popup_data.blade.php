@@ -38,11 +38,9 @@
                                         style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;">
                                         Flight Aware
                                     </a>
-                                    {{-- <a href="javascript:void(0);" class="flightAwareJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="AF Data" style="color:#032E66" aria-hidden="true"></i></a>
+{{-- <a href="javascript:void(0);" class="flightAwareJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="AF Data" style="color:#032E66" aria-hidden="true"></i></a>
 
                                     <a href="javascript:void(0);" class="flightRJob" data-id="{{$flight_details['id']}}"><i class="fa fa-refresh" title="RF Data" style="color:#67d716" aria-hidden="true"></i></a> --}}
-
-
                                 </div>
                             </td>
                             <td class="d-flex justify-content-end align-items-end pe-2">
@@ -151,7 +149,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-1 pe-2 ps-0 w-55px">
+                <div class="col-md-1 pe-2 ps-1 w-60px">
                     <div class="d-flex flex-column ps-1">
                         <h3 id="m_arrv_airport" style="float: right;font-weight: revert;" class="my-0">
                             {{ $flight_details['arrival_airport']['iata_code'] }}</h3>
