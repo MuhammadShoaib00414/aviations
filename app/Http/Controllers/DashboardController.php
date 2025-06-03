@@ -110,14 +110,21 @@ class DashboardController extends Controller
             ->whereDate("end_date", ">=", $todayDate)
             ->where(function ($query) use ($employee) {
                 $query->whereJsonContains('departments_id', (string) $employee->department_id)
-                    ->orWhereJsonContains('position_id', (string) $employee->designation_id);
+                    ->orWhereJsonContains('position_id', (string) $employee->designation_id)
+                    ->orWhereJsonContains('station_id', (string) $employee->airport_id);
             })->get();
 
         $safetyAndSecurity = Safety::latest()->limit(25)->get();
+
         $CriticalAnnouncements = Announcement::query()
             ->whereDate("announcement_date", "<=", $todayDate)
             ->whereDate("end_date", ">=", $todayDate)
             ->where('critical_announcement', 'yes')
+            ->where(function ($query) use ($employee) {
+                $query->whereJsonContains('departments_id', (string) $employee->department_id)
+                    ->orWhereJsonContains('position_id', (string) $employee->designation_id)
+                    ->orWhereJsonContains('station_id', (string) $employee->airport_id);
+            })
             ->latest()
             ->get();
 
@@ -543,7 +550,7 @@ class DashboardController extends Controller
             ->toArray();
 
 
-//                dd($arrivalAirlineData, $departureAirlineData);
+        //                dd($arrivalAirlineData, $departureAirlineData);
 
 
 
@@ -612,7 +619,7 @@ class DashboardController extends Controller
         //        dd($differenceInMinutes);
 
         if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
-//        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
+            //        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
             $onTimeCount++;
         } elseif ($differenceInMinutes > 0 && $differenceInMinutes <= 15) {
             $within15MinsCount++;
@@ -636,7 +643,7 @@ class DashboardController extends Controller
         //        dd($differenceInMinutes);
 
         if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
-//        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
+            //        if ($actualTime->lessThanOrEqualTo($scheduledTime)) {
             $onTimeCount++;
         } elseif ($differenceInMinutes > 0 && $differenceInMinutes <= 15) {
             $within15MinsCount++;
