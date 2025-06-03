@@ -12,7 +12,7 @@
                 <th class="text-center align-middle text-nowrap px-5">Registration Number
                 </th>
                 <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
-                <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
+                {{-- <th class="text-center align-middle text-nowrap px-5">Assigned By</th> --}}
                 <th class="text-center align-middle text-nowrap px-5">Authorize Staff</th>
                 <th class="text-center align-middle text-nowrap px-5">Attachment</th>
                 <th class="text-center align-middle text-nowrap px-5">Last Maintenance Date
@@ -190,10 +190,10 @@
                         data: 'purchase_date',
                         name: 'purchase_date'
                     },
-                    {
-                        data: 'assigned_by',
-                        name: 'assigned_by'
-                    },
+                    // {
+                    //     data: 'assigned_by',
+                    //     name: 'assigned_by'
+                    // },
                     {
                         data: 'authorize_staff',
                         name: 'authorize_staff'
