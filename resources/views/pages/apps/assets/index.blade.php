@@ -30,9 +30,10 @@
         .dataTables_scrollBody.dragging {
             cursor: grabbing;
         }
-          #InventoryTable_wrapper .dataTables_length {
-        padding-right: 0.75rem !important;
-    }
+
+        #InventoryTable_wrapper .dataTables_length {
+            padding-right: 0.75rem !important;
+        }
     </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -402,10 +403,31 @@
                     }
                 });
 
-                
 
-                
-                
+                // Select2 Initialize Here
+
+                $('#filter-asset-type').select2({
+                    dropdownAutoWidth: true,
+
+                });
+                $('#filter-department').select2({
+                    dropdownAutoWidth: true,
+
+                });
+                $('#filter-asset-location').select2({
+                    dropdownAutoWidth: true,
+
+                });
+                $('#filter-asset-status').select2({
+                    dropdownAutoWidth: true,
+
+                });
+
+
+
+
+
+
 
 
             });
