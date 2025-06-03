@@ -48,38 +48,38 @@
                 <div class="modal-body py-2">
                     <meta name="csrf-token" content="{{ csrf_token() }}">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-225px">Location</label>
                             <div class="input-group">
                                 <input type="text" autocomplete="off" class="input rounded" id="eq_location"
                                     value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-225px">Operating Hours</label>
                             <div class="input-group">
-                                <input type="number" autocomplete="off" class="input rounded" id="eq_operating_hours"
+                                <input type="number" placeholder="Hours" autocomplete="off" class="input rounded" id="eq_operating_hours"
                                     value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-225px">Mileage/Usage Count</label>
                             <div class="input-group">
-                                <input type="number" autocomplete="off" class="input rounded" id="eq_mileage"
+                                <input type="number" placeholder="KM's" autocomplete="off" class="input rounded" id="eq_mileage"
                                     value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7 mb-3">
                             <label class="w-225px"> Fuel Consumption</label>
                             <div class="input-group">
-                                <input type="number" autocomplete="off" class="input rounded" id="eq_fuel_consumption"
+                                <input type="number" placeholder="Gallons" autocomplete="off" class="input rounded" id="eq_fuel_consumption"
                                     value="">
                             </div>
                         </div>
 
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button type="submit"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
                             class="fa-save fa-solid"></i></button>
