@@ -5,6 +5,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/basic.css"
         integrity="sha512-+Vla3mZvC+lQdBu1SKhXLCbzoNCl0hQ8GtCK8+4gOJS/PN9TTn0AO6SxlpX8p+5Zoumf1vXFyMlhpQtVD5+eSw=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" rel="stylesheet">
+
     <style>
         .dataTables_scrollBody {
             overflow-x: auto;
@@ -233,7 +235,7 @@
                                     <span class="error-span"></span>
                                 </div>
                             </div>
-                            <div id="bannerImage">
+                            <div id="BannerImage">
 
                             </div>
                             @can('Announcement Attachment Create')
@@ -397,10 +399,128 @@
             </div>
         </div>
     </div>
+
+    {{-- <div id="imageEditorModal" class="modal fade" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Image</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <!-- Image to Edit -->
+                            <img id="imageToEdit" src="" alt="Image to Edit" style="max-width: 100%;">
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <!-- Cropped Preview -->
+                            <div id="editorPreview">
+                                <img id="croppedPreview" src="" alt="Cropped Preview"
+                                    style="max-width: 100%;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="button-container">
+                        <div class="row">
+                            <div class="col-9">
+                                <button class="btn btn-primary" id="zoomIn">Zoom In</button>
+                                <button class="btn btn-primary" type="button" id="move-up">Move Up</button>
+                                <button class="btn btn-primary" type="button" id="move-right">Move
+                                    Right</button>
+                                <button class="btn btn-primary" id="rotateRight">Rotate Right</button>
+                                <button class="btn btn-primary" type="button" id="scale-x">Flip
+                                    Horizontal</button>
+                                <button class="btn btn-primary" id="zoomOut">Zoom Out</button>
+                                <button class="btn btn-primary" type="button" id="move-down">Move Down</button>
+                                <button class="btn btn-primary" type="button" id="move-left">Move Left</button>
+                                <button class="btn btn-primary" id="rotateLeft">Rotate Left</button>
+                                <button class="btn btn-primary" type="button" id="scale-y">Flip
+                                    Vertical</button>
+                            </div>
+                            <div class="col-3">
+                                <button class="btn btn-danger" id="reset">Reset</button>
+                                <button class="btn btn-success" id="saveImage">Save</button>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div> --}}
+    <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog"
+        aria-labelledby="imageEditorModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="imageEditorModalLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Edit Image
+                    </h5>
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div id="editor-container" style="flex: 2;">
+                        <img id="imageToEdit" src="" alt="Image to Edit" style="max-width: 100%;">
+                    </div>
+                    <div id="editor-preview" style="flex: 1; text-align: center; margin-left: 20px;">
+                        <img id="croppedPreview" src="" alt="Cropped Image Preview"
+                            style="max-width: 100%; border: 1px solid #ccc;">
+                    </div>
+                </div>
+                <div class="modal-footer py-3">
+                    <div class="button-container">
+                        <div class="row">
+                            <div class="col-9">
+                                <button class="submitButton w-95px" type="button" id="zoomIn">Zoom
+                                    In</button>
+                                <button class="submitButton w-95px" type="button" id="move-up">Move
+                                    Up</button>
+                                <button class="submitButton w-95px" type="button" id="move-right">Move
+                                    Right</button>
+                                <button class="submitButton w-95px" type="button" id="rotateRight">Rotate
+                                    Right</button>
+                                <button class="submitButton w-95px text-nowrap" type="button" id="scale-x">Flip
+                                    Horizontal</button>
+                                <button class="submitButton w-95px" type="button" id="zoomOut">Zoom
+                                    Out</button>
+                                <button class="submitButton w-95px" type="button" id="move-down">Move
+                                    Down</button>
+                                <button class="submitButton w-95px" type="button" id="move-left">Move
+                                    Left</button>
+                                <button class="submitButton w-95px" type="button" id="rotateLeft">Rotate
+                                    Left</button>
+                                <button class="submitButton w-95px" type="button" id="scale-y">Flip
+                                    Vertical</button>
+                            </div>
+                            <div class="col-3 d-flex">
+                                <button class="submitButton submitButton-red ms-0" type="button"
+                                    id="reset">Reset</button>
+                                <button class="submitButton submitButton-green w-90px me-0" type="button"
+                                    id="saveImage">Save Image</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     @push('scripts')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/dropzone.min.js"
             integrity="sha512-U2WE1ktpMTuRBPoCFDzomoIorbOyUv0sP8B+INA3EzNAhehbzED1rOJg6bCqPf/Tuposxb5ja/MAUnC8THSbLQ=="
             crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
         <script>
             Dropzone.autoDiscover = false;
@@ -413,6 +533,212 @@
                 'xlsx': 'csv.png',
                 'txt': 'text.png',
             };
+
+            // Crop Image Work Here
+            document.addEventListener('DOMContentLoaded', function() {
+                // File inputs
+                const thumbnailInput = document.getElementById('thumbnail');
+                const cardImgInput = document.getElementById('card_img');
+                const bannerImgInput = document.getElementById('banner_image');
+
+                // Preview containers
+                const thumbnailPreview = document.getElementById('ThumbnailImage');
+                const cardImgPreview = document.getElementById('CardImage');
+                const bannerImgPreview = document.getElementById('BannerImage');
+
+                // Editor elements
+                const imageToEdit = document.getElementById('imageToEdit');
+                const croppedPreview = document.getElementById('croppedPreview');
+
+                const editorModal = new bootstrap.Modal(document.getElementById('imageEditorModal'));
+                let cropper;
+                let currentImageType = ''; // 'thumbnail', 'card_img', or 'banner_image'
+                let currentFileInput = null;
+
+                // Initialize preview containers
+                function initPreviewContainers() {
+                    [thumbnailInput, cardImgInput, bannerImgInput].forEach(input => {
+                        const previewContainer = document.getElementById(`${input.id}Preview`);
+                        if (!previewContainer) return;
+
+                        // Create preview container if not exists
+                        if (!previewContainer.querySelector('.image-preview')) {
+                            previewContainer.innerHTML = `
+                    <div class="image-preview" style="width: 150px; height: 150px; border: 1px dashed #ccc; 
+                        display: flex; justify-content: center; align-items: center; cursor: pointer;">
+                        <span>Click to upload ${input.id.replace('_', ' ')}</span>
+                    </div>
+                `;
+
+                            // Add click handler
+                            previewContainer.querySelector('.image-preview').addEventListener('click', () => {
+                                input.click();
+                            });
+                        }
+                    });
+                }
+
+                // Initialize all preview containers
+                initPreviewContainers();
+
+                // Common function to handle file selection
+                function handleFileSelect(event, imageType) {
+                    const file = event.target.files[0];
+                    if (!file) return;
+
+                    currentImageType = imageType;
+                    currentFileInput = event.target;
+
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        imageToEdit.src = e.target.result;
+                        editorModal.show();
+                    };
+                    reader.readAsDataURL(file);
+                }
+
+                // Initialize cropper when modal is shown
+                editorModal._element.addEventListener('shown.bs.modal', function() {
+                    if (cropper) {
+                        cropper.destroy();
+                    }
+
+
+                    cropper = new Cropper(imageToEdit, {
+                        aspectRatio: NaN,
+                        viewMode: 1,
+                        autoCropArea: 1,
+                        movable: true,
+                        zoomable: true,
+                        rotatable: true,
+                        scalable: true,
+                        responsive: true,
+
+                        crop: function(event) {
+                            const canvas = cropper.getCroppedCanvas({
+                                width: 500,
+                                height: 500
+                            });
+                            croppedPreview.src = canvas.toDataURL(
+                                'image/png');
+                        }
+                    });
+
+                    // Button handlers
+                    document.getElementById('zoomIn').addEventListener('click', () => cropper.zoom(0.1));
+                    document.getElementById('zoomOut').addEventListener('click', () => cropper.zoom(-0.1));
+                    document.getElementById('rotateLeft').addEventListener('click', () => cropper.rotate(-90));
+                    document.getElementById('rotateRight').addEventListener('click', () => cropper.rotate(90));
+                    // Move up
+                    document.getElementById('move-up').addEventListener('click', function() {
+                        if (cropper) cropper.move(0, -10);
+                    });
+
+                    // Move down
+                    document.getElementById('move-down').addEventListener('click', function() {
+                        if (cropper) cropper.move(0, 10);
+                    });
+
+                    // Move left
+                    document.getElementById('move-left').addEventListener('click', function() {
+                        if (cropper) cropper.move(-10, 0);
+                    });
+
+                    // Move right
+                    document.getElementById('move-right').addEventListener('click', function() {
+                        if (cropper) cropper.move(10, 0);
+                    });
+
+                    // Flip horizontally
+                    let scaleX = 1;
+                    document.getElementById('scale-x').addEventListener('click', function() {
+                        scaleX = scaleX === 1 ? -1 : 1;
+                        if (cropper) cropper.scaleX(scaleX);
+                    });
+
+                    // Flip vertically
+                    let scaleY = 1;
+                    document.getElementById('scale-y').addEventListener('click', function() {
+                        scaleY = scaleY === 1 ? -1 : 1;
+                        if (cropper) cropper.scaleY(scaleY);
+                    });
+                    document.getElementById('reset').addEventListener('click', () => cropper.reset());
+                });
+
+                // Save image functionality
+                document.getElementById('saveImage').addEventListener('click', function() {
+                    if (!cropper || !currentImageType || !currentFileInput) return;
+
+                    // Get cropped canvas
+                    const canvas = cropper.getCroppedCanvas();
+
+                    // Convert canvas to blob
+                    canvas.toBlob(function(blob) {
+                        // Create a new File object from the blob
+                        const fileName = `${currentImageType}_${Date.now()}.png`;
+                        const croppedFile = new File([blob], fileName, {
+                            type: 'image/png'
+                        });
+
+                        // Create a DataTransfer object to set the file
+                        const dataTransfer = new DataTransfer();
+                        dataTransfer.items.add(croppedFile);
+
+                        // Update the file input with the cropped image
+                        currentFileInput.files = dataTransfer.files;
+
+                        // Update the preview
+                        const previewUrl = canvas.toDataURL('image/png');
+                        const previewContainer = document.getElementById(`${currentImageType}Image`);
+
+                        if (previewContainer) {
+                            previewContainer.innerHTML = `
+                    <div class="image-preview" style="width: 150px; height: 150px; position: relative;">
+                        <img src="${previewUrl}" style="max-width: 100%; max-height: 100%;">
+                        <button class="btn btn-sm btn-danger" style="position: absolute; top: 0; right: 0;" 
+                            onclick="removeImage('${currentImageType}')">×</button>
+                    </div>
+                `;
+                        }
+
+                        // Close the modal
+                        editorModal.hide();
+                    }, 'image/png');
+                });
+
+                // Event listeners for file inputs
+                thumbnailInput.addEventListener('change', (e) => handleFileSelect(e, 'thumbnail'));
+                cardImgInput.addEventListener('change', (e) => handleFileSelect(e, 'card_img'));
+                bannerImgInput.addEventListener('change', (e) => handleFileSelect(e, 'banner_image'));
+
+                // Clean up when modal is closed
+                editorModal._element.addEventListener('hidden.bs.modal', function() {
+                    if (cropper) {
+                        cropper.destroy();
+                    }
+                });
+            });
+
+            // Function to remove image
+            function removeImage(imageType) {
+                const input = document.getElementById(imageType);
+                const previewContainer = document.getElementById(`${imageType}Image`);
+
+                if (input && previewContainer) {
+                    input.value = '';
+                    previewContainer.innerHTML = `
+            <div class="image-preview" style="width: 150px; height: 150px; border: 1px dashed #ccc; 
+                display: flex; justify-content: center; align-items: center; cursor: pointer;">
+                <span>Click to upload ${imageType.replace('_', ' ')}</span>
+            </div>
+        `;
+
+                    // Re-add click handler
+                    previewContainer.querySelector('.image-preview').addEventListener('click', () => {
+                        document.getElementById(imageType).click();
+                    });
+                }
+            }
             $(document).ready(function() {
                 $('#department_id').select2({
                     dropdownParent: $('#addNewAnnouncement'),
