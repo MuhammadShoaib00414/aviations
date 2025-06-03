@@ -1385,8 +1385,8 @@ class AssetsController extends Controller
             ->addColumn('assigned_by', function ($row) {
 //                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
 //                return $assignedBy ?? '-';
-                $employee = Employee::find($row->staff_id);
-                return $employee ? $employee->name : '-';
+                $employee = Employee::find($row->assigned_by);
+                return $employee ? $employee?->name : '-';
             })
             ->addColumn('assignment_date', function ($row) {
                 return $row->assigning_date
@@ -1443,8 +1443,8 @@ class AssetsController extends Controller
             ->addColumn('assigned_by', function ($row) {
 //                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
 //                return $assignedBy ?? '-';
-                $employee = Employee::find($row->staff_id);
-                return $employee ? $employee->name : '-';
+                $employee = Employee::find($row->assigned_by);
+                return $employee ? $employee?->name : '-';
             })
 
             ->addColumn('authorize_staff', function ($row) {
