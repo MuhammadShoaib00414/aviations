@@ -976,7 +976,9 @@
                     scrollX: true,
                     autoWidth: true,
                     fixedHeader: true,
-
+                    fixedColumns: {
+                        leftColumns: 2,
+                    },
                     ajax: '{{ route('announcement.getAnnouncementData') }}',
                     buttons: [{
                             extend: 'excelHtml5',

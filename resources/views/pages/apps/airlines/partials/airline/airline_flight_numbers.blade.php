@@ -120,14 +120,14 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px" for="flight_number">Flight Number</label>
                             <div class="input-group">
                                 <input name="flight_number" id="flight_number" class="input rounded" required />
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px" for="direction">Direction</label>
                             <div class="input-group">
                                 <select name="direction" id="direction" class="input rounded" required>
@@ -139,7 +139,7 @@
                         </div>
 
                         <!-- Departure Airport Dropdown -->
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px" for="departure_airport">Departure Airport</label>
                             <div class="input-group">
                                 <select class="fs-8 h-25px input rounded" data-close-on-select="true" required
@@ -149,7 +149,7 @@
                         </div>
 
                         <!-- Arrival Airport Dropdown -->
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px" for="arrival_airport">Arrival Airport</label>
                             <div class="input-group">
                                 <select class="fs-8 h-25px input rounded" data-close-on-select="true" required
@@ -157,7 +157,7 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px" for="distance">Distance (km)</label>
                             <div class="input-group">
                                 <input type="number" name="distance" id="distance" class="input rounded"
@@ -165,7 +165,7 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7 ">
                             <label class="w-175px" for="flight_type_id">Flight Type</label>
                             <div class="input-group ">
                                 <select class=" fs-8 h-25px input rounded" data-control="select2"
@@ -220,7 +220,7 @@
 
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="submitButton">Update</button>
+                    <button type="submit" class="submitButton submitButton-green">Update</button>
                 </div>
             </form>
         </div>
