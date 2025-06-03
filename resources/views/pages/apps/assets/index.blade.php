@@ -30,9 +30,10 @@
         .dataTables_scrollBody.dragging {
             cursor: grabbing;
         }
-          #InventoryTable_wrapper .dataTables_length {
-        padding-right: 0.75rem !important;
-    }
+
+        #InventoryTable_wrapper .dataTables_length {
+            padding-right: 0.75rem !important;
+        }
     </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -181,7 +182,7 @@
                             <h4 class="text-muted">Filter Criteria</h4>
                             <hr class="m-0">
                             <div class="col mt-4">
-                                <label class="mb-0">Asset Type</label>
+                                <label class="mb-0 ms-2">Asset Type</label>
                                 <select class="input rounded h-25px" id="filter-asset-type">
                                     <option value="" selected disabled>Select Type</option>
                                     @foreach ($assetTypes as $item)
@@ -191,7 +192,7 @@
                             </div>
 
                             <div class="col mt-4">
-                                <label class="mb-0">Department</label>
+                                <label class="mb-0 ms-2">Department</label>
                                 <select class="input rounded h-25px" id="filter-department">
                                     <option value="">All</option>
                                     @foreach ($departments as $item)
@@ -201,7 +202,7 @@
                             </div>
 
                             <div class="col mt-4">
-                                <label class="mb-0">Asset Location</label>
+                                <label class="mb-0 ms-2">Asset Location</label>
                                 <select class="input rounded h-25px" id="filter-asset-location">
                                     <option value="">All</option>
                                     @foreach ($handling as $item)
@@ -211,7 +212,7 @@
                             </div>
 
                             <div class="col mt-4">
-                                <label class="mb-0">Asset Status</label>
+                                <label class="mb-0 ms-2">Asset Status</label>
                                 <select class="input rounded h-25px" id="filter-asset-status">
                                     <option value="">All</option>
                                     <option>Assigned to staff</option>
@@ -402,10 +403,31 @@
                     }
                 });
 
-                
 
-                
-                
+                // Select2 Initialize Here
+
+                $('#filter-asset-type').select2({
+                    dropdownAutoWidth: true,
+
+                });
+                $('#filter-department').select2({
+                    dropdownAutoWidth: true,
+
+                });
+                $('#filter-asset-location').select2({
+                    dropdownAutoWidth: true,
+
+                });
+                $('#filter-asset-status').select2({
+                    dropdownAutoWidth: true,
+
+                });
+
+
+
+
+
+
 
 
             });

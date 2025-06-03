@@ -1262,7 +1262,8 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="submit" class="submitButton submitButton-green" id="saveDocument">Save</button>
+                <button type="submit" id="saveDocument" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                        <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>
