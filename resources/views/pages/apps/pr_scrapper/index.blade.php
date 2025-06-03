@@ -236,9 +236,11 @@
                             <th class="text-center align-middle text-nowrap">No</th>
                             <th class="text-center align-middle text-nowrap">Flight Number</th>
                             <th class="text-center align-middle text-nowrap">DEP Airport</th>
-                            <th class="text-center align-middle text-nowrap">STD</th>
+                            <th class="text-center align-middle text-nowrap">PR STD</th>
+                            <th class="text-center align-middle text-nowrap">UTC STD</th>
                             <th class="text-center align-middle text-nowrap">Arr Airport</th>
-                            <th class="text-center align-middle text-nowrap">STA</th>
+                            <th class="text-center align-middle text-nowrap">PR STA</th>
+                            <th class="text-center align-middle text-nowrap">UTC STA</th>
                             <th class="text-center align-middle text-nowrap">Aircraft Type</th>
                         </tr>
                     </thead>
@@ -299,9 +301,9 @@
                     success: function(response) {
                         $('#loader').hide();
                         renderFlashMessage();
-                        setTimeout(function() {
+                        {{-- setTimeout(function() {
                             location.reload();
-                        }, 5000);
+                        }, 5000); --}}
                     },
                     error: function(xhr, status, error) {
                         $('#loader').hide();
@@ -325,8 +327,6 @@
                     processing: true,
                     serverSide: false,
                     searching: true,
-                    // dom: 'Bfrtip',
-                    // buttons: ['copy', 'csv', 'excel', 'pdf', 'print'],
                     columns: [
                         {
                             data: null,
@@ -346,6 +346,11 @@
                             class: 'text-center'
                         },
                         {
+                            data: 'pr_scheduled_departure_time',
+                            name: 'pr_scheduled_departure_time',
+                            class: 'text-center'
+                        },
+                        {
                             data: 'std',
                             name: 'std',
                             class: 'text-center'
@@ -353,6 +358,11 @@
                         {
                             data: 'arrival_airport',
                             name: 'arrival_airport',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'pr_scheduled_arrival_time',
+                            name: 'pr_scheduled_arrival_time',
                             class: 'text-center'
                         },
                         {

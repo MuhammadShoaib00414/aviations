@@ -28,26 +28,26 @@ class AdminFlightNumberController extends Controller
             if ($request->ajax()) {
                 $query = FlightNumber::with('airline:id,name,icao,iata', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'flightType:id,name,code');
 
-if ($request->has('airline_id')) {
-    $query->whereIn('airline_id', $request->airline_id);
-}
+                if ($request->has('airline_id')) {
+                    $query->whereIn('airline_id', $request->airline_id);
+                }
 
-$handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
+                $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
-if ($request->type) {
-    if ($request->type == 'departure') {
-        $query->whereIn('departure_airport_id', $handlingAirportIds);
-    } elseif ($request->type == 'arrival') {
-        $query->whereIn('arrival_airport_id', $handlingAirportIds);
-    } elseif ($request->type == 'all') {
-        $query->where(function ($q) use ($handlingAirportIds) {
-            $q->whereIn('departure_airport_id', $handlingAirportIds)
-              ->orWhereIn('arrival_airport_id', $handlingAirportIds);
-        });
-    }
-}
+                if ($request->type) {
+                    if ($request->type == 'departure') {
+                        $query->whereIn('departure_airport_id', $handlingAirportIds);
+                    } elseif ($request->type == 'arrival') {
+                        $query->whereIn('arrival_airport_id', $handlingAirportIds);
+                    } elseif ($request->type == 'all') {
+                        $query->where(function ($q) use ($handlingAirportIds) {
+                            $q->whereIn('departure_airport_id', $handlingAirportIds)
+                                ->orWhereIn('arrival_airport_id', $handlingAirportIds);
+                        });
+                    }
+                }
 
-$data = $query->get();
+                $data = $query->get();
 
 
 
@@ -135,7 +135,7 @@ $data = $query->get();
         $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->orderBy('iata', 'asc')->get();
         $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
         $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
-        $flighttypes = Flighttype::all();
+        $flighttypes = Flighttype::orderBy('code')->get();
 
         $data   =   [
             'airlines'          =>  $airlines,

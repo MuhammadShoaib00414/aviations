@@ -3,6 +3,7 @@
 namespace App\Models\Admin;
 
 use App\Models\Arr;
+use App\Models\FlightPosition;
 use App\Models\FlightSectorLdm;
 use App\Models\TRC;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,8 +13,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class FlightSequences extends Model
 {
     use HasFactory;
-    
-    protected $table="flight_sequences";
+
+    protected $table = "flight_sequences";
 
     protected $fillable = [
         'id',
@@ -42,6 +43,11 @@ class FlightSequences extends Model
     public function flight()
     {
         return $this->belongsTo(Flight::class, 'flight_id');
+    }
+
+    public function flightPosition()
+    {
+        return $this->hasOne(FlightPosition::class, 'flight_id', 'flight_id');
     }
 
     public function departureAirport()
@@ -79,7 +85,7 @@ class FlightSequences extends Model
         return $this->hasOne(SSR::class, 'flight_id');
     }
 
-    
+
 
     public function delay()
     {
@@ -88,12 +94,12 @@ class FlightSequences extends Model
 
     public function arr()
     {
-        return $this->hasOne(Arr::class, 'flight_id','id');
+        return $this->hasOne(Arr::class, 'flight_id', 'id');
     }
 
     public function trcs()
     {
-        return $this->hasOne(TRC::class, 'flight_id','id');
+        return $this->hasOne(TRC::class, 'flight_id', 'id');
     }
     public function airline(): BelongsTo
     {

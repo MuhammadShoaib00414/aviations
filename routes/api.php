@@ -14,6 +14,7 @@ use App\Http\Controllers\FlightPositionController;
 //For APIs
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\FlightCommController;
+use App\Http\Controllers\Api\V1\LeaveController;
 //
 
 /*
@@ -46,12 +47,13 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
       Route::post('all-flights', [FlightCommController::class, 'allFlights']);
       Route::post('get-flight-details', [FlightCommController::class, 'flightDetails']);
       Route::post('get-chat', [FlightCommController::class, 'getChat']);
+      Route::post('mark-favourite', [FlightCommController::class, 'markFavourite']);
       Route::post('send-trc', [FlightCommController::class, 'sendTrc']);
       Route::post('fetch-staff', [FlightCommController::class, 'fetchStaff']);
       Route::post('send-ckin', [FlightCommController::class, 'sendCkin']);
       Route::post('ssr-option-get', [FlightCommController::class, 'getSSROption']);
       Route::post('ssr-send', [FlightCommController::class, 'sendSSR']);
-      Route::post('attachment-send', [FlightCommController::class, 'attachmentSend']);
+      Route::post('send-message', [FlightCommController::class, 'sendMessage']);
       Route::post('fetch-pts-options', [FlightCommController::class, 'fetchPTSOptions']);
       Route::post('pts-send', [FlightCommController::class, 'sendPTS']);
       Route::post('arr-send', [FlightCommController::class, 'sendArr']);
@@ -59,6 +61,8 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
       Route::post('dsr-send', [FlightCommController::class, 'sendDSR']);
       Route::post('fetch-fhr-fields', [FlightCommController::class, 'fetchFHRFields']);
       Route::post('fhr-send', [FlightCommController::class, 'sendFhr']);
+      Route::post('get-staff-data', [FlightCommController::class, 'getStaffData']);
+      Route::post('staff-send', [FlightCommController::class, 'sendStaffData']);
       Route::post('get-aircraft-type', [FlightCommController::class, 'aircraftType']);
       Route::post('get-aircraft-reg', [FlightCommController::class, 'aircraftRegistration']);
       Route::post('get-flight-no', [FlightCommController::class, 'flightNumber']);
@@ -68,6 +72,13 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
       Route::post('occ-send', [FlightCommController::class, 'sendOCC']);
 
    });
+
+    Route::prefix('leave')->group(function () {
+        Route::post('get-leave-types', [LeaveController::class, 'getLeaveTypes']);
+        Route::post('calculate-totalDays', [LeaveController::class, 'calculateLeaveTotalDays']);
+        Route::post('request-leave', [LeaveController::class, 'requestLeave']);
+
+    });
 });
 
 // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {

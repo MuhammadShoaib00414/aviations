@@ -12,19 +12,24 @@
             --bs-border-color: #F1F1F2;
             --bs-dark-rgb: 7, 20, 55;
         }
+
         .border-opacity-25 {
-    --bs-border-opacity: 0.25;
-}
-.border-dark {
-    --bs-border-opacity: 1;
-    border-color: rgba(var(--bs-dark-rgb), var(--bs-border-opacity)) !important;
-}
-.border-bottom {
-    border-bottom: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
-}
-.border-end {
-    border-right: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
-}
+            --bs-border-opacity: 0.25;
+        }
+
+        .border-dark {
+            --bs-border-opacity: 1;
+            border-color: rgba(var(--bs-dark-rgb), var(--bs-border-opacity)) !important;
+        }
+
+        .border-bottom {
+            border-bottom: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
+        }
+
+        .border-end {
+            border-right: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
+        }
+
         .pt-3px {
             padding-top: 3px
         }
@@ -173,7 +178,7 @@
         }
 
         .section {
-            border: 1px solid #00abf1 ;
+            border: 1px solid #00abf1;
             margin: 13px;
             padding: 3px 0.75rem;
             border-radius: 20px;
@@ -341,7 +346,8 @@
         .m-0 {
             margin: 0px !important;
         }
-        .align-middle{
+
+        .align-middle {
             vertical-align: middle !important
         }
     </style>
@@ -371,7 +377,7 @@
                 <div class="fw-bold fs-5">
                     <!-- <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
                         class="mh-70px mw-150px"> -->
-                     <img src="{{ asset('storage/uploads/sample/logo_gsrm.png') }}" height="50px"> 
+                    <img src="{{ asset('storage/uploads/sample/logo_gsrm.png') }}" height="50px">
                 </div>
                 <div class="redTime fs-2 fw-semibold">
                     GSRM
@@ -386,11 +392,12 @@
                         <thead>
                             <tr>
                                 <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-1 pb-0 border-dark fw-semibold border-opacity-25 align-middle"
-                                colspan="2">
-                                <img src="{{ asset('storage/uploads/sample/ICons/Flight.png') }}" height="25px" class="me-2 align-middle">
-                                <b class="align-middle">Flights Information</b>
-                            </th>
-                            
+                                    colspan="2">
+                                    <img src="{{ asset('storage/uploads/sample/ICons/Flight.png') }}" height="25px"
+                                        class="me-2 align-middle">
+                                    <b class="align-middle">Flights Information</b>
+                                </th>
+
                             </tr>
                         </thead>
                         <tbody>
@@ -450,8 +457,28 @@
                                                         $inbound_pairing_flight->flight_id,
                                                     )->get();
                                                     $totalDelaySeconds = $delay_codes->sum('delay_date') * 60; // Assuming duration is in minutes
-                                                    $totalDelayFormatted =
-                                                        $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
+                                                    // $totalDelayFormatted =
+                                                    //     $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
+                                                    $sta = $flight_inbound->sta
+                                                        ? \Carbon\Carbon::parse($flight_inbound->sta)
+                                                        : null;
+                                                    $ata = $flight_inbound->ata
+                                                        ? \Carbon\Carbon::parse($flight_inbound->ata)
+                                                        : null;
+
+                                                    $totalDelayFormatted = '';
+
+                                                    if ($sta && $ata) {
+                                                        $differenceInMinutes = $ata->diffInMinutes($sta, false); // false gives signed diff
+
+                                                        $hours = floor(abs($differenceInMinutes) / 60);
+                                                        $minutes = abs($differenceInMinutes) % 60;
+
+                                                        $sign = $differenceInMinutes > 0 ? '-' : '';
+
+                                                        $totalDelayFormatted =
+                                                            $sign . sprintf('%02d:%02d', $hours, $minutes);
+                                                    }
                                                 @endphp
                                                 <table>
 
@@ -534,10 +561,17 @@
 
                                                         </td>
                                                     </tr>
+                                                    @php
+                                                        $isDelayed =
+                                                            !empty($totalDelayFormatted) &&
+                                                            str_starts_with($totalDelayFormatted, '-') === false;
+                                                    @endphp
                                                     <tr>
                                                         @if (!empty($totalDelayFormatted))
                                                             <td class="fs-xxl-7 fs-lg-8"> Arrival Delay</td>
-                                                            <td class="fs-xxl-7 fs-lg-8">{{ $totalDelayFormatted }}
+                                                            <td
+                                                                class="fs-xxl-7 fs-lg-8 {{ $isDelayed ? 'text-danger' : '' }}">
+                                                                {{ $totalDelayFormatted }}
                                                             </td>
                                                         @endif
                                                     </tr>
@@ -825,8 +859,8 @@
                             <tr>
                                 <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-1 pb-0 border-dark fw-semibold border-opacity-25 align-middle"
                                     colspan="10">
-                                    <img src="{{ asset('storage/uploads/sample/ICons/Profiles.png') }}"
-                                        height="25px" class="me-2 align-middle">
+                                    <img src="{{ asset('storage/uploads/sample/ICons/Profiles.png') }}" height="25px"
+                                        class="me-2 align-middle">
                                     <b class="align-middle">PAX
                                     </b>
                                 </th>
@@ -1194,8 +1228,8 @@
                             <tr>
                                 <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-1 pb-0 border-dark fw-semibold border-opacity-25 align-middle"
                                     colspan="12">
-                                    <img src="{{ asset('storage/uploads/sample/ICons/Payload.png') }}" class="me-2 align-middle"
-                                    >
+                                    <img src="{{ asset('storage/uploads/sample/ICons/Payload.png') }}"
+                                        class="me-2 align-middle">
                                     <b class="align-middle">Payload
                                     </b>
                                 </th>
@@ -1346,8 +1380,8 @@
                                 <tr>
                                     <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25 align-middle"
                                         colspan="6">
-                                        <img src="{{ asset('storage/uploads/sample/ICons/PTS.png') }}" height="25px" class="me-2 align-middle"
-                                        >
+                                        <img src="{{ asset('storage/uploads/sample/ICons/PTS.png') }}" height="25px"
+                                            class="me-2 align-middle">
                                         <b class="align-middle">PTS </b>
                                     </th>
                                 </tr>
@@ -1439,8 +1473,8 @@
                                 <tr>
                                     <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25 align-middle"
                                         colspan="4">
-                                        <img src="{{ asset('storage/uploads/sample/ICons/Staff.png') }}" class="me-2 align-middle"
-                                            height="25px">
+                                        <img src="{{ asset('storage/uploads/sample/ICons/Staff.png') }}"
+                                            class="me-2 align-middle" height="25px">
                                         <b class="align-middle">Staff </b>
                                     </th>
                                 </tr>
@@ -1525,8 +1559,8 @@
                                 <tr>
                                     <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25 align-middle"
                                         colspan="2">
-                                        <img src="{{ asset('storage/uploads/sample/ICons/other.png') }}" class="me-2 align-middle"
-                                            height="20px">
+                                        <img src="{{ asset('storage/uploads/sample/ICons/other.png') }}"
+                                            class="me-2 align-middle" height="20px">
                                         <b class="align-middle">Other </b>
                                     </th>
                                 </tr>
@@ -1595,8 +1629,8 @@
                                 <tr>
                                     <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25 align-middle"
                                         colspan="4">
-                                        <img src="{{ asset('storage/uploads/sample/ICons/Check-in-Boarding.png') }}" class="me-2 align-middle"
-                                            height="20px">
+                                        <img src="{{ asset('storage/uploads/sample/ICons/Check-in-Boarding.png') }}"
+                                            class="me-2 align-middle" height="20px">
                                         <b class="align-middle">Check-In /
                                             Boarding </b>
                                     </th>
@@ -1793,8 +1827,8 @@
                                 <tr>
                                     <th class="fs-xxl-5 fs-lg-6 border-bottom text-start text-capitalize pt-0 pb-1 border-dark fw-semibold border-opacity-25 align-middle"
                                         colspan="2">
-                                        <img src="{{ asset('storage/uploads/sample/ICons/Ramp.png') }}" class="me-2 align-middle"
-                                            height="25px">
+                                        <img src="{{ asset('storage/uploads/sample/ICons/Ramp.png') }}"
+                                            class="me-2 align-middle" height="25px">
                                         <b class="align-middle">RAMP </b>
                                     </th>
                                 </tr>

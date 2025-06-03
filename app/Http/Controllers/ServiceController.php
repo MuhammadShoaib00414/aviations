@@ -247,7 +247,7 @@ class ServiceController extends Controller
 
 
             return [
-                'sla' => $log->service_name ?? '-',
+                'sla' => $log->name ?? '-',
                 'previous_value' => $updatedValueFormattedData ? $createdValueFormattedData : '-',
                 'new_value' => $updatedValueFormattedData ?  $updatedValueFormattedData : $createdValueFormattedData,
                 'action' => $action,
@@ -363,11 +363,10 @@ class ServiceController extends Controller
                     'TURN_RELEASE_TIME' => $service->turn_release_time ? $service->turn_release_time . ' Minutes ' . $service->turn_release_type : ''
                 ];
 
-                // Naye values prepare karo (new values)
                 $newValues = [
                     'ABBR' => $request->abbr,
                     'Name' => $request->name,
-                    'INCLUDE_ALL_STATIONS' => $request->input('include_all_stations') ? "True" : "False",
+                    'INCLUDE_ALL_STATIONS' => ($request->input('include_all_stations') == "yes") ? "True" : "False",
 
                     'DEPARTURE_SERVICE' => (bool)$request->input('departure_service'),
                     'DEP_STAFF_REQ' => $request->input('departure_service') ? $request->input('dep_staff_req') : '',
@@ -399,10 +398,11 @@ class ServiceController extends Controller
                         ];
                     }
                 }
+                
                 if (!empty($changedValues)) {
                     $module = Module::where('name', 'Airline Service')->first();
 
-                    
+
                     $previousValues = [];
                     $updatedValues = [];
 
@@ -419,11 +419,13 @@ class ServiceController extends Controller
                     }
 
                     SaveUserActivity(
-                        $module->id,
-                        'Updated',
-                        $previousValues,   
-                        $updatedValues,    
-                        $request->abbr
+                        [
+                            'moduleId' =>  $module->id,
+                            'action' =>  'Updated',
+                            'createdValue' =>  $previousValues,
+                            'updatedValue' =>   $updatedValues,
+                            'name' => $request->abbr
+                        ]
                     );
                 }
 
@@ -437,7 +439,7 @@ class ServiceController extends Controller
                 $CreatedValue = [
                     ['key' => 'ABBR', 'value' => $request->abbr],
                     ['key' => 'Name', 'value' => $request->name],
-                    ['key' => 'INCLUDE_ALL_STATIONS', 'value' => $request->input('include_all_stations') ? "True" : 'False'],
+                    ['key' => 'INCLUDE_ALL_STATIONS', 'value' => ($request->input('include_all_stations') == 'yes') ? "True" : 'False'],
 
                     ['key' => 'DEPARTURE_SERVICE', 'value' => (bool) $request->input('departure_service')],
                     ['key' => 'DEP_STAFF_REQ', 'value' => $request->input('departure_service') ? $request->input('dep_staff_req') : ''],
@@ -460,7 +462,16 @@ class ServiceController extends Controller
 
                 $module = Module::where('name', 'Airline Service')->first();
 
-                SaveUserActivity($module->id, 'Created', $CreatedValue, null, $request->abbr);
+                
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Created',
+                        'createdValue' =>  $CreatedValue,
+                        'name' => $request->abbr
+                    ]
+                );
 
 
                 Flasher::addSuccess('Service successfully created!');
@@ -503,9 +514,19 @@ class ServiceController extends Controller
     public function delete($id)
     {
         $service = Service::find($id);
+
+        // Save User Activity Here
+         
         $module = Module::where('name', 'Airline Service')->first();
 
-        SaveUserActivity($module->id, 'Deleted', null, null, $service->abbr);
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' => $service->abbr
+            ]
+        );
+
 
         if (!$service) {
             return redirect()->back()->with('error', 'Service not found!');

@@ -73,7 +73,7 @@
         <thead>
             <tr>
                 <th class="text-center align-middle" style="width: 15px!important;">No</th>
-                <th class="text-start">Airline</th>
+                <th class="text-start align-middle">Airline</th>
                 @forelse($h_airports as $h_airport)
                     <th class="text-center align-middle px-5 text-nowrap">{{ $h_airport->iata_code }}</th>
                 @empty

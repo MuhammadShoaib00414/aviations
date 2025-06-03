@@ -21,6 +21,7 @@ use Flasher\Laravel\Facade\Flasher;
 use App\Models\Admin\LibraryClosure;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\LibraryLocation;
+use App\Models\Module;
 use Illuminate\Support\Facades\Storage;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -105,12 +106,12 @@ class LibraryController extends Controller
                     $editUrl = route('admin.editLibrary', $row->id);
 
                     $action = '';
-                    //                    if (auth()->user()->can('Library List Edit')) {
-                    $action = '<button class="editBtn w-45px rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
-                    //                    }
-                    //                    if (auth()->user()->can('Library List Delete')) {
-                    $action .= '<button class="deleteBtn w-45px rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
-                    //                    }
+                    if (auth()->user()->can('Library List Edit')) {
+                        $action = '<button class="editBtn w-45px rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
+                    }
+                    if (auth()->user()->can('Library List Delete')) {
+                        $action .= '<button class="deleteBtn w-45px rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                    }
                     return $action;
                 })
                 ->rawColumns(['actions', 'name'])
@@ -125,6 +126,16 @@ class LibraryController extends Controller
     {
 
         $library = Library::findOrFail($id);
+        // Save User Activity Here
+        $module = Module::where('name', 'Library List')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' => ucwords($library->name)
+            ]
+        );
         Document::where('library_id', $id)->delete();
         $library->delete();
 
@@ -205,6 +216,31 @@ class LibraryController extends Controller
                 Flasher::addSuccess('Folder updated.');
             } else {
                 $folder = LibraryClosure::create($validatedData);
+
+                $libraryClosure = LibraryClosure::find($request->parent_id);
+
+
+                $CreatedValue = [
+                    ['key' => 'Parent Folder', 'value' => $libraryClosure != null ? ucwords($libraryClosure->name) : ''],
+                    ['key' => 'Folder', 'value' => ucwords($validatedData['name'])],
+                    ['key' => 'Description', 'value' => $request->filled('description') ? $request->description : ''],
+
+                ];
+
+                $module = Module::where('name', 'Folder Structure')->first();
+
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Created',
+                        'createdValue' =>  $CreatedValue,
+                        'name' => ucwords($validatedData['name'])
+                    ]
+                );
+
+
                 Flasher::addSuccess('Folder created.');
             }
             return response()->json([
@@ -294,6 +330,7 @@ class LibraryController extends Controller
 
     public function download_document($libraryId)
     {
+
         $library = Library::findOrFail($libraryId);
 
         if ($library->document) {
@@ -386,6 +423,10 @@ class LibraryController extends Controller
             'details' => $validatedData['details'] ?? null,
         ];
 
+        // Old Folder Id Save Here
+
+        $OldFolderID = $validatedData['folder_id'];
+
         // Handle folder creation or selection
         $folderId = $validatedData['folder_id'];
         if (!is_null($validatedData['new_folder'])) {
@@ -401,9 +442,156 @@ class LibraryController extends Controller
         // Create or update the library record
         if ($request->filled('id')) {
             $library = Library::findOrFail($request->input('id'));
+
+            // Save User Activity Here
+
+            $oldLocation = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->ToArray();
+            $oldairports = Airport::whereIn('id', $oldLocation)->pluck('iata_code')->toArray();
+            $oldFolder = $library->folder_id != null ? LibraryClosure::find($library->folder_id) : null;
+            $oldReadAndSign = ReadAndSign::where('library_id', $library->id)
+                ->select('department_id', 'position_id', 'employee_id', 'time_limit')
+                ->get();
+
+            $departmentIds = $oldReadAndSign->pluck('department_id')->unique()->toArray();
+            $positionIds = $oldReadAndSign->pluck('position_id')->unique()->toArray();
+            $employeeIds = $oldReadAndSign->pluck('employee_id')->unique()->toArray();
+
+            $olddepartments = Department::whereIn('id', $departmentIds)->first();
+            $oldpositions = Position::whereIn('id', $positionIds)->pluck('name')->toArray();
+            $oldemployees = Employee::whereIn('id', $employeeIds)->pluck('name')->toArray();
+
+
+
+
+
+            // Save User Activity Here
+            $oldValues = [
+                'Location' => implode(',', $oldairports),
+                'Name' => ucwords($library->name),
+                'ABBR' => $library->abbr ? $library->abbr : '',
+                'Folder' => $oldFolder ? ucwords($oldFolder->name) : '',
+                'New Folder' => '',
+                'Type' => $library->type ? $library->type : '',
+                'Issue Date' => $library->issue_date ? Carbon::parse($library->issue_date)->format('Y-m-d') : '',
+                'Effective Date' => $library->effective_date ? Carbon::parse($library->effective_date)->format('Y-m-d') : '',
+                'Read & Sign' => $olddepartments ? ucwords($olddepartments->name) : '',
+                'Position' => $oldpositions ? implode(',', $oldpositions) : '',
+                'Employee' => $oldemployees ? implode(',', $oldemployees) : '',
+                'Sign By' => $oldReadAndSign != null && $oldReadAndSign[0]['time_limit'] != null  ? Carbon::parse($oldReadAndSign[0]['time_limit'])->format('Y-m-d') : '',
+                'Edition No' => $library->edition_no ? $library->edition_no : '',
+                'Details/Notes' => $library->details ? ucwords($library->details) : ''
+            ];
+
+            $newairport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
+            $newlibraryClosure = LibraryClosure::find($OldFolderID);
+            $newdepartment = !empty($request->department_id) ? Department::find($request->department_id) : null;
+            $newposition = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
+            $newReademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
+
+
+            $newValues = [
+                'Location' => implode(',', $newairport),
+                'Name' => ucwords($request->name),
+                'ABBR' => $request->abbr ? $request->abbr : '',
+                'Folder' => $newlibraryClosure ? ucwords($newlibraryClosure->name) : '',
+                'New Folder' => $validatedData['new_folder'] ? ucwords($validatedData['new_folder']) : '',
+                'Type' => $validatedData['type'] ? $validatedData['type'] : '',
+                'Issue Date' => $validatedData['issue_date'] ?  Carbon::parse($validatedData['issue_date'])->format('Y-m-d') : '',
+                'Effective Date' => $request->effective_date ? Carbon::parse($request->effective_date)->format('Y-m-d') : '',
+                'Read & Sign' => $newdepartment ? ucwords($newdepartment->name) : '',
+                'Position' => $newposition ? implode(',', $newposition) : '',
+                'Employee' => $newReademployee ? implode(',', $newReademployee) : '',
+                'Sign By' => $request->filled('timeLimit') ? Carbon::parse($request->timeLimit)->format('Y-m-d') : '',
+                'Edition No' => $validatedData['edition'] ? $validatedData['edition'] : '',
+                'Details/Notes' => $validatedData['details'] ? $validatedData['details'] : '',
+            ];
+
+            $changedValues = [];
+
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'Library List')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => ucwords($request->name)
+                    ]
+                );
+            }
+
             $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
         } else {
             $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
+
+            // Save User Activity Here
+
+            $airport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
+            $libraryClosure = LibraryClosure::find($OldFolderID);
+            $department = !empty($request->department_id) ? Department::find($request->department_id) : null;
+            $position = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
+            $Reademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
+
+            $CreatedValue = [
+                ['key' => 'Location', 'value' => implode(', ', $airport)],
+                ['key' => 'Name', 'value' => ucwords($request->name)],
+                ['key' => 'ABBR', 'value' => $request->abbr ? $request->abbr : ''],
+                ['key' => 'Folder', 'value' => $libraryClosure ? ucwords($libraryClosure->name) : ''],
+                ['key' => 'New Folder', 'value' => $validatedData['new_folder'] ? ucwords($validatedData['new_folder']) : ''],
+                ['key' => 'Type', 'value' => $validatedData['type'] ? $validatedData['type'] : ''],
+                ['key' => 'Issue Date', 'value' =>  $validatedData['issue_date'] ?  Carbon::parse($validatedData['issue_date'])->format('Y-m-d') : ''],
+                ['key' => 'Effective Date', 'value' => $validatedData['effective_date'] ?  Carbon::parse($validatedData['effective_date'])->format('Y-m-d') : ''],
+                ['key' => 'Read & Sign', 'value' => $department ? ucwords($department->name) : ''],
+                ['key' => 'Position', 'value' => $position ? implode(', ', $position) : ''],
+                ['key' => 'Employee', 'value' => $Reademployee ? implode(', ', $Reademployee) : ''],
+                ['key' => 'Sign by', 'value' => $request->timeLimit ? Carbon::parse($request->timeLimit)->format('Y-m-d') : ''],
+                ['key' => 'Edition No', 'value' => $validatedData['edition'] ? $validatedData['edition'] : ''],
+                ['key' => 'Details/Notes', 'value' => $validatedData['details'] ? $validatedData['details'] : ''],
+
+            ];
+
+            $module = Module::where('name', 'Add Library')->first();
+
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' => ucwords($request->name)
+                ]
+            );
+
+
 
             $user = auth()->user();
             $device_token = $user->fcm_token;
@@ -518,6 +706,17 @@ class LibraryController extends Controller
 
         try {
             $folder = LibraryClosure::findOrFail($request->id);
+
+            // Save User Activity Here
+            $module = Module::where('name', 'Folder Structure')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Deleted',
+                    'name' => ucwords($folder->name)
+                ]
+            );
 
             $deletedFolderIds = $this->getDescendantFolderIds($folder);
             $deletedFolderIds[] = $folder->id;

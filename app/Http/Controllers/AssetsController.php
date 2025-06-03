@@ -951,6 +951,8 @@ class AssetsController extends Controller
             ->get()
             ->map(function ($asset) {
                 $assignment = $asset->assignment;
+                $hasAssignment = !empty($asset->assignment);
+
                 $authorisedByEmployee = HRMEmployee::find($asset->authorised_by, ["id", "name"]);
                 $orderByEmployee = HRMEmployee::find($asset->order_by, ["id", "name"]);
                 $receiveByEmployee = HRMEmployee::find($asset->receive_by, ["id", "name"]);
@@ -1009,6 +1011,7 @@ class AssetsController extends Controller
                     'usage_purpose' => $assignment->usage_purpose ?? '',
                     'asset_location' => $asset->current_location ?? '',
                     'is_assigned' => $assignment->is_assigned ?? '',
+                    'hasAssignment' => $hasAssignment,
                 ];
             });
 

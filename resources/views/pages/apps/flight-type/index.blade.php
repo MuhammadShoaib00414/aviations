@@ -61,7 +61,7 @@
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="flightTypeTable">
             <thead class="text-center">
                 <tr>
-                    <th class="px-1 align-middle w-1"  rowspan="2">No</th>
+                    <th class="px-1 align-middle"  rowspan="2">No</th>
                     <th class="px-5 align-middle" rowspan="2">Code</th>
                     <th class="px-5 align-middle" rowspan="2">Name</th>
                     <th class="px-5 align-middle" rowspan="2">Description</th>
@@ -243,7 +243,7 @@
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {
-                        leftColumns: 2
+                        leftColumns: 3
                     },
                     "columns": [{
                             data: 'DT_RowIndex',

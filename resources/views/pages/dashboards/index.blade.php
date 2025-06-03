@@ -6,37 +6,17 @@
         {{ Breadcrumbs::render('dashboard') }}
     @endsection
     <style>
-        #kt_app_toolbar.app-toolbar.py-4 {
-            padding-left: 0.75rem;
-        }
-
-        .textWrap {
-            white-space: nowrap;
-            width: 95%;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .textWrap2 {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .d-contents {
-            display: contents;
-        }
-
         .news-ticker-container {
             position: relative;
-            min-height: 45px;
+            min-height: 155px;
             overflow: hidden;
-            background-color: #ffb007;
+            background-color: transparent;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: bold;
-            color: #212529;
+            color: #fff;
+            margin-top: -50px
         }
 
         .news-ticker-item {
@@ -44,8 +24,62 @@
             opacity: 0;
             transform: translateY(-100%);
             text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 5px;
         }
 
+        .news-ticker-item span {
+            display: inline-block;
+            padding: 16px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .news-ticker-item .date {
+            background-color: #002d99;
+            border-top-left-radius: 5px;
+            border-bottom-left-radius: 5px;
+        }
+
+        .news-ticker-item .title {
+            background-color: #0044cc;
+            position: relative;
+            overflow: hidden;
+            top: 13px
+        }
+
+        .news-ticker-item .title::before,
+        .news-ticker-item .title::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 8px;
+            height: 100%;
+            background-color: #0044cc;
+            transform: skewX(-20deg);
+        }
+
+        .news-ticker-item .title::before {
+            left: -8px;
+        }
+
+        .news-ticker-item .title::after {
+            right: -8px;
+        }
+
+        .news-ticker-item .announcement {
+            background-color: #0073e6;
+            font-size: 15px;
+            border-top-right-radius: 5px;
+            border-bottom-right-radius: 5px;
+        }
+
+        /* Animations - keep as is */
         .news-ticker-item.animate-in {
             animation: slideInFromTop 1s forwards;
         }
@@ -78,7 +112,6 @@
             }
         }
     </style>
-    </style>
     <script>
         const sections = @json($sections);
     </script>
@@ -90,14 +123,23 @@
     @if ($CriticalAnnouncements->isNotEmpty())
         <div class="news-ticker-container mb-2 cursor-pointer" id="newsTicker">
             @foreach ($CriticalAnnouncements as $announcement)
-                <div class="news-ticker-item">
-                    {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }} -
-                    {{ $announcement->title }} -
-                    {{ $announcement->announcement }}
+                <div class="news-ticker-item w-100">
+
+                    <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}" class="w-100 text-light" target="_blank">
+                        <span class="title rounded py-1 ">{{ $announcement->title }}</span>
+
+                        <div class="w-100 d-flex">
+                            <span
+                                class="date w-175px">{{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}</span>
+                            <span class="announcement w-100 text-start">{{ $announcement->announcement }}</span>
+                        </div>
+                    </a>
                 </div>
             @endforeach
         </div>
     @endif
+
+
 
 
 
@@ -300,8 +342,8 @@
                             </a>
                         </li>
                         <li class="nav-item-inner ms-xxl-2 me-2 ms-lg-0 w-75px" role="presentation">
-                            <a role="tab" aria-selected="true" href="#" data-bs-toggle="tab" class=""
-                                tabindex="-1"><button type="button"
+                            <a role="tab" aria-selected="true" href="#" data-bs-toggle="tab"
+                                class="" tabindex="-1"><button type="button"
                                     class="btn m-btn--pill m-btn--air btn-flex fw-bold w-75px text-center justify-content-center btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrival
                                 </button>
                             </a>
@@ -496,7 +538,7 @@
                         <div class="d-flex align-items-center">
                             <a class="text-dark fw-bold fs-6">{{ $key + 1 }}.</a>
                             <div class="w-40px ms-2">
-                                @if ($announcement->thumbnail != null && file_exists(asset('announcementFiles/thumbnail/' . $announcement->thumbnail)))
+                                @if ($announcement->thumbnail && file_exists(public_path('announcementFiles/thumbnail/' . $announcement->thumbnail)))
                                     <img src="{{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}"
                                         height="40px">
                                 @else
@@ -506,7 +548,7 @@
 
                             </div>
                             <div class="d-flex flex-column w-75 ms-xxl-4 ms-lg-2">
-                                <div class="d-flex">
+                                <div class="d-flex justify-content-between">
                                     <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
                                         class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
                                     <span class="text-gray-600 fw-semibold w-25 mt-1 pe-3 text-end ">
@@ -1623,72 +1665,72 @@
         integrity="sha512-mh+AjlD3nxImTUGisMpHXW03gE6F4WdQyvuFRkjecwuWLwD2yCijw4tKA3NsEFpA1C3neiKhGXPSIGSfCYPMlQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-        const ticker = document.getElementById('newsTicker');
-        const items = ticker.querySelectorAll('.news-ticker-item');
-        let current = 0;
-        let inStartTime = null;
-        let remainingInTime = 6000; // milliseconds
-        let displayTimeout = null;
-        let outTimeout = null;
-        let isPaused = false;
+        document.addEventListener('DOMContentLoaded', function() {
+            const ticker = document.getElementById('newsTicker');
+            const items = ticker.querySelectorAll('.news-ticker-item');
+            let current = 0;
+            let inStartTime = null;
+            let remainingInTime = 6000; // milliseconds
+            let displayTimeout = null;
+            let outTimeout = null;
+            let isPaused = false;
 
-        function clearAnimations() {
-            items.forEach(item => {
-                item.classList.remove('animate-in', 'animate-out');
-                item.style.zIndex = '0';
-            });
-        }
+            function clearAnimations() {
+                items.forEach(item => {
+                    item.classList.remove('animate-in', 'animate-out');
+                    item.style.zIndex = '0';
+                });
+            }
 
-        function scheduleOutAnimation(index) {
-            outTimeout = setTimeout(() => {
+            function scheduleOutAnimation(index) {
+                outTimeout = setTimeout(() => {
+                    const item = items[index];
+                    item.classList.remove('animate-in');
+                    item.classList.add('animate-out');
+
+                    setTimeout(() => {
+                        current = (index + 1) % items.length;
+                        if (!isPaused) {
+                            showItem(current);
+                        }
+                    }, 1000); // Out animation duration
+                }, remainingInTime);
+            }
+
+            function showItem(index) {
+                clearAnimations();
                 const item = items[index];
-                item.classList.remove('animate-in');
-                item.classList.add('animate-out');
-                
-                setTimeout(() => {
-                    current = (index + 1) % items.length;
-                    if (!isPaused) {
-                        showItem(current);
-                    }
-                }, 1000); // Out animation duration
-            }, remainingInTime);
-        }
+                item.classList.add('animate-in');
+                item.style.zIndex = '2';
 
-        function showItem(index) {
-            clearAnimations();
-            const item = items[index];
-            item.classList.add('animate-in');
-            item.style.zIndex = '2';
+                inStartTime = Date.now();
+                remainingInTime = 6000;
 
-            inStartTime = Date.now();
-            remainingInTime = 6000;
+                scheduleOutAnimation(index);
+            }
 
-            scheduleOutAnimation(index);
-        }
+            function pauseTicker() {
+                isPaused = true;
+                clearTimeout(displayTimeout);
+                clearTimeout(outTimeout);
 
-        function pauseTicker() {
-            isPaused = true;
-            clearTimeout(displayTimeout);
-            clearTimeout(outTimeout);
+                const elapsed = Date.now() - inStartTime;
+                remainingInTime = Math.max(0, remainingInTime - elapsed);
+            }
 
-            const elapsed = Date.now() - inStartTime;
-            remainingInTime = Math.max(0, remainingInTime - elapsed);
-        }
+            function resumeTicker() {
+                if (!isPaused) return;
+                isPaused = false;
 
-        function resumeTicker() {
-            if (!isPaused) return;
-            isPaused = false;
+                scheduleOutAnimation(current);
+                inStartTime = Date.now();
+            }
 
-            scheduleOutAnimation(current);
-            inStartTime = Date.now();
-        }
+            ticker.addEventListener('mouseenter', pauseTicker);
+            ticker.addEventListener('mouseleave', resumeTicker);
 
-        ticker.addEventListener('mouseenter', pauseTicker);
-        ticker.addEventListener('mouseleave', resumeTicker);
-
-        showItem(current); // Start ticker
-    });
+            showItem(current); // Start ticker
+        });
 
         // cb(start, end);
         // Initialize the date range picker

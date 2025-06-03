@@ -6,6 +6,7 @@ use App\Models\Admin\Aircraft;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Flight;
+use App\Models\ClientConfiguration;
 use App\Models\FlightPosition;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -13,6 +14,9 @@ use Illuminate\Support\Facades\DB;
 use App\Jobs\SyncFlightPositionDataJob;
 use App\Jobs\SyncAircraftDataJob;
 use App\Jobs\SyncFlightDataJob;
+use Illuminate\Support\Facades\Cache;
+use App\Models\Admin\FlightSequences;
+
 class FlightPositionController extends Controller
 {
     /**
@@ -22,10 +26,13 @@ class FlightPositionController extends Controller
 
     public function index()
     {
+      
         $now = Carbon::now();
         $date = $now->toDateString(); // e.g., '2025-05-15'
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
+        $default_map = ClientConfiguration::first();
+        $country_name = $default_map->country_name;
         $flights_id = DB::table('flights')
             ->whereDate('scheduled_departure_time', $date)
             ->whereDate('scheduled_arrival_time', $date)
@@ -39,44 +46,531 @@ class FlightPositionController extends Controller
                     ->orWhereIn('arrival_airport_id', $h_airports);
             })
             ->pluck('flight_id')->toArray();
+// dd($flights_id);
+        $timelineData = $this->getTimelineData(request(),$flights_id);
+        $loginLocations =json_decode($timelineData->getContent(), true)['jsonData'];
+        // dd($loginLocations);
         $currentDate = Carbon::now();
         $today = $currentDate->format('l, d F Y');
-        $loginLocations = DB::table('flight_positions')
-            ->leftJoin('flights', 'flight_positions.flight_id', '=', 'flights.id')
-            ->leftJoin('airline', 'flights.airline_id',  '=', 'airline.id')
-            ->leftJoin('aircraft', 'flights.aircraft_id', '=', 'aircraft.id')
-            ->leftJoin('aircraft_types', 'aircraft_types.id', '=', 'flights.aircraft_type_id')
-            ->select(
-                'flight_positions.lat',
-                'flight_positions.lon',
-                'flight_positions.fr24_id',
-                'flight_positions.label',
-                'flight_positions.ac_type',
-                'flight_positions.route',
-                'flight_positions.reg',
-                'flight_positions.callsign',
-                'flight_positions.flight',
-                'flight_positions.operator',
-                'flight_positions.schd_from',
-                'flight_positions.schd_to',
-                'flight_positions.last_updated_date',
-                'flights.flight_info',
-                'flights.call_sign',
-                'flights.std',
-                'flights.sta',
-                'flights.flight_number_id',
-                'flights.scheduled_arrival_time',
-                'flights.scheduled_departure_time',
-                'airline.picture', 
-                'aircraft.name',
-                'aircraft_types.icao'
-            )
-            ->whereIn('flight_positions.flight_id', $flights_id)
-            ->orderByDesc('flight_positions.created_at')
-            ->get();
-    
+        // $loginLocations = DB::table('flight_positions')
+        //     ->leftJoin('flights', 'flight_positions.flight_id', '=', 'flights.id')
+        //     ->leftJoin('airline', 'flights.airline_id', '=', 'airline.id')
+        //     ->leftJoin('aircraft', 'flights.aircraft_id', '=', 'aircraft.id')
+        //     ->leftJoin('aircraft_types', 'aircraft_types.id', '=', 'flights.aircraft_type_id')
+        //     ->select(
+        //         'flight_positions.lat',
+        //         'flight_positions.lon',
+        //         'flight_positions.fr24_id',
+        //         'flight_positions.label',
+        //         'flight_positions.ac_type',
+        //         'flight_positions.route',
+        //         'flight_positions.reg',
+        //         'flight_positions.callsign',
+        //         'flight_positions.flight',
+        //         'flight_positions.operator',
+        //         'flight_positions.schd_from',
+        //         'flight_positions.schd_to',
+        //         'flight_positions.last_updated_date',
+        //         'flights.flight_info',
+        //         'flights.call_sign',
+        //         'flights.std',
+        //         'flights.sta',
+        //         'flights.flight_number_id',
+        //         'flights.scheduled_arrival_time',
+        //         'flights.scheduled_departure_time',
+        //         'airline.picture',
+        //         'aircraft.name',
+        //         'aircraft_types.icao'
+        //     )
+        //     ->whereIn('flight_positions.flight_id', $flights_id)
+        //     ->orderByDesc('flight_positions.created_at')
+        //     ->get();
+
+        // foreach ($loginLocations as $flight) {
+        //     $timingData = $this->processFlightTimings($flight, $h_airports);
+        //     dd($timingData);
+        //     $delayTime = $timingData['delayTime'];
+        //     $delay_color = $timingData['delay_color'];
+        //     $tooltip_timings = $timingData['tooltip_timings'];
+        // }
         $airports = Airport::where('handling_airport', 1)->get();
-        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports'));
+        // dd($loginLocations);
+        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports','country_name'));
+    }
+
+    public function getTimelineData(Request $request,$flights_id)
+    {
+       
+        
+        $h_airports = Cache::remember('h_airports', 3600, function () {
+            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        });
+     
+        // $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $currentDate = Carbon::now();
+        $startOfDay = $currentDate->startOfDay();
+        $endOfDay = $currentDate->endOfDay();
+        $startDate = Carbon::parse($request->get('start_date', $startOfDay));
+        $endDate = Carbon::parse($request->get('end_date', $endOfDay));
+        $airline_id = $request->get('airline');
+        $airport_id = $request->get('airport');
+
+        
+
+        $flightSchedules = FlightSequences::with([
+            'flight',
+            'flight.flightdelays',
+            'departureAirport:id,icao_code,iata_code,handling_airport',
+            'arrivalAirport:id,icao_code,iata_code,handling_airport',
+            'airline:id,name,iata,icao,picture',
+            'aircraft:id,name,iata_code,icao_code,airline_id',
+            'aircraft.aircraftType:id,icao',
+            'flightPosition:id,flight_id,lat,lon,fr24_id,label,ac_type,route,reg,callsign,flight,operator,schd_from,schd_to,last_updated_date'  
+        ])
+            ->whereHas('flight')
+            ->whereHas('airline')
+            ->whereHas('flightPosition')
+            ->whereIn('flight_id', $flights_id)
+            ->orderBy('airline_id')
+            ->orderBy('row')
+            ->orderBy('column')
+            ->get();
+
+        // Pre-define constants and mappings
+        $classMap = [
+            1 => 'created_by_email',          // blue
+            13 => 'edited_by_email',           // brown
+            2 => 'manually_created',          // orange
+            0 => 'available',                 // black
+            3 => 'edited',                    // purple
+            4 => 'on_time',                   // green
+            5 => 'delayed',                   // red
+            6 => 'et_delayed',                // light_brown
+            7 => 'on_time-delayed',           // green-red
+            8 => 'on_time-et_delayed',        // green-light_brown
+            9 => 'delayed-on_time',           // red-green
+            10 => 'et_delayed-on_time',        // light_brown-green
+            11 => 'et_delayed-available',      // brown-black
+            12 => 'available-et_delayed',      // black-brown
+            14 => 'available-on_time',         // black-green
+            15 => 'on_time-available',         // green-black
+            16 => 'et_delayed-on_time',
+            17 => 'on_time-et_delayed',
+            18 => 'available-delayed',
+            19 => 'delayed-available',
+            20 => 'on_time-edited_by_email',
+            21 => 'edited_by_email-on_time',
+            22 => 'delayed-edited_by_email',
+            23 => 'edited_by_email-delayed',
+            24 => 'delayed-et_on_time',
+            25 => 'et_on_time-delayed',
+            26 => 'diversion',
+        ];
+
+        $statusClassMap = [
+            'Cancelled' => 'cancelled',
+        ];
+
+        $data = [];
+
+        foreach ($flightSchedules as $schedule) {
+            $airline = $schedule->airline;
+            $flight = $schedule->flight;
+
+            // Early null checks
+            if (!$airline || !$flight)
+                continue;
+
+            $airline_picture = $airline->picture ?? '';
+            $airline_name = $airline->name ?? '';
+
+            // Parse times once
+            $departureTime = Carbon::parse($schedule->scheduled_departure_time);
+            $arrivalTime = Carbon::parse($schedule->scheduled_arrival_time);
+
+            // Build datetime arrays
+            $start_datetime = [
+                (string) $departureTime->year,
+                $departureTime->month - 1,
+                (string) $departureTime->day,
+                (string) $departureTime->hour,
+                $departureTime->minute,
+                0
+            ];
+            $end_datetime = [
+                (string) $arrivalTime->year,
+                $arrivalTime->month - 1,
+                (string) $arrivalTime->day,
+                (string) $arrivalTime->hour,
+                $arrivalTime->minute,
+                0
+            ];
+
+            // Extract basic info
+            $departureAirport = $schedule->departureAirport?->iata_code ?? '';
+            $arrivalAirport = $schedule->arrivalAirport?->iata_code ?? '';
+            $flight_info = $schedule->flight_info;
+            $aircraft_regisration = $flight->aircraft?->name ?? '';
+            $aircraft_type_icao = $flight->aircraftType?->icao ? '(' . $flight->aircraftType->icao . ')' : '&nbsp;';
+
+            // Determine handling airport info
+            $isDepartureHandling = $schedule->departureAirport?->handling_airport === 1;
+            $isArrivalHandling = $schedule->arrivalAirport?->handling_airport === 1;
+
+            $departure_class = $isDepartureHandling ? 'handling_station' : '';
+            $arrival_class = $isArrivalHandling ? 'handling_station' : '';
+            $HAFirstLetter = $isDepartureHandling ? $departureAirport : ($isArrivalHandling ? $arrivalAirport : '');
+
+            // Blue blink indicators
+            $depBlueBlink = $flight->update_atd ? "&nbsp;<div class='custom-spinner' role='status'><span class='visually-hidden'>Loading...</span></div>" : "";
+            $arrBlueBlink = $flight->update_ata ? "<div class='custom-spinner' role='status'><span class='visually-hidden'>Loading...</span></div>&nbsp;" : "";
+
+            // Determine class name
+            $createdByEmail = $flight->created_by_email;
+            $status = $flight->status;
+            $cancellationReason = $flight->cancellation_reason;
+
+            $className = $classMap[$createdByEmail] ?? 'created_by_email';
+            if (isset($statusClassMap[$status])) {
+                $className = $statusClassMap[$status];
+            }
+
+            $tooltip_cross_class = "";
+            if ($status === 'Cancelled' && $cancellationReason === 'By Crawler') {
+                $className .= ' cross-background';
+                $tooltip_cross_class = "cross-background";
+            }
+
+            $sort_order = $HAFirstLetter . $schedule->row;
+
+            $last_updated_date = $schedule->flightPosition->last_updated_date;
+            // Process timing information and delays
+            $timingData = $this->processFlightTimings($flight, $h_airports,$last_updated_date);
+            $delayTime = $timingData['delayTime'];
+            $delay_color = $timingData['delay_color'];
+            $tooltip_timings = $timingData['tooltip_timings'];
+
+            // Process delay codes
+            $delays_html = $this->processDelayData($flight->flightdelays, $delayTime, $delay_color);
+
+            // Process passenger data
+            $paxData = $this->processPaxData($flight);
+            $pax_tooltip = $paxData['pax_tooltip'];
+            $total_bags = $paxData['total_bags'];
+
+            // Build tooltip HTML
+            $tooltip_html = $this->buildTooltipHtml([
+                'tooltip_cross_class' => $tooltip_cross_class,
+                'airline_picture' => $airline_picture,
+                'flight_info' => $flight_info,
+                'call_sign' => $flight->call_sign ?? '-',
+                'departureAirport' => $departureAirport,
+                'arrivalAirport' => $arrivalAirport,
+                'aircraft_regisration' => $aircraft_regisration,
+                'aircraft_type_icao' => $aircraft_type_icao,
+                'tooltip_timings' => $tooltip_timings,
+                'delays_html' => $delays_html,
+                'pax_tooltip' => $pax_tooltip,
+                'total_bags' => $total_bags
+            ]);
+
+
+            $tooltip_html_2 = $this->buildTooltipHtml2([
+                'tooltip_cross_class' => $tooltip_cross_class,
+                'airline_picture' => $airline_picture,
+                'flight_info' => $flight_info,
+                'call_sign' => $flight->call_sign ?? '-',
+                'departureAirport' => $departureAirport,
+                'arrivalAirport' => $arrivalAirport,
+                'aircraft_regisration' => $aircraft_regisration,
+                'aircraft_type_icao' => $aircraft_type_icao,
+                'tooltip_timings' => $tooltip_timings,
+                'delays_html' => $delays_html,
+                'pax_tooltip' => $pax_tooltip,
+                'total_bags' => $total_bags
+            ]);
+
+          
+            // Determine content based on flight duration
+            $differenceInMinutes = $departureTime->diffInMinutes($arrivalTime);
+            $content = $this->buildFlightContent([
+                'flight_id' => $flight->id,
+                'tooltip_html' => $tooltip_html,
+                // 'tooltip_html_2' => $tooltip_html_2,
+                'differenceInMinutes' => $differenceInMinutes,
+                'flight_info' => $flight_info,
+                'departureAirport' => $departureAirport,
+                'arrivalAirport' => $arrivalAirport,
+                'departure_class' => $departure_class,
+                'arrival_class' => $arrival_class,
+                'depBlueBlink' => $depBlueBlink,
+                'arrBlueBlink' => $arrBlueBlink,
+                'aircraft_regisration' => $aircraft_regisration,
+                'aircraft_type_icao' => $aircraft_type_icao
+            ]);
+// dd($tooltip_html_2);
+            $data[] = [
+                'tooltip_html_2' => $tooltip_html_2,
+                'flight_position' => $schedule->flightPosition,
+                'start_date' => $start_datetime,
+                'end_date' => $end_datetime,
+                'group' => "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='" . route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) . "'><img class='flight-watch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>",
+                'className' => $className,
+                'content' => $content,
+                'std' => formatTimestamps($flight->std),
+                'ptd' => formatTimestamps($flight->ptd),
+                'etd' => formatTimestamps($flight->etd),
+                'atd' => formatTimestamps($flight->atd),
+                'etot' => formatTimestamps($flight->etot),
+                'sta' => formatTimestamps($flight->sta),
+                'pta' => formatTimestamps($flight->pta),
+                'eta' => formatTimestamps($flight->eta),
+                'ata' => formatTimestamps($flight->ata),
+                'abn' => formatTimestamps($flight->abn),
+                'tdn' => formatTimestamps($flight->tdn)
+            ];
+        }
+
+        return response()->json([
+            'jsonData' => $data,
+            'success' => true
+        ]);
+    }
+    private function processDelayData($flight_delays_master, $delayTime, $delay_color)
+    {
+        $delays_html = "";
+        
+        if ($flight_delays_master->isNotEmpty()) {
+            $delay_code_array = [];
+            if (count($flight_delays_master) > 1) {
+                $flight_delays = "";
+                foreach ($flight_delays_master as $key => $flight_delay) {
+                    if ($key == 0) {
+                        $flight_delays .= $flight_delay->delay_type;
+                    }
+                    if (!in_array($flight_delay->delay_code, $delay_code_array) && count($delay_code_array) < 3) {
+                        $delay_code_array[] = $flight_delay->delay_code;
+                        $flight_delays .= '/'.$flight_delay->delay_code;
+                    }
+                }
+                if (!empty($delayTime)) {
+                    $delayTime = '<span class="'.$delay_color.'"> '.$delayTime."</span>";
+                }
+                $delays_html .= '<div class="text-danger">'.$flight_delays.$delayTime.'</div>';
+            } else {
+                if (!empty($delayTime)) {
+                    $delayTime = "<span> ".$delayTime."</span>";
+                }
+                foreach ($flight_delays_master as $flight_delay) {
+                    $delays_html .= '<div class="text-danger">'.$flight_delay->delay_type.$flight_delay->delay_code.'/'.$flight_delay->delay_date.$delayTime.'</div>';
+                }
+            }
+        }
+        
+        return $delays_html;
+    }
+
+    private function processPaxData($flight)
+    {
+        $total_value = 0;
+        $total_bags = 0;
+        $total_value_inf = 0;
+
+        // Process sector LDM data
+        if (!empty($flight->sector_ldm) && $flight->sector_ldm != '-') {
+            foreach ($flight->sector_ldm as $item) {
+                $total_value += is_numeric($item->pax_a_actual) ? $item->pax_a_actual : 0;
+                $total_value += is_numeric($item->pax_c_actual) ? $item->pax_c_actual : 0;
+                $total_value += is_numeric($item->pax_w_actual) ? $item->pax_w_actual : 0;
+                $total_value += is_numeric($item->pax_y_actual) ? $item->pax_y_actual : 0;
+                $total_value_inf += is_numeric($item->pax_inf_actual) ? $item->pax_inf_actual : 0;
+                $total_bags += is_numeric($item->baggage_pcs) ? $item->baggage_pcs : 0;
+            }
+        }
+
+        // Add flight direct data
+        $total_value += is_numeric($flight->pax_a_actual) ? $flight->pax_a_actual : 0;
+        $total_value += is_numeric($flight->pax_c_actual) ? $flight->pax_c_actual : 0;
+        $total_value += is_numeric($flight->pax_w_actual) ? $flight->pax_w_actual : 0;
+        $total_value += is_numeric($flight->pax_y_actual) ? $flight->pax_y_actual : 0;
+        $total_value_inf += is_numeric($flight->pax_inf_actual) ? $flight->pax_inf_actual : 0;
+        $total_bags += is_numeric($flight->baggage_pcs) ? $flight->baggage_pcs : 0;
+
+        // Build PAX tooltip
+        $pax_tooltip = '';
+        if ($flight->airline?->flag_mvt_ldm == 1) {
+            $pax_tooltip = 'PAX: ' . $flight->pax_mvt_total . ' + ' . $flight->pax_inf_actual . 'INF';
+        } else {
+            if ($total_value > 0 || $total_value_inf > 0) {
+                $pax_tooltip = 'PAX: ' . $total_value;
+                $pax_tooltip .= $total_value_inf ? ' + ' . $total_value_inf . ' INF' : ' + 0 INF';
+            }
+        }
+
+        return [
+            'pax_tooltip' => $pax_tooltip,
+            'total_bags' => $total_bags
+        ];
+    }
+    private function buildTooltipHtml($data)
+    {
+        $aircraft_info = '';
+        if ($data['aircraft_regisration']) {
+            $aircraft_info .= $data['aircraft_regisration'] . " | ";
+        }
+        $aircraft_info .= str_replace(['(', ')'], ['', ''], $data['aircraft_type_icao']);
+
+        $bags_info = !empty($data['total_bags']) ? 'BAGS: ' . $data['total_bags'] . ' PCs' : '';
+
+        return '<div class="fs-8 pt-0 '.$data['tooltip_cross_class'].'">
+                    <img src="' . asset('storage/airline_img/' . $data['airline_picture']) . '" class="w-60px mt-n1 mb-2" alt="" /><br>
+                    <div class="w-150px ms-2">' . $data['flight_info'] . ' | ' . $data['call_sign'] . '</div>
+                    <div class="w-150px ms-2"> ' . $data['departureAirport'] . '<img src="' . asset('assets/media/1.png') . '" class="w-20px mx-3" alt="" /> ' . $data['arrivalAirport'] . '</div>
+                    ' . $aircraft_info . '
+                    <br>' . $data['tooltip_timings'] . '<br>' . $data['delays_html'] . '
+                    <div class="text-nowrap">' . $data['pax_tooltip'] . '<br>' . $bags_info . '</div>
+                    <!--PCL : 1WCHS | 1VIP | 1UMNR-->
+                  </div>';
+    }
+    private function buildTooltipHtml2($data)
+    {
+        $aircraft_info = '';
+        if (!empty($data['aircraft_regisration'])) {
+            $aircraft_info .= $data['aircraft_regisration'] . " | ";
+        }
+        $aircraft_info .= str_replace(['(', ')'], ['', ''], $data['aircraft_type_icao']);
+    
+        $bags_info = !empty($data['total_bags']) ? 'BAGS: ' . $data['total_bags'] . ' PCs' : '';
+    
+        // Conditionally show tooltip_timings only if it contains "ETA"
+        $timings_html = '';
+        if (strpos($data['tooltip_timings'], 'ETA') !== false) {
+            $timings_html = $data['tooltip_timings'] . '<br>';
+        }
+    
+        return '<div class="fs-8 pt-0 last_updated_date_class '.$data['tooltip_cross_class'].'">
+                    <div class="w-150px ms-2">' . $data['flight_info'] . ' | ' . $aircraft_info . '</div>
+                    ' . $timings_html . $data['delays_html'] . '
+                </div>';
+    }
+    
+
+    private function buildFlightContent($data)
+    {
+        if ($data['differenceInMinutes'] <= 60) {
+            return "<div id='flight-{$data['flight_id']}' class='row fw-flight-item context-menu-one' onclick='openModal({$data['flight_id']}) ' data-bs-toggle='tooltip' data-bs-html='true' title='" . $data['tooltip_html'] . "'>
+                        <div class='col-sm-12 flightStandard'>
+                            <span style='width:100%;text-align:center'>
+                                <div class=''>{$data['flight_info']}</div>
+                            </span>
+                        </div>
+                     </div>";
+        } else {
+            return "<div id='flight-{$data['flight_id']}' class='row fw-flight-item context-menu-one' role='button' tabindex='0' onclick='openModal({$data['flight_id']})' data-bs-toggle='tooltip' data-bs-html='true' title=\"" . e($data['tooltip_html']) . "\"><span class='flight_number_box_left {$data['departure_class']}'>{$data['departureAirport']}{$data['depBlueBlink']}</span><span class='flight_number_box_center'><div class='flight_info_top'>{$data['flight_info']}</div><div class='flight_info_bottom'>{$data['aircraft_regisration']}{$data['aircraft_type_icao']}</div></span><span class='flight_number_box_right {$data['arrival_class']}'>{$data['arrBlueBlink']}{$data['arrivalAirport']}</span></div>";
+        }
+    }
+    private function processFlightTimings($flight, $h_airports,$last_updated_date)
+    {
+        $delayTime = "";
+        $delay_color = "";
+        $tooltip_timings = "";
+
+        if (in_array($flight->departure_airport_id, $h_airports)) {
+            // Departure airport handling
+            if ($flight->std && $flight->std != "--") {
+                $tooltip_timings .= 'STD <span class="fixed-style" style="color: black; font-size: 10px">' . formatTimestamps($flight->std)['day_time'] . '</span> ';
+            }
+
+            if ($flight->atd && $flight->atd != "--") {
+                $text_clr_class = "";
+                if ($flight->std && $flight->std != "--") {
+                    $stdC = Carbon::createFromTimeString(formatTimestamps($flight->std)['time']);
+                    $atdC = Carbon::createFromTimeString(formatTimestamps($flight->atd)['time']);
+                    if ($atdC->greaterThan($stdC)) {
+                        $delayTime = $stdC->diff($atdC)->format('%H:%I');
+                        $delay_color = "text-danger";
+                        $text_clr_class = "text-danger";
+                    } elseif ($atdC->lessThan($stdC)) {
+                        $delay_color = "text-success";
+                        $text_clr_class = "text-success";
+                        $delayTime = $stdC->diff($atdC)->format('%H:%I');
+                    }
+                }
+                $tooltip_timings .= '| <span class="' . $text_clr_class . '">ATD <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->atd)['day_time'] . '</span></span>';
+            } elseif ($flight->etd && $flight->etd != "--") {
+                $tooltip_timings .= '| <span class="text-warning">ETD <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->etd)['day_time'] . '</span></span>';
+            } elseif ($flight->ptd && $flight->ptd != "--") {
+                $tooltip_timings .= '| PTD <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->ptd)['day_time'] . '</span>';
+            } elseif ($flight->sta && $flight->sta != "--") {
+                $tooltip_timings .= '| STA <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->sta)['day_time'] . '</span>';
+            }
+        } elseif (in_array($flight->arrival_airport_id, $h_airports)) {
+            // Arrival airport handling
+            if ($flight->sta && $flight->sta != "--") {
+                $tooltip_timings .= 'STA <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->sta)['day_time'] . '</span> ';
+            }
+
+            if ($flight->ata && $flight->ata != "--") {
+                $text_clr_class = "";
+                if ($flight->sta && $flight->sta != "--") {
+                    $staC = Carbon::createFromTimeString(formatTimestamps($flight->sta)['time']);
+                    $ataC = Carbon::createFromTimeString(formatTimestamps($flight->ata)['time']);
+                    $delayTime = $staC->diff($ataC)->format('%H:%I');
+
+                    if ($ataC->greaterThan($staC)) {
+                        $delay_color = 'text-danger';
+                        $text_clr_class = 'text-danger';
+                    } else {
+                        if ($delayTime != '00:00') {
+                            $delay_color = 'text-success';
+                            $text_clr_class = 'text-success';
+                        } else {
+                            $delayTime = '';
+                        }
+                    }
+                }
+                $tooltip_timings .= '| <span class="' . $text_clr_class . '">ATA <span style="font-size: 10px">' . formatTimestamps($flight->ata)['day_time'] . '</span></span>';
+            } elseif ($flight->eta && $flight->eta != "--") {
+                if ($flight->sta && $flight->sta != "--") {
+                    $staC = Carbon::createFromTimeString(formatTimestamps($flight->sta)['time']);
+                    $etaC = Carbon::createFromTimeString(formatTimestamps($flight->eta)['time']);
+                    $delayTime = $staC->diff($etaC)->format('%H:%I');
+
+                    if ($etaC->greaterThan($staC)) {
+                        $delay_color = 'text-danger';
+                    } else {
+                        if ($delayTime != '00:00') {
+                            $delay_color = 'text-success';
+                        } else {
+                            $delayTime = '';
+                        }
+                    }
+                }
+                $tooltip_timings .= '| <span class="text-warning">ETA <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->eta)['day_time'] . '</span></span>';
+            } elseif ($flight->pta && $flight->pta != "--") {
+                $tooltip_timings .= '| PTA <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->pta)['day_time'] . '</span>';
+            } else {
+                $tooltip_timings = "";
+                if ($flight->std && $flight->std != "--") {
+                    $tooltip_timings .= 'STD <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->std)['day_time'] . '</span> ';
+                }
+                if ($flight->sta && $flight->sta != "--") {
+                    $tooltip_timings .= '| STA <span class="" style="color: black; font-size: 10px">' . formatTimestamps($flight->sta)['day_time'] . '</span>';
+                }
+               
+            }
+        }
+
+        // Append last update time to tooltip if available
+        if ($last_updated_date && $last_updated_date != "--") {
+            $tooltip_timings .= '<span class="last_updated_date"><br> Last Updated: <span style="color: black; font-size: 11px; margin-top: 5px;">  ' . formatTimestamps($last_updated_date)['day_time'] . '</span></span>';
+        }
+
+        return [
+            'delayTime' => $delayTime,
+            'delay_color' => $delay_color,
+            'tooltip_timings' => $tooltip_timings
+        ];
     }
 
 

@@ -605,12 +605,17 @@ function updateTimeline () {
 
 let redrawTimeout = null;
 function safeRedraw(flights) {
-    if (redrawTimeout) cancelIdleCallback(redrawTimeout);
 
-    redrawTimeout = requestIdleCallback(() => {
-        timeline.setData(flights);
-        timeline.redraw();
-    }, { timeout: 500 }); // fallback in case idle never comes
+    if (redrawTimeout) cancelAnimationFrame(redrawTimeout);
+    redrawTimeout = requestAnimationFrame(() => {
+        try {
+            timeline?.clearChart?.();
+            timeline.setData(flights);
+            timeline.redraw();
+        } catch (err) {
+            console.error("Redraw error:", err);
+        }
+    });
 }
 
 async function fetchFlightWatchData(requestData) {
