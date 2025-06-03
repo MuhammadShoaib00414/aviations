@@ -264,6 +264,7 @@
                 success: function(response) {
                     if (response.success) {
                         $('#flash-message-container').html(response.flasher);
+                        $('#equipment_mark_form')[0].reset(); // Reset the form
                         $('#markHour').modal('hide');
                         staffEquipmenttable.ajax.reload();
 
