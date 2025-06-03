@@ -155,7 +155,7 @@ class ApiTestingController extends Controller
 
     public function deleteRawFlights()
     {
-        $h_airports = Cache::remember('h_airports', 3600, function() {
+        /*$h_airports = Cache::remember('h_airports', 3600, function() {
             return Airport::where('handling_airport', 1)->pluck('id')->toArray();
         });
 
@@ -186,6 +186,23 @@ class ApiTestingController extends Controller
                 }
                 $flight_number->delete();
             }
+        }*/
+
+        $flights =  Flight::where(function ($query)  {
+                        $query->whereIn('departure_airport_id', ['', 0, null])
+                            ->orWhereIn('arrival_airport_id',['', 0, null]);
+                    })
+                    ->get();
+        if (isset($flights) && count($flights) > 0) {
+            foreach ($flights as $key => $flight) {
+                // \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
+                // \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
+                \App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->delete();
+                
+                $flight->delete();
+            }
+        } else {
+            dd("Else");
         }
     }
 

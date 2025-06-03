@@ -926,24 +926,6 @@
                                 'flight_id': flightid
                             },
                             success: function(data) {
-                                // var heading = "";
-
-                                // var departure_airport =  (data.departure_airport)?data.departure_airport.iata_code:'';
-                                // var arrival_airport =  (data.arrival_airport)?data.arrival_airport.iata_code:'';
-
-                                // var aircraftReg = (data.aircraft != "" && data.aircraft.name == 'null')?data.aircraft.name+' ':' ';
-                                // var aircraftType = (data.aircraftType != "" && data.aircraftType.icao != "null")?data.aircraftType.icao+' ':'';
-
-                                // heading += (data.flight)?data.flight.flight_info+' ':'';
-                                // // heading += (data.airline)?data.airline.name+' | ':'';
-                                // heading += departure_airport+'-'+arrival_airport+' ';
-                                // heading += formatDateToUTC(data.scheduled_departure_date_format)+' ';
-                                // heading += (aircraftReg != "" && data.aircraft.name == 'null')?aircraftReg:aircraftType;
-                                // // heading += (data.aircraftType != "" && data.aircraftType.icao != "null")?data.aircraftType.icao+' | ':'';
-
-                                // $("#remove_flight_id_main").val(flightid);
-                                // $("#datetime_main").val(data.scheduled_departure_date_format);
-                                // $(".removeCancelHeadingMain").html(heading);
                                 $("#removeFlightModalMainBody").html(data);
 
                                 $("#removeFlightModalMain").modal("show");
@@ -975,20 +957,6 @@
                                 'flight_id': flightid
                             },
                             success: function(data) {
-                                // // var heading = "";
-
-                                // // var departure_airport =  (data.departure_airport)?data.departure_airport.iata_code:'--';
-                                // // var arrival_airport =  (data.arrival_airport)?data.arrival_airport.iata_code:'--';
-
-                                // // heading += (data.airline)?data.airline.name+' | ':'';
-                                // // heading += (data.flight)?data.flight.flight_info+' | ':'';
-                                // // heading += departure_airport+' <img src="/assets/media/1.png" class="w-20px mx-3"/> '+arrival_airport+' | ';
-                                // // heading += (data.aircraft != "" && data.aircraft.name == 'null')?data.aircraft.name+' | ':'';
-                                // // heading += (data.aircraftType != "" && data.aircraftType.icao != "null")?data.aircraftType.icao+' | ':'';
-                                // // heading += data.scheduled_departure_date_format;
-
-                                // $("#c_flight_id").val(flightid);
-                                // $("#c_datetime_main").val(data.scheduled_departure_date_format);
                                 $("#cancelFlightModalMainBody").html(data);
                                 $("#cancelFlightModalMain").modal("show");
 
@@ -1002,7 +970,6 @@
                                     format:'d-M-Y',
                                     timepicker:false
                                 });
-
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
@@ -1277,7 +1244,7 @@
 
                             jQuery('.flighInfoHtmlContent').empty();
                             jQuery('.flighInfoHtmlContent2').show();
-
+                            $("#removeFlightModalMainBody").html("");
                             customMethod(date)
                             if (typeof renderFlasher === 'function') {
                                 renderFlasher('success', 'Success', data.message);
@@ -1437,7 +1404,7 @@
                             jQuery('.flighInfoHtmlContent').empty();
                             jQuery('.flighInfoHtmlContent2').show();
                             $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
-
+                            $("#cancelFlightModalMainBody").html("");
                             customMethod(date)
                             if (typeof renderFlasher === 'function') {
                                 renderFlasher('success', 'Success', data.message);
