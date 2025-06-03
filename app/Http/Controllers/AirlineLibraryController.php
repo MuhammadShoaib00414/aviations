@@ -25,7 +25,7 @@ use App\Models\HRM\Employee as HRMEmployee;
 use App\Models\Module;
 use Carbon\Carbon;
 
-class airlineLibraryIndex extends Controller
+class AirlineLibraryController extends Controller
 {
     protected $firebaseService;
     public function __construct(FirebaseService $firebaseService)

@@ -2839,6 +2839,222 @@
                     }
                 ]
             }
+        },
+        "/api/v1/leave/get-leave-types": {
+            "post": {
+                "tags": [
+                    "Leave"
+                ],
+                "summary": "Get Leave Types",
+                "description": "Get Leave Types",
+                "operationId": "getLeaveTypes",
+                "responses": {
+                    "200": {
+                        "description": "Total Days Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Total Days Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/leave/calculate-totalDays": {
+            "post": {
+                "tags": [
+                    "Leave"
+                ],
+                "summary": "Calculate Total Days",
+                "description": "Calculate the total number of days between two dates, considering public holidays and employee off days.",
+                "operationId": "calculateTotalDays",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "start_date",
+                                    "end_date"
+                                ],
+                                "properties": {
+                                    "start_date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-06-02"
+                                    },
+                                    "end_date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-06-05"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Total Days Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Total Days Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/leave/request-leave": {
+            "post": {
+                "tags": [
+                    "Leave"
+                ],
+                "summary": "Request Leave",
+                "description": "Request leave by providing start date, end date, and leave type.",
+                "operationId": "requestLeave",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "leave_type_id",
+                                    "start_date",
+                                    "end_date",
+                                    "leave_reason"
+                                ],
+                                "properties": {
+                                    "leave_type_id": {
+                                        "description": "ID of the selected leave type",
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "profile": {
+                                        "description": "Attach document (optional)",
+                                        "type": "string",
+                                        "format": "binary"
+                                    },
+                                    "start_date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-06-02"
+                                    },
+                                    "end_date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-06-05"
+                                    },
+                                    "total_leave_days": {
+                                        "description": "Total leave days (auto-calculated on frontend)",
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 3
+                                    },
+                                    "leave_reason": {
+                                        "description": "Reason for leave",
+                                        "type": "string",
+                                        "example": "Family medical emergency"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Total Days Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Total Days Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
         }
     },
     "components": {
@@ -2859,6 +3075,10 @@
         {
             "name": "Flight Comm",
             "description": "Flight Comm"
+        },
+        {
+            "name": "Leave",
+            "description": "Leave"
         }
     ]
 }

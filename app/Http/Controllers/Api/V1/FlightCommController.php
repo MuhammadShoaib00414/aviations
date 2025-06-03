@@ -528,6 +528,7 @@ class FlightCommController extends Controller
 
 
         // Get Data for SOD
+        $servicesData = [];
 
         $rosterservices = RosterService::where('flight_id', $flight_id)->first();
 
@@ -548,7 +549,6 @@ class FlightCommController extends Controller
                 $arrival_airport = Airport::find($fli->arrival_airport_id);
 
 
-                $servicesData = [];
 
                 foreach ($employeeRosters as $roster) {
                     $service = AirlineSlaService::where('id', $roster->service_id)->
