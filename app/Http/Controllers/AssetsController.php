@@ -1346,12 +1346,13 @@ class AssetsController extends Controller
 
     public function getUserProfileAssets(Request $request)
     {
-        $user_id = Auth::user()->id;
-        $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
-        $assets = AssetAssignment::where('employee_id', $employee_id)
+        $employee_id = $request->staff_id;
+
+        $assets = AssetAssignment::whereJsonContains('employee_id', $employee_id)
             ->with(['asset', 'asset.assetType'])
             ->get();
+
 
         return datatables()->of($assets)
             ->addIndexColumn()
@@ -1360,11 +1361,13 @@ class AssetsController extends Controller
                 return $asset_id;
             })
             ->addColumn('asset_type', function ($row) {
-                $asset_type = $row->asset?->assetType->name ?? '-';
+//                $asset_type = $row->asset?->assetType->name ?? '-';
+                $asset_type =  '-';
                 return $asset_type;
             })
             ->addColumn('asset_name', function ($row) {
-                $asset_name = $row->asset?->asset_name ?? '-';
+                $asset_name =  $row->asset?->asset_name ?? '-';
+
                 return $asset_name;
             })
             ->addColumn('warranty_expiry_date', function ($row) {
@@ -1380,9 +1383,77 @@ class AssetsController extends Controller
                 return $condition;
             })
             ->addColumn('assigned_by', function ($row) {
-                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
-                return $assignedBy ?? '-';
+//                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
+//                return $assignedBy ?? '-';
+                $employee = Employee::find($row->employee_id);
+                return $employee ? $employee->name : '-';
             })
+            ->addColumn('assignment_date', function ($row) {
+                return $row->assigning_date
+                    ? date('d-M-y', strtotime($row->assigning_date))
+                    : '-';
+            })
+            ->addColumn('review_date', function ($row) {
+                return $row->review_date
+                    ? date('d-M-y', strtotime($row->review_date))
+                    : '-';
+            })
+            ->addColumn('usage_purpose', function ($row) {
+                return $row->usage_purpose ?? '-';
+            })
+            ->make(true);
+    }
+
+    public function accountableAsset(Request $request)
+    {
+        $staff_id = $request->staff_id;
+
+        $assets = AssetAssignment::where('staff_id', $staff_id)
+            ->with(['asset', 'asset.assetType'])
+            ->get();
+
+        return datatables()->of($assets)
+            ->addIndexColumn()
+            ->addColumn('asset_id', function ($row) {
+                $asset_id = $row->asset?->asset_id ?? '-';
+                return $asset_id;
+            })
+            ->addColumn('asset_type', function ($row) {
+//                $asset_type = $row->asset?->assetType->name ?? '-';
+                $asset_type =  '-';
+                return $asset_type;
+            })
+            ->addColumn('asset_name', function ($row) {
+                $asset_name =  $row->asset?->asset_name ?? '-';
+
+                return $asset_name;
+            })
+            ->addColumn('warranty_expiry_date', function ($row) {
+                $asset_warranty_expiry_date = $row->asset?->warranty_expiry_date ?? '-';
+                return $asset_warranty_expiry_date;
+            })
+            ->addColumn('purchase_cost', function ($row) {
+                $asset_purchase_cost = $row->asset?->purchase_cost ?? '-';
+                return $asset_purchase_cost;
+            })
+            ->addColumn('condition', function ($row) {
+                $condition = $row->asset?->condition ?? '-';
+                return $condition;
+            })
+            ->addColumn('assigned_by', function ($row) {
+//                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
+//                return $assignedBy ?? '-';
+                $employee = Employee::find($row->employee_id);
+                return $employee ? $employee->name : '-';
+            })
+
+            ->addColumn('authorize_staff', function ($row) {
+                $employe_id = json_decode($row->employee_id, true);
+                $employeeNames = Employee::whereIn('id', $employe_id)->pluck('name')->toArray();
+
+                return $employeeNames;
+            })
+
             ->addColumn('assignment_date', function ($row) {
                 return $row->assigning_date
                     ? date('d-M-y', strtotime($row->assigning_date))

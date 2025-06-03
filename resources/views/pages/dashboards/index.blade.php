@@ -16,21 +16,7 @@
             justify-content: center;
             font-weight: bold;
             color: #fff;
-            margin-top: -50px
-        }
-
-        .news-ticker-item {
-            position: absolute;
-            opacity: 0;
-            transform: translateY(-100%);
-            text-align: center;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 0;
-            flex-direction: column;
-            overflow: hidden;
-            border-radius: 5px;
+            margin-top: -35px
         }
 
         .news-ticker-item span {
@@ -40,28 +26,14 @@
             font-weight: bold;
         }
 
-        .news-ticker-item .date {
-            background-color: #002d99;
-            border-top-left-radius: 5px;
-            border-bottom-left-radius: 5px;
-        }
-
         .news-ticker-item .title {
-            background-color: #0044cc;
+            background: linear-gradient(0deg, rgba(247, 227, 0, 1) 0%, rgba(253, 180, 45, 1) 100%);
             position: relative;
             overflow: hidden;
-            top: 13px
-        }
-
-        .news-ticker-item .title::before,
-        .news-ticker-item .title::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            width: 8px;
-            height: 100%;
-            background-color: #0044cc;
+            margin-left: 15px;
+            top: 6px;
             transform: skewX(-20deg);
+            /* display: inline-block; */
         }
 
         .news-ticker-item .title::before {
@@ -73,10 +45,10 @@
         }
 
         .news-ticker-item .announcement {
-            background-color: #0073e6;
+            background-color: #e63600;
             font-size: 15px;
-            border-top-right-radius: 5px;
-            border-bottom-right-radius: 5px;
+            transform: skewX(-20deg);
+            /* display: inline-block; */
         }
 
         /* Animations - keep as is */
@@ -87,7 +59,10 @@
         .news-ticker-item.animate-out {
             animation: slideOutToBottom 1s forwards;
         }
-
+.news-ticker-item .unskew {
+    /* display: inline-block; */
+    transform: skewX(20deg);
+}
         @keyframes slideInFromTop {
             0% {
                 opacity: 0;
@@ -121,21 +96,35 @@
     <div id="location-error-message" class="alert alert-danger mt-3" style="display: none;"></div>
     <!--begin::Row-->
     @if ($CriticalAnnouncements->isNotEmpty())
-        <div class="news-ticker-container mb-2 cursor-pointer" id="newsTicker">
-            @foreach ($CriticalAnnouncements as $announcement)
-                <div class="news-ticker-item w-100">
+        <div class="row align-items-center">
+            <div class="col-1">
+                <img alt="Logo" src="{{ image('logo/AvBIS_logo.jpg') }}" class="h-30px mt-n5" />
+            </div>
+            <div class="col-11">
+                <div class="news-ticker-container mb-2 cursor-pointer ps-3" id="newsTicker">
+                    @foreach ($CriticalAnnouncements as $announcement)
+                        <div class="news-ticker-item" style="width: 98%">
 
-                    <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}" class="w-100 text-light" target="_blank">
-                        <span class="title rounded py-1 ">{{ $announcement->title }}</span>
+                            <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
+                                class="w-100 text-light" target="_blank">
+                                <span class="title py-1 text-dark">
+                                    <span class="unskew p-0 fs-7">{{ $announcement->title }}</span>
+                                </span>
 
-                        <div class="w-100 d-flex">
-                            <span
-                                class="date w-175px">{{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}</span>
-                            <span class="announcement w-100 text-start">{{ $announcement->announcement }}</span>
+                                <div class="w-100 d-flex">
+                                    <span class="announcement w-100 text-start">
+                                        <span class="unskew p-0 fs-5">
+                                            {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}
+                                            - {{ $announcement->announcement }}
+                                        </span>
+                                    </span>
+                                </div>
+
+                            </a>
                         </div>
-                    </a>
+                    @endforeach
                 </div>
-            @endforeach
+            </div>
         </div>
     @endif
 
@@ -335,8 +324,8 @@
                     <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>
                     <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
                         <li class="nav-item-inner" role="presentation">
-                            <a role="tab" aria-selected="false" href="#" data-bs-toggle="tab" class="active"
-                                tabindex="-1"> <button type="button"
+                            <a role="tab" aria-selected="false" href="#" data-bs-toggle="tab"
+                                class="active" tabindex="-1"> <button type="button"
                                     class="btn m-btn--pill m-btn--air btn-flex w-75px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Departure
                                 </button>
                             </a>

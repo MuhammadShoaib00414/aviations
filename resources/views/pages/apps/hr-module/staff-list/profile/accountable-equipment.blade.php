@@ -2,27 +2,28 @@
 
     <table class="table dataTable no-footer mt-4 tableStandard" id="accountableEquipmentTable">
         <thead>
-            <tr>
-                <th class="text-center align-middle text-nowrap px-5">No</th>
-                <th class="text-center align-middle text-nowrap px-5">Equipment ID</th>
-                <th class="text-center align-middle text-nowrap px-5">Equipment Type</th>
-                <th class="text-center align-middle text-nowrap px-5">Equipment Name</th>
-                <th class="text-center align-middle text-nowrap px-5">Model</th>
-                <th class="text-center align-middle text-nowrap px-5">Serial Number</th>
-                <th class="text-center align-middle text-nowrap px-5">Registration Number
-                </th>
-                <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
-                <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
-                <th class="text-center align-middle text-nowrap px-5">Attachment</th>
-                <th class="text-center align-middle text-nowrap px-5">Last Maintenance Date
-                </th>
-                <th class="text-center align-middle text-nowrap px-5">Maintenance Schedule
-                </th>
-                <th class="text-center align-middle text-nowrap px-5">Condition</th>
-                <th class="text-center align-middle text-nowrap px-5">Tracking Number</th>
-                <th class="text-center align-middle text-nowrap px-5">Status</th>
-                <th class="text-center align-middle text-nowrap px-5">Action</th>
-            </tr>
+        <tr>
+            <th class="text-center align-middle text-nowrap px-5">No</th>
+            <th class="text-center align-middle text-nowrap px-5">Equipment ID</th>
+            <th class="text-center align-middle text-nowrap px-5">Equipment Type</th>
+            <th class="text-center align-middle text-nowrap px-5">Equipment Name</th>
+            <th class="text-center align-middle text-nowrap px-5">Model</th>
+            <th class="text-center align-middle text-nowrap px-5">Serial Number</th>
+            <th class="text-center align-middle text-nowrap px-5">Registration Number
+            </th>
+            <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
+            <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
+            <th class="text-center align-middle text-nowrap px-5">Authorize Staff</th>
+            <th class="text-center align-middle text-nowrap px-5">Attachment</th>
+            <th class="text-center align-middle text-nowrap px-5">Last Maintenance Date
+            </th>
+            <th class="text-center align-middle text-nowrap px-5">Maintenance Schedule
+            </th>
+            <th class="text-center align-middle text-nowrap px-5">Condition</th>
+            <th class="text-center align-middle text-nowrap px-5">Tracking Number</th>
+            <th class="text-center align-middle text-nowrap px-5">Status</th>
+            <th class="text-center align-middle text-nowrap px-5">Action</th>
+        </tr>
         </thead>
         <tbody>
 
@@ -99,7 +100,7 @@
     $(document).ready(function() {
         var accountableEquipmentTable;
 
-        $(document).on('click', '#accountableEquipmentTab', function() {
+        $(document).on('click','#accountableEquipmentTab',function(){
             initializeAccountableEquipmentDataTable();
         });
 
@@ -108,7 +109,7 @@
                 $('#accountableEquipmentTable').DataTable().destroy();
             }
 
-            accountableEquipmentTable = $('#accountableEquipmentTable').DataTable({
+            accountableEquipmentTable= $('#accountableEquipmentTable').DataTable({
                 processing: true,
                 serverSide: false,
                 searching: true,
@@ -125,101 +126,47 @@
                 fixedColumns: {
                     leftColumns: 4
                 },
-                initComplete: function() {
-                    const $tableWrapper = $('#accountableEquipmentTable').closest(
-                        '.dataTables_wrapper');
-                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                        .first(); // Use first to avoid multiple matches
-                    enableHorizontalScrollOnDrag($scrollBody);
-                },
+
                 ajax: {
                     url: "{{ url('accountable-equipment.data') }}",
                     type: "GET",
-                    data: function(d) {
+                    data: function (d) {
                         d.staff_id = "{{ $edit_user_id }}";
                     },
                 },
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex'
-                    },
-                    {
-                        data: 'equipment_id',
-                        name: 'equipment_id'
-                    },
-                    {
-                        data: 'equipment_type',
-                        name: 'equipment_type'
-                    },
-                    {
-                        data: 'equipment_name',
-                        name: 'equipment_name'
-                    },
-                    {
-                        data: 'model',
-                        name: 'model'
-                    },
-                    {
-                        data: 'serial_number',
-                        name: 'serial_number'
-                    },
-                    {
-                        data: 'registration_number',
-                        name: 'registration_number'
-                    },
-                    {
-                        data: 'purchase_date',
-                        name: 'purchase_date'
-                    },
-                    {
-                        data: 'assigned_by',
-                        name: 'assigned_by'
-                    },
-                    {
-                        data: 'attachment',
-                        name: 'attachment'
-                    },
-                    {
-                        data: 'last_maintenance_date',
-                        name: 'last_maintenance_date'
-                    },
-                    {
-                        data: 'maintenance_schedule',
-                        name: 'maintenance_schedule'
-                    },
-                    {
-                        data: 'condition',
-                        name: 'condition'
-                    },
-                    {
-                        data: 'tracking_number',
-                        name: 'tracking_number'
-                    },
-                    {
-                        data: 'status',
-                        name: 'status'
-                    },
-                    {
-                        data: 'action',
-                        name: 'action'
-                    },
+                columns: [
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex' },
+                    { data: 'equipment_id', name: 'equipment_id' },
+                    { data: 'equipment_type', name: 'equipment_type' },
+                    { data: 'equipment_name', name: 'equipment_name' },
+                    { data: 'model', name: 'model' },
+                    { data: 'serial_number', name: 'serial_number' },
+                    { data: 'registration_number', name: 'registration_number' },
+                    { data: 'purchase_date', name: 'purchase_date' },
+                    { data: 'assigned_by', name: 'assigned_by' },
+                    { data: 'authorize_staff', name: 'authorize_staff' },
+                    { data: 'attachment', name: 'attachment' },
+                    { data: 'last_maintenance_date', name: 'last_maintenance_date' },
+                    { data: 'maintenance_schedule', name: 'maintenance_schedule' },
+                    { data: 'condition', name: 'condition' },
+                    { data: 'tracking_number', name: 'tracking_number' },
+                    { data: 'status', name: 'status' },
+                    { data: 'action', name: 'action' },
                 ],
-                order: [
-                    [1, 'asc']
-                ],
+                order: [[1, 'asc']],
             });
         }
 
         // When Edit Button Click
         let selectedEquipmentId = null;
 
-        $(document).on('click', '.accountableEdit', function() {
+        $(document).on('click', '.accountableEdit', function () {
             selectedEquipmentId = $(this).data('id');
         });
 
 
         // When Model Button Click
-        $('.accountableBtn').click(function(e) {
+        $('.accountableBtn').click(function (e) {
             e.preventDefault(); // Prevent default form submission
 
 
@@ -228,9 +175,8 @@
             $.ajax({
                 url: '/store-equipment-maintenance',
                 type: "POST",
-                data: formData + '&equipment_id=' +
-                selectedEquipmentId, // Append ID to formData
-                success: function(response) {
+                data: formData + '&equipment_id=' + selectedEquipmentId, // Append ID to formData
+                success: function (response) {
                     if (response.success) {
                         $('#markMaintainance').modal('hide');
                         $('#flash-message-container').html(response.flasher);
@@ -240,7 +186,7 @@
                         alert('Error: ' + response.message);
                     }
                 },
-                error: function(xhr) {
+                error: function (xhr) {
                     console.log(xhr.responseText);
                 }
             });
