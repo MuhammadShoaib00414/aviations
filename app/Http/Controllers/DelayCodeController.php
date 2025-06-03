@@ -156,7 +156,7 @@ class DelayCodeController extends Controller
                 $delayCode->delay_code_group_id     = $validatedData['delay_code_group_id'] ?? null;
                 $delayCode->save();
 
-                Flasher::addSuccess('Delay code added successfully!');
+                Flasher::addSuccess('Delay code added');
                 $data = [
                     'flasher' => Flasher::render(),
                     'success' => true,
@@ -189,7 +189,7 @@ class DelayCodeController extends Controller
                     'group_local' => $validatedData['new_group_local'] ?? null,
                 ]);
 
-                Flasher::addSuccess('Group successfully added!');
+                Flasher::addSuccess('Group added');
                 $response = [
                     'flasher' => Flasher::render(),
                     'success' => true,
@@ -198,7 +198,7 @@ class DelayCodeController extends Controller
                 return response()->json($response);
 
             } else {
-                Flasher::addError('Group already exists!');
+                Flasher::addError('Group already exists');
                 $response = [
                     'flasher' => Flasher::render(),
                     'error' => true,
@@ -275,7 +275,7 @@ class DelayCodeController extends Controller
             'email_notification_group' => $request->input('editemail_notification_group_id'),
         ]);
 
-        Flasher::addSuccess('Delay Updated successfully!');
+        Flasher::addSuccess('Delay Updated');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -293,7 +293,7 @@ class DelayCodeController extends Controller
         if (!empty($ids)) {
             DelayCode::whereIn('id', $ids)->delete();
 
-            Flasher::addSuccess('Delay codes successfully deleted!');
+            Flasher::addSuccess('Delay codes deleted');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -331,7 +331,7 @@ class DelayCodeController extends Controller
             ->update(['email_notification_group' => $request->input('email_notification_group')]);
 
 
-            Flasher::addSuccess('Notification group successfully updated!');
+            Flasher::addSuccess('Notification group updated');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -339,7 +339,7 @@ class DelayCodeController extends Controller
             return response()->json($response);
 
 
-//         return response()->json(['message' => 'Notification group successfully updated']);
+//         return response()->json(['message' => 'Notification group updated']);
     }
 
     // Import Delay Code from Excel
@@ -434,7 +434,7 @@ class DelayCodeController extends Controller
                 SendDelayCodeNotificationJob::dispatch($email, $delayDetails);
             }
 
-            return response()->json(['message' => 'Delay notifications queued successfully.']);
+            return response()->json(['message' => 'Delay notifications queued.']);
         }
 
         return response()->json(['message' => 'No valid email addresses found for this group.'], 404);
