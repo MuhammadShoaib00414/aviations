@@ -817,8 +817,8 @@ class EquipmentsController extends Controller
 
                 $EquipmentsAssign = $equipment->EquipmentsAssign;
                 $hasAssignment = !empty($equipment->EquipmentsAssign);
-                
-                
+
+
                 // Assuming this is a relationship returning one or many assignments
                 //
                 // Check if $EquipmentsAssign exists
@@ -897,7 +897,7 @@ class EquipmentsController extends Controller
                     'mileage_usage' => $equipment->asset_life_span ?? 'N/A',
                     'fuel_consumption' => $equipment->asset_life_span ?? 'N/A',
                     'equipment_status' => $equipment->equipment_status ?? 'N/A',
-                    'hasAssignment' => $hasAssignment, 
+                    'hasAssignment' => $hasAssignment,
 
                 ];
             });
@@ -1195,14 +1195,18 @@ class EquipmentsController extends Controller
         ]);
     }
 
-    public function getStaffEquipment()
+    public function getStaffEquipment(Request $request)
     {
-        $user_id = Auth::user()->id;
-        $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
-        $equipments = EquipmentAssignment::where('employee_id', $employee_id)
+        $employee_id = $request->staff_id;
+
+        $equipments = EquipmentAssignment::whereJsonContains('employee_id', $employee_id)
             ->with(['equipment', 'employee', 'department', 'position'])
             ->get();
+
+//        $equipments = EquipmentAssignment::where('employee_id', $employee_id)
+//            ->with(['equipment', 'employee', 'department', 'position'])
+//            ->get();
 
         return datatables()->of($equipments)
             ->addIndexColumn()
@@ -1245,22 +1249,36 @@ class EquipmentsController extends Controller
                 return '-';
             })
             ->addColumn('last_location', function ($row) {
+
                 return $row->asset_location ?? '-';
             })
             ->addColumn('operating_hours', function ($row) {
-                return '-';
+
+                $equipmentHour = EquipmentHours::where('equipment_id', $row->id)
+                    ->orderBy('created_at', 'desc')
+                    ->select('equipment_id','operating_hours')
+                    ->first();
+                return $equipmentHour ? $equipmentHour->operating_hours : '-';
             })
             ->addColumn('mileage_usage', function ($row) {
-                return '-';
+                $equipmentHour = EquipmentHours::where('equipment_id', $row->id)
+                    ->orderBy('created_at', 'desc')
+                    ->select('equipment_id','mileage')
+                    ->first();
+                return $equipmentHour ? $equipmentHour->mileage : '-';
             })
             ->addColumn('fuel_consumption', function ($row) {
-                return '-';
+                $equipmentHour = EquipmentHours::where('equipment_id', $row->id)
+                    ->orderBy('created_at', 'desc')
+                    ->select('equipment_id','fuel_consumption')
+                    ->first();
+                return $equipmentHour ? $equipmentHour->fuel_consumption : '-';
             })
             ->addColumn('action', function ($row) {
                 return '<div class="btn-group btn-group-sm" role="group">
                     <button class="editBtn eq-model rounded-start w-80px"
                         data-bs-target="#markHour"  data-id="' . $row->id . '" data-bs-toggle="modal">Mark Hours</button>
-                    <a href="' . url('EquipmentHistory/' . $row->id) . '" target="_blank">
+                    <a href="' . url('equipment-history/' . $row->id) . '" target="_blank">
                         <button class="blueBtn rounded-end">History</button>
                     </a>
                 </div>';
@@ -1308,6 +1326,15 @@ class EquipmentsController extends Controller
             ->addColumn('assigned_by', function ($row) {
                 return optional(Employee::find($row->equipment->authorised_by))->name ?? '-';
             })
+
+            ->addColumn('authorize_staff', function ($row) {
+                $employe_id = json_decode($row->employee_id, true);
+                $employeeNames = Employee::whereIn('id', $employe_id)->pluck('name')->toArray();
+
+                return $employeeNames;
+            })
+
+
             ->addColumn('attachment', function ($row) {
                 $fileName = $row->equipment->registration_number;
                 if ($fileName && Storage::exists("attachments/{$fileName}")) {
@@ -1364,12 +1391,9 @@ class EquipmentsController extends Controller
         return response()->json($response);
     }
 
-
-
-
-
     public function storeEquipmentMarkHours(Request $request)
     {
+        dd($request->all());
         $user_id = Auth::user()->id;
         $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
@@ -1390,4 +1414,64 @@ class EquipmentsController extends Controller
         ];
         return response()->json($response);
     }
+
+    public function getEquipmentHistory($id)
+    {
+        $equipmentHistory = EquipmentHours::where('equipment_id', $id)
+            ->get();
+
+        $equ = EquipmentAssignment::where('id', $id)->select('id','equipment_id')->first();
+
+        $equipment = Equipment::where('id', $equ->equipment_id)->first();
+        $equipment_id = $equipment->equipment_id ?? '-';
+
+        return view('pages.apps.hr-module.staff-list.equipmentHistory', compact('equipmentHistory', 'equipment_id'));
+    }
+
+    public function deleteEquipmentHistory($id)
+    {
+        $record = EquipmentHours::find($id);
+
+        if (!$record) {
+            Flasher::addSuccess('Record not found.');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ];
+            return response()->json($response);
+        }
+
+        $record->delete();
+
+        Flasher::addSuccess('Record deleted successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+
+        return response()->json($response);
+    }
+
+    public function updateEquipmentHistory(Request $request, $id)
+    {
+        $record = EquipmentHours::find($id);
+        $record->location = $request->input('location');
+        $record->operating_hours = $request->input('operating_hours');
+        $record->mileage = $request->input('mileage');
+        $record->fuel_consumption = $request->input('fuel_consumption');
+        $record->save();
+
+        Flasher::addSuccess('Equipment record updated successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+
+        return response()->json($response);
+
+    }
+
+
+
+
 }
