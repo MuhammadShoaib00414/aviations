@@ -1245,7 +1245,7 @@ class EquipmentsController extends Controller
                     if (file_exists($filePath)) {
                         // $publicUrl = asset('attachments/' . $row->equipment->registration_number);
                         return '<div class="btn-group btn-group-sm" role="group">
-                                    <button class="blueBtn EquipviewDocumentBtn w-70px viewDocument rounded-start" data-name="' . $row->equipment->equipment_name . '" data-url="' . $row->attachment . '">View</button>
+                                    <button class="blueBtn EquipviewDocumentBtn w-70px viewDocument rounded" data-name="' . $row->equipment->equipment_name . '" data-url="' . $row->attachment . '">View</button>
                                 </div>';
                         // return '<img src="' . $publicUrl . '" alt="Attachment" class="img-fluid" style="max-width: 100px; height: auto;">';
                     }
@@ -1345,7 +1345,7 @@ class EquipmentsController extends Controller
                     if (file_exists($filePath)) {
                         // $publicUrl = asset('attachments/' . $row->equipment->registration_number);
                         return '<div class="btn-group btn-group-sm" role="group">
-                                    <button class="blueBtn AccountEquipviewDocumentBtn w-70px viewDocument rounded-start" data-name="' . $row->equipment->equipment_name . '" data-url="' . $row->attachment . '">View</button>
+                                    <button class="blueBtn AccountEquipviewDocumentBtn w-70px viewDocument rounded" data-name="' . $row->equipment->equipment_name . '" data-url="' . $row->attachment . '">View</button>
                                 </div>';
                         // return '<img src="' . $publicUrl . '" alt="Attachment" class="img-fluid" style="max-width: 100px; height: auto;">';
                     }

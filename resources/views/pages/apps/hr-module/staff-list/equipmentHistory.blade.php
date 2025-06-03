@@ -10,7 +10,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Profile</a></li>
-                <li><a href="#" class="secondStep"> Equipment History</a></li>
+                <li><a href="#" class="secondStep w-250px"> Equipment History</a></li>
             </ul>
         </div>
     </div>
@@ -32,11 +32,11 @@
             @forelse($equipmentHistory as $index => $history)
                 <tr>
                     <td class="text-center">{{ $index + 1 }}</td>
-                    <td class="text-center">{{ $history->location ?? '-' }}</td>
-                    <td class="text-center">{{ number_format($history->operating_hours, 0) }} hrs</td>
-                    <td class="text-center">{{ number_format($history->fuel_consumption, 0) }} gallons</td>
-                    <td class="text-center">{{ number_format($history->mileage, 0) }} km</td>
-                    <td class="text-center">{{ $history->updated_at ? $history->updated_at->format('Y-m-d') : '-' }}</td>
+                    <td>{{ $history->location ?? '-' }}</td>
+                    <td>{{ number_format($history->operating_hours, 0) }} hrs</td>
+                    <td>{{ number_format($history->fuel_consumption, 0) }} gallons</td>
+                    <td>{{ number_format($history->mileage, 0) }} km</td>
+                    <td>{{ $history->updated_at ? $history->updated_at->format('Y-m-d') : '-' }}</td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">
                             <button class="editBtn editHistoryBtn rounded-start w-45px"
