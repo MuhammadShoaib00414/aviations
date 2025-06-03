@@ -175,8 +175,8 @@
                                     {{-- <input type="hidden" id="Equipment_ID" name="Equipment_ID" value=""> --}}
 
                                     <div class="col-sm-12 d-flex mt-3">
-                                        <label class="w-250px">Equipment Type</label>
-                                        <div class="input-group flex-nowrap">
+                                        <label class="w-150px">Equipment Type</label>
+                                        <div class="input-group w-200px flex-nowrap">
                                             <select class="input rounded h-25px" name="equipment_type"
                                                 id="equipmentTypeDropdown">
                                                 <option value="">Select Equipment Type</option>
@@ -198,8 +198,8 @@
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Equipment ID</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Equipment ID</label>
+                                        <div class="input-group w-200px">
                                             <input required="" type="text" autocomplete="off"
                                                 class="input rounded" value="" name="equipment"
                                                 id="equipment_idrd" readonly>
@@ -207,66 +207,66 @@
                                     </div>
 
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Equipment Name</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Equipment Name</label>
+                                        <div class="input-group w-200px">
                                             <input required="" type="text" autocomplete="off"
                                                 class="input rounded" value="" name="Equipment_name"
                                                 id="Equipment_name">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Company Name</label>
-                                        <div class="input-group h-25px">
+                                        <label class="w-150px">Company Name</label>
+                                        <div class="input-group w-200px h-25px">
                                             <input required="" type="text" autocomplete="off"
                                                 class="input rounded" value="" name="Company_name"
                                                 id="Company_name">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Model</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Model</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" autocomplete="off" class="input rounded"
                                                 value="" name="Model" id="Model">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Serial Number</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Serial Number</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" autocomplete="off" class="input rounded"
                                                 value="" name="Serial_number" id="Serial_number">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Registration Number</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Registration Number</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" autocomplete="off" class="input rounded"
                                                 value="" name="Registration_number" id="Registration_number">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">QR Code</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">QR Code</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" autocomplete="off" class="input rounded"
                                                 value="" name="QR_code" id="QR_code">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Purchase Date</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Purchase Date</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" autocomplete="off" class="input rounded datepicker"
                                                 value="" name="Purchase_date" id="Purchase_date">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Warranty Date</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Warranty Date</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" autocomplete="off" class="input rounded datepicker"
                                                 value="" name="Warranty_date" id="Warranty_date">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Authorised By</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Authorised By</label>
+                                        <div class="input-group w-200px">
                                             {{-- <input required="" type="text" autocomplete="off" class="input rounded"
                                         value="" name="authorised_by"> --}}
                                             <select autocomplete="off" class="input rounded h-25px AddAuthSelect"
@@ -283,8 +283,8 @@
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Ordered By</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Ordered By</label>
+                                        <div class="input-group w-200px">
                                             {{-- <input required="" type="text" autocomplete="off" class="input rounded"
                                         value="" name="purchased_by"> --}}
                                             <select autocomplete="off" class="input rounded h-25px AddOrderSelect"
@@ -302,8 +302,8 @@
                                     </div>
 
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Received By</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Received By</label>
+                                        <div class="input-group w-200px">
                                             {{-- <input required="" type="text" autocomplete="off" class="input rounded"
                                         value="" name="purchased_by"> --}}
                                             <select autocomplete="off" class="input rounded h-25px AuthReceiveSelect"
@@ -331,30 +331,30 @@
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-3">
-                                                <label class="w-250px">Year of Manufacture</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Year of Manufacture</label>
+                                                <div class="input-group w-200px">
                                                     <input type="text" autocomplete="off" class="input rounded"
                                                         value="" name="year_of_manufacture"
                                                         id="year_of_manufacture">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-7">
-                                                <label class="w-250px">Details</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Details</label>
+                                                <div class="input-group w-200px">
                                                     <textarea type="text" id="detailseq" autocomplete="off" class="input rounded" rows="1" value=""
                                                         name="details"></textarea>
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-7">
-                                                <label class="w-250px">Fuel Type</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Fuel Type</label>
+                                                <div class="input-group w-200px">
                                                     <input type="text" autocomplete="off" class="input rounded"
                                                         value="" name="fuel_type" id="fuel_type">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-7">
-                                                <label class="w-250px">Operational Use</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Operational Use</label>
+                                                <div class="input-group w-200px">
                                                     <input type="text" autocomplete="off" class="input rounded"
                                                         value="" name="operational_use" id="operational_use">
                                                 </div>
@@ -372,22 +372,22 @@
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-3">
-                                                <label class="w-250px">Purchase Cost</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Purchase Cost</label>
+                                                <div class="input-group w-200px">
                                                     <input type="text" autocomplete="off" class="input rounded"
                                                         value="" name="purchase_cost" id="purchase_costeq">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-7">
-                                                <label class="w-250px">Current Value</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Current Value</label>
+                                                <div class="input-group w-200px">
                                                     <input type="text" autocomplete="off" class="input rounded"
                                                         value="" name="current_value" id="current_value">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-7">
-                                                <label class="w-250px">Asset Life Span</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Asset Life Span</label>
+                                                <div class="input-group w-200px">
                                                     <select class="input rounded h-25px AddAssetLifeSpan"
                                                         name="asset_life_span" id="asset_life_span">
                                                         <option value="" selected disabled>Select Life Span
@@ -681,8 +681,8 @@
                                     <input type="hidden" id="Equipment_ID" name="Equipment_ID" value="">
 
                                     <div class="col-sm-12 d-flex mt-3">
-                                        <label class="w-250px">Equipment Type</label>
-                                        <div class="input-group flex-nowrap">
+                                        <label class="w-150px">Equipment Type</label>
+                                        <div class="input-group w-200px flex-nowrap">
                                             <select class="input rounded h-25px" name="equipment_type"
                                                 id="editequipmentTypeDropdown">
                                                 <option value="">Select Equipment Type</option>
@@ -704,8 +704,8 @@
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Equipment ID</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Equipment ID</label>
+                                        <div class="input-group w-200px">
                                             <input required="" type="text" autocomplete="off"
                                                 class="input rounded" value="" name="equipment"
                                                 id="equipment_idrd" readonly>
@@ -713,66 +713,66 @@
                                     </div>
 
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Equipment Name</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Equipment Name</label>
+                                        <div class="input-group w-200px">
                                             <input required="" type="text" autocomplete="off"
                                                 class="input rounded" value="" name="Equipment_name"
                                                 id="Equipment_name">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Company Name</label>
-                                        <div class="input-group h-25px">
+                                        <label class="w-150px">Company Name</label>
+                                        <div class="input-group w-200px h-25px">
                                             <input required="" type="text" autocomplete="off"
                                                 class="input rounded" value="" name="Company_name"
                                                 id="Company_name">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Model</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Model</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" autocomplete="off" class="input rounded"
                                                 value="" name="Model" id="Model">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Serial Number</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Serial Number</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" autocomplete="off" class="input rounded"
                                                 value="" name="Serial_number" id="Serial_number">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Registration Number</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Registration Number</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" autocomplete="off" class="input rounded"
                                                 value="" name="Registration_number" id="Registration_number">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">QR Code</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">QR Code</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" autocomplete="off" class="input rounded"
                                                 value="" name="QR_code" id="QR_code">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Purchase Date</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Purchase Date</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" autocomplete="off" class="input rounded datepicker"
                                                 value="" name="Purchase_date" id="Purchase_date">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Warranty Date</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Warranty Date</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" autocomplete="off" class="input rounded datepicker"
                                                 value="" name="Warranty_date" id="Warranty_date">
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Authorised By</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Authorised By</label>
+                                        <div class="input-group w-200px">
                                             {{-- <input required="" type="text" autocomplete="off" class="input rounded"
                                         value="" name="authorised_by"> --}}
                                             <select autocomplete="off" class="input rounded h-25px EditAuthSelect"
@@ -789,8 +789,8 @@
                                         </div>
                                     </div>
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Ordered By</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Ordered By</label>
+                                        <div class="input-group w-200px">
                                             {{-- <input required="" type="text" autocomplete="off" class="input rounded"
                                         value="" name="purchased_by"> --}}
                                             <select autocomplete="off" class="input rounded h-25px EditOrderSelect"
@@ -808,8 +808,8 @@
                                     </div>
 
                                     <div class="col-sm-12 d-flex mt-7">
-                                        <label class="w-250px">Received By</label>
-                                        <div class="input-group">
+                                        <label class="w-150px">Received By</label>
+                                        <div class="input-group w-200px">
                                             {{-- <input required="" type="text" autocomplete="off" class="input rounded"
                                         value="" name="purchased_by"> --}}
                                             <select autocomplete="off" class="input rounded h-25px EditReceiveSelect"
@@ -837,30 +837,30 @@
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-3">
-                                                <label class="w-250px">Year of Manufacture</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Year of Manufacture</label>
+                                                <div class="input-group w-200px">
                                                     <input type="text" autocomplete="off" class="input rounded"
                                                         value="" name="year_of_manufacture"
                                                         id="year_of_manufacture">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-7">
-                                                <label class="w-250px">Details</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Details</label>
+                                                <div class="input-group w-200px">
                                                     <textarea type="text" id="detailseq" autocomplete="off" class="input rounded" rows="1" value=""
                                                         name="details"></textarea>
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-7">
-                                                <label class="w-250px">Fuel Type</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Fuel Type</label>
+                                                <div class="input-group w-200px">
                                                     <input type="text" autocomplete="off" class="input rounded"
                                                         value="" name="fuel_type" id="fuel_type">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-7">
-                                                <label class="w-250px">Operational Use</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Operational Use</label>
+                                                <div class="input-group w-200px">
                                                     <input type="text" autocomplete="off" class="input rounded"
                                                         value="" name="operational_use" id="operational_use">
                                                 </div>
@@ -878,22 +878,22 @@
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-3">
-                                                <label class="w-250px">Purchase Cost</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Purchase Cost</label>
+                                                <div class="input-group w-200px">
                                                     <input type="text" autocomplete="off" class="input rounded"
                                                         value="" name="purchase_cost" id="purchase_costeq">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-7">
-                                                <label class="w-250px">Current Value</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Current Value</label>
+                                                <div class="input-group w-200px">
                                                     <input type="text" autocomplete="off" class="input rounded"
                                                         value="" name="current_value" id="current_value">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-7">
-                                                <label class="w-250px">Asset Life Span</label>
-                                                <div class="input-group">
+                                                <label class="w-150px">Asset Life Span</label>
+                                                <div class="input-group w-200px">
                                                     <select class="input rounded h-25px EditAssetLifeSpan"
                                                         name="asset_life_span" id="asset_life_span">
                                                         <option value="" selected disabled>Select Life Span
