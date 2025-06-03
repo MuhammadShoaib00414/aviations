@@ -2526,3 +2526,12 @@ Route::get('/dispatch-aircraft-data-job', [FlightPositionController::class, 'dis
 Route::get('/dispatch-flight-position-job', [FlightPositionController::class, 'dispatchSyncFlightPositionJob']);
 
 Route::get('/dispatch-flight-data', [FlightPositionController::class, 'dispatchFlightData']);
+
+Route::get('test-scrape-flight-position', function () {
+    try {
+        Artisan::call('flight:scrape-flight-position');
+        return "Command executed successfully: " . Artisan::output();
+    } catch (\Exception $e) {
+        return "Error executing command: " . $e->getMessage();
+    }
+});
