@@ -194,7 +194,7 @@
                             <div class="col mt-4">
                                 <label class="mb-0 ms-2">Department</label>
                                 <select class="input rounded h-25px" id="filter-department">
-                                    <option value="">All</option>
+                                    <option value="" selected disabled>Select</option>
                                     @foreach ($departments as $item)
                                         <option value="{{ $item->name }}">{{ $item->name }}</option>
                                     @endforeach
@@ -204,7 +204,7 @@
                             <div class="col mt-4">
                                 <label class="mb-0 ms-2">Asset Location</label>
                                 <select class="input rounded h-25px" id="filter-asset-location">
-                                    <option value="">All</option>
+                                    <option value="" selected disabled>Select</option>
                                     @foreach ($handling as $item)
                                         <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
                                     @endforeach
@@ -214,7 +214,7 @@
                             <div class="col mt-4">
                                 <label class="mb-0 ms-2">Asset Status</label>
                                 <select class="input rounded h-25px" id="filter-asset-status">
-                                    <option value="">All</option>
+                                    <option value="" selected disabled>Select</option>
                                     <option>Assigned to staff</option>
                                     <option>In Hand</option>
                                     <option>Assigned to Department</option>
