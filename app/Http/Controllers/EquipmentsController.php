@@ -1235,10 +1235,10 @@ class EquipmentsController extends Controller
                     ? date('d-M-y', strtotime($row->equipment->purchase_date))
                     : '-';
             })
-            ->addColumn('assigned_by', function ($row) {
-                $authorizedBy = Employee::where('id', $row->equipment->authorised_by)->first()->name;
-                return $authorizedBy ?? '-';
-            })
+            // ->addColumn('assigned_by', function ($row) {
+            //     $authorizedBy = Employee::where('id', $row->equipment->authorised_by)->first()->name;
+            //     return $authorizedBy ?? '-';
+            // })
             ->addColumn('attachment', function ($row) {
                 if (!empty($row->attachment)) {
                     $filePath = public_path('attachments/' . $row->attachment);
@@ -1327,9 +1327,9 @@ class EquipmentsController extends Controller
             ->addColumn('purchase_date', function ($row) {
                 return $row->equipment->purchase_date ? date('d-M-y', strtotime($row->equipment->purchase_date)) : '-';
             })
-            ->addColumn('assigned_by', function ($row) {
-                return optional(Employee::find($row->equipment->authorised_by))->name ?? '-';
-            })
+            // ->addColumn('assigned_by', function ($row) {
+            //     return optional(Employee::find($row->equipment->authorised_by))->name ?? '-';
+            // })
 
             ->addColumn('authorize_staff', function ($row) {
                 $employe_id = json_decode($row->employee_id, true);
