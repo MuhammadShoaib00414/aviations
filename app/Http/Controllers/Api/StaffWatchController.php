@@ -2821,9 +2821,10 @@ class StaffWatchController extends Controller
 
         $airportId = $request->get('airport_id');
         $date = Carbon::parse($request->get('date'))->toDateString();
+        $excludedServices = ['TRC', 'LOFO']; // unwanted services
 
         // Step 1: Get all unassigned staff sequences
-        $unassignedSequences = StaffSequence::with('slaService.airlineSla')
+        $unassignedSequences = StaffSequence::with('slaService.airlineSla.services')
             ->whereNull('employee_id')
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
@@ -2850,11 +2851,22 @@ class StaffWatchController extends Controller
             $sequenceStart = Carbon::parse($sequence->sla_time_in);
             $sequenceEnd = Carbon::parse($sequence->sla_time_out);
 
-            if (!$serviceId) continue;
+            // Excluding unwanted services
+            $serviceName = optional($sequence->slaService->airlineSla->services)->abbr;
+
+            if (!$serviceId || in_array(strtoupper($serviceName), $excludedServices)) continue;
 
             $trackerKey = $flightId . '_' . $serviceId;
 
             foreach ($employees as $employee) {
+                // Check if already assigned to any service of this flight
+                $assignedToSameFlight = $employee->staffSequence->contains(function ($existing) use ($flightId) {
+                    return $existing->flight_id === $flightId;
+                });
+
+                if ($assignedToSameFlight) {
+                    continue;
+                }
                 // Prevent multiple assignments for same flight & service
                 if (in_array($employee->id, $assignedTracker[$trackerKey] ?? [])) {
                     continue;
