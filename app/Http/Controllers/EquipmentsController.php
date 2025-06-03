@@ -374,12 +374,12 @@ class EquipmentsController extends Controller
             $validated = $request->validate([
                 'asset_location' => 'nullable|string',
                 'accountability' => 'nullable|string',
-                'acc_attachment' => 'nullable|file|mimes:jpg,png,pdf',
+                'acc_attachment' => 'nullable|file',
                 'acc_department' => 'nullable|string',
                 'acc_position' => 'nullable|string',
                 'acc_staff' => 'nullable|string',
                 'assign_staff' => 'nullable|string',
-                'attachment' => 'nullable|file|mimes:jpg,png,pdf',
+                'attachment' => 'nullable|file',
                 'department_id' => 'nullable',
                 'position_id' => 'nullable',
                 'employee_id' => 'nullable|exists:hrm_employees,id',
@@ -408,14 +408,14 @@ class EquipmentsController extends Controller
                 $file = $request->file('acc_attachment');
                 $filename = time() . '_' . $file->getClientOriginalName();
                 $file->move(public_path('attachments'), $filename);
-                $validated['acc_attachment'] = 'attachments/' . $filename;
+                $validated['acc_attachment'] = $filename;
             }
 
             if ($request->hasFile('attachment')) {
                 $file = $request->file('attachment');
                 $filename = time() . '_' . $file->getClientOriginalName();
                 $file->move(public_path('attachments'), $filename);
-                $validated['attachment'] = 'attachments/' . $filename;
+                $validated['attachment'] = $filename;
             }
 
 
@@ -594,12 +594,12 @@ class EquipmentsController extends Controller
                 'asset_location' => 'nullable|string',
                 'EditAssignEquipId' => 'nullable',
                 'accountability' => 'nullable|string',
-                'acc_attachment' => 'nullable|file|mimes:jpg,png,pdf',
+                'acc_attachment' => 'nullable|file',
                 'acc_department' => 'nullable|string',
                 'acc_position' => 'nullable|string',
                 'acc_staff' => 'nullable|string',
                 'assign_staff' => 'nullable|string',
-                'attachment' => 'nullable|file|mimes:jpg,png,pdf',
+                'attachment' => 'nullable|file',
                 'department_id' => 'nullable',
                 'position_id' => 'nullable',
                 'employee_id' => 'nullable|exists:hrm_employees,id',
@@ -628,14 +628,14 @@ class EquipmentsController extends Controller
                 $file = $request->file('acc_attachment');
                 $filename = time() . '_' . $file->getClientOriginalName();
                 $file->move(public_path('attachments'), $filename);
-                $validated['acc_attachment'] = 'attachments/' . $filename;
+                $validated['acc_attachment'] = $filename;
             }
 
             if ($request->hasFile('attachment')) {
                 $file = $request->file('attachment');
                 $filename = time() . '_' . $file->getClientOriginalName();
                 $file->move(public_path('attachments'), $filename);
-                $validated['attachment'] = 'attachments/' . $filename;
+                $validated['attachment'] = $filename;
             }
 
 
@@ -760,18 +760,19 @@ class EquipmentsController extends Controller
 
 
             $equipmentId = $equipment->id;
+            $SpecificEquipmentAssignment = EquipmentAssignment::where('equipment_id', $equipmentId)->first();
 
             EquipmentAssignment::updateOrCreate(
                 ['equipment_id' =>  $equipmentId], // Search criteria
                 [
                     'accountability' => $validated['accountability'] ?? 'no',
-                    'acc_attachment' => $validated['acc_attachment'],
+                    'acc_attachment' => $validated['acc_attachment'] ?? $SpecificEquipmentAssignment->acc_attachment,
                     'acc_department' => $validated['acc_department'],
                     'acc_position' => $validated['acc_position'],
                     'acc_staff' => $validated['acc_staff'],
                     'assign_staff' => $validated['assign_staff'] ?? 'no',
                     'asset_location' => $validated['asset_location'],
-                    'attachment' => $validated['attachment'],
+                    'attachment' => $validated['attachment'] ?? $SpecificEquipmentAssignment->attachment,
                     'position_id' => null,
                     'department_id' => null,
                     'employee_id' => json_encode($validated['employee_id']),
@@ -817,8 +818,8 @@ class EquipmentsController extends Controller
 
                 $EquipmentsAssign = $equipment->EquipmentsAssign;
                 $hasAssignment = !empty($equipment->EquipmentsAssign);
-                
-                
+
+
                 // Assuming this is a relationship returning one or many assignments
                 //
                 // Check if $EquipmentsAssign exists
@@ -897,7 +898,7 @@ class EquipmentsController extends Controller
                     'mileage_usage' => $equipment->asset_life_span ?? 'N/A',
                     'fuel_consumption' => $equipment->asset_life_span ?? 'N/A',
                     'equipment_status' => $equipment->equipment_status ?? 'N/A',
-                    'hasAssignment' => $hasAssignment, 
+                    'hasAssignment' => $hasAssignment,
 
                 ];
             });
