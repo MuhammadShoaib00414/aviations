@@ -281,7 +281,7 @@ class AircraftController extends Controller
                 }
             }
 
-            Flasher::addSuccess('Aircraft successfully updated!');
+            Flasher::addSuccess('Aircraft updated');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -290,7 +290,7 @@ class AircraftController extends Controller
         }
         catch
             (\Exception $e) {
-               Flasher::addError('Failed to update aircraft!');
+               Flasher::addError('Failed to update aircraft');
                 $response = [
                      'flasher' => Flasher::render(),
                      'success' => false,
@@ -308,7 +308,7 @@ class AircraftController extends Controller
         if ($request->has('ids')) {
 
             Aircraft::whereIn('id', $request->ids)->delete();
-            Flasher::addSuccess('Aircraft successfully deleted!');
+            Flasher::addSuccess('Aircraft deleted');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -433,14 +433,14 @@ class AircraftController extends Controller
                 }
             }
 
-                Flasher::addSuccess('Aircraft saved successfully!');
+                Flasher::addSuccess('Aircraft saved');
                 $response = [
                     'flasher' => Flasher::render(),
                     'success' => true,
                 ];
                 return response()->json($response);
 
-//            return response()->json(['message' => 'Aircraft saved successfully'], 201);
+//            return response()->json(['message' => 'Aircraft saved'], 201);
 
     }
 
@@ -557,7 +557,7 @@ class AircraftController extends Controller
                 }
             }
 
-            Flasher::addSuccess('Aircraft updated successfully!');
+            Flasher::addSuccess('Aircraft updated');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -600,9 +600,9 @@ class AircraftController extends Controller
             }
 
             $aircraft->delete();
-            return redirect()->back()->with('success', 'Aircraft Regstration successfully deleted.');
+            return redirect()->back()->with('success', 'Aircraft Regstration deleted.');
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Aircraft Regstration not found!');
+            return redirect()->back()->with('error', 'Aircraft Regstration not found');
         }
     }
 
@@ -630,7 +630,7 @@ class AircraftController extends Controller
                 $fl->aircraft_id = null;
                 $fl->save();
             }
-            return response()->json(['message' => 'Aircraft removed from flight successfully'], 200);
+            return response()->json(['message' => 'Aircraft removed from flight'], 200);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Failed to remove aircraft from flight'], 500);
         }
@@ -660,7 +660,7 @@ class AircraftController extends Controller
             $engine->created_by = auth()->user()->id;
             $engine->save();
 
-            return response()->json(['message' => 'Engine added successfully'], 200);
+            return response()->json(['message' => 'Engine added'], 200);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Failed to add Engine'], 500);
         }
@@ -681,7 +681,7 @@ class AircraftController extends Controller
             $engine->updated_by = auth()->user()->id;
             $engine->save();
 
-            return response()->json(['message' => 'Engine updated successfully'], 200);
+            return response()->json(['message' => 'Engine updated'], 200);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Failed to update engine'], 500);
         }
@@ -694,7 +694,7 @@ class AircraftController extends Controller
             $engine = Engine::findOrFail($id);
             $engine->delete();
 
-            return response()->json(['message' => 'Engine deleted successfully'], 200);
+            return response()->json(['message' => 'Engine deleted'], 200);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Failed to delete engine'], 500);
         }
@@ -770,7 +770,7 @@ class AircraftController extends Controller
         $aircraft->flexi_config = $request->flexi_config;
         $aircraft->save();
 
-        Flasher::addSuccess('Flexi Configuration updated successfully!');
+        Flasher::addSuccess('Flexi Configuration updated');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -787,7 +787,7 @@ class AircraftController extends Controller
         $aircraft->airframe_status = $request->airframe_status;
         $aircraft->save();
 
-        Flasher::addSuccess('Airframe Status updated successfully!');
+        Flasher::addSuccess('Airframe Status updated');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,

@@ -52,7 +52,7 @@ class DepartmentController extends Controller
             $subDepartment->save();
         }
 
-        return redirect()->back()->with('success', 'Department added successfully!');
+        return redirect()->back()->with('success', 'Department added');
     }
 
     public function edit($id)
@@ -106,7 +106,7 @@ class DepartmentController extends Controller
             }
         }
 
-        return redirect()->back()->with('success', 'Department updated successfully!');
+        return redirect()->back()->with('success', 'Department updated');
     }
 
 
@@ -119,7 +119,7 @@ class DepartmentController extends Controller
         $department = Department::findOrFail($id);
         $department->delete();
 
-        return redirect()->back()->with('success', 'Department deleted successfully!');
+        return redirect()->back()->with('success', 'Department deleted');
     }
     public function getSubDepartments($id)
     {
@@ -155,14 +155,14 @@ class DepartmentController extends Controller
         // Assign other attributes as needed
         $subdepartment->save();
 
-        return redirect()->back()->with('success', 'Sub Department Created successfully!');
+        return redirect()->back()->with('success', 'Sub Department Created');
 
     }
     public function destroySubdepartment($id)
     {
             $subDepartment = SubDepartment::findOrFail($id);
             $subDepartment->delete();
-            return redirect()->back()->with('success', 'Sub-department deleted successfully');
+            return redirect()->back()->with('success', 'Sub-department deleted');
     }
     public function updatesubdepartment(Request $request, $id)
     {
@@ -178,7 +178,7 @@ class DepartmentController extends Controller
         $subDepartment->position = $request->input('position');
         $subDepartment->save();
 
-        return redirect()->back()->with('success', 'Sub-department updated successfully.');
+        return redirect()->back()->with('success', 'Sub-department updated.');
 
     }
 

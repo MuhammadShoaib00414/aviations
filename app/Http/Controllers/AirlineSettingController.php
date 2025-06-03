@@ -36,7 +36,7 @@ class AirlineSettingController extends Controller
             $airline->picture = $filename;
             $airline->save();
 
-            session()->flash('success', 'Image uploaded successfully!');
+            session()->flash('success', 'Image uploaded');
 
             return response()->json(['success' => true, 'imagePath' => asset('storage/airline_img/' . $filename)]);
         }
@@ -176,7 +176,7 @@ class AirlineSettingController extends Controller
     //         }
     //     }
 
-    //     Flasher::addSuccess('Settings and cabins updated successfully!');
+    //     Flasher::addSuccess('Settings and cabins updated');
     //     return response()->json(['success' => true]);
     // }
 
@@ -257,7 +257,7 @@ class AirlineSettingController extends Controller
             );
         }
 
-        Flasher::addSuccess('Settings and cabins updated successfully for selected airports!');
+        Flasher::addSuccess('Settings and cabins updatedfor selected airports!');
         return response()->json(['success' => true]);
     }
 

@@ -94,21 +94,21 @@
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-225px">Operating Hours</label>
                                     <div class="input-group">
-                                        <input  type="text" autocomplete="off" class="input rounded" id="eq_operating_hours"
+                                        <input  type="number" autocomplete="off" class="input rounded" id="eq_operating_hours"
                                                 value="">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-225px">Mileage/Usage Count</label>
                                     <div class="input-group">
-                                        <input  type="text" autocomplete="off" class="input rounded" id="eq_mileage"
+                                        <input  type="number" autocomplete="off" class="input rounded" id="eq_mileage"
                                                 value="">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-225px"> Fuel Consumption</label>
                                     <div class="input-group">
-                                        <input  type="text" autocomplete="off" class="input rounded" id="eq_fuel_consumption"
+                                        <input  type="number" autocomplete="off" class="input rounded" id="eq_fuel_consumption"
                                                 value="">
                                     </div>
                                 </div>

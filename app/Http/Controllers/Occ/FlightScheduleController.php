@@ -181,7 +181,7 @@ class FlightScheduleController extends Controller
                 ImportFlightSchedule::where('id',$request->id)->update(['status'=>'Approved']);
 
                 $reply  =   1;
-                $msg    =   "Status change successfully.";
+                $msg    =   "Status change";
             } else {
                 $msg    =   "No flight found.";
             }
@@ -543,7 +543,7 @@ class FlightScheduleController extends Controller
 
         if ($reply == 1) {
             DB::commit();
-            return redirect()->route('occ.flightSchedule')->with('success','Upload successfully.');
+            return redirect()->route('occ.flightSchedule')->with('success','Upload');
         } else {
             DB::rollback();
             return redirect()->back()->with('error',$msg)->withInput();
@@ -883,7 +883,7 @@ class FlightScheduleController extends Controller
             if (!empty($result)) {
                 $data   =   $result;
                 $reply  =   1;
-                $msg    =   "Record created successfully!";
+                $msg    =   "Record created";
             } else {
                 $msg    =   "Record not created!";
             }
@@ -1083,7 +1083,7 @@ class FlightScheduleController extends Controller
 
         if ($reply == 1) {
             DB::commit();
-            return redirect()->route('occ.sinlgeFlightDetails',$request->import_flight_schedule_id)->with('success','Create successfully.');
+            return redirect()->route('occ.sinlgeFlightDetails',$request->import_flight_schedule_id)->with('success','Create');
         } else {
             DB::rollback();
             return redirect()->back()->with('error',$msg)->withInput();
@@ -1286,7 +1286,7 @@ class FlightScheduleController extends Controller
 
         if ($reply == 1) {
             DB::commit();
-            return redirect()->route('occ.sinlgeFlightDetails',$import_flight_schedule_id)->with('success','Flight update successfully.');
+            return redirect()->route('occ.sinlgeFlightDetails',$import_flight_schedule_id)->with('success','Flight update');
         } else {
             DB::rollback();
             return redirect()->back()->with('error',$msg)->withInput();

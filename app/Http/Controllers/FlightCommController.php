@@ -64,14 +64,14 @@ class FlightCommController extends Controller
         if ($favorite) {
             $favorite->delete();
             $status = 'removed';
-            $message = 'Favorite removed successfully.';
+            $message = 'Favorite removed';
         } else {
             FavoriteFlight::updateOrCreate(
                 ['user_id' => $userId, 'flight_id' => $flightId],
                 []
             );
             $status = 'added';
-            $message = 'Favorite added successfully.';
+            $message = 'Favorite added';
         }
         SendFavoriteFlightNotification::dispatch(auth()->user(), $flightId, $status);
 
@@ -951,7 +951,7 @@ class FlightCommController extends Controller
         }
         $notifier->notify($chat);
 
-        return response()->json(['message' => 'Chat sent successfully']);
+        return response()->json(['message' => 'Chat sent']);
     }
 
     public function attach_send(Request $request, FlightChatNotifier $notifier)
@@ -981,7 +981,7 @@ class FlightCommController extends Controller
 
             $notifier->notify($chat);
         }
-        return response()->json(['message' => 'Chat sent successfully',]);
+        return response()->json(['message' => 'Chat sent',]);
     }
 
     public function get_attach(Request $request)

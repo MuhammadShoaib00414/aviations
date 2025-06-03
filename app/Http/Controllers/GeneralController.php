@@ -68,7 +68,7 @@ class GeneralController extends Controller
                     $airline->picture = $logoFilename;
                 }
                 $airline->save();
-                Flasher::addSuccess('Airline Successfully Updated.');
+                Flasher::addSuccess('Airline Updated.');
                 return response()->json(['success' => true]);
             }
         } catch (\Exception $e) {

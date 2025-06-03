@@ -76,7 +76,7 @@ class PDFController extends Controller
         $this->processPDF($filePath);
 
         // Return success response
-        return back()->with('success', 'PDF uploaded and processed successfully!');
+        return back()->with('success', 'PDF uploaded and processed');
         // } else {
         //     return back()->withErrors(['pdf_file' => 'File upload failed.']);
         // }
@@ -120,7 +120,7 @@ class PDFController extends Controller
         $flightData = array_filter($flightData);
         // dd($flightData);
         FlightCommPDF::create($flightData);
-        return back()->with('success', 'Flight data saved successfully');
+        return back()->with('success', 'Flight data saved');
     }
 
 
@@ -831,7 +831,7 @@ class PDFController extends Controller
 
             }
         }
-        return response()->json(['message' => "Data parsed successfully for $type."], 200);
+        return response()->json(['message' => "Data parsed for $type."], 200);
     }
     function storePSMData($data)
     {

@@ -2399,7 +2399,7 @@ class StaffWatchController extends Controller
             $this->addEmptyRow($date, $airport_id, $after_row + 1);
 
             DB::commit();
-            return response()->json(['success' => true, 'message' => 'Updated successfully. ']);
+            return response()->json(['success' => true, 'message' => 'Updated ']);
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json(['error' => false, 'message' => 'something went wrong. ']);
@@ -2465,7 +2465,7 @@ class StaffWatchController extends Controller
                 }
             });
             DB::commit();
-            return response()->json(['success' => true, 'message' => 'Updated successfully. ']);
+            return response()->json(['success' => true, 'message' => 'Updated ']);
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json(['error' => false, 'message' => 'something went wrong. ']);
@@ -2513,7 +2513,7 @@ class StaffWatchController extends Controller
             if ($left == 1) {
                 return response()->json(['success' => true, 'message' => 'Some Services are not attached. ']);
             } else {
-                return response()->json(['success' => true, 'message' => 'All Services are attached successfully. ']);
+                return response()->json(['success' => true, 'message' => 'All Services are attached ']);
             }
         } else {
             if ($rowData[0] == 'emp') {
@@ -2538,7 +2538,7 @@ class StaffWatchController extends Controller
                 StaffSequence::where('id', $id)->update(['row' => $rowData[1], 'employee_id' => 0]);
             }
         }
-        return response()->json(['success' => true, 'message' => 'Updated successfully. ']);
+        return response()->json(['success' => true, 'message' => 'Updated ']);
     }
 
     public function staffSequenceDraff(Request $request)
@@ -2575,7 +2575,7 @@ class StaffWatchController extends Controller
         })->toArray();
         StaffSequencesDraff::where('airport_id', $airport_id)->where('day', $dayOfWeek)->delete();
         StaffSequencesDraff::insert($data);
-        return response()->json(['success' => true, 'message' => 'Updated successfully.']);
+        return response()->json(['success' => true, 'message' => 'Updated']);
     }
 
     public function deleteRow(Request $request)
@@ -2592,7 +2592,7 @@ class StaffWatchController extends Controller
         $status = $this->rowdDeleteOrArange($row, $date, $airport_id);
 
         if ($status == true) {
-            return response()->json(['success' => true, 'message' => 'Deleted successfully.']);
+            return response()->json(['success' => true, 'message' => 'Deleted']);
         } else {
             return response()->json(['success' => false, 'message' => 'Not Allowed To Delete. ']);
         }
@@ -2895,7 +2895,7 @@ class StaffWatchController extends Controller
         }
 
         return response()->json([
-            'message' => 'Staff sequences assigned successfully.',
+            'message' => 'Staff sequences assigned',
         ]);
     }
 
