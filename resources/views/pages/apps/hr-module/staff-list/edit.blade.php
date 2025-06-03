@@ -121,15 +121,6 @@
                 @endcan
 
 
-
-                {{--                <li class="nav-item-inner ms-1" role="presentation"> --}}
-                {{--                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" --}}
-                {{--                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" --}}
-                {{--                        href="#attendance"> --}}
-                {{--                        {{ __('Attendance') }} --}}
-                {{--                        <span class="underline"></span> --}}
-                {{--                    </a> --}}
-                {{--                </li> --}}
                 @can('General Info Attendance')
                     <li class="nav-item-inner ms-1" role="presentation">
                         <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
@@ -162,6 +153,24 @@
                         </a>
                     </li>
                 @endcan
+
+{{--                <li class="nav-item-inner ms-1" role="presentation">--}}
+{{--                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"--}}
+{{--                       class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"--}}
+{{--                       href="#accountableAssets" id="accountableAssetTab">--}}
+{{--                        {{ __('Accountable Assets') }}--}}
+{{--                        <span class="underline"></span>--}}
+{{--                    </a>--}}
+{{--                </li>--}}
+
+                    <li class="nav-item-inner ms-1" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                           class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative"
+                           href="#accountableAssets" id="accountableAssetTab">
+                            {{ __('Accountable Assets') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
 
                 @can('General Info Staff Equipment')
                     <li class="nav-item-inner ms-1" role="presentation">
@@ -328,9 +337,6 @@
                     </div>
                 @endcan
 
-                {{--                <div class="tab-pane fade" id="attendance" aria-labelledby="attendanceTab"> --}}
-                {{--                    @include('pages.apps.hr-module.staff-list.profile.attendence') --}}
-                {{--                </div> --}}
                 @can('General Info Attendance')
                     <div class="tab-pane fade" id="attendance2">
                         <div class="card-body py-3">
@@ -354,6 +360,20 @@
                         </div>
                     </div>
                 @endcan
+
+{{--                <div class="tab-pane fade" id="accountableAssets" aria-labelledby="accountableAssetTab">--}}
+{{--                    <div class="card-body">--}}
+{{--                        @include('pages.apps.hr-module.staff-list.profile.assets')--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+
+                    <div class="tab-content">
+                        <div class="tab-pane fade" id="accountableAssets" aria-labelledby="accountableAssetTab">
+                            <div class="card-body">
+                                @include('pages.apps.hr-module.staff-list.profile.accountable-assets')
+                            </div>
+                        </div>
+                    </div>
 
                 <div class="tab-pane fade" id="useradd-2">
                     <div class="card-body">
@@ -539,6 +559,10 @@
             console.log('Bootstrap tabs initialization error:', e);
         }
     });
+
+
+
+
 </script>
 
 <!-- Additional style to ensure tabs don't overlap -->
