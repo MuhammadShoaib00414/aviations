@@ -65,7 +65,7 @@
                             <select name="employee_id[]" id="employeeSelect" data-close-on-select="true"
                                 data-control="select2"
                                 class="employeeSelect input rounded h-25px border border-dark fs-8 border-opacity-50"
-                                data-placeholder="Select Staff">
+                                data-placeholder="Select Staff" multiple="multiple">
                                 <option value="" selected disabled></option>
                             </select>
                         </div>
@@ -961,7 +961,7 @@
 
                     $.each(response.employees, function(key, employee) {
                         employeeDropdown.append('<option value="' + employee.id + '">' + employee.user
-                            .airport.iata_code + '-' + employee.first_name + '-' + employee
+                            .airport.iata_code + '-' + employee.first_name + ' ' + employee
                             .last_name + '</option>');
                     });
 
