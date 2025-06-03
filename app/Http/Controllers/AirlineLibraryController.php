@@ -463,7 +463,7 @@ class AirlineLibraryController extends Controller
         }
 
 
-        Flasher::addSuccess('Library added successfully!');
+        Flasher::addSuccess('Library added');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
@@ -676,11 +676,11 @@ class AirlineLibraryController extends Controller
                     $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
                 }
 
-                $message = 'Folder updated successfully';
+                $message = 'Folder updated;
             } else {
                 // Create a new folder
                 $folder = LibraryClosure::create($validatedData);
-                $message = $request->filled('parent_id') ? 'Subfolder successfully created' : 'Folder successfully created';
+                $message = $request->filled('parent_id') ? 'Subfoldercreated' : 'Foldercreated';
             }
 
             Flasher::addSuccess($message);
@@ -723,7 +723,7 @@ class AirlineLibraryController extends Controller
         $library->save();
 
 
-        Flasher::addSuccess('Document Uploaded successfully!');
+        Flasher::addSuccess('Document Uploaded');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
@@ -749,7 +749,7 @@ class AirlineLibraryController extends Controller
         Document::where('library_id', $id)->delete();
         $library->delete();
 
-        Flasher::addSuccess('Library deleted successfully!');
+        Flasher::addSuccess('Library deleted');
 
         return response()->json([
             'flasher' => Flasher::render(),

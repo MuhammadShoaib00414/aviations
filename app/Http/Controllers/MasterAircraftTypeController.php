@@ -46,7 +46,7 @@ class MasterAircraftTypeController extends Controller
     public function save(Request $request)
     {
             if($request->name == null){
-                Flasher::addError('Name field is required!');
+                Flasher::addError('Name field is required');
                 $response = [
                     'flasher' => Flasher::render(),
                     'success' => false,
@@ -55,7 +55,7 @@ class MasterAircraftTypeController extends Controller
             }
 
             if($request->iata == null){
-                Flasher::addError('IATA field is required!');
+                Flasher::addError('IATA field is required');
                 $response = [
                     'flasher' => Flasher::render(),
                     'success' => false,
@@ -64,7 +64,7 @@ class MasterAircraftTypeController extends Controller
             }
 
             if($request->icao == null){
-                Flasher::addError('ICAO field is required!');
+                Flasher::addError('ICAO field is required');
                 $response = [
                     'flasher' => Flasher::render(),
                     'success' => false,
@@ -88,7 +88,7 @@ class MasterAircraftTypeController extends Controller
 
             $masterAircraftType->save();
 
-            Flasher::addSuccess('Master aircraft type Update successfully!');
+            Flasher::addSuccess('Master aircraft type Update');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -140,7 +140,7 @@ class MasterAircraftTypeController extends Controller
             $masterAircraftType->policy_ccm = $validatedData['ccmPolicy'];
             $masterAircraftType->save();
 
-            Flasher::addSuccess('Master aircraft type Update successfully!');
+            Flasher::addSuccess('Master aircraft type Update');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -156,11 +156,11 @@ class MasterAircraftTypeController extends Controller
         try {
             $aircraftType = MasterAircraftType::findOrFail($id);
             $aircraftType->delete();
-            // return response()->json(['message' => 'Master Aircraft type deleted successfully'], 200);
-            return redirect()->back()->with('success', 'Aircraft Type successfully deleted.');
+            // return response()->json(['message' => 'Master Aircraft type deleted'], 200);
+            return redirect()->back()->with('success', 'Aircraft Type deleted.');
 
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Aircraft Type not found!');
+            return redirect()->back()->with('error', 'Aircraft Type not found');
         }
     }
 }

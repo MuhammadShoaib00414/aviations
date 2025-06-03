@@ -361,7 +361,7 @@ height: 30px !important;
                         </div>
                     </div>
                     <div class="col-lg-3 col-sm-6 mt-4   ">
-                        <label class="fhrLabe lmy-0 ms-2">To </label>
+                        <label class="fhrLabel my-0 ms-2">To </label>
                         <input type="text" class="datepicker input rounded h-25px" id="toDateexport">
                     </div>
                     <div class="col-lg-3 col-sm-6 mt-4  ">

@@ -418,7 +418,7 @@ class UserManagementController extends Controller
             $user->syncRoles([$role->name]);
             $user->save();
 
-            Flasher::addSuccess('Existing role assigned successfully.');
+            Flasher::addSuccess('Existing role assigned');
             return response()->json(['success' => true, 'flash' => true]);
         }
         // Create a new dynamic role if permissions changed
@@ -431,7 +431,7 @@ class UserManagementController extends Controller
         $user->syncRoles([$newRole->name]);
         $user->save();
 
-        Flasher::addSuccess('New role created and assigned successfully.');
+        Flasher::addSuccess('New role created and assigned');
         return response()->json([
             'success' => true,
             'flash' => true,
@@ -465,7 +465,7 @@ class UserManagementController extends Controller
     //     $user->type = $currentRole->name;
     //     $user->syncRoles([$newRole->name]);
     //     $user->save();
-    //     Flasher::addSuccess('Permissions updated successfully.');
+    //     Flasher::addSuccess('Permissions updated');
     //     return response()->json([
     //         'success' => true,
     //         'flasher' => Flasher::render(),
@@ -510,7 +510,7 @@ class UserManagementController extends Controller
 
             DB::commit();
 
-            Flasher::addSuccess('Permissions updated successfully.');
+            Flasher::addSuccess('Permissions updated');
             return response()->json([
                 'success' => true,
                 'flasher' => Flasher::render(),
@@ -548,7 +548,7 @@ class UserManagementController extends Controller
         if ($action === 'Reset password') {
             try {
                 $this->resetPassword($employee);
-                Flasher::addSuccess('Password reset email sent successfully.');
+                Flasher::addSuccess('Password reset email sent');
             } catch (\Exception $e) {
                 Flasher::addError($e->getMessage());
                 return response()->json(['success' => false, 'message' => $e->getMessage()]);
@@ -556,29 +556,29 @@ class UserManagementController extends Controller
         } elseif ($action === 'Delete session') {
             try {
                 $this->deleteUserSessions($employee);
-                Flasher::addSuccess('User logged out from all sessions successfully.');
+                Flasher::addSuccess('User logged out from all sessions');
             } catch (\Exception $e) {
                 Flasher::addError($e->getMessage());
                 return response()->json(['success' => false, 'message' => $e->getMessage()]);
             }
         } elseif ($action === 'Block IP') {
             $this->blockUserIp($employee, $request);
-            Flasher::addSuccess('User IP blocked successfully.');
+            Flasher::addSuccess('User IP blocked');
         } elseif ($action === 'Delete staff') {
             $employee->is_active = 0;
             $employee->save();
-            Flasher::addSuccess('Employee deactivated successfully.');
+            Flasher::addSuccess('Employee deactivated');
         } elseif ($action === 'Activate staff') {
             $employee->is_active = 1;
             $employee->save();
-            Flasher::addSuccess('Employee activated successfully.');
+            Flasher::addSuccess('Employee activated');
         } elseif ($action === 'Permanent delete staff') {
             $employee->delete();
             Flasher::addSuccess('Employee permanently deleted.');
         } elseif ($action === 'Bypass Proxy') {
             $employee->bypass_proxy = 1;
             $employee->save();
-            Flasher::addSuccess('Bypass Proxy activated successfully.');
+            Flasher::addSuccess('Bypass Proxy activated');
         }
 
         return response()->json(['success' => true, 'flash' => true]);

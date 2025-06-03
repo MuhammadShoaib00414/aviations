@@ -18,7 +18,7 @@ class DocumentController extends Controller
         }
         else
         {
-            return redirect()->back()->with('error', __('Permission denied.'));
+            return redirect()->back()->with('error', __('Permission denied'));
         }
     }
 
@@ -57,11 +57,11 @@ class DocumentController extends Controller
             $document->created_by  = \Auth::user()->creatorId();
             $document->save();
 
-            return redirect()->route('document.index')->with('success', __('Document type successfully created.'));
+            return redirect()->route('document.index')->with('success', __('Document type created'));
         }
         else
         {
-            return redirect()->back()->with('error', __('Permission denied.'));
+            return redirect()->back()->with('error', __('Permission denied'));
         }
     }
 
@@ -114,16 +114,16 @@ class DocumentController extends Controller
                 $document->is_required = $request->is_required;
                 $document->save();
 
-                return redirect()->route('document.index')->with('success', __('Document type successfully updated.'));
+                return redirect()->route('document.index')->with('success', __('Document type updated'));
             }
             else
             {
-                return redirect()->back()->with('error', __('Permission denied.'));
+                return redirect()->back()->with('error', __('Permission denied'));
             }
         }
         else
         {
-            return redirect()->back()->with('error', __('Permission denied.'));
+            return redirect()->back()->with('error', __('Permission denied'));
         }
     }
 
@@ -135,16 +135,16 @@ class DocumentController extends Controller
             {
                 $document->delete();
 
-                return redirect()->route('document.index')->with('success', __('Document type successfully deleted.'));
+                return redirect()->route('document.index')->with('success', __('Document type deleted'));
             }
             else
             {
-                return redirect()->back()->with('error', __('Permission denied.'));
+                return redirect()->back()->with('error', __('Permission denied'));
             }
         }
         else
         {
-            return redirect()->back()->with('error', __('Permission denied.'));
+            return redirect()->back()->with('error', __('Permission denied'));
         }
     }
 }

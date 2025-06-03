@@ -146,12 +146,12 @@ class EmailNotificationFhrController extends Controller
             }
         }
 
-        Flasher::addSuccess('FHR created successfully!');
+        Flasher::addSuccess('FHR created');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
         ]);
-        // return response()->json(['success' => true, 'message' => 'FHR created successfully.']);
+        // return response()->json(['success' => true, 'message' => 'FHR created.']);
 
     }
 
@@ -206,16 +206,16 @@ class EmailNotificationFhrController extends Controller
             }
         }
 
-        Flasher::addSuccess('FHR updated successfully!');
+        Flasher::addSuccess('FHR updated');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
         ]);
-        // return response()->json(['success' => true, 'message' => 'FHR updated successfully.']);
+        // return response()->json(['success' => true, 'message' => 'FHR updated.']);
 
 
         //  return redirect()->route('admin.settings.index')
-        //                 ->with('success', 'Template created successfully');
+        //                 ->with('success', 'Template created');
     }
 
     public function show($id)
@@ -266,11 +266,11 @@ class EmailNotificationFhrController extends Controller
         } catch (\Exception $e) {
             dd($e->getMessage()); // This will show any database errors
         }
-        Flasher::addSuccess('FHR deleted successfully!');
+        Flasher::addSuccess('FHR deleted');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
         ]);
-        // return response()->json(['success' => true, 'message' => 'FHR deleted successfully.']);
+        // return response()->json(['success' => true, 'message' => 'FHR deleted.']);
     }
 }
