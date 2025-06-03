@@ -18,6 +18,40 @@
     .invalid {
         border-color: #bf0707 !important;
     }
+
+    .csv-preview-container {
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        background: white;
+    }
+
+    #csvTable {
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+
+    #csvTable th {
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+    }
+
+    #csvTable tr:hover td {
+        background-color: #f8f9fa !important;
+    }
+
+    #csvTable td {
+        border: 1px solid #ececec;
+        vertical-align: top;
+    }
+
+    .csv-info {
+        padding: 6px 12px;
+        background: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+    }
 </style>
 <div id="flash-message-container">
     {!! Flasher::render() !!}
@@ -154,23 +188,23 @@
                     </li>
                 @endcan
 
-{{--                <li class="nav-item-inner ms-1" role="presentation">--}}
-{{--                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"--}}
-{{--                       class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"--}}
-{{--                       href="#accountableAssets" id="accountableAssetTab">--}}
-{{--                        {{ __('Accountable Assets') }}--}}
-{{--                        <span class="underline"></span>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
+                {{--                <li class="nav-item-inner ms-1" role="presentation"> --}}
+                {{--                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" --}}
+                {{--                       class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" --}}
+                {{--                       href="#accountableAssets" id="accountableAssetTab"> --}}
+                {{--                        {{ __('Accountable Assets') }} --}}
+                {{--                        <span class="underline"></span> --}}
+                {{--                    </a> --}}
+                {{--                </li> --}}
 
-                    <li class="nav-item-inner ms-1" role="presentation">
-                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                           class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative"
-                           href="#accountableAssets" id="accountableAssetTab">
-                            {{ __('Accountable Assets') }}
-                            <span class="underline"></span>
-                        </a>
-                    </li>
+                <li class="nav-item-inner ms-1" role="presentation">
+                    <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                        class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative"
+                        href="#accountableAssets" id="accountableAssetTab">
+                        {{ __('Accountable Assets') }}
+                        <span class="underline"></span>
+                    </a>
+                </li>
 
                 @can('General Info Staff Equipment')
                     <li class="nav-item-inner ms-1" role="presentation">
@@ -361,19 +395,19 @@
                     </div>
                 @endcan
 
-{{--                <div class="tab-pane fade" id="accountableAssets" aria-labelledby="accountableAssetTab">--}}
-{{--                    <div class="card-body">--}}
-{{--                        @include('pages.apps.hr-module.staff-list.profile.assets')--}}
-{{--                    </div>--}}
-{{--                </div>--}}
+                {{--                <div class="tab-pane fade" id="accountableAssets" aria-labelledby="accountableAssetTab"> --}}
+                {{--                    <div class="card-body"> --}}
+                {{--                        @include('pages.apps.hr-module.staff-list.profile.assets') --}}
+                {{--                    </div> --}}
+                {{--                </div> --}}
 
-                    <div class="tab-content">
-                        <div class="tab-pane fade" id="accountableAssets" aria-labelledby="accountableAssetTab">
-                            <div class="card-body">
-                                @include('pages.apps.hr-module.staff-list.profile.accountable-assets')
-                            </div>
+                <div class="tab-content">
+                    <div class="tab-pane fade" id="accountableAssets" aria-labelledby="accountableAssetTab">
+                        <div class="card-body">
+                            @include('pages.apps.hr-module.staff-list.profile.accountable-assets')
                         </div>
                     </div>
+                </div>
 
                 <div class="tab-pane fade" id="useradd-2">
                     <div class="card-body">
@@ -559,10 +593,6 @@
             console.log('Bootstrap tabs initialization error:', e);
         }
     });
-
-
-
-
 </script>
 
 <!-- Additional style to ensure tabs don't overlap -->

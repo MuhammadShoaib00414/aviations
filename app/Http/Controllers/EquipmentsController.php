@@ -766,13 +766,13 @@ class EquipmentsController extends Controller
                 ['equipment_id' =>  $equipmentId], // Search criteria
                 [
                     'accountability' => $validated['accountability'] ?? 'no',
-                    'acc_attachment' => $validated['acc_attachment'] ?? $SpecificEquipmentAssignment->acc_attachment,
+                    'acc_attachment' => $validated['acc_attachment'] ?? $SpecificEquipmentAssignment?->acc_attachment,
                     'acc_department' => $validated['acc_department'],
                     'acc_position' => $validated['acc_position'],
                     'acc_staff' => $validated['acc_staff'],
                     'assign_staff' => $validated['assign_staff'] ?? 'no',
                     'asset_location' => $validated['asset_location'],
-                    'attachment' => $validated['attachment'] ?? $SpecificEquipmentAssignment->attachment,
+                    'attachment' => $validated['attachment'] ?? $SpecificEquipmentAssignment?->attachment,
                     'position_id' => null,
                     'department_id' => null,
                     'employee_id' => json_encode($validated['employee_id']),
@@ -1205,9 +1205,9 @@ class EquipmentsController extends Controller
             ->with(['equipment', 'employee', 'department', 'position'])
             ->get();
 
-//        $equipments = EquipmentAssignment::where('employee_id', $employee_id)
-//            ->with(['equipment', 'employee', 'department', 'position'])
-//            ->get();
+        //        $equipments = EquipmentAssignment::where('employee_id', $employee_id)
+        //            ->with(['equipment', 'employee', 'department', 'position'])
+        //            ->get();
 
         return datatables()->of($equipments)
             ->addIndexColumn()
@@ -1240,11 +1240,14 @@ class EquipmentsController extends Controller
                 return $authorizedBy ?? '-';
             })
             ->addColumn('attachment', function ($row) {
-                if (!empty($row->equipment->registration_number)) {
-                    $filePath = public_path('attachments/' . $row->equipment->registration_number);
+                if (!empty($row->attachment)) {
+                    $filePath = public_path('attachments/' . $row->attachment);
                     if (file_exists($filePath)) {
-                        $publicUrl = asset('attachments/' . $row->equipment->registration_number);
-                        return '<img src="' . $publicUrl . '" alt="Attachment" class="img-fluid" style="max-width: 100px; height: auto;">';
+                        // $publicUrl = asset('attachments/' . $row->equipment->registration_number);
+                        return '<div class="btn-group btn-group-sm" role="group">
+                                    <button class="blueBtn EquipviewDocumentBtn w-70px viewDocument rounded-start" data-name="' . $row->equipment->equipment_name . '" data-url="' . $row->attachment . '">View</button>
+                                </div>';
+                        // return '<img src="' . $publicUrl . '" alt="Attachment" class="img-fluid" style="max-width: 100px; height: auto;">';
                     }
                 }
                 return '-';
@@ -1257,21 +1260,21 @@ class EquipmentsController extends Controller
 
                 $equipmentHour = EquipmentHours::where('equipment_id', $row->id)
                     ->orderBy('created_at', 'desc')
-                    ->select('equipment_id','operating_hours')
+                    ->select('equipment_id', 'operating_hours')
                     ->first();
                 return $equipmentHour ? $equipmentHour->operating_hours : '-';
             })
             ->addColumn('mileage_usage', function ($row) {
                 $equipmentHour = EquipmentHours::where('equipment_id', $row->id)
                     ->orderBy('created_at', 'desc')
-                    ->select('equipment_id','mileage')
+                    ->select('equipment_id', 'mileage')
                     ->first();
                 return $equipmentHour ? $equipmentHour->mileage : '-';
             })
             ->addColumn('fuel_consumption', function ($row) {
                 $equipmentHour = EquipmentHours::where('equipment_id', $row->id)
                     ->orderBy('created_at', 'desc')
-                    ->select('equipment_id','fuel_consumption')
+                    ->select('equipment_id', 'fuel_consumption')
                     ->first();
                 return $equipmentHour ? $equipmentHour->fuel_consumption : '-';
             })
@@ -1284,7 +1287,7 @@ class EquipmentsController extends Controller
                     </a>
                 </div>';
             })
-            ->rawColumns(['action'])
+            ->rawColumns(['action', 'attachment'])
             ->make(true);
     }
 
@@ -1337,9 +1340,15 @@ class EquipmentsController extends Controller
 
 
             ->addColumn('attachment', function ($row) {
-                $fileName = $row->equipment->registration_number;
-                if ($fileName && Storage::exists("attachments/{$fileName}")) {
-                    return '<img src="' . asset("storage/attachments/{$fileName}") . '" alt="Attachment" class="img-fluid" style="max-width: 100px; height: auto;">';
+               if (!empty($row->attachment)) {
+                    $filePath = public_path('attachments/' . $row->attachment);
+                    if (file_exists($filePath)) {
+                        // $publicUrl = asset('attachments/' . $row->equipment->registration_number);
+                        return '<div class="btn-group btn-group-sm" role="group">
+                                    <button class="blueBtn AccountEquipviewDocumentBtn w-70px viewDocument rounded-start" data-name="' . $row->equipment->equipment_name . '" data-url="' . $row->attachment . '">View</button>
+                                </div>';
+                        // return '<img src="' . $publicUrl . '" alt="Attachment" class="img-fluid" style="max-width: 100px; height: auto;">';
+                    }
                 }
                 return '-';
             })
@@ -1394,7 +1403,7 @@ class EquipmentsController extends Controller
 
     public function storeEquipmentMarkHours(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
         $user_id = Auth::user()->id;
         $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
@@ -1421,7 +1430,7 @@ class EquipmentsController extends Controller
         $equipmentHistory = EquipmentHours::where('equipment_id', $id)
             ->get();
 
-        $equ = EquipmentAssignment::where('id', $id)->select('id','equipment_id')->first();
+        $equ = EquipmentAssignment::where('id', $id)->select('id', 'equipment_id')->first();
 
         $equipment = Equipment::where('id', $equ->equipment_id)->first();
         $equipment_id = $equipment->equipment_id ?? '-';
@@ -1469,10 +1478,5 @@ class EquipmentsController extends Controller
         ];
 
         return response()->json($response);
-
     }
-
-
-
-
 }

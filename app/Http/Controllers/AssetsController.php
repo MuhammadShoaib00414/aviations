@@ -743,11 +743,11 @@ class AssetsController extends Controller
                 AssetAssignment::updateOrCreate(
                     ['asset_id' => $asset_id],
                     [
-                        'attachmentD' => $validated['attachmentD'] ?? $AssetSpecificAssignment->attachmentD,
+                        'attachmentD' => $validated['attachmentD'] ?? $AssetSpecificAssignment?->attachmentD,
                         'department_id' => $Accedemployee->department_id,
                         'position_id' => $Accedemployee->designation_id,
                         'staff_id' => $validated['staff_id'] ?? null,
-                        'attachmentE' => $validated['attachmentE'] ?? $AssetSpecificAssignment->attachmentE,
+                        'attachmentE' => $validated['attachmentE'] ?? $AssetSpecificAssignment?->attachmentE,
                         'employee_id' => $validated['employee_id'] ?  json_encode($validated['employee_id']) : null,
                         'emp_department_id' => null,
                         'emp_position_id' => null,
@@ -767,7 +767,7 @@ class AssetsController extends Controller
                 AssetAssignment::updateOrCreate(
                     ['asset_id' => $asset_id], // Search criteria
                     [
-                        'attachmentD' => $validated['attachmentD'] ?? $AssetSpecificAssignment->attachmentD,
+                        'attachmentD' => $validated['attachmentD'] ?? $AssetSpecificAssignment?->attachmentD,
                         'department_id' => $Accedemployee->department_id,
                         'position_id' => $Accedemployee->designation_id,
                         'employee_id' =>  null,
@@ -789,7 +789,7 @@ class AssetsController extends Controller
                 AssetAssignment::updateOrCreate(
                     ['asset_id' => $asset_id], // Search criteria
                     [
-                        'attachmentE' => $validated['attachmentE'] ?? $AssetSpecificAssignment->attachmentE,
+                        'attachmentE' => $validated['attachmentE'] ?? $AssetSpecificAssignment?->attachmentE,
                         'employee_id' => $validated['employee_id'] ?  json_encode($validated['employee_id']) : null,
                         'emp_department_id' => null,
                         'emp_position_id' => null,
@@ -874,11 +874,11 @@ class AssetsController extends Controller
                 AssetAssignment::updateOrCreate(
                     ['asset_id' => $asset_id],
                     [
-                        'attachmentD' => $validated['attachmentD'] ?? $AssetSpecificAssignment->attachmentD,
+                        'attachmentD' => $validated['attachmentD'] ?? $AssetSpecificAssignment?->attachmentD,
                         'department_id' => $Accedemployee->department_id,
                         'position_id' => $Accedemployee->designation_id,
                         'staff_id' => $validated['staff_id'] ?? null,
-                        'attachmentE' => $validated['attachmentE'] ?? $AssetSpecificAssignment->attachmentE,
+                        'attachmentE' => $validated['attachmentE'] ?? $AssetSpecificAssignment?->attachmentE,
                         'employee_id' => $validated['employee_id'] ?  json_encode($validated['employee_id']) : null,
                         'emp_department_id' => null,
                         'emp_position_id' => null,
@@ -898,7 +898,7 @@ class AssetsController extends Controller
                 AssetAssignment::updateOrCreate(
                     ['asset_id' => $asset_id], // Search criteria
                     [
-                        'attachmentD' => $validated['attachmentD'] ?? $AssetSpecificAssignment->attachmentD,
+                        'attachmentD' => $validated['attachmentD'] ?? $AssetSpecificAssignment?->attachmentD,
                         'department_id' => $Accedemployee->department_id,
                         'position_id' => $Accedemployee->designation_id,
                         'employee_id' =>  null,
@@ -919,7 +919,7 @@ class AssetsController extends Controller
                 AssetAssignment::updateOrCreate(
                     ['asset_id' => $asset_id], // Search criteria
                     [
-                        'attachmentE' => $validated['attachmentE'] ?? $AssetSpecificAssignment->attachmentE,
+                        'attachmentE' => $validated['attachmentE'] ?? $AssetSpecificAssignment?->attachmentE,
                         'employee_id' => $validated['employee_id'] ?  json_encode($validated['employee_id']) : null,
                         'emp_department_id' => null,
                         'emp_position_id' => null,
@@ -1361,8 +1361,8 @@ class AssetsController extends Controller
                 return $asset_id;
             })
             ->addColumn('asset_type', function ($row) {
-//                $asset_type = $row->asset?->assetType->name ?? '-';
-                $asset_type =  '-';
+               $asset_type = $row->asset?->assetType->name ?? '-';
+                // $asset_type =  '-';
                 return $asset_type;
             })
             ->addColumn('asset_name', function ($row) {
@@ -1385,7 +1385,7 @@ class AssetsController extends Controller
             ->addColumn('assigned_by', function ($row) {
 //                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
 //                return $assignedBy ?? '-';
-                $employee = Employee::find($row->employee_id);
+                $employee = Employee::find($row->staff_id);
                 return $employee ? $employee->name : '-';
             })
             ->addColumn('assignment_date', function ($row) {
@@ -1419,8 +1419,8 @@ class AssetsController extends Controller
                 return $asset_id;
             })
             ->addColumn('asset_type', function ($row) {
-//                $asset_type = $row->asset?->assetType->name ?? '-';
-                $asset_type =  '-';
+               $asset_type = $row->asset?->assetType->name ?? '-';
+                // $asset_type =  '-';
                 return $asset_type;
             })
             ->addColumn('asset_name', function ($row) {
@@ -1443,7 +1443,7 @@ class AssetsController extends Controller
             ->addColumn('assigned_by', function ($row) {
 //                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
 //                return $assignedBy ?? '-';
-                $employee = Employee::find($row->employee_id);
+                $employee = Employee::find($row->staff_id);
                 return $employee ? $employee->name : '-';
             })
 
