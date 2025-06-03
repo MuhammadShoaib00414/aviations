@@ -93,7 +93,7 @@ use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\SettingsTemplateController;
 
-
+use Illuminate\Support\Facades\File;
 use App\Http\Controllers\Admin\FlightStaffController;
 
 use App\Http\Controllers\Admin\FlightWatchController;
@@ -2534,4 +2534,13 @@ Route::get('test-scrape-flight-position', function () {
     } catch (\Exception $e) {
         return "Error executing command: " . $e->getMessage();
     }
+});
+Route::get('/view-log', function () {
+    $logPath = storage_path('logs/laravel.log');
+
+    if (!File::exists($logPath)) {
+        return 'Log file does not exist.';
+    }
+
+    return nl2br(e(File::get($logPath)));
 });
