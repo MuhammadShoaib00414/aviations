@@ -48,7 +48,7 @@ class EquipmentsController extends Controller
                 'created_date' => now(),
             ]);
 
-            Flasher::addSuccess('Equipment Type Created successfully!');
+            Flasher::addSuccess('Equipment Type Created');
 
             return response()->json([
                 'success' => true,
@@ -68,7 +68,7 @@ class EquipmentsController extends Controller
 
     public function EquipmentTypeShow()
     {
-        $equipmentTypes = EquipmentType::get();
+        $equipmentTypes = EquipmentType::latest()->get();
 
 
 
@@ -122,7 +122,7 @@ class EquipmentsController extends Controller
             'updated_date' => now(),
         ]);
 
-        Flasher::addSuccess('Equipment Type successfully updated!');
+        Flasher::addSuccess('Equipment Type updated');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -154,7 +154,7 @@ class EquipmentsController extends Controller
         }
 
         $equipmentTypes->delete();
-        Flasher::addSuccess('Equipment type deleted successfully!');
+        Flasher::addSuccess('Equipment type deleted');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -306,18 +306,18 @@ class EquipmentsController extends Controller
             // }
             // if ($request->allocate_now2) {
 
-            //     Flasher::addSuccess('Equipment has been successfully created and ready for assign!');
+            //     Flasher::addSuccess('Equipment has been created and ready for assign');
 
             //     return response()->json([
             //         'success' => true,
             //         'redirect_to_assignment' => true,
             //         'data' => $EQfirstModelData ?? null,
             //         'equipment_id' => $equipment->id ?? null,
-            //         'message' => 'Equipment has been successfully created and ready for assign!',
+            //         'message' => 'Equipment has been created and ready for assign!',
             //     ]);
             // }
 
-            Flasher::addSuccess('Equipment has been successfully Created!');
+            Flasher::addSuccess('Equipment has been Created');
 
             return response()->json([
                 'success' => true,
@@ -361,7 +361,7 @@ class EquipmentsController extends Controller
             'acc_department' => $equipAssigned->acc_department,
             'acc_staff' => $equipAssigned->acc_staff,
             'assign_staff' => $equipAssigned->assign_staff,
-            'message' => 'Equipment Assignment Data Fetch Successfully'
+            'message' => 'Equipment Assignment Data Fetch'
 
         ]);
     }
@@ -559,7 +559,7 @@ class EquipmentsController extends Controller
             // Update asset status
             Equipment::findOrFail($equipmentId)->update(['equipment_status' => 'In Use']);
 
-            Flasher::addSuccess('Equipment assigned successfully!');
+            Flasher::addSuccess('Equipment assigned');
 
             return response()->json([
                 'flasher' => Flasher::render(),
@@ -782,7 +782,7 @@ class EquipmentsController extends Controller
             // Update asset status
             Equipment::findOrFail($equipmentId)->update(['equipment_status' => 'In Use']);
 
-            Flasher::addSuccess('Equipment assigned successfully!');
+            Flasher::addSuccess('Equipment assigned');
 
             return response()->json([
                 'flasher' => Flasher::render(),
@@ -811,7 +811,7 @@ class EquipmentsController extends Controller
     public function getAssignments(Request $request)
     {
         $equipments = Equipment::with(['authorisedBy', 'orderBy', 'receiveBy', 'EquipmentsAssign.department', 'EquipmentsAssign.position', 'EquipmentsAssign.employee', 'equipmentType'])
-            ->get()
+            ->latest()->get()
 
             ->map(function ($equipment) {
 
@@ -931,7 +931,7 @@ class EquipmentsController extends Controller
         // Save the updated assignment
         $equipment->save();
 
-        Flasher::addSuccess('Document updated successfully!');
+        Flasher::addSuccess('Document updated');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -959,7 +959,7 @@ class EquipmentsController extends Controller
         }
         $equipment->save();
 
-        Flasher::addSuccess('Document uploaded successfully!');
+        Flasher::addSuccess('Document uploaded');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -982,20 +982,20 @@ class EquipmentsController extends Controller
                 $equipment->attachment = null;
                 $equipment->save();
 
-                Flasher::addSuccess('Document deleted successfully!');
+                Flasher::addSuccess('Document deleted');
 
                 return response()->json([
                     'flasher' => Flasher::render(),
                 ]);
             } else {
-                Flasher::addSuccess('File not found on server!');
+                Flasher::addSuccess('File not found on server');
 
                 return response()->json([
                     'flasher' => Flasher::render(),
                 ], 404);
             }
         }
-        Flasher::addSuccess('No document found to delete!');
+        Flasher::addSuccess('No document found to delete');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -1021,7 +1021,7 @@ class EquipmentsController extends Controller
         }
         $equipment->save();
 
-        Flasher::addSuccess('Document uploaded successfully!');
+        Flasher::addSuccess('Document uploaded');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -1043,20 +1043,20 @@ class EquipmentsController extends Controller
                 $equipment->acc_attachment = null;
                 $equipment->save();
 
-                Flasher::addSuccess('Document deleted successfully!');
+                Flasher::addSuccess('Document deleted');
 
                 return response()->json([
                     'flasher' => Flasher::render(),
                 ]);
             } else {
-                Flasher::addSuccess('File not found on server!');
+                Flasher::addSuccess('File not found on server');
 
                 return response()->json([
                     'flasher' => Flasher::render(),
                 ], 404);
             }
         }
-        Flasher::addSuccess('No document found to delete!');
+        Flasher::addSuccess('No document found to delete');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -1163,11 +1163,11 @@ class EquipmentsController extends Controller
         //         'position_id' => $equipmentassign->position_id ?? null,
         //         'employee_id' => $equipmentassign->employee_id ?? null,
         //         'assignment_date' => $equipmentassign->assignment_date ?? null,
-        //         'message' => 'Equipment has been successfully created and ready for assign!',
+        //         'message' => 'Equipment has been created and ready for assign!',
         //     ]);
         // }
 
-        Flasher::addSuccess('Equipment updated successfully!');
+        Flasher::addSuccess('Equipment updated');
 
         return response()->json([
             'success' => true,
@@ -1188,7 +1188,7 @@ class EquipmentsController extends Controller
             $equipemtsassign->delete();
         }
 
-        Flasher::addSuccess('Equipment deleted successfully!');
+        Flasher::addSuccess('Equipment deleted');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -1383,7 +1383,7 @@ class EquipmentsController extends Controller
         $equipment->status = $request->status;
         $equipment->save();
 
-        Flasher::addSuccess('Equipment maintenance details updated successfully!');
+        Flasher::addSuccess('Equipment maintenance details updated');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -1407,7 +1407,7 @@ class EquipmentsController extends Controller
             'updated_by' => $employee_id,
         ]);
 
-        Flasher::addSuccess('Equipment hours successfully marked!');
+        Flasher::addSuccess('Equipment hours marked');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,

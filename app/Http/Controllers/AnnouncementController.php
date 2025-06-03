@@ -795,9 +795,21 @@ class AnnouncementController extends Controller
     public function AnnouncementDashboard(Request $request)
     {
 
+        $todayDate = Carbon::today()->toDateString();
+        $employee = Employee::where('user_id', \Auth::user()->id)->first();
+        $employee = Employee::find($employee->id);
+
         $announcements = Announcement::query()
+            ->whereDate("announcement_date", "<=", $todayDate)
+            ->whereDate("end_date", ">=", $todayDate)
+            ->where(function ($query) use ($employee) {
+                $query->whereJsonContains('departments_id', (string) $employee->department_id)
+                    ->orWhereJsonContains('position_id', (string) $employee->designation_id)
+                    ->orWhereJsonContains('station_id', (string) $employee->airport_id);
+            })
             ->latest()
             ->get();
+
 
         return view("pages.apps.announcement.dashboard", compact("announcements"));
     }

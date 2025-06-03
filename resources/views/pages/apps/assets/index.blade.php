@@ -30,6 +30,10 @@
         .dataTables_scrollBody.dragging {
             cursor: grabbing;
         }
+
+        #InventoryTable_wrapper .dataTables_length {
+            padding-right: 0.75rem !important;
+        }
     </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -77,9 +81,9 @@
             </ul>
         </div>
         <div class="col-lg-2 d-flex justify-content-end">
-            <a href="{{ url('Admin-Inventory') }}" target="_blank">
+            {{-- <a href="{{ url('Admin-Inventory') }}" target="_blank">
                 <button class="submitButton w-150px me-0" fdprocessedid="4h9q9">Asset Inventory Report</button>
-            </a>
+            </a> --}}
             {{-- <a href="{{url('Admin-Inventory')}}" target="_blank">
                 <button class="submitButton submitButton-orange w-90px" fdprocessedid="4h9q9">Asset Type</button>
             </a> --}}
@@ -178,7 +182,7 @@
                             <h4 class="text-muted">Filter Criteria</h4>
                             <hr class="m-0">
                             <div class="col mt-4">
-                                <label class="mb-0">Asset Type</label>
+                                <label class="mb-0 ms-2">Asset Type</label>
                                 <select class="input rounded h-25px" id="filter-asset-type">
                                     <option value="" selected disabled>Select Type</option>
                                     @foreach ($assetTypes as $item)
@@ -188,9 +192,9 @@
                             </div>
 
                             <div class="col mt-4">
-                                <label class="mb-0">Department</label>
+                                <label class="mb-0 ms-2">Department</label>
                                 <select class="input rounded h-25px" id="filter-department">
-                                    <option value="">All</option>
+                                    <option value="" selected disabled>Select</option>
                                     @foreach ($departments as $item)
                                         <option value="{{ $item->name }}">{{ $item->name }}</option>
                                     @endforeach
@@ -198,9 +202,9 @@
                             </div>
 
                             <div class="col mt-4">
-                                <label class="mb-0">Asset Location</label>
+                                <label class="mb-0 ms-2">Asset Location</label>
                                 <select class="input rounded h-25px" id="filter-asset-location">
-                                    <option value="">All</option>
+                                    <option value="" selected disabled>Select</option>
                                     @foreach ($handling as $item)
                                         <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
                                     @endforeach
@@ -208,9 +212,9 @@
                             </div>
 
                             <div class="col mt-4">
-                                <label class="mb-0">Asset Status</label>
+                                <label class="mb-0 ms-2">Asset Status</label>
                                 <select class="input rounded h-25px" id="filter-asset-status">
-                                    <option value="">All</option>
+                                    <option value="" selected disabled>Select</option>
                                     <option>Assigned to staff</option>
                                     <option>In Hand</option>
                                     <option>Assigned to Department</option>
@@ -249,7 +253,7 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col mt-1">
-                        <div class="d-flex justify-content-end exportBtns">
+                        <div class="d-flex justify-content-end exportBtns pe-3">
                             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                                 data-kt-menu-placement="bottom-end">
                                 <i class="ki-duotone ki-exit-up fs-2">
@@ -306,7 +310,6 @@
                                 <th class="text-center align-middle text-nowrap px-5">Assignment Date</th>
                                 <th class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
                                 <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
-                                {{-- <th class="text-center align-middle text-nowrap px-5">Action</th> --}}
                             </tr>
                         </thead>
                         <tbody>
@@ -400,10 +403,31 @@
                     }
                 });
 
-                
 
-                
-                
+                // Select2 Initialize Here
+
+                $('#filter-asset-type').select2({
+                    dropdownAutoWidth: true,
+
+                });
+                $('#filter-department').select2({
+                    dropdownAutoWidth: true,
+
+                });
+                $('#filter-asset-location').select2({
+                    dropdownAutoWidth: true,
+
+                });
+                $('#filter-asset-status').select2({
+                    dropdownAutoWidth: true,
+
+                });
+
+
+
+
+
+
 
 
             });
