@@ -68,7 +68,7 @@ class EquipmentsController extends Controller
 
     public function EquipmentTypeShow()
     {
-        $equipmentTypes = EquipmentType::get();
+        $equipmentTypes = EquipmentType::latest()->get();
 
 
 
@@ -811,7 +811,7 @@ class EquipmentsController extends Controller
     public function getAssignments(Request $request)
     {
         $equipments = Equipment::with(['authorisedBy', 'orderBy', 'receiveBy', 'EquipmentsAssign.department', 'EquipmentsAssign.position', 'EquipmentsAssign.employee', 'equipmentType'])
-            ->get()
+            ->latest()->get()
 
             ->map(function ($equipment) {
 

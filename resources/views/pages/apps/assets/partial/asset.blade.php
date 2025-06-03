@@ -1950,10 +1950,10 @@
             if (savedData) {
                 try {
                     let assetData = JSON.parse(savedData);
-                    console.log(assetData);
+                    console.log(assetData.asset);
                     $('#addAssetEditModalTitle').text('Add New Asset');
                     $('#AddassetTypeDropdown').val(assetData.asset_type);
-                    $('#addasset #asset_id').val(assetData.asset);
+                    $('#addasset input[name="asset"]').val(assetData.asset);
                     $('#asset_name').val(assetData.asset_name);
                     $('#brand').val(assetData.brand);
                     $('#model').val(assetData.model);
@@ -1980,10 +1980,10 @@
                         $('#nextAssetButton').prop('disabled', false);
                     }
 
-                    if (assetData.asset_id) {
-                        $('#asset_id').val(assetData.asset_id);
-                        console.log('Assetid', assetData.asset_id);
-                    }
+                    // if (assetData.asset_id) {
+                    //     $('#asset_id').val(assetData.asset_id);
+                    //     console.log('Assetid', assetData.asset_id);
+                    // }
 
 
                     // Check "allocate now" if applicable
@@ -2022,7 +2022,7 @@
                 $('#position_id').val('').trigger('change');
                 $('#staff_id').val('').trigger('change');
                 $('#AssetAssigEmployeeId').val('').trigger('change');
-                $('#asset_id').val('');
+                // $('#asset_id').val('');
                 $('.text-danger').text('');
                 $("#btnsub").prop("disabled", false);
             });

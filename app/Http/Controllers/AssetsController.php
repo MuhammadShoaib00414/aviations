@@ -110,7 +110,7 @@ class AssetsController extends Controller
 
     public function AssetTypeShow()
     {
-        $assettype = AssetType::get();
+        $assettype = AssetType::latest()->get();
 
         $formattedassettype = $assettype->map(function ($assettype) {
             $CreatedByEmployee = HRMEmployee::where("user_id", $assettype->created_by)->first(["id", "name"]);
@@ -948,7 +948,7 @@ class AssetsController extends Controller
     public function getAssignments(Request $request)
     {
         $assets = Asset::with(['assignment.department', 'assignment.position', 'assignment.employee', 'assignment.empdepdartment', 'assignment.emppostion', 'assetType'])
-            ->get()
+            ->latest()->get()
             ->map(function ($asset) {
                 $assignment = $asset->assignment;
                 $hasAssignment = !empty($asset->assignment);
