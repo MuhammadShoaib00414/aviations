@@ -91,7 +91,7 @@ class AssetsController extends Controller
             ]);
 
             // Add success message to the flasher
-            Flasher::addSuccess('Asset Type successfully created!');
+            Flasher::addSuccess('Asset Type created');
 
             return response()->json([
                 'success' => true,
@@ -154,7 +154,7 @@ class AssetsController extends Controller
             'updated_by' => Auth::user()->id, // Add your logic for updated_by
             'updated_date' => now(),
         ]);
-        Flasher::addSuccess('Asset Type successfully updated');
+        Flasher::addSuccess('Asset Type updated');
 
         return response()->json([
             'success' => true,
@@ -182,7 +182,7 @@ class AssetsController extends Controller
         }
 
         $assettype->delete();
-        Flasher::addSuccess('Asset type deleted successfully');
+        Flasher::addSuccess('Asset type deleted');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -270,18 +270,18 @@ class AssetsController extends Controller
                     'redirect_to_assignment' => true,
                     'data' => $firstModelData ?? null,
                     'asset_id_new' => $asset->id ?? NULL,
-                    'message' => 'Asset created and ready for assignment!',
+                    'message' => 'Asset created and ready for assignment',
                 ]);
             }
 
-            Flasher::addSuccess('Asset added successfully!');
+            Flasher::addSuccess('Asset added');
             // If not allocating, return a success message
             return response()->json([
                 'success' => true,
                 'flasher' => Flasher::render(),
                 'asset' => $asset, // Optional: Include the updated asset details
 
-                // 'message' => 'Asset created successfully!',
+                // 'message' => 'Asset created',
             ], 201);
         } catch (\Illuminate\Validation\ValidationException $e) {
             Flasher::addError('Validation error occurred.');
@@ -360,11 +360,11 @@ class AssetsController extends Controller
                 'assigning_date' => $assetassign->assigning_date ?? null,
                 'review_date' => $assetassign->review_date ?? null,
                 'usage_purpose' => $assetassign->usage_purpose ?? null,
-                'message' => 'Asset updated successfully!',
+                'message' => 'Asset updated',
             ]);
         }
 
-        Flasher::addSuccess('Asset Updated successfully!');
+        Flasher::addSuccess('Asset Updated');
 
         return response()->json([
             'success' => true,
@@ -385,7 +385,7 @@ class AssetsController extends Controller
             'assigning_date' => $assetassign->assigning_date ?? null,
             'review_date' => $assetassign->review_date ?? null,
             'usage_purpose' => $assetassign->usage_purpose ?? null,
-            'message' => 'Asset Get successfully!',
+            'message' => 'Asset Get',
         ]);
     }
 
@@ -596,7 +596,7 @@ class AssetsController extends Controller
                 // Update asset status
                 Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to staff']);
             }
-            Flasher::addSuccess('Asset assigned successfully!');
+            Flasher::addSuccess('Asset assigned');
 
             return response()->json([
                 'flasher' => Flasher::render(),
@@ -800,7 +800,7 @@ class AssetsController extends Controller
                 // Update asset status
                 Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to staff']);
             }
-            Flasher::addSuccess('Asset assigned successfully!');
+            Flasher::addSuccess('Asset assigned');
 
             return response()->json([
                 'flasher' => Flasher::render(),
@@ -929,7 +929,7 @@ class AssetsController extends Controller
                 // Update asset status
                 Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to staff']);
             }
-            Flasher::addSuccess('Asset assigned successfully!');
+            Flasher::addSuccess('Asset assigned');
 
             return response()->json([
                 'flasher' => Flasher::render(),
@@ -1043,7 +1043,7 @@ class AssetsController extends Controller
 
         // Save the updated assignment
         $assignment->save();
-        Flasher::addSuccess('Document updated successfully!');
+        Flasher::addSuccess('Document updated');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -1065,20 +1065,20 @@ class AssetsController extends Controller
                 unlink($filePath);
                 $assignment->attachmentD = null; // Remove the file reference in the database
                 $assignment->save();
-                Flasher::addSuccess('Document deleted successfully!');
+                Flasher::addSuccess('Document deleted');
 
                 return response()->json([
                     'flasher' => Flasher::render(),
                 ]);
             } else {
-                Flasher::addSuccess('File not found on server!');
+                Flasher::addSuccess('File not found on server');
 
                 return response()->json([
                     'flasher' => Flasher::render(),
                 ], 404);
             }
         }
-        Flasher::addSuccess('No document found to delete!');
+        Flasher::addSuccess('No document found to delete');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -1105,7 +1105,7 @@ class AssetsController extends Controller
             $assignment->attachmentD = $filename;
             $assignment->save();
         }
-        Flasher::addSuccess('Document uploaded successfully!');
+        Flasher::addSuccess('Document uploaded');
         return response()->json([
             'flasher' => Flasher::render(),
         ]);
@@ -1135,7 +1135,7 @@ class AssetsController extends Controller
 
         // Save the updated assignment
         $assignment->save();
-        Flasher::addSuccess('Document updated successfully!');
+        Flasher::addSuccess('Document updated');
 
         return response()->json([
             'success' => true,
@@ -1162,13 +1162,13 @@ class AssetsController extends Controller
                 $assignment->attachmentE = null; // Remove the file reference in the database
                 $assignment->save();
 
-                Flasher::addSuccess('Document deleted successfully!');
+                Flasher::addSuccess('Document deleted');
 
                 return response()->json([
                     'flasher' => Flasher::render(),
                 ]);
             } else {
-                Flasher::addSuccess('File not found on server!');
+                Flasher::addSuccess('File not found on server');
 
                 return response()->json([
                     'flasher' => Flasher::render(),
@@ -1176,7 +1176,7 @@ class AssetsController extends Controller
             }
         }
 
-        Flasher::addSuccess('No document found to delete!');
+        Flasher::addSuccess('No document found to delete');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -1205,7 +1205,7 @@ class AssetsController extends Controller
             $assignment->attachmentE = $filename;
             $assignment->save();
         }
-        Flasher::addSuccess('Document uploaded successfully!');
+        Flasher::addSuccess('Document uploaded');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -1313,7 +1313,7 @@ class AssetsController extends Controller
             'asset_status' => 'In Hand',
         ]);
 
-        Flasher::addSuccess('Document Unassigned successfully!');
+        Flasher::addSuccess('Document Unassigned');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -1332,7 +1332,7 @@ class AssetsController extends Controller
             $assignment->delete();
         }
 
-        Flasher::addSuccess('Asset deleted successfully!');
+        Flasher::addSuccess('Asset deleted');
 
         return response()->json([
             'flasher' => Flasher::render(),

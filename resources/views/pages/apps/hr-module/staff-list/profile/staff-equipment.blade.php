@@ -118,7 +118,13 @@
                 fixedColumns: {
                     leftColumns: 4
                 },
-
+      initComplete: function() {
+                     const $tableWrapper = $('#staffEquipmentTable').closest(
+                         '.dataTables_wrapper');
+                     const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                         .first(); // Use first to avoid multiple matches
+                     enableHorizontalScrollOnDrag($scrollBody);
+                 },
                 ajax: {
                     url: "{{ url('staff-equipment.data') }}",
                     type: "GET",
