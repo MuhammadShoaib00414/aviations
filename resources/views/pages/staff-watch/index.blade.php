@@ -806,7 +806,7 @@ function resetStaffClipboard() {
                         }
                     },
                     items: {
-                        "view": { name: "View All", icon: "paste" },
+                        "view": { name: "View SLAs", icon: "paste" },
                         "new": { name: "Assign Staff", icon: "add" },
                         "cut": { name: "Cut", icon: "add" },
                         "clear": { name: "Clear", icon: "add" },
