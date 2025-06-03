@@ -504,7 +504,17 @@
             });
 
             $('#employeeSelect').on('change', function() {
-                let userId = $(this).val();
+                const selectedEmployees = $(this).val(); // Gets an array of selected values
+
+                // If more than one employee is selected
+                if (selectedEmployees.length !== 1) {
+                    // Reset the flatpickr instance
+                    highlightDates([], []);
+
+                    return; // Exit early
+                }
+
+                let userId = selectedEmployees[0];
 
                 $.ajax({
                     url: `/user-leaves/${userId}`,
@@ -515,7 +525,23 @@
                     }
                 });
             });
+            $('#employeeSelect').on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.val()?.length || 0;
+                const allSelected = selectedOptions === allOptions.length;
 
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("Unselect All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                }
+            });
             $('#airline').on('change', function() {
                 const airlineId = document.getElementById('airline').value;
                 const airportId = document.getElementById('handling_airport').value;
@@ -542,10 +568,12 @@
                 const staffId = $('#employeeSelect').val();
                 const airlineId = $('#airline').val();
                 const airportId = $('#handling_airport').val();
-                console.log('service:',serviceId ,'airline:',airlineId, 'airportId:',airportId, 'staff:',staffId);
+                console.log('service:', serviceId, 'airline:', airlineId, 'airportId:', airportId, 'staff:',
+                    staffId);
                 if (staffId && serviceId && airlineId && airportId) {
                     fetch(
-                            `/check-sla-assignment?staff_id=${staffId}&service_id=${serviceId}&airline_id=${airlineId}&airport_id=${airportId}`)
+                            `/check-sla-assignment?staff_id=${staffId}&service_id=${serviceId}&airline_id=${airlineId}&airport_id=${airportId}`
+                        )
                         .then(response => response.json())
                         .then(data => {
                             if (!data.assigned) {
@@ -961,7 +989,7 @@
 
                     $.each(response.employees, function(key, employee) {
                         employeeDropdown.append('<option value="' + employee.id + '">' + employee.user
-                            .airport.iata_code + '-' + employee.first_name + ' ' + employee
+                            .airport.iata_code + ' - ' + employee.first_name + ' ' + employee
                             .last_name + '</option>');
                     });
 
