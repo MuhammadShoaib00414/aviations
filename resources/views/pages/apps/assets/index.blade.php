@@ -287,9 +287,9 @@
                         <thead>
                             <tr>
                                 <th class="text-center align-middle text-nowrap px-5">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
                                 <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
                                 <th class="text-center align-middle text-nowrap px-5">Asset Type</th>
-                                <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
                                 <th class="text-center align-middle text-nowrap px-5">Brand</th>
                                 <th class="text-center align-middle text-nowrap px-5">Model</th>
                                 <th class="text-center align-middle text-nowrap px-5">Serial_Number</th>
@@ -300,8 +300,8 @@
                                 <th class="text-center align-middle text-nowrap px-5">Condition </th>
                                 <th class="text-center align-middle text-nowrap px-5">Current Location </th>
                                 <th class="text-center align-middle text-nowrap px-5">Authorised By </th>
-                                <th class="text-center align-middle text-nowrap px-5">Order By </th>
-                                <th class="text-center align-middle text-nowrap px-5">Recieve By</th>
+                                <th class="text-center align-middle text-nowrap px-5">Ordered By </th>
+                                <th class="text-center align-middle text-nowrap px-5">Received By</th>
                                 <th class="text-center align-middle text-nowrap px-5">Position</th>
                                 <th class="text-center align-middle text-nowrap px-5">Accountability</th>
                                 <th class="text-center align-middle text-nowrap px-5">Asset Status</th>
@@ -400,6 +400,18 @@
                             $('#EquipnmentTable').DataTable().destroy();
                         }
                         getEquipmentDetails();
+                    }
+                });
+
+                let isAssetInventoryReport = false;
+
+                $('a[href="#InventoryReport"]').on('shown.bs.tab', function() {
+                    if (!isAssetInventoryReport) {
+                        isAssetInventoryReport = true;
+                        if ($.fn.DataTable.isDataTable('#InventoryTable')) {
+                            $('#InventoryTable').DataTable().destroy();
+                        }
+                        AssetInventoryReport();
                     }
                 });
 

@@ -850,13 +850,20 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/get-total-roster-hours', [StaffController::class, 'getTotalRosterHours']);
 
             Route::get('user-profile/assets/data', [AssetsController::class, 'getUserProfileAssets'])->name('asset-profile-data');
+            Route::get('accountable-assets-data', [AssetsController::class, 'accountableAsset'])->name('asset-profile-data');
             Route::get('staff-equipment.data', [EquipmentsController::class, 'getStaffEquipment'])->name('staff-equipment.data');
             Route::post('/save-equipment-mark-hours', [EquipmentsController::class, 'storeEquipmentMarkHours']);
             Route::get('accountable-equipment.data', [EquipmentsController::class, 'getAccountableEquipment']);
+            Route::post('store-equipment-maintenance', [EquipmentsController::class, 'equipmentMarkMaintenance']);
+            Route::get('equipment-history/{id}', [EquipmentsController::class, 'getEquipmentHistory']);
+            Route::delete('delete-equipment-history/{id}', [EquipmentsController::class, 'deleteEquipmentHistory']);
+            Route::post('/equipment-history/update/{id}', [EquipmentsController::class, 'updateEquipmentHistory']);
+
+
 
             //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
-            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
+//            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
             //            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
 
@@ -1477,7 +1484,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
-            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
+//            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
             Route::view('/License-Approval-Log', 'pages.apps.license-approval.log')->name('license-approval-log');
 

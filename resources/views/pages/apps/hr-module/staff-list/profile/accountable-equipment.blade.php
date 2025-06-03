@@ -13,6 +13,7 @@
                 </th>
                 <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
                 <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
+                <th class="text-center align-middle text-nowrap px-5">Authorize Staff</th>
                 <th class="text-center align-middle text-nowrap px-5">Attachment</th>
                 <th class="text-center align-middle text-nowrap px-5">Last Maintenance Date
                 </th>
@@ -94,7 +95,31 @@
     </div>
 </div>
 
+<div class="modal fade" id="AccountEquipmentviewDocument" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    <span id="AccountEquipViewerTitle"></span>
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body py-2">
+                <div class="row">
+                    <div class="col-sm-12 d-flex my-5" id="AccountEquipViewerModalBody">
 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <script>
     $(document).ready(function() {
         var accountableEquipmentTable;
@@ -125,13 +150,7 @@
                 fixedColumns: {
                     leftColumns: 4
                 },
-                initComplete: function() {
-                    const $tableWrapper = $('#accountableEquipmentTable').closest(
-                        '.dataTables_wrapper');
-                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                        .first(); // Use first to avoid multiple matches
-                    enableHorizontalScrollOnDrag($scrollBody);
-                },
+
                 ajax: {
                     url: "{{ url('accountable-equipment.data') }}",
                     type: "GET",
@@ -174,6 +193,10 @@
                     {
                         data: 'assigned_by',
                         name: 'assigned_by'
+                    },
+                    {
+                        data: 'authorize_staff',
+                        name: 'authorize_staff'
                     },
                     {
                         data: 'attachment',
@@ -229,7 +252,7 @@
                 url: '/store-equipment-maintenance',
                 type: "POST",
                 data: formData + '&equipment_id=' +
-                selectedEquipmentId, // Append ID to formData
+                    selectedEquipmentId, // Append ID to formData
                 success: function(response) {
                     if (response.success) {
                         $('#markMaintainance').modal('hide');
@@ -247,6 +270,120 @@
         });
 
 
+        // Equipment View Modal Work Here
+        $(document).on('click', '.AccountEquipviewDocumentBtn', function() {
+            let FileName = $(this).data("url");
+            let Name = $(this).data("name");
+            $("#AccountEquipmentviewDocument #AccountEquipViewerTitle").text(Name);
+            let ext = FileName.split('.').pop().toLowerCase();
+            let html = "";
+            let fileUrl = FileName ? `{{ asset('attachments/${FileName}') }}` : null;
 
+            if (ext == "pdf") {
+                html = `<object class="pdfViewer" data="" type="application/pdf"
+                                         style="width: 100%; height: 550px;">
+                                      </object>`;
+                $("#AccountEquipmentviewDocument #AccountEquipViewerModalBody").html(html);
+                $('.pdfViewer').attr('data', fileUrl);
+
+            } else if (ext == "jpg" || ext == "jpeg" || ext == "png" || ext == "gif" || ext == "webp") {
+                html =
+                    `<img src="${fileUrl}" alt="Attachment File" style="width: 100%; height: 550px;">`;
+                $("#AccountEquipmentviewDocument #AccountEquipViewerModalBody").html(html);
+
+            } else if (ext == "txt") {
+                html =
+                    `<div class="txt-preview-container" style="width: 100%; height: 550px; overflow: auto; white-space: pre-wrap; padding: 10px; background: #f8f9fa; border: 1px solid #ddd;"></div>`;
+                $("#AccountEquipmentviewDocument #AccountEquipViewerModalBody").html(html);
+
+                $.ajax({
+                    url: fileUrl,
+                    dataType: "text",
+                    success: function(data) {
+                        $(".txt-preview-container").text(data);
+                    },
+                    error: function() {
+                        $(".txt-preview-container").text(
+                            "Error: File could not be loaded.");
+                    }
+                });
+
+            } else if (ext == "doc" || ext == "docx" || ext == "xls" || ext == "xlsx" || ext == "ppt" ||
+                ext == "pptx") {
+                html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}"
+                                        style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
+                $("#AccountEquipmentviewDocument #AccountEquipViewerModalBody").html(html);
+
+            } else if (ext == "csv") {
+                html = `<div class="csv-preview-container" style="max-height: 550px; overflow: auto;">
+                                      <table class="table table-striped table-hover table-bordered" id="csvTable">
+                                          <thead class="thead-dark"></thead>
+                                          <tbody></tbody>
+                                      </table>
+                                      <div class="csv-info mt-2 text-muted small"></div>
+                                    </div>`;
+                $("#AccountEquipmentviewDocument #AccountEquipViewerModalBody").html(html);
+
+                $.ajax({
+                    url: fileUrl,
+                    dataType: "text",
+                    success: function(data) {
+                        let lines = data.split('\n').filter(line => line.trim() !== '');
+                        let tableHead = '';
+                        let tableBody = '';
+                        let rowCount = 0;
+                        let colCount = 0;
+
+                        if (lines.length > 0) {
+                            // Process headers
+                            let headers = lines[0].split(',');
+                            colCount = headers.length;
+                            tableHead += '<tr>';
+                            headers.forEach(header => {
+                                tableHead +=
+                                    `<th style="position: sticky; top: 0; background: #7DD7FF; color: white; min-width: 120px;">${header.trim()}</th>`;
+                            });
+                            tableHead += '</tr>';
+
+                            // Process rows
+                            for (let i = 1; i < lines.length; i++) {
+                                let cells = lines[i].split(',');
+                                if (cells.length === colCount) { // Only add complete rows
+                                    rowCount++;
+                                    tableBody += '<tr>';
+                                    cells.forEach(cell => {
+                                        tableBody +=
+                                            `<td style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px;" title="${cell.trim()}">${cell.trim()}</td>`;
+                                    });
+                                    tableBody += '</tr>';
+                                }
+                            }
+                        }
+
+                        $("#csvTable thead").html(tableHead);
+                        $("#csvTable tbody").html(tableBody);
+                        $(".csv-info").html(
+                            `Showing ${rowCount} rows × ${colCount} columns`);
+
+                        // Apply additional styling after table is loaded
+                        $("#csvTable").css('width', '100%');
+                        $("#csvTable td, #csvTable th").css('padding', '8px 12px');
+                        $("#csvTable").addClass('table-sm'); // For more compact view
+                    },
+                    error: function() {
+                        $("#csvTable").html(
+                            '<tr><td colspan="10" class="text-center text-danger">Error loading CSV file</td></tr>'
+                        );
+                    }
+                });
+            } else {
+                html = `<div class="alert alert-warning" style="width: 100%; height: 550px; display: flex; align-items: center; justify-content: center;">
+                                          <h4>Preview not available for .${ext} files</h4>
+                                        </div>`;
+                $("#AccountEquipmentviewDocument #AccountEquipViewerModalBody").html(html);
+            }
+
+            $("#AccountEquipmentviewDocument").modal("show");
+        });
     });
 </script>
