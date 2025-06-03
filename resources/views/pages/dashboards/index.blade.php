@@ -19,6 +19,12 @@
             margin-top: -35px
         }
 
+        .news-ticker-item {
+            position: absolute;
+            opacity: 0;
+            transform: translateY(-100%);
+        }
+
         .news-ticker-item span {
             display: inline-block;
             padding: 16px;
@@ -59,10 +65,12 @@
         .news-ticker-item.animate-out {
             animation: slideOutToBottom 1s forwards;
         }
-.news-ticker-item .unskew {
-    /* display: inline-block; */
-    transform: skewX(20deg);
-}
+
+        .news-ticker-item .unskew {
+            /* display: inline-block; */
+            transform: skewX(20deg);
+        }
+
         @keyframes slideInFromTop {
             0% {
                 opacity: 0;
@@ -103,7 +111,7 @@
             <div class="col-11">
                 <div class="news-ticker-container mb-2 cursor-pointer ps-3" id="newsTicker">
                     @foreach ($CriticalAnnouncements as $announcement)
-                        <div class="news-ticker-item" style="width: 98%">
+                        <div class="news-ticker-item" style="width: 96%">
 
                             <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
                                 class="w-100 text-light" target="_blank">
