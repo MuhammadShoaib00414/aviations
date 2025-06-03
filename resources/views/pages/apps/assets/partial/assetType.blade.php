@@ -84,7 +84,7 @@
                         <!-- Add or Edit -->
                         <input type="hidden" id="assetTypeId" name="id" value="">
                         <!-- ID for editing -->
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex my-4">
                             <label class="w-250px">Asset Type</label>
                             <div class="input-group">
                                 <input required="" name="name" type="text" autocomplete="off"

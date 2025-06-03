@@ -84,7 +84,7 @@
                     <input type="hidden" id="ActionMethod" name="ActionMethod" value="add">
                     <input type="hidden" id="equipmentTypeId" name="equipmentTypeId" value="">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex my-4">
                             <label class="w-250px">Equipment Type</label>
                             <div class="input-group">
                                 <input required="" name="name" type="text" autocomplete="off"
