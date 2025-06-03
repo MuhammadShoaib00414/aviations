@@ -633,6 +633,7 @@ function resetStaffClipboard() {
                     callback: function(key, opt, e) {
 
                         let dataEleme = opt.$trigger                       
+
                         let alredyCopied = $(dataEleme).hasClass("copied");
 
                         if (key === "cut") {
@@ -820,6 +821,7 @@ function resetStaffClipboard() {
                     selector: '.context-menu-two',
                     callback: function(key, opt, e) {
 
+<<<<<<< HEAD
                          console.log("clicked key", key);
 
                         let dataElem = opt.$trigger
@@ -882,6 +884,14 @@ function resetStaffClipboard() {
                         }
 
 
+=======
+                        console.log("opt", opt);
+
+                        if (key === "paste") {
+                            
+                        }
+
+>>>>>>> d2a73f0b3281ff89b8f820fccba729dfcd3e75bd
                         if (key === "new") {
                             let idString = $(this).attr('id'); // Get the id of the clicked element
                             let parts = idString.split('-');
@@ -943,7 +953,11 @@ function resetStaffClipboard() {
                     },
                     items: {
                         "new": { name: "Assign flight", icon: "add" },
+<<<<<<< HEAD
                         "paste": { name: "Paste", icon: "add" },
+=======
+                        "paste": { name: "Paste", icon: "add" }
+>>>>>>> d2a73f0b3281ff89b8f820fccba729dfcd3e75bd
                     }
                 });
 
