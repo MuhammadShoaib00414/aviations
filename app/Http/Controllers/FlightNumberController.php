@@ -490,7 +490,7 @@ class FlightNumberController extends Controller
             // $flightNumbers = FlightNumber::whereIn('id', $ids)->get();
 
             $reply = 1;
-            Flasher::addSuccess('Flight Type Successfully Updated');
+            Flasher::addSuccess('Flight Type Updated');
         } catch (\Exception $e) {
             DB::rollback();
             Flasher::addError('Flight number not found!');

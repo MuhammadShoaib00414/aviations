@@ -77,7 +77,7 @@ class EmailNotificationGroupController extends Controller
     
             $emailNotificationGroup->save();
     
-            Flasher::addSuccess('Email Notification Group created successfully!');
+            Flasher::addSuccess('Email Notification Group created');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -126,7 +126,7 @@ class EmailNotificationGroupController extends Controller
                 'email_subject' => $request->input('email_subject'), // Add email_subject field
             ]);
     
-            Flasher::addSuccess('Email Notification Group updated successfully!');
+            Flasher::addSuccess('Email Notification Group updated!';
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -151,7 +151,7 @@ class EmailNotificationGroupController extends Controller
         $group = EmailNotificationGroup::findOrFail($id);
         $group->delete();
 
-        Flasher::addSuccess('Email notification group deleted successfully!');
+        Flasher::addSuccess('Email notification group deleted!';
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,

@@ -140,7 +140,7 @@ class PositionController extends Controller
         $position->role_id = $request->has('role_id');
         $position->save();
 
-        return redirect()->back()->with('success', 'Position added successfully.');
+        return redirect()->back()->with('success', 'Position added');
     }
     /**
      * Display the specified resource.
@@ -172,7 +172,7 @@ class PositionController extends Controller
 
         $position->update($data);
 
-        return redirect()->back()->with('success', 'Position updated successfully');
+        return redirect()->back()->with('success', 'Position updated');
     }
 
     public function destroy(Position $position,$id)
@@ -182,7 +182,7 @@ class PositionController extends Controller
         $department->delete();
 
 
-        return redirect()->back()->with('success', 'Position deleted successfully');
+        return redirect()->back()->with('success', 'Position deleted');
     }
     public function updateReportTo(Request $request, $id)
     {
@@ -211,7 +211,7 @@ class PositionController extends Controller
         // Save the updated position
         $position->save();
 
-        return redirect()->back()->with('success', 'Report to updated successfully')->with('reload', true);
+        return redirect()->back()->with('success', 'Report to updated')->with('reload', true);
     }
 
 

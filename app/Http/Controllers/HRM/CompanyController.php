@@ -45,7 +45,7 @@ class CompanyController extends Controller
         }
 
         Company::create($request->all());
-        return redirect()->route('hr.companies.index')->with('success', __('Company  successfully created.'));
+        return redirect()->route('hr.companies.index')->with('success', __('Company created.'));
     }
 
     /**
@@ -82,9 +82,9 @@ class CompanyController extends Controller
             return redirect()->back()->with('error', $messages->first());
         }
         $company->update($request->all());
-        return response()->json(['message' => 'Company successfully updated.']);
+        return response()->json(['message' => 'Company  updated.']);
 
-        // return redirect()->route('companies.index')->with('success', __('Company successfully updated.'));
+        // return redirect()->route('companies.index')->with('success', __('Company  updated.'));
     }
 
     /**
@@ -96,8 +96,8 @@ class CompanyController extends Controller
 
 
         $company->delete();
-        return response()->json(['success' => __('Company successfully deleted.')]);
+        return response()->json(['success' => __('Company  deleted.')]);
 
-        // return redirect()->route('companies.index')->with('success', __('Company successfully deleted.'));
+        // return redirect()->route('companies.index')->with('success', __('Company  deleted.'));
     }
 }

@@ -136,7 +136,7 @@ class AuthenticatedSessionController extends Controller
                 'created_at' => now()
             ]);
     
-            \Log::info('Logout logged successfully for user: ' . $user->id);
+            \Log::info('Logout logged for user: ' . $user->id);
         } catch (\Exception $e) {
             \Log::error('Error logging logout: ' . $e->getMessage());
         }

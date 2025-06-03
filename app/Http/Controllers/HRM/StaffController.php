@@ -3141,7 +3141,7 @@ class StaffController extends Controller
         $readAndSign->viewed_at = now();  // Set the current time as the "viewed_at" date
         $readAndSign->save();
 
-        return response()->json(['success' => true, 'message' => 'Date updated successfully']);
+        return response()->json(['success' => true, 'message' => 'Date updated']);
     }
 
     public function profiles($id)

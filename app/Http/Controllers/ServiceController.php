@@ -430,8 +430,8 @@ class ServiceController extends Controller
                 }
 
                 Service::where('id', $id)->update($data);
-                Flasher::addSuccess('Service successfully updated!');
-                //                $message = 'Service successfully updated';
+                Flasher::addSuccess('Service updated');
+                //                $message = 'Service updated';
             } else {
                 Service::create($data);
 
@@ -474,8 +474,8 @@ class ServiceController extends Controller
                 );
 
 
-                Flasher::addSuccess('Service successfully created!');
-                //                $message = 'Service successfully created';
+                Flasher::addSuccess('Service created');
+                //                $message = 'Service created';
             }
             DB::commit();
             return response()->json([
@@ -529,11 +529,11 @@ class ServiceController extends Controller
 
 
         if (!$service) {
-            return redirect()->back()->with('error', 'Service not found!');
+            return redirect()->back()->with('error', 'Service not found');
         }
 
         $service->delete();
 
-        return redirect()->back()->with('success', 'Service successfully deleted.');
+        return redirect()->back()->with('success', 'Service deleted.');
     }
 }

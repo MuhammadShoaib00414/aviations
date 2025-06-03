@@ -55,7 +55,7 @@ class LocationController extends Controller
             $branch->created_by = \Auth::user()->id;
             $branch->save();
 
-            return redirect()->route('hr.location.index')->with('success', __('Branch  successfully created.'));
+            return redirect()->route('hr.location.index')->with('success', __('Branch created.'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -99,7 +99,7 @@ class LocationController extends Controller
                 $branch->created_by = \Auth::user()->id;
                 $branch->save();
 
-                return response()->json(['message' => 'Branch successfully updated.']);
+                return response()->json(['message' => 'Branch updated.']);
             } else {
                 return response()->json(['error' => 'Permission denied.'], 403);
             }
@@ -137,7 +137,7 @@ class LocationController extends Controller
             //         return redirect()->route('hr.location.index')->with('error', __('This branch has employees. Please remove the employee from this branch.'));
             //     }
 
-            //     return redirect()->route('hr.location.index')->with('success', __('Branch successfully deleted.'));
+            //     return redirect()->route('hr.location.index')->with('success', __('Branch deleted.'));
             // } else {
             //     return redirect()->back()->with('error', __('Permission denied.'));
             // }
@@ -145,9 +145,9 @@ class LocationController extends Controller
 
             $location->delete();
 
-            return response()->json(['success' => __('Branch successfully deleted.')]);
+            return response()->json(['success' => __('Branch deleted.')]);
 
-            // return redirect()->route('hr.location.index')->with('success', __('Branch successfully deleted.'));
+            // return redirect()->route('hr.location.index')->with('success', __('Branch deleted.'));
 
 
         } else {

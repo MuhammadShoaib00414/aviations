@@ -57,12 +57,12 @@ class ClientconfigrationController extends Controller
         }
 
         // Set a flash message for the next request
-        session()->flash('success', 'Image saved successfully!');
+        session()->flash('success', 'Image saved');
 
         // Return a JSON response
         return response()->json([
             'success' => true,
-            'message' => 'Image saved successfully!',
+            'message' => 'Image saved',
             'imagePath' => asset($publicPath), // Full public URL
         ]);
     }
@@ -100,7 +100,7 @@ class ClientconfigrationController extends Controller
         ]);
     }
 
-    Flasher::addSuccess("Client configuration updated successfully.");
+    Flasher::addSuccess("Client configuration updated");
 
     return response()->json([
         'status' => true,
@@ -142,7 +142,7 @@ class ClientconfigrationController extends Controller
     //     $config->company_name = $request->company_name;
     //     $config->save();
 
-    //     Flasher::addSuccess("Company Name Update Successfully");
+    //     Flasher::addSuccess("Company Name Update);
 
     //     return response()->json([
     //         'status' => true,
@@ -175,7 +175,7 @@ class ClientconfigrationController extends Controller
     //             'file_path' => $filePath,
     //         ]);
 
-    //         Flasher::addSuccess("Company sound Added Successfully");
+    //         Flasher::addSuccess("Company sound Added);
 
     //         return response()->json([
     //             'status' => true,

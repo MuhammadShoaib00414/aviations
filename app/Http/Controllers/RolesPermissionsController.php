@@ -283,7 +283,7 @@ class RolesPermissionsController extends Controller
         
         $role->syncPermissions($request->input('permissions'));
         if ($role) {
-            return redirect()->back()->with('success', 'Role permission assigned successfully');
+            return redirect()->back()->with('success', 'Role permission assigned');
         } else {
             return redirect()->back()->with('success', 'Role not assigned something went wrong');
         }
@@ -435,7 +435,7 @@ class RolesPermissionsController extends Controller
 
         return redirect()->back()->with(
             'success',
-            $syncStatus ? 'Role permission updated successfully' : 'Role not updated! Something went wrong'
+            $syncStatus ? 'Role permission updated' : 'Role not updated! Something went wrong'
         );
     }
 
@@ -452,7 +452,7 @@ class RolesPermissionsController extends Controller
             $role->delete();
         }
 
-        return redirect()->back()->with('success', 'Role permission deleted successfully');
+        return redirect()->back()->with('success', 'Role permission deleted');
     }
 
     // private function permissionsByModule(){
@@ -642,7 +642,7 @@ class RolesPermissionsController extends Controller
                 $role = Role::create(['name' => $request->input('name')]);
                 $role->syncPermissions($request->input('permissions'));
                 if ($role) {
-                    return redirect()->back()->with('success', 'Role permission assigned successfully');
+                    return redirect()->back()->with('success', 'Role permission assigned');
                 } else {
                     return redirect()->back()->with('success', 'Role not assigned something went wrong');
                 }
@@ -663,7 +663,7 @@ class RolesPermissionsController extends Controller
     
             return response()->json([
                 'success' => true,
-                'message' => 'Name updated successfully'
+                'message' => 'Name updated'
             ]);
         } catch (\Exception $e) {
             return response()->json([
