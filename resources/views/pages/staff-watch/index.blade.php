@@ -632,11 +632,24 @@ function resetStaffClipboard() {
                     selector: '.context-menu-one',
                     callback: function(key, opt, e) {
 
-                        let dataEleme = opt.$trigger
-                        let dataId = opt.$trigger.attr('data-service_id');
+                        let dataEleme = opt.$trigger                       
                         let alredyCopied = $(dataEleme).hasClass("copied");
 
                         if (key === "cut") {
+                            let dataId = {
+                                airport_id: $('#airport').val(),
+                                date: $(".dateFilter").val(),
+                                employee_id: opt.$trigger.attr('data-employee_id'),
+                                service_id: opt.$trigger.attr('data-service_id'),
+                                sla_id: opt.$trigger.attr('data-sla_id'),
+                                airline_id: opt.$trigger.attr('data-airline_id'),
+                                department_id: opt.$trigger.attr('data-department_id'),
+                                departuretime: opt.$trigger.attr('data-departuretime'),
+                                arrivaltime: opt.$trigger.attr('data-arrivaltime'),
+                                flight_id: opt.$trigger.attr('data-flight_id'),
+                                type: opt.$trigger.attr('data-type'),
+                            };
+                            
                             isStaffEmployeeBox = true;
                             selectedStaffIds.push(dataId);
                             $(".color-green").removeClass("copied");
