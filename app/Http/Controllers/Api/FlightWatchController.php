@@ -1899,8 +1899,10 @@ private function calculateFlightInfo($schedule)
             $startDate              =   Carbon::parse($flight->flight_datetime)->startOfDay();
             $endDate                =   Carbon::parse($flight->flight_datetime)->endOfDay();
 
-            $h_airports             = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-
+            // $h_airports             = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+            $h_airports = Cache::remember('h_airports', 3600, function() {
+                return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+            });
             if (in_array($departure_airport_id, $h_airports)) {
                 $outbound_flights    =   Flight::with('flightNumber')
                     ->where('id', $flight->id)
@@ -1909,17 +1911,19 @@ private function calculateFlightInfo($schedule)
                         $query->where('scheduled_arrival_time', '>=', $startDate)
                             ->where('scheduled_departure_time', '<=', $endDate);
                     })
+                    ->where("status","<>","Removed")
                     ->whereNotNull('airline_id')
                     ->orderBy('scheduled_departure_time')
                     ->get();
                 $outbound_pairing_flight = $flight->id;
 
-                $paired_flight = FlightSequences::select('id', 'flight_id', 'paired_id')
+                $paired_flight = FlightSequences::with('flight:id,status')->select('id', 'flight_id', 'paired_id')
                     ->where('flight_id', $flight->id)
                     ->where(function ($query) use ($startDate, $endDate) {
                         $query->where('scheduled_arrival_time', '>=', $startDate)
                             ->where('scheduled_departure_time', '<=', $endDate);
                     })
+                    ->whereHas('flight', fn($query) => $query->where('status','<>','Removed'))
                     ->first();
                 if (!empty($paired_flight)) {
                     $inbound_pairing_flight    =   $paired_flight->paired_id;
@@ -1927,7 +1931,6 @@ private function calculateFlightInfo($schedule)
 
                 $endDateTime = Carbon::create($flight->scheduled_departure_time);
                 $startDateTime = $endDateTime->copy()->subHours(24);
-                // return $startDateTime.'=='.$endDateTime;
                 $inbound_flights   =   Flight::with('flightNumber')
                     ->where('arrival_airport_id', $departure_airport_id)
                     ->where('airline_id', $airline_id)
@@ -1935,6 +1938,7 @@ private function calculateFlightInfo($schedule)
                         $query->where('scheduled_arrival_time', '>=', $startDateTime)
                             ->where('scheduled_departure_time', '<=', $endDateTime);
                     })
+                    ->where("status","<>","Removed")
                     ->whereNotNull('airline_id')
                     ->orderBy('scheduled_departure_time')
                     ->get();
@@ -1947,18 +1951,20 @@ private function calculateFlightInfo($schedule)
                         $query->where('scheduled_arrival_time', '>=', $startDate)
                             ->where('scheduled_departure_time', '<=', $endDate);
                     })
+                    ->where("status","<>","Removed")
                     ->whereNotNull('airline_id')
                     ->orderBy('scheduled_departure_time')
                     ->get();
 
                 $inbound_pairing_flight = $flight->id;
 
-                $paired_flight = FlightSequences::select('id', 'flight_id', 'paired_id')
+                $paired_flight = FlightSequences::with('flight:id,status')->select('id', 'flight_id', 'paired_id')
                     ->where('paired_id', $flight->id)
                     ->where(function ($query) use ($startDate, $endDate) {
                         $query->where('scheduled_arrival_time', '>=', $startDate)
                             ->where('scheduled_departure_time', '<=', $endDate);
                     })
+                    ->whereHas('flight', fn($query) => $query->where('status','<>','Removed'))
                     ->first();
                 if (!empty($paired_flight)) {
                     $outbound_pairing_flight    =   $paired_flight->flight_id;
@@ -1977,6 +1983,7 @@ private function calculateFlightInfo($schedule)
                         $query->where('scheduled_arrival_time', '>=', $startDateTime)
                             ->where('scheduled_departure_time', '<=', $endDateTime);
                     })
+                    ->where("status","<>","Removed")
                     ->whereNotNull('airline_id')
                     ->orderBy('scheduled_departure_time')
                     ->get();
