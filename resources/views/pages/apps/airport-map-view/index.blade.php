@@ -16,20 +16,29 @@
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <style>
+            
             .last_updated_date_class {
                 display: inline-block;
-                padding: 0px 0px;
+                padding: 4px 2px 2px 2px;
                 border-radius: 0px;
-                background: linear-gradient(#003f00, #007107);
-                border-color: #000;
+                /* background: linear-gradient(#003f00, #007107); */
+                /* border-color: #000; */
                 border-width: 2px;
                 color: white;
                 font-weight: bold;
                 font-family: Arial, sans-serif;
-                border: 1px solid black;
+                /* border: 1px solid black; */
                 text-align: center;
-                min-width: 160px;
-                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+                min-width: 100px;
+                /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); */
+                background: gray;
+                border-radius: 3px;
+                position: absolute;
+                right: -45px;
+            }
+
+            .last_updated_date_class span.fixd_style {
+                color: white !important;
             }
 
             #map {
@@ -363,8 +372,8 @@
             }
 
             /*.tab-pane {
-                                                                        animation: slideIn 0.5s ease-in-out;
-                                                                    }*/
+                                                                                animation: slideIn 0.5s ease-in-out;
+                                                                            }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -503,7 +512,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                                                                        min-width: 315px;*/
+                                                                                min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -601,14 +610,14 @@
             }
 
             /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                                                                        content: "";
-                                                                        position: absolute;
-                                                                        width: 6px;
-                                                                        min-height: 46px;
-                                                                        background-color: #0040ff;
-                                                                        top: 0px;
-                                                                        left: 0px;
-                                                                    }*/
+                                                                                content: "";
+                                                                                position: absolute;
+                                                                                width: 6px;
+                                                                                min-height: 46px;
+                                                                                background-color: #0040ff;
+                                                                                top: 0px;
+                                                                                left: 0px;
+                                                                            }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -847,10 +856,10 @@
             .leftPanelItemActive {
                 background: pink;
                 /* background: #4b0004;
-                            background: linear-gradient(#750000, #4b0004);
-                            border-color: #000;
-                            border-width: 2px;
-                            /* border-radius: 5px; */
+                                    background: linear-gradient(#750000, #4b0004);
+                                    border-color: #000;
+                                    border-width: 2px;
+                                    /* border-radius: 5px; */
                 /* box-shadow: 1px 2px 1px rgba(0, 0, 0, .5);  */
 
             }
@@ -911,7 +920,7 @@
             }
 
             .tabLowerTrc2 {
-                padding: 40px !important !important;
+                padding: 40px !important;
                 display: inline-table !important;
             }
 
@@ -1217,8 +1226,8 @@
 
             /* Additional styling */
             /*.scroll-y {
-                                                                        overflow-y: auto;
-                                                                    }*/
+                                                                                overflow-y: auto;
+                                                                            }*/
 
             /* Make card-header sticky */
             .sticky {
@@ -1267,9 +1276,9 @@
             }
 
             /*.cfgHeading, .bkdHeading, .actHeading {
-                                                                        font-weight:700!important;
-                                                                        color: rgb(12, 175, 85)!important;
-                                                                    }*/
+                                                                                font-weight:700!important;
+                                                                                color: rgb(12, 175, 85)!important;
+                                                                            }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1637,7 +1646,7 @@
     </div>
     @push('scripts')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-        <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
+        <!-- <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script> -->
         <script
             src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
@@ -2328,7 +2337,7 @@
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
             var markers = {};
 
-            function createMarkerWithLabel(point, icon) {
+            function createMarkerWithLabel(point, icon, index) { // Add index as a parameter
                 console.log('point createMarkerWithLabel', point.tooltip_html_2);
                 // Create a div element for the marker label
                 const labelDiv = document.createElement('div');
@@ -2346,13 +2355,16 @@
                     rotationOrigin: 'center center'
                 });
 
+                // Calculate vertical offset based on index to prevent overlap
+                const offsetY = -10 - (index % 3) * 20; // Adjust these values as needed for spacing
+
                 // Create label using L.divIcon
                 const label = L.marker([point.flight_position.lat, point.flight_position.lon], {
                     icon: L.divIcon({
                         className: 'flight-label',
                         html: point.tooltip_html_2,
                         iconSize: [100, 20],
-                        iconAnchor: [50, -10]
+                        iconAnchor: [50, offsetY] // Use calculated offsetY here
                     })
                 });
 
@@ -2381,7 +2393,7 @@
             }
 
             // Add markers with labels to map
-            flightData.forEach(function (point, index) {
+            flightData.forEach(function (point, index) { // Pass index to the function
                 if (point.flight_position?.lat && point.flight_position?.lon) {
                     let icon;
                     switch (index % 3) {
@@ -2390,7 +2402,7 @@
                         default: icon = cyanIcon;
                     }
 
-                    const markerGroup = createMarkerWithLabel(point, icon);
+                    const markerGroup = createMarkerWithLabel(point, icon, index); // Pass index here
                     markerGroup.addTo(map);
                     markers[point.flight_id] = markerGroup;
                 }
@@ -2419,41 +2431,39 @@
                     border: none;
                 }
                     .custom-zoom-control {
-    margin-top: 10px;
-}
-.zoom-button {
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
-    width: 30px;
-    height: 30px;
-    text-align: center;
-    line-height: 15px;
-     position: relative;
-      margin: 10px;
-}
-.zoom-btn {
-    background: none;
-    border: none;
-    font-size: 28px;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    outline: none;
-}
+                margin-top: 10px;
+            }
+            .zoom-button {
+                background: white;
+                border-radius: 20px;
+                box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+                width: 30px;
+                height: 30px;
+                text-align: center;
+                line-height: 15px;
+                position: relative;
+                margin: 10px;
+            }
+            .zoom-btn {
+                background: none;
+                border: none;
+                font-size: 28px;
+                padding: 0;
+                width: 100%;
+                height: 100%;
+                outline: none;
+            }
 
-.zoom-btn:hover {
-    background-color: #f4f4f4;
-    border-radius: 20px;
-}
- button#zoom-in-btn.zoom-btn {
-        font-family: Inter !important;
-    }
- button#zoom-out-btn.zoom-btn {
-        font-family: monospace !important;
-    }
-                   
-            `;
+            .zoom-btn:hover {
+                background-color: #f4f4f4;
+                border-radius: 20px;
+            }
+            button#zoom-in-btn.zoom-btn {
+                    font-family: Inter !important;
+                }
+            button#zoom-out-btn.zoom-btn {
+                    font-family: monospace !important;
+                }`;
             document.head.appendChild(style);
         });
     </script>
