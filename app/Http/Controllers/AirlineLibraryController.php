@@ -676,7 +676,7 @@ class AirlineLibraryController extends Controller
                     $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
                 }
 
-                $message = 'Folder updated;
+                $message = 'Folder updated';
             } else {
                 // Create a new folder
                 $folder = LibraryClosure::create($validatedData);

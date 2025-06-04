@@ -337,7 +337,7 @@ height: 30px !important;
             <div class="modal-body py-2">
                 <div class="row">
                     <div class="col-lg-3 col-sm-6 mt-4  ">
-                        <label class="fhrLabelmb-0 w-60px ms-2">Airport</label>
+                        <label class="fhrLabel mb-0 w-60px ms-2">Airport</label>
                         <select class="input rounded h-25px" id="airportexport" name="airport_iata_code[]"
                             data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
                             multiple="multiple">
@@ -360,7 +360,7 @@ height: 30px !important;
                             <input type="text" class="datepicker input rounded h-25px ms-2" id="fromDateexport">
                         </div>
                     </div>
-                    <div class="col-lg-3 col-sm-6 mt-4   ">
+                    <div class="col-lg-3 col-sm-6 mt-4  ps-9 ">
                         <label class="fhrLabel my-0 ms-2">To </label>
                         <input type="text" class="datepicker input rounded h-25px" id="toDateexport">
                     </div>

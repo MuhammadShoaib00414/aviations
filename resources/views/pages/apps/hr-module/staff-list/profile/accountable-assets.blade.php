@@ -10,7 +10,7 @@
             {{-- <th class="text-center align-middle text-nowrap px-5">Purchase Cost/Value</th> --}}
             <th class="text-center align-middle text-nowrap px-5">Condition </th>
             <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
-            <th class="text-center align-middle text-nowrap px-5">Authorized Staff</th>
+            <th class="text-center align-middle text-nowrap px-5">Authorized Users</th>
             <th class="text-center align-middle text-nowrap px-5">Assignment Date</th>
             <th class="text-center align-middle text-nowrap px-5">Review Date </th>
             <th class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
