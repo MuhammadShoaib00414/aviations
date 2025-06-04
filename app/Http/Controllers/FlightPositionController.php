@@ -121,8 +121,8 @@ class FlightPositionController extends Controller
         $flightSchedules = FlightSequences::with([
             'flight',
             'flight.flightdelays',
-            'departureAirport:id,icao_code,iata_code,handling_airport',
-            'arrivalAirport:id,icao_code,iata_code,handling_airport',
+            'departureAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
+            'arrivalAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
             'airline:id,name,iata,icao,picture',
             'aircraft:id,name,iata_code,icao_code,airline_id',
             'aircraft.aircraftType:id,icao',
@@ -131,12 +131,28 @@ class FlightPositionController extends Controller
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
-            ->whereIn('flight_id', $flights_id)
+            // ->whereIn('flight_id', $flights_id)
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
             // ->limit(5)
             ->get();
+
+        // Get airport coordinates for rotation calculation
+        $airportCoordinates = Cache::remember('airport_coordinates', 7200, function () {
+            return Airport::whereNotNull('latitude')
+                ->whereNotNull('longitude')
+                ->whereNotNull('iata_code')
+                ->get(['iata_code', 'latitude', 'longitude'])
+                ->keyBy('iata_code')
+                ->map(function ($airport) {
+                    return [
+                        'lat' => (float) $airport->latitude,
+                        'lng' => (float) $airport->longitude
+                    ];
+                })
+                ->toArray();
+        });
 
         // Pre-define constants and mappings
         $classMap = [
@@ -314,6 +330,7 @@ class FlightPositionController extends Controller
             $data[] = [
                 'tooltip_html_2' => $tooltip_html_2,
                 'flight_position' => $schedule->flightPosition,
+                'airport_coordinates' => $airportCoordinates,
                 'start_date' => $start_datetime,
                 'end_date' => $end_datetime,
                 'group' => "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='" . route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) . "'><img class='flight-watch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>",
