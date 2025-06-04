@@ -60,7 +60,7 @@ class CommentController extends Controller
             'document' => $validated['document'] ?? $comment->document,
         ]);
 
-        return response()->json(['message' => 'Comment updated successfully'], 200);
+        return response()->json(['message' => 'Comment updated'], 200);
     } else {
         // Create a new comment
         Comment::create([
@@ -73,7 +73,7 @@ class CommentController extends Controller
             'document' => $validated['document'] ?? null,
         ]);
 
-        return response()->json(['message' => 'Comment assigned successfully'], 201);
+        return response()->json(['message' => 'Comment assigned'], 201);
     }
 }
 
@@ -93,7 +93,7 @@ public function deleteDocument($id)
             $Comment->document = null; // Remove the file reference in the database
             $Comment->save();
 
-            return response()->json(['message' => 'Document deleted successfully.']);
+            return response()->json(['message' => 'Document deleted.']);
         } else {
             return response()->json(['message' => 'File not found on server.'], 404);
         }
@@ -129,7 +129,7 @@ public function updateDocument(Request $request)
     // Save the updated assignment
     $Comment->save();
 
-    return response()->json(['message' => 'Document updated successfully.']);
+    return response()->json(['message' => 'Document updated.']);
 }
 
 public function uploadDocument(Request $request)
@@ -159,7 +159,7 @@ public function uploadDocument(Request $request)
         $Comment->save();
     // }
 
-    return response()->json(['message' => 'Document uploaded successfully.']);
+    return response()->json(['message' => 'Document uploaded.']);
 }
 
 public function getComments(Request $request)
@@ -221,7 +221,7 @@ public function updateStatus(Request $request, $id)
     
     $comment->save();
 
-    return response()->json(['message' => 'Status updated successfully.']);
+    return response()->json(['message' => 'Status updated.']);
 }
 
 public function edit($id)
@@ -259,7 +259,7 @@ public function update(Request $request, $id)
     }
     $comment->save();
 
-    return response()->json(['message' => 'Comment updated successfully!']);
+    return response()->json(['message' => 'Comment updated']);
 }
 
 public function destroy($id)
@@ -271,6 +271,6 @@ public function destroy($id)
     }
     $comment->delete();
 
-    return response()->json(['message' => 'Asset deleted successfully']);
+    return response()->json(['message' => 'Asset deleted']);
 }
 }

@@ -800,7 +800,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
                 </span>
-                <span class="menu-title">Trainings and Office Duties</span>
+                <span class="menu-title">Trainings and Other Duties</span>
             </a>
 
         </div>

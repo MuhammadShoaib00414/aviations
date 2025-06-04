@@ -21,7 +21,7 @@ class DesignationController extends Controller
 
             return view('pages.apps.hr-module.designation.index', compact('designations','departments','disgnated_approvels'));
         } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
+            return redirect()->back()->with('error', __('Permission denied'));
         }
     }
 
@@ -61,11 +61,11 @@ class DesignationController extends Controller
             $designation->created_by    = \Auth::user()->id;
 
             $designation->save();
-            session()->flash('success', 'Designation  successfully created.');
+            session()->flash('success', 'Designation created.');
 
-            return redirect()->route('hr.designation.index')->with('success', __('Designation  successfully created.'));
+            return redirect()->route('hr.designation.index')->with('success', __('Designation created'));
         } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
+            return redirect()->back()->with('error', __('Permission denied'));
         }
     }
 
@@ -115,14 +115,14 @@ class DesignationController extends Controller
                 $designation->third_approvel = $request->third_approvel;
                 $designation->fourth_approvel = $request->fourth_approvel;
                 $designation->save();
-                session()->flash('success', 'Designation  successfully created.');
+                session()->flash('success', 'Designation created.');
 
-                return redirect()->route('hr.designation.index')->with('success', __('Designation  successfully updated.'));
+                return redirect()->route('hr.designation.index')->with('success', __('Designation updated'));
             } else {
-                return redirect()->back()->with('error', __('Permission denied.'));
+                return redirect()->back()->with('error', __('Permission denied'));
             }
         } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
+            return redirect()->back()->with('error', __('Permission denied'));
         }
     }
 
@@ -134,15 +134,15 @@ class DesignationController extends Controller
                 if ($designation->created_by == \Auth::user()->creatorId()) {
                     $designation->delete();
 
-                    return redirect()->route('designation.index')->with('success', __('Designation successfully deleted.'));
+                    return redirect()->route('designation.index')->with('success', __('Designation deleted'));
                 } else {
-                    return redirect()->back()->with('error', __('Permission denied.'));
+                    return redirect()->back()->with('error', __('Permission denied'));
                 }
             } else {
-                return redirect()->route('designation.index')->with('error', __('This designation has employees. Please remove the employee from this designation.'));
+                return redirect()->route('designation.index')->with('error', __('This designation has employees. Please remove the employee from this designation'));
             }
         } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
+            return redirect()->back()->with('error', __('Permission denied'));
         }
     }
 }

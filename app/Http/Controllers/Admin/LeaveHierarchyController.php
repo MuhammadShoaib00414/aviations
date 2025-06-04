@@ -104,7 +104,7 @@ class LeaveHierarchyController extends Controller
         $leaveHierarchy->save();
 
         // Redirect with success message
-        return redirect()->back()->with('success', 'Position and Leave Hierarchy updated successfully.');
+        return redirect()->back()->with('success', 'Position and Leave Hierarchy updated');
     }
 
     public function updatePositionName(Request $request, $id)
@@ -124,7 +124,7 @@ class LeaveHierarchyController extends Controller
         $position->save();
 
         // Redirect or return a response
-        return redirect()->back()->with('success', 'Position name updated successfully.');
+        return redirect()->back()->with('success', 'Position name updated');
     }
 
 

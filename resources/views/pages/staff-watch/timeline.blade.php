@@ -575,19 +575,28 @@
                     
                     console.log("clicked key", key);
 
-                    let dataEleme = options.$trigger
+                    let dataElem = options.$trigger
                     let dataId = options.$trigger.attr('data-id');
-                    let alredyCopied = $(dataEleme).hasClass("copied");
-
+                    let alredyCopied = $(dataElem).hasClass("copied");
+                   
 
                     if (key === "paste") {
                         $('#loader').hide();
-                        console.log("Paste action ids", selectedStaffIds);
 
-                        if(true) {
+                        let childElem = dataElem[0].querySelector(".color-green");
+                        let isEmployee = childElem?.getAttribute('data-item') == "employee";
+                        
+                        console.log("Paste action ids", selectedStaffIds, dataElem, childElem, isEmployee );
 
+
+                        if(isEmployee) {
+                                
                             let fromItemPayLoad = {
                                 selectedStaffIds: selectedStaffIds,
+                                date: $('.dateFilter').val(),
+                                flight_id: childElem?.getAttribute('data-id'),
+                                airline_id: childElem?.getAttribute('data-airline_id'),
+                                airport_name: childElem?.getAttribute('data-uname')
                             }
 
                             let pastePayload = {
@@ -619,7 +628,9 @@
                                 }
                             });
 
-                        } 
+                        } else {
+                            console.log("is not employee item")
+                        }
 
                     }
 
@@ -703,34 +714,20 @@ function extractFlightData(htmlString) {
         console.warn("No element with class '.fw-flight-item' found.");
         return null;
     }
-/*
-airport id - upar
-date from
-date to
-airline id - div
-id = flight id
-service id (depart, arrival)
-data-type (1 and 2)
-start time sla  <-
-*/
+
     return {
         "service_id": flightItem.getAttribute("data-service_id") || null,
         "sla_id": flightItem.getAttribute("data-sla_id") || null,
         "airline_id": flightItem.getAttribute("data-airline_id") || null,
-        // "data-leave": flightItem.getAttribute("data-leave") || null,
-        // "data-from": flightItem.getAttribute("data-from") || null,
-        // "data-to": flightItem.getAttribute("data-to") || null,
         "data-department_id": flightItem.getAttribute("data-department_id") || null,
         "departuretime": flightItem.getAttribute("data-departuretime") || null,
         "arrivaltime": flightItem.getAttribute("data-arrivaltime") || null,
-        // "data-location": flightItem.getAttribute("data-location") || null,
-        // "data-rmks": flightItem.getAttribute("data-rmks") || null,
         "flight_id": flightItem.getAttribute("id") || null,
         "type": flightItem.getAttribute("data-type") || null,
         "airport_id": jQuery('#airport').val(),
-        // "data-sla-abbr": flightItem.getAttribute("data-sla-abbr") || null,
     };
 };
+
 function checkYAxisMatch(draggedElement) {
     let timelineTexts = document.querySelectorAll(".timeline-groups-text.sidebarList a");
     let draggedRect = draggedElement.getBoundingClientRect();

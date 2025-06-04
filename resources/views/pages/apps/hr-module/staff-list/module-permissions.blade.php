@@ -1,15 +1,6 @@
 <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
 
 <div id="flash-message-container"></div>
-
-@push('script-page')
-    <script>
-        var scrollSpy = new bootstrap.ScrollSpy(document.body, {
-            target: '#useradd-sidenav',
-            offset: 300
-        })
-    </script>
-@endpush
 <div class="row">
     <div class="col-xl-12">
         <div class="card p-5">
@@ -170,7 +161,7 @@
             var modulePermissionTable;
 
 
-            $(document).on('click', '#modulePermissionTab', function() {
+            $(document).on('click', '#permission', function() {
                 initializeModulePermissionDataTable();
             });
 

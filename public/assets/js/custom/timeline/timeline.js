@@ -605,6 +605,7 @@ function updateTimeline () {
 
 let redrawTimeout = null;
 function safeRedraw(flights) {
+
     if (redrawTimeout) cancelAnimationFrame(redrawTimeout);
     redrawTimeout = requestAnimationFrame(() => {
         try {

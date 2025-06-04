@@ -65,7 +65,7 @@ class OtherOperatorController extends Controller
             ]
         );
 
-        Flasher::addSuccess('Operator successfully added!');
+        Flasher::addSuccess('Operator added');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -90,7 +90,7 @@ class OtherOperatorController extends Controller
             );
 
             $operator->delete();
-            Flasher::addSuccess('Operator successfully deleted!');
+            Flasher::addSuccess('Operator deleted');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -181,7 +181,7 @@ class OtherOperatorController extends Controller
             'iata' => $request->iata,
         ]);
 
-        Flasher::addSuccess('Operator successfully updated!');
+        Flasher::addSuccess('Operator updated');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,

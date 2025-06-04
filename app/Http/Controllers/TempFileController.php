@@ -60,7 +60,7 @@ class TempFileController extends Controller
 
             return response()->json([
                 "status" => true,
-                "msg" => "Temp File Deleted Successfully"
+                "msg" => "Temp File Deleted"
             ]);
         } else {
 

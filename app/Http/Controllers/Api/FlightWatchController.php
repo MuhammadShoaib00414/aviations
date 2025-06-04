@@ -1431,7 +1431,7 @@ private function calculateFlightInfo($schedule)
                     flightSequenceByFlightNumber($flight_datetime);
 
                     $reply = 1;
-                    $msg = "Flight created successfully.";
+                    $msg = "Flight created.";
                 }
             } else {
                 $msg = "Flight number not created.";
@@ -1614,7 +1614,7 @@ private function calculateFlightInfo($schedule)
                         flightSequenceByFlightNumber($flight_datetime);
 
                         $reply = 1;
-                        $msg = "Flight update successfully.";
+                        $msg = "Flight update.";
                     }
                 } else {
                     $msg = "Flight number not created.";
@@ -1864,7 +1864,7 @@ private function calculateFlightInfo($schedule)
                 flightSequenceByFlightNumber($datetime_main);
             }
             $reply = 1;
-            $msg = "Merge flight successfully.";
+            $msg = "Merge flight.";
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -2013,7 +2013,7 @@ private function calculateFlightInfo($schedule)
 
             flightSequenceByFlightNumber($request->datetime_main);
             $reply = 1;
-            $msg = "Pair flight successfully.";
+            $msg = "Pair flight.";
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -2046,7 +2046,7 @@ private function calculateFlightInfo($schedule)
 
             flightSequenceByFlightNumber($request->datetime_main);
             $reply = 1;
-            $msg = "Un-Pair flight successfully.";
+            $msg = "Un-Pair flight.";
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -2807,8 +2807,8 @@ private function calculateFlightInfo($schedule)
         $operator= new OtherOperator();
         $operator->name = $request->input('airline_name');
         $operator->save();
-        return response()->json(['message' => 'Operator added successfully'], 200);
-        // return response()->json('message', 'Airline added successfully');
+        return response()->json(['message' => 'Operator added'], 200);
+        // return response()->json('message', 'Airline added');
     }
 
     public function fi_add_aircraft_type_form(Request $request)
@@ -2866,7 +2866,7 @@ private function calculateFlightInfo($schedule)
                     $aircraft_type->save();
 
                     $reply = 1;
-                    $msg = "Aircraft added successfully.";
+                    $msg = "Aircraft added.";
                 } else {
                     $msg    =   "Aircraft type already exist.";
                 }
@@ -2899,7 +2899,7 @@ private function calculateFlightInfo($schedule)
             $aircraft_type->config_y = $is_exist->config_y;
             $aircraft_type->airline_id = $request->airline_id;
             $aircraft_type->save();
-            return response()->json(['message' => 'Aircraft Type Added successfully'], 200);
+            return response()->json(['message' => 'Aircraft Type Added'], 200);
         }*/
     }
 
@@ -2916,7 +2916,7 @@ private function calculateFlightInfo($schedule)
             $aircraft->airline_id = $request->airline_id;
             $aircraft->aircraft_type_id = $request->aircraft_type_id;
             $aircraft->save();
-            return response()->json(['message' => 'Aircraft Regn  Added successfully'], 200);
+            return response()->json(['message' => 'Aircraft Regn  Added'], 200);
         }
     }
 
@@ -3185,7 +3185,7 @@ private function calculateFlightInfo($schedule)
 
             // \DB::commit();
             return response()->json(['message' => 'Flight Info Updated'], 200);
-            // session()->flash('success', 'Roster created successfully.');
+            // session()->flash('success', 'Roster created.');
             // return response()->json(['success' => true]);
             // } catch (\Exception $e) {
             //     \DB::rollBack();
@@ -3197,7 +3197,7 @@ private function calculateFlightInfo($schedule)
         }
 
 
-        return response()->json(['success' => 'Data saved successfully.']);
+        return response()->json(['success' => 'Data saved.']);
     }
 
 
@@ -3544,7 +3544,7 @@ private function calculateFlightInfo($schedule)
                 'note_2'    =>  $request->note_2,
             ]);
             $reply      =   1;
-            $msg        =   "Notes update successfully";
+            $msg        =   "Notes update";
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -3590,11 +3590,11 @@ private function calculateFlightInfo($schedule)
                 flightSequenceByFlightNumber($flight->flight_datetime);
             }
             $reply      =   1;
-            Flasher::addSuccess('Flight successfully cancel!');
-//            $msg        =   "Flight cancel successfully";
+            Flasher::addSuccess('Flight cancel');
+//            $msg        =   "Flight cancel";
         } catch (\Exception $e) {
             DB::rollback();
-            Flasher::addError('An Error Occur!');
+            Flasher::addError('An Error Occur');
 //            return ajax_form_response($e->getMessage(), false, 'error_exception');
             return response()->json([
                 'flasher' =>Flasher::render(),
@@ -3611,7 +3611,7 @@ private function calculateFlightInfo($schedule)
             ]);
         } else {
             DB::rollback();
-            Flasher::addError('Please try later!');
+            Flasher::addError('Please try later');
             return response()->json([
                 'flasher' =>Flasher::render(),
                 'success' => false,
@@ -3672,11 +3672,11 @@ private function calculateFlightInfo($schedule)
             }
 
             $reply      =   1;
-            Flasher::addSuccess('Flights cancel successfully!');
-//            $msg        =   "Flights cancel successfully";
+            Flasher::addSuccess('Flights cancel');
+//            $msg        =   "Flights cancel";
         } catch (\Exception $e) {
             DB::rollback();
-            Flasher::addError('Flight number not found!');
+            Flasher::addError('Flight number not found');
             return response()->json([
                 'flasher' =>Flasher::render(),
                 'error' => true,
@@ -3693,7 +3693,7 @@ private function calculateFlightInfo($schedule)
 //            return ajax_form_response([], true, $msg);
         } else {
             DB::rollback();
-            Flasher::addError('Flight number not found!');
+            Flasher::addError('Flight number not found');
             return response()->json([
                 'flasher' =>Flasher::render(),
                 'error' => true,
@@ -3916,7 +3916,7 @@ private function calculateFlightInfo($schedule)
                 }*/
             }
             $reply      =   1;
-            $msg        =   "Flight cancel successfully";
+            $msg        =   "Flight cancel";
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -4121,7 +4121,7 @@ private function calculateFlightInfo($schedule)
                 flightSequenceByFlightNumber($request->flight_datetime);
             }
             $reply      =   1;
-            $msg        =   "Flight removed successfully";
+            $msg        =   "Flight removed";
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -4168,11 +4168,11 @@ private function calculateFlightInfo($schedule)
                 flightSequenceByFlightNumber($flight->flight_datetime);
             }
             $reply      =   1;
-//            $msg        =   "Flight removed successfully";
-            Flasher::addSuccess('Flight successfully removed!');
+//            $msg        =   "Flight removed";
+            Flasher::addSuccess('Flight removed');
         } catch (\Exception $e) {
             DB::rollback();
-            Flasher::addError('An Error occur!');
+            Flasher::addError('An Error occur');
             return response()->json([
                 'flasher' =>Flasher::render(),
                 'success' => false,
@@ -4189,7 +4189,7 @@ private function calculateFlightInfo($schedule)
 //            return ajax_form_response([], true, $msg);
         } else {
             DB::rollback();
-            Flasher::addError('An Error occur!');
+            Flasher::addError('An Error occur');
             return response()->json([
                 'flasher' =>Flasher::render(),
                 'success' => false,
@@ -4248,7 +4248,7 @@ private function calculateFlightInfo($schedule)
     //         }
 
     //         $reply      =   1;
-    //         $msg        =   "Flights removed successfully";
+    //         $msg        =   "Flights removed";
     //     } catch (\Exception $e) {
     //         DB::rollback();
     //         return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -4301,7 +4301,7 @@ private function calculateFlightInfo($schedule)
 
         DB::commit();
 
-        Flasher::addSuccess('Flights removed successfully!');
+        Flasher::addSuccess('Flights removed');
         return response()->json(['flasher' => Flasher::render()]);
     } catch (\Exception $e) {
         DB::rollback();
@@ -4358,7 +4358,7 @@ private function calculateFlightInfo($schedule)
     //         DB::commit();
 
     //         // Flash success message
-    //         Flasher::addSuccess('Flights removed successfully!');
+    //         Flasher::addSuccess('Flights removed');
 
     //         return response()->json([
     //             'flasher' => Flasher::render(),
@@ -4421,7 +4421,7 @@ private function calculateFlightInfo($schedule)
             }
 
             $reply      =   1;
-            $msg        =   "Flights restore successfully";
+            $msg        =   "Flights restore";
 
         } catch (\Exception $e) {
             DB::rollback();
@@ -4430,7 +4430,7 @@ private function calculateFlightInfo($schedule)
 
         if ($reply == 1) {
             DB::commit();
-            Flasher::addSuccess('Flights restored successfully!');
+            Flasher::addSuccess('Flights restored');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -4469,11 +4469,11 @@ private function calculateFlightInfo($schedule)
             }
             flightSequenceByFlightNumber($request->flight_datetime);
             $reply      =   1;
-            Flasher::addSuccess('Flight successfully restore!');
-//            $msg        =   "Flight restore successfully";
+            Flasher::addSuccess('Flight restore');
+//            $msg        =   "Flight restore";
         } catch (\Exception $e) {
             DB::rollback();
-            Flasher::addError('An error occur!');
+            Flasher::addError('An error occur');
             return response()->json([
                 'flasher' =>Flasher::render(),
                 'success' => false,
@@ -4490,7 +4490,7 @@ private function calculateFlightInfo($schedule)
 //            return ajax_form_response([], true, $msg);
         } else {
             DB::rollback();
-            Flasher::addError('An error occur!');
+            Flasher::addError('An error occur');
             return response()->json([
                 'flasher' =>Flasher::render(),
                 'success' => false,
@@ -4569,7 +4569,7 @@ private function calculateFlightInfo($schedule)
                     'arrival_airport_id'        =>  $arrival_airport_id
                 ]);
                 $reply = 1;
-                $msg = "Flight number added successfully.";
+                $msg = "Flight number added.";
             } else {
                 $msg = "Flight number Already exist";
             }
@@ -4591,7 +4591,7 @@ private function calculateFlightInfo($schedule)
         // $flight->departure_airport_id= $request->from;
         // $flight->arrival_airport_id = $request->to;
         // $flight->save();
-        // return response()->json(['message' => 'Flight No Added successfully'], 200);
+        // return response()->json(['message' => 'Flight No Added'], 200);
     }
 
     public function getAirlineFlights(Request $request)
@@ -4978,7 +4978,7 @@ private function calculateFlightInfo($schedule)
 
             flightSequenceByFlightNumber($duplicate->flight_datetime);
 
-            return ajax_form_response('DIV created successfully', true, 'DIV created successfully');
+            return ajax_form_response('DIV created', true, 'DIV created');
         }
         return ajax_form_response('Unable to create the DIV flight', false, 'Unable to create the DIV flight');
     }

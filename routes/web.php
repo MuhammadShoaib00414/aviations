@@ -93,7 +93,7 @@ use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\SettingsTemplateController;
 
-
+use Illuminate\Support\Facades\File;
 use App\Http\Controllers\Admin\FlightStaffController;
 
 use App\Http\Controllers\Admin\FlightWatchController;
@@ -850,13 +850,20 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/get-total-roster-hours', [StaffController::class, 'getTotalRosterHours']);
 
             Route::get('user-profile/assets/data', [AssetsController::class, 'getUserProfileAssets'])->name('asset-profile-data');
+            Route::get('accountable-assets-data', [AssetsController::class, 'accountableAsset']);
             Route::get('staff-equipment.data', [EquipmentsController::class, 'getStaffEquipment'])->name('staff-equipment.data');
             Route::post('/save-equipment-mark-hours', [EquipmentsController::class, 'storeEquipmentMarkHours']);
             Route::get('accountable-equipment.data', [EquipmentsController::class, 'getAccountableEquipment']);
+            Route::post('store-equipment-maintenance', [EquipmentsController::class, 'equipmentMarkMaintenance']);
+            Route::get('equipment-history/{id}', [EquipmentsController::class, 'getEquipmentHistory']);
+            Route::delete('delete-equipment-history/{id}', [EquipmentsController::class, 'deleteEquipmentHistory']);
+            Route::post('/equipment-history/update/{id}', [EquipmentsController::class, 'updateEquipmentHistory']);
+
+
 
             //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
-            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
+//            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
             //            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
 
@@ -1477,7 +1484,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
-            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
+//            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
             Route::view('/License-Approval-Log', 'pages.apps.license-approval.log')->name('license-approval-log');
 
@@ -2526,3 +2533,21 @@ Route::get('/dispatch-aircraft-data-job', [FlightPositionController::class, 'dis
 Route::get('/dispatch-flight-position-job', [FlightPositionController::class, 'dispatchSyncFlightPositionJob']);
 
 Route::get('/dispatch-flight-data', [FlightPositionController::class, 'dispatchFlightData']);
+
+Route::get('test-scrape-flight-position', function () {
+    try {
+        Artisan::call('flight:scrape-flight-position');
+        return "Command executed successfully: " . Artisan::output();
+    } catch (\Exception $e) {
+        return "Error executing command: " . $e->getMessage();
+    }
+});
+Route::get('/view-log', function () {
+    $logPath = storage_path('logs/laravel.log');
+
+    if (!File::exists($logPath)) {
+        return 'Log file does not exist.';
+    }
+
+    return nl2br(e(File::get($logPath)));
+});

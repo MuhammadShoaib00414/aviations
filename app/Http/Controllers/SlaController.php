@@ -565,14 +565,14 @@ class SlaController extends Controller
 
             DB::commit();
 
-            Flasher::addSuccess('SLA and associated services added successfully!');
+            Flasher::addSuccess('SLA and associated services added');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'success' => true,
             ]);
 
 
-//            return response()->json(['message' => 'SLA and associated services added successfully']);
+//            return response()->json(['message' => 'SLA and associated services added']);
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json(['error' => 'Failed to add SLA and associated services. Error: ' . $e->getMessage()], 500);
@@ -586,7 +586,7 @@ class SlaController extends Controller
         $airlineSlaService = AirlineSlaService::find($id);
 
         if (!$airlineSlaService) {
-            Flasher::addError('AirlineSlaService not found!');
+            Flasher::addError('AirlineSlaService not found');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'success' => false,
@@ -619,7 +619,7 @@ class SlaController extends Controller
                 \DB::table('staff_airline_slas')->where(['service_id'=> $sla->service_id,'airport_id'=>$sla->airport_id])->delete();
                 $sla->delete();
             }
-            Flasher::addSuccess('AirlineSlaService deleted successfully!');
+            Flasher::addSuccess('AirlineSlaService deleted');
             return response()->json([
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -627,7 +627,7 @@ class SlaController extends Controller
 
 
         } catch (\Exception $e) {
-            Flasher::addError('Failed to delete AirlineSlaService!');
+            Flasher::addError('Failed to delete AirlineSlaService');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -832,7 +832,7 @@ class SlaController extends Controller
             'child_service_data' => json_encode($servicesData),
         ]);
 
-        Flasher::addSuccess('Airline SLA service updated successfully!');
+        Flasher::addSuccess('Airline SLA service updated');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -1271,14 +1271,14 @@ class SlaController extends Controller
                 }
 
                 $reply = 1;
-                Flasher::addSuccess('Config added successfully!');
-//                $msg = "Config added successfully.";
+                Flasher::addSuccess('Config added');
+//                $msg = "Config added.";
             }
 
 
         } catch (\Exception $e) {
             DB::rollback();
-             Flasher::addError('Error occurred while adding config!');
+             Flasher::addError('Error occurred while adding config');
              return response()->json([
                     'flasher' =>Flasher::render(),
                     'success' => false,
@@ -1295,7 +1295,7 @@ class SlaController extends Controller
 //            return ajax_form_response($msg, true, '');
         } else {
             DB::rollback();
-            Flasher::addError('Error occurred while adding config!');
+            Flasher::addError('Error occurred while adding config');
             return response()->json([
                 'flasher' =>Flasher::render(),
                 'success' => false,
@@ -1552,7 +1552,7 @@ class SlaController extends Controller
                 AirlineSlaServiceConfig::where('airline_sla_service_id',$ass->id)->delete();
                 $ass->delete();
                 $reply = 1;
-                $msg = "Config update successfully.";
+                $msg = "Config update.";
             }
 
 

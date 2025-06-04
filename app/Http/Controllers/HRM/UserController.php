@@ -181,9 +181,9 @@ class UserController extends Controller
 
                 $resp = Utility::sendEmailTemplate('new_user', [$user->id => $user->email], $uArr);
 
-                return redirect()->route('user.index')->with('success', __('User successfully created.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : ''));
+                return redirect()->route('user.index')->with('success', __('User created.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : ''));
             }
-            return redirect()->route('user.index')->with('success', __('User successfully created.'));
+            return redirect()->route('user.index')->with('success', __('User created.'));
         } else {
             return response()->json(['error' => __('Permission denied.')], 401);
         }
@@ -235,7 +235,7 @@ class UserController extends Controller
             $user->assignRole($role);
         }
 
-        return redirect()->route('user.index')->with('success', 'User successfully updated.');
+        return redirect()->route('user.index')->with('success', 'User updated.');
     }
 
 
@@ -247,7 +247,7 @@ class UserController extends Controller
             $sub_user = User::where('created_by', $user->id)->delete();
             $user->delete();
 
-            return redirect()->route('user.index')->with('success', 'User successfully deleted.');
+            return redirect()->route('user.index')->with('success', 'User deleted.');
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -302,7 +302,7 @@ class UserController extends Controller
             $employeeUser->avatar = $fileNameToStore;
             $employeeUser->save();
 
-            return response()->json(['is_success' => true, 'message' => 'Profile updated successfully'], 200);
+            return response()->json(['is_success' => true, 'message' => 'Profile updated'], 200);
         }
 
         return response()->json(['is_success' => false, 'message' => 'No file uploaded or invalid request'], 400);
@@ -396,7 +396,7 @@ class UserController extends Controller
                 'airport_id' => $request->airports_id ?? null,
                 'type' => $request->position_role
             ]);
-            return redirect($previousUrl)->with('success', 'Profile successfully updated.');
+            return redirect($previousUrl)->with('success', 'Profile updated.');
         } elseif ($employee && $request->user_profile == 'profile_detail') {
 
             $employee->update([
@@ -419,7 +419,7 @@ class UserController extends Controller
                 'user_profile' => $request->user_profile,
 
             ]);
-            return redirect($previousUrl)->with('success', 'Profile details successfully updated.');
+            return redirect($previousUrl)->with('success', 'Profile details updated.');
         } else if ($employee && $request->user_profile == 'not_work_availability') {
 
 
@@ -577,7 +577,7 @@ class UserController extends Controller
 
 
 
-            return redirect($previousUrl)->with(['success' => 'Employee Not availability updated successfully']);
+            return redirect($previousUrl)->with(['success' => 'Employee Not availability updated']);
         } else if ($employee && $request->user_profile == 'day_off') {
             $requestDays = $request->input('days'); // Retrieve 'days' array from request
             $employeeId = $request->input('employee_id'); // Retrieve 'employee_id'
@@ -608,7 +608,7 @@ class UserController extends Controller
                 );
             }
 
-            return redirect($previousUrl)->with('success', 'Off Day successfully updated.');
+            return redirect($previousUrl)->with('success', 'Off Day updated.');
         } else {
             // If the employee record does not exist, you can handle this case accordingly
             return redirect()->back()->with('error', 'Employee not found.');
@@ -616,9 +616,9 @@ class UserController extends Controller
 
         // return redirect()->back()->with(
         //     'success',
-        //     'Profile successfully updated.'
+        //     'Profile updated.'
         // );
-        // return redirect($previousUrl)->with('success', 'Profile successfully updated.');
+        // return redirect($previousUrl)->with('success', 'Profile updated.');
 
     }
 
@@ -714,7 +714,7 @@ class UserController extends Controller
 
         return redirect()->back()->with(
             'success',
-            'Profile successfully updated.'
+            'Profile updated.'
         );
     }
     public function userprofile()
@@ -731,11 +731,11 @@ class UserController extends Controller
         if ($user->is_login_enable == 1) {
             $user->is_login_enable = 0;
             $user->save();
-            return redirect()->route('user.index')->with('success', 'User login disable successfully.');
+            return redirect()->route('user.index')->with('success', 'User login disable.');
         } else {
             $user->is_login_enable = 1;
             $user->save();
-            return redirect()->route('user.index')->with('success', 'User login enable successfully.');
+            return redirect()->route('user.index')->with('success', 'User login enable.');
         }
     }
 
@@ -774,7 +774,7 @@ class UserController extends Controller
 
         return redirect()->route('user.index')->with(
             'success',
-            'User Password successfully updated.'
+            'User Password updated.'
         );
     }
 
@@ -798,7 +798,7 @@ class UserController extends Controller
                 $obj_user->password = Hash::make($request_data['new_password']);;
                 $obj_user->save();
 
-                return redirect()->route('profile', $objUser->id)->with('success', __('Password successfully updated.'));
+                return redirect()->route('profile', $objUser->id)->with('success', __('Password updated.'));
             } else {
                 return redirect()->route('profile', $objUser->id)->with('error', __('Please enter correct current password.'));
             }
@@ -843,7 +843,7 @@ class UserController extends Controller
                 ]
             );
 
-            return redirect()->back()->with('success', 'Plan successfully upgraded.');
+            return redirect()->back()->with('success', 'Plan upgraded.');
         } else {
             return redirect()->back()->with('error', 'Plan fail to upgrade.');
         }
@@ -896,9 +896,9 @@ class UserController extends Controller
             }
             if ($request->is_disable == 1) {
 
-                return response()->json(['success' => __('Successfully Unable.'), 'users_data' => $users_data]);
+                return response()->json(['success' => __( 'Unable.'), 'users_data' => $users_data]);
             } else {
-                return response()->json(['success' => __('Successfully Disable.'), 'users_data' => $users_data]);
+                return response()->json(['success' => __( 'Disable.'), 'users_data' => $users_data]);
             }
         }
         return response()->json('error');
@@ -980,8 +980,8 @@ class UserController extends Controller
             // Remove the image path from the database
             $user->avatar = null;
             $user->save();
-            // return redirect()->back()->with('success', 'File uploaded successfully.');`
-            session()->flash('success', 'Avatar deleted successfully.');
+            // return redirect()->back()->with('success', 'File uploaded.');`
+            session()->flash('success', 'Avatar deleted.');
 
             return response()->json(['success' => true]);
         }
@@ -1003,6 +1003,6 @@ class UserController extends Controller
             $user->update(['fcm_token' => $request->fcm_token]);
         }
 
-        return response()->json(['message' => 'FCM token updated successfully']);
+        return response()->json(['message' => 'FCM token updated']);
     }
 }
