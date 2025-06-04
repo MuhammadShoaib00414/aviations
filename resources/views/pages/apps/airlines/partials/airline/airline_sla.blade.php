@@ -185,7 +185,7 @@
                                     data-close-on-select="false" data-placeholder="Select Airport"
                                     data-allow-clear="true" multiple="multiple">
                                     <option value="select-all">Select All</option>
-                                    @foreach ($airlineAirports as $codes)
+                                    @foreach ($airport1 as $codes)
                                         <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
                                             data-iata="{{ $codes->iata_code }}">
                                             {{ $codes->icao_code }} | {{ $codes->iata_code }}
@@ -786,6 +786,8 @@
     </div>
 </div>
 
+{{--{{dd($aircraft_types)}}--}}
+
 <div class="modal fade" id="serviceSettingModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-xl" role="document">
@@ -824,6 +826,8 @@
                     <div class="row ps-5 mb-2" data-air-parent-id="parent-0">
 
                         <input type="hidden" name="parent_id[]" value="parent-0">
+
+
 
                         <div class="col-lg-2 mt-3">
                             <div class="input-group">
@@ -3364,7 +3368,7 @@
                         );
                     } else {
                         $select.next("span.select2").find("ul").html('');
-                        
+
                     }
                 });
             }
@@ -3723,7 +3727,6 @@
                     success: function(data) {
                         fetchedId = data.id;
                         $('.service_name').text(data.abbr);
-
 
                         $('#serviceId').val(data.id);
                         $('#abbr').val(data.abbr);
@@ -4391,10 +4394,7 @@
                         success: function(response) {
                             $("#editservicesSla").modal("hide");
 
-
-
                             resetFields();
-
 
                             $("#update_service").val('update');
 
@@ -4663,7 +4663,7 @@
                     $(".aircraftChildContainer, #wideBodyChildContainer, #narrowBodyChildContainer, .bookedLoadChildContainer")
                         .html('');
 
-                    resetFields();
+                    // resetFields();
                     $("#editservicesSla").modal("hide");
                     $("#airline_sla_service_id").val(airline_sla_service_id);
                     $("#serviceSettingModal").modal("show");

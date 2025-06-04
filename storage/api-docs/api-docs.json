@@ -5,6 +5,100 @@
         "version": "1.0.0"
     },
     "paths": {
+        "/api/v1/attendance/time-in": {
+            "post": {
+                "tags": [
+                    "Attendance"
+                ],
+                "summary": "Time In",
+                "description": "This endpoint allows users to clock in their attendance.",
+                "operationId": "timeIn",
+                "responses": {
+                    "200": {
+                        "description": "Time In Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Time In Created",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/attendance/time-out": {
+            "post": {
+                "tags": [
+                    "Attendance"
+                ],
+                "summary": "Time Out",
+                "description": "This endpoint allows users to clock out their attendance.",
+                "operationId": "timeOut",
+                "responses": {
+                    "200": {
+                        "description": "Time Out Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Time Out Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/login": {
             "post": {
                 "tags": [
@@ -3068,6 +3162,10 @@
         }
     },
     "tags": [
+        {
+            "name": "Attendance",
+            "description": "Attendance"
+        },
         {
             "name": "Authentication",
             "description": "Authentication"

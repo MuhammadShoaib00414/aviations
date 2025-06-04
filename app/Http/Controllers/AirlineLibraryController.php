@@ -198,7 +198,7 @@ class AirlineLibraryController extends Controller
             'details' => $validatedData['details'] ?? null,
         ];
 
-        
+
         // Old Folder Id Save Here
 
         $OldFolderID = $validatedData['folder_id'];
