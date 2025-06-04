@@ -46,7 +46,7 @@ class AccountSettingController extends Controller
         }
 
     
-        Flasher::addSuccess("Setting added Successfully");
+        Flasher::addSuccess("Setting added");
 
         return response()->json([
             'status' => true,

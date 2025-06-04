@@ -74,7 +74,7 @@ class AssetController extends Controller
             $assets->description    = $request->description;
             $assets->created_by     = \Auth::user()->id;
             $assets->save();
-            return  redirect()->back()->with('success', __('Assets successfully created.'));
+            return  redirect()->back()->with('success', __('Assets created.'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -130,7 +130,7 @@ class AssetController extends Controller
                 $asset->description    = $request->description;
                 $asset->save();
 
-                return redirect()->route('account-assets.index')->with('success', __('Assets successfully updated.'));
+                return redirect()->route('account-assets.index')->with('success', __('Assets updated.'));
             } else {
                 return redirect()->back()->with('error', __('Permission denied.'));
             }
@@ -147,7 +147,7 @@ class AssetController extends Controller
             if ($asset->created_by == \Auth::user()->id) {
                 $asset->delete();
 
-                return redirect()->back()->with('success', __('Assets successfully deleted.'));
+                return redirect()->back()->with('success', __('Assets deleted.'));
             } else {
                 return redirect()->back()->with('error', __('Permission denied.'));
             }
@@ -206,7 +206,7 @@ class AssetController extends Controller
 
         if (empty($errorArray)) {
             $data['status'] = 'success';
-            $data['msg']    = __('Record successfully imported');
+            $data['msg']    = __('Record imported');
         } else {
 
             $data['status'] = 'error';

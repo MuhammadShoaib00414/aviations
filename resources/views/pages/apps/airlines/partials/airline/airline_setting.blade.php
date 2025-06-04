@@ -530,7 +530,7 @@
                 </div>
             </ul>
             <div class="tab-content" id="airport-fields">
-                <div class="airport-form">
+                <div class="airport-form ps-3">
                     <div class="row justify-content-between">
                         <div class="col-lg-3 col-sm-6">
                             <div class="form-group mb-3">

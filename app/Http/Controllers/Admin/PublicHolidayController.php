@@ -53,7 +53,7 @@ class PublicHolidayController extends Controller
             $publicHoliday->save();
 
             // Redirect back with success message
-            return redirect()->back()->with('success', 'Public Holiday added successfully.');
+            return redirect()->back()->with('success', 'Public Holiday added');
         } catch (\Exception $e) {
             // Log the error message
             \Log::error('Error adding Public Holiday: ' . $e->getMessage());
@@ -94,7 +94,7 @@ class PublicHolidayController extends Controller
             $publicHoliday->save();
 
             // Redirect back with a success message
-            return redirect()->back()->with('success', 'Public Holiday updated successfully.');
+            return redirect()->back()->with('success', 'Public Holiday updated');
         } catch (\Exception $e) {
             // Handle any errors that may occur
             return redirect()->back()->with('error', 'Failed to update Public Holiday.');
@@ -109,6 +109,6 @@ class PublicHolidayController extends Controller
         }
     
         $publicHoliday->delete();
-        return redirect()->back()->with('success', 'Public Holiday deleted successfully.');
+        return redirect()->back()->with('success', 'Public Holiday deleted');
     }
 }

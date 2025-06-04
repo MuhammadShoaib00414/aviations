@@ -453,7 +453,7 @@
 
             <input type="hidden" name="email" id="user_email" value="{{ $userDetail->email }}">
             @can('General Info Profile Create')
-                <div class="col-lg-12 text-end">
+                <div class="col-lg-12 text-end pe-lg-10">
                     <input type="submit" id="validateAndSubmitBtn" value="{{ __('Save Changes') }}"
                         class="submitButton submitButton-green" style="width: 8rem !important">
                 </div>

@@ -19,7 +19,7 @@ class userdevicesaccessController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'All devices approved successfully!',
+            'message' => 'All devices approved',
         ]);
     }
     public function sladelete()
@@ -41,7 +41,7 @@ class userdevicesaccessController extends Controller
             636
         ])->delete();
         return response()->json([
-            'message' => 'All garbage deleted successfully!',
+            'message' => 'All garbage deleted',
         ]);
     }
 
@@ -61,7 +61,7 @@ class userdevicesaccessController extends Controller
             AirlineSlaService::whereIn('airline_sla_id', $airlineSlaIds)->delete();
         });
         return response()->json([
-            'message' => 'All garbage deleted successfully!',
+            'message' => 'All garbage deleted',
         ]);
     }
 }

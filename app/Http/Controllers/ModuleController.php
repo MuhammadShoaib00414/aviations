@@ -112,7 +112,7 @@ class ModuleController extends Controller
             }
 
             // Redirect back with success message
-            return redirect()->back()->with('success', 'Module ' . ($request->id ? 'updated' : 'created') . ' successfully');
+            return redirect()->back()->with('success', 'Module ' . ($request->id ? 'updated' : 'created') . '');
         } catch (\Exception $e) {
             // Log the error for debugging purposes
             \Log::error('Error in saving module: ' . $e->getMessage());
@@ -168,7 +168,7 @@ class ModuleController extends Controller
 
             $module->save();
 
-            return redirect()->back()->with('success', 'Module updated successfully');
+            return redirect()->back()->with('success', 'Module updated');
 
 //            return response()->json(['success' => 'Module successfully updated']);
         } catch (\Exception $e) {
@@ -183,7 +183,7 @@ class ModuleController extends Controller
     {
             $module = Module::findOrFail($id);
             $module->delete();
-            return redirect()->back()->with('success', 'Module deleted successfully');
+            return redirect()->back()->with('success', 'Module deleted');
     }
 
     public function getPermissionsByModuleId($moduleId)
@@ -212,7 +212,7 @@ class ModuleController extends Controller
                 'updated_at' => now(),
             ]);
 
-            return response()->json(['data' => $request->parent_id, 'success' => true, 'message' => 'Permission added successfully']);
+            return response()->json(['data' => $request->parent_id, 'success' => true, 'message' => 'Permission added']);
         } catch (\Exception $e) {
             return response()->json(['success' => false, 'message' => 'Failed to add permission']);
         }
@@ -270,7 +270,7 @@ class ModuleController extends Controller
             }
         }
 
-        return redirect()->back()->with('success', 'Permissions saved successfully');
+        return redirect()->back()->with('success', 'Permissions saved');
     }
 
     // Delete permission
@@ -309,7 +309,7 @@ class ModuleController extends Controller
             'updated_at' => now(),
         ]);
 
-        return response()->json(['success' => true, 'message' => 'Permission updated successfully']);
+        return response()->json(['success' => true, 'message' => 'Permission updated']);
     }
 
 

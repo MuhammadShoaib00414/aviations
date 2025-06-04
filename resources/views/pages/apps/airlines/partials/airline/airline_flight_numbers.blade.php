@@ -103,8 +103,8 @@
                 <div class="modal-body py-2">
                     <div class="row">
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px" for="airline_id">Airline</label>
-                            <div class="input-group">
+                            <label class="w-125px" for="airline_id">Airline</label>
+                            <div class="input-group w-325px">
                                 <select class="fs-8 h-25px input rounded" data-control="select2"
                                     data-close-on-select="true" data-placeholder="Select" id="airline_id"
                                     name="airline_id">
@@ -120,16 +120,16 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px" for="flight_number">Flight Number</label>
-                            <div class="input-group">
+                        <div class="col-sm-12 d-flex mt-7">
+                            <label class="w-125px" for="flight_number">Flight Number</label>
+                            <div class="input-group w-325px">
                                 <input name="flight_number" id="flight_number" class="input rounded" required />
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px" for="direction">Direction</label>
-                            <div class="input-group">
+                        <div class="col-sm-12 d-flex mt-7">
+                            <label class="w-125px" for="direction">Direction</label>
+                            <div class="input-group w-325px">
                                 <select name="direction" id="direction" class="input rounded" required>
                                     <option value="">Select Direction</option>
                                     <option value="In Bound">In-Bound</option>
@@ -139,9 +139,9 @@
                         </div>
 
                         <!-- Departure Airport Dropdown -->
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px" for="departure_airport">Departure Airport</label>
-                            <div class="input-group">
+                        <div class="col-sm-12 d-flex mt-7">
+                            <label class="w-125px" for="departure_airport">Departure Airport</label>
+                            <div class="input-group w-325px">
                                 <select class="fs-8 h-25px input rounded" data-close-on-select="true" required
                                     data-placeholder="Select" id="departure_airport"
                                     name="departure_airport"></select>
@@ -149,25 +149,25 @@
                         </div>
 
                         <!-- Arrival Airport Dropdown -->
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px" for="arrival_airport">Arrival Airport</label>
-                            <div class="input-group">
+                        <div class="col-sm-12 d-flex mt-7">
+                            <label class="w-125px" for="arrival_airport">Arrival Airport</label>
+                            <div class="input-group w-325px">
                                 <select class="fs-8 h-25px input rounded" data-close-on-select="true" required
                                     data-placeholder="Select" id="arrival_airport" name="arrival_airport"></select>
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px" for="distance">Distance (km)</label>
-                            <div class="input-group">
+                        <div class="col-sm-12 d-flex mt-7">
+                            <label class="w-125px" for="distance">Distance (km)</label>
+                            <div class="input-group w-325px">
                                 <input type="number" name="distance" id="distance" class="input rounded"
                                     required />
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px" for="flight_type_id">Flight Type</label>
-                            <div class="input-group ">
+                        <div class="col-sm-12 d-flex mt-7 ">
+                            <label class="w-125px" for="flight_type_id">Flight Type</label>
+                            <div class="input-group w-325px ">
                                 <select class=" fs-8 h-25px input rounded" data-control="select2"
                                     data-close-on-select="true" data-placeholder="Select" id="flight_type_id"
                                     name="flight_type_id" required>
@@ -220,7 +220,7 @@
 
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="submitButton">Update</button>
+                    <button type="submit" class="submitButton submitButton-green">Update</button>
                 </div>
             </form>
         </div>

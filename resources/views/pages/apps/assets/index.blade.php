@@ -30,6 +30,10 @@
         .dataTables_scrollBody.dragging {
             cursor: grabbing;
         }
+
+        #InventoryTable_wrapper .dataTables_length {
+            padding-right: 0.75rem !important;
+        }
     </style>
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -75,14 +79,6 @@
                 @endcan
 
             </ul>
-        </div>
-        <div class="col-lg-2 d-flex justify-content-end">
-            <a href="{{ url('Admin-Inventory') }}" target="_blank">
-                <button class="submitButton w-150px me-0" fdprocessedid="4h9q9">Asset Inventory Report</button>
-            </a>
-            {{-- <a href="{{url('Admin-Inventory')}}" target="_blank">
-                <button class="submitButton submitButton-orange w-90px" fdprocessedid="4h9q9">Asset Type</button>
-            </a> --}}
         </div>
     </div>
     <div class="tab-content">
@@ -178,7 +174,7 @@
                             <h4 class="text-muted">Filter Criteria</h4>
                             <hr class="m-0">
                             <div class="col mt-4">
-                                <label class="mb-0">Asset Type</label>
+                                <label class="mb-0 ms-2">Asset Type</label>
                                 <select class="input rounded h-25px" id="filter-asset-type">
                                     <option value="" selected disabled>Select Type</option>
                                     @foreach ($assetTypes as $item)
@@ -188,9 +184,9 @@
                             </div>
 
                             <div class="col mt-4">
-                                <label class="mb-0">Department</label>
+                                <label class="mb-0 ms-2">Department</label>
                                 <select class="input rounded h-25px" id="filter-department">
-                                    <option value="">All</option>
+                                    <option value="" selected disabled>Select</option>
                                     @foreach ($departments as $item)
                                         <option value="{{ $item->name }}">{{ $item->name }}</option>
                                     @endforeach
@@ -198,9 +194,9 @@
                             </div>
 
                             <div class="col mt-4">
-                                <label class="mb-0">Asset Location</label>
+                                <label class="mb-0 ms-2">Asset Location</label>
                                 <select class="input rounded h-25px" id="filter-asset-location">
-                                    <option value="">All</option>
+                                    <option value="" selected disabled>Select</option>
                                     @foreach ($handling as $item)
                                         <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
                                     @endforeach
@@ -208,9 +204,9 @@
                             </div>
 
                             <div class="col mt-4">
-                                <label class="mb-0">Asset Status</label>
+                                <label class="mb-0 ms-2">Asset Status</label>
                                 <select class="input rounded h-25px" id="filter-asset-status">
-                                    <option value="">All</option>
+                                    <option value="" selected disabled>Select</option>
                                     <option>Assigned to staff</option>
                                     <option>In Hand</option>
                                     <option>Assigned to Department</option>
@@ -249,7 +245,7 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col mt-1">
-                        <div class="d-flex justify-content-end exportBtns">
+                        <div class="d-flex justify-content-end exportBtns pe-3">
                             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                                 data-kt-menu-placement="bottom-end">
                                 <i class="ki-duotone ki-exit-up fs-2">
@@ -283,9 +279,9 @@
                         <thead>
                             <tr>
                                 <th class="text-center align-middle text-nowrap px-5">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
                                 <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
                                 <th class="text-center align-middle text-nowrap px-5">Asset Type</th>
-                                <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
                                 <th class="text-center align-middle text-nowrap px-5">Brand</th>
                                 <th class="text-center align-middle text-nowrap px-5">Model</th>
                                 <th class="text-center align-middle text-nowrap px-5">Serial_Number</th>
@@ -296,8 +292,8 @@
                                 <th class="text-center align-middle text-nowrap px-5">Condition </th>
                                 <th class="text-center align-middle text-nowrap px-5">Current Location </th>
                                 <th class="text-center align-middle text-nowrap px-5">Authorised By </th>
-                                <th class="text-center align-middle text-nowrap px-5">Order By </th>
-                                <th class="text-center align-middle text-nowrap px-5">Recieve By</th>
+                                <th class="text-center align-middle text-nowrap px-5">Ordered By </th>
+                                <th class="text-center align-middle text-nowrap px-5">Received By</th>
                                 <th class="text-center align-middle text-nowrap px-5">Position</th>
                                 <th class="text-center align-middle text-nowrap px-5">Accountability</th>
                                 <th class="text-center align-middle text-nowrap px-5">Asset Status</th>
@@ -306,7 +302,6 @@
                                 <th class="text-center align-middle text-nowrap px-5">Assignment Date</th>
                                 <th class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
                                 <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
-                                {{-- <th class="text-center align-middle text-nowrap px-5">Action</th> --}}
                             </tr>
                         </thead>
                         <tbody>
@@ -318,36 +313,6 @@
         @endcan
 
     </div>
-
-
-
-
-
-
-    {{-- <div id="documentModal" class="modal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <div class="d-flex align-items-center">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        <h5 class="modal-title fs-6 text-white fw-bold">
-                            Document Viewer
-                        </h5>
-                    </div>
-                    <button type="button"
-                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <img id="documentImage" src="" alt="Document" class="img-fluid">
-                </div>
-            </div>
-        </div>
-    </div> --}}
-
-
     @push('scripts')
         {{-- Other Js Code Here --}}
         <script>
@@ -400,10 +365,43 @@
                     }
                 });
 
-                
+                let isAssetInventoryReport = false;
 
-                
-                
+                $('a[href="#InventoryReport"]').on('shown.bs.tab', function() {
+                    if (!isAssetInventoryReport) {
+                        isAssetInventoryReport = true;
+                        if ($.fn.DataTable.isDataTable('#InventoryTable')) {
+                            $('#InventoryTable').DataTable().destroy();
+                        }
+                        AssetInventoryReport();
+                    }
+                });
+
+
+                // Select2 Initialize Here
+
+                $('#filter-asset-type').select2({
+                    dropdownAutoWidth: true,
+
+                });
+                $('#filter-department').select2({
+                    dropdownAutoWidth: true,
+
+                });
+                $('#filter-asset-location').select2({
+                    dropdownAutoWidth: true,
+
+                });
+                $('#filter-asset-status').select2({
+                    dropdownAutoWidth: true,
+
+                });
+
+
+
+
+
+
 
 
             });
