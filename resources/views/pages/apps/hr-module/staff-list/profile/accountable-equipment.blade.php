@@ -13,7 +13,7 @@
                 </th>
                 <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
                 {{-- <th class="text-center align-middle text-nowrap px-5">Assigned By</th> --}}
-                <th class="text-center align-middle text-nowrap px-5">Authorized Staff</th>
+                <th class="text-center align-middle text-nowrap px-5">Authorized Users</th>
                 <th class="text-center align-middle text-nowrap px-5">Attachment</th>
                 <th class="text-center align-middle text-nowrap px-5">Last Maintenance Date
                 </th>
@@ -150,7 +150,13 @@
                 fixedColumns: {
                     leftColumns: 4
                 },
-
+                initComplete: function() {
+                    const $tableWrapper = $('#accountableEquipmentTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 ajax: {
                     url: "{{ url('accountable-equipment.data') }}",
                     type: "GET",

@@ -711,7 +711,7 @@
                             </div>
 
                             <div class="col-sm-12 d-flex mt-7">
-                                <label class="w-250px">Employee</label>
+                                <label class="w-250px">Employee (users)</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px" id="AssetAssigEmployeeId"
                                         name="employee_id[]" data-placeholder="Select Employee"
