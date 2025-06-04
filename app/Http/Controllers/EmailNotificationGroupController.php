@@ -58,9 +58,9 @@ class EmailNotificationGroupController extends Controller
             'cc' => 'string|nullable',
             'bc' => 'string|nullable',
             'email_body' => 'string|nullable',
-            'email_subject' => 'string|nullable', 
+            'email_subject' => 'string|nullable',
         ]);
-    
+
         try {
             $emailNotificationGroup = new EmailNotificationGroup([
                 'group_name' => $request->input('group_name'),
@@ -72,19 +72,19 @@ class EmailNotificationGroupController extends Controller
                 'cc' => $request->input('cc'),
                 'bc' => $request->input('bc'),
                 'email_body' => $request->input('email_body'),
-                'email_subject' => $request->input('email_subject'), 
+                'email_subject' => $request->input('email_subject'),
             ]);
-    
+
             $emailNotificationGroup->save();
-    
+
             Flasher::addSuccess('Email Notification Group created');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
             ];
-    
+
             return response()->json($response);
-    
+
         } catch (\Exception $e) {
             Flasher::addError('An error occurred while creating the email notification group.');
             $response = [
@@ -109,10 +109,10 @@ class EmailNotificationGroupController extends Controller
             'email_body' => 'string|nullable',
             'email_subject' => 'string|nullable', // Add validation for email_subject
         ]);
-    
+
         try {
             $emailNotificationGroup = EmailNotificationGroup::findOrFail($id);
-    
+
             $emailNotificationGroup->update([
                 'group_name' => $request->input('group_name'),
                 'email_addresses' => $request->input('email_addresses'),
@@ -125,15 +125,15 @@ class EmailNotificationGroupController extends Controller
                 'email_body' => $request->input('email_body'),
                 'email_subject' => $request->input('email_subject'), // Add email_subject field
             ]);
-    
-            Flasher::addSuccess('Email Notification Group updated!';
+
+            Flasher::addSuccess('Email Notification Group updated!');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
             ];
-    
+
             return response()->json($response);
-    
+
         } catch (\Exception $e) {
             Flasher::addError('An error occurred while updating the email notification group.');
             $response = [
@@ -151,7 +151,7 @@ class EmailNotificationGroupController extends Controller
         $group = EmailNotificationGroup::findOrFail($id);
         $group->delete();
 
-        Flasher::addSuccess('Email notification group deleted!';
+        Flasher::addSuccess('Email notification group deleted!');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
