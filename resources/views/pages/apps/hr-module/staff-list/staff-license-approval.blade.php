@@ -103,14 +103,14 @@
                         <div class="modal-body py-2">
                             <form id="approvalLicenceForm">
                                 <div class="row">
-                                    <div class="col-sm-12 d-flex mt-4">
+                                    <div class="col-sm-12 d-flex mt-7">
                                         <label class=" w-175px">Staff</label>
                                         <div class="input-group">
 
                                             {{ $employee->name }}
                                         </div>
                                     </div>
-                                    <div class="col-sm-12 d-flex mt-4">
+                                    <div class="col-sm-12 d-flex mt-7">
                                         <label class=" w-150px">License</label>
                                         <div class="input-group ms-6">
                                             <select class="input rounded h-25px" data-control="select2" id="license"
@@ -124,14 +124,14 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-sm-12 d-flex mt-4">
+                                    <div class="col-sm-12 d-flex mt-7">
                                         <label class="w-175px">DOI</label>
                                         <div class="input-group">
                                             <input type="text" class="rounded input dmyDatepicker" id="doi"
                                                 value="{{ $from_date ?? '' }}">
                                         </div>
                                     </div>
-                                    <div class="col-sm-12 d-flex mt-4">
+                                    <div class="col-sm-12 d-flex mt-7 mb-4">
                                         <label class="w-175px">DEX</label>
                                         <div class="input-group">
                                             <input type="text" class="rounded input dmyDatepicker" id="dex"
@@ -141,7 +141,7 @@
                                 </div>
                             </form>
                         </div>
-                        <div class="modal-footer pt-0">
+                        <div class="modal-footer py-4">
                             <div class=" d-flex mt-4">
                                 <button class="submitButton" id="attachBtn">Attach</button>
                             </div>

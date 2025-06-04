@@ -229,7 +229,7 @@
                     <label for="newGroupName" class="w-150px">Group Name</label>
                     <input type="text" id="newGroupName" class="input rounded">
                 </div>
-                <div class="col-sm-12 d-flex mt-4">
+                <div class="col-sm-12 d-flex mt-7">
                     <label for="newGroupLocalName" class="w-150px">Group Name (Local)</label>
                     <input type="text" id="newGroupLocalName" class="input rounded">
                 </div>

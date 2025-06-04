@@ -14,15 +14,16 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-direction: column;
             font-weight: bold;
             color: #fff;
-            margin-top: -35px
+            margin-top: -35px;
         }
 
         .news-ticker-item {
-            position: absolute;
-            opacity: 0;
-            transform: translateY(-100%);
+            display: none;
+            /* 🔒 Hide all by default */
+            width: 96%;
         }
 
         .news-ticker-item span {
@@ -39,57 +40,53 @@
             margin-left: 15px;
             top: 6px;
             transform: skewX(-20deg);
-            /* display: inline-block; */
-        }
-
-        .news-ticker-item .title::before {
-            left: -8px;
-        }
-
-        .news-ticker-item .title::after {
-            right: -8px;
         }
 
         .news-ticker-item .announcement {
             background-color: #e63600;
             font-size: 15px;
             transform: skewX(-20deg);
-            /* display: inline-block; */
-        }
-
-        /* Animations - keep as is */
-        .news-ticker-item.animate-in {
-            animation: slideInFromTop 1s forwards;
-        }
-
-        .news-ticker-item.animate-out {
-            animation: slideOutToBottom 1s forwards;
+            min-height: 55px !important;
         }
 
         .news-ticker-item .unskew {
-            /* display: inline-block; */
-            transform: skewX(20deg);
+            transform: skewX(20deg) !important;
+            margin-top: -10px;
+        }
+
+        .animation {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(-100%);
+        }
+
+        .animation.animate-in {
+            animation: slideInFromTop 0.5s forwards;
+        }
+
+        .animation.animate-out {
+            animation: slideOutToBottom 0.5s forwards;
         }
 
         @keyframes slideInFromTop {
-            0% {
+            from {
                 opacity: 0;
                 transform: translateY(-100%);
             }
 
-            100% {
+            to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
 
         @keyframes slideOutToBottom {
-            0% {
+            from {
                 opacity: 1;
                 transform: translateY(0);
             }
 
-            100% {
+            to {
                 opacity: 0;
                 transform: translateY(100%);
             }
@@ -112,26 +109,26 @@
                 <div class="news-ticker-container mb-2 cursor-pointer ps-3" id="newsTicker">
                     @foreach ($CriticalAnnouncements as $announcement)
                         <div class="news-ticker-item" style="width: 96%">
-
                             <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
                                 class="w-100 text-light" target="_blank">
-                                <span class="title py-1 text-dark">
-                                    <span class="unskew p-0 fs-7">{{ $announcement->title }}</span>
+
+                                <span class="title py-1 text-dark min-w-200px text-center">
+                                    <span class="unskew p-0 fs-7 animation">{{ $announcement->title }}</span>
                                 </span>
 
                                 <div class="w-100 d-flex">
                                     <span class="announcement w-100 text-start">
-                                        <span class="unskew p-0 fs-5">
+                                        <span class="unskew p-0 fs-5 animation">
                                             {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}
                                             - {{ $announcement->announcement }}
                                         </span>
                                     </span>
                                 </div>
-
                             </a>
                         </div>
                     @endforeach
                 </div>
+
             </div>
         </div>
     @endif
@@ -334,14 +331,14 @@
                         <li class="nav-item-inner" role="presentation">
                             <a role="tab" aria-selected="false" href="#" data-bs-toggle="tab"
                                 class="active" tabindex="-1"> <button type="button"
-                                    class="btn m-btn--pill m-btn--air btn-flex w-75px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Departure
+                                    class="btn m-btn--pill m-btn--air btn-flex w-85px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark justify-content-center">Departures
                                 </button>
                             </a>
                         </li>
                         <li class="nav-item-inner ms-xxl-2 me-2 ms-lg-0 w-75px" role="presentation">
                             <a role="tab" aria-selected="true" href="#" data-bs-toggle="tab"
                                 class="" tabindex="-1"><button type="button"
-                                    class="btn m-btn--pill m-btn--air btn-flex fw-bold w-75px text-center justify-content-center btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrival
+                                    class="rounded p-1 border-0 h-30px btn-flex fw-bold w-85px text-center justify-content-center btn-smms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrivals
                                 </button>
                             </a>
                         </li>
@@ -1664,41 +1661,52 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const ticker = document.getElementById('newsTicker');
-            const items = ticker.querySelectorAll('.news-ticker-item');
+            const items = Array.from(ticker.querySelectorAll('.news-ticker-item'));
             let current = 0;
             let inStartTime = null;
-            let remainingInTime = 6000; // milliseconds
-            let displayTimeout = null;
+            let remainingInTime = 6000;
             let outTimeout = null;
             let isPaused = false;
 
+            function getAnimationsFor(index) {
+                return items[index].querySelectorAll('.animation');
+            }
+
             function clearAnimations() {
-                items.forEach(item => {
-                    item.classList.remove('animate-in', 'animate-out');
-                    item.style.zIndex = '0';
+                items.forEach((item) => {
+                    item.style.display = 'none'; // Hide all items
+                    item.querySelectorAll('.animation').forEach(el => {
+                        el.classList.remove('animate-in', 'animate-out');
+                        el.style.zIndex = '0';
+                    });
                 });
             }
 
             function scheduleOutAnimation(index) {
                 outTimeout = setTimeout(() => {
-                    const item = items[index];
-                    item.classList.remove('animate-in');
-                    item.classList.add('animate-out');
+                    const elements = getAnimationsFor(index);
+                    elements.forEach(el => {
+                        el.classList.remove('animate-in');
+                        el.classList.add('animate-out');
+                    });
 
                     setTimeout(() => {
                         current = (index + 1) % items.length;
-                        if (!isPaused) {
-                            showItem(current);
-                        }
-                    }, 1000); // Out animation duration
+                        if (!isPaused) showItem(current);
+                    }, 1000);
                 }, remainingInTime);
             }
 
             function showItem(index) {
                 clearAnimations();
                 const item = items[index];
-                item.classList.add('animate-in');
-                item.style.zIndex = '2';
+                item.style.display = 'block'; // Only show the current item
+
+                const elements = getAnimationsFor(index);
+                elements.forEach(el => {
+                    el.classList.add('animate-in');
+                    el.style.zIndex = '2';
+                });
 
                 inStartTime = Date.now();
                 remainingInTime = 6000;
@@ -1708,7 +1716,6 @@
 
             function pauseTicker() {
                 isPaused = true;
-                clearTimeout(displayTimeout);
                 clearTimeout(outTimeout);
 
                 const elapsed = Date.now() - inStartTime;
@@ -1726,8 +1733,9 @@
             ticker.addEventListener('mouseenter', pauseTicker);
             ticker.addEventListener('mouseleave', resumeTicker);
 
-            showItem(current); // Start ticker
+            showItem(current);
         });
+
 
         // cb(start, end);
         // Initialize the date range picker

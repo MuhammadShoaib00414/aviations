@@ -211,7 +211,7 @@
             <div class="col-lg-3 col-sm-6">
                 <div class="my-3 d-flex justify-content-center align-items-center">
                     <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
-                    {{-- <div class="d-flex justify-content-center flex-column">
+                        {{-- <div class="d-flex justify-content-center flex-column">
                             @php
                                 if (isset($employee->user) && !empty($employee->user->avatar)) {
                                     $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
@@ -471,20 +471,19 @@
                 </a>
             </li>
         @endcan
-
-        @can('Staff Profile License Approvals')
-            <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
-                    data-bs-toggle="tab" href="#modules-permissions" role="tab" id="modulePermissionTab">
-                    {{ __('Modules Permissions') }}
-                </a>
-            </li>
-        @endcan
+        {{-- @can('Staff Profile License Approvals') --}}
+        <li class="nav-item-inner px-0" role="presentation">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                data-bs-toggle="tab" href="#LeaveManagement" role="tab" id="LeaveManagementTab">
+                {{ __('Leave Management') }}
+            </a>
+        </li>
+        {{-- @endcan --}}
         @can('Staff Profile Rosters / Hours')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#rosters-hours" role="tab">
-                    {{ __('Rosters / Hours') }}
+                    {{ __('Rosters') }}
                 </a>
             </li>
         @endcan
@@ -497,6 +496,14 @@
                 </a>
             </li>
         @endcan
+        {{-- @can('Staff Profile License Approvals') --}}
+        <li class="nav-item-inner px-0" role="presentation">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                data-bs-toggle="tab" href="#AssetManagement" role="tab" id="AssetManagementTab">
+                {{ __('Assets Management') }}
+            </a>
+        </li>
+        {{-- @endcan --}}
     </ul>
 
     <!-- Tab Content -->
@@ -526,13 +533,16 @@
 
             </div>
         @endcan
-
-        @can('Staff Profile License Approvals')
-            <div class="tab-pane fade" id="modules-permissions" role="tabpanel">
-                @include('pages.apps.hr-module.staff-list.module-permissions')
+        {{-- @can('Staff Profile License Approvals') --}}
+            <div class="tab-pane fade" id="LeaveManagement" role="tabpanel">
+                @include('pages.apps.hr-module.staff-list.leaveManagementMain')
             </div>
-        @endcan
-
+        {{-- @endcan --}}
+        {{-- @can('Staff Profile License Approvals') --}}
+            <div class="tab-pane fade" id="AssetManagement" role="tabpanel">
+                @include('pages.apps.hr-module.staff-list.AssetManagementMain')
+            </div>
+        {{-- @endcan --}}
         @can('Staff Profile Rosters / Hours')
             <div class="tab-pane fade" id="rosters-hours" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-roster-hours')
