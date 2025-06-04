@@ -2740,8 +2740,6 @@ class StaffWatchController extends Controller
         return response()->json(['success' => true, 'message' => 'Services attached. ']);
     }
 
-
-
     public function sequenceServiceMultiAssign(Request $request)
     {
 
@@ -2821,7 +2819,7 @@ class StaffWatchController extends Controller
 
         $airportId = $request->get('airport_id');
         $date = Carbon::parse($request->get('date'))->toDateString();
-        $excludedServices = ['TRC', 'LOFO']; // unwanted services
+        $excludedServices = [36, 56, 38, 57, 37]; // unwanted services
 
         // Step 1: Get all unassigned staff sequences
         $unassignedSequences = StaffSequence::with('slaService.airlineSla.services')
@@ -2829,7 +2827,7 @@ class StaffWatchController extends Controller
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotNull('sla_id')
-            ->orderBy('sla_time_in') // Optional: better chronological order
+            ->orderBy('sla_time_in')
             ->get();
 
         // Step 2: Get all employees of this airport
@@ -2852,25 +2850,20 @@ class StaffWatchController extends Controller
             $sequenceEnd = Carbon::parse($sequence->sla_time_out);
 
             // Excluding unwanted services
-            $serviceName = optional($sequence->slaService->airlineSla->services)->abbr;
+            $serviceName = optional($sequence->slaService->airlineSla->services)->id;
 
-            if (!$serviceId || in_array(strtoupper($serviceName), $excludedServices)) continue;
+            if (!$serviceId || in_array(strtoupper($serviceName), $excludedServices)) {
+                $sequence->row = 500;
+                $sequence->save();
+                continue;
+            }
 
             $trackerKey = $flightId . '_' . $serviceId;
+            $assigned = false; // Track if anyone is assigned
 
             foreach ($employees as $employee) {
-                // Check if already assigned to any service of this flight
-                $assignedToSameFlight = $employee->staffSequence->contains(function ($existing) use ($flightId) {
-                    return $existing->flight_id === $flightId;
-                });
-
-                if ($assignedToSameFlight) {
-                    continue;
-                }
                 // Prevent multiple assignments for same flight & service
-                if (in_array($employee->id, $assignedTracker[$trackerKey] ?? [])) {
-                    continue;
-                }
+                if (in_array($employee->id, $assignedTracker[$trackerKey] ?? [])) continue;
 
                 // Check if employee has the required airline service
                 $hasService = $employee->staffAirlineServices
@@ -2888,8 +2881,18 @@ class StaffWatchController extends Controller
                     return $sequenceStart->lt($existingEnd) && $existingStart->lt($sequenceEnd);
                 });
 
-                if ($hasTimeConflict) {
-                    continue; // This employee has a conflicting assignment
+                if ($hasTimeConflict) continue;
+
+
+                // Get latest end time of this employee's existing sequences
+                $lastAssigned = $employee->staffSequence->sortByDesc('sla_time_out')->first();
+
+                if ($lastAssigned) {
+                    $lastEndTime = Carbon::parse($lastAssigned->sla_time_out);
+
+                    if ($this->isGapTooLargeSwap($lastEndTime, $sequenceStart)) {
+                        continue; // Too much idle gap, skip this employee
+                    }
                 }
 
                 // assign the employee
@@ -2901,8 +2904,14 @@ class StaffWatchController extends Controller
 
                 // Add it to their loaded staffSequence so future checks include this one
                 $employee->staffSequence->push($sequence);
+                $assigned = true;
 
                 break; // Go to next unassigned sequence
+            }
+            // If no employee was assigned, mark row as 499
+            if (!$assigned) {
+                $sequence->row = 499;
+                $sequence->save();
             }
         }
 
