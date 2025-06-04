@@ -126,7 +126,7 @@
                 <th class="text-center align-middle text-nowrap px-5">Employee</th>
                 <th class="text-center align-middle text-nowrap px-5">Document</th>
                 <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
-                <th class="text-center align-middle text-nowrap px-5">Assigned Employee</th>
+                <th class="text-center align-middle text-nowrap px-5">Authorized Employee</th>
                 <th class="text-center align-middle text-nowrap px-5">Attachment</th>
                 <th class="text-center align-middle text-nowrap px-5">Year of Manufacture</th>
                 <th class="text-center align-middle text-nowrap px-5">Specifications</th>
@@ -1109,7 +1109,7 @@
                             </div>
 
                             <div class="col-sm-12 d-flex mt-7">
-                                <label class="w-250px">Assigned Employee</label>
+                                <label class="w-250px">Authorized users</label>
                                 <div class="input-group h-25px">
                                     <select autocomplete="off" multiple="multiple"
                                         class="AddEquipAssignEmpId input rounded h-25px" name="employee_id[]"

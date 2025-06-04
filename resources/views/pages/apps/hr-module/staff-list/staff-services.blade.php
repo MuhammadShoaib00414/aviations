@@ -23,6 +23,7 @@
         justify-content: center;
         align-items: center;
     }
+
     .plane-animation {
         width: 100px;
         height: 100px;
@@ -70,15 +71,23 @@
         appearance: none;
         print-color-adjust: exact;
     }
+
+    #kt_table_handling_airline_service tr {
+        background-color: white !important;
+        height: 35px;
+    }
+
+    #kt_table_handling_airline_service p {
+        margin-bottom: 0rem !important
+    }
+
+    #kt_table_handling_airline_service .checkbox-container:has(> input:disabled:checked)::after {
+        line-height:15px !important
+    }
 </style>
 @php
     $services = \App\Models\Admin\Service::select('id', 'abbr')->get();
 @endphp
-<style>
-    #kt_table_handling_airline_service tr {
-        background-color: white !important
-    }
-</style>
 <div id="flash-message-container">
     {!! Flasher::render() !!}
 </div>

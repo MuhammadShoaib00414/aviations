@@ -80,14 +80,6 @@
 
             </ul>
         </div>
-        <div class="col-lg-2 d-flex justify-content-end">
-            {{-- <a href="{{ url('Admin-Inventory') }}" target="_blank">
-                <button class="submitButton w-150px me-0" fdprocessedid="4h9q9">Asset Inventory Report</button>
-            </a> --}}
-            {{-- <a href="{{url('Admin-Inventory')}}" target="_blank">
-                <button class="submitButton submitButton-orange w-90px" fdprocessedid="4h9q9">Asset Type</button>
-            </a> --}}
-        </div>
     </div>
     <div class="tab-content">
         @can('Asset')
@@ -321,36 +313,6 @@
         @endcan
 
     </div>
-
-
-
-
-
-
-    {{-- <div id="documentModal" class="modal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <div class="d-flex align-items-center">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        <h5 class="modal-title fs-6 text-white fw-bold">
-                            Document Viewer
-                        </h5>
-                    </div>
-                    <button type="button"
-                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <img id="documentImage" src="" alt="Document" class="img-fluid">
-                </div>
-            </div>
-        </div>
-    </div> --}}
-
-
     @push('scripts')
         {{-- Other Js Code Here --}}
         <script>

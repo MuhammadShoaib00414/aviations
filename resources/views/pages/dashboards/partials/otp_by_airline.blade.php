@@ -12,14 +12,14 @@
                     <li class="nav-item-inner" role="presentation">
                         <a role="tab" aria-selected="false" href="#departure-pane" data-bs-toggle="tab"
                             class="active" tabindex="-1"> <button type="button"
-                                class="btn m-btn--pill m-btn--air btn-flex w-75px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Departure
+                                class="btn m-btn--pill m-btn--air btn-flex w-85px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark justify-content-center">Departures
                             </button>
                         </a>
                     </li>
                     <li class="nav-item-inner ms-xxl-2 me-2 ms-lg-0 w-75px" role="presentation">
                         <a role="tab" aria-selected="true" href="#arrival-pane" data-bs-toggle="tab" class=""
                             tabindex="-1"><button type="button"
-                                class="btn m-btn--pill m-btn--air btn-flex fw-bold w-75px text-center justify-content-center btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrival
+                                    class="rounded p-1 h-30px border-0 btn-flex fw-bold w-85px text-center justify-content-center btn-smms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrivals
                             </button>
                         </a>
                     </li>
