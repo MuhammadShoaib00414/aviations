@@ -198,7 +198,7 @@ class AirlineLibraryController extends Controller
             'details' => $validatedData['details'] ?? null,
         ];
 
-        
+
         // Old Folder Id Save Here
 
         $OldFolderID = $validatedData['folder_id'];
@@ -676,7 +676,7 @@ class AirlineLibraryController extends Controller
                     $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
                 }
 
-                $message = 'Folder updated;
+                $message = 'Folder updated';
             } else {
                 // Create a new folder
                 $folder = LibraryClosure::create($validatedData);
