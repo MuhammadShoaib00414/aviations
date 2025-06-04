@@ -53,7 +53,6 @@ class AttendanceController extends Controller
     public function timeIn(Request $request)
     {
 
-
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
         $ip = $request->ip();
@@ -112,7 +111,15 @@ class AttendanceController extends Controller
         $attendance->used_proxy = $usedProxyStatus;
         $attendance->save();
 
-        return RESTAPIHelper::response('Clock In recorded', true, 'Clock In recorded');
+        $data = [
+            'clock in' => $attendance->time_in,
+            'clock out' => null,
+            'status' => $attendance->status,
+            'total_hours' => null,
+        ];
+
+        return RESTAPIHelper::response($data , true, 'Clock In recorded');
+
 
     }
 
@@ -209,7 +216,23 @@ class AttendanceController extends Controller
         $attendance->time_out_cityName = $location->cityName ?? null;
         $attendance->save();
 
-        return RESTAPIHelper::response('Clock Out recorded', true, 'Clock Out recorded');
+        $timeIn = Carbon::createFromFormat('H:i', $attendance->time_in);
+        $timeOut = Carbon::createFromFormat('H:i', $attendance->time_out);
+
+        if ($timeOut->lessThan($timeIn)) {
+            $timeOut->addDay();
+        }
+
+        $total_hours = $timeIn->diffInMinutes($timeOut) / 60;
+
+        $data = [
+            'clock in' => null,
+            'clock out' => $attendance->time_out,
+            'status' => $attendance->status,
+            'total_hours' => round($total_hours, 2),
+        ];
+
+        return RESTAPIHelper::response($data, true, 'Clock Out recorded');
 
     }
 
