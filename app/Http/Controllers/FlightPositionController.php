@@ -131,7 +131,7 @@ class FlightPositionController extends Controller
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
-            // ->whereIn('flight_id', $flights_id)
+            ->whereIn('flight_id', $flights_id)
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')

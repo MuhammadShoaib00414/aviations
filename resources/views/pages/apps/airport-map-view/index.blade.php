@@ -2358,57 +2358,57 @@
             function findBestBadgePosition(marker, existingBadges, map, aircraftRotation = 0) {
                 const markerPoint = map.latLngToContainerPoint(marker.getLatLng());
                 
-                // Calculate tail position first (preferred position) - increased distance
-                const tailOffset = calculateTailPosition(aircraftRotation, 75);
+                // Calculate tail position first (preferred position) - optimal distance for good spacing
+                const tailOffset = calculateTailPosition(aircraftRotation, 80);
                 
-                // Define positions in order of preference: tail first, then sides, then front
+                // Define positions in order of preference: tail first, then sides, then front - optimal distances
                 const positions = [
-                    // Primary: Near aircraft tail - further away
+                    // Primary: Near aircraft tail - good spacing
                     { 
                         anchor: [60 - tailOffset.x, 15 - tailOffset.y], 
                         className: 'badge-tail',
                         priority: 1
                     },
-                    // Secondary: Perpendicular to aircraft (left and right of body) - increased distance
+                    // Secondary: Perpendicular to aircraft (left and right of body) - optimal distance
                     { 
-                        anchor: [60 - 65, 15], 
+                        anchor: [60 - 70, 15], 
                         className: 'badge-left',
                         priority: 2
                     },
                     { 
-                        anchor: [60 + 65, 15], 
+                        anchor: [60 + 70, 15], 
                         className: 'badge-right',
                         priority: 2
                     },
-                    // Tertiary: Above and below - increased distance
+                    // Tertiary: Above and below - optimal distance
                     { 
-                        anchor: [60, 15 - 65], 
+                        anchor: [60, 15 - 70], 
                         className: 'badge-top',
                         priority: 3
                     },
                     { 
-                        anchor: [60, 15 + 65], 
+                        anchor: [60, 15 + 70], 
                         className: 'badge-bottom',
                         priority: 3
                     },
-                    // Quaternary: Diagonal positions - further away
+                    // Quaternary: Diagonal positions - good spacing
                     { 
-                        anchor: [60 - 55, 15 - 55], 
+                        anchor: [60 - 60, 15 - 60], 
                         className: 'badge-top-left',
                         priority: 4
                     },
                     { 
-                        anchor: [60 + 55, 15 - 55], 
+                        anchor: [60 + 60, 15 - 60], 
                         className: 'badge-top-right',
                         priority: 4
                     },
                     { 
-                        anchor: [60 - 55, 15 + 55], 
+                        anchor: [60 - 60, 15 + 60], 
                         className: 'badge-bottom-left',
                         priority: 4
                     },
                     { 
-                        anchor: [60 + 55, 15 + 55], 
+                        anchor: [60 + 60, 15 + 60], 
                         className: 'badge-bottom-right',
                         priority: 4
                     }
@@ -2461,12 +2461,12 @@
                     }
                 }
 
-                // If all positions have collisions, create a spiral pattern - much further away
-                const spiralRadius = 100;
+                // If all positions have collisions, create a spiral pattern - good spacing
+                const spiralRadius = 90;
                 const spiralStep = Math.PI / 8; // 22.5 degrees for more positions
                 for (let i = 0; i < 16; i++) {
                     const angle = i * spiralStep;
-                    const distance = spiralRadius + (i * 20);
+                    const distance = spiralRadius + (i * 18);
                     const x = Math.cos(angle) * distance;
                     const y = Math.sin(angle) * distance;
                     
@@ -2506,16 +2506,16 @@
                     }
                 }
 
-                // Ultimate fallback - stack vertically with unique offset, far from aircraft
-                const fallbackOffset = existingBadges.length * 40;
+                // Ultimate fallback - stack vertically with unique offset, good distance from aircraft
+                const fallbackOffset = existingBadges.length * 35;
                 return {
-                    anchor: [60, 15 - 90 - fallbackOffset],
+                    anchor: [60, 15 - 85 - fallbackOffset],
                     className: 'badge-fallback',
                     rect: {
                         left: markerPoint.x - 60,
-                        top: markerPoint.y - (90 + fallbackOffset),
+                        top: markerPoint.y - (85 + fallbackOffset),
                         right: markerPoint.x + 60,
-                        bottom: markerPoint.y - (65 + fallbackOffset)
+                        bottom: markerPoint.y - (60 + fallbackOffset)
                     }
                 };
             }
