@@ -16,20 +16,29 @@
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <style>
+            
             .last_updated_date_class {
                 display: inline-block;
-                padding: 0px 0px;
+                padding: 4px 2px 2px 2px;
                 border-radius: 0px;
-                background: linear-gradient(#003f00, #007107);
-                border-color: #000;
+                /* background: linear-gradient(#003f00, #007107); */
+                /* border-color: #000; */
                 border-width: 2px;
                 color: white;
                 font-weight: bold;
                 font-family: Arial, sans-serif;
-                border: 1px solid black;
+                /* border: 1px solid black; */
                 text-align: center;
-                min-width: 160px;
-                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+                min-width: 100px;
+                /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); */
+                background: gray;
+                border-radius: 3px;
+                position: absolute;
+                right: -45px;
+            }
+
+            .last_updated_date_class span.fixd_style {
+                color: white !important;
             }
 
             #map {
@@ -363,8 +372,8 @@
             }
 
             /*.tab-pane {
-                                                                        animation: slideIn 0.5s ease-in-out;
-                                                                    }*/
+                                                                                animation: slideIn 0.5s ease-in-out;
+                                                                            }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -503,7 +512,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                                                                        min-width: 315px;*/
+                                                                                min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -601,14 +610,14 @@
             }
 
             /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                                                                        content: "";
-                                                                        position: absolute;
-                                                                        width: 6px;
-                                                                        min-height: 46px;
-                                                                        background-color: #0040ff;
-                                                                        top: 0px;
-                                                                        left: 0px;
-                                                                    }*/
+                                                                                content: "";
+                                                                                position: absolute;
+                                                                                width: 6px;
+                                                                                min-height: 46px;
+                                                                                background-color: #0040ff;
+                                                                                top: 0px;
+                                                                                left: 0px;
+                                                                            }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -847,10 +856,10 @@
             .leftPanelItemActive {
                 background: pink;
                 /* background: #4b0004;
-                            background: linear-gradient(#750000, #4b0004);
-                            border-color: #000;
-                            border-width: 2px;
-                            /* border-radius: 5px; */
+                                    background: linear-gradient(#750000, #4b0004);
+                                    border-color: #000;
+                                    border-width: 2px;
+                                    /* border-radius: 5px; */
                 /* box-shadow: 1px 2px 1px rgba(0, 0, 0, .5);  */
 
             }
@@ -911,7 +920,7 @@
             }
 
             .tabLowerTrc2 {
-                padding: 40px !important !important;
+                padding: 40px !important;
                 display: inline-table !important;
             }
 
@@ -1217,8 +1226,8 @@
 
             /* Additional styling */
             /*.scroll-y {
-                                                                        overflow-y: auto;
-                                                                    }*/
+                                                                                overflow-y: auto;
+                                                                            }*/
 
             /* Make card-header sticky */
             .sticky {
@@ -1267,9 +1276,9 @@
             }
 
             /*.cfgHeading, .bkdHeading, .actHeading {
-                                                                        font-weight:700!important;
-                                                                        color: rgb(12, 175, 85)!important;
-                                                                    }*/
+                                                                                font-weight:700!important;
+                                                                                color: rgb(12, 175, 85)!important;
+                                                                            }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1637,7 +1646,7 @@
     </div>
     @push('scripts')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-        <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
+        <!-- <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script> -->
         <script
             src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
@@ -2309,55 +2318,299 @@
             };
             customZoomControl.addTo(map);
 
+            // Calculate bearing between two points (for aircraft rotation)
+            function calculateBearing(lat1, lng1, lat2, lng2) {
+                const toRadians = (degrees) => degrees * (Math.PI / 180);
+                const toDegrees = (radians) => radians * (180 / Math.PI);
+
+                const deltaLng = toRadians(lng2 - lng1);
+                const lat1Rad = toRadians(lat1);
+                const lat2Rad = toRadians(lat2);
+
+                const y = Math.sin(deltaLng) * Math.cos(lat2Rad);
+                const x = Math.cos(lat1Rad) * Math.sin(lat2Rad) - Math.sin(lat1Rad) * Math.cos(lat2Rad) * Math.cos(deltaLng);
+
+                let bearing = toDegrees(Math.atan2(y, x));
+                return (bearing + 360) % 360; // Normalize to 0-360 degrees
+            }
+
+            // Check if two rectangles overlap
+            function rectanglesOverlap(rect1, rect2) {
+                return !(rect1.right < rect2.left || 
+                        rect2.right < rect1.left || 
+                        rect1.bottom < rect2.top || 
+                        rect2.bottom < rect1.top);
+            }
+
+            // Calculate position near aircraft tail based on rotation
+            function calculateTailPosition(rotation, distance = 60) {
+                // Tail is opposite to aircraft heading (180 degrees from nose)
+                const tailAngle = (rotation + 180) % 360;
+                const radians = (tailAngle * Math.PI) / 180;
+                
+                return {
+                    x: Math.cos(radians) * distance,
+                    y: Math.sin(radians) * distance
+                };
+            }
+
+            // Find best position for badge to avoid collisions
+            function findBestBadgePosition(marker, existingBadges, map, aircraftRotation = 0) {
+                const markerPoint = map.latLngToContainerPoint(marker.getLatLng());
+                
+                // Calculate tail position first (preferred position) - optimal distance for good spacing
+                const tailOffset = calculateTailPosition(aircraftRotation, 80);
+                
+                // Define positions in order of preference: tail first, then sides, then front - optimal distances
+                const positions = [
+                    // Primary: Near aircraft tail - good spacing
+                    { 
+                        anchor: [60 - tailOffset.x, 15 - tailOffset.y], 
+                        className: 'badge-tail',
+                        priority: 1
+                    },
+                    // Secondary: Perpendicular to aircraft (left and right of body) - optimal distance
+                    { 
+                        anchor: [60 - 70, 15], 
+                        className: 'badge-left',
+                        priority: 2
+                    },
+                    { 
+                        anchor: [60 + 70, 15], 
+                        className: 'badge-right',
+                        priority: 2
+                    },
+                    // Tertiary: Above and below - optimal distance
+                    { 
+                        anchor: [60, 15 - 70], 
+                        className: 'badge-top',
+                        priority: 3
+                    },
+                    { 
+                        anchor: [60, 15 + 70], 
+                        className: 'badge-bottom',
+                        priority: 3
+                    },
+                    // Quaternary: Diagonal positions - good spacing
+                    { 
+                        anchor: [60 - 60, 15 - 60], 
+                        className: 'badge-top-left',
+                        priority: 4
+                    },
+                    { 
+                        anchor: [60 + 60, 15 - 60], 
+                        className: 'badge-top-right',
+                        priority: 4
+                    },
+                    { 
+                        anchor: [60 - 60, 15 + 60], 
+                        className: 'badge-bottom-left',
+                        priority: 4
+                    },
+                    { 
+                        anchor: [60 + 60, 15 + 60], 
+                        className: 'badge-bottom-right',
+                        priority: 4
+                    }
+                ];
+
+                // Sort positions by priority
+                positions.sort((a, b) => a.priority - b.priority);
+                
+                for (let position of positions) {
+                    const badgePoint = {
+                        x: markerPoint.x - position.anchor[0],
+                        y: markerPoint.y - position.anchor[1]
+                    };
+                    
+                    const badgeRect = {
+                        left: badgePoint.x,
+                        top: badgePoint.y,
+                        right: badgePoint.x + 120,
+                        bottom: badgePoint.y + 25
+                    };
+
+                    // SIGNIFICANTLY EXPANDED aircraft protection zone to prevent any overlap
+                    const aircraftRect = {
+                        left: markerPoint.x - 50,
+                        top: markerPoint.y - 50,
+                        right: markerPoint.x + 50,
+                        bottom: markerPoint.y + 50
+                    };
+
+                    // Skip if badge would overlap with aircraft icon
+                    if (rectanglesOverlap(badgeRect, aircraftRect)) {
+                        continue;
+                    }
+
+                    // Check for collisions with existing badges
+                    let hasCollision = false;
+                    for (let existingBadge of existingBadges) {
+                        if (rectanglesOverlap(badgeRect, existingBadge.rect)) {
+                            hasCollision = true;
+                            break;
+                        }
+                    }
+
+                    if (!hasCollision) {
+                        return {
+                            anchor: position.anchor,
+                            className: position.className,
+                            rect: badgeRect
+                        };
+                    }
+                }
+
+                // If all positions have collisions, create a spiral pattern - good spacing
+                const spiralRadius = 90;
+                const spiralStep = Math.PI / 8; // 22.5 degrees for more positions
+                for (let i = 0; i < 16; i++) {
+                    const angle = i * spiralStep;
+                    const distance = spiralRadius + (i * 18);
+                    const x = Math.cos(angle) * distance;
+                    const y = Math.sin(angle) * distance;
+                    
+                    const spiralRect = {
+                        left: markerPoint.x - 60 + x,
+                        top: markerPoint.y - 15 + y,
+                        right: markerPoint.x + 60 + x,
+                        bottom: markerPoint.y + 10 + y
+                    };
+
+                    // Check against expanded aircraft zone
+                    const aircraftRect = {
+                        left: markerPoint.x - 50,
+                        top: markerPoint.y - 50,
+                        right: markerPoint.x + 50,
+                        bottom: markerPoint.y + 50
+                    };
+
+                    if (rectanglesOverlap(spiralRect, aircraftRect)) {
+                        continue;
+                    }
+
+                    let spiralCollision = false;
+                    for (let existingBadge of existingBadges) {
+                        if (rectanglesOverlap(spiralRect, existingBadge.rect)) {
+                            spiralCollision = true;
+                            break;
+                        }
+                    }
+
+                    if (!spiralCollision) {
+                        return {
+                            anchor: [60 - x, 15 - y],
+                            className: 'badge-spiral',
+                            rect: spiralRect
+                        };
+                    }
+                }
+
+                // Ultimate fallback - stack vertically with unique offset, good distance from aircraft
+                const fallbackOffset = existingBadges.length * 35;
+                return {
+                    anchor: [60, 15 - 85 - fallbackOffset],
+                    className: 'badge-fallback',
+                    rect: {
+                        left: markerPoint.x - 60,
+                        top: markerPoint.y - (85 + fallbackOffset),
+                        right: markerPoint.x + 60,
+                        bottom: markerPoint.y - (60 + fallbackOffset)
+                    }
+                };
+            }
+
             // Create aircraft icon function
-            function createAircraftIcon() {
+            function createAircraftIcon(rotation = 0) {
                 return L.icon({
                     iconUrl: '/aircraft.png',
                     iconSize: [28, 28],
                     iconAnchor: [14, 14],
-                    className: 'aircraft-icon'
+                    className: `aircraft-icon aircraft-rotation-${Math.round(rotation)}`
                 });
             }
 
-            // Aircraft icon colors
-            var purpleIcon = createAircraftIcon('#FEBE10');
-            var blueIcon = createAircraftIcon('#FEBE10');
-            var cyanIcon = createAircraftIcon('#FEBE10');
+            // Aircraft icon colors (keeping original logic)
+            var purpleIcon = createAircraftIcon();
+            var blueIcon = createAircraftIcon();
+            var cyanIcon = createAircraftIcon();
 
             // Flight data - use existing data if available
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
             var markers = {};
+            var existingBadges = []; // Track badge positions for collision detection
 
-            function createMarkerWithLabel(point, icon) {
+            function createMarkerWithLabel(point, iconColor, index) {
                 console.log('point createMarkerWithLabel', point.tooltip_html_2);
-                // Create a div element for the marker label
-                const labelDiv = document.createElement('div');
-                labelDiv.className = 'marker-label';
+                
+                // Calculate aircraft rotation towards destination using schd_to
+                let rotation = 0;
+                if (point.flight_position?.schd_to && point.airport_coordinates) {
+                    const destAirportCode = point.flight_position.schd_to;
+                    const destAirport = point.airport_coordinates[destAirportCode];
+                    if (destAirport) {
+                        rotation = calculateBearing(
+                            point.flight_position.lat,
+                            point.flight_position.lon,
+                            destAirport.lat,
+                            destAirport.lng
+                        );
+                        console.log(`Aircraft rotating towards ${destAirportCode}: ${rotation}°`);
+                    } else {
+                        console.log(`Destination airport ${destAirportCode} not found in coordinates`);
+                    }
+                } else {
+                    console.log('Missing schd_to or airport_coordinates data');
+                }
 
-                // Extract flight info from the content
-                const contentDiv = document.createElement('div');
-                contentDiv.innerHTML = point.content;
-                const flightInfo = contentDiv.querySelector('.flight_info_top, .flightStandard')?.textContent?.trim() || 'Flight Info N/A';
-
-                // Create marker
+                // Create marker with calculated rotation and higher z-index
+                const aircraftIcon = createAircraftIcon(rotation);
                 const marker = L.marker([point.flight_position.lat, point.flight_position.lon], {
-                    icon: icon,
-                    rotationAngle: Math.floor(Math.random() * 360),
-                    rotationOrigin: 'center center'
+                    icon: aircraftIcon,
+                    zIndexOffset: 2000  // Much higher z-index to ensure aircraft is always on top
                 });
 
-                // Create label using L.divIcon
+                // Find best position for badge to avoid collisions (pass rotation for tail calculation)
+                const badgePosition = findBestBadgePosition(marker, existingBadges, map, rotation);
+
+                // Create label using L.divIcon with calculated position and lower z-index
                 const label = L.marker([point.flight_position.lat, point.flight_position.lon], {
                     icon: L.divIcon({
-                        className: 'flight-label',
+                        className: `flight-label ${badgePosition.className}`,
                         html: point.tooltip_html_2,
-                        iconSize: [100, 20],
-                        iconAnchor: [50, -10]
-                    })
+                        iconSize: [120, 25],
+                        iconAnchor: badgePosition.anchor
+                    }),
+                    zIndexOffset: 100  // Much lower z-index than aircraft
                 });
 
-                // Create a layer group to keep marker and label together
-                const group = L.layerGroup([marker, label]);
+                // Apply rotation and z-index via CSS after marker is added to map
+                setTimeout(() => {
+                    const iconElement = marker.getElement();
+                    if (iconElement) {
+                        iconElement.style.transform += ` rotate(${rotation}deg)`;
+                        iconElement.style.zIndex = '2001'; // Ensure aircraft stays on top
+                        iconElement.style.position = 'relative';
+                    }
+                    
+                    // Ensure label has lower z-index
+                    const labelElement = label.getElement();
+                    if (labelElement) {
+                        labelElement.style.zIndex = '100';
+                        labelElement.style.position = 'relative';
+                    }
+                }, 100);
+
+                // Store badge position for future collision detection
+                existingBadges.push({
+                    rect: badgePosition.rect,
+                    marker: marker,
+                    label: label,
+                    rotation: rotation
+                });
+
+                // Create a layer group with marker added after label to ensure proper layering
+                const group = L.layerGroup([label, marker]); // Label first, marker second for proper z-index
 
                 // Add popup to marker
                 const tooltipContent = $(point.content).attr('title');
@@ -2369,12 +2622,18 @@
 
                 marker.on('mouseover', function (e) {
                     this.openPopup();
-                    label.getElement().style.zIndex = '1000';
+                    // Ensure aircraft stays on top during hover
+                    if (this.getElement()) {
+                        this.getElement().style.zIndex = '2002';
+                    }
                 });
 
                 marker.on('mouseout', function (e) {
                     this.closePopup();
-                    label.getElement().style.zIndex = '';
+                    // Restore normal z-index
+                    if (this.getElement()) {
+                        this.getElement().style.zIndex = '2001';
+                    }
                 });
 
                 return group;
@@ -2383,76 +2642,283 @@
             // Add markers with labels to map
             flightData.forEach(function (point, index) {
                 if (point.flight_position?.lat && point.flight_position?.lon) {
-                    let icon;
+                    let iconColor;
                     switch (index % 3) {
-                        case 0: icon = purpleIcon; break;
-                        case 1: icon = blueIcon; break;
-                        default: icon = cyanIcon;
+                        case 0: iconColor = 'purple'; break;
+                        case 1: iconColor = 'blue'; break;
+                        default: iconColor = 'cyan';
                     }
 
-                    const markerGroup = createMarkerWithLabel(point, icon);
+                    const markerGroup = createMarkerWithLabel(point, iconColor, index);
                     markerGroup.addTo(map);
-                    markers[point.flight_id] = markerGroup;
+                    
+                    // Use index as unique identifier since flight_id might not be available
+                    const markerId = point.flight_position?.flight_id || `marker_${index}`;
+                    markers[markerId] = markerGroup;
                 }
+            });
+
+            // Update badge positions when map is zoomed or panned
+            map.on('zoomend moveend', function() {
+                existingBadges = []; // Clear existing positions
+                
+                // Recalculate all badge positions
+                flightData.forEach(function (point, index) {
+                    const markerId = point.flight_position?.flight_id || `marker_${index}`;
+                    if (point.flight_position?.lat && point.flight_position?.lon && markers[markerId]) {
+                        const markerGroup = markers[markerId];
+                        const layers = markerGroup.getLayers();
+                        
+                        if (layers.length >= 2) {
+                            const label = layers[0];  // Badge label (first in group)
+                            const marker = layers[1]; // Aircraft marker (second in group)
+                            
+                            // Recalculate rotation for this aircraft using schd_to
+                            let rotation = 0;
+                            if (point.flight_position?.schd_to && point.airport_coordinates) {
+                                const destAirportCode = point.flight_position.schd_to;
+                                const destAirport = point.airport_coordinates[destAirportCode];
+                                if (destAirport) {
+                                    rotation = calculateBearing(
+                                        point.flight_position.lat,
+                                        point.flight_position.lon,
+                                        destAirport.lat,
+                                        destAirport.lng
+                                    );
+                                }
+                            }
+                            
+                            // Find new position for this badge
+                            const badgePosition = findBestBadgePosition(marker, existingBadges, map, rotation);
+                            
+                            // Update label position
+                            label.setIcon(L.divIcon({
+                                className: `flight-label ${badgePosition.className}`,
+                                html: point.tooltip_html_2,
+                                iconSize: [120, 25],
+                                iconAnchor: badgePosition.anchor
+                            }));
+                            
+                            // Ensure proper z-index after repositioning
+                            setTimeout(() => {
+                                const iconElement = marker.getElement();
+                                if (iconElement) {
+                                    iconElement.style.transform = iconElement.style.transform.replace(/rotate\([^)]*\)/, '') + ` rotate(${rotation}deg)`;
+                                    iconElement.style.zIndex = '2001';
+                                    iconElement.style.position = 'relative';
+                                }
+                                
+                                const labelElement = label.getElement();
+                                if (labelElement) {
+                                    labelElement.style.zIndex = '100';
+                                    labelElement.style.position = 'relative';
+                                }
+                            }, 50);
+                            
+                            // Track this badge position
+                            existingBadges.push({
+                                rect: badgePosition.rect,
+                                marker: marker,
+                                label: label,
+                                rotation: rotation
+                            });
+                        }
+                    }
+                });
             });
 
             var style = document.createElement('style');
             style.textContent = `
-                ${style.textContent}
+                .aircraft-icon {
+                    transform-origin: center center;
+                    transition: transform 0.3s ease;
+                    z-index: 2001 !important;
+                    position: relative !important;
+                }
+                .leaflet-marker-icon.aircraft-icon {
+                    z-index: 2001 !important;
+                    position: relative !important;
+                }
                 .flight-label {
                     background: transparent;
                     border: none;
+                    z-index: 100 !important;
+                    position: relative !important;
                 }
-                .flight-label-content {
-                    background: rgba(255, 255, 255, 0.9);
-                    padding: 2px 6px;
+                .flight-label .fs-8,
+                .flight-label .last_updated_date_class {
+                    background: #6c757d !important; /* Gray background to match image */
+                    color: white !important;
+                    padding: 4px 8px;
                     border-radius: 4px;
                     font-size: 11px;
                     white-space: nowrap;
-                    border: 1px solid #ddd;
-                    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-                    text-align: center;
+                    border: none;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                    text-align: left;
                     pointer-events: none;
+                    min-width: 80px;
+                    position: relative;
+                    font-weight: bold;
+                    line-height: 1.2;
+                    z-index: 100 !important;
+                }
+                .flight-label .last_updated_date_class {
+                    position: static !important;
+                    right: auto !important;
+                    display: inline-block !important;
+                    min-width: auto !important;
+                    z-index: 100 !important;
+                }
+                /* Tail position gets a distinctive pointer */
+                .badge-tail .fs-8::after,
+                .badge-tail .last_updated_date_class::after {
+                    content: '';
+                    position: absolute;
+                    top: 50%;
+                    left: -6px;
+                    transform: translateY(-50%);
+                    width: 0;
+                    height: 0;
+                    border-top: 6px solid transparent;
+                    border-bottom: 6px solid transparent;
+                    border-right: 6px solid #6c757d;
+                    z-index: 100;
+                }
+                .badge-top .fs-8::after,
+                .badge-top .last_updated_date_class::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -5px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 0;
+                    height: 0;
+                    border-left: 5px solid transparent;
+                    border-right: 5px solid transparent;
+                    border-top: 5px solid #6c757d;
+                    z-index: 100;
+                }
+                .badge-bottom .fs-8::after,
+                .badge-bottom .last_updated_date_class::after {
+                    content: '';
+                    position: absolute;
+                    top: -5px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 0;
+                    height: 0;
+                    border-left: 5px solid transparent;
+                    border-right: 5px solid transparent;
+                    border-bottom: 5px solid #6c757d;
+                    z-index: 100;
+                }
+                .badge-left .fs-8::after,
+                .badge-left .last_updated_date_class::after {
+                    content: '';
+                    position: absolute;
+                    top: 50%;
+                    right: -5px;
+                    transform: translateY(-50%);
+                    width: 0;
+                    height: 0;
+                    border-top: 5px solid transparent;
+                    border-bottom: 5px solid transparent;
+                    border-left: 5px solid #6c757d;
+                    z-index: 100;
+                }
+                .badge-right .fs-8::after,
+                .badge-right .last_updated_date_class::after {
+                    content: '';
+                    position: absolute;
+                    top: 50%;
+                    left: -5px;
+                    transform: translateY(-50%);
+                    width: 0;
+                    height: 0;
+                    border-top: 5px solid transparent;
+                    border-bottom: 5px solid transparent;
+                    border-right: 5px solid #6c757d;
+                    z-index: 100;
+                }
+                .badge-fallback .fs-8,
+                .badge-fallback .last_updated_date_class,
+                .badge-spiral .fs-8,
+                .badge-spiral .last_updated_date_class {
+                    background: #6c757d !important;
+                    border-left: 2px solid #17a2b8; /* Subtle blue indicator for repositioned badges */
+                    z-index: 100 !important;
                 }
                 .leaflet-div-icon {
                     background: transparent;
                     border: none;
+                    z-index: 100 !important;
+                    position: relative !important;
                 }
-                    .custom-zoom-control {
-    margin-top: 10px;
-}
-.zoom-button {
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
-    width: 30px;
-    height: 30px;
-    text-align: center;
-    line-height: 15px;
-     position: relative;
-      margin: 10px;
-}
-.zoom-btn {
-    background: none;
-    border: none;
-    font-size: 28px;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    outline: none;
-}
-
-.zoom-btn:hover {
-    background-color: #f4f4f4;
-    border-radius: 20px;
-}
- button#zoom-in-btn.zoom-btn {
-        font-family: Inter !important;
-    }
- button#zoom-out-btn.zoom-btn {
-        font-family: monospace !important;
-    }
-                   
+                .custom-zoom-control {
+                    margin-top: 10px;
+                }
+                .zoom-button {
+                    background: white;
+                    border-radius: 20px;
+                    box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+                    width: 30px;
+                    height: 30px;
+                    text-align: center;
+                    line-height: 15px;
+                    position: relative;
+                    margin: 10px;
+                }
+                .zoom-btn {
+                    background: none;
+                    border: none;
+                    font-size: 28px;
+                    padding: 0;
+                    width: 100%;
+                    height: 100%;
+                    outline: none;
+                }
+                .zoom-btn:hover {
+                    background-color: #f4f4f4;
+                    border-radius: 20px;
+                }
+                button#zoom-in-btn.zoom-btn {
+                    font-family: Inter !important;
+                }
+                button#zoom-out-btn.zoom-btn {
+                    font-family: monospace !important;
+                }
+                /* Animation for badges when repositioning */
+                .flight-label.repositioning {
+                    transition: all 0.3s ease-in-out;
+                }
+                /* Ensure badges don't interfere with map interactions but aircraft do */
+                .flight-label * {
+                    pointer-events: none;
+                    z-index: 100 !important;
+                }
+                .aircraft-icon {
+                    pointer-events: auto !important;
+                    z-index: 2001 !important;
+                }
+                /* Ensure aircraft icon visibility with highest priority */
+                .leaflet-marker-pane .leaflet-marker-icon.aircraft-icon {
+                    z-index: 2001 !important;
+                    position: relative !important;
+                }
+                .leaflet-marker-pane .leaflet-div-icon {
+                    z-index: 100 !important;
+                    position: relative !important;
+                }
+                /* Force aircraft icons to always be on top */
+                .leaflet-map-pane .leaflet-marker-pane .aircraft-icon {
+                    z-index: 2001 !important;
+                }
+                /* Ensure proper stacking context */
+                .leaflet-marker-pane {
+                    position: relative;
+                    z-index: auto;
+                }
             `;
             document.head.appendChild(style);
         });
