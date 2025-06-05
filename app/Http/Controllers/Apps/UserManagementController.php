@@ -23,6 +23,7 @@ use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role as ModelsRole;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
 
 class UserManagementController extends Controller
 {
@@ -170,28 +171,67 @@ class UserManagementController extends Controller
 
         //        dd($employees);
 
-        $departments = Cache::remember('departments', 300, function () {
-            return Department::all();
-        });
-
-        $roles = Cache::remember('roles', 300, function () {
-            return Role::select('id', 'name')->get();
-        });
+        $departments = Department::where('deleted_at', null)->orderBy('name', 'asc')->get();
+        $roles = Role::select('id', 'name')->orderBy('name', 'asc')->get();
 
         // Pre-filter roles once before passing to view
         $filteredRoles = $roles->reject(function ($role) {
-            return preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) || $role->name === 'Super Admin';
+            // Match only names with first name + last name pattern (with spaces)
+            // Including special characters (ü, ö, ä, etc.)
+            return preg_match('/^[^\s]+\s[^\s]+\s[^\s]+$/u', $role->name) || preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) ||
+                preg_match('/^.*\s([A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+\s[A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+)$/u', $role->name) ||
+                $role->name === 'Super Admin';
         });
 
         // Build efficient query with eager loading
+
+        // $query = Employee::where('deleted_at', null)->select('id', 'first_name', 'last_name', 'email', 'airport_id', 'department_id', 'designation_id', 'gender', 'user_id', 'is_active')
+        //     ->with([
+        //         'department:id,name',
+        //         'position:id,name',
+        //         'user:id,type,avatar,airport_id'
+        //     ]);
+
+        // // Apply filters conditionally
+        // if ($request->filled('employee_first_name')) {
+        //     $query->where('first_name', 'LIKE', '%' . $request->employee_first_name . '%');
+        // }
+
+        // if ($request->filled('employee_last_name')) {
+        //     $query->where('last_name', 'LIKE', '%' . $request->employee_last_name . '%');
+        // }
+
+        // if ($request->filled('department')) {
+        //     $query->where('department_id', $request->department);
+        // }
+
+        // if ($request->filled('employee_role')) {
+        //     $roleId = $request->employee_role;
+        //     $role = $roles->firstWhere('id', $roleId);
+        //     if ($role) {
+        //         $query->whereHas('user', function ($userQuery) use ($role) {
+        //             $userQuery->where('type', $role->name);
+        //         });
+        //     }
+        // }
+
+
+
+        return view('pages.apps.user-management.users.list', compact('filteredRoles', 'departments'));
+    }
+
+    public function userAdminData(Request $request)
+    {
+
         $query = Employee::where('deleted_at', null)->select('id', 'first_name', 'last_name', 'email', 'airport_id', 'department_id', 'designation_id', 'gender', 'user_id', 'is_active')
             ->with([
                 'department:id,name',
                 'position:id,name',
-                'user:id,type,avatar,airport_id'
+                'user:id,type,avatar,airport_id',
+                'airport:id,iata_code',
+
             ]);
 
-        // Apply filters conditionally
         if ($request->filled('employee_first_name')) {
             $query->where('first_name', 'LIKE', '%' . $request->employee_first_name . '%');
         }
@@ -205,13 +245,12 @@ class UserManagementController extends Controller
         }
 
         if ($request->filled('employee_role')) {
-            $roleId = $request->employee_role;
-            $role = $roles->firstWhere('id', $roleId);
-            if ($role) {
-                $query->whereHas('user', function ($userQuery) use ($role) {
-                    $userQuery->where('type', $role->name);
-                });
-            }
+
+            $role = Role::find($request->employee_role);
+
+            $query->whereHas('user', function ($q) use ($role) {
+                $q->where('type', $role->name);
+            });
         }
 
         $employees = $query->get();
@@ -222,7 +261,18 @@ class UserManagementController extends Controller
         $avatarPath = 'uploads/avatar/';
 
         // Process employee profile images
-        foreach ($employees as $employee) {
+        // foreach ($employees as $employee) {
+        //     if (isset($employee->user) && !empty($employee->user->avatar)) {
+        //         $employee->profileImage = asset($avatarPath . $employee->user->avatar);
+        //     } else {
+        //         $employee->profileImage = ($employee->gender === 'Female')
+        //             ? $femaleDefaultImage
+        //             : $maleDefaultImage;
+        //     }
+        // }
+
+        $data = $employees->map(function ($employee) use ($maleDefaultImage, $femaleDefaultImage, $avatarPath) {
+
             if (isset($employee->user) && !empty($employee->user->avatar)) {
                 $employee->profileImage = asset($avatarPath . $employee->user->avatar);
             } else {
@@ -230,23 +280,75 @@ class UserManagementController extends Controller
                     ? $femaleDefaultImage
                     : $maleDefaultImage;
             }
-        }
 
-        return view('pages.apps.user-management.users.list', compact('employees', 'filteredRoles', 'departments'));
+            $status = '';
+            if ($employee->is_active == 1) {
+                $status = '<span class="badge badge-light-success">Activated</span>';
+            } else {
+                $status = '<span class="badge badge-light-danger">Deactivated</span>';
+            }
+
+
+            return [
+                'profile' => '<span class="theme-avtar">
+                                <img id="blah" width="35" src="' . $employee->profileImage . '"
+                                    loading="lazy" />
+                            </span>',
+                'first_name' => '<a href="' . route('hr.profile.user', ['id' => Crypt::encrypt($employee->id)]) . '"
+                                target="_blank">' . $employee->first_name . '</a>',
+                'last_name' =>  '<a href="' . route('hr.profile.user', ['id' => Crypt::encrypt($employee->id)]) . '"
+                                target="_blank">' . $employee->last_name . '</a>',
+                'email' =>  $employee->email,
+                'base' => $employee->airport?->iata_code,
+                'user_role' => $employee->user->type,
+                'department' => $employee->department ? $employee->department->name : '-',
+                'position' => $employee->position ? $employee->position->name : '-',
+                'status' => $status,
+                'action' => '<div class="d-flex justify-content-center align-items-center">
+                                <select name="user_actions" class="input rounded w-150px h-25px user-actions-select"
+                                    id="user_actions_' . $employee->id . '" data-id="' . $employee->id . '"
+                                    data-user-id="' . $employee->user->id . '">
+                                    <option value="">Select an action</option>
+                                    <option value="Delete staff">Delete staff</option>
+                                    <option value="Bypass Proxy">Bypass Proxy</option>
+                                    <option value="Permanent delete staff">Permanent delete staff</option>
+                                    <option value="Activate staff">Activate staff</option>
+                                    <option value="Reset password">Reset password</option>
+                                    <option value="Forget device">Forget device</option>
+                                    <option value="Delete session">Delete session</option>
+                                    <option value="Block IP">Block IP</option>
+                                    <option value="View Logs">View Logs</option>
+                                    <option value="View Demographics">View Demographics</option>
+                                </select>
+
+                                <a target="_blank" href="' . route("permissions.assign", ['id' => $employee->id, 'user_id' => $employee->user->id]) . '"
+                                    class="submitButton submitButton-green py-2 h-25px w-100px">
+                                    Assigned Permission
+                                </a>
+                            </div>',
+            ];
+        });
+
+        return datatables()->of($data)
+            ->rawColumns(['profile', 'first_name', 'last_name', 'status', 'action'])
+            ->make(true);
     }
 
     public function assignPermission($id, $user_id)
     {
 
         $employeeId = $id;
+        $employee = Employee::select(['id', 'first_name', 'last_name', 'user_id', 'airport_id', 'department_id', 'designation_id',])
+            ->with([
+                'user:id,type',
+                'department:id,name',
+                'position:id,name',
+                'airport:id,iata_code',
+            ])
+            ->findOrFail($employeeId);
 
         $roles = Role::select('id', 'name')->orderBy('name', 'asc')->get();
 
-
-        // Pre-filter roles once before passing to view
-        // $filteredRoles = $roles->reject(function ($role) {
-        //     return preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) || preg_match('/\s[\p{L}]+\s[\p{L}]+$/u', $role->name) || $role->name === 'Super Admin';
-        // });
         $filteredRoles = $roles->reject(function ($role) {
             // Match only names with first name + last name pattern (with spaces)
             // Including special characters (ü, ö, ä, etc.)
@@ -255,6 +357,14 @@ class UserManagementController extends Controller
                 $role->name === 'Super Admin';
         });
 
+
+        return view('pages.apps.user-management.users.permission', compact('filteredRoles', 'employeeId','employee'));
+    }
+
+    public function assignPermissionData(Request $request)
+    {
+
+        $employeeId = $request->employee_id;
         $employee = Employee::select(['id', 'first_name', 'last_name', 'user_id', 'airport_id', 'department_id', 'designation_id',])
             ->with([
                 'user:id,type',
@@ -395,9 +505,11 @@ class UserManagementController extends Controller
             $permissionsByModule[] = $moduleRow;
         }
 
-
-
-        return view('pages.apps.user-management.users.permission', compact('permissionsByModule', 'role_has_permissions', 'filteredRoles', 'employee'));
+        return response()->json([
+            'success' => true,
+            'permissionsByModule' => $permissionsByModule,
+            'role_has_permissions' => $role_has_permissions,
+        ]);
     }
 
 

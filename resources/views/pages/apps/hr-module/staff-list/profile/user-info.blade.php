@@ -290,7 +290,7 @@
                 </div>
 
 
-                <input type="hidden" id="position_role" name="position_role" value="">
+                <input type="hidden" id="position_role" name="position_role" value="{{ $userDetail->user ? $userDetail->user->type : ''}}">
 
                 <div class="mt-6 col-lg-6 col-sm-6">
                     <div class="row w-100">
