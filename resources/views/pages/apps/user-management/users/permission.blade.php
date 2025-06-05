@@ -10,7 +10,9 @@
             color: #032e66;
             height: 7px;
         }
-
+  .accordion-button::after {
+        display: none;
+    }
         .sub-module-bg {
             background-color: #d1ecf1;
         }
@@ -54,11 +56,15 @@
             </ul>
         </div>
     </div>
-    <div class="row">
-        <h1>{{ ucwords($employee->first_name) }} {{ ucwords($employee->last_name) }}</h1>
-        <h1>{{ ucwords($employee->department?->name) }}</h1>
-        <h1>{{ ucwords($employee->position?->name) }}</h1>
-        <h1>{{ $employee->airport?->iata_code }}</h1>
+    <div class="row mt-2">
+        <div class="d-flex">
+            <h3 class="me-2">{{ ucwords($employee->first_name) }} {{ ucwords($employee->last_name) }}</h3> - 
+            <h3 class="ms-2">{{ $employee->airport?->iata_code }}</h3>
+        </div>
+        <div class="d-flex">
+            <h5 class="me-2">{{ ucwords($employee->department?->name) }}</h5> - 
+            <h5 class="ms-2">{{ ucwords($employee->position?->name) }}</h5>
+        </div>
         <div class="col-lg-1 col-sm-3 mt-4 pt-1">Roles</div>
         <div class="col-lg-3 col-sm-3 mt-4">
             <select name="role" id="role" class="input rounded h-25px" data-employee-id="{{ $employee->id }}">
@@ -73,7 +79,7 @@
         </div>
 
 
-        <div class="col-lg-4 col-sm-6 d-flex justify-content-end mt-2">
+        <div class="col d-flex justify-content-end mt-2">
 
             <button type="button" id="SaveButton"
                 class="submitButton h-30px submitButton-green d-flex justify-content-between mt-0 ms-0 align-items-center w-95px me-0">Save
