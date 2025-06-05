@@ -56,11 +56,11 @@
     </div>
     <div class="row">
         <div class="d-flex">
-            <h3>{{ ucwords($employee->first_name) }} {{ ucwords($employee->last_name) }}</h3>
+            <h3>{{ ucwords($employee->first_name) }} {{ ucwords($employee->last_name) }}</h3> - 
             <h3>{{ $employee->airport?->iata_code }}</h3>
         </div>
         <div class="d-flex">
-            <h4>{{ ucwords($employee->department?->name) }}</h4>
+            <h4>{{ ucwords($employee->department?->name) }}</h4> - 
             <h4>{{ ucwords($employee->position?->name) }}</h4>
         </div>
         <div class="col-lg-1 col-sm-3 mt-4 pt-1">Roles</div>
