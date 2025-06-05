@@ -2841,6 +2841,7 @@ class StaffWatchController extends Controller
             ->get();
 
         $assignedTracker = []; // To ensure one assignment per flight + service
+        $rowCounter = 1;
 
         foreach ($unassignedSequences as $sequence) {
             $flightId  = $sequence->flight_id;
@@ -2895,8 +2896,22 @@ class StaffWatchController extends Controller
                     }
                 }
 
+                // Check if assigning this sequence exceeds 8 hours of duty
+                $totalMinutes = $employee->staffSequence->reduce(function ($carry, $item) {
+                    $start = Carbon::parse($item->sla_time_in);
+                    $end = Carbon::parse($item->sla_time_out);
+                    return $carry + $end->diffInMinutes($start);
+                }, 0);
+
+                $sequenceDuration = $sequenceEnd->diffInMinutes($sequenceStart);
+
+                if (($totalMinutes + $sequenceDuration) > 480) {
+                    continue;
+                }
+
                 // assign the employee
                 $sequence->employee_id = $employee->id;
+                $sequence->row = $rowCounter++;
                 $sequence->save();
 
                 // Add this assignment to tracker
@@ -2910,7 +2925,7 @@ class StaffWatchController extends Controller
             }
             // If no employee was assigned, mark row as 499
             if (!$assigned) {
-                $sequence->row = 499;
+                $sequence->row = 500;
                 $sequence->save();
             }
         }
