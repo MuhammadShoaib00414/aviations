@@ -48,13 +48,8 @@
 @endphp
 
 <div class="card-body">
-
-    <div class="d-flex flex-wrap flex-sm-nowrap">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
         @csrf
-        <div class="row">
-
-
             <div class="row">
                 <div class=" col-lg-6 col-sm-6">
                     <div class="row w-100">
@@ -458,12 +453,8 @@
                         class="submitButton submitButton-green" style="width: 8rem !important">
                 </div>
             @endcan
-
-        </div>
         {{ Form::close() }}
     </div>
-
-</div>
 <!-- jQuery -->
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
@@ -492,6 +483,10 @@
     });
 
     $(document).ready(function() {
+        // Initialize Select2
+
+        // $('#designation_id').select2()
+
         var d_id = $('.designation_id').val();
         getReportsto(d_id);
     });
