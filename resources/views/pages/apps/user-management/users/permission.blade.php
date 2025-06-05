@@ -55,10 +55,14 @@
         </div>
     </div>
     <div class="row">
-        <h1>{{ ucwords($employee->first_name) }} {{ ucwords($employee->last_name) }}</h1>
-        <h1>{{ ucwords($employee->department?->name) }}</h1>
-        <h1>{{ ucwords($employee->position?->name) }}</h1>
-        <h1>{{ $employee->airport?->iata_code }}</h1>
+        <div class="d-flex">
+            <h3>{{ ucwords($employee->first_name) }} {{ ucwords($employee->last_name) }}</h3>
+            <h3>{{ $employee->airport?->iata_code }}</h3>
+        </div>
+        <div class="d-flex">
+            <h4>{{ ucwords($employee->department?->name) }}</h4>
+            <h4>{{ ucwords($employee->position?->name) }}</h4>
+        </div>
         <div class="col-lg-1 col-sm-3 mt-4 pt-1">Roles</div>
         <div class="col-lg-3 col-sm-3 mt-4">
             <select name="role" id="role" class="input rounded h-25px" data-employee-id="{{ $employee->id }}">
