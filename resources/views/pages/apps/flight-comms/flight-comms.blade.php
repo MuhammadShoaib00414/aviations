@@ -1107,6 +1107,31 @@
                 right: 1px !important;
             }
         </style>
+        <style>
+            /* CSS for delete button hover effects */
+            .delete-chat-btn {
+                opacity: 0;
+                transition: all 0.3s ease;
+                border: none !important;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            }
+
+            .answer:hover .delete-chat-btn {
+                opacity: 1;
+            }
+
+            .delete-chat-btn:hover {
+                background-color: #dc3545 !important;
+                transform: scale(1.2);
+                box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+            }
+
+            /* Make sure the answer div has relative positioning for absolute positioning of delete button */
+            .answer {
+                position: relative;
+                margin-bottom: 10px;
+            }
+        </style>
     @endpush
     <audio id="sendMessageBeepSound" src=""></audio>
     <div class="container-fluid">
@@ -1394,12 +1419,63 @@
     </div>
 
     @push('scripts')
+        <script type="module">
+            import {
+                initializeApp
+            } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+            import {
+                getFirestore,
+                collection,
+                addDoc,
+                query,
+                orderBy,
+                onSnapshot,
+                updateDoc, 
+                arrayUnion, 
+                doc
+            } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+            const firebaseConfig = {
+                apiKey: "AIzaSyBUOeOLYT_nbKCfj7yPJA23689_lkTkRGI",
+                authDomain: "gsrm-44069.firebaseapp.com",
+                projectId: "gsrm-44069",
+                storageBucket: "gsrm-44069.firebasestorage.app",
+                messagingSenderId: "773569883624",
+                appId: "1:773569883624:web:9450d280d2f7185b21085d"
+            };
+
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+
+            // ✅ Expose everything globally
+            window.db = db;
+            window.collection = collection;
+            window.query = query;
+            window.orderBy = orderBy;
+            window.onSnapshot = onSnapshot;
+            window.addDoc = addDoc;
+            window.doc = doc;
+            window.updateDoc = updateDoc;
+            window.arrayUnion = arrayUnion;
+        </script>
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
+
         <script>
+            const userId = "{{ auth()->id() }}";
+            const userName = "{{ auth()->user()->name }}";
+            
+            @php
+                $allUsers = \Illuminate\Support\Facades\Cache::remember('allUsers', 3600, function() {
+                    return \App\Models\User::with('airport:id,iata_code,icao_code')->select('id', 'name', 'avatar','airport_id')->get();
+                });
+            @endphp
+
+            window.allUsers = @json($allUsers);
             var firstLoad = 0;
 
             // var depFlightsTable = $('#departure_all').DataTable();
@@ -1915,9 +1991,9 @@
                         get_chat(flight_id);
                         seenMessage(flight_id);
                         // get_attach(flight_id);
-                        loadChatsInterval = setInterval(function() {
+                        {{-- loadChatsInterval = setInterval(function() {
                             get_chat(flight_id);
-                        }, 10000);
+                        }, 10000); --}}
 
                     },
                     error: function() {
@@ -1925,6 +2001,11 @@
                     },
                 });
             }
+
+            function getUserById(id) {
+                return window.allUsers.find(user => user.id == id);
+            }
+
         </script>
     @endpush
 </x-fullscreen-layout>
