@@ -1904,6 +1904,8 @@
         });
     }
 
+
+
     function get_chat(flight_id = "") {
         if (flight_id == "") {
             flight_id = $('#c_flight_id').val();
@@ -1912,22 +1914,29 @@
         const chatRef = collection(db, 'chats', String(flight_id), 'messages');
         const q = query(chatRef, orderBy('created_at'));
         var chatBox = document.getElementById("chat-body");
+
         onSnapshot(q, (snapshot) => {
-              chatBox.innerHTML = '';
-              snapshot.forEach(doc => {
-                  const msg = doc.data();
-                  if(msg.message_type == "simple"){
-                    chatBox.innerHTML += simpleMessageView(msg);
-                  }
-              });
-              scrollToBottom();
-          });
+            chatBox.innerHTML = '';
+            let lastSenderId = null; // 🔑 Track last sender here
+
+            snapshot.forEach(doc => {
+                const msg = doc.data();
+                if (msg.message_type == "simple") {
+                    const html = simpleMessageView(msg, lastSenderId);
+                    chatBox.innerHTML += html;
+                    lastSenderId = msg.sender_id; // 🔄 Update after rendering
+                }
+            });
+
+            scrollToBottom();
+        });
+
         markMessagesAsRead(String(flight_id), userId);
     }
 
-    function simpleMessageView(msg){
+    function simpleMessageView(msg, lastSenderId) {
         var html = "";
-        
+
         var date = new Date(msg.created_at.seconds * 1000);
         var options = {
             day: '2-digit',
@@ -1941,40 +1950,49 @@
         const sender = getUserById(msg.sender_id);
 
         var initials = sender.name
-          .split(' ')
-          .map(function(word) {
-            return word.charAt(0).toUpperCase();
-          })
-          .join('');
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
 
         var profile = initials;
-        if(sender.avatar != null){
+        if (sender.avatar != null) {
             profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
         }
 
         var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
-        
-        if(msg.sender_id == userId){
+
+        // ✅ Only show name/airport if different from last message sender
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        if (msg.sender_id == userId) {
             html = `<div class="answer right float-end">
-                    <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
-                    <div class="chat-message text text-dark">
-                        <div class="name text-end" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>
-                        <div class="message-text p-1 rounded">${msg.message}</div>
-                        <div class="text-end chat-datetime">${formattedTime}</div>
-                    </div>
-                </div>`;
+                <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
+                <div class="chat-message text text-dark">
+                    ${nameHtml}
+                    <div class="message-text p-1 rounded">${msg.message}</div>
+                    <div class="text-end chat-datetime">${formattedTime}</div>
+                </div>
+            </div>`;
         } else {
             html = `<div class="answer left text-start float-start">
-                    <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
-                    <div class="chat-message text text-dark">
-                        <div class="name text-start" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>
-                        <div class="message-text p-1 rounded">${msg.message}</div>
-                        <div class="text-end chat-datetime">${formattedTime}</div>
-                    </div>
-                </div>`;
+                <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
+                <div class="chat-message text text-dark">
+                    ${nameHtml}
+                    <div class="message-text p-1 rounded">${msg.message}</div>
+                    <div class="text-end chat-datetime">${formattedTime}</div>
+                </div>
+            </div>`;
         }
+
         return html;
     }
+
+
+
+
 
     {{-- function get_chat(flight_id = "") {
         if (flight_id == "") {
