@@ -95,9 +95,8 @@
                 <td style="text-align: center;">
                     <strong>C</strong>
                 </td>
-            @else
-                <td></td>
             @endif
+            
             @if ($flight->capacity_m != null)
                 <td style="text-align: center;"><strong>M</strong></td>
             @elseif($flight->capacity_y != null)
@@ -106,7 +105,6 @@
                 <td style="text-align: center;"><strong>Y</strong></td>
             @else
                 <td>
-
                 </td>
             @endif
 

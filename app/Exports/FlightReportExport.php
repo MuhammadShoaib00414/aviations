@@ -39,17 +39,15 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
             $sheet->getStyle('A1:O96')->applyFromArray($styleArray);
         }
         $fields = [
-            'totalCleaningTime',
-            'totalBoardingTime',
-            'totalFuelingTime',
-            'totalLoadingTime',
-            'totalUnloadingTime',
-            'totalCateringTime',
+            'clearners_on_board',
+            'boarding_start_time',
+            'fueling_start',
+            'first_bag_loaded',
+            'first_bag_offloaded',
+            'catering_start',
         ];
         // dd($this->data['gate']);
-        $nonNullCount = collect($fields)
-            ->filter(fn($field) => !is_null($this->data[$field] ?? null))
-            ->count();
+
         $checkinandBording = [
             'ckin_open',
             'ckin_closed',
@@ -58,6 +56,7 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
             'boarding_start_time',
             'pre_boarding_started',
             'first_pax_on_board',
+            'last_pax_on_board',
             'first_pax_boarding_at_gate',
             'last_pax_boarding_at_gate',
         ];
@@ -94,9 +93,14 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
 
         $pts = $this->data['pts'];
 
+        $ptsStaff = collect($fields)
+            ->filter(fn($field) => !is_null($pts[$field] ?? null))
+            ->count();
+
         $cAndbCount = collect($checkinandBording)
             ->filter(fn($key) => !is_null($pts[$key] ?? null))
             ->count();
+        // dd($cAndbCount);
         $Rampcount = collect($ramp)
             ->filter(fn($key) => !is_null($pts[$key] ?? null))
             ->count();
@@ -113,15 +117,11 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
         // For Text Bold
         $styleboldArray = [
             'font' => [
-                'bold' => false,      
-                'size' => 9,        
+                'bold' => false,
+                'size' => 9,
                 'name' => 'Segoe UI Semibold',
             ],
         ];
-        $sheet->getStyle('B18:B24')->applyFromArray($styleboldArray);
-        $sheet->getStyle('G18:G24')->applyFromArray($styleboldArray);
-        $sheet->getStyle('G27:G36')->applyFromArray($styleboldArray);
-        $sheet->getStyle('B41:B63')->applyFromArray($styleboldArray);
 
         $sheet->getStyle('H14:H15')->applyFromArray($styleArray);
         $sheet->getStyle('J14:J15')->applyFromArray($styleArray);
@@ -138,33 +138,61 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
         } else {
             $companylogo = 'N1';
         }
-        if ($nonNullCount == 6) {
+        if ($ptsStaff == 6) {
+            $sheet->getStyle('B18:B24')->applyFromArray($styleboldArray);
+            $sheet->getStyle('G18:G24')->applyFromArray($styleboldArray);
             $secondborderH = 160;
             $secondBox = 'B27';
             $secondBox2 = 'G27';
+        } elseif ($ptsStaff <= 3) {
+            $sheet->getStyle('B18:B23')->applyFromArray($styleboldArray);
+            $sheet->getStyle('G18:G23')->applyFromArray($styleboldArray);
+            $secondborderH = 125;
+            $secondBox = 'B25';
+            $secondBox2 = 'G25';
         } else {
+            $sheet->getStyle('B18:B24')->applyFromArray($styleboldArray);
+            $sheet->getStyle('G18:G24')->applyFromArray($styleboldArray);
             $secondborderH = 140;
+            $secondBox = 'B27';
+            $secondBox2 = 'G27';
         }
         if ($cAndbCount >= 8) {
+            $sheet->getStyle('G27:G36')->applyFromArray($styleboldArray);
             $cAndbCount = 240;
             $thirdBox = 'B41';
             $thirdBox2 = 'G41';
             $graphP = 'G42';
             $blueRectanglePath3 = public_path('storage/uploads/fhr-images/ramp.png');
-        } else {
+        } elseif($cAndbCount >= 6){
+            $sheet->getStyle('G25:G33')->applyFromArray($styleboldArray);
+            $cAndbCount = 180;
+            $thirdBox = 'B36';
+            $thirdBox2 = 'G36';
+            $graphP = 'G37';
+        }else {
             $cAndbCount = 200;
             $thirdBox = 'B37';
             $thirdBox2 = 'G37';
             $graphP = 'G39';
         }
-        if($Rampcount > 24){
-           $blueRectanglePath3 = public_path('storage/uploads/fhr-images/ramp.png');
-           $rampheight = 560;
-           $feedback = 'B71';
-        }else{
-           $blueRectanglePath3 = public_path('storage/uploads/fhr-images/Rectangle.png');
-           $rampheight = 290;
-           $feedback = 'B52';
+        if ($Rampcount > 24) {
+            $blueRectanglePath3 = public_path('storage/uploads/fhr-images/ramp.png');
+            $rampheight = 560;
+            $feedback = 'B71';
+            $sheet->getStyle('B41:B63')->applyFromArray($styleboldArray);
+
+        }elseif($Rampcount <= 8) {
+            $blueRectanglePath3 = public_path('storage/uploads/fhr-images/Rectangle.png');
+            $rampheight = 210;
+            $feedback = 'B47';
+            $sheet->getStyle('B36:B44')->applyFromArray($styleboldArray);
+
+        }
+        else {
+            $blueRectanglePath3 = public_path('storage/uploads/fhr-images/Rectangle.png');
+            $rampheight = 290;
+            $feedback = 'B52';
         }
         if (isset($this->data['companyLogoPath']) && file_exists($this->data['companyLogoPath'])) {
             $drawing = new Drawing();
@@ -272,7 +300,7 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
             $drawing->setWorksheet($sheet);
         }
 
-        
+
         if (file_exists($blueRectanglePath3)) {
             $drawing = new Drawing();
             $drawing->setName('Blue Rectangle');
@@ -339,7 +367,7 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
             $drawing->setOffsetX(-10); // Move 10 pixels left
             $drawing->setResizeProportional(false);
             $drawing->setWidth(320);
-            $drawing->setHeight(290);
+            $drawing->setHeight($rampheight);
             $drawing->setWorksheet($sheet);
         }
 
@@ -368,6 +396,19 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
                 // $event->sheet->getColumnDimension('B','D')->setWidth(15); // Column A
                 // $event->sheet->getColumnDimension('C')->setWidth(15); // Column C
                 // $event->sheet->getColumnDimension('I')->setWidth(12); // Column I
+                $fields = [
+                    'clearners_on_board',
+                    'boarding_start_time',
+                    'fueling_start',
+                    'first_bag_loaded',
+                    'first_bag_offloaded',
+                    'catering_start',
+                ];
+                $pts = $this->data['pts'];
+
+                $ptsStaff = collect($fields)
+                    ->filter(fn($field) => !is_null($pts[$field] ?? null))
+                    ->count();
                 $columns = [
                     'A' => 2,
                     'B' => 11,
@@ -419,10 +460,10 @@ class FlightReportExport implements FromView, WithStyles, WithTitle, WithEvents
                     46 => 16,
                     47 => 16,
                     48 => 16,
-
-
                 ];
-
+                if ($ptsStaff <= 3) {
+                    $rows[25] = 16; // ✅ Proper way to add/overwrite
+                }
                 foreach ($rows as $row => $height) {
                     $event->sheet->getRowDimension($row)->setRowHeight($height);
                 }
