@@ -123,6 +123,9 @@ use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\Occ\PaxReportController;
 
+Route::get('/realtime-chat/{flightId}', function ($flightId) {
+    return view('chat.realtime', compact('flightId'));
+})->middleware('auth');
 
 //     use Webklex\IMAP\Facades\Client;
 //     use App\Models\Admin\IMAPMsgs;
