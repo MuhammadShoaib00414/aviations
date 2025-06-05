@@ -13,11 +13,11 @@
 
                 @php
                     $colorMap = [
-                        'On-Time' => 'bg-success',
-                        'Within 15 mins' => 'bg-success bg-opacity-50',
-                        'Within 30 mins' => 'bg-danger bg-opacity-25',
-                        'Within 60 mins' => 'bg-danger bg-opacity-50',
-                        'Above 60 mins' => 'bg-danger bg-opacity-50'
+                        'On-Time' => 'bg-green',
+                        'Within 15 mins' => 'bg-blue',
+                        'Within 30 mins' => 'thirtyMinutes',
+                        'Within 60 mins' => 'sixtyMinutes',
+                        'Above 60 mins' => 'bg-pink'
                     ];
 
                     $totalCount = 0;

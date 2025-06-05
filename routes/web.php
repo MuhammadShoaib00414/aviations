@@ -714,6 +714,9 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::post('/update-user-type/{id}', [UserManagementController::class, 'updateUserType'])->name('update.user.type');
         Route::post('/update-user-permission/{id}', [UserManagementController::class, 'updateUserPermission'])->name('update.user.permission');
         Route::post('/handle-user-action/{id}', [UserManagementController::class, 'handleUserAction'])->name('handle.user.action');
+        Route::get('/assign-permissions/{id}/{user_id}', [UserManagementController::class, 'assignPermission'])->name('permissions.assign');
+        Route::post('/update-role-and-permissions/{id}/', [UserManagementController::class, 'updateRoleAndPermission'])->name('update-role-and-permissions');
+
 
         // Route::get('/user/logs', [UserManagementController::class, 'showUserLogs'])->name('test.logs');
 
