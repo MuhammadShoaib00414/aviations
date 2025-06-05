@@ -1360,6 +1360,27 @@ class StaffController extends Controller
 
         );
 
+        // Assigned Role And Permission Here
+
+        $PositionById  = Position::find($request['designation_id']);
+        $role = null;
+        if (!empty($PositionById)) {
+            $role = Role::find($PositionById->role_id);
+        } else {
+            $role = Role::where('name', 'User')->first();
+        }
+
+        $role_has_permissions = DB::table('role_has_permissions')->where('role_id', $role->id)->pluck('permission_id')->toArray();
+        $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
+        $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
+        $newRole->syncPermissions($role_has_permissions);
+
+        $user->type = $role->name;
+        $user->syncRoles([$newRole->name]);
+        $user->save();
+
+
+
         // $employee->airports()->attach($request['airports_id']);
         $daysOfWeek = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
         foreach ($daysOfWeek as $day) {

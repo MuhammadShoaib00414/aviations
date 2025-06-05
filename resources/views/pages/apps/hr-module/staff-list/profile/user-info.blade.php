@@ -492,6 +492,10 @@
     });
 
     $(document).ready(function() {
+        // Initialize Select2
+
+        // $('#designation_id').select2()
+
         var d_id = $('.designation_id').val();
         getReportsto(d_id);
     });
