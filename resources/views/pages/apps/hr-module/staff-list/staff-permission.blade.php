@@ -561,13 +561,15 @@
                                         
                                         <!-- Module Checkbox (Added as per old UI) -->
                                         <div class="d-flex align-items-center mb-3">
+                                            <div class="checkbox-containers align-items-center h-15px">
                                             <input disabled type="checkbox" value="${module.permission_id}" 
                                                 name="permissions[]"
                                                 class="disabled-checkbox h-15px w-15px me-2 module-checkbox" 
                                                 id="module-${module.permission_id}"
                                                 data-id="${module.permission_id}"
                                                 ${response.role_has_permissions.includes(module.permission_id) ? 'checked' : ''}>
-                                            <label class="fw-bold" for="module-${module.permission_id}">
+                                                </div>
+                                            <label class="mb-0 ms-2 h-15px fw-bold" for="module-${module.permission_id}">
                                                 ${module.name} Module Permissions
                                             </label>
                                         </div>
@@ -580,21 +582,19 @@
                                 tabContent += `
                                     <div class="accordion-item">
                                         <h2 class="accordion-header" id="heading-${subModule.permission_id}">
-                                            <button class="accordion-button collapsed py-2" type="button" 
-                                                    data-bs-toggle="collapse"
-                                                    data-bs-target="#collapse-${subModule.permission_id}" 
-                                                    aria-expanded="false"
-                                                    aria-controls="collapse-${subModule.permission_id}">
+                                         <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#collapse-${subModule.permission_id}" aria-expanded="false"
+                                                aria-controls="collapse-${subModule.permission_id}">
                                                 <div class="d-flex align-items-center">
                                                     <!-- Sub-module Checkbox (Added as per old UI) -->
-                                                    <input disabled type="checkbox" value="${subModule.permission_id}" 
-                                                        name="permissions[]"
-                                                        data-module-id='${module.permission_id}'
-                                                        class="disabled-checkbox module-${module.permission_id} h-15px w-15px me-2 submodule-checkbox" 
-                                                        id="submodule-${subModule.permission_id}"
-                                                        
-                                                        ${response.role_has_permissions.includes(subModule.permission_id) ? 'checked' : ''}>
-                                                    <label  for="submodule-${subModule.permission_id}">
+                                                    <div class="checkbox-containers align-items-center h-15px">
+                                                        <input disabled type="checkbox" value="${subModule.permission_id}" name="permissions[]"
+                                                            data-module-id='${module.permission_id}'
+                                                            class="disabled-checkbox module-${module.permission_id} h-15px w-15px me-2 submodule-checkbox"
+                                                            id="submodule-${subModule.permission_id}"
+                                                            ${response.role_has_permissions.includes(subModule.permission_id) ? 'checked' : '' }>
+                                                    </div>
+                                                    <label class="mb-0 ms-2 h-15px" for="submodule-${subModule.permission_id}">
                                                         ${subModule.name}
                                                     </label>
                                                 </div>
