@@ -946,7 +946,7 @@ function resetStaffClipboard() {
                     },
                     items: {
                         "new": { name: "Assign flight", icon: "add" },
-                        "paste": { name: "Paste", icon: "add" },
+                        "paste": { name: "Paste", icon: "add" }
 
                     }
                 });
