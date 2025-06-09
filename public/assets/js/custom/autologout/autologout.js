@@ -2,7 +2,7 @@ let inactivityTime = function () {
     if (window.location.pathname === '/login') return;
 
     let timer;
-    const INACTIVITY_LIMIT = 30 * 1000; // 30 mins
+    const INACTIVITY_LIMIT = 60 * 60 * 1000; // 60 mins 
 
     const modal = document.getElementById('inactivityModal');
     const loginBtn = document.getElementById('loginAgain');
