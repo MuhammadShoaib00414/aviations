@@ -1,8 +1,8 @@
-let inactivityTime = function() {
+let inactivityTime = function () {
     if (window.location.pathname === '/login') return;
 
     let timer;
-    const INACTIVITY_LIMIT = 60 * 60 * 1000; // 30 mins
+    const INACTIVITY_LIMIT = 30 * 1000; // 30 mins
 
     const modal = document.getElementById('inactivityModal');
     const loginBtn = document.getElementById('loginAgain');
@@ -38,24 +38,50 @@ let inactivityTime = function() {
     }
 
     // On page load, check if modal should reappear
-    window.onload = function() {
+    window.onload = function () {
         if (localStorage.getItem('inactivityExpired') === 'true') {
             showModal();
         } else {
             resetTimer();
         }
+        // Cleanup sessionRestored
+        if (localStorage.getItem('sessionRestored')) {
+            console.log('[AutoLogout] Session was restored, removing flag');
+            localStorage.removeItem('sessionRestored');
+        }
     };
 
     // Cross-tab sync
-    window.addEventListener('storage', function(e) {
+    window.addEventListener('storage', function (e) {
         if (e.key === 'lastActivity') {
             resetTimer();
+        }
+        // ✅ Detect login restored from another tab
+        if (e.key === 'sessionRestored') {
+                        console.log('[AutoLogout] Detected sessionRestored via localStorage');
+
+            if (window.location.pathname !== '/login') {
+                localStorage.removeItem('inactivityExpired');
+                                console.log('[AutoLogout] Reloading page due to session restore');
+
+                location.reload(); // Reload current tab to refresh session
+            }
         }
     });
 
     channel.onmessage = (event) => {
+                console.log('[AutoLogout] Message from other tab:', event.data);
+
         if (event.data === 'activity') {
             resetTimer();
+        }
+         if (event.data === 'sessionRestored') {
+            console.log('[AutoLogout] Session restored via BroadcastChannel');
+            if (window.location.pathname !== '/login') {
+                localStorage.removeItem('inactivityExpired');
+                console.log('[AutoLogout] Reloading due to session restored');
+                location.reload();
+            }
         }
     };
 
