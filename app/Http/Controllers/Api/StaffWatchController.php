@@ -2267,7 +2267,7 @@ class StaffWatchController extends Controller
     // Function to check if a gap exceeds 1 hour
     public function isGapTooLargeSwap($lastEndTime, $currentStartTime)
     {
-        return $lastEndTime && $currentStartTime->diffInMinutes($lastEndTime) > 15;
+        return $lastEndTime && $currentStartTime->diffInMinutes($lastEndTime) > 120;
     }
 
     public function isSingleGapAllowedSwap($row, $currentStartTime)
@@ -2820,6 +2820,7 @@ class StaffWatchController extends Controller
         $airportId = $request->get('airport_id');
         $date = Carbon::parse($request->get('date'))->toDateString();
         $excludedServices = [36, 56, 38, 57, 37]; // unwanted services
+        $priorityServices = [34, 35, 39]; // services to prioritize
 
         // Step 1: Get all unassigned staff sequences
         $unassignedSequences = StaffSequence::with('slaService.airlineSla.services')
@@ -2840,100 +2841,309 @@ class StaffWatchController extends Controller
             ->where('is_active', 1)
             ->get();
 
-        $assignedTracker = []; // To ensure one assignment per flight + service
+        $assignedTracker = []; // To prevent double assignment per flight+service
         $rowCounter = 1;
 
-        foreach ($unassignedSequences as $sequence) {
-            $flightId  = $sequence->flight_id;
-            $airlineId = $sequence->airline_id;
-            $serviceId = optional($sequence->slaService->airlineSla)->service_id;
-            $sequenceStart = Carbon::parse($sequence->sla_time_in);
-            $sequenceEnd = Carbon::parse($sequence->sla_time_out);
+        // Group by flight
+        $groupedSequences = $unassignedSequences->groupBy('flight_id');
 
-            // Excluding unwanted services
-            $serviceName = optional($sequence->slaService->airlineSla->services)->id;
+        foreach ($groupedSequences as $flightId => $sequences) {
+            // Prioritize sequences with service_id 34 or 35
+            $sequences = $sequences->sortBy(function ($seq) use ($priorityServices) {
+                $serviceId = optional($seq->slaService->airlineSla)->service_id;
+                return in_array($serviceId, $priorityServices) ? 0 : 1;
+            });
 
-            if (!$serviceId || in_array(strtoupper($serviceName), $excludedServices)) {
-                $sequence->row = 500;
-                $sequence->save();
-                continue;
-            }
+            foreach ($sequences as $sequence) {
+                $airlineId = $sequence->airline_id;
+                $serviceId = optional($sequence->slaService->airlineSla)->service_id;
+                $sequenceStart = Carbon::parse($sequence->sla_time_in);
+                $sequenceEnd = Carbon::parse($sequence->sla_time_out);
 
-            $trackerKey = $flightId . '_' . $serviceId;
-            $assigned = false; // Track if anyone is assigned
-
-            foreach ($employees as $employee) {
-                // Prevent multiple assignments for same flight & service
-                if (in_array($employee->id, $assignedTracker[$trackerKey] ?? [])) continue;
-
-                // Check if employee has the required airline service
-                $hasService = $employee->staffAirlineServices
-                    ->where('airline_id', $airlineId)
-                    ->where('service_id', $serviceId)
-                    ->isNotEmpty();
-
-                if (!$hasService) continue;
-
-                // Check time conflicts with already assigned sequences
-                $hasTimeConflict = $employee->staffSequence->contains(function ($existing) use ($sequenceStart, $sequenceEnd) {
-                    $existingStart = Carbon::parse($existing->sla_time_in);
-                    $existingEnd = Carbon::parse($existing->sla_time_out);
-
-                    return $sequenceStart->lt($existingEnd) && $existingStart->lt($sequenceEnd);
-                });
-
-                if ($hasTimeConflict) continue;
-
-
-                // Get latest end time of this employee's existing sequences
-                $lastAssigned = $employee->staffSequence->sortByDesc('sla_time_out')->first();
-
-                if ($lastAssigned) {
-                    $lastEndTime = Carbon::parse($lastAssigned->sla_time_out);
-
-                    if ($this->isGapTooLargeSwap($lastEndTime, $sequenceStart)) {
-                        continue; // Too much idle gap, skip this employee
-                    }
-                }
-
-                // Check if assigning this sequence exceeds 8 hours of duty
-                $totalMinutes = $employee->staffSequence->reduce(function ($carry, $item) {
-                    $start = Carbon::parse($item->sla_time_in);
-                    $end = Carbon::parse($item->sla_time_out);
-                    return $carry + $end->diffInMinutes($start);
-                }, 0);
-
-                $sequenceDuration = $sequenceEnd->diffInMinutes($sequenceStart);
-
-                if (($totalMinutes + $sequenceDuration) > 480) {
+                $serviceName = optional($sequence->slaService->airlineSla->services)->id;
+                if (!$serviceId || in_array(strtoupper($serviceName), $excludedServices)) {
+                    $sequence->row = 500;
+                    $sequence->save();
                     continue;
                 }
 
-                // assign the employee
-                $sequence->employee_id = $employee->id;
-                $sequence->row = $rowCounter++;
-                $sequence->save();
+                $trackerKey = $flightId . '_' . $serviceId;
+                $assigned = false;
 
-                // Add this assignment to tracker
-                $assignedTracker[$trackerKey][] = $employee->id;
+                foreach ($employees as $employee) {
+                    // Prevent duplicate assignment for same flight+service
+                    if (in_array($employee->id, $assignedTracker[$trackerKey] ?? [])) continue;
 
-                // Add it to their loaded staffSequence so future checks include this one
-                $employee->staffSequence->push($sequence);
-                $assigned = true;
+                    // Check time conflict
+                    // $hasTimeConflict = $employee->staffSequence->contains(function ($existing) use ($sequenceStart, $sequenceEnd) {
+                    //     $existingStart = Carbon::parse($existing->sla_time_in);
+                    //     $existingEnd = Carbon::parse($existing->sla_time_out);
+                    //     return $sequenceStart->lt($existingEnd) && $existingStart->lt($sequenceEnd);
+                    // });
 
-                break; // Go to next unassigned sequence
-            }
-            // If no employee was assigned, mark row as 499
-            if (!$assigned) {
-                $sequence->row = 500;
-                $sequence->save();
+                    // if ($hasTimeConflict) continue;
+
+                    // // Check idle time gap
+                    // $lastAssigned = $employee->staffSequence->sortByDesc('sla_time_out')->first();
+                    // if ($lastAssigned) {
+                    //     $lastEndTime = Carbon::parse($lastAssigned->sla_time_out);
+                    //     if ($this->isGapTooLargeSwap($lastEndTime, $sequenceStart)) {
+                    //         continue;
+                    //     }
+                    // }
+
+                    // Check 8-hour limit
+                    $tempRow = $employee->staffSequence->push($sequence); // just clone the collection instead
+                    $totalHours = $this->calculateRowTotalTimeSwap($tempRow);
+                    if ($totalHours > 15) {
+                        continue;
+                    }
+                    // $totalMinutes = $employee->staffSequence->reduce(function ($carry, $item) {
+                    //     $start = Carbon::parse($item->sla_time_in);
+                    //     $end = Carbon::parse($item->sla_time_out);
+                    //     return $carry + $end->diffInMinutes($start);
+                    // }, 0);
+                    // $sequenceDuration = $sequenceEnd->diffInMinutes($sequenceStart);
+                    // if (($totalMinutes + $sequenceDuration) > 480) {
+                    //     continue;
+                    // }
+
+                    // Assign
+                    $sequence->employee_id = $employee->id;
+                    $sequence->row = $rowCounter++;
+                    $sequence->save();
+
+                    $assignedTracker[$trackerKey][] = $employee->id;
+                    $employee->staffSequence->push($sequence);
+                    $assigned = true;
+                    break;
+                }
+
+                if (!$assigned) {
+                    $sequence->row = 500;
+                    $sequence->save();
+                }
             }
         }
 
         return response()->json([
-            'message' => 'Staff sequences assigned',
+            'message' => 'Staff sequences assigned with priority and grouped by flight.',
         ]);
     }
+
+    // public function staffSequenceAutoAssign(Request $request)
+    // {
+    //     $request->validate([
+    //         'airport_id' => 'required',
+    //         'date'       => 'required|date'
+    //     ]);
+
+    //     $airportId = $request->get('airport_id');
+    //     $date = Carbon::parse($request->get('date'))->toDateString();
+    //     $excludedServices = [36, 56, 38, 57, 37]; // unwanted services
+
+    //     // Get all unassigned sequences for the date and airport
+    //     $unassignedSequences = StaffSequence::with('slaService.airlineSla.services')
+    //         ->whereNull('employee_id')
+    //         ->where('airport_id', $airportId)
+    //         ->whereDate('date', $date)
+    //         ->whereNotNull('sla_id')
+    //         ->orderBy('sla_time_in')
+    //         ->get();
+
+    //     // Get all employees for this airport
+    //     //     // Step 2: Get all employees of this airport
+    //     $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffSequence' => function ($q) use ($date) {
+    //         $q->whereDate('date', $date);
+    //     }])
+    //         ->whereHas('staffAirports', function ($query) use ($airportId) {
+    //             $query->where('airport_id', $airportId);
+    //         })
+    //         ->where('is_active', 1)
+    //         ->get();
+
+    //     // Group sequences by flight_id
+    //     $groupedSequences = $unassignedSequences->groupBy('flight_id');
+
+    //     $rowCounter = 1;
+    //     $employeeIndex = 0;
+
+    //     foreach ($groupedSequences as $flightId => $sequences) {
+    //         // Sort sequences: prioritize service IDs 34 and 35
+    //         $sequences = $sequences->sortBy(function ($seq) {
+    //             $serviceId = optional($seq->slaService->airlineSla)->service_id;
+    //             return in_array($serviceId, [34, 35]) ? 0 : 1;
+    //         });
+
+    //         foreach ($sequences as $sequence) {
+    //             $assigned = false;
+
+    //             foreach ($employees as $employee) {
+    //                 $serviceName = optional($sequence->slaService->airlineSla->services)->id;
+    //                 $sequenceStart = Carbon::parse($sequence->sla_time_in);
+    //                 $sequenceEnd = Carbon::parse($sequence->sla_time_out);
+
+    //                 if (in_array(strtoupper($serviceName), $excludedServices)) {
+    //                     $sequence->row = 500;
+    //                     $sequence->save();
+    //                     $assigned = true;
+    //                     break;
+    //                 }
+
+    //                 if ($this->isOverlapSwap($sequenceStart, $sequenceEnd, $employee->staffSequence)) {
+    //                     continue;
+    //                 }
+
+    //                 // Assign the sequence
+    //                 $sequence->employee_id = $employee->id;
+    //                 $sequence->row = $rowCounter++;
+    //                 $sequence->save();
+
+    //                 // Add to staffSequence to track future overlaps
+    //                 $employee->staffSequence->push($sequence);
+
+    //                 $assigned = true;
+    //                 break;
+    //             }
+
+    //             if (!$assigned) {
+    //                 $sequence->row = 500;
+    //                 $sequence->save();
+    //             }
+    //         }
+    //     }
+
+
+    //     return response()->json([
+    //         'message' => 'Staff sequences assigned (no eligibility check, grouped by flight)',
+    //     ]);
+    // }
+
+
+    // public function staffSequenceAutoAssign(Request $request)
+    // {
+    //     $request->validate([
+    //         'airport_id' => 'required',
+    //         'date'       => 'required|date'
+    //     ]);
+
+    //     $airportId = $request->get('airport_id');
+    //     $date = Carbon::parse($request->get('date'))->toDateString();
+    //     $excludedServices = [36, 56, 38, 57, 37]; // unwanted services
+
+    //     // Step 1: Get all unassigned staff sequences
+    //     $unassignedSequences = StaffSequence::with('slaService.airlineSla.services')
+    //         ->whereNull('employee_id')
+    //         ->where('airport_id', $airportId)
+    //         ->whereDate('date', $date)
+    //         ->whereNotNull('sla_id')
+    //         ->orderBy('sla_time_in')
+    //         ->get();
+
+    //     // Step 2: Get all employees of this airport
+    //     $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffSequence' => function ($q) use ($date) {
+    //         $q->whereDate('date', $date);
+    //     }])
+    //         ->whereHas('staffAirports', function ($query) use ($airportId) {
+    //             $query->where('airport_id', $airportId);
+    //         })
+    //         ->where('is_active', 1)
+    //         ->get();
+
+    //     $assignedTracker = []; // To ensure one assignment per flight + service
+    //     $rowCounter = 1;
+
+    //     foreach ($unassignedSequences as $sequence) {
+    //         $flightId  = $sequence->flight_id;
+    //         $airlineId = $sequence->airline_id;
+    //         $serviceId = optional($sequence->slaService->airlineSla)->service_id;
+    //         $sequenceStart = Carbon::parse($sequence->sla_time_in);
+    //         $sequenceEnd = Carbon::parse($sequence->sla_time_out);
+
+    //         // Excluding unwanted services
+    //         $serviceName = optional($sequence->slaService->airlineSla->services)->id;
+
+    //         if (!$serviceId || in_array(strtoupper($serviceName), $excludedServices)) {
+    //             $sequence->row = 500;
+    //             $sequence->save();
+    //             continue;
+    //         }
+
+    //         $trackerKey = $flightId . '_' . $serviceId;
+    //         $assigned = false; // Track if anyone is assigned
+
+    //         foreach ($employees as $employee) {
+    //             // Prevent multiple assignments for same flight & service
+    //             if (in_array($employee->id, $assignedTracker[$trackerKey] ?? [])) continue;
+
+    //             // Check if employee has the required airline service
+    //             // $hasService = $employee->staffAirlineServices
+    //             //     ->where('airline_id', $airlineId)
+    //             //     ->where('service_id', $serviceId)
+    //             //     ->isNotEmpty();
+
+    //             // if (!$hasService) continue;
+
+    //             // Check time conflicts with already assigned sequences
+    //             $hasTimeConflict = $employee->staffSequence->contains(function ($existing) use ($sequenceStart, $sequenceEnd) {
+    //                 $existingStart = Carbon::parse($existing->sla_time_in);
+    //                 $existingEnd = Carbon::parse($existing->sla_time_out);
+
+    //                 return $sequenceStart->lt($existingEnd) && $existingStart->lt($sequenceEnd);
+    //             });
+
+    //             if ($hasTimeConflict) continue;
+
+
+    //             // Get latest end time of this employee's existing sequences
+    //             $lastAssigned = $employee->staffSequence->sortByDesc('sla_time_out')->first();
+
+    //             if ($lastAssigned) {
+    //                 $lastEndTime = Carbon::parse($lastAssigned->sla_time_out);
+
+    //                 if ($this->isGapTooLargeSwap($lastEndTime, $sequenceStart)) {
+    //                     continue; // Too much idle gap, skip this employee
+    //                 }
+    //             }
+
+    //             // Check if assigning this sequence exceeds 8 hours of duty
+    //             $totalMinutes = $employee->staffSequence->reduce(function ($carry, $item) {
+    //                 $start = Carbon::parse($item->sla_time_in);
+    //                 $end = Carbon::parse($item->sla_time_out);
+    //                 return $carry + $end->diffInMinutes($start);
+    //             }, 0);
+
+    //             $sequenceDuration = $sequenceEnd->diffInMinutes($sequenceStart);
+
+    //             if (($totalMinutes + $sequenceDuration) > 480) {
+    //                 continue;
+    //             }
+
+    //             // assign the employee
+    //             $sequence->employee_id = $employee->id;
+    //             $sequence->row = $rowCounter++;
+    //             $sequence->save();
+
+    //             // Add this assignment to tracker
+    //             $assignedTracker[$trackerKey][] = $employee->id;
+
+    //             // Add it to their loaded staffSequence so future checks include this one
+    //             $employee->staffSequence->push($sequence);
+    //             $assigned = true;
+
+    //             break; // Go to next unassigned sequence
+    //         }
+    //         // If no employee was assigned, mark row as 499
+    //         if (!$assigned) {
+    //             $sequence->row = 500;
+    //             $sequence->save();
+    //         }
+    //     }
+
+    //     return response()->json([
+    //         'message' => 'Staff sequences assigned',
+    //     ]);
+    // }
 
     // public function staffSequenceAutoAssign(Request $request)
     // {
