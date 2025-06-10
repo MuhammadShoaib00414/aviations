@@ -58,14 +58,16 @@ class LogsController extends Controller
                         $key = str_replace('_', ' ', $item['key']);
                         $value = $item['value'];
 
-
                         if (is_bool($value)) {
                             $value = $value ? 'True' : 'False';
                         }
 
-
                         if ($value !== "" && $value !== null) {
-                            $createdValueFormattedData .= strtoupper($key) . ": " . $value . "<br>";
+                            if (preg_match('/^#([a-f0-9]{3}){1,2}$/i', $value)) {
+                                $createdValueFormattedData .= strtoupper($key) . ": <div style='display: inline-block; width: 20px; height: 10px; background-color: " . $value . ";'></div><br>";
+                            } else {
+                                $createdValueFormattedData .= strtoupper($key) . ": " . $value . "<br>";
+                            }
                         }
                     }
                 }
@@ -84,7 +86,13 @@ class LogsController extends Controller
 
 
                         if ($value !== "" && $value !== null) {
-                            $updatedValueFormattedData .= strtoupper($key) . ": " . $value . "<br>";
+                            if (preg_match('/^#([a-f0-9]{3}){1,2}$/i', $value)) {
+
+                                $updatedValueFormattedData .= strtoupper($key) . ": <div style='display: inline-block; width: 20px; height: 10px; background-color: " . $value . ";'></div><br>";
+                            } else {
+
+                                $updatedValueFormattedData .= strtoupper($key) . ": " . $value . "<br>";
+                            }
                         }
                     }
                 }
