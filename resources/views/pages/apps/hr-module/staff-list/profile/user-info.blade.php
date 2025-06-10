@@ -126,10 +126,10 @@
                             <label class="text-nowrap text-dark" for="personal_mobile">{{ __('Phone') }}</label>
                         </div>
                         <div class="col-7">
-                            {{-- <input type="tel" id="phone" class="input rounded h-30px" maxlength="15"
+                            <input type="tel" id="phone" class="input rounded h-30px" maxlength="15"
                                 value="{{ $userDetail->phone }}"
                                 title="Please enter a valid phone number with country code"
-                                oninput="this.value = this.value.replace(/[^0-9+]/g, '')" onkeypress=""> --}}
+                                oninput="this.value = this.value.replace(/[^0-9+]/g, '')" onkeypress="">
                             <input type="hidden" id="phoneHidden" name="phone" value="{{ $userDetail->phone }}">
                         </div>
                     </div>
@@ -168,10 +168,10 @@
                                 for="personal_mobile">{{ __('Mobile (Personal)') }}</label>
                         </div>
                         <div class="col-7 px-0">
-                            {{-- <input type="tel" class="input rounded h-30px" name="personal_mobile"
+                            <input type="tel" class="input rounded h-30px" name="personal_mobile"
                                 id="personal_mobile" value="{{ $userDetail->personal_mobile }}" autocomplete="off"
                                 maxlength="15" title="Please enter a valid phone number with country code"
-                                oninput="this.value = this.value.replace(/[^0-9+]/g, '')" onkeypress=""> --}}
+                                oninput="this.value = this.value.replace(/[^0-9+]/g, '')" onkeypress="">
                             <input type="hidden" id="personalMobileHidden" name="personal_mobile"
                                 value="{{ $userDetail->personal_mobile }}">
                         </div>
@@ -184,10 +184,10 @@
                                 for="mobile_company">{{ __('Mobile (Company)') }}</label>
                         </div>
                         <div class="col-7">
-                            {{-- <input class="input rounded h-30px" type="text" id="mobile_company"
+                            <input class="input rounded h-30px" type="text" id="mobile_company"
                                 value="{{ $userDetail->mobile_company }}" autocomplete="off" maxlength="15"
                                 inputmode="numeric" title="Please enter a valid phone number"
-                                oninput="this.value = this.value.replace(/[^0-9]/g, '')" onkeypress=""> --}}
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')" onkeypress="">
                             <input type="hidden" id="mobileCompanyHidden" name="mobile_company"
                                 value="{{ $userDetail->mobile_company }}">
                         </div>
@@ -213,10 +213,10 @@
                                 for="emergency_contact_number">{{ __('Emergency Contact') }}</label>
                         </div>
                         <div class="col-7">
-                            {{-- <input class="input rounded h-30px" type="text" id="emergency_contact_number"
+                            <input class="input rounded h-30px" type="text" id="emergency_contact_number"
                                 value="{{ $userDetail->emergency_contact_number }}" autocomplete="off"
                                 maxlength="15" inputmode="numeric" title="Please enter a valid phone number"
-                                oninput="this.value = this.value.replace(/[^0-9]/g, '')" onkeypress=""> --}}
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')" onkeypress="">
                             <input type="hidden" id="emergencyContactNumberHidden" name="emergency_contact_number"
                                 value="{{ $userDetail->emergency_contact_number }}">
                         </div>
