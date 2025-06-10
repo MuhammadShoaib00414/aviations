@@ -39,9 +39,10 @@ class StaffModulePermissionController extends Controller
             ->groupBy('airline_id')
             ->map(function ($group) {
                 return [
-                    'airline_name' => $group->first()->airline->name, // Replace 'name' with the actual column for airline name
-                    'airports' => array_unique($group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray()), // Replace 'name' with the actual column for airport name
-                    //  'airports' => $group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray(), // Replace 'name' with the actual column for airport name
+                    'airline_name' => $group->first()->airline->name . ' | ' . $group->first()->airline->iata_code . ' | ' . $group->first()->airline->icao_code,
+                    'airports' => array_unique(
+                        $group->map(fn($item) => $item->airport->iata_code)->toArray()
+                    ),
                 ];
             });
 
@@ -333,12 +334,15 @@ class StaffModulePermissionController extends Controller
             ->map(function ($group) {
                 $first = $group->first();
                 return [
-                    'airline_name' => $first && $first->airline ? $first->airline->name : 'Unknown Airline',
+                    'airline_name' => $first && $first->airline
+                        ? $first->airline->name . ' | ' . $first->airline->iata_code . ' | ' . $first->airline->icao_code 
+                        : 'Unknown Airline',
                     'airports' => $group->map(function ($item) {
-                        return $item->airport ? ($item->airport->icao_code . ' | ' . $item->airport->iata_code) : 'Unknown Airport';
+                        return $item->airport ? $item->airport->iata_code : 'Unknown Airport';
                     })->toArray(),
                 ];
             })
+
             ->values(); // Ensure it is returned as an array
 
         Flasher::addSuccess('Staff Airlines saved');

@@ -323,7 +323,7 @@ class UserManagementController extends Controller
 
                                 <a target="_blank" href="' . route("permissions.assign", ['id' => $employee->id, 'user_id' => $employee->user->id]) . '"
                                     class="submitButton submitButton-green py-2 h-25px w-150px">
-                                    Assigned Permission
+                                    Assign Permission
                                 </a>
                             </div>',
             ];

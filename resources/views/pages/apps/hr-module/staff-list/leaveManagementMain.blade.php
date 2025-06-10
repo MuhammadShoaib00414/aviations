@@ -4,7 +4,7 @@
                <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                    class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative active"
                    id="myLeaveInformationTab" href="#my_leave_information">
-                   {{ __('Leave Information') }}
+                   {{ __('My Leave') }}
                    <span class="underline"></span>
                </a>
            </li>
