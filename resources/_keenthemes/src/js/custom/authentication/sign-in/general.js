@@ -60,6 +60,7 @@ var KTSigninGeneral = function () {
                         if (response) {
                             // form.reset();
                             if (response.data.reply == 1) {
+                                localStorage.setItem('inactivityExpired', 'auth');
                                 window.location.href = '/choose-panel';
                             }else if (response.data.reply == 3) {
                                 localStorage.setItem('inactivityExpired', 'auth');
