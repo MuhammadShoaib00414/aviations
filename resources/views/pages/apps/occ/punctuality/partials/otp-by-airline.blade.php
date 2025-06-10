@@ -14,13 +14,13 @@
                             <li class="nav-item-inner" role="presentation">
                                 <a role="tab" aria-selected="false" href="#departure-pane" data-bs-toggle="tab"
                                     class="active" tabindex="-1"> <button type="button"
-                                        class="btn m-btn--pill m-btn--air btn-flex w-85px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark justify-content-center">Departures
+                                        class="rounded p-1 h-30px border-0 btn-flex w-85px ps-2 fw-bold btn-sm ms-2 fs-7 bg-gray-300 filterBtn text-dark justify-content-center">Departures
                                     </button>
                                 </a>
                             </li>
                             <li class="nav-item-inner ms-xxl-2 me-2 ms-lg-0 w-75px" role="presentation">
-                                <a role="tab" aria-selected="true" href="#arrival-pane" data-bs-toggle="tab" class=""
-                                    tabindex="-1"><button type="button"
+                                <a role="tab" aria-selected="true" href="#arrival-pane" data-bs-toggle="tab"
+                                    class="" tabindex="-1"><button type="button"
                                         class="rounded p-1 h-30px border-0 btn-flex fw-bold w-85px text-center justify-content-center btn-smms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrivals
                                     </button>
                                 </a>
@@ -34,20 +34,20 @@
                             {{ array_sum(array_column($departureAirlineData, 'total_flights')) }} Flights</span>
                         <hr class="my-2">
                         <div class="card-body px-xxl-5 px-lg-3 pt-1 max-height-scrool pb-3">
-        
+
                             @foreach ($departureAirlineData as $airlineId => $data)
                                 @php
                                     $airline = \App\Models\Admin\Airline::find($airlineId);
                                 @endphp
                                 <div class="d-flex flex-stack">
-                                    <div class="d-flex flex-column me-0">
+                                    <div class="d-flex flex-column me-0 ms-5">
                                         <img class="ops-airline-logo w-125px"
                                             src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
-                                        <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
+                                        <span class="text-gray-600 fw-semibold w-125px mt-2 text-center">
                                             {{ $data['total_flights'] }} Flights
                                         </span>
                                     </div>
-        
+
                                     <div class="progressBars w-75">
                                         @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'thirtyMinutes', 'within_60_min' => 'sixtyMinutes', 'above_60_min' => 'bg-pink', 'consolidated_15_min' => 'bg-navy'] as $key => $color)
                                             @php
@@ -56,46 +56,66 @@
                                                         ? round(($data[$key] / $data['total_flights']) * 100, 2)
                                                         : 0;
                                             @endphp
-                                            <div class="d-flex align-items-center w-100 float-end justify-content-between mt-2">
+                                            <div
+                                                class="d-flex align-items-center w-100 float-end justify-content-between mt-2">
                                                 <span class="text-gray-500 fw-semibold pe-3 w-150px">
                                                     {{ ucfirst(str_replace('_', ' ', $key)) }}
                                                 </span>
-                                                <div class="w-xxl-100px w-lg-80px w-xl-80px">
-                                                    <div class="text-gray-500 fw-semibold text-center fs-9">
-                                                        {{ $percentage }}%
-                                                    </div>
-                                                    <div class="progress h-6px w-100 me-3">
-                                                        <div class="progress-bar {{ $color }}" role="progressbar"
-                                                            style="width: {{ $percentage }}%"
-                                                            aria-valuenow="{{ $data[$key] }}" aria-valuemin="0"
-                                                            aria-valuemax="100">
+                                                <div>
+                                                    <p class="text-center my-2">Individual</p>
+                                                    <div
+                                                        class="d-flex justify-content-between align-items-center w-200px">
+                                                        <div class="w-xxl-150px w-lg-125px w-xl-125px">
+                                                            <div class="text-gray-500 fw-semibold text-center fs-9">
+                                                                {{ $percentage }}%
+                                                            </div>
+                                                            <div class="progress h-10px w-100 me-3">
+                                                                <div class="progress-bar {{ $color }}"
+                                                                    role="progressbar"
+                                                                    style="width: {{ $percentage }}%"
+                                                                    aria-valuenow="{{ $data[$key] }}"
+                                                                    aria-valuemin="0" aria-valuemax="100">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="w-35px">
+                                                            <span class="text-gray-500 fw-semibold ms-3">
+                                                                {{ $data[$key] }}
+                                                            </span>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="w-xxl-100px w-lg-80px w-xl-80px">
-                                                    <div class="text-gray-500 fw-semibold text-center fs-9">
-                                                        {{ $percentage }}%
-                                                    </div>
-                                                    <div class="progress h-6px w-100 me-3">
-                                                        <div class="progress-bar {{ $color }}" role="progressbar"
-                                                            style="width: {{ $percentage }}%"
-                                                            aria-valuenow="{{ $data[$key] }}" aria-valuemin="0"
-                                                            aria-valuemax="100">
+                                                <div>
+                                                    <p class="text-center my-2">Consolidated</p>
+                                                    <div
+                                                        class="d-flex justify-content-between align-items-center w-200px">
+                                                        <div class="w-xxl-150px w-lg-125px w-xl-125px">
+                                                            <div class="text-gray-500 fw-semibold text-center fs-9">
+                                                                {{ $percentage }}%
+                                                            </div>
+                                                            <div class="progress h-10px w-100 me-3">
+                                                                <div class="progress-bar {{ $color }}"
+                                                                    role="progressbar"
+                                                                    style="width: {{ $percentage }}%"
+                                                                    aria-valuenow="{{ $data[$key] }}"
+                                                                    aria-valuemin="0" aria-valuemax="100">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="w-35px">
+                                                            <span class="text-gray-500 fw-semibold ms-3">
+                                                                {{ $data[$key] }}
+                                                            </span>
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <div class="w-35px">
-                                                    <span class="text-gray-500 fw-semibold ms-3">
-                                                        {{ $data[$key] }}
-                                                    </span>
                                                 </div>
                                             </div>
                                         @endforeach
                                     </div>
-        
-        
+
+
                                 </div>
-        
+
                                 <div class="separator separator-dashed my-3"></div>
                                 <!--end::Separator-->
                             @endforeach
@@ -111,10 +131,10 @@
                                     $airline = \App\Models\Admin\Airline::find($airlineId);
                                 @endphp
                                 <div class="d-flex flex-stack">
-                                    <div class="d-flex flex-column me-0">
+                                    <div class="d-flex flex-column me-0 ms-5">
                                         <img class="ops-airline-logo w-125px"
                                             src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
-                                        <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
+                                        <span class="text-gray-600 fw-semibold w-125px mt-2 text-center">
                                             {{ $data['total_flights'] }} Flights
                                         </span>
                                     </div>
@@ -126,38 +146,58 @@
                                                         ? round(($data[$key] / $data['total_flights']) * 100, 2)
                                                         : 0;
                                             @endphp
-                                            <div class="d-flex align-items-center w-100 float-end justify-content-between mt-2">
+                                            <div
+                                                class="d-flex align-items-center w-100 float-end justify-content-between mt-2">
                                                 <span class="text-gray-500 fw-semibold pe-3 w-150px">
                                                     {{ ucfirst(str_replace('_', ' ', $key)) }}
                                                 </span>
-                                                <div class="w-xxl-100px w-lg-80px w-xl-80px">
-                                                    <div class="text-gray-500 fw-semibold text-center fs-9">
-                                                        {{ $percentage }}%
-                                                    </div>
-                                                    <div class="progress h-6px w-100 me-3">
-                                                        <div class="progress-bar {{ $color }}" role="progressbar"
-                                                            style="width: {{ $percentage }}%"
-                                                            aria-valuenow="{{ $data[$key] }}" aria-valuemin="0"
-                                                            aria-valuemax="100">
+                                                <div>
+                                                    <p class="text-center my-2">Individual</p>
+                                                    <div
+                                                        class="d-flex justify-content-between align-items-center w-200px">
+                                                        <div class="w-xxl-150px w-lg-125px w-xl-125px">
+                                                            <div class="text-gray-500 fw-semibold text-center fs-9">
+                                                                {{ $percentage }}%
+                                                            </div>
+                                                            <div class="progress h-10px w-100 me-3">
+                                                                <div class="progress-bar {{ $color }}"
+                                                                    role="progressbar"
+                                                                    style="width: {{ $percentage }}%"
+                                                                    aria-valuenow="{{ $data[$key] }}"
+                                                                    aria-valuemin="0" aria-valuemax="100">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="w-35px">
+                                                            <span class="text-gray-500 fw-semibold ms-3">
+                                                                {{ $data[$key] }}
+                                                            </span>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="w-xxl-100px w-lg-80px w-xl-80px">
-                                                    <div class="text-gray-500 fw-semibold text-center fs-9">
-                                                        {{ $percentage }}%
-                                                    </div>
-                                                    <div class="progress h-6px w-100 me-3">
-                                                        <div class="progress-bar {{ $color }}" role="progressbar"
-                                                            style="width: {{ $percentage }}%"
-                                                            aria-valuenow="{{ $data[$key] }}" aria-valuemin="0"
-                                                            aria-valuemax="100">
+                                                <div>
+                                                    <p class="text-center my-2">Consolidated</p>
+                                                    <div
+                                                        class="d-flex justify-content-between align-items-center w-200px">
+                                                        <div class="w-xxl-150px w-lg-125px w-xl-125px">
+                                                            <div class="text-gray-500 fw-semibold text-center fs-9">
+                                                                {{ $percentage }}%
+                                                            </div>
+                                                            <div class="progress h-10px w-100 me-3">
+                                                                <div class="progress-bar {{ $color }}"
+                                                                    role="progressbar"
+                                                                    style="width: {{ $percentage }}%"
+                                                                    aria-valuenow="{{ $data[$key] }}"
+                                                                    aria-valuemin="0" aria-valuemax="100">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="w-35px">
+                                                            <span class="text-gray-500 fw-semibold ms-3">
+                                                                {{ $data[$key] }}
+                                                            </span>
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <div class="w-35px">
-                                                    <span class="text-gray-500 fw-semibold ms-3">
-                                                        {{ $data[$key] }}
-                                                    </span>
                                                 </div>
                                             </div>
                                         @endforeach
