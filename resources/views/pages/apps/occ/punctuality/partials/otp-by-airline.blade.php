@@ -51,7 +51,7 @@
                                     </div>
 
                                     <div class="progressBars d-flex justify-content-evenly" style="width: 80%">
-                                        <div class="mt-11">
+                                        <div class="mt-8">
                                             @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'thirtyMinutes', 'within_60_min' => 'sixtyMinutes', 'above_60_min' => 'bg-pink'] as $key => $color)
                                                 @php
                                                     $percentage =
@@ -193,7 +193,7 @@
                                     </div>
 
                                     <div class="progressBars d-flex justify-content-evenly" style="width: 80%">
-                                        <div class="mt-11">
+                                        <div class="mt-8">
                                             @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'thirtyMinutes', 'within_60_min' => 'sixtyMinutes', 'above_60_min' => 'bg-pink'] as $key => $color)
                                                 @php
                                                     $percentage =
