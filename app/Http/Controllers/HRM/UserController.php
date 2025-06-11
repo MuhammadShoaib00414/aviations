@@ -313,6 +313,7 @@ class UserController extends Controller
     {
         $employee = Employee::where('email', $request->email)->first();
         $employee->airport_id = $request->airports_id;
+        $employee->shift_id = $request->shift_id;
         $employee->save();
 
         //        $id = $employee['id'];
@@ -352,11 +353,14 @@ class UserController extends Controller
                 // Save selected company ID
                 $company = null;
             }
+
             $employee->update([
                 'name' => $request->input('name'),
                 'first_name' => $request->input('first_name'),
                 'last_name' => $request->input('last_name'),
                 // 'name' =>  $name,
+                'shift_id' => $request->input('shift_id'),
+
                 'dob' => $request->input('dob'),
                 'company_doj' => $request->input('company_doj'),
                 'id_card_expiry' => $request->input('id_card_expiry'),
@@ -377,10 +381,7 @@ class UserController extends Controller
                 'branch_id' => $request->branch_id,
                 'department_id' => $request->department_id,
                 'designation_id' => $request->designation_id,
-
-
             ]);
-
 
 
 
