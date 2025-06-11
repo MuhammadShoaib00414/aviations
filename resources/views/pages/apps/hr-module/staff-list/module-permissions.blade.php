@@ -161,7 +161,7 @@
             var modulePermissionTable;
 
 
-            $(document).on('click', '#permission', function() {
+            $(document).on('click', '#ModulePermissionTabBtn', function() {
                 initializeModulePermissionDataTable();
             });
 

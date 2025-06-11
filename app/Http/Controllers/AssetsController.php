@@ -1327,7 +1327,7 @@ class AssetsController extends Controller
 
         // Extract the first three letters of the asset type name, convert to lowercase
         // $prefix = strtolower(substr($assetType->name, 0, 3)); // "watch" becomes "wat"
-        $prefix = ucfirst(strtolower(substr($assetType->name, 0, 3))); // "watch" becomes "Wat"
+        $prefix = ucfirst(ucwords(substr($assetType->name, 0, 3))); // "watch" becomes "Wat"
 
         // Get the last asset with the same prefix
         $lastAsset = Asset::where('asset_id', 'like', $prefix . '-%')
@@ -1345,6 +1345,7 @@ class AssetsController extends Controller
 
         // Generate the new asset_id with a hyphen separator
         $nextAssetId = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+        $nextAssetId = strtoupper($nextAssetId);
 
         return response()->json(['nextAssetId' => $nextAssetId]);
     }
