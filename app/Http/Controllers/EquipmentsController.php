@@ -297,6 +297,8 @@ class EquipmentsController extends Controller
 
         // Generate the new equipment_id with a hyphen separator
         $nextEquipmentId = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+        $nextEquipmentId = strtoupper($nextEquipmentId);
+
 
         return response()->json(['nextEquipmentId' => $nextEquipmentId]);
     }
@@ -351,6 +353,7 @@ class EquipmentsController extends Controller
 
             // Generate the new equipment_id with a hyphen separator
             $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+            $equipment_id = strtoupper($equipment_id); // Ensure the equipment_id is in uppercase
 
 
             // if (!$request->input('allocate_now2')) {
@@ -552,6 +555,8 @@ class EquipmentsController extends Controller
 
             // Generate the new equipment_id with a hyphen separator
             $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+            $equipment_id = strtoupper($equipment_id); // Ensure the equipment_id is in uppercase
+
 
 
             $equipment = Equipment::create([
@@ -773,6 +778,8 @@ class EquipmentsController extends Controller
 
             // Generate the new equipment_id with a hyphen separator
             $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+            $equipment_id = strtoupper($equipment_id); // Ensure the equipment_id is in uppercase
+
 
             $EquipmentID = $validated['EditAssignEquipId'] ? $validated['EditAssignEquipId'] : $ValidatedEquipmentData['Equipment_ID'];
             $equipment = Equipment::find($EquipmentID);
