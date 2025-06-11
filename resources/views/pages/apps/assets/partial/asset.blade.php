@@ -1050,8 +1050,9 @@
                                     <option value="select-all">Select All</option>
                                     @foreach ($employees as $item)
                                         <option data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                            data-position="{{ $item->position?->name ?? '' }}"
                                             data-name="{{ $item->name }}" value="{{ $item->id }}">
-                                            {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                            {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -1262,8 +1263,9 @@
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="submit" id="saveDocument" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
-                        <i class="fa-save fa-solid"></i></button>
+                <button type="submit" id="saveDocument"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                    <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>
@@ -1369,7 +1371,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold" >
+                    <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add Asset Type
                     </h5>
@@ -1765,6 +1767,8 @@
                         return $(
                             '<div class="airport-option">' +
                             '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                            '</span> | ' +
+                            '<span class="airport-option-icao">' + (option.element.dataset.position || ' ') +
                             '</span> | ' +
                             '<span class="airport-option-name">' + option.element.dataset.name + '</span>' +
                             '</div>'

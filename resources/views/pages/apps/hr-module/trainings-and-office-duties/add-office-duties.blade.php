@@ -270,6 +270,7 @@
         $(document).ready(function() {
             $('.condition').select2({
                 placeholder: "SELECT",
+                dropdownParent: $("#officeDutiesModal"),
                 allowClear: true,
             });
             $('.sla').select2({
@@ -278,6 +279,7 @@
             });
             $('.shift').select2({
                 placeholder: "SELECT",
+                dropdownParent: $("#officeDutiesModal"),
                 allowClear: true,
             });
         });

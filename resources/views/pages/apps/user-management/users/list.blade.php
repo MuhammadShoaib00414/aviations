@@ -56,7 +56,7 @@
             </ul>
         </div>
     </div>
-    <form method="GET" action="{{ route('admin-list') }}">
+    <form action="" id="FilterForm">
         <div class="card my-2">
             <div class="card-body py-3 px-5">
                 <div class="row justify-content-center">
@@ -64,35 +64,33 @@
                     <hr class="m-0">
                     <div class="col me-4 mt-4">
                         <label class="ms-2 mb-0">First Name</label>
-                        <input class="input rounded h-25px" name="employee_first_name" id="input4"
-                            value="{{ request('employee_first_name') }}">
+                        <input class="input rounded h-25px" name="employee_first_name" id="employee_first_name"
+                            value="">
                     </div>
 
                     <div class="col mx-4 mt-4">
                         <label class="ms-2 mb-0">Last Name</label>
-                        <input class="input rounded h-25px" name="employee_last_name" id="input4"
-                            value="{{ request('employee_last_name') }}">
+                        <input class="input rounded h-25px" name="employee_last_name" id="employee_last_name"
+                            value="">
                     </div>
 
                     <div class="col mx-4 mt-4">
                         <label class="ms-2 mb-0">Department</label>
-                        <select class="input rounded h-25px" name="department">
-                            <option value="">All</option>
+                        <select class="input rounded h-25px" name="department" id="department">
+                            <option value="">Select Department</option>
                             @foreach ($departments as $dep)
-                                <option value="{{ $dep->id }}"
-                                    {{ request('department') == $dep->id ? 'selected' : '' }}>{{ $dep->name }}
+                                <option value="{{ $dep->id }}">{{ $dep->name }}
                                 </option>
                             @endforeach
                         </select>
                     </div>
 
                     <div class="col mx-4 mt-4">
-                        <label class="ms-2 mb-0">Privilege</label>
-                        <select class="input rounded h-25px" name="employee_role">
-                            <option value="" selected>All</option>
+                        <label class="ms-2 mb-0">Role</label>
+                        <select class="input rounded h-25px" name="employee_role" id="employee_role">
+                            <option value="" selected>Select Role</option>
                             @foreach ($filteredRoles as $val)
-                                <option value="{{ $val->id }}"
-                                    {{ request('employee_role') == $val->id ? 'selected' : '' }}>{{ $val->name }}
+                                <option value="{{ $val->id }}">{{ $val->name }}
                                 </option>
                             @endforeach
                         </select>
@@ -103,13 +101,13 @@
             <div class="card-footer p-3">
                 <div class="row">
                     <div class="col-12 mt-1 px-1 d-flex justify-content-end pe-lg-7">
-                        <a href="{{ route('admin-list') }}">
-                            <button type="button"
+                        <a href="jabascript:void(0)">
+                            <button type="button" id="ResetBtn"
                                 class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5">
                                 Reset
                                 <i class="fa-refresh  fa-solid"></i></button>
                         </a>
-                        <button type="submit"
+                        <button type="button" id="SearchBtn"
                             class="submitButton generateBtn h-30px d-flex justify-content-between align-items-center w-95px ms-0">
                             Search
                             <i class="fa-search  fa-solid"></i>
@@ -171,8 +169,8 @@
             </thead>
             <tbody>
 
-                @foreach ($employees as $employee)
-                    <tr  data-id="{{ $employee->id }}">
+                {{-- @foreach ($employees as $employee)
+                    <tr data-id="{{ $employee->id }}">
                         <td class="text-center align-middle text-nowrap px-5">{{ $loop->iteration }}</td>
                         <td class="align-middle text-nowrap px-5">
                             <span class="theme-avtar">
@@ -220,7 +218,7 @@
                                 <span class="badge badge-light-danger">Deactivated</span>
                             @endif
                         </td>
-                        {{-- <td class="text-start toggleRow">
+                        <td class="text-start toggleRow">
                             <div class="d-flex justify-content-center align-items-center">
                                 <select name="privilege" class="input rounded w-150px h-25px"
                                     id="privilege_{{ $employee->id }}">
@@ -241,7 +239,7 @@
                                     data-user-id="{{ $employee->user->id }}">Save</button>
 
                             </div>
-                        </td> --}}
+                        </td>
                         <td class="align-middle text-nowrap px-5">
                             <div class="d-flex justify-content-center align-items-center">
                                 <select name="user_actions" class="input rounded w-150px h-25px user-actions-select"
@@ -270,7 +268,9 @@
 
 
                     </tr>
-                @endforeach
+                @endforeach --}}
+
+
 
             </tbody>
         </table>
@@ -280,67 +280,176 @@
     @push('scripts')
         <script>
             $(document).ready(function() {
-                // Initialize DataTable
-                window.userTable = $('#userTable').DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
 
-                    initComplete: function() {
-                        const $tableWrapper = $('#userTable').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                            .first(); // Use first to avoid multiple matches
-                        enableHorizontalScrollOnDrag($scrollBody);
-                    },
-                    buttons: [{
-                            extend: 'excelHtml5',
-                            title: () => "User-Modules",
-                            filename: 'User-Modules_' + new Date().toISOString().slice(0, 10),
-                            exportOptions: {
-                                columns: ':visible' // Export only visible columns
-                            }
-                        },
-                        {
-                            extend: 'csvHtml5',
-                            text: 'CSV',
-                            title: () => "User-Modules"
-                        },
-                        {
-                            extend: 'pdfHtml5',
-                            title: () => "User-Modules",
-                            orientation: 'landscape',
-                            pageSize: 'A2',
-                            customize: (doc) => {
-                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                                doc.content[1].layout = {
-                                    hLineWidth: () => 0.5,
-                                    vLineWidth: () => 0.1,
-                                    paddingLeft: () => 4,
-                                    paddingRight: () => 4
-                                };
-                            }
-                        },
-                        {
-                            extend: 'copyHtml5', // Add Copy Button
-                            text: 'Copy to Clipboard', // Customize button text
-                            exportOptions: {
-                                columns: ':visible' // Export only visible columns
-                            }
-                        }
-                    ],
-                    dom: 'lfrtip',
-                    fixedHeader: true,
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 3
-                    }
+                $('#department').select2({
+                    dropdownAutoWidth: true,
                 });
+                $('#employee_role').select2();
+
+                // Initialize DataTable
+                function InitializeDataTable() {
+                    window.userTable = $('#userTable').DataTable({
+                        processing: true,
+                        searching: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+
+                        initComplete: function() {
+                            const $tableWrapper = $('#userTable').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
+                        buttons: [{
+                                extend: 'excelHtml5',
+                                title: () => "User-Modules",
+                                filename: 'User-Modules_' + new Date().toISOString().slice(0, 10),
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            },
+                            {
+                                extend: 'csvHtml5',
+                                text: 'CSV',
+                                title: () => "User-Modules"
+                            },
+                            {
+                                extend: 'pdfHtml5',
+                                title: () => "User-Modules",
+                                orientation: 'landscape',
+                                pageSize: 'A2',
+                                customize: (doc) => {
+                                    doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                    doc.content[1].layout = {
+                                        hLineWidth: () => 0.5,
+                                        vLineWidth: () => 0.1,
+                                        paddingLeft: () => 4,
+                                        paddingRight: () => 4
+                                    };
+                                }
+                            },
+                            {
+                                extend: 'copyHtml5', // Add Copy Button
+                                text: 'Copy to Clipboard', // Customize button text
+                                exportOptions: {
+                                    columns: ':visible' // Export only visible columns
+                                }
+                            }
+                        ],
+                        ajax: {
+                            url: '{{ route('admin-data') }}',
+                            type: 'POST',
+                            data: {
+                                _token: $('meta[name="csrf-token"]').attr('content'),
+                                employee_first_name: $('#employee_first_name').val(),
+                                employee_last_name: $('#employee_last_name').val(),
+                                department: $('#department').val(),
+                                employee_role: $('#employee_role').val(),
+                            }
+                        },
+                        columns: [{
+                                data: null,
+                                name: 'id',
+                                render: function(data, type, row, meta) {
+                                    return meta.row + 1;
+                                }
+                            },
+                            {
+                                data: 'profile',
+                                name: 'profile'
+                            },
+                            {
+                                data: 'first_name',
+                                name: 'first_name'
+                            },
+                            {
+                                data: 'last_name',
+                                name: 'last_name',
+                            },
+                            {
+                                data: 'email',
+                                name: 'email'
+                            },
+                            {
+                                data: 'base',
+                                name: 'base'
+                            },
+                            {
+                                data: 'user_role',
+                                name: 'user_role'
+                            },
+                            {
+                                data: 'department',
+                                name: 'department'
+                            },
+                            {
+                                data: 'position',
+                                name: 'position',
+                                class: 'text-nowrap'
+                            },
+                            {
+                                data: 'status',
+                                name: 'status'
+                            },
+                            {
+                                data: 'action',
+                                name: 'action',
+                                class: 'text-center',
+                                orderable: false,
+                                searchable: false
+                            }
+                        ],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 4
+                        }
+                    });
+                }
+
+                InitializeDataTable();
+
+                // Search Function Here
+
+                $(document).on('click', '#SearchBtn', function() {
+
+                    if ($.fn.DataTable.isDataTable('#userTable')) {
+                        let table = $('#userTable').DataTable();
+                        table.destroy();
+                    }
+
+                    InitializeDataTable()
+
+                })
+
+                // Reset Function Here
+
+                $(document).on('click', '#ResetBtn', function() {
+
+                    $('#FilterForm')[0].reset();
+
+                    $('#employee_role').val('').trigger('change')
+                    $('#department').val('').trigger('change')
+
+                    var table = $('#userTable').DataTable();
+
+                    if ($.fn.DataTable.isDataTable('#userTable')) {
+                        table.destroy();
+                        $('#userTable tbody').empty();
+                    }
+
+                })
+
+
+
+
+
 
                 // Export to CSV
                 $('.exportCsv').on('click', function() {
@@ -361,6 +470,8 @@
                 $('.copyToClipboard').on('click', function() {
                     window.userTable.button('.buttons-copy').trigger();
                 });
+
+
 
                 // Function to fetch permissions via AJAX
                 // let debounceTimer;
@@ -383,17 +494,17 @@
 
                 //                     response.permissionsByModule.forEach((module) => {
                 //                         permissionsHtml += `
-                //                         <tr>
-                //                             <td rowspan="${module.row_span}" style="border-right: 1px solid lightgray !important;">
-                //                                 <input type="checkbox" value="${module.permission_id}"
-                //                                     name="permissions[]"
-                //                                     id="module-${module.permission_id}"
-                //                                     class="module-checkbox"
-                //                                     data-module-id="${module.permission_id}"
-                //                                     ${response.role_has_permissions.includes(module.permission_id) ? 'checked' : ''}>
-                //                                 <label for="module-${module.permission_id}">${module.name}</label>
-                //                             </td>
-                //                     `;
+        //                         <tr>
+        //                             <td rowspan="${module.row_span}" style="border-right: 1px solid lightgray !important;">
+        //                                 <input type="checkbox" value="${module.permission_id}"
+        //                                     name="permissions[]"
+        //                                     id="module-${module.permission_id}"
+        //                                     class="module-checkbox"
+        //                                     data-module-id="${module.permission_id}"
+        //                                     ${response.role_has_permissions.includes(module.permission_id) ? 'checked' : ''}>
+        //                                 <label for="module-${module.permission_id}">${module.name}</label>
+        //                             </td>
+        //                     `;
 
                 //                         // Render submodules
                 //                         module.children.forEach((subModule,
@@ -403,17 +514,17 @@
                 //                             }
 
                 //                             permissionsHtml += `
-                //                             <td rowspan="${subModule.row_span}" style="border: 1px solid lightgray !important;">
-                //                                 <input type="checkbox" value="${subModule.permission_id}"
-                //                                     name="permissions[]"
-                //                                     id="submodule-${subModule.permission_id}"
-                //                                     class="submodule-checkbox"
-                //                                     data-module-parent="${module.permission_id}"
-                //                                     data-submodule-id="${subModule.permission_id}"
-                //                                     ${response.role_has_permissions.includes(subModule.permission_id) ? 'checked' : ''}>
-                //                                 <label for="submodule-${subModule.permission_id}">${subModule.name}</label>
-                //                             </td>
-                //                         `;
+        //                             <td rowspan="${subModule.row_span}" style="border: 1px solid lightgray !important;">
+        //                                 <input type="checkbox" value="${subModule.permission_id}"
+        //                                     name="permissions[]"
+        //                                     id="submodule-${subModule.permission_id}"
+        //                                     class="submodule-checkbox"
+        //                                     data-module-parent="${module.permission_id}"
+        //                                     data-submodule-id="${subModule.permission_id}"
+        //                                     ${response.role_has_permissions.includes(subModule.permission_id) ? 'checked' : ''}>
+        //                                 <label for="submodule-${subModule.permission_id}">${subModule.name}</label>
+        //                             </td>
+        //                         `;
 
                 //                             // Render links
                 //                             subModule.children.forEach((link,
@@ -424,18 +535,18 @@
                 //                                 }
 
                 //                                 permissionsHtml += `
-                //                                 <td rowspan="${link.row_span}" style="border: 1px solid lightgray !important;">
-                //                                     <input type="checkbox" value="${link.permission_id}"
-                //                                         name="permissions[]"
-                //                                         id="link-${link.permission_id}"
-                //                                         class="link-checkbox"
-                //                                         data-module-parent="${module.permission_id}"
-                //                                         data-submodule-parent="${subModule.permission_id}"
-                //                                         data-link-id="${link.permission_id}"
-                //                                         ${response.role_has_permissions.includes(link.permission_id) ? 'checked' : ''}>
-                //                                     <label for="link-${link.permission_id}">${link.name}</label>
-                //                                 </td>
-                //                             `;
+        //                                 <td rowspan="${link.row_span}" style="border: 1px solid lightgray !important;">
+        //                                     <input type="checkbox" value="${link.permission_id}"
+        //                                         name="permissions[]"
+        //                                         id="link-${link.permission_id}"
+        //                                         class="link-checkbox"
+        //                                         data-module-parent="${module.permission_id}"
+        //                                         data-submodule-parent="${subModule.permission_id}"
+        //                                         data-link-id="${link.permission_id}"
+        //                                         ${response.role_has_permissions.includes(link.permission_id) ? 'checked' : ''}>
+        //                                     <label for="link-${link.permission_id}">${link.name}</label>
+        //                                 </td>
+        //                             `;
 
                 //                                 // Render sublinks
                 //                                 link.children.forEach((
@@ -451,20 +562,20 @@
 
                 //                                     permissionsHtml
                 //                                         += `
-                //                                     <td style="border: 1px solid lightgray !important;">
-                //                                         <input type="checkbox" value="${subLink.permission_id}"
-                //                                             name="permissions[]"
-                //                                             id="sublink-${subLink.permission_id}"
-                //                                             class="sublink-checkbox"
-                //                                             data-module-parent="${module.permission_id}"
-                //                                             data-submodule-parent="${subModule.permission_id}"
-                //                                             data-link-parent="${link.permission_id}"
-                //                                             data-sublink-id="${subLink.permission_id}"
-                //                                             ${response.role_has_permissions.includes(subLink.permission_id) ? 'checked' : ''}>
-                //                                         <label for="sublink-${subLink.permission_id}">${subLink.name}</label>
-                //                                     </td>
-                //                                     <td style="border: 1px solid lightgray !important;">
-                //                                 `;
+        //                                     <td style="border: 1px solid lightgray !important;">
+        //                                         <input type="checkbox" value="${subLink.permission_id}"
+        //                                             name="permissions[]"
+        //                                             id="sublink-${subLink.permission_id}"
+        //                                             class="sublink-checkbox"
+        //                                             data-module-parent="${module.permission_id}"
+        //                                             data-submodule-parent="${subModule.permission_id}"
+        //                                             data-link-parent="${link.permission_id}"
+        //                                             data-sublink-id="${subLink.permission_id}"
+        //                                             ${response.role_has_permissions.includes(subLink.permission_id) ? 'checked' : ''}>
+        //                                         <label for="sublink-${subLink.permission_id}">${subLink.name}</label>
+        //                                     </td>
+        //                                     <td style="border: 1px solid lightgray !important;">
+        //                                 `;
 
                 //                                     // Render permissions
                 //                                     subLink.children
@@ -473,17 +584,17 @@
                 //                                         ) => {
                 //                                             permissionsHtml
                 //                                                 += `
-                //                                         <input type="checkbox" value="${permission.permission_id}"
-                //                                             name="permissions[]"
-                //                                             id="permission-${permission.permission_id}"
-                //                                             class="permission-checkbox"
-                //                                             data-module-parent="${module.permission_id}"
-                //                                             data-submodule-parent="${subModule.permission_id}"
-                //                                             data-link-parent="${link.permission_id}"
-                //                                             data-sublink-parent="${subLink.permission_id}"
-                //                                             ${response.role_has_permissions.includes(permission.permission_id) ? 'checked' : ''}>
-                //                                         <label for="permission-${permission.permission_id}">${permission.name}</label>
-                //                                     `;
+        //                                         <input type="checkbox" value="${permission.permission_id}"
+        //                                             name="permissions[]"
+        //                                             id="permission-${permission.permission_id}"
+        //                                             class="permission-checkbox"
+        //                                             data-module-parent="${module.permission_id}"
+        //                                             data-submodule-parent="${subModule.permission_id}"
+        //                                             data-link-parent="${link.permission_id}"
+        //                                             data-sublink-parent="${subLink.permission_id}"
+        //                                             ${response.role_has_permissions.includes(permission.permission_id) ? 'checked' : ''}>
+        //                                         <label for="permission-${permission.permission_id}">${permission.name}</label>
+        //                                     `;
                 //                                         });
 
                 //                                     permissionsHtml
@@ -667,23 +778,23 @@
                 //             });
 
                 //             const permissionTable = `
-                //             <div class="data-table table-responsive align-top toggleTable">
-                //                 <table class="table tableStandard table-striped table-sm mb-0 align-top">
-                //                     <thead>
-                //                         <tr>
-                //                             <th>Module</th>
-                //                             <th>Sub Modules</th>
-                //                             <th>Links</th>
-                //                             <th>Sub Links</th>
-                //                             <th colspan="4">Permissions</th>
-                //                         </tr>
-                //                     </thead>
-                //                     <tbody>
-                //                         <tr><td colspan="7" class="text-center">Loading permissions...</td></tr>
-                //                     </tbody>
-                //                 </table>
-                //             </div>
-                //         `;
+        //             <div class="data-table table-responsive align-top toggleTable">
+        //                 <table class="table tableStandard table-striped table-sm mb-0 align-top">
+        //                     <thead>
+        //                         <tr>
+        //                             <th>Module</th>
+        //                             <th>Sub Modules</th>
+        //                             <th>Links</th>
+        //                             <th>Sub Links</th>
+        //                             <th colspan="4">Permissions</th>
+        //                         </tr>
+        //                     </thead>
+        //                     <tbody>
+        //                         <tr><td colspan="7" class="text-center">Loading permissions...</td></tr>
+        //                     </tbody>
+        //                 </table>
+        //             </div>
+        //         `;
 
                 //             row.child(permissionTable).show();
                 //             tr.addClass('shown');

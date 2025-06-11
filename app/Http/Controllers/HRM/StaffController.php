@@ -3542,13 +3542,11 @@ class StaffController extends Controller
             }
 
             $airline = $first->airline;
-            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . e($airline->name) . '</a>';
+            $airlineName =  $airline->iata_code . ' | ' . $airline->icao_code . ' | ' . $airline->name  ;
+            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . e($airlineName) . '</a>';
 
             $airports = $group->map(function ($item) {
-                if ($item->airport) {
-                    return $item->airport->iata_code . ' | ' . $item->airport->icao_code;
-                }
-                return null;
+                return $item->airport ? $item->airport->iata_code : null;
             })->filter()->unique()->toArray();
 
             $data[] = [

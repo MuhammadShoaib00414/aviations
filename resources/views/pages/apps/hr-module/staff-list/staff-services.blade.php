@@ -25,12 +25,12 @@
     }
 
     .plane-animation {
-        width: 100px;
-        height: 100px;
-        background-image: url('/uploads/service-loader/plane-icon.png');
+        width: 200px;
+        height: 200px;
+      background-image: url('/storage/uploads/sample/loader-white.png');
         background-size: contain;
         background-repeat: no-repeat;
-        animation: fly-plane 1s linear infinite;
+        animation: fly-plane 2s linear infinite;
         /* Faster speed (1s instead of 2s) */
     }
 

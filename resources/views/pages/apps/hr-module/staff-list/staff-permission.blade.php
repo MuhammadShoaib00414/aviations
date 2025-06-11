@@ -58,11 +58,60 @@
         background: green;
         border-radius: 3px;
     }
+
+    .loader-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(95, 95, 95, 0.8);
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .plane-animation {
+        width: 100px;
+        height: 100px;
+        background-image: url('/uploads/service-loader/plane-icon.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        animation: fly-plane 1s linear infinite;
+        /* Faster speed (1s instead of 2s) */
+    }
+
+    @keyframes fly-plane {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        25% {
+            transform: rotate(90deg);
+            /* Negative values for anti-clockwise */
+        }
+
+        50% {
+            transform: rotate(180deg);
+        }
+
+        75% {
+            transform: rotate(270deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+            /* Full anti-clockwise rotation */
+        }
+    }
 </style>
 <div id="flash-message-container">
     {!! Flasher::render() !!}
 </div>
-
+<div id="permission-plane-loader" class="loader-overlay">
+    <div class="plane-animation"></div>
+</div>
 <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist">
     <li class="nav-item-inner ms-1" role="presentation">
         <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
@@ -85,18 +134,20 @@
 <div class="tab-content">
     @can('Staff Profile Permission View')
         <div class="tab-pane fade active show" id="generalTab" aria-labelledby="assetTab">
-            <div class="card-body">
+            <div class="card-body pe-3 ps-4 py-2">
                 @can('Staff Profile Permission Edit')
                     <div class="d-flex justify-content-end">
                         <div class="form-check form-switch d-flex align-items-center w-225px">
-                            <label class="form-check-label fw-medium w-100 mb-0" for="PermissionEditEnabledBtn">
+                            <label class="form-check-label fw-medium w-100 mb-0 ms-2" for="PermissionEditEnabledBtn">
                                 Edit Permissions
                             </label>
-                            <input class="form-check-input" type="checkbox" id="PermissionEditEnabledBtn">
+                            <input class="form-check-input h-20px" type="checkbox" id="PermissionEditEnabledBtn">
                         </div>
+                    </div>
+                    <div class="d-flex justify-content-end">
                         <button id="PermissionEditBtn" type="button"data-id="{{ $employee->id }}"
                             data-role-id="{{ $role->id }}"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center d-none">Save
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center d-none me-0">Save
                             <i class="fa-save fa-solid"></i></button>
                     </div>
                 @endcan
@@ -521,6 +572,7 @@
             $("#StaffProfilePermissionTable").html(
                 '<div class="text-center">loading permissions...</div>'
             );
+            document.getElementById('permission-plane-loader').style.display = 'flex';
 
             $.ajax({
                 url: "{{ route('get-role-permissions') }}",
@@ -730,16 +782,22 @@
 
                         // Insert into DOM
                         $("#StaffProfilePermissionTable").html(tabNav + tabContent);
+                        document.getElementById('permission-plane-loader').style.display = 'none';
+
                     } else {
                         $("#StaffProfilePermissionTable").html(
                             '<div class="text-center">Failed to load permissions.</div>'
                         );
+                        document.getElementById('permission-plane-loader').style.display = 'none';
                     }
+
                 },
                 error: function() {
                     $("#StaffProfilePermissionTable").html(
                         '<div class="text-center">An error occurred while fetching permissions.</div>'
                     );
+                    document.getElementById('permission-plane-loader').style.display = 'none';
+
                 }
             });
         }

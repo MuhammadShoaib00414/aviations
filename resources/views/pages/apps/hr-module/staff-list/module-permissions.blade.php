@@ -77,9 +77,9 @@
                                 id="modulePermissionTable">
                                 <thead>
                                     <tr>
-                                        <th>No</th>
-                                        <th>Airline</th>
-                                        <th>Airports</th>
+                                        <th class="align-middle">No</th>
+                                        <th class="align-middle">Airline</th>
+                                        <th class="align-middle">Airports</th>
                                         {{--                                    <th>Action</th> --}}
                                     </tr>
                                 </thead>
@@ -195,13 +195,11 @@
                         }, // No (Serial Number)
                         {
                             data: 'airline_name',
-                            name: 'airline_name',
-                            className: 'text-center'
+                            name: 'airline_name'
                         },
                         {
                             data: 'airports',
-                            name: 'airports',
-                            className: 'text-center'
+                            name: 'airports'
                         },
                         // { data: 'action', name: 'action', orderable: false, searchable: false, className: 'text-center' }
                     ],

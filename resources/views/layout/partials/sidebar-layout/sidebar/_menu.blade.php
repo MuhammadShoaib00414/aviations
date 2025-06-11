@@ -1085,6 +1085,7 @@ if($hasPermission){
         <span class="menu-arrow"></span>
     </span>
 
+
     <div class="menu-sub menu-sub-accordion">
 
         <div class="menu-item pt-1">
@@ -1658,11 +1659,12 @@ if($hasPermission){
             </div>
         </div>
 
+
+    </div>
+</div>
 @php
 }
 @endphp
-    </div>
-</div>
 
 
 
