@@ -74,17 +74,6 @@
                     </li>
                 @endcan
 
-                @can('General Info Attendance')
-                    <li class="nav-item-inner ms-3" role="presentation">
-                        <a id="AttendanceTabLink" role="tab" aria-selected="false" data-bs-toggle="tab"
-                            href="#attendance2"
-                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative">
-                            {{ __('Attendance') }}
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                @endcan
-
                 @can('General Info Skills')
                     <li class="nav-item-inner ms-3" role="presentation">
                         <a id="SkillsTabLink" role="tab" aria-selected="false" data-bs-toggle="tab" href="#skills"
@@ -106,14 +95,6 @@
                 @can('General Info Detail')
                     <div class="tab-pane fade" id="details" role="tabpanel" aria-labelledby="DetailsTabLink">
                         @include('pages.apps.hr-module.staff-list.profile.details')
-                    </div>
-                @endcan
-
-                @can('General Info Attendance')
-                    <div class="tab-pane fade" id="attendance2" role="tabpanel" aria-labelledby="AttendanceTabLink">
-                        <div class="card-body py-3">
-                            @include('pages.apps.hr-module.staff-list.profile.attendence2')
-                        </div>
                     </div>
                 @endcan
 

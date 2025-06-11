@@ -109,13 +109,23 @@
         </div>
     </div>
     <div class="row mt-2">
-        <div class="d-flex">
-            <h3 class="me-2">{{ ucwords($employee->first_name) }} {{ ucwords($employee->last_name) }}</h3> -
-            <h3 class="ms-2">{{ $employee->airport?->iata_code }}</h3>
-        </div>
-        <div class="d-flex">
-            <h5 class="me-2">{{ ucwords($employee->department?->name) }}</h5> -
-            <h5 class="ms-2">{{ ucwords($employee->position?->name) }}</h5>
+        <div class="col-lg-12 col-sm-6">
+            <div class="d-flex justify-content-between align-items-start flex-wrap mb-2 ">
+
+                <div class="d-flex flex-column">
+                    <h2 class="mb-0 p-2"> <strong>{{ ucwords($employee->first_name) }}
+                            {{ ucwords($employee->last_name) }}</strong></h2>
+                    <h5 class="mb-0 text-muted p-1">
+                        <i class="fa fa-user"></i>
+                        {{ ucwords($employee->position?->name) }}
+                    </h5>
+                    <h5 class="mb-0 text-muted p-1">
+                        <i class="fa fa-map-marker" aria-hidden="true"></i>
+                        {{ $employee->airport?->iata_code }}
+                    </h5>
+
+                </div>
+            </div>
         </div>
         <div class="col-lg-1 col-sm-3 mt-4 pt-1">Roles</div>
         <div class="col-lg-3 col-sm-3 mt-4">

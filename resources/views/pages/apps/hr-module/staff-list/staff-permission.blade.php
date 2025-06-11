@@ -134,18 +134,20 @@
 <div class="tab-content">
     @can('Staff Profile Permission View')
         <div class="tab-pane fade active show" id="generalTab" aria-labelledby="assetTab">
-            <div class="card-body">
+            <div class="card-body pe-3 ps-4 py-2">
                 @can('Staff Profile Permission Edit')
                     <div class="d-flex justify-content-end">
                         <div class="form-check form-switch d-flex align-items-center w-225px">
-                            <label class="form-check-label fw-medium w-100 mb-0" for="PermissionEditEnabledBtn">
+                            <label class="form-check-label fw-medium w-100 mb-0 ms-2" for="PermissionEditEnabledBtn">
                                 Edit Permissions
                             </label>
-                            <input class="form-check-input" type="checkbox" id="PermissionEditEnabledBtn">
+                            <input class="form-check-input h-20px" type="checkbox" id="PermissionEditEnabledBtn">
                         </div>
+                    </div>
+                    <div class="d-flex justify-content-end">
                         <button id="PermissionEditBtn" type="button"data-id="{{ $employee->id }}"
                             data-role-id="{{ $role->id }}"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center d-none">Save
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center d-none me-0">Save
                             <i class="fa-save fa-solid"></i></button>
                     </div>
                 @endcan

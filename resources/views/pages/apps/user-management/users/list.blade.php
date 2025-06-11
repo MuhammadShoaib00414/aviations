@@ -408,7 +408,7 @@
                         fixedHeader: true,
                         scrollX: true,
                         fixedColumns: {
-                            leftColumns: 3
+                            leftColumns: 4
                         }
                     });
                 }
