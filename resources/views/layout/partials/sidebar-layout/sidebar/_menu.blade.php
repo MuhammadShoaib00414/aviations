@@ -187,7 +187,7 @@
                 }
                 @endphp
             <div>
-   
+
 
                 @php
                 $module = \App\Models\Module::where('name','Device Registration')->with(['childModules.permission'])->first();
@@ -209,7 +209,7 @@
                 }
                 @endphp
 
-            
+
             </div>
 
                 @php
@@ -309,7 +309,7 @@
             @endif
 
 
-          
+
 
                 @php
                 $module = \App\Models\Module::where('name','General Announcement')->with(['childModules.permission'])->first();
@@ -350,7 +350,7 @@
              }
              @endphp
              </div>
- 
+
             @php
                 $module = \App\Models\Module::where('name','Logs')->with(['childModules.permission'])->first();
                 $user = auth()->user();
@@ -1581,7 +1581,7 @@ if($hasPermission){
 
                 @php
                     $module = \App\Models\Module::where('name','Networks')->with(['childModules.permission'])->first();
-                    
+
                     $user = auth()->user();
                     $hasPermission = $user->hasPermissionTo($module->name) ||
                         $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -1658,7 +1658,7 @@ if($hasPermission){
         </div>
             </div>
         </div>
-      
+
 
     </div>
 </div>
