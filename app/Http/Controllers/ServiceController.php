@@ -186,6 +186,11 @@ class ServiceController extends Controller
     public function getServiceLog()
     {
         $module = Module::where('name', 'Airline Service')->first();
+
+        if (!$module) {
+            return response()->json(['error' => 'Module not found.'], 404);
+        }
+
         $serviceLogs = UserActivity::where('module_id', $module->id)->get();
 
         $data = $serviceLogs->map(function ($log) {
@@ -251,7 +256,7 @@ class ServiceController extends Controller
                 'previous_value' => $updatedValueFormattedData ? $createdValueFormattedData : '-',
                 'new_value' => $updatedValueFormattedData ?  $updatedValueFormattedData : $createdValueFormattedData,
                 'action' => $action,
-                'user' => ucwords($user->name),
+                'user' => $user ? ucwords($user->name) : '-',
                 'time' => $log->time  ? Carbon::parse($log->time)->format('Y-m-d H:i') : '-',
             ];
         });
@@ -398,7 +403,7 @@ class ServiceController extends Controller
                         ];
                     }
                 }
-                
+
                 if (!empty($changedValues)) {
                     $module = Module::where('name', 'Airline Service')->first();
 
@@ -462,7 +467,7 @@ class ServiceController extends Controller
 
                 $module = Module::where('name', 'Airline Service')->first();
 
-                
+
 
                 SaveUserActivity(
                     [
@@ -516,7 +521,7 @@ class ServiceController extends Controller
         $service = Service::find($id);
 
         // Save User Activity Here
-         
+
         $module = Module::where('name', 'Airline Service')->first();
 
         SaveUserActivity(

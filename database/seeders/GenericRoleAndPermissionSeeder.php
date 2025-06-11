@@ -185,12 +185,12 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Delete'
                     ]
                 ],
-                'Aircraft' => [
-                    'Create',
-                    'View',
-                    'Edit',
-                    'Delete',
-                ],
+//                'Aircraft' => [
+//                    'Create',
+//                    'View',
+//                    'Edit',
+//                    'Delete',
+//                ],
                 'Master Aircraft Type' => [
                     'Create',
                     'View',
@@ -550,7 +550,13 @@ class GenericRoleAndPermissionSeeder extends Seeder
             'Finance' => [
                 'Billing Report' => [
                     'View'
-                ]
+                ],
+                'Aircraft' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
             ],
 
             'HR' => [
@@ -1241,6 +1247,92 @@ class GenericRoleAndPermissionSeeder extends Seeder
             ],
         ];
 
+//        function insertPermission($permissionString)
+//        {
+//            $permissionArray = explode('-', $permissionString);
+//
+//            if (count($permissionArray) > 0) {
+//                if (count($permissionArray) == 1) {
+//                    $name = ucwords($permissionArray[0]);
+//                    // Check if permission exists
+//                    $exist = Permission::where('name', $name)->first();
+//                    if (empty($exist)) {
+//                        // Check if module exists
+//                        $module = Module::where('name', $name)->first();
+//                        if (empty($module)) {
+//                            // Create new module
+//                            $module = Module::create([
+//                                'parent_id' => 0,
+//                                'name' => $name,
+//                                'subname' => $name,
+//                            ]);
+//                        }
+//                        // Create permission
+//                        Permission::create([
+//                            'name' => $name,
+//                            'name_permission' => Str::slug($name),
+//                            'guard_name' => 'web',
+//                            'module_id' => $module->id ?? null,
+//                        ]);
+//                    }
+//                } else {
+//                    $abilities = ['create', 'view', 'edit', 'delete', 'export'];
+//                    $last = strtolower($permissionArray[count($permissionArray) - 1]);
+//                    $secondLast = $permissionArray[count($permissionArray) - 2];
+//
+//                    if (in_array($last, $abilities)) {
+//                        $last = ucwords($last);
+//                        // Check if module exists
+//                        $module = Module::where('name', $secondLast)->first();
+//                        if (empty($module)) {
+//                            // Create new module
+//                            $module = Module::create([
+//                                'parent_id' => 0,
+//                                'name' => $secondLast,
+//                                'subname' => $secondLast,
+//                            ]);
+//                        }
+//                        // Check if permission already exists
+//                        $permission = Permission::where('name', $secondLast . ' ' . $last)->first();
+//                        if (empty($permission)) {
+//                            // Create permission
+//                            Permission::create([
+//                                'name' => $secondLast . ' ' . $last,
+//                                'name_permission' => Str::slug($secondLast . ' ' . $last),
+//                                'guard_name' => 'web',
+//                                'module_id' => $module->id ?? null,
+//                            ]);
+//                        }
+//                    } else {
+//                        $last = ucwords($last);
+//                        // Check if sub-module exists
+//                        $module = Module::where('name', $last)->first();
+//                        if (empty($module)) {
+//                            // Check for parent module
+//                            $p_module = Module::where('name', $secondLast)->first();
+//                            // Create sub-module
+//                            $module = Module::create([
+//                                'parent_id' => $p_module->id ?? 0,
+//                                'name' => $last,
+//                                'subname' => $last,
+//                            ]);
+//                        }
+//                        // Check if permission exists
+//                        $permission = Permission::where('name', $last)->first();
+//                        if (empty($permission)) {
+//                            // Create permission
+//                            Permission::create([
+//                                'name' => $last,
+//                                'name_permission' => Str::slug($last),
+//                                'guard_name' => 'web',
+//                                'module_id' => $module->id ?? null,
+//                            ]);
+//                        }
+//                    }
+//                }
+//            }
+//        }
+
         function insertPermission($permissionString)
         {
             $permissionArray = explode('-', $permissionString);
@@ -1250,20 +1342,29 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     $name = ucwords($permissionArray[0]);
                     // Check if permission exists
                     $exist = Permission::where('name', $name)->first();
+
+                    // Check if module exists
+                    $module = Module::where('name', $name)->first();
+                    if (empty($module)) {
+                        // Create new module
+                        $module = Module::create([
+                            'parent_id' => 0,
+                            'name' => $name,
+                            'subname' => $name,
+                        ]);
+                    }
+
                     if (empty($exist)) {
-                        // Check if module exists
-                        $module = Module::where('name', $name)->first();
-                        if (empty($module)) {
-                            // Create new module
-                            $module = Module::create([
-                                'parent_id' => 0,
-                                'name' => $name,
-                                'subname' => $name,
-                            ]);
-                        }
                         // Create permission
                         Permission::create([
                             'name' => $name,
+                            'name_permission' => Str::slug($name),
+                            'guard_name' => 'web',
+                            'module_id' => $module->id ?? null,
+                        ]);
+                    } else {
+                        // Update existing permission
+                        $exist->update([
                             'name_permission' => Str::slug($name),
                             'guard_name' => 'web',
                             'module_id' => $module->id ?? null,
@@ -1276,6 +1377,8 @@ class GenericRoleAndPermissionSeeder extends Seeder
 
                     if (in_array($last, $abilities)) {
                         $last = ucwords($last);
+                        $permissionName = $secondLast . ' ' . $last;
+
                         // Check if module exists
                         $module = Module::where('name', $secondLast)->first();
                         if (empty($module)) {
@@ -1285,20 +1388,37 @@ class GenericRoleAndPermissionSeeder extends Seeder
                                 'name' => $secondLast,
                                 'subname' => $secondLast,
                             ]);
+                        }else{
+                            // Update existing module
+                            $module->update([
+                                'name' => $secondLast,
+                                'subname' => $secondLast,
+                                'parent_id' => $module->parent_id ?? 0,
+
+                            ]);
                         }
+
                         // Check if permission already exists
-                        $permission = Permission::where('name', $secondLast . ' ' . $last)->first();
+                        $permission = Permission::where('name', $permissionName)->first();
                         if (empty($permission)) {
                             // Create permission
                             Permission::create([
-                                'name' => $secondLast . ' ' . $last,
-                                'name_permission' => Str::slug($secondLast . ' ' . $last),
+                                'name' => $permissionName,
+                                'name_permission' => Str::slug($permissionName),
+                                'guard_name' => 'web',
+                                'module_id' => $module->id ?? null,
+                            ]);
+                        } else {
+                            // Update existing permission
+                            $permission->update([
+                                'name_permission' => Str::slug($permissionName),
                                 'guard_name' => 'web',
                                 'module_id' => $module->id ?? null,
                             ]);
                         }
                     } else {
                         $last = ucwords($last);
+
                         // Check if sub-module exists
                         $module = Module::where('name', $last)->first();
                         if (empty($module)) {
@@ -1311,12 +1431,20 @@ class GenericRoleAndPermissionSeeder extends Seeder
                                 'subname' => $last,
                             ]);
                         }
+
                         // Check if permission exists
                         $permission = Permission::where('name', $last)->first();
                         if (empty($permission)) {
                             // Create permission
                             Permission::create([
                                 'name' => $last,
+                                'name_permission' => Str::slug($last),
+                                'guard_name' => 'web',
+                                'module_id' => $module->id ?? null,
+                            ]);
+                        } else {
+                            // Update existing permission
+                            $permission->update([
                                 'name_permission' => Str::slug($last),
                                 'guard_name' => 'web',
                                 'module_id' => $module->id ?? null,
