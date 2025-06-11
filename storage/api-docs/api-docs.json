@@ -5,6 +5,53 @@
         "version": "1.0.0"
     },
     "paths": {
+        "/api/v1/attendance/track-attendance": {
+            "post": {
+                "tags": [
+                    "Attendance"
+                ],
+                "summary": "Track Attendance",
+                "description": "Track Attendance.",
+                "operationId": "trackAttendance",
+                "responses": {
+                    "200": {
+                        "description": "Data Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Data Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/attendance/time-in": {
             "post": {
                 "tags": [
@@ -338,6 +385,53 @@
                     },
                     "422": {
                         "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/flight-comm/get-all-users": {
+            "post": {
+                "tags": [
+                    "Flight Comm"
+                ],
+                "summary": "Get All Users",
+                "description": "Get All Users",
+                "operationId": "getAllUsers",
+                "responses": {
+                    "200": {
+                        "description": "User Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "User Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "User Get Successfully",
                         "content": {
                             "application/json": {
                                 "schema": {}

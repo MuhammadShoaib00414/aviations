@@ -19,6 +19,91 @@ use Validator;
 
 class AttendanceController extends Controller
 {
+
+    // Track Attendance
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/attendance/track-attendance",
+     *     operationId="trackAttendance",
+     *     tags={"Attendance"},
+     *     summary="Track Attendance",
+     *     description="Track Attendance.",
+     *     security={{ "bearerAuth": {} }},
+     *
+     *     @OA\Response(
+     *         response=200,
+     *         description="Data Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Data Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+
+    public function trackAttendance(Request $request){
+
+
+        $user = Auth::user();
+        $employee = Employee::where('user_id', $user->id)->first();
+
+        $attendance = StaffAttendance::where('employee_id', $employee->id)
+            ->where('date', now()->format('Y-m-d'))
+            ->orderBy('id', 'desc')
+            ->first();
+
+        $clockIn = $attendance?->time_in;
+        $clockOut = $attendance?->time_out;
+
+        if ($clockIn && !$clockOut) {
+            $status = 'time_in';
+        } elseif ($clockIn && $clockOut) {
+            $status = 'time_out';
+        } else {
+            $status = 'no_record';
+        }
+
+
+
+
+
+        if ($clockIn && $clockOut) {
+
+            $timeIn = Carbon::createFromFormat('H:i', $attendance->time_in);
+            $timeOut = Carbon::createFromFormat('H:i', $attendance->time_out);
+
+            if ($timeOut->lessThan($timeIn)) {
+                $timeOut->addDay();
+            }
+
+            $totalHours = $timeIn->diffInMinutes($timeOut) / 60;
+        }else{
+            $totalHours = null;
+        }
+
+        $data = [
+            'clock_in' => $clockIn ?? null,
+            'clock_out' => $clockOut ?? null,
+            'status' => $status,
+            'total_hours' => $totalHours,
+        ];
+
+        return RESTAPIHelper::response($data, true, 'Attendance tracked successfully');
+    }
+
+
+
     // Time In
 
     /**
