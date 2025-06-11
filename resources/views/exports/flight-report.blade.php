@@ -198,6 +198,10 @@
                 </th>
             @endif
 
+            @if (empty($inbound_pairing_flight) || empty($outbound_pairing_flight))
+                <th></th>
+                <th></th>
+            @endif
 
             <th></th>
 
@@ -284,7 +288,10 @@
                 <td>{{ $flight->flight_info }}</td>
             @endif
             {{-- FLIGHT NO END --}}
-
+            @if (empty($inbound_pairing_flight) || empty($outbound_pairing_flight))
+                <th></th>
+                <th></th>
+            @endif
             <td></td>
             {{-- BOOKED PAX START --}}
             <td colspan="2">Booked Pax</td>
@@ -386,7 +393,10 @@
                 <td>{{ $flight->aircraftType->icao }}</td>
             @endif
             {{-- AIRCRAFT TYPE END --}}
-
+            @if (empty($inbound_pairing_flight) || empty($outbound_pairing_flight))
+                <th></th>
+                <th></th>
+            @endif
             <td></td>
 
             {{-- ACTUAL PAX START --}}
@@ -495,7 +505,10 @@
                 </td>
             @endif
             {{-- AIRCRAFT REGISTRATION END --}}
-
+            @if (empty($inbound_pairing_flight) || empty($outbound_pairing_flight))
+                <th></th>
+                <th></th>
+            @endif
         </tr>
 
 
@@ -555,6 +568,10 @@
                     @endif
                 </td>
             @endif
+                        @if (empty($inbound_pairing_flight) || empty($outbound_pairing_flight))
+                <th></th>
+                <th></th>
+            @endif
             {{-- STD CONDITION END --}}
             <td></td>
             <td><strong>Payload</strong></td>
@@ -605,7 +622,10 @@
                 </td>
             @endif
             {{-- ATD OUTBOUND  CONDITION END --}}
-
+            @if (empty($inbound_pairing_flight) || empty($outbound_pairing_flight))
+                <th></th>
+                <th></th>
+            @endif
             {{-- Payload STARTS --}}
             <td></td>
 
@@ -646,6 +666,10 @@
                 <td>
                     {{ $flight->abn ? date('H:i', strtotime($flight->abn)) : '' }}
                 </td>
+            @endif
+                        @if (empty($inbound_pairing_flight) || empty($outbound_pairing_flight))
+                <th></th>
+                <th></th>
             @endif
             {{-- ABN OUTBOUND CONDITION END --}}
 
@@ -728,7 +752,10 @@
                 <td style="color: red;">{{ $dlCodeDisplay }}</td>
             @endif
             {{-- DELAY CODE OUTBOUND CONDITION END --}}
-
+            @if (empty($inbound_pairing_flight) || empty($outbound_pairing_flight))
+                <th></th>
+                <th></th>
+            @endif
             <td></td>
             {{-- PAYLOAD DATA --}}
             <td style="text-align: center;">PCS</td>
@@ -750,8 +777,11 @@
         </tr>
 
         <tr>
+            @if (!empty($inbound_pairing_flight))
             <th></th>
             <td></td>
+            @endif
+
             <td></td>
             @if (!empty($outbound_pairing_flight))
                 @php
@@ -769,7 +799,10 @@
                 <td style="color: red;">{{ $totalDelayFormatted }}</td>
             @endif
 
-
+            @if (empty($inbound_pairing_flight) || empty($outbound_pairing_flight))
+                <th></th>
+                <th></th>
+            @endif
             {{-- PAYLOAD DATA PCS/WT --}}
             <td></td>
             <td style="text-align: center;">
@@ -1442,7 +1475,7 @@
         }
         if ($ramp_count == 0) {
             $rampinRows = 10;
-        }else{
+        } else {
             $rampinRows = 0;
         }
     @endphp
@@ -1813,11 +1846,11 @@
                 </tr>
             @endif
         @endif
-        {{-- @for ($i = 0; $i < $rampinRows; $i++)
+        @for ($i = 0; $i < $rampinRows; $i++)
             <tr>
                 <td colspan="12" style="text-align: center; color: #999;">&nbsp;</td>
             </tr>
-        @endfor --}}
+        @endfor
     </tbody>
 </table>
 
