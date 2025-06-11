@@ -2,7 +2,10 @@
     .accordion-button::after {
         display: none;
     }
-
+.form-check-input:checked {
+    background-color: rgb(0, 89, 255);
+    border-color: rgb(0, 89, 255);
+}
     .input:focus~label,
     input:valid~label,
     select:valid~label,
@@ -75,7 +78,7 @@
     .plane-animation {
         width: 100px;
         height: 100px;
-        background-image: url('/uploads/service-loader/plane-icon.png');
+        background-image: url('/storage/uploads/sample/loader-white.png');
         background-size: contain;
         background-repeat: no-repeat;
         animation: fly-plane 1s linear infinite;
@@ -141,13 +144,13 @@
                             <label class="form-check-label fw-medium w-100 mb-0 ms-2" for="PermissionEditEnabledBtn">
                                 Edit Permissions
                             </label>
-                            <input class="form-check-input h-20px" type="checkbox" id="PermissionEditEnabledBtn">
+                            <input class="form-check-input h-20px w-70px" type="checkbox" id="PermissionEditEnabledBtn">
                         </div>
                     </div>
                     <div class="d-flex justify-content-end">
                         <button id="PermissionEditBtn" type="button"data-id="{{ $employee->id }}"
                             data-role-id="{{ $role->id }}"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center d-none me-0">Save
+                            class="w-65px submitButton h-30px submitButton-green d-flex justify-content-between align-items-center d-none me-0">Save
                             <i class="fa-save fa-solid"></i></button>
                     </div>
                 @endcan

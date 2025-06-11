@@ -127,7 +127,7 @@
             box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.25);
         }
 
-        .card:hover .card-button {
+        .card-duty:hover .card-button {
             transform: translate(-50%, 50%);
             opacity: 1;
         }
@@ -379,20 +379,20 @@
 
 <div class="navigation my-1 ">
     <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
-        <li class="nav-item-inner px-0" role="presentation">
+        <li class="nav-item-inner ps-4" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active "
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 active "
                 data-bs-toggle="tab" href="#TodayData" aria-selected="true" role="tab" tabindex="-1">
                 Today</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 "
                 data-bs-toggle="tab" id="service_sla" href="#FourWeeks" aria-selected="false" role="tab"
                 tabindex="-1">
                 Monthly Roster</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 "
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 "
                 data-bs-toggle="tab" id="report_tab" href="#Last15Days" aria-selected="false" role="tab"
                 tabindex="-1">
                 Custom Range
@@ -401,7 +401,7 @@
     </ul>
 </div>
 
-<div class="tab-content">
+<div class="tab-content px-5">
     <div class="tab-pane fade show active tableStandard" id="TodayData" role="tabpanel"
         aria-labelledby="flightsTab-tab">
         <div class="d-flex justify-content-between align-items-center">
@@ -436,7 +436,7 @@
                     <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer" id="collapseIcon">
                         <div class="row h-75 align-items-center">
                             <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
-                                <div class="card position-relative p-3 rounded w-125px Leave h-25px">
+                                <div class="card card-duty position-relative p-3 rounded w-125px Leave h-25px">
                                     <div class="card-details h-100 d-grid">
                                         <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
                                             Leave
@@ -453,7 +453,7 @@
                     <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer" id="collapseIcon">
                         <div class="row h-75 align-items-center">
                             <div class="col-lg-12 col-sm-2 d-flex justify-content-center">
-                                <div class="card position-relative p-3 rounded w-125px dayOff h-25px">
+                                <div class="card card-duty position-relative p-3 rounded w-125px dayOff h-25px">
                                     <div class="card-details h-100 d-grid">
                                         <p class="mb-2 text-title text-nowrap text-center fw-bold fs-7 mb-0 mt-2">
                                             Day Off
@@ -527,7 +527,7 @@
                     <!-- Duty Card -->
                     <div class="col-lg-2 col-sm-6 my-5">
                         <div
-                            class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                            class="card card-duty position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                             <div class="card-details h-100 d-grid">
                                 <div
                                     class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n1' }} {{ $duty->roster_type_id == 2 ? 'px-1' : '' }}">
@@ -847,7 +847,7 @@
                                 @endphp
                                 <div class="col-lg-2 col-sm-6 my-5">
                                     <div
-                                        class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                                        class="card card-duty position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
                                         <div class="card-details h-100 d-grid">
                                             <div
                                                 class="d-flex justify-content-between align-items-center min-w-140px min-w-135px
