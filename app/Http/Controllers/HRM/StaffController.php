@@ -1199,6 +1199,8 @@ class StaffController extends Controller
         $documents = Document::where('created_by', \Auth::user()->id)->get();
         $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
         $departments = Department::get()->pluck('name', 'id');
+
+        $shift = Shift::get();
         // $designations     = Designation::get()->pluck('name', 'id');
         $designations = Position::get()->pluck('name', 'id');
 
@@ -1212,7 +1214,7 @@ class StaffController extends Controller
         $airports = DB::table('airports')->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
         $companies = Company::where('status', 1)->get();
         $logo = ClientConfiguration::first();
-        return view('pages.apps.hr-module.staff-list.create', compact('logo', 'companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings'));
+        return view('pages.apps.hr-module.staff-list.create', compact('logo', 'companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings','shift'));
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
@@ -1223,6 +1225,8 @@ class StaffController extends Controller
 
         // dd(\Auth::user()->can('Staff List Create'));
         // if (\Auth::user()->can('Staff List Create')) {
+        // dd($request->all());
+
         $validator = \Validator::make(
             $request->all(),
             [
@@ -1243,7 +1247,6 @@ class StaffController extends Controller
 
         $total_employee = $objUser->countEmployees();
         $plan = 1;
-        // dd($plan);
         $date = date("Y-m-d H:i:s");
         $default_language = DB::table('settings')->select('value')->where('name', 'default_language')->where('created_by', \Auth::user()->creatorId())->first();
 
@@ -1294,6 +1297,7 @@ class StaffController extends Controller
                 'max_hours' => $request['max_hours'],
                 'airport_id' => $request['airports_id'],
                 'type' => $request['role_name'],
+                'work_type' => $request['work_type'],
             ]
         );
         $user->save();
@@ -1347,13 +1351,14 @@ class StaffController extends Controller
                 'unpaid_leave' => 0,
                 'annual_leave' => $request['annual_leave'],
                 'max_hours' => $request['max_hours'],
-
                 'min_hours' => $request['min_hours'],
                 'report_id' => $request['report_id'],
                 'alternate_report_to' => $request['alternate_report_to'],
                 'created_by' => Auth::user()->id,
                 'emergency_contact_name' => $request->input('emergency_contact_name'),
                 'emergency_contact_number' => $request->input('emergency_contact_number'),
+                'work_type' => $request['work_type'],
+                'shift_id' => $request['shift_id'],
                 // 'designated_approver' => $request->input('designated_approver'),jn
 
             ]
@@ -3175,7 +3180,7 @@ class StaffController extends Controller
         $departments = Department::get()->pluck('name', 'id');
         $positionName = Department::get()->pluck('name', 'id');
         //        $employee = Employee::find($id);
-
+        $shift = Shift::get();
         $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id')->where('id', $id)->with(['user:id,type'])->first();
         $role = Role::where('name', $employee->user->type)->select('id', 'name')->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
@@ -3429,7 +3434,8 @@ class StaffController extends Controller
                 "todayDuties",
                 "isonLeave",
                 "EmployeeDayOff",
-                "weeksData"
+                "weeksData",
+                'shift'
             )
             //
 

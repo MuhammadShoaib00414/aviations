@@ -53,11 +53,11 @@
     <div class="row ps-10">
         <div class=" col-lg-6 col-sm-6">
             <div class="row w-100">
-                <div class="col-4">
+                <div class="col-4 pe-0 ms-8">
                     <label class="text-nowrap text-dark">{{ __('First Name') }}</label><span class="text-danger pl-1">
                         *</span>
                 </div>
-                <div class="col-7">
+                <div class="col-7 px-0">
                     <div class="input-group">
                         <input class="input rounded h-30px  @error('name') is-invalid @enderror" name="first_name"
                             type="text" id="first_name" placeholder="{{ __('Enter Your First Name') }}"
@@ -71,11 +71,11 @@
         </div>
         <div class=" col-lg-6 col-sm-6">
             <div class="row w-100">
-                <div class="col-4 pe-0 ms-8">
+                <div class="col-4">
                     <label class="text-nowrap text-dark">{{ __('Last Name') }}</label><span class="text-danger pl-1">
                         *</span>
                 </div>
-                <div class="col-7 px-0">
+                <div class="col-7">
                     <div class="input-group">
                         <input class="input rounded h-30px @error('name') is-invalid @enderror" name="last_name"
                             type="text" id="last_name" placeholder="{{ __('Enter Your Last Name') }}"
@@ -89,11 +89,11 @@
         </div>
         <div class="mt-8 col-lg-6 col-sm-6">
             <div class="row w-100">
-                <div class="col-4">
+                <div class="col-4 pe-0 ms-8">
                     <label class="text-nowrap text-dark">{{ __('Full Name') }}</label><span class="text-danger pl-1">
                         *</span>
                 </div>
-                <div class="col-7">
+                <div class="col-7 px-0">
                     <div class="input-group">
                         <input class="input rounded h-30px @error('name') is-invalid @enderror" name="name"
                             type="text" id="name" value="{{ $userDetail->name }}" autocomplete="off">
@@ -106,10 +106,10 @@
         </div>
         <div class="mt-8 col-lg-6 col-sm-6">
             <div class="row w-100">
-                <div class="col-4 pe-0 ms-8">
+                <div class="col-4 pe-0">
                     <label class="text-nowrap text-dark" for="work_type">{{ __('Work Type') }}</label>
                 </div>
-                <div class="col-7 px-0">
+                <div class="col-7">
                     {{-- <input class="input rounded h-30px" name="work_type" type="text" id="work_type"
                         placeholder="{{ __('Enter Work Type') }}" value="{{ $userDetail->work_type }}"
                         autocomplete="off"> --}}
@@ -123,16 +123,33 @@
                 </div>
             </div>
         </div>
+
         <div class="mt-8 col-lg-6 col-sm-6">
             <div class="row w-100">
-                <div class="col-4">
+                <div class="col-4 pe-0 ms-8">
                     <label class="text-nowrap text-dark" for="personal_mobile">{{ __('Phone') }}</label>
                 </div>
-                <div class="col-7">
+                <div class="col-7 px-0">
                     <input type="tel" id="phone" class="input rounded h-30px" maxlength="15"
                         value="{{ $userDetail->phone }}" title="Please enter a valid phone number with country code"
                         oninput="this.value = this.value.replace(/[^0-9+]/g, '')" onkeypress="">
                     <input type="hidden" id="phoneHidden" name="phone" value="{{ $userDetail->phone }}">
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-8 col-lg-6 col-sm-6">
+            <div class="row w-100">
+                <div class="col-4">
+                    <label class="text-nowrap text-dark" for="shift">{{ __('Shift') }}</label>
+                </div>
+                <div class="col-7">
+                    <select name="shift_id" id="shift" class="input rounded h-30px ">
+                        <option value="" selected>Select Shift Type</option>
+                        @foreach ($shift as $item)
+                            <option value="{{ $item->id }}"  {{ $userDetail->shift_id == $item->id ? 'selected' : '' }}>{{ $item->shift_name }}</option>
+                        @endforeach
+                    </select>
                 </div>
             </div>
         </div>
@@ -481,6 +498,7 @@
         // Initialize Select2
 
         $('#work_type').select2()
+        $('#shift').select2();
 
         var d_id = $('.designation_id').val();
         getReportsto(d_id);

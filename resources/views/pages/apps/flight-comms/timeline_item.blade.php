@@ -303,15 +303,8 @@
                     </div>
                     <div class="one fs-xxl-8 fs-9 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
 
-                    <div class="one fs-xxl-8 fs-9 text-dark ms-2 inline-flex cursor-pointer" 
-                        id="msg-count-{{ $item->id }}"
-                        onclick="window.location.href='/flight-comms?date=' + getCurrentDate() + '&flight_id={{ $item->id }}'"
-                        style="height:20px;position:absolute;right: 20px;">
-                        @if ($item->unseen_chats_count > 0)
-                            <div class="badge badge-success "
-                                style="font-size: 0.75rem;padding: 3px 6px;border-radius: 12px;">
-                                {{ $item->unseen_chats_count }}</div>
-                        @endif
+                    <div class="one fs-xxl-8 fs-9 text-dark ms-2 inline-flex cursor-pointer msg-count-{{ $item->id }}" onclick="window.location.href='/flight-comms?date=' + getCurrentDate() + '&flight_id={{ $item->id }}'" style="height:20px;position:absolute;right: 20px;">
+                        
                     </div>
                 </div>
 

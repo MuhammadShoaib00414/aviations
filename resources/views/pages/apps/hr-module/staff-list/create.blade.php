@@ -328,6 +328,40 @@
                                             </div>
                                         </div>
                                     </div>
+
+                                    <div class="col-12 px-6 mt-6">
+                                        <div class="row">
+                                            <div class="col-lg-5 col-sm-12">
+                                                {!! Form::label('work_type', __('Work Type'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-lg-7 col-sm-12 px-0">
+                                                 <select name="work_type" id="work_type" class="input rounded h-30px ">
+                                                      <option value="" selected>Select Work Type</option>
+                                                      <option value="Full Time (F)">Full Time (F)</option>
+                                                      <option value="Part Time (P)">Part Time (P)</option>
+                                                      <option value="Student (S)">Student (S)</option>
+                                                      <option value="Mini Jobber (M)">Mini Jobber (M)</option>
+                                                 </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                      <div class="col-12 px-6 mt-6">
+                                        <div class="row">
+                                            <div class="col-lg-5 col-sm-12">
+                                                {!! Form::label('shift', __('Shift'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-lg-7 col-sm-12 px-0">
+                                                 <select name="shift_id" id="shift" class="input rounded h-30px ">
+                                                     <option value="" selected>Select Shift Type</option>
+                                                    @foreach ($shift as $item)
+                                                      <option value="{{$item->id}}">{{$item->shift_name}}</option>
+                                                    @endforeach
+                                                 </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <div class=" col-md-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
@@ -1012,6 +1046,11 @@
             $('#alternate_report_to').empty().append('<option value="" selected>{{ __('N/A') }}</option>');
         }
     }
+
+    $(document).ready(function(){
+        $('#work_type').select2();
+        $('#shift').select2();
+    });
 
     $(document).ready(function() {
         var department_id = $('.department_id').val();

@@ -20,75 +20,109 @@
             margin-top: -35px;
         }
 
-        .news-ticker-item {
-            display: none;
-            /* 🔒 Hide all by default */
-            width: 96%;
+        /* === FIXED BACKGROUND BLOCKS === */
+        .title,
+        .announcement {
+            transform: skewX(-20deg);
+            padding: 5px 15px;
+            box-sizing: border-box;
         }
 
-        .news-ticker-item span {
-            display: inline-block;
-            padding: 16px;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .news-ticker-item .title {
+        /* Yellow title bar */
+        .title {
             background: linear-gradient(0deg, rgba(247, 227, 0, 1) 0%, rgba(253, 180, 45, 1) 100%);
-            position: relative;
-            overflow: hidden;
-            margin-left: 15px;
-            top: 6px;
-            transform: skewX(-20deg);
+            color: #000;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
         }
 
-        .news-ticker-item .announcement {
+        /* Red announcement bar */
+        .announcement {
             background-color: #e63600;
-            font-size: 15px;
-            transform: skewX(-20deg);
-            min-height: 55px !important;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
         }
 
-        .news-ticker-item .unskew {
-            transform: skewX(20deg) !important;
-            margin-top: -10px;
-        }
-
-        .animation {
+        /* Unskew inner text */
+        .unskew {
+            transform: skewX(20deg);
             display: inline-block;
-            opacity: 0;
-            transform: translateY(-100%);
+            width: 100%;
         }
 
-        .animation.animate-in {
-            animation: slideInFromTop 0.5s forwards;
+        /* === TEXT ROTATION ONLY === */
+        .cube-wrapper {
+            position: relative;
+            height: 30px;
+            /* Adjust as per text size */
+            overflow: hidden;
+            perspective: 1000px;
+            width: 100%;
         }
 
-        .animation.animate-out {
-            animation: slideOutToBottom 0.5s forwards;
+        /* Spinner only for text */
+        .cubespinner {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transform-origin: center center;
+            animation: rotateTextCube 12s infinite ease-in-out;
         }
 
-        @keyframes slideInFromTop {
-            from {
-                opacity: 0;
-                transform: translateY(-100%);
+        /* Each text face */
+        .cubespinner .face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 10px;
+            box-sizing: border-box;
+            backface-visibility: hidden;
+            box-shadow: rgb(255 255 255 / 41%) 0px 4px 12px;
+        }
+
+        /* 4-sided rotation — add more if needed */
+        .cubespinner .face:nth-child(1) {
+            transform: rotateX(0deg) translateZ(15px);
+        }
+
+        .cubespinner .face:nth-child(2) {
+            transform: rotateX(90deg) translateZ(15px);
+        }
+
+        .cubespinner .face:nth-child(3) {
+            transform: rotateX(180deg) translateZ(15px);
+        }
+
+        .cubespinner .face:nth-child(4) {
+            transform: rotateX(270deg) translateZ(15px);
+        }
+
+        /* Animation */
+        @keyframes rotateTextCube {
+            0% {
+                transform: rotateX(0deg);
             }
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideOutToBottom {
-            from {
-                opacity: 1;
-                transform: translateY(0);
+            25% {
+                transform: rotateX(-90deg);
             }
 
-            to {
-                opacity: 0;
-                transform: translateY(100%);
+            50% {
+                transform: rotateX(-180deg);
+            }
+
+            75% {
+                transform: rotateX(-270deg);
+            }
+
+            100% {
+                transform: rotateX(-360deg);
             }
         }
     </style>
@@ -106,28 +140,66 @@
                 <img alt="Logo" src="{{ image('logo/AvBIS_logo.jpg') }}" class="h-30px mt-n5" />
             </div>
             <div class="col-11">
+                @php
+                    $announcements = collect($CriticalAnnouncements)->take(10); // up to 10 max
+                    $minFaces = 4;
+
+                    // Repeat the entire sequence until we get at least `minFaces`
+                    $repeatedAnnouncements = collect();
+
+                    while ($repeatedAnnouncements->count() < $minFaces) {
+                        $repeatedAnnouncements = $repeatedAnnouncements->merge($announcements);
+                    }
+
+                    $repeatedAnnouncements = $repeatedAnnouncements->take($minFaces); // ensure exactly 4
+                @endphp
+
                 <div class="news-ticker-container mb-2 cursor-pointer ps-3" id="newsTicker">
-                    @foreach ($CriticalAnnouncements as $announcement)
-                        <div class="news-ticker-item" style="width: 96%">
-                            <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
-                                class="w-100 text-light" target="_blank">
+                    <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($repeatedAnnouncements[0]->id)) }}"
+                        class="w-100 text-light text-decoration-none" target="_blank">
 
-                                <span class="title py-1 text-dark min-w-200px text-center">
-                                    <span class="unskew p-0 fs-7 animation">{{ $announcement->title }}</span>
-                                </span>
+                        <!-- Yellow title box (static container, rotating text only) -->
+                        <div class="title py-1 text-dark ms-5"
+                            style="background: linear-gradient(0deg, rgba(247, 227, 0, 1), rgba(253, 180, 45, 1));
+            transform: skewX(-20deg);
+            min-width: 200px;
+            max-width: fit-content;
+            display: inline-flex;">
 
-                                <div class="w-100 d-flex">
-                                    <span class="announcement w-100 text-start">
-                                        <span class="unskew p-0 fs-5 animation">
-                                            {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}
-                                            - {{ $announcement->announcement }}
-                                        </span>
-                                    </span>
+                            <div class="cube-wrapper">
+                                <div class="cubespinner title-spinner">
+                                    @foreach ($repeatedAnnouncements as $announcement)
+                                        <div class="face">
+                                            <span class="unskew p-0 fs-7">
+                                                {{ $announcement->title }}
+                                            </span>
+                                        </div>
+                                    @endforeach
                                 </div>
-                            </a>
+                            </div>
                         </div>
-                    @endforeach
+
+                        <!-- Red announcement box (static container, rotating text only) -->
+                        <div class="announcement text-start"
+                            style="background-color: #e63600; transform: skewX(-20deg);width:99%">
+                            <div class="cube-wrapper">
+                                <div class="cubespinner announcement-spinner">
+                                    @foreach ($repeatedAnnouncements as $announcement)
+                                        <div class="face">
+                                            <span class="unskew p-0 fs-5">
+                                                {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}
+                                                - {{ $announcement->announcement }}
+                                            </span>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    </a>
                 </div>
+
+
+
 
             </div>
         </div>
@@ -331,7 +403,7 @@
                         <li class="nav-item-inner" role="presentation">
                             <a role="tab" aria-selected="false" href="#" data-bs-toggle="tab"
                                 class="active" tabindex="-1"> <button type="button"
-                                    class="btn m-btn--pill m-btn--air btn-flex w-85px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark justify-content-center">Departures
+                                    class="rounded p-1 h-30px border-0 btn-flex w-85px ps-2 fw-bold btn-sm ms-2 fs-7 bg-gray-300 filterBtn text-dark justify-content-center">Departures
                                 </button>
                             </a>
                         </li>
