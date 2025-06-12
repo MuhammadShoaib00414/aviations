@@ -95,8 +95,12 @@ class FlightPositionController extends Controller
         //     $tooltip_timings = $timingData['tooltip_timings'];
         // }
         $airports = Airport::where('handling_airport', 1)->get();
+        $lastItem = end($loginLocations);
+        $lastUpdatedTime = $lastItem['flight_position']['last_updated_date'] ?? null;
+        $lastUpdatedTime = Carbon::parse($lastUpdatedTime)->diffForHumans();
+        
         // dd($loginLocations);
-        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports','country_name'));
+        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports','country_name','lastUpdatedTime'));
     }
 
     public function getTimelineData(Request $request,$flights_id)
@@ -131,11 +135,11 @@ class FlightPositionController extends Controller
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
-            ->whereIn('flight_id', $flights_id)
+            // ->whereIn('flight_id', $flights_id)
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
-            // ->limit(5)
+            ->limit(5)
             ->get();
 
         // Get airport coordinates for rotation calculation
@@ -475,7 +479,7 @@ class FlightPositionController extends Controller
         }
         
         return '<div class="fs-8 pt-0 last_updated_date_class '.$data['tooltip_cross_class'].'">
-                    <div class="w--150px ms-2">' . $data['flight_info'] . ' | ' . $data['arrivalAirport'] . '</div>
+                    <div class="w--150px ms-2">' . $data['flight_info'] . ' | ' . $data['departureAirport'] . ' - ' . $data['arrivalAirport'] . '</div>
                     ' . $timings_html . $data['delays_html'] . '
                 </div>';
         
@@ -590,7 +594,7 @@ class FlightPositionController extends Controller
 
         // Append last update time to tooltip if available
         if ($last_updated_date && $last_updated_date != "--") {
-            $tooltip_timings .= '<br> Last Updated: <span class="last_updated_date"> <span style="color: black; font-size: 11px; margin-top: 5px;">  ' . ($last_updated_date)->format('d H:i') . '</span></span>';
+            $tooltip_timings .= '<br><br> Last Updated: <span class="last_updated_date"> <span style="color: black; font-size: 11px; margin-top: 5px;">  ' . ($last_updated_date)->format('d H:i') . '</span></span>';
         }
 
         return [

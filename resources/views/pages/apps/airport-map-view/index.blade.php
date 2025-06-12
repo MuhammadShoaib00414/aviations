@@ -16,7 +16,6 @@
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <style>
-            
             .last_updated_date_class {
                 display: inline-block;
                 padding: 4px 2px 2px 2px;
@@ -250,6 +249,35 @@
                 z-index: 99;
                 right: 20.5%;
                 top: 90px;
+                width: 250px;
+            }
+
+            .flightSearchContainer input {
+                border: 1px solid #e4e6ef;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                font-size: 13px;
+            }
+
+            .flightSearchContainer input:focus {
+                outline: none;
+                border-color: #0077b6;
+                box-shadow: 0 0 10px rgba(0, 119, 182, 0.2);
+            }
+
+            .searchFlight {
+                cursor: pointer;
+                transition: transform 0.2s ease;
+            }
+
+            .searchFlight:hover {
+                transform: scale(1.1);
+            }
+
+            /* Highlight search matches in the table */
+            .highlight {
+                background-color: #fff3cd;
+                padding: 2px;
+                border-radius: 2px;
             }
 
             .badge.h-15px.greenBtn {
@@ -372,8 +400,8 @@
             }
 
             /*.tab-pane {
-                                                                                animation: slideIn 0.5s ease-in-out;
-                                                                            }*/
+                                                                                            animation: slideIn 0.5s ease-in-out;
+                                                                                        }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -512,7 +540,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                                                                                min-width: 315px;*/
+                                                                                            min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -610,14 +638,14 @@
             }
 
             /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                                                                                content: "";
-                                                                                position: absolute;
-                                                                                width: 6px;
-                                                                                min-height: 46px;
-                                                                                background-color: #0040ff;
-                                                                                top: 0px;
-                                                                                left: 0px;
-                                                                            }*/
+                                                                                            content: "";
+                                                                                            position: absolute;
+                                                                                            width: 6px;
+                                                                                            min-height: 46px;
+                                                                                            background-color: #0040ff;
+                                                                                            top: 0px;
+                                                                                            left: 0px;
+                                                                                        }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -845,26 +873,24 @@
                 background: #ecebf3 !important;
             }
 
-            .leftPanelItem:active {
-                background: pink;
-            }
+            /* .leftPanelItem:active {
+                            background: pink;
+                        } */
 
             .leftPanelItem {
                 background: #ffffac;
             }
 
-            .leftPanelItemActive {
-                background: pink;
-                /* background: #4b0004;
-                                    background: linear-gradient(#750000, #4b0004);
-                                    border-color: #000;
-                                    border-width: 2px;
-                                    /* border-radius: 5px; */
-                /* box-shadow: 1px 2px 1px rgba(0, 0, 0, .5);  */
-
+            .cancelled-cross {
+                background: pink !important;
+                cursor: not-allowed !important;
+                border-color: #000;
+                border-width: 2px;
+                /* border-radius: 5px; */
+                box-shadow: 1px 2px 1px rgba(0, 0, 0, 0.5);
             }
 
-            .leftPanelItemActive::before {
+            .cancelled-cross::before {
                 content: '';
                 position: absolute;
                 top: 0;
@@ -873,6 +899,7 @@
                 height: 100%;
                 background-image: url("data:image/svg+xml,%3Csvg%20width%3D%22100%25%22%20height%3D%22100%25%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cline%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%20stroke%3D%22red%22%20stroke-width%3D%222%22%20/%3E%3Cline%20x1%3D%220%22%20y1%3D%22100%25%22%20x2%3D%22100%25%22%20y2%3D%220%22%20stroke%3D%22red%22%20stroke-width%3D%222%22%20/%3E%3C/svg%3E");
                 pointer-events: none;
+                cursor: not-allowed !important;
             }
 
 
@@ -1226,8 +1253,8 @@
 
             /* Additional styling */
             /*.scroll-y {
-                                                                                overflow-y: auto;
-                                                                            }*/
+                                                                                            overflow-y: auto;
+                                                                                        }*/
 
             /* Make card-header sticky */
             .sticky {
@@ -1276,9 +1303,9 @@
             }
 
             /*.cfgHeading, .bkdHeading, .actHeading {
-                                                                                font-weight:700!important;
-                                                                                color: rgb(12, 175, 85)!important;
-                                                                            }*/
+                                                                                            font-weight:700!important;
+                                                                                            color: rgb(12, 175, 85)!important;
+                                                                                        }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1552,25 +1579,7 @@
                         @endif
                     @endforeach
                 </div>
-                {{-- <h2 class="text-light">
-                    {{ $airports->first()->name }} - {{ $airports->first()->iata_code }} |
-                    {{ $airports->first()->icao_code }}
-
-                </h2> --}}
-                <p class="mb-1">Last updated 22m ago </p>
-                {{-- <div class="row align-items-center">
-                    <div class="col-lg-4 px-0 mt-n3"><i class="bi bi-droplet"></i> 4.4℃
-                        <div class="speed">
-                            <i class="bi bi-speedometer2"></i> QNH 1009
-                        </div>
-                    </div>
-                    <div class="col-lg-2 px-0">15 kts <i class="bi bi-compass"></i> 330°</div>
-                    <div class="col-lg-4 px-0"><i class="bi bi-clouds"></i> 20.6℃<p>Cloud Base: 25000 ft</p>
-                    </div>
-                    <div class="col-lg-4 px-0">Visibility: 10 mi
-                        <p>Allowed Flight Category: VFR</p>
-                    </div>
-                </div> --}}
+                <p class="mb-1">Last updated {{ $lastUpdatedTime }} </p>
                 <div
                     class="midHead text-light d-flex justify-content-between w-100 align-items-center position-relative">
                     <!-- Centered Date/Time Block -->
@@ -1593,7 +1602,7 @@
                 <div class="flightSearchContainer d-none">
                     <form class="w-100 position-relative py-3 px-2" autocomplete="off">
                         <input type="text" class="py-2 w-100 px-2 rounded" id="searchAllFlights" name="search"
-                            placeholder="Search">
+                            placeholder="Search flight number, airline code...">
                     </form>
                 </div>
             </div>
@@ -1682,10 +1691,71 @@
                         orderable: false,
                         searchable: true
                     }],
+                    columnDefs: [
+                        {
+                            targets: 0,
+                            type: 'strip-html',
+                            render: function (data, type, row) {
+                                if (type === 'filter') {
+                                    // Create a temporary div to parse HTML
+                                    let div = document.createElement('div');
+                                    div.innerHTML = data;
+
+                                    // Extract all text content
+                                    let text = div.textContent || div.innerText || '';
+
+                                    // Extract specific flight-related information
+                                    let flightInfo = '';
+
+                                    // Get airline codes and flight numbers - expanded selector
+                                    let airlineCodes = div.querySelectorAll('.fs-8, .fw-bold, img[alt], .text-dark');
+                                    airlineCodes.forEach(function (element) {
+                                        // Get text content
+                                        let content = element.textContent || element.innerText || '';
+                                        // Also check alt attribute for airline codes
+                                        let alt = element.getAttribute('alt') || '';
+                                        flightInfo += ' ' + content + ' ' + alt;
+                                    });
+
+                                    // Get any additional flight data from spans and divs
+                                    let additionalInfo = div.querySelectorAll('span, div');
+                                    additionalInfo.forEach(function (element) {
+                                        let content = element.textContent || element.innerText || '';
+                                        flightInfo += ' ' + content;
+                                    });
+
+                                    // Extract airline codes from image filenames
+                                    let images = div.querySelectorAll('img');
+                                    images.forEach(function (img) {
+                                        let src = img.getAttribute('src') || '';
+                                        // Extract airline code from src if present
+                                        let matches = src.match(/airline[_-]([A-Z]{2})/i);
+                                        if (matches && matches[1]) {
+                                            flightInfo += ' ' + matches[1];
+                                        }
+                                    });
+
+                                    // Combine all information and clean it up
+                                    let searchText = (text + ' ' + flightInfo)
+                                        .replace(/\s+/g, ' ')  // Replace multiple spaces with single space
+                                        .trim()
+                                        .toUpperCase();  // Convert to uppercase for case-insensitive search
+
+                                    return searchText;
+                                }
+                                return data;
+                            }
+                        }
+                    ],
                     paging: false,
                     info: false,
                     searching: true,
                     order: [],
+                    search: {
+                        smart: true,
+                        regex: false,
+                        caseInsensitive: true
+                    },
                     drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
@@ -1700,10 +1770,6 @@
                 });
 
                 $('#dep-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
-
-                $('#searchDeparturesFlight').on('keyup', function () {
-                    depFlightsTable.search($(this).val()).draw();
-                });
             }
             //DEPARTURE
 
@@ -1719,10 +1785,71 @@
                         orderable: false,
                         searchable: true
                     }],
+                    columnDefs: [
+                        {
+                            targets: 0,
+                            type: 'strip-html',
+                            render: function (data, type, row) {
+                                if (type === 'filter') {
+                                    // Create a temporary div to parse HTML
+                                    let div = document.createElement('div');
+                                    div.innerHTML = data;
+
+                                    // Extract all text content
+                                    let text = div.textContent || div.innerText || '';
+
+                                    // Extract specific flight-related information
+                                    let flightInfo = '';
+
+                                    // Get airline codes and flight numbers - expanded selector
+                                    let airlineCodes = div.querySelectorAll('.fs-8, .fw-bold, img[alt], .text-dark');
+                                    airlineCodes.forEach(function (element) {
+                                        // Get text content
+                                        let content = element.textContent || element.innerText || '';
+                                        // Also check alt attribute for airline codes
+                                        let alt = element.getAttribute('alt') || '';
+                                        flightInfo += ' ' + content + ' ' + alt;
+                                    });
+
+                                    // Get any additional flight data from spans and divs
+                                    let additionalInfo = div.querySelectorAll('span, div');
+                                    additionalInfo.forEach(function (element) {
+                                        let content = element.textContent || element.innerText || '';
+                                        flightInfo += ' ' + content;
+                                    });
+
+                                    // Extract airline codes from image filenames
+                                    let images = div.querySelectorAll('img');
+                                    images.forEach(function (img) {
+                                        let src = img.getAttribute('src') || '';
+                                        // Extract airline code from src if present
+                                        let matches = src.match(/airline[_-]([A-Z]{2})/i);
+                                        if (matches && matches[1]) {
+                                            flightInfo += ' ' + matches[1];
+                                        }
+                                    });
+
+                                    // Combine all information and clean it up
+                                    let searchText = (text + ' ' + flightInfo)
+                                        .replace(/\s+/g, ' ')  // Replace multiple spaces with single space
+                                        .trim()
+                                        .toUpperCase();  // Convert to uppercase for case-insensitive search
+
+                                    return searchText;
+                                }
+                                return data;
+                            }
+                        }
+                    ],
                     paging: false,
                     info: false,
                     searching: true,
                     order: [],
+                    search: {
+                        smart: true,
+                        regex: false,
+                        caseInsensitive: true
+                    },
                     drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
@@ -1737,10 +1864,6 @@
                 });
 
                 $('#arr-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
-
-                $('#searchArrivalsFlight').on('keyup', function () {
-                    arrFlightsTable.search($(this).val()).draw();
-                });
             }
             //ARRIVAL
 
@@ -1756,6 +1879,12 @@
                         orderable: false,
                         searchable: true
                     }],
+                    columnDefs: [
+                        {
+                            targets: 0, // timeline_item column
+                            type: 'strip-html',
+                        }
+                    ],
                     paging: false,
                     info: false,
                     searching: true,
@@ -1793,6 +1922,12 @@
                         orderable: false,
                         searchable: true
                     }],
+                    columnDefs: [
+                        {
+                            targets: 0, // timeline_item column
+                            type: 'strip-html',
+                        }
+                    ],
                     paging: false,
                     info: false,
                     searching: true,
@@ -1844,6 +1979,7 @@
             $(document).ready(function () {
                 const $searchContainer = $('.flightSearchContainer');
                 const $searchIcon = $('.searchFlight');
+                const $searchInput = $('#searchAllFlights');
 
                 // Toggle visibility on icon click
                 $searchIcon.on('click', function (e) {
@@ -1853,15 +1989,30 @@
 
                     if (isVisible) {
                         $searchContainer.addClass('d-none');
+                        // Clear search when closing
+                        $searchInput.val('');
+                        // Reset all tables
+                        if (depFlightsTable) depFlightsTable.search('').draw();
+                        if (arrFlightsTable) arrFlightsTable.search('').draw();
+                        if (allFlightsTable) allFlightsTable.search('').draw();
+                        if (cancelledFlightsTable) cancelledFlightsTable.search('').draw();
                     } else {
                         $searchContainer.removeClass('d-none');
+                        // Focus the search input
+                        $searchInput.focus();
 
                         // Use setTimeout to let this click finish before listening to outside clicks
                         setTimeout(() => {
                             $(document).one('click.closeSearch', function (event) {
-                                if (!$(event.target).closest(
-                                    '.flightSearchContainer, .searchFlight').length) {
+                                if (!$(event.target).closest('.flightSearchContainer, .searchFlight').length) {
                                     $searchContainer.addClass('d-none');
+                                    // Clear search when closing
+                                    $searchInput.val('');
+                                    // Reset all tables
+                                    if (depFlightsTable) depFlightsTable.search('').draw();
+                                    if (arrFlightsTable) arrFlightsTable.search('').draw();
+                                    if (allFlightsTable) allFlightsTable.search('').draw();
+                                    if (cancelledFlightsTable) cancelledFlightsTable.search('').draw();
                                 }
                             });
                         }, 0);
@@ -1873,124 +2024,35 @@
                     e.stopPropagation();
                 });
 
+                // Handle search input
+                $searchInput.on('keyup', function () {
+                    const searchValue = $(this).val();
+
+                    // Apply search to all tables
+                    if (depFlightsTable) depFlightsTable.search(searchValue).draw();
+                    if (arrFlightsTable) arrFlightsTable.search(searchValue).draw();
+                    if (allFlightsTable) allFlightsTable.search(searchValue).draw();
+                    if (cancelledFlightsTable) cancelledFlightsTable.search(searchValue).draw();
+                });
+
                 // ESC closes search
                 $(document).on('keydown', function (e) {
                     if (e.key === 'Escape') {
                         $searchContainer.addClass('d-none');
+                        // Clear search when closing
+                        $searchInput.val('');
+                        // Reset all tables
+                        if (depFlightsTable) depFlightsTable.search('').draw();
+                        if (arrFlightsTable) arrFlightsTable.search('').draw();
+                        if (allFlightsTable) allFlightsTable.search('').draw();
+                        if (cancelledFlightsTable) cancelledFlightsTable.search('').draw();
                     }
                 });
 
                 anyChange();
 
                 // Update search functionality to handle both tables
-                $('#searchAllFlights').on('keyup', function () {
-                    var searchValue = $(this).val();
-                    depFlightsTable.search(searchValue).draw();
-                    arrFlightsTable.search(searchValue).draw();
-                });
 
-                $('#btn_prev_date').off('click').on('click', function () {
-                    $('#searchAllFlight').val("");
-                    $('#searchArrivalsFlight').val("");
-                    $('#searchDeparturesFlight').val("");
-                    $('#searchCancelledFlight').val("");
-                    var currentDate = new Date($('.dateFilter').val());
-                    currentDate.setDate(currentDate.getDate() - 1);
-                    var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
-                    $('.dateFilter').val(formattedDate);
-                    removeFlightFromUrl()
-                    anyChange();
-                });
-
-                $('#btn_next_date').off('click').on('click', function () {
-                    $('#searchAllFlight').val("");
-                    $('#searchArrivalsFlight').val("");
-                    $('#searchDeparturesFlight').val("");
-                    $('#searchCancelledFlight').val("");
-                    var currentDate = new Date($('.dateFilter').val());
-                    currentDate.setDate(currentDate.getDate() + 1);
-                    var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
-                    $('.dateFilter').val(formattedDate);
-                    removeFlightFromUrl()
-                    anyChange();
-                });
-
-                $(".dateSubmitButton").off('click').on("click", function () {
-                    $('#searchAllFlight').val("");
-                    $('#searchArrivalsFlight').val("");
-                    $('#searchDeparturesFlight').val("");
-                    $('#searchCancelledFlight').val("");
-                    removeFlightFromUrl()
-                    anyChange();
-                });
-
-                $("#refresh").off('click').on("click", function () {
-                    $('#searchAllFlight').val("");
-                    $('#searchArrivalsFlight').val("");
-                    $('#searchDeparturesFlight').val("");
-                    $('#searchCancelledFlight').val("");
-                    anyChange();
-                });
-
-                $("#today_flights").off('click').on("click", function () {
-                    $('#searchAllFlight').val("");
-                    $('#searchArrivalsFlight').val("");
-                    $('#searchDeparturesFlight').val("");
-                    $('#searchCancelledFlight').val("");
-                    var date = $("#input_date").val();
-                    var currentDate = moment().utc();
-                    var todayDate = moment(currentDate).format("DD-MMM-YYYY");
-                    if (todayDate != date) {
-                        removeFlightFromUrl();
-                    }
-                    $('.dateFilter').val(todayDate);
-                    anyChange();
-                });
-
-                $(document).off('click').on("click", ".nav-tabs a[role='tab']", function () {
-                    let tab = getQueryParam('tab');
-                    if (tab != null) {
-                        var id = $(this).attr('id');
-                        let trimmedid = id.replace('_flights', '');
-                        let currentUrl = window.location.href;
-                        let url = new URL(currentUrl);
-                        url.searchParams.set('tab', trimmedid);
-                        window.history.replaceState(null, null, url);
-                    }
-                });
-
-                $(document).on('click', '.flightwatchTab', function () {
-                    var clickTab = $(this).attr('href');
-                    switch (clickTab) {
-                        case '#chkin':
-                            $('#chatSaveChangesTop').attr('onclick', 'check_in_save()');
-                            break;
-                        case '#ssr':
-                            $('#chatSaveChangesTop').attr('onclick', 'ssr_save()');
-                            break;
-                        case '#arr':
-                            $('#chatSaveChangesTop').attr('onclick', 'arr_save()');
-                            break;
-                        case '#pts':
-                            $('#chatSaveChangesTop').attr('onclick', 'pts_save()');
-                            break;
-                        case '#dsr':
-                            $('#chatSaveChangesTop').attr('onclick', 'dsr_save()');
-                            break;
-                        case '#fhr':
-                            $('#chatSaveChangesTop').attr('onclick', 'fhr_save()');
-                            break;
-                        case '#staff':
-                            $('#chatSaveChangesTop').attr('onclick', '#');
-                            break;
-                        case '#occ':
-                            $('#chatSaveChangesTop').attr('onclick', 'occ_save()');
-                            break;
-                        default:
-                            $('#chatSaveChangesTop').attr('onclick', 'trc_save()');
-                            break;
-                    }
-                });
 
                 // Modify the airport link click handler
                 $(document).on('click', '.airport-link', function (e) {
@@ -2336,10 +2398,10 @@
 
             // Check if two rectangles overlap
             function rectanglesOverlap(rect1, rect2) {
-                return !(rect1.right < rect2.left || 
-                        rect2.right < rect1.left || 
-                        rect1.bottom < rect2.top || 
-                        rect2.bottom < rect1.top);
+                return !(rect1.right < rect2.left ||
+                    rect2.right < rect1.left ||
+                    rect1.bottom < rect2.top ||
+                    rect2.bottom < rect1.top);
             }
 
             // Calculate position near aircraft tail based on rotation
@@ -2347,7 +2409,7 @@
                 // Tail is opposite to aircraft heading (180 degrees from nose)
                 const tailAngle = (rotation + 180) % 360;
                 const radians = (tailAngle * Math.PI) / 180;
-                
+
                 return {
                     x: Math.cos(radians) * distance,
                     y: Math.sin(radians) * distance
@@ -2357,58 +2419,58 @@
             // Find best position for badge to avoid collisions
             function findBestBadgePosition(marker, existingBadges, map, aircraftRotation = 0) {
                 const markerPoint = map.latLngToContainerPoint(marker.getLatLng());
-                
+
                 // Calculate tail position first (preferred position) - optimal distance for good spacing
                 const tailOffset = calculateTailPosition(aircraftRotation, 80);
-                
+
                 // Define positions in order of preference: tail first, then sides, then front - optimal distances
                 const positions = [
                     // Primary: Near aircraft tail - good spacing
-                    { 
-                        anchor: [60 - tailOffset.x, 15 - tailOffset.y], 
+                    {
+                        anchor: [60 - tailOffset.x, 15 - tailOffset.y],
                         className: 'badge-tail',
                         priority: 1
                     },
                     // Secondary: Perpendicular to aircraft (left and right of body) - optimal distance
-                    { 
-                        anchor: [60 - 70, 15], 
+                    {
+                        anchor: [60 - 70, 15],
                         className: 'badge-left',
                         priority: 2
                     },
-                    { 
-                        anchor: [60 + 70, 15], 
+                    {
+                        anchor: [60 + 70, 15],
                         className: 'badge-right',
                         priority: 2
                     },
                     // Tertiary: Above and below - optimal distance
-                    { 
-                        anchor: [60, 15 - 70], 
+                    {
+                        anchor: [60, 15 - 70],
                         className: 'badge-top',
                         priority: 3
                     },
-                    { 
-                        anchor: [60, 15 + 70], 
+                    {
+                        anchor: [60, 15 + 70],
                         className: 'badge-bottom',
                         priority: 3
                     },
                     // Quaternary: Diagonal positions - good spacing
-                    { 
-                        anchor: [60 - 60, 15 - 60], 
+                    {
+                        anchor: [60 - 60, 15 - 60],
                         className: 'badge-top-left',
                         priority: 4
                     },
-                    { 
-                        anchor: [60 + 60, 15 - 60], 
+                    {
+                        anchor: [60 + 60, 15 - 60],
                         className: 'badge-top-right',
                         priority: 4
                     },
-                    { 
-                        anchor: [60 - 60, 15 + 60], 
+                    {
+                        anchor: [60 - 60, 15 + 60],
                         className: 'badge-bottom-left',
                         priority: 4
                     },
-                    { 
-                        anchor: [60 + 60, 15 + 60], 
+                    {
+                        anchor: [60 + 60, 15 + 60],
                         className: 'badge-bottom-right',
                         priority: 4
                     }
@@ -2416,13 +2478,13 @@
 
                 // Sort positions by priority
                 positions.sort((a, b) => a.priority - b.priority);
-                
+
                 for (let position of positions) {
                     const badgePoint = {
                         x: markerPoint.x - position.anchor[0],
                         y: markerPoint.y - position.anchor[1]
                     };
-                    
+
                     const badgeRect = {
                         left: badgePoint.x,
                         top: badgePoint.y,
@@ -2469,7 +2531,7 @@
                     const distance = spiralRadius + (i * 18);
                     const x = Math.cos(angle) * distance;
                     const y = Math.sin(angle) * distance;
-                    
+
                     const spiralRect = {
                         left: markerPoint.x - 60 + x,
                         top: markerPoint.y - 15 + y,
@@ -2542,7 +2604,7 @@
 
             function createMarkerWithLabel(point, iconColor, index) {
                 console.log('point createMarkerWithLabel', point.tooltip_html_2);
-                
+
                 // Calculate aircraft rotation towards destination using schd_to
                 let rotation = 0;
                 if (point.flight_position?.schd_to && point.airport_coordinates) {
@@ -2592,7 +2654,7 @@
                         iconElement.style.zIndex = '2001'; // Ensure aircraft stays on top
                         iconElement.style.position = 'relative';
                     }
-                    
+
                     // Ensure label has lower z-index
                     const labelElement = label.getElement();
                     if (labelElement) {
@@ -2651,7 +2713,7 @@
 
                     const markerGroup = createMarkerWithLabel(point, iconColor, index);
                     markerGroup.addTo(map);
-                    
+
                     // Use index as unique identifier since flight_id might not be available
                     const markerId = point.flight_position?.flight_id || `marker_${index}`;
                     markers[markerId] = markerGroup;
@@ -2659,20 +2721,20 @@
             });
 
             // Update badge positions when map is zoomed or panned
-            map.on('zoomend moveend', function() {
+            map.on('zoomend moveend', function () {
                 existingBadges = []; // Clear existing positions
-                
+
                 // Recalculate all badge positions
                 flightData.forEach(function (point, index) {
                     const markerId = point.flight_position?.flight_id || `marker_${index}`;
                     if (point.flight_position?.lat && point.flight_position?.lon && markers[markerId]) {
                         const markerGroup = markers[markerId];
                         const layers = markerGroup.getLayers();
-                        
+
                         if (layers.length >= 2) {
                             const label = layers[0];  // Badge label (first in group)
                             const marker = layers[1]; // Aircraft marker (second in group)
-                            
+
                             // Recalculate rotation for this aircraft using schd_to
                             let rotation = 0;
                             if (point.flight_position?.schd_to && point.airport_coordinates) {
@@ -2687,10 +2749,10 @@
                                     );
                                 }
                             }
-                            
+
                             // Find new position for this badge
                             const badgePosition = findBestBadgePosition(marker, existingBadges, map, rotation);
-                            
+
                             // Update label position
                             label.setIcon(L.divIcon({
                                 className: `flight-label ${badgePosition.className}`,
@@ -2698,7 +2760,7 @@
                                 iconSize: [120, 25],
                                 iconAnchor: badgePosition.anchor
                             }));
-                            
+
                             // Ensure proper z-index after repositioning
                             setTimeout(() => {
                                 const iconElement = marker.getElement();
@@ -2707,14 +2769,14 @@
                                     iconElement.style.zIndex = '2001';
                                     iconElement.style.position = 'relative';
                                 }
-                                
+
                                 const labelElement = label.getElement();
                                 if (labelElement) {
                                     labelElement.style.zIndex = '100';
                                     labelElement.style.position = 'relative';
                                 }
                             }, 50);
-                            
+
                             // Track this badge position
                             existingBadges.push({
                                 rect: badgePosition.rect,
