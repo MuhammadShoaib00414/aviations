@@ -45,6 +45,7 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
    Route::post('logout',        [AuthController::class, 'logout']);
 
     Route::prefix('attendance')->group(function () {
+        Route::post('track-attendance', [AttendanceController::class, 'trackAttendance']);
         Route::post('time-in', [AttendanceController::class, 'timeIn']);
         Route::post('time-out', [AttendanceController::class, 'timeOut']);
 
@@ -77,6 +78,7 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
       Route::post('get-airline-flight-number', [FlightCommController::class, 'getFlightNoThroughAirlin']);
       Route::post('get-airports', [FlightCommController::class, 'airports']);
       Route::post('occ-send', [FlightCommController::class, 'sendOCC']);
+      Route::post('get-all-users', [FlightCommController::class, 'getAllUsers']);
 
    });
 
