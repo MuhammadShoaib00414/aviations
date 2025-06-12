@@ -185,12 +185,12 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Delete'
                     ]
                 ],
-//                'Aircraft' => [
-//                    'Create',
-//                    'View',
-//                    'Edit',
-//                    'Delete',
-//                ],
+                'Aircraft' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
                 'Master Aircraft Type' => [
                     'Create',
                     'View',
@@ -551,12 +551,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Billing Report' => [
                     'View'
                 ],
-                'Aircraft' => [
-                    'Create',
-                    'View',
-                    'Edit',
-                    'Delete',
-                ],
+
             ],
 
             'HR' => [
@@ -799,7 +794,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Staff Turnover' => [
                     'View',
                 ],
-                'Upload Staff list' => [
+                'Upload Staff List' => [
                     'Create',
                 ],
                 'Departments' => [
@@ -1152,7 +1147,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Operation Flight List' => [
                     'View'
                 ],
-                'OPS Report' => [
+                'Ops Report' => [
                     'View'
                 ],
                 'Pax Report' => [
@@ -1168,10 +1163,10 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         ]
                     ],
                 ],
-                'PAX Detailed Report' => [
+                'Pax Detailed Report' => [
                     'View'
                 ],
-                'PTS Report' => [
+                'Pts Report' => [
                     'View'
                 ],
                 'Pax Transfer Report' => [
@@ -1337,123 +1332,99 @@ class GenericRoleAndPermissionSeeder extends Seeder
         {
             $permissionArray = explode('-', $permissionString);
 
-            if (count($permissionArray) > 0) {
-                if (count($permissionArray) == 1) {
-                    $name = ucwords($permissionArray[0]);
-                    // Check if permission exists
-                    $exist = Permission::where('name', $name)->first();
+            if (count($permissionArray) === 0) {
+                return;
+            }
 
-                    // Check if module exists
-                    $module = Module::where('name', $name)->first();
-                    if (empty($module)) {
-                        // Create new module
-                        $module = Module::create([
-                            'parent_id' => 0,
-                            'name' => $name,
-                            'subname' => $name,
-                        ]);
-                    }
+            $abilities = ['create', 'view', 'edit', 'delete', 'export'];
 
-                    if (empty($exist)) {
-                        // Create permission
-                        Permission::create([
-                            'name' => $name,
-                            'name_permission' => Str::slug($name),
+            if (count($permissionArray) === 1) {
+                // Single module with no action
+                $name = ucwords($permissionArray[0]);
+
+                // Check or create module
+                $module = Module::firstOrCreate(
+                    ['name' => $name],
+                    ['parent_id' => 0, 'subname' => $name]
+                );
+
+                // Check or create/update permission
+                Permission::updateOrCreate(
+                    ['name' => $name],
+                    [
+                        'name_permission' => Str::slug($name),
+                        'guard_name' => 'web',
+                        'module_id' => $module->id,
+                    ]
+                );
+
+            } else {
+                $last = strtolower($permissionArray[count($permissionArray) - 1]);
+                $secondLast = ucwords($permissionArray[count($permissionArray) - 2]);
+
+                if (in_array($last, $abilities)) {
+                    // Permission with action like create/view/delete
+                    $action = ucwords($last);
+                    $permissionName = $secondLast . ' ' . $action;
+
+                    // Ensure module exists
+                    $module = Module::firstOrCreate(
+                        ['name' => $secondLast],
+                        ['parent_id' => 0, 'subname' => $secondLast]
+                    );
+
+                    // Update permission
+                    Permission::updateOrCreate(
+                        ['name' => $permissionName],
+                        [
+                            'name_permission' => Str::slug($permissionName),
                             'guard_name' => 'web',
-                            'module_id' => $module->id ?? null,
-                        ]);
-                    } else {
-                        // Update existing permission
-                        $exist->update([
-                            'name_permission' => Str::slug($name),
-                            'guard_name' => 'web',
-                            'module_id' => $module->id ?? null,
-                        ]);
-                    }
+                            'module_id' => $module->id,
+                        ]
+                    );
+
                 } else {
-                    $abilities = ['create', 'view', 'edit', 'delete', 'export'];
-                    $last = strtolower($permissionArray[count($permissionArray) - 1]);
-                    $secondLast = $permissionArray[count($permissionArray) - 2];
+                    // Sub-module structure
+                    $childName = ucwords($last);
 
-                    if (in_array($last, $abilities)) {
-                        $last = ucwords($last);
-                        $permissionName = $secondLast . ' ' . $last;
+                    // Ensure parent module exists
+                    $parentModule = Module::firstOrCreate(
+                        ['name' => $secondLast],
+                        ['parent_id' => 0, 'subname' => $secondLast]
+                    );
 
-                        // Check if module exists
-                        $module = Module::where('name', $secondLast)->first();
-                        if (empty($module)) {
-                            // Create new module
-                            $module = Module::create([
-                                'parent_id' => 0,
-                                'name' => $secondLast,
-                                'subname' => $secondLast,
-                            ]);
-                        }else{
-                            // Update existing module
-                            $module->update([
-                                'name' => $secondLast,
-                                'subname' => $secondLast,
-                                'parent_id' => $module->parent_id ?? 0,
+                    // Check if child module exists
+                    $module = Module::where('name', $childName)->first();
 
-                            ]);
-                        }
-
-                        // Check if permission already exists
-                        $permission = Permission::where('name', $permissionName)->first();
-                        if (empty($permission)) {
-                            // Create permission
-                            Permission::create([
-                                'name' => $permissionName,
-                                'name_permission' => Str::slug($permissionName),
-                                'guard_name' => 'web',
-                                'module_id' => $module->id ?? null,
-                            ]);
-                        } else {
-                            // Update existing permission
-                            $permission->update([
-                                'name_permission' => Str::slug($permissionName),
-                                'guard_name' => 'web',
-                                'module_id' => $module->id ?? null,
-                            ]);
-                        }
+                    if (!$module) {
+                        // Create sub-module
+                        $module = Module::create([
+                            'parent_id' => $parentModule->id,
+                            'name' => $childName,
+                            'subname' => $childName,
+                        ]);
                     } else {
-                        $last = ucwords($last);
-
-                        // Check if sub-module exists
-                        $module = Module::where('name', $last)->first();
-                        if (empty($module)) {
-                            // Check for parent module
-                            $p_module = Module::where('name', $secondLast)->first();
-                            // Create sub-module
-                            $module = Module::create([
-                                'parent_id' => $p_module->id ?? 0,
-                                'name' => $last,
-                                'subname' => $last,
-                            ]);
-                        }
-
-                        // Check if permission exists
-                        $permission = Permission::where('name', $last)->first();
-                        if (empty($permission)) {
-                            // Create permission
-                            Permission::create([
-                                'name' => $last,
-                                'name_permission' => Str::slug($last),
-                                'guard_name' => 'web',
-                                'module_id' => $module->id ?? null,
-                            ]);
-                        } else {
-                            // Update existing permission
-                            $permission->update([
-                                'name_permission' => Str::slug($last),
-                                'guard_name' => 'web',
-                                'module_id' => $module->id ?? null,
+                        // Fix parent_id if necessary
+                        if ($module->parent_id !== $parentModule->id) {
+                            $module->update([
+                                'parent_id' => $parentModule->id
                             ]);
                         }
                     }
+
+                    // Create or update permission for sub-module
+                    Permission::updateOrCreate(
+                        ['name' => $childName],
+                        [
+                            'name_permission' => Str::slug($childName),
+                            'guard_name' => 'web',
+                            'module_id' => $module->id,
+                        ]
+                    );
                 }
             }
         }
+
 
         function iteratePermissions($permissions, $prefix = '')
         {
