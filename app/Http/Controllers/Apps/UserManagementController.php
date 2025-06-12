@@ -338,14 +338,23 @@ class UserManagementController extends Controller
     {
 
         $employeeId = $id;
-        $employee = Employee::select(['id', 'first_name', 'last_name', 'user_id', 'airport_id', 'department_id', 'designation_id',])
+        $employee = Employee::select(['id','report_id', 'first_name', 'last_name', 'user_id', 'airport_id', 'department_id', 'designation_id','email'])
             ->with([
-                'user:id,type',
+                'user:id,type,avatar',
                 'department:id,name',
                 'position:id,name',
                 'airport:id,iata_code',
             ])
             ->findOrFail($employeeId);
+        $reportToPositionId = $employee->report_id;
+        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id', $employee->airport_id)->select(
+            'id',
+            'user_id',
+            'name',
+            'designation_id',
+            'email',
+            'airport_id'
+        )->first();    
 
         $roles = Role::select('id', 'name')->orderBy('name', 'asc')->get();
 
@@ -358,7 +367,7 @@ class UserManagementController extends Controller
         });
 
 
-        return view('pages.apps.user-management.users.permission', compact('filteredRoles', 'employeeId','employee'));
+        return view('pages.apps.user-management.users.permission', compact('employeesReportingTo','filteredRoles', 'employeeId','employee'));
     }
 
     public function assignPermissionData(Request $request)
