@@ -15,11 +15,11 @@
             @if (!empty($airportLabels))
                 @php
                     $categories = [
-                        ['On-Time', 'bg-success', $onTimeData],
-                        ['Within 15 mins', 'bg-success bg-opacity-50', $within15MinData],
-                        ['Within 30 mins', 'bg-danger bg-opacity-25', $within30MinData],
-                        ['Within 60 mins', 'bg-danger bg-opacity-50', $within60MinData],
-                        ['Above 60 mins', 'bg-danger', $above60MinData],
+                        ['On-Time', 'bg-green', $onTimeData],
+                        ['Within 15 mins', 'bg-blue', $within15MinData],
+                        ['Within 30 mins', 'thirtyMinutes', $within30MinData],
+                        ['Within 60 mins', 'sixtyMinutes', $within60MinData],
+                        ['Above 60 mins', 'bg-pink', $above60MinData],
                     ];
                 @endphp
 

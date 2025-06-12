@@ -18,8 +18,17 @@
 <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist">
     {{-- @can('General Info Not Available') --}}
     <li class="nav-item-inner ms-1" role="presentation">
+        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="dutiesTabId"
+            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative active"
+            href="#dutiesTab">
+            {{ __('Duties') }}
+            <span class="underline"></span>
+        </a>
+    </li>
+    <li class="nav-item-inner ms-1" role="presentation">
         <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="reportTabId"
-            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative active" href="#reportTab">
+            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+            href="#reportTab">
             {{ __('Report') }}
             <span class="underline"></span>
         </a>
@@ -46,11 +55,25 @@
 
         </li>
     @endcan
+    @can('General Info Attendance')
+        <li class="nav-item-inner ms-3" role="presentation">
+            <a id="AttendanceTabLink" role="tab" aria-selected="false" data-bs-toggle="tab" href="#attendance2"
+                class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative">
+                {{ __('Attendance') }}
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
 </ul>
 
 <div class="tab-content">
     {{-- @can('General Info Not Available') --}}
-    <div class="tab-pane fade show active" id="reportTab" aria-labelledby="reportTabId">
+    <div class="tab-pane fade show active" id="dutiesTab" aria-labelledby="dutiesTabId">
+        @include('pages.apps.hr-module.staff-list.profile.duties',[
+            
+        ])
+    </div>
+    <div class="tab-pane fade" id="reportTab" aria-labelledby="reportTabId">
         <div class="row">
             <div class="col-xl-12">
 
@@ -115,9 +138,10 @@
                                 <div class="d-flex">
                                     {{-- <input class="form-check-input w-18px h-15px mt-1-3" id="from_checkbox"
                                     type="radio"> --}}
-                                    <input type="radio" name="dateToggle" class="form-check-input w-18px h-15px mt-2"
-                                        id="fromToRadio">
-                                    <input class="datetimepicker-input  input  rounded h-25px ms-2" id="ros_date_from">
+                                    <input type="radio" name="dateToggle"
+                                        class="form-check-input w-18px h-15px mt-2" id="fromToRadio">
+                                    <input class="datetimepicker-input  input  rounded h-25px ms-2"
+                                        id="ros_date_from">
                                 </div>
                             </div>
                             <div class="col ps-lg-10">
@@ -191,8 +215,7 @@
                                 </div>
                             </div>
                             <div class="data-table table-responsive align-middle">
-                                <table id="rosterTable"
-                                    class="table tableStandard mt-2 align-middle">
+                                <table id="rosterTable" class="table tableStandard mt-2 align-middle">
                                     <thead class="">
                                         <tr>
                                             <th class="px-5 align-middle" nowrap="nowrap">Date</th>
@@ -257,8 +280,7 @@
                                 </div>
                             </div>
                             <div class="data-table table-responsive align-middle">
-                                <table id="officeDutiesTable"
-                                    class="table tableStandard mt-2 align-middle">
+                                <table id="officeDutiesTable" class="table tableStandard mt-2 align-middle">
                                     <thead class="">
                                         <tr>
                                             <th class="px-5">No</th>
@@ -322,8 +344,7 @@
                                 </div>
                             </div>
                             <div class="data-table table-responsive align-middle">
-                                <table id="totalDutiesTable"
-                                    class="table tableStandard mt-2 align-middle">
+                                <table id="totalDutiesTable" class="table tableStandard mt-2 align-middle">
                                     <thead class="">
                                         <tr>
                                             <th class="align-middle text-nowrap px-5">Total Office Duties Planned Hours
@@ -461,6 +482,13 @@
             </div>
 
             </form>
+        </div>
+    @endcan
+    @can('General Info Attendance')
+        <div class="tab-pane fade" id="attendance2" role="tabpanel" aria-labelledby="AttendanceTabLink">
+            <div class="card-body py-3">
+                @include('pages.apps.hr-module.staff-list.profile.attendence2')
+            </div>
         </div>
     @endcan
 </div>

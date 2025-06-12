@@ -1107,6 +1107,31 @@
                 right: 1px !important;
             }
         </style>
+        <style>
+            /* CSS for delete button hover effects */
+            .delete-chat-btn {
+                opacity: 0;
+                transition: all 0.3s ease;
+                border: none !important;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            }
+
+            .answer:hover .delete-chat-btn {
+                opacity: 1;
+            }
+
+            .delete-chat-btn:hover {
+                background-color: #dc3545 !important;
+                transform: scale(1.2);
+                box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+            }
+
+            /* Make sure the answer div has relative positioning for absolute positioning of delete button */
+            .answer {
+                position: relative;
+                margin-bottom: 10px;
+            }
+        </style>
     @endpush
     <audio id="sendMessageBeepSound" src=""></audio>
     <div class="container-fluid">
@@ -1394,12 +1419,109 @@
     </div>
 
     @push('scripts')
+        <script type="module">
+            import {
+                initializeApp
+            } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+            import {
+                getFirestore,
+                collectionGroup,
+                collection,
+                addDoc,
+                query,
+                limit,
+                orderBy,
+                onSnapshot,
+                updateDoc, 
+                arrayUnion, 
+                getDocs,
+                doc,
+                where
+            } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+            const firebaseConfig = {
+                apiKey: "AIzaSyBUOeOLYT_nbKCfj7yPJA23689_lkTkRGI",
+                authDomain: "gsrm-44069.firebaseapp.com",
+                projectId: "gsrm-44069",
+                storageBucket: "gsrm-44069.firebasestorage.app",
+                messagingSenderId: "773569883624",
+                appId: "1:773569883624:web:9450d280d2f7185b21085d"
+            };
+
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+
+            // ✅ Expose everything globally
+            window.db = db;
+            window.collection = collection;
+            window.query = query;
+            window.orderBy = orderBy;
+            window.onSnapshot = onSnapshot;
+            window.addDoc = addDoc;
+            window.doc = doc;
+            window.updateDoc = updateDoc;
+            window.arrayUnion = arrayUnion;
+            window.limit = limit;
+            window.collectionGroup = collectionGroup;
+            window.getDocs = getDocs;
+            window.where = where;
+            let initialLoadDone = false;
+            const db1 = getFirestore();
+            // Listen to ALL `messages` subcollections across flights, just the latest one
+            const q = query(
+              collectionGroup(db1, "messages"),
+              orderBy("created_at", "desc"),
+              limit(1)
+            );
+
+            // This will trigger ONLY when the newest message changes
+            onSnapshot(q, (snapshot) => {
+                if (!initialLoadDone) {
+                // Ignore initial snapshot
+                initialLoadDone = true;
+                return;
+              }
+              snapshot.docChanges().forEach(change => {
+              
+                if (change.type === "added") {
+                  const newMessage = change.doc.data();
+                  const path = change.doc.ref.path; // e.g., chats/1234/messages/msgid
+                  const flightId = path.split("/")[1];
+                  // 🎯 Trigger your handler here
+                  onNewMessageReceived(newMessage, flightId);
+                }
+              });
+            });
+
+            async function onNewMessageReceived(message, flightId) {
+                let count = await getUnreadCount(flightId);
+                if (count > 0) {
+                    let counter_html = `
+                        <div class="badge badge-success" style="font-size: 0.75rem; padding: 3px 6px; border-radius: 12px;">
+                            ${count}
+                        </div>`;
+                    $(".msg-count-" + flightId).html(counter_html);
+                }
+            }
+        </script>
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
+
         <script>
+            const userId = "{{ auth()->id() }}";
+            const userName = "{{ auth()->user()->name }}";
+            
+            @php
+                $allUsers = \Illuminate\Support\Facades\Cache::remember('allUsers', 3600, function() {
+                    return \App\Models\User::with('airport:id,iata_code,icao_code')->select('id', 'name', 'avatar','airport_id')->get();
+                });
+            @endphp
+
+            window.allUsers = @json($allUsers);
             var firstLoad = 0;
 
             // var depFlightsTable = $('#departure_all').DataTable();
@@ -1795,10 +1917,10 @@
                 }
                 loadFlightsInterval = setInterval(function() {
                     loadFlights(true);
-                }, 60000);
+                }, 60000000);
             }
 
-            function loadFlights(updateOnly = false) {
+            async function loadFlights(updateOnly = false) {
                 var date = $("#input_date").val();
                 var flight_id = getQueryParam('flight_id');
 
@@ -1809,7 +1931,7 @@
                         date: date,
                         flight_id: flight_id,
                     },
-                    success: function(data) {
+                    success: async function(data) {
                         if (updateOnly && depFlightsTable) {
                             updateDataTable(data);
                         } else {
@@ -1819,12 +1941,89 @@
                             initializeMyDataTable(data.my_flights);
                             initializeCencelledDataTable(data.cancelled_flights);
                         }
+
+                        const flightIds = data.all_flights.map(f => String(f.flight_id));
+                        const unreadMap = await fetchUnreadCounts(userId, flightIds);
+
+                        data.all_flights.forEach(flight => {
+                          const flightId = String(flight.flight_id);
+                          const count = unreadMap[flightId] || 0;
+
+                          if (count > 0) {
+                            const counter_html = `
+                              <div class="badge badge-success" style="font-size: 0.75rem; padding: 3px 6px; border-radius: 12px;">
+                                ${count}
+                              </div>`;
+                            $(".msg-count-" + flightId).html(counter_html);
+                          } else {
+                            $(".msg-count-" + flightId).html("");
+                          }
+                        });
+                    }
+                });
+            }
+
+            async function fetchUnreadCounts(userId, flightIds = []) {
+              const db = window.db;
+
+              const unreadCountMap = {};
+
+              const promises = flightIds.map(async (flightId) => {
+                const messagesRef = window.collection(db, "chats", String(flightId), "messages");
+
+                // Only fetch latest X messages to limit reads — optimize as needed
+                const q = window.query(messagesRef, window.orderBy("created_at", "desc"));
+                const snapshot = await window.getDocs(q);
+
+                let unreadCount = 0;
+
+                snapshot.forEach(docSnap => {
+                  const data = docSnap.data();
+                  const read_by = data.read_by || [];
+                  if (!read_by.includes(userId)) {
+                    unreadCount++;
+                  }
+                });
+
+                if (unreadCount > 0) {
+                  unreadCountMap[flightId] = unreadCount;
+                }
+              });
+
+              await Promise.all(promises);
+              return unreadCountMap;
+            }
+                        {{-- for (const flight of data.all_flights) {
+                            let count = await getUnreadCount(flight.flight_id);
+                            if (count > 0) {
+                                let counter_html = `
+                                    <div class="badge badge-success" style="font-size: 0.75rem; padding: 3px 6px; border-radius: 12px;">
+                                        ${count}
+                                    </div>`;
+                                $(".msg-count-" + flight.flight_id).html(counter_html);
+                            }
+                        }
+
                         if (data.newMessageAlert > 0) {
                             var beepRec = new Audio("{{ asset('assets/media/receive_message.mp3') }}");
                             beepRec.play();
-                        }
+                        } --}}
+
+            async function getUnreadCount(flight_id) {
+                const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+                const q = query(chatRef); // Optional: Add filters if needed
+
+                const snapshot = await getDocs(q);
+                let unreadCount = 0;
+
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    if (!data.read_by?.includes(userId)) {
+                        unreadCount++;
                     }
                 });
+
+                return unreadCount;
             }
 
             function removeFlightFromUrl() {
@@ -1913,11 +2112,11 @@
 
                         firstLoad = 0;
                         get_chat(flight_id);
-                        seenMessage(flight_id);
+                        {{-- seenMessage(flight_id); --}}
                         // get_attach(flight_id);
-                        loadChatsInterval = setInterval(function() {
+                        {{-- loadChatsInterval = setInterval(function() {
                             get_chat(flight_id);
-                        }, 10000);
+                        }, 10000); --}}
 
                     },
                     error: function() {
@@ -1925,6 +2124,11 @@
                     },
                 });
             }
+
+            function getUserById(id) {
+                return window.allUsers.find(user => user.id == id);
+            }
+
         </script>
     @endpush
 </x-fullscreen-layout>

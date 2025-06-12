@@ -53,14 +53,14 @@
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-center">
         @can('Airline Detail Delay Codes Delete')
             <div class="col-sm-7 d-flex ps-10 align-items-center">
-                    <div class="w-90px d-flex align-items-center">
-                        <input class="border border-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
-                            type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
-                        <label class="mb-3" for="selectAllFNCheckbox">Select All</label>
-                    </div>
-                    <div class="ps-1">
-                        <button type="button" class="deleteBtn rounded fs-7 py-1">Delete selected delay codes</button>
-                    </div>
+                <div class="w-90px d-flex align-items-center">
+                    <input class="border border-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
+                        type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
+                    <label class="mb-3" for="selectAllFNCheckbox">Select All</label>
+                </div>
+                <div class="ps-1">
+                    <button type="button" class="deleteBtn rounded fs-7 py-1">Delete selected delay codes</button>
+                </div>
             </div>
         @endCan
         <div class="col-lg-5 col-sm-6">
@@ -110,8 +110,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Add New Delay for {{ $airline_name->name }}
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -219,8 +220,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Add New Group
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -251,8 +253,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Update Delay for {{ $airline_name->name }}
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -357,11 +360,17 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-            $('#delayCodeGroupsDropdown, #emailNotificationGroupsDropdown,#editdelayCodeGroupsDropdown, #editemailNotificationGroupsDropdown')
+            $('#delayCodeGroupsDropdown, #emailNotificationGroupsDropdown')
                 .select2({
                     dropdownAutoWidth: true,
+                    dropdownParent: $('#addnewdelaymodal1'),
                     width: '100%'
                 });
+            $('#editdelayCodeGroupsDropdown, #editemailNotificationGroupsDropdown').select2({
+                dropdownAutoWidth: true,
+                dropdownParent: $('#Editnewdelaymodal'),
+                width: '100%'
+            })
             $('#editnewGroup').prop('disabled', true);
 
             $('#editdelayCodeGroupsDropdown').change(function() {
@@ -382,7 +391,7 @@
                 }
             });
 
-            $("#selectAllFNCheckbox").on("change",function(){
+            $("#selectAllFNCheckbox").on("change", function() {
                 var isChecked = $(this).prop("checked");
 
                 $('.DelaySelect').prop("checked", isChecked);

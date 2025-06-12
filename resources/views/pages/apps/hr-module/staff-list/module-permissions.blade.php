@@ -56,9 +56,9 @@
                             </div>
 
                             <!-- Submit Button -->
-                            <div class="col mx-2 mt-5">
+                            <div class="col mt-5">
                                 <button type="submit" id="submitSelection"
-                                    class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center float-end me-0">
+                                    class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
                                     Save
                                     <i class="fa-save fa-solid"></i>
                                 </button>
@@ -77,9 +77,9 @@
                                 id="modulePermissionTable">
                                 <thead>
                                     <tr>
-                                        <th>No</th>
-                                        <th>Airline</th>
-                                        <th>Airports</th>
+                                        <th class="align-middle">No</th>
+                                        <th class="align-middle">Airline</th>
+                                        <th class="align-middle">Airports</th>
                                         {{--                                    <th>Action</th> --}}
                                     </tr>
                                 </thead>
@@ -161,7 +161,7 @@
             var modulePermissionTable;
 
 
-            $(document).on('click', '#permission', function() {
+            $(document).on('click', '#ModulePermissionTabBtn', function() {
                 initializeModulePermissionDataTable();
             });
 
@@ -195,13 +195,11 @@
                         }, // No (Serial Number)
                         {
                             data: 'airline_name',
-                            name: 'airline_name',
-                            className: 'text-center'
+                            name: 'airline_name'
                         },
                         {
                             data: 'airports',
-                            name: 'airports',
-                            className: 'text-center'
+                            name: 'airports'
                         },
                         // { data: 'action', name: 'action', orderable: false, searchable: false, className: 'text-center' }
                     ],

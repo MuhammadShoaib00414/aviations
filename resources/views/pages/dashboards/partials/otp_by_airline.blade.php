@@ -12,7 +12,7 @@
                     <li class="nav-item-inner" role="presentation">
                         <a role="tab" aria-selected="false" href="#departure-pane" data-bs-toggle="tab"
                             class="active" tabindex="-1"> <button type="button"
-                                class="btn m-btn--pill m-btn--air btn-flex w-85px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark justify-content-center">Departures
+                                class="rounded p-1 h-30px border-0 btn-flex w-85px ps-2 fw-bold btn-sm ms-2 fs-7 bg-gray-300 filterBtn text-dark justify-content-center">Departures
                             </button>
                         </a>
                     </li>
@@ -47,7 +47,7 @@
                             </div>
 
                             <div class="progressBars" style="width: 70%">
-                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'within_60_min' => 'bg-yellow', 'above_60_min' => 'bg-pink'  ] as $key => $color)
+                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'thirtyMinutes', 'within_60_min' => 'sixtyMinutes', 'above_60_min' => 'bg-pink'  ] as $key => $color)
                                     @php
                                         $percentage =
                                             $data['total_flights'] > 0

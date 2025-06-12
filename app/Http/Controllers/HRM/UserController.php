@@ -313,6 +313,7 @@ class UserController extends Controller
     {
         $employee = Employee::where('email', $request->email)->first();
         $employee->airport_id = $request->airports_id;
+        $employee->shift_id = $request->shift_id;
         $employee->save();
 
         //        $id = $employee['id'];
@@ -352,11 +353,14 @@ class UserController extends Controller
                 // Save selected company ID
                 $company = null;
             }
+
             $employee->update([
                 'name' => $request->input('name'),
                 'first_name' => $request->input('first_name'),
                 'last_name' => $request->input('last_name'),
                 // 'name' =>  $name,
+                'shift_id' => $request->input('shift_id'),
+
                 'dob' => $request->input('dob'),
                 'company_doj' => $request->input('company_doj'),
                 'id_card_expiry' => $request->input('id_card_expiry'),
@@ -377,10 +381,7 @@ class UserController extends Controller
                 'branch_id' => $request->branch_id,
                 'department_id' => $request->department_id,
                 'designation_id' => $request->designation_id,
-
-
             ]);
-
 
 
 
@@ -392,10 +393,22 @@ class UserController extends Controller
             // If the update is successful, you can redirect the user back
 
             $user = User::find($employee->user_id);
+
+            $role = Role::where('name', $request->position_role)->first();
+            $role_has_permissions = DB::table('role_has_permissions')->where('role_id', $role->id)->pluck('permission_id')->toArray();
+            $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
+            $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
+            $newRole->syncPermissions($role_has_permissions);
+
+
             $user->update([
                 'airport_id' => $request->airports_id ?? null,
-                'type' => $request->position_role
+                'type' => $role->name
             ]);
+
+            $user->syncRoles([$newRole->name]);
+            $user->save();
+
             return redirect($previousUrl)->with('success', 'Profile updated.');
         } elseif ($employee && $request->user_profile == 'profile_detail') {
 
@@ -434,8 +447,8 @@ class UserController extends Controller
                     'days.*' => ['array'], // Ensure each day's entry is an array
                     'from_date_time.*' => 'nullable|date',
                     'to_date_time.*' => 'nullable|date|after_or_equal:To Date.*',
-//                    'from_date_time.*' => 'nullable|required|date',
-//                    'to_date_time.*' => 'nullable|required|date|after_or_equal:To Date.*',
+                    //                    'from_date_time.*' => 'nullable|required|date',
+                    //                    'to_date_time.*' => 'nullable|required|date|after_or_equal:To Date.*',
                     'to_date_time.*.after_or_equal' => 'The To Date must be the same or later than the From Date.',
 
                 ]
@@ -896,9 +909,9 @@ class UserController extends Controller
             }
             if ($request->is_disable == 1) {
 
-                return response()->json(['success' => __( 'Unable.'), 'users_data' => $users_data]);
+                return response()->json(['success' => __('Unable.'), 'users_data' => $users_data]);
             } else {
-                return response()->json(['success' => __( 'Disable.'), 'users_data' => $users_data]);
+                return response()->json(['success' => __('Disable.'), 'users_data' => $users_data]);
             }
         }
         return response()->json('error');

@@ -653,9 +653,56 @@ class AirlineLibraryController extends Controller
 
 
 
+//    public function airline_folder_save(Request $request)
+//    {
+//
+//        $validatedData = $request->validate([
+//            'id' => 'nullable',
+//            'airline_id' => 'required|exists:airline,id',
+//            'name' => 'required|string|max:255',
+//            'description' => 'nullable',
+//            'parent_id' => 'nullable|exists:libraries_folders,id',
+//        ]);
+//
+//        try {
+//            if ($request->id !== null) {
+//                // Update the existing folder
+//                $folder = LibraryClosure::findOrFail($request->id);
+//                $oldParentId = $folder->parent_id;
+//                $folder->update($validatedData);
+//
+//                if ($oldParentId !== $validatedData['parent_id']) {
+//                    // Update subfolders if the parent folder is changed
+//                    $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
+//                }
+//
+//                $message = 'Folder updated';
+//            } else {
+//                // Create a new folder
+//                $folder = LibraryClosure::create($validatedData);
+//                $message = $request->filled('parent_id') ? 'Subfoldercreated' : 'Foldercreated';
+//            }
+//
+//            Flasher::addSuccess($message);
+//
+//            return response()->json([
+//                'success' => true,
+//                'message' => $message,
+//                'folder' => $folder,
+//            ], 201);
+//        } catch (\Exception $e) {
+//            Flasher::addError('Error saving folder: ' . $e->getMessage());
+//
+//            return response()->json([
+//                'success' => false,
+//                'message' => 'Error saving folder',
+//                'error' => $e->getMessage(),
+//            ], 500);
+//        }
+//    }
+
     public function airline_folder_save(Request $request)
     {
-
         $validatedData = $request->validate([
             'id' => 'nullable',
             'airline_id' => 'required|exists:airline,id',
@@ -700,6 +747,7 @@ class AirlineLibraryController extends Controller
             ], 500);
         }
     }
+
 
     public function upload_document(Request $request)
     {

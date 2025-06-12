@@ -14,6 +14,7 @@ use Illuminate\Support\Arr; // Import Arr helper
 
 use App\Models\EquipmentAssignment;
 use App\Models\HRM\Employee as HRMEmployee;
+use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -47,6 +48,24 @@ class EquipmentsController extends Controller
                 'created_by' => auth()->user()->id,
                 'created_date' => now(),
             ]);
+
+            // Save User Activity Here
+            $CreatedValue = [
+                ['key' => 'Name', 'value' => ucwords($request->name)],
+            ];
+
+            $module = Module::where('name', 'Equipment Type')->first();
+
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' => ucwords($request->name)
+                ]
+            );
 
             Flasher::addSuccess('Equipment Type Created');
 
@@ -116,6 +135,58 @@ class EquipmentsController extends Controller
             return response()->json(['message' => 'Asset type not found'], 404);
         }
 
+        // Save User Activity Here
+
+        $oldValues = [
+            'Name' => ucwords($equipmentType->name),
+        ];
+
+        $newValues = [
+            'Name' => ucwords($data['name']),
+        ];
+
+        $changedValues = [];
+
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Equipment Type')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => ucwords($data['name'])
+                ]
+            );
+        }
+
         $equipmentType->update([
             'name' => $data['name'],
             'updated_by' => Auth::user()->id, // Add your logic for updated_by
@@ -152,6 +223,17 @@ class EquipmentsController extends Controller
         if (!$equipmentTypes) {
             return response()->json(['message' => 'Asset type not found'], 404);
         }
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Equipment Type')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' => ucwords($equipmentTypes->name)
+            ]
+        );
 
         $equipmentTypes->delete();
         Flasher::addSuccess('Equipment type deleted');
@@ -215,6 +297,8 @@ class EquipmentsController extends Controller
 
         // Generate the new equipment_id with a hyphen separator
         $nextEquipmentId = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+        $nextEquipmentId = strtoupper($nextEquipmentId);
+
 
         return response()->json(['nextEquipmentId' => $nextEquipmentId]);
     }
@@ -269,6 +353,7 @@ class EquipmentsController extends Controller
 
             // Generate the new equipment_id with a hyphen separator
             $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+            $equipment_id = strtoupper($equipment_id); // Ensure the equipment_id is in uppercase
 
 
             // if (!$request->input('allocate_now2')) {
@@ -470,6 +555,8 @@ class EquipmentsController extends Controller
 
             // Generate the new equipment_id with a hyphen separator
             $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+            $equipment_id = strtoupper($equipment_id); // Ensure the equipment_id is in uppercase
+
 
 
             $equipment = Equipment::create([
@@ -691,6 +778,8 @@ class EquipmentsController extends Controller
 
             // Generate the new equipment_id with a hyphen separator
             $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+            $equipment_id = strtoupper($equipment_id); // Ensure the equipment_id is in uppercase
+
 
             $EquipmentID = $validated['EditAssignEquipId'] ? $validated['EditAssignEquipId'] : $ValidatedEquipmentData['Equipment_ID'];
             $equipment = Equipment::find($EquipmentID);
@@ -1340,7 +1429,7 @@ class EquipmentsController extends Controller
 
 
             ->addColumn('attachment', function ($row) {
-               if (!empty($row->attachment)) {
+                if (!empty($row->attachment)) {
                     $filePath = public_path('attachments/' . $row->attachment);
                     if (file_exists($filePath)) {
                         // $publicUrl = asset('attachments/' . $row->equipment->registration_number);

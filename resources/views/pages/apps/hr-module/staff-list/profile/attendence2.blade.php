@@ -212,35 +212,35 @@
                             <label class="serviceHeading">Clock-In Details</label>
                         </div>
                         <div class="d-flex flex-column gap-2">
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Device</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                     <span id="modal-device"></span>
                                 </span>
                             </div>
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Latitude</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                     <span id="modal-lat"></span>
                                 </span>
                             </div>
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Longitude</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                     <span id="modal-long"></span>
                                 </span>
                             </div>
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Address</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                     <span id="modal-city"></span>
                                 </span>
                             </div>
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">IP</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
@@ -249,7 +249,7 @@
                             </div>
 
                             <!-- Proxy Used -->
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Proxy Used</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px"
@@ -257,7 +257,7 @@
                             </div>
 
                             <!-- Remarks -->
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Remarks</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
@@ -265,7 +265,7 @@
                             </div>
 
                             <!-- Reason -->
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Reason</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
@@ -280,7 +280,7 @@
                         </div>
                         <div class="d-flex flex-column gap-2">
                             <!-- Device -->
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Device</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
@@ -288,28 +288,28 @@
                                 </span>
                             </div>
 
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Latitude</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                     <span id="time-out-lat"></span>
                                 </span>
                             </div>
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Longitude</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                     <span id="time-out-long"></span>
                                 </span>
                             </div>
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Address</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                     <span id="time-out-city"></span>
                                 </span>
                             </div>
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">IP</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
@@ -317,14 +317,14 @@
                                 </span>
                             </div>
 
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Proxy Used</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px"
                                     id="time-out-proxy"></span>
                             </div>
                             <!-- Remarks -->
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Remarks</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
@@ -332,7 +332,7 @@
                             </div>
 
                             <!-- Reason -->
-                            <div class="d-flex border-bottom pb-1">
+                            <div class="d-flex border-bottom pb-3 pt-2">
                                 <p class="fw-semibold w-125px my-2">Reason</p>
                                 <span
                                     class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
@@ -356,6 +356,35 @@
             closeOnDateSelect: true,
 
         });
+
+        $('#att_station_id').select2({
+            dropdownParent: $("#editmanualEntry"),
+            dropdownAutoWidth: true,
+            templateResult: formatOption, // Customize option appearance
+            templateSelection: formatSelection // Customize selected item
+        });
+        // Format options with minimized spacing
+        function formatOption(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+
+            return $(
+                `<div style="display: grid; grid-template-columns: 30px 5px 40px 15px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                </div>`
+            );
+        }
+
+        // Format the selected option
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            return `${iata} | ${icao}`;
+        }
 
         $('#searchFilter').on('click', function() {
             let fromDate = $('#from_date').val();

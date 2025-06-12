@@ -968,6 +968,51 @@ class FlightCommController extends Controller
 
    // End Get Flight Details
 
+  // Get All Users
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/get-all-users",
+     *     operationId="getAllUsers",
+     *     tags={"Flight Comm"},
+     *     summary="Get All Users",
+     *     description="Get All Users",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\Response(
+     *         response=200,
+     *         description="User Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="User Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="User Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function getAllUsers(Request $request){
+
+        $allUsers = \Illuminate\Support\Facades\Cache::remember('allUsers', 3600, function () {
+            return \App\Models\User::with('airport:id,iata_code,icao_code')
+                ->select('id', 'name', 'avatar', 'airport_id')
+                ->get();
+        });
+
+        return RESTAPIHelper::response($allUsers, true, 'Users fetched successfully');
+
+    }
+
+
+    // End Get All Users
+
    // Mark Flight Favourite
 
     /**

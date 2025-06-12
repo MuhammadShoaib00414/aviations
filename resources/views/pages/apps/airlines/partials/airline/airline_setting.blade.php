@@ -585,7 +585,7 @@
                                 </label>
                             </h4>
                         </div>
-                        <div class="col-lg-3 col-sm-6">
+                        <div class="col-lg-4 col-sm-6">
                             <h4 class="mb-0">
                                 <label>
                                     <input type="hidden" name="other_Operators" value="0">
@@ -593,7 +593,19 @@
                                         value="1"
                                         {{-- {{ old('other_Operators', $otpSetting->call_sign_operator ?? false) ? 'checked' : '' }} --}}
                                         >
-                                    OTP Data of other Operators
+                                    OTP Data of other Operators (Callsign)
+                                </label>
+                            </h4>
+                        </div>
+                        <div class="col-lg-4 col-sm-6">
+                            <h4 class="mb-0">
+                                <label>
+                                    <input type="hidden" name="" value="">
+                                    <input type="checkbox" name="" id=""
+                                        value="1"
+                                        {{-- {{ old('other_Operators', $otpSetting->call_sign_operator ?? false) ? 'checked' : '' }} --}}
+                                        >
+                                    OTP Data of other Operators (Aircraft Reg)
                                 </label>
                             </h4>
                         </div>

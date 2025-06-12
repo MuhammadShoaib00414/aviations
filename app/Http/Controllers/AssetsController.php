@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use App\Models\Admin\Airport;
 use App\Models\AssetAssignment;
 use App\Models\HRM\Employee as HRMEmployee;
+use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -49,7 +50,7 @@ class AssetsController extends Controller
         $assetTypes = AssetType::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $departments = Department::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $positions = Position::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
-        $employees = Employee::where('deleted_at', null)->orderBy('name', 'asc')->with('airport:id,name,iata_code')->get();
+        $employees = Employee::where('deleted_at', null)->orderBy('name', 'asc')->with(['airport:id,name,iata_code','position:id,name'])->get();
         $handling = airport::select('id', 'iata_code')->where('handling_airport', 1)->get();
         return view('pages.apps.assets.index', compact('assetTypes', 'departments', 'positions', 'employees', 'handling'));
     }
@@ -89,6 +90,24 @@ class AssetsController extends Controller
                 'created_by' => auth()->user()->id,
                 'created_date' => now(),
             ]);
+
+            // Save User Activity Here
+            $CreatedValue = [
+                ['key' => 'Name', 'value' => ucwords($data['name'])],
+            ];
+
+            $module = Module::where('name', 'Asset Type')->first();
+
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' => ucwords($data['name'])
+                ]
+            );
 
             // Add success message to the flasher
             Flasher::addSuccess('Asset Type created');
@@ -149,6 +168,60 @@ class AssetsController extends Controller
             return response()->json(['message' => 'Asset type not found'], 404);
         }
 
+
+        // Save User Activity Here
+        
+        $oldValues = [
+            'Name' => ucwords($assetType->name),
+        ];
+
+        $newValues = [
+            'Name' => ucwords($data['name']),
+        ];
+
+        $changedValues = [];
+
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Asset Type')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => ucwords($data['name'])
+                ]
+            );
+        }
+
+
         $assetType->update([
             'name' => $data['name'],
             'updated_by' => Auth::user()->id, // Add your logic for updated_by
@@ -180,6 +253,18 @@ class AssetsController extends Controller
         if (!$assettype) {
             return response()->json(['message' => 'Asset type not found'], 404);
         }
+
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Asset Type')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' => ucwords($assettype->name)
+            ]
+        );
 
         $assettype->delete();
         Flasher::addSuccess('Asset type deleted');
@@ -732,9 +817,9 @@ class AssetsController extends Controller
                 $validated['attachmentE'] = $filename;
             }
 
-            
+
             $asset_id = $asset->id;
-            $AssetSpecificAssignment = AssetAssignment::where('asset_id',$asset_id)->first();
+            $AssetSpecificAssignment = AssetAssignment::where('asset_id', $asset_id)->first();
             // dd($asset_id);
             if ($request->flexCheckAccountability && $request->flexCheckstaff) {
                 // Both checked
@@ -784,7 +869,7 @@ class AssetsController extends Controller
             } elseif ($request->flexCheckstaff) {
                 // Only Staff checked
 
-                
+
 
                 AssetAssignment::updateOrCreate(
                     ['asset_id' => $asset_id], // Search criteria
@@ -865,7 +950,7 @@ class AssetsController extends Controller
 
 
             $asset_id = $validated['asset_id'];
-            $AssetSpecificAssignment = AssetAssignment::where('asset_id',$asset_id)->first();
+            $AssetSpecificAssignment = AssetAssignment::where('asset_id', $asset_id)->first();
             // dd($asset_id);
             if ($request->flexCheckAccountability && $request->flexCheckstaff) {
                 // Both checked
@@ -1242,7 +1327,7 @@ class AssetsController extends Controller
 
         // Extract the first three letters of the asset type name, convert to lowercase
         // $prefix = strtolower(substr($assetType->name, 0, 3)); // "watch" becomes "wat"
-        $prefix = ucfirst(strtolower(substr($assetType->name, 0, 3))); // "watch" becomes "Wat"
+        $prefix = ucfirst(ucwords(substr($assetType->name, 0, 3))); // "watch" becomes "Wat"
 
         // Get the last asset with the same prefix
         $lastAsset = Asset::where('asset_id', 'like', $prefix . '-%')
@@ -1260,6 +1345,7 @@ class AssetsController extends Controller
 
         // Generate the new asset_id with a hyphen separator
         $nextAssetId = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+        $nextAssetId = strtoupper($nextAssetId);
 
         return response()->json(['nextAssetId' => $nextAssetId]);
     }
@@ -1361,7 +1447,7 @@ class AssetsController extends Controller
                 return $asset_id;
             })
             ->addColumn('asset_type', function ($row) {
-               $asset_type = $row->asset?->assetType->name ?? '-';
+                $asset_type = $row->asset?->assetType->name ?? '-';
                 // $asset_type =  '-';
                 return $asset_type;
             })
@@ -1383,8 +1469,8 @@ class AssetsController extends Controller
                 return $condition;
             })
             ->addColumn('assigned_by', function ($row) {
-//                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
-//                return $assignedBy ?? '-';
+                //                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
+                //                return $assignedBy ?? '-';
                 $employee = Employee::find($row->assigned_by);
                 return $employee ? $employee?->name : '-';
             })
@@ -1419,7 +1505,7 @@ class AssetsController extends Controller
                 return $asset_id;
             })
             ->addColumn('asset_type', function ($row) {
-               $asset_type = $row->asset?->assetType->name ?? '-';
+                $asset_type = $row->asset?->assetType->name ?? '-';
                 // $asset_type =  '-';
                 return $asset_type;
             })
@@ -1441,8 +1527,8 @@ class AssetsController extends Controller
                 return $condition;
             })
             ->addColumn('assigned_by', function ($row) {
-//                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
-//                return $assignedBy ?? '-';
+                //                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
+                //                return $assignedBy ?? '-';
                 $employee = Employee::find($row->assigned_by);
                 return $employee ? $employee?->name : '-';
             })

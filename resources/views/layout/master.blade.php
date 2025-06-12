@@ -239,6 +239,16 @@
         });
     </script>
     <script>
+        if (localStorage.getItem('inactivityExpired') === 'auth') {
+            console.log('[SessionRestore] Detected expired session, marking sessionRestored');
+            localStorage.removeItem('inactivityExpired');
+            localStorage.setItem('sessionRestored', Date.now());
+
+            const channel = new BroadcastChannel('inactivity_channel');
+            channel.postMessage('sessionRestored');
+        }
+    </script>
+    <script>
         window.appRoutes = {
             autoLogout: "{{ route('autoLogout') }}",
             login: "{{ route('login') }}",
