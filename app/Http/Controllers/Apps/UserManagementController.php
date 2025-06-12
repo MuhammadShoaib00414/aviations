@@ -573,7 +573,7 @@ class UserManagementController extends Controller
                             foreach ($child1->childModules as $child2) {
                                 $permissions = [];
                                 foreach ($child2->permissions as $permission) {
-                                    if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                                    if (preg_match('/\b(Create|View|Delete|Edit|Export)\b$/', $permission->name, $matches)) {
                                         $permissions[] = [
                                             'permission_id' => $permission->id,
                                             'name'          => $matches[1],
@@ -592,7 +592,7 @@ class UserManagementController extends Controller
                         } else {
                             $permissions = [];
                             foreach ($child1->permissions as $permission) {
-                                if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                                if (preg_match('/\b(Create|View|Delete|Edit|Export)\b$/', $permission->name, $matches)) {
                                     $permissions[] = [
                                         'permission_id' => $permission->id,
                                         'name'          => $matches[1],
@@ -620,7 +620,7 @@ class UserManagementController extends Controller
                 } else {
                     $permissions = [];
                     foreach ($child->permissions as $permission) {
-                        if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                        if (preg_match('/\b(Create|View|Delete|Edit|Export)\b$/', $permission->name, $matches)) {
                             $permissions[] = [
                                 'permission_id' => $permission->id,
                                 'name'          => $matches[1],
