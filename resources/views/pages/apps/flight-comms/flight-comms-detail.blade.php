@@ -1903,6 +1903,8 @@
             });
         });
 
+        $(".msg-count-" + flight_id).html("");
+        
         {{-- let count = await getUnreadCount(flight_id);
         if (count > 0) {
             let counter_html = `

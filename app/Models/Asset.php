@@ -12,6 +12,7 @@ class Asset extends Model
     protected $fillable = [
         'asset_type', 
         'asset_id', 
+        'manual_asset_id',
         'asset_name', 
         'brand', 
         'model', 

@@ -68,7 +68,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(95, 95, 95, 0.8);
+        background: rgba(95, 95, 95, 0.6);
         z-index: 9999;
         display: flex;
         justify-content: center;
@@ -76,9 +76,9 @@
     }
 
     .plane-animation {
-        width: 100px;
-        height: 100px;
-        background-image: url('/storage/uploads/sample/loader-white.png');
+        width: 200px;
+        height: 200px;
+        background-image: url('/storage/uploads/sample/loader-blue.png');
         background-size: contain;
         background-repeat: no-repeat;
         animation: fly-plane 1s linear infinite;
@@ -144,13 +144,13 @@
                             <label class="form-check-label fw-medium w-100 mb-0 ms-2" for="PermissionEditEnabledBtn">
                                 Edit Permissions
                             </label>
-                            <input class="form-check-input h-20px w-70px" type="checkbox" id="PermissionEditEnabledBtn">
+                            <input class="form-check-input h-25px w-75px" type="checkbox" id="PermissionEditEnabledBtn">
                         </div>
                     </div>
                     <div class="d-flex justify-content-end">
                         <button id="PermissionEditBtn" type="button"data-id="{{ $employee->id }}"
                             data-role-id="{{ $role->id }}"
-                            class="w-65px submitButton h-30px submitButton-green d-flex justify-content-between align-items-center d-none me-0">Save
+                            class="w-65px submitButton h-25px submitButton-green d-flex justify-content-between align-items-center d-none me-0">Save
                             <i class="fa-save fa-solid"></i></button>
                     </div>
                 @endcan

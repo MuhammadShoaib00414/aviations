@@ -331,11 +331,14 @@
                     if (!option.id) return option.text; // For placeholder
                     const iata = $(option.element).data('iata');
                     const name = $(option.element).data('name');
+                    const position = $(option.element).data('position');
 
 
                     return $(
-                        `<div style="display: grid; grid-template-columns: 30px 5px 200px 5px 2fr; gap: 4px;">
+                        `<div style="display: grid; grid-template-columns: 30px 5px 280px 5px 2fr; gap: 3px;">
                     <span>${iata}</span>
+                    <span>|</span>
+                    <span>${position}</span>
                     <span>|</span>
                     <span>${name}</span>
 
@@ -347,9 +350,10 @@
                     if (!option.id) return option.text; // For placeholder
                     const iata = $(option.element).data('iata');
                     const name = $(option.element).data('name');
+                    const position = $(option.element).data('position');
 
 
-                    return `${iata} | ${name}`;
+                    return `${iata} | ${position} | ${name}`;
                 }
             }
             $(document).ready(function() {

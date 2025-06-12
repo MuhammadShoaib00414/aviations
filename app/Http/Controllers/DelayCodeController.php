@@ -47,7 +47,7 @@ class DelayCodeController extends Controller
 //            }
 
 
-            $flightDelays = FlightDelays::whereIn(
+            /*$flightDelays = FlightDelays::whereIn(
                 'flight_id', Flight::where('airline_id', $request->airline_id)->pluck('id')
             )->select('delay_code', 'delay_type')
             ->distinct()
@@ -67,13 +67,7 @@ class DelayCodeController extends Controller
                     ['numeric_code' => $record['numeric_code']],
                     ['airline' => $record['airline']]
                 );
-            }
-
-
-
-
-
-
+            }*/
 
             $airlineId = $request->input('airline_id');
             $data = DelayCode::where('airline', $airlineId)

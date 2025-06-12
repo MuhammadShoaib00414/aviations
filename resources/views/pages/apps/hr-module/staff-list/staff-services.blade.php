@@ -17,7 +17,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(95, 95, 95, 0.8);
+        background: rgba(95, 95, 95, 0.6);
         z-index: 9999;
         display: flex;
         justify-content: center;
@@ -27,7 +27,7 @@
     .plane-animation {
         width: 200px;
         height: 200px;
-      background-image: url('/storage/uploads/sample/loader-white.png');
+      background-image: url('/storage/uploads/sample/loader-blue.png');
         background-size: contain;
         background-repeat: no-repeat;
         animation: fly-plane 2s linear infinite;
@@ -97,11 +97,11 @@
 <div class="card p-5">
     <div class="d-flex justify-content-end">
         @can('Staff Profile Service Create')
-            <div class="form-check form-switch d-flex align-items-center w-225px">
+            <div class="form-check form-switch d-flex align-items-center w-275px">
                 <label class="form-check-label w-150px fw-mediu mb-0" for="ahaSwitch">
                     Edit Airline Services
                 </label>
-                <input class="form-check-input ms-1 w-40px" type="checkbox" id="toggleEditBtn">
+                <input class="form-check-input ms-1 w-75px h-25px" type="checkbox" id="toggleEditBtn">
             </div>
         @endcan
 
@@ -110,12 +110,12 @@
         <div class="col mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 @can('Airline Operator Export')
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm w-75px h-25px pt-1" data-kt-menu-trigger="click" style="background-color: #00bec1 !important;"
                         data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-up fs-2">
+                        {{-- <i class="ki-duotone ki-exit-up fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
-                        </i>
+                        </i> --}}
                         Export
                     </button>
                 @endCan
