@@ -264,7 +264,7 @@
 </div>
 <a href="javascript:void(0);" onClick="hit_me({{ $item->id }})" id="{{ $item->id }}">
     <div
-        class="timeline-item d-flex flex-column {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{ $flight_id == $item->id ? 'leftPanelItemActive' : '' }} {{ $item->status == 'Cancelled' ? 'min-h-65px' : 'min-h-45px' }} pb-1">
+        class="timeline-item d-flex flex-column {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{ $flight_id == $item->id ? 'leftPanelItemActive' : '' }} {{ $item->status == 'Cancelled' ? 'min-h-65px cancelled-cross' : 'min-h-45px' }} pb-1">
         @if ($item->status == 'Cancelled')
             <!-- <div class="cancel-badge  redBtn2 ms-12 ps-2 mt-1">
                 FLIGHT CANCELLED

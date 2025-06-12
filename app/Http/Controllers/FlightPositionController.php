@@ -95,8 +95,12 @@ class FlightPositionController extends Controller
         //     $tooltip_timings = $timingData['tooltip_timings'];
         // }
         $airports = Airport::where('handling_airport', 1)->get();
+        $lastItem = end($loginLocations);
+        $lastUpdatedTime = $lastItem['flight_position']['last_updated_date'] ?? null;
+        $lastUpdatedTime = Carbon::parse($lastUpdatedTime)->diffForHumans();
+        
         // dd($loginLocations);
-        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports','country_name'));
+        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports','country_name','lastUpdatedTime'));
     }
 
     public function getTimelineData(Request $request,$flights_id)
@@ -467,15 +471,15 @@ class FlightPositionController extends Controller
 
         if (strpos($data['tooltip_timings'], 'ETA') !== false) {
             // Extract only the ETA span
-            preg_match('/<span class="text-warning">ETA.*?<\/span>/', $data['tooltip_timings'], $matches);
+            preg_match('/<span class="text-warning" style="position: relative; top: 23px;">ETA.*?<\/span>/', $data['tooltip_timings'], $matches);
         
             if (!empty($matches[0])) {
                 $timings_html = $matches[0] . '<br>';
             }
         }
         
-        return '<div class="fs-8 pt-0 last_updated_date_class '.$data['tooltip_cross_class'].'">
-                    <div class="w--150px ms-2">' . $data['flight_info'] . ' | ' . $data['arrivalAirport'] . '</div>
+        return '<div class="fs-8 pt-3 last_updated_date_class'.$data['tooltip_cross_class'].'">
+                    <div class="w--150px ms-2">' . $data['flight_info'] . ' | ' . $data['departureAirport'] . ' - ' . $data['arrivalAirport'] . '</div>
                     ' . $timings_html . $data['delays_html'] . '
                 </div>';
         
