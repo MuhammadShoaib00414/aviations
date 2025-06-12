@@ -49,7 +49,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(95, 95, 95, 0.8);
+            background: rgba(95, 95, 95, 0.5);
             z-index: 9999;
             display: flex;
             justify-content: center;
@@ -57,9 +57,9 @@
         }
 
         .plane-animation {
-            width: 100px;
-            height: 100px;
-            background-image: url('/uploads/service-loader/plane-icon.png');
+            width: 200px;
+            height: 200px;
+            background-image: url('/storage/uploads/sample/loader-blue.png');
             background-size: contain;
             background-repeat: no-repeat;
             animation: fly-plane 1s linear infinite;
@@ -141,17 +141,19 @@
             </div>
         </div>
 
-        <div class="col-lg-5 col-sm-6">
+        <div class="col-lg-5 col-sm-6 mt-4">
             <div class="d-flex justify-content-between align-items-start flex-wrap mb-2 ">
 
                 <div class="d-flex flex-column">
-                    <h2 class="mb-0 p-2"> <strong>{{ ucwords($employee->first_name) }}
+                    <h2 class="mb-2 p-2"> <strong>{{ ucwords($employee->first_name) }}
                             {{ ucwords($employee->last_name) }}</strong></h2>
-                    <h5 class="mb-0 text-muted p-1">
+                    <h5 class="mb-2 text-muted p-1 fs-7">
                         <i class="fa fa-user"></i>
                         {{ ucwords($employee->position?->name) }}
                     </h5>
-                    <h5 class="mb-0 text-muted p-1">
+                    <h5 class="mb-2 text-muted p-1 fs-7"> <i class="fa fa-envelope" aria-hidden="true"></i>
+                            {{ $employee->email }}</h5>
+                    <h5 class="mb-2 text-muted p-1 fs-7">
                         <i class="fa fa-map-marker" aria-hidden="true"></i>
                         {{ $employee->airport?->iata_code }}
                     </h5>
@@ -159,13 +161,13 @@
                 </div>
             </div>
         </div>
-        <div class="col-lg-4 col-sm-6 border-start">
+        <div class="col-lg-4 col-sm-6 mt-4 border-start">
             <div class="d-flex justify-content-between align-items-start flex-wrap mb-2">
 
                 <div class="d-flex flex-column">
-                    <h4 class="mb-0 p-2">Reports To {{ $employeesReportingTo->name ?? 'N/A' }}</h4>
+                    <h4 class="mb-2 p-2">Reports To {{ $employeesReportingTo->name ?? 'N/A' }}</h4>
 
-                    <h5 class="mb-0 text-muted p-1 fs-6">
+                    <h5 class="mb-2 text-muted p-1 fs-7">
                         <i class="fa fa-user"></i>
                         @php
                             $positions = null;
@@ -179,10 +181,10 @@
                         {{ $positions->name ?? 'N/A' }}
                     </h5>
 
-                    <h5 class="mb-0 text-muted p-1 fs-6"> <i class="fa fa-envelope" aria-hidden="true"></i>
+                    <h5 class="mb-2 text-muted p-1 fs-7"> <i class="fa fa-envelope" aria-hidden="true"></i>
                         {{ $employeesReportingTo->email ?? 'N/A' }}</h5>
 
-                    <h5 class="mb-0 text-muted p-1">
+                    <h5 class="mb-2 text-muted p-1 fs-7">
                         <i class="fa fa-map-marker" aria-hidden="true"></i>
 
                         @php
@@ -194,15 +196,15 @@
 
                                 if ($airport_name) {
                                     if ($airport_name) {
-                                        echo '<span class="badge text-muted">' . $airport_name->iata_code . '</span>';
+                                        echo  $airport_name->iata_code ;
                                     } else {
-                                        echo '<span class="badge text-muted">No Airports found</span>';
+                                        echo 'No Airports found';
                                     }
                                 } else {
-                                    echo '<span class="badge text-muted">No Airports found</span>';
+                                    echo 'No Airports found';
                                 }
                             } else {
-                                echo '<span class="badge text-muted">No Employees Reporting To found</span>';
+                                echo 'No Employees Reporting To found';
                             }
                         @endphp
                     </h5>

@@ -36,13 +36,13 @@
 
 <div class="row mt-6">
     <div class="col-12 mt-2 ">
-        <div class="d-flex justify-content-end exportBtns">
-            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+        <div class="d-flex justify-content-end exportBtns mt-2">
+            <button type="button" class="btn btn-primary btn-sm w-75px h-25px pt-1" data-kt-menu-trigger="click" style="background-color: #00bec1 !important;"
                 data-kt-menu-placement="bottom-end">
-                <i class="ki-duotone ki-exit-up fs-2">
+                {{-- <i class="ki-duotone ki-exit-up fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
-                </i>
+                </i> --}}
                 Export
             </button>
             <div id="kt_datatable_export_menu"
