@@ -150,7 +150,7 @@
                     <div class="d-flex justify-content-end">
                         <button id="PermissionEditBtn" type="button"data-id="{{ $employee->id }}"
                             data-role-id="{{ $role->id }}"
-                            class="w-65px submitButton h-30px submitButton-green d-flex justify-content-between align-items-center d-none me-0">Save
+                            class="w-65px submitButton h-25px submitButton-green d-flex justify-content-between align-items-center d-none me-0">Save
                             <i class="fa-save fa-solid"></i></button>
                     </div>
                 @endcan
