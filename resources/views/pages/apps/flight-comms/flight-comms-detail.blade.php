@@ -1888,7 +1888,7 @@
         });
     }
 
-    function markMessagesAsRead(flight_id, user_id) {
+    async function markMessagesAsRead(flight_id, user_id) {
         const chatRef = collection(db, 'chats', flight_id, 'messages');
 
         onSnapshot(chatRef, (snapshot) => {
@@ -1902,6 +1902,17 @@
                 }
             });
         });
+
+        {{-- let count = await getUnreadCount(flight_id);
+        if (count > 0) {
+            let counter_html = `
+                <div class="badge badge-success" style="font-size: 0.75rem; padding: 3px 6px; border-radius: 12px;">
+                    ${count}
+                </div>`;
+            $(".msg-count-" + flight_id).html(counter_html);
+        } else {
+            $(".msg-count-" + flight_id).html("");
+        } --}}
     }
 
 
