@@ -2687,7 +2687,9 @@ if (!function_exists('PALHandler')) {
                 ->orWhere('icao_code', $destination_airport_code)
                 ->orWhere('local_code', $destination_airport_code)
                 ->first();
-            $destination_airport_id = $departure_airport->id;
+            if (!empty($departure_airport)) {
+                $destination_airport_id = $departure_airport->id;
+            }
         }
 
         if ($final_destination_airport_code) {
@@ -2695,7 +2697,9 @@ if (!function_exists('PALHandler')) {
                 ->orWhere('icao_code', $final_destination_airport_code)
                 ->orWhere('local_code', $final_destination_airport_code)
                 ->first();
-            $final_destination_airport_id = $arrival_airport->id;
+            if (!empty($arrival_airport)) {
+                $final_destination_airport_id = $arrival_airport->id;
+            }
         }
 
         if ($destination_airport_id === $final_destination_airport_id) {
