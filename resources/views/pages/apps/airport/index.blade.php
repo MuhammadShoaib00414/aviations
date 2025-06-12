@@ -63,8 +63,8 @@
                             style="color: var(--bs-body-color); margin-right: 55px;">
                             Edit Airline Handling Airport
                         </label>
-                        <input class="form-check-input" style="margin-bottom: 7px;" type="checkbox" role="switch"
-                            id="ahaSwitch">
+                        <input class="form-check-input w-75px h-25px" style="margin-bottom: 7px;" type="checkbox"
+                            role="switch" id="ahaSwitch">
                     </div>
                 </div>
             @endcan
