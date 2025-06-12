@@ -135,11 +135,11 @@ class FlightPositionController extends Controller
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
-            // ->whereIn('flight_id', $flights_id)
+            ->whereIn('flight_id', $flights_id)
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
-            ->limit(5)
+            // ->limit(5)
             ->get();
 
         // Get airport coordinates for rotation calculation
@@ -471,14 +471,14 @@ class FlightPositionController extends Controller
 
         if (strpos($data['tooltip_timings'], 'ETA') !== false) {
             // Extract only the ETA span
-            preg_match('/<span class="text-warning">ETA.*?<\/span>/', $data['tooltip_timings'], $matches);
+            preg_match('/<span class="text-warning" style="position: relative; top: 23px;">ETA.*?<\/span>/', $data['tooltip_timings'], $matches);
         
             if (!empty($matches[0])) {
                 $timings_html = $matches[0] . '<br>';
             }
         }
         
-        return '<div class="fs-8 pt-0 last_updated_date_class '.$data['tooltip_cross_class'].'">
+        return '<div class="fs-8 pt-3 last_updated_date_class'.$data['tooltip_cross_class'].'">
                     <div class="w--150px ms-2">' . $data['flight_info'] . ' | ' . $data['departureAirport'] . ' - ' . $data['arrivalAirport'] . '</div>
                     ' . $timings_html . $data['delays_html'] . '
                 </div>';
@@ -594,7 +594,7 @@ class FlightPositionController extends Controller
 
         // Append last update time to tooltip if available
         if ($last_updated_date && $last_updated_date != "--") {
-            $tooltip_timings .= '<br><br> Last Updated: <span class="last_updated_date"> <span style="color: black; font-size: 11px; margin-top: 5px;">  ' . ($last_updated_date)->format('d H:i') . '</span></span>';
+            $tooltip_timings .= '<br> Last Updated: <span class="last_updated_date"> <span style="color: black; font-size: 11px; margin-top: 5px;">  ' . ($last_updated_date)->format('d H:i') . '</span></span>';
         }
 
         return [
