@@ -42,15 +42,18 @@
                                     $airline = \App\Models\Admin\Airline::find($airlineId);
                                 @endphp
                                 <div class="d-flex flex-stack">
-                                    <div class="d-flex flex-column me-0 ms-20">
+                                    <div class="d-flex align-items-center me-0 ms-20">
                                         <img class="ops-airline-logo w-125px"
                                             src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
-                                        <span class="text-gray-600 fw-semibold w-125px mt-2 text-center">
-                                            {{ $data['total_flights'] }} Flights
+                                        <span class="py-2 label bg-color-yellow text-light text-center fs-7 h-25px w-85px ms-20" style="padding-top: 0.2rem !important">
+                                            <span class="">
+                                                {{ $data['total_flights'] }} Flights
+                                            </span>
+
                                         </span>
                                     </div>
 
-                                    <div class="progressBars d-flex justify-content-evenly" style="width: 80%">
+                                    <div class="progressBars d-flex justify-content-around" style="width: 80%">
                                         <div class="mt-8">
                                             @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'thirtyMinutes', 'within_60_min' => 'sixtyMinutes', 'above_60_min' => 'bg-pink'] as $key => $color)
                                                 @php
@@ -184,15 +187,18 @@
                                     $airline = \App\Models\Admin\Airline::find($airlineId);
                                 @endphp
                                 <div class="d-flex flex-stack">
-                                    <div class="d-flex flex-column me-0 ms-20">
+                                    <div class="d-flex align-items-center me-0 ms-20">
                                         <img class="ops-airline-logo w-125px"
                                             src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
-                                        <span class="text-gray-600 fw-semibold w-125px mt-2 text-center">
-                                            {{ $data['total_flights'] }} Flights
+                                        <span class="py-2 label bg-color-yellow text-light text-center fs-7 h-25px w-85px ms-20" style="padding-top: 0.2rem !important">
+                                            <span class="">
+                                                {{ $data['total_flights'] }} Flights
+                                            </span>
+
                                         </span>
                                     </div>
 
-                                    <div class="progressBars d-flex justify-content-evenly" style="width: 80%">
+                                    <div class="progressBars d-flex justify-content-around" style="width: 80%">
                                         <div class="mt-8">
                                             @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'thirtyMinutes', 'within_60_min' => 'sixtyMinutes', 'above_60_min' => 'bg-pink'] as $key => $color)
                                                 @php
