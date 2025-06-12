@@ -13,6 +13,7 @@ class Equipment extends Model
     protected $fillable = [
         'equipment_type',
         'equipment_id',
+        'manual_equipment_id',
         'equipment_name',
         'company_name',
         'model',

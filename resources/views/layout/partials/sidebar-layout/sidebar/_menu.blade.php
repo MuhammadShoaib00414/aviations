@@ -168,7 +168,7 @@
                 }
                 @endphp
                 @php
-                     $module = \App\Models\Module::where('name', 'Comments')->with(['childModules.permission'])->first();
+                     $module = \App\Models\Module::where('name', 'Error Reporting')->with(['childModules.permission'])->first();
                      $user = auth()->user();
                      $hasPermission = $user->hasPermissionTo($module->name) ||
                      $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -496,25 +496,25 @@
         @endphp
 
 
-        <!-- @php
-        $module = \App\Models\Module::where('name','User Admin')->with(['childModules.permission'])->first();
-        $user = auth()->user();
-        $hasPermission = $user->hasPermissionTo($module->name) ||
-        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-        if($hasPermission){
-        @endphp
-        <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0" href="{{url('User-Modules')}}"
-                target="_blank">
-                <span class="menu-bullet ms-8">
-                    <span class="bullet bullet-dot"></span>
-                </span>
-                <span class="menu-title">User Modules</span>
-            </a>
-        </div>
-        @php
-        }
-        @endphp -->
+        // <!-- @php
+        // $module = \App\Models\Module::where('name','User Admin')->with(['childModules.permission'])->first();
+        // $user = auth()->user();
+        // $hasPermission = $user->hasPermissionTo($module->name) ||
+        // $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+        // if($hasPermission){
+        // @endphp
+        // <div class="menu-item pt-1">
+        //     <a class="menu-link border border-light pe-2 rounded-0" href="{{url('User-Modules')}}"
+        //         target="_blank">
+        //         <span class="menu-bullet ms-8">
+        //             <span class="bullet bullet-dot"></span>
+        //         </span>
+        //         <span class="menu-title">User Modules</span>
+        //     </a>
+        // </div>
+        // @php
+        // }
+        // @endphp -->
     </div>
 </div>
 @php
@@ -1138,6 +1138,28 @@ if($hasPermission){
                 </div>
             </div>
         </div>
+        @php
+    $module = \App\Models\Module::where('name','Flight Comms')->with(['childModules.permission'])->first();
+    $user = auth()->user();
+    $hasPermission = $user->hasPermissionTo($module->name) ||
+    $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+    if($hasPermission){
+    @endphp
+<div class="menu-item pt-1">
+
+    <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flight.comms') }}"
+        target="_blank">
+        <span class="menu-bullet ms-8">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+        <span class="menu-title">Flight Comms</span>
+    </a>
+
+</div>
+@php
+    }
+    @endphp
+
                    <div class="menu-item pt-1">
                 @php
                 $module = \App\Models\Module::where('name','License Approval')->with(['childModules.permission'])->first();
@@ -1368,6 +1390,7 @@ if($hasPermission){
             @php
             }
             @endphp
+
                 @php
                 $module = \App\Models\Module::where('name','Delay Codes')->with(['childModules.permission'])->first();
                 $user = auth()->user();
@@ -1384,6 +1407,27 @@ if($hasPermission){
                             <span class="bullet bullet-dot"></span>
                         </span>
                         <span class="menu-title">Delay Codes</span>
+                    </a>
+                </div>
+                @php
+                }
+                @endphp
+                @php
+                $module = \App\Models\Module::where('name','Upload Delay Codes')->with(['childModules.permission'])->first();
+                $user = auth()->user();
+                $hasPermission = $user->hasPermissionTo($module->name) ||
+                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                if($hasPermission){
+                @endphp
+                <div class="menu-item pt-1">
+                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('/admin/upload-delay-codes') ? 'active' : '' }}"
+                    // <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('comments') ? 'active' : '' }}"
+                        href="{{url('/admin/upload-delay-codes')}}"
+                        target="_blank">
+                        <span class="menu-bullet ms-8">
+                            <span class="bullet bullet-dot"></span>
+                        </span>
+                        <span class="menu-title">Upload Delay Codes</span>
                     </a>
                 </div>
                 @php
