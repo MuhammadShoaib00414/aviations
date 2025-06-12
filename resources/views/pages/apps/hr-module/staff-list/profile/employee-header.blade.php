@@ -286,6 +286,8 @@
 
                         <h5 class="mb-3 text-muted p-1"> <i class="fa fa-envelope" aria-hidden="true"></i>
                             {{ $userDetail->email }}</h5>
+                        <h5 class="mb-3 text-muted p-1"> <i class="fa fa-phone" aria-hidden="true"></i>
+                            {{ $userDetail->phone    }}</h5>
                         <h5 class="mb-3 text-muted p-1">
                             <i class="fa fa-map-marker" aria-hidden="true"></i>
                             @php
