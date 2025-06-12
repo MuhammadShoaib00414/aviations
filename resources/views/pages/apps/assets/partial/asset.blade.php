@@ -90,6 +90,7 @@
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Name</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset ID</th>
+                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Manual Asset ID</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Type</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Brand</th>
                 <th rowspan="2" class="text-center align-middle text-nowrap px-5">Model</th>
@@ -193,6 +194,13 @@
                                 <div class="input-group">
                                     <input required="" type="text" autocomplete="off" class="input rounded"
                                         value="" name="asset" id="asset_id" readonly>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-7">
+                                <label class="w-250px">Manually Asset ID</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="manually_asset_id" id="add_manually_asset_id">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-7">
@@ -428,6 +436,13 @@
                                 <div class="input-group">
                                     <input required="" type="text" autocomplete="off" class="input rounded"
                                         value="" name="asset" id="asset_id" readonly>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-7">
+                                <label class="w-250px">Manually Asset ID</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="manually_asset_id" id="edit_manually_asset_id">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-7">
@@ -1870,11 +1885,12 @@
 
             let formData = {};
             let isValid = true;
-            let requiredFields = ['asset_type', 'asset_name', 'asset'];
+            let requiredFields = ['asset_type', 'asset_name', 'asset','manually_asset_id'];
             let errorMessages = {
                 'asset_type': 'Asset type is required',
                 'asset_name': 'Asset name is required',
-                'asset': 'Asset ID is required'
+                'asset': 'Asset ID is required',
+                'manually_asset_id': 'Manually Asset ID is required'
             };
 
             requiredFields.forEach(function(field) {
@@ -1899,7 +1915,7 @@
                 return;
             }
 
-            $('#addasset :input').not('[name="asset_type"], [name="asset_name"], [name="asset"]').each(function() {
+            $('#addasset :input').not('[name="asset_type"], [name="asset_name"], [name="asset"], [name="manually_asset_id"]').each(function() {
                 let name = $(this).attr('name');
                 if (name) {
                     formData[name] = $(this).val();
@@ -1959,6 +1975,7 @@
                     $('#addAssetEditModalTitle').text('Add New Asset');
                     $('#AddassetTypeDropdown').val(assetData.asset_type);
                     $('#addasset input[name="asset"]').val(assetData.asset);
+                    $('#addasset input[name="manually_asset_id"]').val(assetData.manually_asset_id);
                     $('#asset_name').val(assetData.asset_name);
                     $('#brand').val(assetData.brand);
                     $('#model').val(assetData.model);
@@ -2138,6 +2155,11 @@
                         {
                             data: 'asset_id',
                             name: 'asset_id',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: 'manually_asset_id',
+                            name: 'manually_asset_id',
                             defaultContent: '-'
                         },
                         {
@@ -2425,6 +2447,7 @@
 
                         $('#EditassetForm #EditassetTypeDropdown').val(assetData.asset_type);
                         $('#EditassetForm #asset_id').val(assetData.asset);
+                        $('#EditassetForm #edit_manually_asset_id').val(assetData.manually_asset_id);
                         $('#EditassetForm #asset_name').val(assetData.asset_name);
                         $('#EditassetForm #brand').val(assetData.brand);
                         $('#EditassetForm #model').val(assetData.model);
@@ -2489,6 +2512,7 @@
                                 'change');
                         $('#EditassetForm input[name="asset"]').val(response.asset_id);
                         $('#EditassetForm input[name="asset_name"]').val(response.asset_name);
+                        $('#EditassetForm input[name="manually_asset_id"]').val(response.manual_asset_id);
                         $('#EditassetForm input[name="brand"]').val(response.brand);
                         $('#EditassetForm input[name="model"]').val(response.model);
                         $('#EditassetForm input[name="serial_number"]').val(response
@@ -2545,11 +2569,12 @@
 
                 let formData = {};
                 let isValid = true;
-                let requiredFields = ['asset_type', 'asset_name', 'asset'];
+                let requiredFields = ['asset_type', 'asset_name', 'asset', 'manually_asset_id'];
                 let errorMessages = {
                     'asset_type': 'Asset type is required',
                     'asset_name': 'Asset name is required',
-                    'asset': 'Asset ID is required'
+                    'asset': 'Asset ID is required',
+                    'manually_asset_id': 'Manually Asset ID is required'
                 };
 
                 requiredFields.forEach(function(field) {
@@ -2569,7 +2594,7 @@
                     return;
                 }
 
-                $('#EditassetForm :input').not('[name="asset_type"], [name="asset_name"], [name="asset"]')
+                $('#EditassetForm :input').not('[name="asset_type"], [name="asset_name"], [name="asset"], [name="manually_asset_id"]')
                     .each(
                         function() {
                             let name = $(this).attr('name');
