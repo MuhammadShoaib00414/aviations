@@ -151,6 +151,8 @@
                         <i class="fa fa-user"></i>
                         {{ ucwords($employee->position?->name) }}
                     </h5>
+                    <h5 class="mb-3 text-muted p-1"> <i class="fa fa-envelope" aria-hidden="true"></i>
+                            {{ $employee->email }}</h5>
                     <h5 class="mb-0 text-muted p-1">
                         <i class="fa fa-map-marker" aria-hidden="true"></i>
                         {{ $employee->airport?->iata_code }}
