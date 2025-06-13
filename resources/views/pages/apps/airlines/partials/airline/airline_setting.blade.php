@@ -69,13 +69,13 @@
         <div class="tab-pane fade show active tableStandard" id="settingByAirline" role="tabpanel">
             <div class="row mt-5">
                 <h3 class="mb-3">General Configration</h3>
-                <div class="col-lg-3 col-sm-6">
+                <div class="col-lg-3 col-sm-6 mt-4">
                     <div class="form-group mb-3">
                         <label for="flight-no-not-parse">Flight No not to parse (Flight numbers)</label>
                         <select class="input rounded h-25px" id="flight-no-not-parse" multiple="multiple"></select>
                     </div>
                 </div>
-                <div class="col-lg-3 col-sm-6">
+                <div class="col-lg-3 col-sm-6 mt-4">
                     <div class="form-group mb-3">
                         <label for="delay-codes">Delay Codes</label>
                         <select class="input rounded h-25px" id="delay-codes">
@@ -84,7 +84,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-lg-3 col-sm-6">
+                <div class="col-lg-3 col-sm-6 mt-4">
                     <div class="form-group mb-3">
                         <label for="delay-codes">Flight auto created by</label>
                         <select class="input rounded h-25px" id="flight_auto_created_by" name="flight_auto_created_by"
@@ -103,15 +103,15 @@
                 </div>
                 <div class="col-lg-3 col-sm-6">
                     <button
-                        class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between mt-7 align-items-center text-nowrap px-1 float-end save-changes">Save
+                        class="submitButton h-30px submitButton-green w-115px d-flex mt-n7 justify-content-between mt-7 align-items-center text-nowrap px-1 float-end save-changes">Save
                         Changes <i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
-            <hr class="my-1">
+            <hr class="my-9">
 
             <div class="row mt-4">
                 <h3 class="mb-3">Cabin Configration</h3>
-                <div class="col-lg-3 col-sm-6">
+                <div class="col-lg-3 col-sm-6 mt-4">
 
                     <!-- First Class Section -->
                     <h4 class="mb-0">
@@ -211,7 +211,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="col-lg-3 col-sm-6">
+                <div class="col-lg-3 col-sm-6 mt-4">
                     <!-- Business Class Section -->
                     <h4 class="mb-0">
                         <label>
@@ -309,7 +309,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="col-lg-3 col-sm-6">
+                <div class="col-lg-3 col-sm-6 mt-4">
                     <!-- Premium Economy Class Section -->
                     <h4 class="mb-0">
                         <label>
@@ -408,7 +408,7 @@
                     </table>
 
                 </div>
-                <div class="col-lg-3 col-sm-6">
+                <div class="col-lg-3 col-sm-6 mt-4">
                     <!-- Economy Class Section -->
                     <h4 class="mb-0">
                         <label>
@@ -510,6 +510,68 @@
 
 
             </div>
+            <hr class="my-9">
+
+            <div class="row my-4">
+                <h3 class="">Unit Configration</h3>
+                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                    <label class="fs-7 mb-0 ms-2 w-125px" for="">Unit</label>
+                    <select name="" id=" " class="input rounded h-25px">
+                        <option value="" selected disabled>Select</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                    <label class="fs-7 mb-0 ms-2 w-125px" for="">Weight</label>
+                    <select name="" id=" " class="input rounded h-25px">
+                        <option value="" selected disabled>Select</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                    <label class="fs-7 mb-0 ms-2 w-125px" for="">Distance</label>
+                    <select name="" id=" " class="input rounded h-25px">
+                        <option value="" selected disabled>Select</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                    <label class="fs-7 mb-0 ms-2 w-125px" for="">Pressure</label>
+                    <select name="" id=" " class="input rounded h-25px">
+                        <option value="" selected disabled>Select</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                    <label class="fs-7 mb-0 ms-2 w-125px" for="">Capacity</label>
+                    <select name="" id=" " class="input rounded h-25px">
+                        <option value="" selected disabled>Select</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                    <label class="fs-7 mb-0 ms-2 w-125px" for="">Mass</label>
+                    <select name="" id=" " class="input rounded h-25px">
+                        <option value="" selected disabled>Select</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                    <label class="fs-7 mb-0 ms-2 w-125px" for="">Legnth</label>
+                    <select name="" id=" " class="input rounded h-25px">
+                        <option value="" selected disabled>Select</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                    <label class="fs-7 mb-0 ms-2 w-125px" for="">Time</label>
+                    <select name="" id=" " class="input rounded h-25px">
+                        <option value="" selected disabled>Select</option>
+                    </select>
+                </div>
+
+
+            </div>
+            <div class="row">
+                  <div class="col-lg-12 col-sm-6 mb-3">
+                    <button
+                        class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between mt-7 align-items-center text-nowrap px-1 float-end save-changes me-0">Save
+                        Changes <i class="fa-save fa-solid"></i></button>
+                </div>
+            </div>
         </div>
         <!-- ------------services tab----------- -->
         <div class="tab-pane fade" id="settingByAirport" role="tabpanel">
@@ -532,7 +594,7 @@
             <div class="tab-content" id="airport-fields">
                 <div class="airport-form ps-3">
                     <div class="row justify-content-between">
-                        <div class="col-lg-3 col-sm-6">
+                        <div class="col-lg-3 col-sm-6 mt-4">
                             <div class="form-group mb-3">
                                 <label for="delay-tolerance">Airports</label>
                                 <select name="selected_handling_airports" id="selected_handling_airports"
@@ -550,17 +612,17 @@
                                 Changes <i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>
-                    <hr class="my-1">
+                    <hr class="my-9">
                     <div class="row mt-5">
                         <h3 class="mb-3">General Configration</h3>
-                        <div class="col-lg-3 col-sm-6">
+                        <div class="col-lg-3 col-sm-6 mt-4">
                             <div class="form-group mb-3">
                                 <label for="delay-tolerance">Delay Tolerance (In Minutes)</label>
                                 <input type="number" class="input rounded h-25px" id="delay-tolerance"
                                     placeholder="Enter delay tolerance">
                             </div>
                         </div>
-                        <div class="col-lg-3 col-sm-6">
+                        <div class="col-lg-3 col-sm-6 mt-4">
                             <div class="form-group mb-3">
                                 <label for="delay-codes">Airline Operations Type</label>
                                 <select class="input rounded h-25px" id="airline_operations_type"
@@ -571,16 +633,15 @@
                             </div>
                         </div>
                     </div>
-                    <hr class="my-1">
+                    <hr class="my-9">
                     <div class="row mt-5">
                         <h3 class="mb-3">OTP Configuration</h3>
-                        <div class="col-lg-3 col-sm-6">
+                        <div class="col-lg-3 col-sm-6 mt-4">
                             <h4 class="mb-0">
                                 <label>
                                     <input type="hidden" name="otp_data" value="0">
                                     <input type="checkbox" id="otp_data" name="otp_data" value="1"
-                                        {{-- {{ old('otp_data', $otpSetting->otp_data ?? false) ? 'checked' : '' }} --}}
-                                        >
+                                        {{-- {{ old('otp_data', $otpSetting->otp_data ?? false) ? 'checked' : '' }} --}}>
                                     OTP Data
                                 </label>
                             </h4>
@@ -590,9 +651,7 @@
                                 <label>
                                     <input type="hidden" name="other_Operators" value="0">
                                     <input type="checkbox" name="other_Operators" id="other_Operators"
-                                        value="1"
-                                        {{-- {{ old('other_Operators', $otpSetting->call_sign_operator ?? false) ? 'checked' : '' }} --}}
-                                        >
+                                        value="1" {{-- {{ old('other_Operators', $otpSetting->call_sign_operator ?? false) ? 'checked' : '' }} --}}>
                                     OTP Data of other Operators (Callsign)
                                 </label>
                             </h4>
@@ -601,19 +660,17 @@
                             <h4 class="mb-0">
                                 <label>
                                     <input type="hidden" name="" value="">
-                                    <input type="checkbox" name="" id=""
-                                        value="1"
-                                        {{-- {{ old('other_Operators', $otpSetting->call_sign_operator ?? false) ? 'checked' : '' }} --}}
-                                        >
+                                    <input type="checkbox" name="" id="" value="1"
+                                        {{-- {{ old('other_Operators', $otpSetting->call_sign_operator ?? false) ? 'checked' : '' }} --}}>
                                     OTP Data of other Operators (Aircraft Reg)
                                 </label>
                             </h4>
                         </div>
                     </div>
-                    <hr class="my-1">
-                    <div class="row mt-5">
+                    <hr class="my-9">
+                    <div class="row my-5">
                         <h3 class="mb-3">SSR Configration</h3>
-                        <div class="col-lg-3 col-sm-6">
+                        <div class="col-lg-3 col-sm-6 mt-4">
                             <div class="form-group mb-3">
                                 <label>SSR for billing</label>
                                 <select name="ssr_name[]" autocomplete="off" class="input rounded w-lg-25"
