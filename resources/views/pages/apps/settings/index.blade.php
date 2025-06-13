@@ -28,14 +28,14 @@
                 </a>
             </li>
         @endcan
-        {{-- @can('Notification Settings') --}}
+        @can('Notification Settings View')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#notificationSettings" data-bs-toggle="tab"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0">
                     Notification Settings
                 </a>
             </li>
-        {{-- @endcan --}}
+        @endcan
 
     </ul>
 
@@ -106,11 +106,11 @@
             </div>
         @endcan
         <!-- Company Settings Tab -->
-        {{-- @can('Notification Settings') --}}
+        @can('Notification Settings View')
             <div class="tab-pane fade" id="notificationSettings" role="tabpanel">
                 @include('pages.apps.settings.notification')
             </div>
-        {{-- @endcan --}}
+        @endcan
 
     </div>
     <script>

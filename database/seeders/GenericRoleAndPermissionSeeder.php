@@ -252,8 +252,15 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Delete',
                 ],
                 'Device Registration' => [
+                    'Register Devices' => [
+                        'View',
+                        'Delete',
+                    ],
                     'Pending Devices' => [
-                        'Create',
+                        'View',
+                        'Edit',
+                    ],
+                    'Rejected Devices' => [
                         'View',
                         'Edit',
                         'Delete'
@@ -303,11 +310,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Delete',
                     ],
                     'Attachment' => [
-                        'upload' => [
-                            'View',
-                            'Delete',
-
-                        ],
+                        'Create',
+                        'View',
+                        'Delete',
                     ],
                     'Add Library' => [
                         'Create'
@@ -377,6 +382,10 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Company Settings' => [
                         'Create',
                         'View',
+                    ],
+                    'Notification Settings' => [
+                        'View',
+                        'Edit',
                     ]
                 ],
 
