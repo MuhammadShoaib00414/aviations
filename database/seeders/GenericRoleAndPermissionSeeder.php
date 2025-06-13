@@ -28,8 +28,14 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Delete',
                     ],
                     'Airline Library' => [
-                        'Airline Library Attachments',
-                        'Airline Library Read & Sign'
+                        'Airline Library Attachments' => [
+                            'Create',
+                            'View',
+                            'Delete',
+                        ],
+                        'Airline Library Read & Sign' => [
+                            'View',
+                        ]
                     ],
 
                     'Airline Operator' => [
