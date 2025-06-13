@@ -264,7 +264,7 @@
 </div>
 <a href="javascript:void(0);" onClick="hit_me({{ $item->id }})" id="{{ $item->id }}">
     <div
-        class="timeline-item d-flex flex-column {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{ $flight_id == $item->id ? 'leftPanelItemActive' : '' }} {{ $item->status == 'Cancelled' ? 'min-h-65px' : 'min-h-45px' }} pb-1">
+        class="timeline-item d-flex flex-column {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{ $flight_id == $item->id ? 'leftPanelItemActive' : '' }} {{ $item->status == 'Cancelled' ? 'min-h-65px cancelled-cross' : 'min-h-45px' }} pb-1">
         @if ($item->status == 'Cancelled')
             <!-- <div class="cancel-badge  redBtn2 ms-12 ps-2 mt-1">
                 FLIGHT CANCELLED
@@ -303,15 +303,8 @@
                     </div>
                     <div class="one fs-xxl-8 fs-9 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
 
-                    <div class="one fs-xxl-8 fs-9 text-dark ms-2 inline-flex cursor-pointer" 
-                        id="msg-count-{{ $item->id }}"
-                        onclick="window.location.href='/flight-comms?date=' + getCurrentDate() + '&flight_id={{ $item->id }}'"
-                        style="height:20px;position:absolute;right: 20px;">
-                        @if ($item->unseen_chats_count > 0)
-                            <div class="badge badge-success "
-                                style="font-size: 0.75rem;padding: 3px 6px;border-radius: 12px;">
-                                {{ $item->unseen_chats_count }}</div>
-                        @endif
+                    <div class="one fs-xxl-8 fs-9 text-dark ms-2 inline-flex cursor-pointer msg-count-{{ $item->id }}" onclick="window.location.href='/flight-comms?date=' + getCurrentDate() + '&flight_id={{ $item->id }}'" style="height:20px;position:absolute;right: 20px;">
+                        
                     </div>
                 </div>
 

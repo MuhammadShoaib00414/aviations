@@ -14,6 +14,7 @@ use Illuminate\Support\Arr; // Import Arr helper
 
 use App\Models\EquipmentAssignment;
 use App\Models\HRM\Employee as HRMEmployee;
+use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -48,7 +49,25 @@ class EquipmentsController extends Controller
                 'created_date' => now(),
             ]);
 
-            Flasher::addSuccess('Equipment Type Created successfully!');
+            // Save User Activity Here
+            $CreatedValue = [
+                ['key' => 'Name', 'value' => ucwords($request->name)],
+            ];
+
+            $module = Module::where('name', 'Equipment Type')->first();
+
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' => ucwords($request->name)
+                ]
+            );
+
+            Flasher::addSuccess('Equipment Type Created');
 
             return response()->json([
                 'success' => true,
@@ -68,7 +87,7 @@ class EquipmentsController extends Controller
 
     public function EquipmentTypeShow()
     {
-        $equipmentTypes = EquipmentType::get();
+        $equipmentTypes = EquipmentType::latest()->get();
 
 
 
@@ -116,13 +135,65 @@ class EquipmentsController extends Controller
             return response()->json(['message' => 'Asset type not found'], 404);
         }
 
+        // Save User Activity Here
+
+        $oldValues = [
+            'Name' => ucwords($equipmentType->name),
+        ];
+
+        $newValues = [
+            'Name' => ucwords($data['name']),
+        ];
+
+        $changedValues = [];
+
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Equipment Type')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => ucwords($data['name'])
+                ]
+            );
+        }
+
         $equipmentType->update([
             'name' => $data['name'],
             'updated_by' => Auth::user()->id, // Add your logic for updated_by
             'updated_date' => now(),
         ]);
 
-        Flasher::addSuccess('Equipment Type successfully updated!');
+        Flasher::addSuccess('Equipment Type updated');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -152,9 +223,20 @@ class EquipmentsController extends Controller
         if (!$equipmentTypes) {
             return response()->json(['message' => 'Asset type not found'], 404);
         }
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Equipment Type')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' => ucwords($equipmentTypes->name)
+            ]
+        );
 
         $equipmentTypes->delete();
-        Flasher::addSuccess('Equipment type deleted successfully!');
+        Flasher::addSuccess('Equipment type deleted');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -215,6 +297,8 @@ class EquipmentsController extends Controller
 
         // Generate the new equipment_id with a hyphen separator
         $nextEquipmentId = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+        $nextEquipmentId = strtoupper($nextEquipmentId);
+
 
         return response()->json(['nextEquipmentId' => $nextEquipmentId]);
     }
@@ -225,6 +309,7 @@ class EquipmentsController extends Controller
             $validatedData = $request->validate([
                 'equipment_type' => 'required|string',
                 'Equipment_name' => 'required|string',
+                'manual_equipment_id' => 'required',
                 'Company_name' => 'required|string',
                 'Model' => 'nullable|string',
                 'Serial_number' => 'nullable|string',
@@ -269,6 +354,7 @@ class EquipmentsController extends Controller
 
             // Generate the new equipment_id with a hyphen separator
             $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+            $equipment_id = strtoupper($equipment_id); // Ensure the equipment_id is in uppercase
 
 
             // if (!$request->input('allocate_now2')) {
@@ -277,6 +363,7 @@ class EquipmentsController extends Controller
             $equipment = Equipment::create([
                 'equipment_type' => $request->input('equipment_type'), // Correct way to get input
                 'equipment_id' => $equipment_id, // Placeholder for now
+                'manual_equipment_id' => $request->input('manual_equipment_id'),
                 'equipment_name' => $request->input('Equipment_name'),
                 'company_name' => $request->input('Company_name'),
                 'model' => $request->input('Model') ?? null,
@@ -306,18 +393,18 @@ class EquipmentsController extends Controller
             // }
             // if ($request->allocate_now2) {
 
-            //     Flasher::addSuccess('Equipment has been successfully created and ready for assign!');
+            //     Flasher::addSuccess('Equipment has been created and ready for assign');
 
             //     return response()->json([
             //         'success' => true,
             //         'redirect_to_assignment' => true,
             //         'data' => $EQfirstModelData ?? null,
             //         'equipment_id' => $equipment->id ?? null,
-            //         'message' => 'Equipment has been successfully created and ready for assign!',
+            //         'message' => 'Equipment has been created and ready for assign!',
             //     ]);
             // }
 
-            Flasher::addSuccess('Equipment has been successfully Created!');
+            Flasher::addSuccess('Equipment has been Created');
 
             return response()->json([
                 'success' => true,
@@ -361,7 +448,7 @@ class EquipmentsController extends Controller
             'acc_department' => $equipAssigned->acc_department,
             'acc_staff' => $equipAssigned->acc_staff,
             'assign_staff' => $equipAssigned->assign_staff,
-            'message' => 'Equipment Assignment Data Fetch Successfully'
+            'message' => 'Equipment Assignment Data Fetch'
 
         ]);
     }
@@ -374,12 +461,12 @@ class EquipmentsController extends Controller
             $validated = $request->validate([
                 'asset_location' => 'nullable|string',
                 'accountability' => 'nullable|string',
-                'acc_attachment' => 'nullable|file|mimes:jpg,png,pdf',
+                'acc_attachment' => 'nullable|file',
                 'acc_department' => 'nullable|string',
                 'acc_position' => 'nullable|string',
                 'acc_staff' => 'nullable|string',
                 'assign_staff' => 'nullable|string',
-                'attachment' => 'nullable|file|mimes:jpg,png,pdf',
+                'attachment' => 'nullable|file',
                 'department_id' => 'nullable',
                 'position_id' => 'nullable',
                 'employee_id' => 'nullable|exists:hrm_employees,id',
@@ -408,14 +495,14 @@ class EquipmentsController extends Controller
                 $file = $request->file('acc_attachment');
                 $filename = time() . '_' . $file->getClientOriginalName();
                 $file->move(public_path('attachments'), $filename);
-                $validated['acc_attachment'] = 'attachments/' . $filename;
+                $validated['acc_attachment'] = $filename;
             }
 
             if ($request->hasFile('attachment')) {
                 $file = $request->file('attachment');
                 $filename = time() . '_' . $file->getClientOriginalName();
                 $file->move(public_path('attachments'), $filename);
-                $validated['attachment'] = 'attachments/' . $filename;
+                $validated['attachment'] = $filename;
             }
 
 
@@ -427,6 +514,7 @@ class EquipmentsController extends Controller
                 'equipment_type' => 'required|string',
                 'Equipment_name' => 'required|string',
                 'Company_name' => 'required|string',
+                'manual_equipment_id' => 'required',
                 'Model' => 'nullable|string',
                 'Serial_number' => 'nullable|string',
                 'Registration_number' => 'nullable|string',
@@ -470,11 +558,14 @@ class EquipmentsController extends Controller
 
             // Generate the new equipment_id with a hyphen separator
             $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+            $equipment_id = strtoupper($equipment_id); // Ensure the equipment_id is in uppercase
+
 
 
             $equipment = Equipment::create([
                 'equipment_type' => $ValidatedEquipmentData['equipment_type'], // Correct way to get input
                 'equipment_id' => $equipment_id, // Placeholder for now
+                'manual_equipment_id' => $ValidatedEquipmentData['manual_equipment_id'],
                 'equipment_name' => $ValidatedEquipmentData['Equipment_name'],
                 'company_name' => $ValidatedEquipmentData['Company_name'],
                 'model' => $ValidatedEquipmentData['Model'] ?? null,
@@ -559,7 +650,7 @@ class EquipmentsController extends Controller
             // Update asset status
             Equipment::findOrFail($equipmentId)->update(['equipment_status' => 'In Use']);
 
-            Flasher::addSuccess('Equipment assigned successfully!');
+            Flasher::addSuccess('Equipment assigned');
 
             return response()->json([
                 'flasher' => Flasher::render(),
@@ -594,12 +685,12 @@ class EquipmentsController extends Controller
                 'asset_location' => 'nullable|string',
                 'EditAssignEquipId' => 'nullable',
                 'accountability' => 'nullable|string',
-                'acc_attachment' => 'nullable|file|mimes:jpg,png,pdf',
+                'acc_attachment' => 'nullable|file',
                 'acc_department' => 'nullable|string',
                 'acc_position' => 'nullable|string',
                 'acc_staff' => 'nullable|string',
                 'assign_staff' => 'nullable|string',
-                'attachment' => 'nullable|file|mimes:jpg,png,pdf',
+                'attachment' => 'nullable|file',
                 'department_id' => 'nullable',
                 'position_id' => 'nullable',
                 'employee_id' => 'nullable|exists:hrm_employees,id',
@@ -628,14 +719,14 @@ class EquipmentsController extends Controller
                 $file = $request->file('acc_attachment');
                 $filename = time() . '_' . $file->getClientOriginalName();
                 $file->move(public_path('attachments'), $filename);
-                $validated['acc_attachment'] = 'attachments/' . $filename;
+                $validated['acc_attachment'] = $filename;
             }
 
             if ($request->hasFile('attachment')) {
                 $file = $request->file('attachment');
                 $filename = time() . '_' . $file->getClientOriginalName();
                 $file->move(public_path('attachments'), $filename);
-                $validated['attachment'] = 'attachments/' . $filename;
+                $validated['attachment'] = $filename;
             }
 
 
@@ -648,6 +739,7 @@ class EquipmentsController extends Controller
                 'Equipment_name' => 'required|string',
                 'Company_name' => 'required|string',
                 'Equipment_ID' => 'required',
+                'manual_equipment_id' => 'required',
                 'Model' => 'nullable|string',
                 'Serial_number' => 'nullable|string',
                 'Registration_number' => 'nullable|string',
@@ -691,6 +783,8 @@ class EquipmentsController extends Controller
 
             // Generate the new equipment_id with a hyphen separator
             $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+            $equipment_id = strtoupper($equipment_id); // Ensure the equipment_id is in uppercase
+
 
             $EquipmentID = $validated['EditAssignEquipId'] ? $validated['EditAssignEquipId'] : $ValidatedEquipmentData['Equipment_ID'];
             $equipment = Equipment::find($EquipmentID);
@@ -698,6 +792,7 @@ class EquipmentsController extends Controller
             $equipment->update([
                 'equipment_type' => $ValidatedEquipmentData['equipment_type'], // Correct way to get input
                 'equipment_id' => $equipment_id, // Placeholder for now
+                'manual_equipment_id' => $ValidatedEquipmentData['manual_equipment_id'],
                 'equipment_name' => $ValidatedEquipmentData['Equipment_name'],
                 'company_name' => $ValidatedEquipmentData['Company_name'],
                 'model' => $ValidatedEquipmentData['Model'] ?? null,
@@ -760,18 +855,19 @@ class EquipmentsController extends Controller
 
 
             $equipmentId = $equipment->id;
+            $SpecificEquipmentAssignment = EquipmentAssignment::where('equipment_id', $equipmentId)->first();
 
             EquipmentAssignment::updateOrCreate(
                 ['equipment_id' =>  $equipmentId], // Search criteria
                 [
                     'accountability' => $validated['accountability'] ?? 'no',
-                    'acc_attachment' => $validated['acc_attachment'],
+                    'acc_attachment' => $validated['acc_attachment'] ?? $SpecificEquipmentAssignment?->acc_attachment,
                     'acc_department' => $validated['acc_department'],
                     'acc_position' => $validated['acc_position'],
                     'acc_staff' => $validated['acc_staff'],
                     'assign_staff' => $validated['assign_staff'] ?? 'no',
                     'asset_location' => $validated['asset_location'],
-                    'attachment' => $validated['attachment'],
+                    'attachment' => $validated['attachment'] ?? $SpecificEquipmentAssignment?->attachment,
                     'position_id' => null,
                     'department_id' => null,
                     'employee_id' => json_encode($validated['employee_id']),
@@ -782,7 +878,7 @@ class EquipmentsController extends Controller
             // Update asset status
             Equipment::findOrFail($equipmentId)->update(['equipment_status' => 'In Use']);
 
-            Flasher::addSuccess('Equipment assigned successfully!');
+            Flasher::addSuccess('Equipment assigned');
 
             return response()->json([
                 'flasher' => Flasher::render(),
@@ -811,14 +907,14 @@ class EquipmentsController extends Controller
     public function getAssignments(Request $request)
     {
         $equipments = Equipment::with(['authorisedBy', 'orderBy', 'receiveBy', 'EquipmentsAssign.department', 'EquipmentsAssign.position', 'EquipmentsAssign.employee', 'equipmentType'])
-            ->get()
+            ->latest()->get()
 
             ->map(function ($equipment) {
 
                 $EquipmentsAssign = $equipment->EquipmentsAssign;
                 $hasAssignment = !empty($equipment->EquipmentsAssign);
-                
-                
+
+
                 // Assuming this is a relationship returning one or many assignments
                 //
                 // Check if $EquipmentsAssign exists
@@ -861,6 +957,7 @@ class EquipmentsController extends Controller
                     'id' => $equipment->id,
                     'equipment_id' => $equipment->equipment_id,
                     'equipment_type' => $equipment->equipmentType->name ?? 'N/A',
+                    'manual_equipment_id' => $equipment->manual_equipment_id ?? 'N/A',
                     'company_name' => $equipment->company_name ?? 'N/A',
                     'equipment_name' => $equipment->equipment_name ?? 'N/A',
                     'model' => $equipment->model ?? 'N/A',
@@ -897,7 +994,7 @@ class EquipmentsController extends Controller
                     'mileage_usage' => $equipment->asset_life_span ?? 'N/A',
                     'fuel_consumption' => $equipment->asset_life_span ?? 'N/A',
                     'equipment_status' => $equipment->equipment_status ?? 'N/A',
-                    'hasAssignment' => $hasAssignment, 
+                    'hasAssignment' => $hasAssignment,
 
                 ];
             });
@@ -931,7 +1028,7 @@ class EquipmentsController extends Controller
         // Save the updated assignment
         $equipment->save();
 
-        Flasher::addSuccess('Document updated successfully!');
+        Flasher::addSuccess('Document updated');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -959,7 +1056,7 @@ class EquipmentsController extends Controller
         }
         $equipment->save();
 
-        Flasher::addSuccess('Document uploaded successfully!');
+        Flasher::addSuccess('Document uploaded');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -982,20 +1079,20 @@ class EquipmentsController extends Controller
                 $equipment->attachment = null;
                 $equipment->save();
 
-                Flasher::addSuccess('Document deleted successfully!');
+                Flasher::addSuccess('Document deleted');
 
                 return response()->json([
                     'flasher' => Flasher::render(),
                 ]);
             } else {
-                Flasher::addSuccess('File not found on server!');
+                Flasher::addSuccess('File not found on server');
 
                 return response()->json([
                     'flasher' => Flasher::render(),
                 ], 404);
             }
         }
-        Flasher::addSuccess('No document found to delete!');
+        Flasher::addSuccess('No document found to delete');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -1021,7 +1118,7 @@ class EquipmentsController extends Controller
         }
         $equipment->save();
 
-        Flasher::addSuccess('Document uploaded successfully!');
+        Flasher::addSuccess('Document uploaded');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -1043,20 +1140,20 @@ class EquipmentsController extends Controller
                 $equipment->acc_attachment = null;
                 $equipment->save();
 
-                Flasher::addSuccess('Document deleted successfully!');
+                Flasher::addSuccess('Document deleted');
 
                 return response()->json([
                     'flasher' => Flasher::render(),
                 ]);
             } else {
-                Flasher::addSuccess('File not found on server!');
+                Flasher::addSuccess('File not found on server');
 
                 return response()->json([
                     'flasher' => Flasher::render(),
                 ], 404);
             }
         }
-        Flasher::addSuccess('No document found to delete!');
+        Flasher::addSuccess('No document found to delete');
 
         return response()->json([
             'flasher' => Flasher::render(),
@@ -1085,6 +1182,7 @@ class EquipmentsController extends Controller
         $validator = Validator::make($request->all(), [
             'Equipment_ID'       => 'nullable|integer|exists:equipments,id',
             'equipment_type'     => 'required|string|max:255',
+            'manual_equipment_id' => 'required',
             'equipment'          => 'required|string|max:255',
             'Equipment_name'     => 'required|string|max:255',
             'Company_name'       => 'required|string|max:255',
@@ -1123,6 +1221,7 @@ class EquipmentsController extends Controller
         $equipments->update([
             'equipment_type' => $request->input('equipment_type'),
             'equipment_id' => $request->input('equipment'),
+            'manual_equipment_id' => $request->input('manual_equipment_id'),
             'equipment_name' => $request->input('Equipment_name'),
             'company_name' => $request->input('Company_name'),
             'model' => $request->input('Model'),
@@ -1163,11 +1262,11 @@ class EquipmentsController extends Controller
         //         'position_id' => $equipmentassign->position_id ?? null,
         //         'employee_id' => $equipmentassign->employee_id ?? null,
         //         'assignment_date' => $equipmentassign->assignment_date ?? null,
-        //         'message' => 'Equipment has been successfully created and ready for assign!',
+        //         'message' => 'Equipment has been created and ready for assign!',
         //     ]);
         // }
 
-        Flasher::addSuccess('Equipment updated successfully!');
+        Flasher::addSuccess('Equipment updated');
 
         return response()->json([
             'success' => true,
@@ -1188,21 +1287,25 @@ class EquipmentsController extends Controller
             $equipemtsassign->delete();
         }
 
-        Flasher::addSuccess('Equipment deleted successfully!');
+        Flasher::addSuccess('Equipment deleted');
 
         return response()->json([
             'flasher' => Flasher::render(),
         ]);
     }
 
-    public function getStaffEquipment()
+    public function getStaffEquipment(Request $request)
     {
-        $user_id = Auth::user()->id;
-        $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
-        $equipments = EquipmentAssignment::where('employee_id', $employee_id)
+        $employee_id = $request->staff_id;
+
+        $equipments = EquipmentAssignment::whereJsonContains('employee_id', $employee_id)
             ->with(['equipment', 'employee', 'department', 'position'])
             ->get();
+
+        //        $equipments = EquipmentAssignment::where('employee_id', $employee_id)
+        //            ->with(['equipment', 'employee', 'department', 'position'])
+        //            ->get();
 
         return datatables()->of($equipments)
             ->addIndexColumn()
@@ -1230,42 +1333,59 @@ class EquipmentsController extends Controller
                     ? date('d-M-y', strtotime($row->equipment->purchase_date))
                     : '-';
             })
-            ->addColumn('assigned_by', function ($row) {
-                $authorizedBy = Employee::where('id', $row->equipment->authorised_by)->first()->name;
-                return $authorizedBy ?? '-';
-            })
+            // ->addColumn('assigned_by', function ($row) {
+            //     $authorizedBy = Employee::where('id', $row->equipment->authorised_by)->first()->name;
+            //     return $authorizedBy ?? '-';
+            // })
             ->addColumn('attachment', function ($row) {
-                if (!empty($row->equipment->registration_number)) {
-                    $filePath = public_path('attachments/' . $row->equipment->registration_number);
+                if (!empty($row->attachment)) {
+                    $filePath = public_path('attachments/' . $row->attachment);
                     if (file_exists($filePath)) {
-                        $publicUrl = asset('attachments/' . $row->equipment->registration_number);
-                        return '<img src="' . $publicUrl . '" alt="Attachment" class="img-fluid" style="max-width: 100px; height: auto;">';
+                        // $publicUrl = asset('attachments/' . $row->equipment->registration_number);
+                        return '<div class="btn-group btn-group-sm" role="group">
+                                    <button class="blueBtn EquipviewDocumentBtn w-70px viewDocument rounded" data-name="' . $row->equipment->equipment_name . '" data-url="' . $row->attachment . '">View</button>
+                                </div>';
+                        // return '<img src="' . $publicUrl . '" alt="Attachment" class="img-fluid" style="max-width: 100px; height: auto;">';
                     }
                 }
                 return '-';
             })
             ->addColumn('last_location', function ($row) {
+
                 return $row->asset_location ?? '-';
             })
             ->addColumn('operating_hours', function ($row) {
-                return '-';
+
+                $equipmentHour = EquipmentHours::where('equipment_id', $row->id)
+                    ->orderBy('created_at', 'desc')
+                    ->select('equipment_id', 'operating_hours')
+                    ->first();
+                return $equipmentHour ? $equipmentHour->operating_hours : '-';
             })
             ->addColumn('mileage_usage', function ($row) {
-                return '-';
+                $equipmentHour = EquipmentHours::where('equipment_id', $row->id)
+                    ->orderBy('created_at', 'desc')
+                    ->select('equipment_id', 'mileage')
+                    ->first();
+                return $equipmentHour ? $equipmentHour->mileage : '-';
             })
             ->addColumn('fuel_consumption', function ($row) {
-                return '-';
+                $equipmentHour = EquipmentHours::where('equipment_id', $row->id)
+                    ->orderBy('created_at', 'desc')
+                    ->select('equipment_id', 'fuel_consumption')
+                    ->first();
+                return $equipmentHour ? $equipmentHour->fuel_consumption : '-';
             })
             ->addColumn('action', function ($row) {
                 return '<div class="btn-group btn-group-sm" role="group">
                     <button class="editBtn eq-model rounded-start w-80px"
                         data-bs-target="#markHour"  data-id="' . $row->id . '" data-bs-toggle="modal">Mark Hours</button>
-                    <a href="' . url('EquipmentHistory/' . $row->id) . '" target="_blank">
+                    <a href="' . url('equipment-history/' . $row->id) . '" target="_blank">
                         <button class="blueBtn rounded-end">History</button>
                     </a>
                 </div>';
             })
-            ->rawColumns(['action'])
+            ->rawColumns(['action', 'attachment'])
             ->make(true);
     }
 
@@ -1305,13 +1425,28 @@ class EquipmentsController extends Controller
             ->addColumn('purchase_date', function ($row) {
                 return $row->equipment->purchase_date ? date('d-M-y', strtotime($row->equipment->purchase_date)) : '-';
             })
-            ->addColumn('assigned_by', function ($row) {
-                return optional(Employee::find($row->equipment->authorised_by))->name ?? '-';
+            // ->addColumn('assigned_by', function ($row) {
+            //     return optional(Employee::find($row->equipment->authorised_by))->name ?? '-';
+            // })
+
+            ->addColumn('authorize_staff', function ($row) {
+                $employe_id = json_decode($row->employee_id, true);
+                $employeeNames = Employee::whereIn('id', $employe_id)->pluck('name')->toArray();
+
+                return $employeeNames;
             })
+
+
             ->addColumn('attachment', function ($row) {
-                $fileName = $row->equipment->registration_number;
-                if ($fileName && Storage::exists("attachments/{$fileName}")) {
-                    return '<img src="' . asset("storage/attachments/{$fileName}") . '" alt="Attachment" class="img-fluid" style="max-width: 100px; height: auto;">';
+                if (!empty($row->attachment)) {
+                    $filePath = public_path('attachments/' . $row->attachment);
+                    if (file_exists($filePath)) {
+                        // $publicUrl = asset('attachments/' . $row->equipment->registration_number);
+                        return '<div class="btn-group btn-group-sm" role="group">
+                                    <button class="blueBtn AccountEquipviewDocumentBtn w-70px viewDocument rounded" data-name="' . $row->equipment->equipment_name . '" data-url="' . $row->attachment . '">View</button>
+                                </div>';
+                        // return '<img src="' . $publicUrl . '" alt="Attachment" class="img-fluid" style="max-width: 100px; height: auto;">';
+                    }
                 }
                 return '-';
             })
@@ -1356,7 +1491,7 @@ class EquipmentsController extends Controller
         $equipment->status = $request->status;
         $equipment->save();
 
-        Flasher::addSuccess('Equipment maintenance details updated successfully!');
+        Flasher::addSuccess('Equipment maintenance details updated');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -1364,12 +1499,9 @@ class EquipmentsController extends Controller
         return response()->json($response);
     }
 
-
-
-
-
     public function storeEquipmentMarkHours(Request $request)
     {
+        // dd($request->all());
         $user_id = Auth::user()->id;
         $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
@@ -1383,11 +1515,66 @@ class EquipmentsController extends Controller
             'updated_by' => $employee_id,
         ]);
 
-        Flasher::addSuccess('Equipment hours successfully marked!');
+        Flasher::addSuccess('Equipment hours marked');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
         ];
+        return response()->json($response);
+    }
+
+    public function getEquipmentHistory($id)
+    {
+        $equipmentHistory = EquipmentHours::where('equipment_id', $id)
+            ->get();
+
+        $equ = EquipmentAssignment::where('id', $id)->select('id', 'equipment_id')->first();
+
+        $equipment = Equipment::where('id', $equ->equipment_id)->first();
+        $equipment_id = $equipment->equipment_id ?? '-';
+
+        return view('pages.apps.hr-module.staff-list.equipmentHistory', compact('equipmentHistory', 'equipment_id'));
+    }
+
+    public function deleteEquipmentHistory($id)
+    {
+        $record = EquipmentHours::find($id);
+
+        if (!$record) {
+            Flasher::addSuccess('Record not found.');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ];
+            return response()->json($response);
+        }
+
+        $record->delete();
+
+        Flasher::addSuccess('Record deleted successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+
+        return response()->json($response);
+    }
+
+    public function updateEquipmentHistory(Request $request, $id)
+    {
+        $record = EquipmentHours::find($id);
+        $record->location = $request->input('location');
+        $record->operating_hours = $request->input('operating_hours');
+        $record->mileage = $request->input('mileage');
+        $record->fuel_consumption = $request->input('fuel_consumption');
+        $record->save();
+
+        Flasher::addSuccess('Equipment record updated successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+
         return response()->json($response);
     }
 }

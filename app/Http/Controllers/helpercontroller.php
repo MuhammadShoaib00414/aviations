@@ -13,6 +13,6 @@ class helpercontroller extends Controller
     
         updateFlight($flightId, $callFunction);
     
-        return response()->json(['status' => 'Flight updated successfully']);
+        return response()->json(['status' => 'Flight updated']);
     }
 }

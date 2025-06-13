@@ -14,101 +14,115 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-direction: column;
             font-weight: bold;
             color: #fff;
-            margin-top: -50px
+            margin-top: -35px;
         }
 
-        .news-ticker-item {
-            position: absolute;
-            opacity: 0;
-            transform: translateY(-100%);
-            text-align: center;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 0;
-            flex-direction: column;
-            overflow: hidden;
-            border-radius: 5px;
-        }
-
-        .news-ticker-item span {
-            display: inline-block;
-            padding: 16px;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .news-ticker-item .date {
-            background-color: #002d99;
-            border-top-left-radius: 5px;
-            border-bottom-left-radius: 5px;
-        }
-
-        .news-ticker-item .title {
-            background-color: #0044cc;
-            position: relative;
-            overflow: hidden;
-            top: 13px
-        }
-
-        .news-ticker-item .title::before,
-        .news-ticker-item .title::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            width: 8px;
-            height: 100%;
-            background-color: #0044cc;
+        /* === FIXED BACKGROUND BLOCKS === */
+        .title,
+        .announcement {
             transform: skewX(-20deg);
+            padding: 5px 15px;
+            box-sizing: border-box;
         }
 
-        .news-ticker-item .title::before {
-            left: -8px;
+        /* Yellow title bar */
+        .title {
+            background: linear-gradient(0deg, rgba(247, 227, 0, 1) 0%, rgba(253, 180, 45, 1) 100%);
+            color: #000;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
         }
 
-        .news-ticker-item .title::after {
-            right: -8px;
+        /* Red announcement bar */
+        .announcement {
+            background-color: #e63600;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
         }
 
-        .news-ticker-item .announcement {
-            background-color: #0073e6;
-            font-size: 15px;
-            border-top-right-radius: 5px;
-            border-bottom-right-radius: 5px;
+        /* Unskew inner text */
+        .unskew {
+            transform: skewX(20deg);
+            display: inline-block;
+            width: 100%;
         }
 
-        /* Animations - keep as is */
-        .news-ticker-item.animate-in {
-            animation: slideInFromTop 1s forwards;
+        /* === TEXT ROTATION ONLY === */
+        .cube-wrapper {
+            position: relative;
+            height: 30px;
+            /* Adjust as per text size */
+            overflow: hidden;
+            perspective: 1000px;
+            width: 100%;
         }
 
-        .news-ticker-item.animate-out {
-            animation: slideOutToBottom 1s forwards;
+        /* Spinner only for text */
+        .cubespinner {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transform-origin: center center;
+            animation: rotateTextCube 12s infinite ease-in-out;
         }
 
-        @keyframes slideInFromTop {
+        /* Each text face */
+        .cubespinner .face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 10px;
+            box-sizing: border-box;
+            backface-visibility: hidden;
+            box-shadow: rgb(255 255 255 / 41%) 0px 4px 12px;
+        }
+
+        /* 4-sided rotation — add more if needed */
+        .cubespinner .face:nth-child(1) {
+            transform: rotateX(0deg) translateZ(15px);
+        }
+
+        .cubespinner .face:nth-child(2) {
+            transform: rotateX(90deg) translateZ(15px);
+        }
+
+        .cubespinner .face:nth-child(3) {
+            transform: rotateX(180deg) translateZ(15px);
+        }
+
+        .cubespinner .face:nth-child(4) {
+            transform: rotateX(270deg) translateZ(15px);
+        }
+
+        /* Animation */
+        @keyframes rotateTextCube {
             0% {
-                opacity: 0;
-                transform: translateY(-100%);
+                transform: rotateX(0deg);
+            }
+
+            25% {
+                transform: rotateX(-90deg);
+            }
+
+            50% {
+                transform: rotateX(-180deg);
+            }
+
+            75% {
+                transform: rotateX(-270deg);
             }
 
             100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideOutToBottom {
-            0% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-            100% {
-                opacity: 0;
-                transform: translateY(100%);
+                transform: rotateX(-360deg);
             }
         }
     </style>
@@ -121,21 +135,73 @@
     <div id="location-error-message" class="alert alert-danger mt-3" style="display: none;"></div>
     <!--begin::Row-->
     @if ($CriticalAnnouncements->isNotEmpty())
-        <div class="news-ticker-container mb-2 cursor-pointer" id="newsTicker">
-            @foreach ($CriticalAnnouncements as $announcement)
-                <div class="news-ticker-item w-100">
+        <div class="row align-items-center">
+            <div class="col-1">
+                <img alt="Logo" src="{{ image('logo/AvBIS_logo.jpg') }}" class="h-30px mt-n5" />
+            </div>
+            <div class="col-11">
+                @php
+                    $announcements = collect($CriticalAnnouncements)->take(10); // up to 10 max
+                    $minFaces = 4;
 
-                    <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}" class="w-100 text-light" target="_blank">
-                        <span class="title rounded py-1 ">{{ $announcement->title }}</span>
+                    // Repeat the entire sequence until we get at least `minFaces`
+                    $repeatedAnnouncements = collect();
 
-                        <div class="w-100 d-flex">
-                            <span
-                                class="date w-175px">{{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}</span>
-                            <span class="announcement w-100 text-start">{{ $announcement->announcement }}</span>
+                    while ($repeatedAnnouncements->count() < $minFaces) {
+                        $repeatedAnnouncements = $repeatedAnnouncements->merge($announcements);
+                    }
+
+                    $repeatedAnnouncements = $repeatedAnnouncements->take($minFaces); // ensure exactly 4
+                @endphp
+
+                <div class="news-ticker-container mb-2 cursor-pointer ps-3" id="newsTicker">
+                    <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($repeatedAnnouncements[0]->id)) }}"
+                        class="w-100 text-light text-decoration-none" target="_blank">
+
+                        <!-- Yellow title box (static container, rotating text only) -->
+                        <div class="title py-1 text-dark ms-5"
+                            style="background: linear-gradient(0deg, rgba(247, 227, 0, 1), rgba(253, 180, 45, 1));
+            transform: skewX(-20deg);
+            min-width: 200px;
+            max-width: fit-content;
+            display: inline-flex;">
+
+                            <div class="cube-wrapper">
+                                <div class="cubespinner title-spinner">
+                                    @foreach ($repeatedAnnouncements as $announcement)
+                                        <div class="face">
+                                            <span class="unskew p-0 fs-7">
+                                                {{ $announcement->title }}
+                                            </span>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Red announcement box (static container, rotating text only) -->
+                        <div class="announcement text-start"
+                            style="background-color: #e63600; transform: skewX(-20deg);width:99%">
+                            <div class="cube-wrapper">
+                                <div class="cubespinner announcement-spinner">
+                                    @foreach ($repeatedAnnouncements as $announcement)
+                                        <div class="face">
+                                            <span class="unskew p-0 fs-5">
+                                                {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}
+                                                - {{ $announcement->announcement }}
+                                            </span>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
                         </div>
                     </a>
                 </div>
-            @endforeach
+
+
+
+
+            </div>
         </div>
     @endif
 
@@ -335,16 +401,16 @@
                     <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>
                     <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
                         <li class="nav-item-inner" role="presentation">
-                            <a role="tab" aria-selected="false" href="#" data-bs-toggle="tab" class="active"
-                                tabindex="-1"> <button type="button"
-                                    class="btn m-btn--pill m-btn--air btn-flex w-75px ps-2 fw-bold btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Departure
+                            <a role="tab" aria-selected="false" href="#" data-bs-toggle="tab"
+                                class="active" tabindex="-1"> <button type="button"
+                                    class="rounded p-1 h-30px border-0 btn-flex w-85px ps-2 fw-bold btn-sm ms-2 fs-7 bg-gray-300 filterBtn text-dark justify-content-center">Departures
                                 </button>
                             </a>
                         </li>
                         <li class="nav-item-inner ms-xxl-2 me-2 ms-lg-0 w-75px" role="presentation">
                             <a role="tab" aria-selected="true" href="#" data-bs-toggle="tab"
                                 class="" tabindex="-1"><button type="button"
-                                    class="btn m-btn--pill m-btn--air btn-flex fw-bold w-75px text-center justify-content-center btn-sm m-btn m-btn--custom ms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrival
+                                    class="rounded p-1 border-0 h-30px btn-flex fw-bold w-85px text-center justify-content-center btn-smms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrivals
                                 </button>
                             </a>
                         </li>
@@ -1667,41 +1733,52 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const ticker = document.getElementById('newsTicker');
-            const items = ticker.querySelectorAll('.news-ticker-item');
+            const items = Array.from(ticker.querySelectorAll('.news-ticker-item'));
             let current = 0;
             let inStartTime = null;
-            let remainingInTime = 6000; // milliseconds
-            let displayTimeout = null;
+            let remainingInTime = 6000;
             let outTimeout = null;
             let isPaused = false;
 
+            function getAnimationsFor(index) {
+                return items[index].querySelectorAll('.animation');
+            }
+
             function clearAnimations() {
-                items.forEach(item => {
-                    item.classList.remove('animate-in', 'animate-out');
-                    item.style.zIndex = '0';
+                items.forEach((item) => {
+                    item.style.display = 'none'; // Hide all items
+                    item.querySelectorAll('.animation').forEach(el => {
+                        el.classList.remove('animate-in', 'animate-out');
+                        el.style.zIndex = '0';
+                    });
                 });
             }
 
             function scheduleOutAnimation(index) {
                 outTimeout = setTimeout(() => {
-                    const item = items[index];
-                    item.classList.remove('animate-in');
-                    item.classList.add('animate-out');
+                    const elements = getAnimationsFor(index);
+                    elements.forEach(el => {
+                        el.classList.remove('animate-in');
+                        el.classList.add('animate-out');
+                    });
 
                     setTimeout(() => {
                         current = (index + 1) % items.length;
-                        if (!isPaused) {
-                            showItem(current);
-                        }
-                    }, 1000); // Out animation duration
+                        if (!isPaused) showItem(current);
+                    }, 1000);
                 }, remainingInTime);
             }
 
             function showItem(index) {
                 clearAnimations();
                 const item = items[index];
-                item.classList.add('animate-in');
-                item.style.zIndex = '2';
+                item.style.display = 'block'; // Only show the current item
+
+                const elements = getAnimationsFor(index);
+                elements.forEach(el => {
+                    el.classList.add('animate-in');
+                    el.style.zIndex = '2';
+                });
 
                 inStartTime = Date.now();
                 remainingInTime = 6000;
@@ -1711,7 +1788,6 @@
 
             function pauseTicker() {
                 isPaused = true;
-                clearTimeout(displayTimeout);
                 clearTimeout(outTimeout);
 
                 const elapsed = Date.now() - inStartTime;
@@ -1729,8 +1805,9 @@
             ticker.addEventListener('mouseenter', pauseTicker);
             ticker.addEventListener('mouseleave', resumeTicker);
 
-            showItem(current); // Start ticker
+            showItem(current);
         });
+
 
         // cb(start, end);
         // Initialize the date range picker

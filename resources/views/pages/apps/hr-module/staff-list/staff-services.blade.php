@@ -17,19 +17,20 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(95, 95, 95, 0.8);
+        background: rgba(95, 95, 95, 0.6);
         z-index: 9999;
         display: flex;
         justify-content: center;
         align-items: center;
     }
+
     .plane-animation {
-        width: 100px;
-        height: 100px;
-        background-image: url('/uploads/service-loader/plane-icon.png');
+        width: 200px;
+        height: 200px;
+      background-image: url('/storage/uploads/sample/loader-blue.png');
         background-size: contain;
         background-repeat: no-repeat;
-        animation: fly-plane 1s linear infinite;
+        animation: fly-plane 2s linear infinite;
         /* Faster speed (1s instead of 2s) */
     }
 
@@ -70,15 +71,23 @@
         appearance: none;
         print-color-adjust: exact;
     }
+
+    #kt_table_handling_airline_service tr {
+        background-color: white !important;
+        height: 35px;
+    }
+
+    #kt_table_handling_airline_service p {
+        margin-bottom: 0rem !important
+    }
+
+    #kt_table_handling_airline_service .checkbox-container:has(> input:disabled:checked)::after {
+        line-height:15px !important
+    }
 </style>
 @php
     $services = \App\Models\Admin\Service::select('id', 'abbr')->get();
 @endphp
-<style>
-    #kt_table_handling_airline_service tr {
-        background-color: white !important
-    }
-</style>
 <div id="flash-message-container">
     {!! Flasher::render() !!}
 </div>
@@ -88,11 +97,11 @@
 <div class="card p-5">
     <div class="d-flex justify-content-end">
         @can('Staff Profile Service Create')
-            <div class="form-check form-switch d-flex align-items-center w-225px">
+            <div class="form-check form-switch d-flex align-items-center w-275px">
                 <label class="form-check-label w-150px fw-mediu mb-0" for="ahaSwitch">
                     Edit Airline Services
                 </label>
-                <input class="form-check-input ms-1 w-40px" type="checkbox" id="toggleEditBtn">
+                <input class="form-check-input ms-1 w-75px h-25px" type="checkbox" id="toggleEditBtn">
             </div>
         @endcan
 
@@ -101,12 +110,12 @@
         <div class="col mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 @can('Airline Operator Export')
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm w-75px h-25px pt-1" data-kt-menu-trigger="click" style="background-color: #00bec1 !important;"
                         data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-up fs-2">
+                        {{-- <i class="ki-duotone ki-exit-up fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
-                        </i>
+                        </i> --}}
                         Export
                     </button>
                 @endCan

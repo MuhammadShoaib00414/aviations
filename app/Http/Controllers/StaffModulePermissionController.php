@@ -39,9 +39,10 @@ class StaffModulePermissionController extends Controller
             ->groupBy('airline_id')
             ->map(function ($group) {
                 return [
-                    'airline_name' => $group->first()->airline->name, // Replace 'name' with the actual column for airline name
-                    'airports' => array_unique($group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray()), // Replace 'name' with the actual column for airport name
-                    //  'airports' => $group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray(), // Replace 'name' with the actual column for airport name
+                    'airline_name' => $group->first()->airline->name . ' | ' . $group->first()->airline->iata_code . ' | ' . $group->first()->airline->icao_code,
+                    'airports' => array_unique(
+                        $group->map(fn($item) => $item->airport->iata_code)->toArray()
+                    ),
                 ];
             });
 
@@ -113,7 +114,7 @@ class StaffModulePermissionController extends Controller
             ->select('id', 'iata', 'icao', 'name') // Adjust fields as needed
             ->get();
 
-        Flasher::addSuccess('Airlines saved successfully!');
+        Flasher::addSuccess('Airlines saved');
 
         // Return success response with updated data
         return response()->json(['success' => true, 'data' => $updatedAirlines]);
@@ -132,7 +133,7 @@ class StaffModulePermissionController extends Controller
         }
 
         $staffAirport->delete();
-        return response()->json(['success' => 'Record deleted successfully']);
+        return response()->json(['success' => 'Record deleted']);
     }
 
     // public function saveAirlinesAndAirports(Request $request)
@@ -173,10 +174,10 @@ class StaffModulePermissionController extends Controller
 
     //     // If airline or airport_ids are empty, return a flasher error
     //     if (empty($airlineId) || empty($airportIds)) {
-    //         Flasher::addError('Airline or Airports cannot be empty!');
+    //         Flasher::addError('Airline or Airports cannot be empty');
     //         return response()->json([
     //             'success' => false,
-    //             'message' => 'Airline or Airports cannot be empty!',
+    //             'message' => 'Airline or Airports cannot be empty',
     //         ]);
     //     }
 
@@ -200,7 +201,7 @@ class StaffModulePermissionController extends Controller
 
     //     // Insert the new records into the table
     //     DB::table('staff_airport')->insert($data);
-    //     Flasher::addSuccess('Staff Airlines saved successfully!');
+    //     Flasher::addSuccess('Staff Airlines saved');
     //     $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
     //         ->get()
     //         ->groupBy('airline_id')
@@ -215,7 +216,7 @@ class StaffModulePermissionController extends Controller
     //     return response()->json([
     //         'airports' => $employeeAirlineAirport,
     //         'success' => true,
-    //         'message' => 'Airports assigned successfully!',
+    //         'message' => 'Airports assigned',
     //     ]);
     // }
 
@@ -271,13 +272,13 @@ class StaffModulePermissionController extends Controller
     //         })
     //         ->values(); // Ensure it is returned as an array
 
-    //     Flasher::addSuccess('Staff Airlines saved successfully!');
+    //     Flasher::addSuccess('Staff Airlines saved');
 
     //     // Return success response
     //     return response()->json([
     //         'airports' => $employeeAirlineAirport,
     //         'success' => true,
-    //         'message' => 'Airlines and Airports assigned successfully!',
+    //         'message' => 'Airlines and Airports assigned',
     //     ]);
     // }
 
@@ -333,21 +334,24 @@ class StaffModulePermissionController extends Controller
             ->map(function ($group) {
                 $first = $group->first();
                 return [
-                    'airline_name' => $first && $first->airline ? $first->airline->name : 'Unknown Airline',
+                    'airline_name' => $first && $first->airline
+                        ? $first->airline->name . ' | ' . $first->airline->iata_code . ' | ' . $first->airline->icao_code 
+                        : 'Unknown Airline',
                     'airports' => $group->map(function ($item) {
-                        return $item->airport ? ($item->airport->icao_code . ' | ' . $item->airport->iata_code) : 'Unknown Airport';
+                        return $item->airport ? $item->airport->iata_code : 'Unknown Airport';
                     })->toArray(),
                 ];
             })
+
             ->values(); // Ensure it is returned as an array
 
-        Flasher::addSuccess('Staff Airlines saved successfully!');
+        Flasher::addSuccess('Staff Airlines saved');
 
         // Return success response
         return response()->json([
             'airports' => $employeeAirlineAirport,
             'success' => true,
-            'message' => 'Airlines and Airports assigned successfully!',
+            'message' => 'Airlines and Airports assigned',
         ]);
     }
 

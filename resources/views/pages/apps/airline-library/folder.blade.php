@@ -207,7 +207,8 @@
                                             <div class="accordion-item nested">
                                                 <div
                                                     class="accordion-header-container d-flex justify-content-between align-items-center">
-                                                    <button class="step3 accordion-header rounded-start mb-4 d-flex h-35px"
+                                                    <button
+                                                        class="step3 accordion-header rounded-start mb-4 d-flex h-35px"
                                                         onclick="toggleAccordion('subchild-{{ $subchild->id }}')">
                                                         <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3 h-35px"
                                                             style="color: rgb(255, 255, 255) !important;"></i>{{ $subchild->name }}
@@ -235,6 +236,73 @@
                 </div>
             @endif
         @endforeach
+    </div>
+    <div class="modal fade" id="Create-Folder" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Create Folder
+                    </h5>
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <input type="hidden" id="create_airline_id" value="{{ $airline->id }}">
+                        <div class="col-sm-12 d-flex">
+                            <label class="w-175px">Parent Folder</label>
+                            <div class="input-group">
+                                <select required name="parent_id" id="create_parent_id" class="input rounded"
+                                    data-control="select2">
+                                    <option value="">Select a parent Folder</option>
+                                    @foreach ($folders as $folder)
+                                        @if ($folder->parent_id === null)
+                                            <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                            @foreach ($folder->subfolders as $subfolder)
+                                                <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}
+                                                </option>
+
+                                                @foreach ($subfolder->subfolders as $subsubfolder)
+                                                    <option value="{{ $subsubfolder->id }}">
+                                                        ---{{ $subsubfolder->name }}</option>
+                                                @endforeach
+                                            @endforeach
+                                        @endif
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 d-flex mt-6">
+                            <label class=" w-175px">Folder</label>
+                            <div class="input-group">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded" value="" id="create_folder_name">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-6">
+                            <label class=" w-175px">Description</label>
+                            <div class="input-group">
+                                <textarea required="" type="text" name="text" autocomplete="off" class="input rounded" value=""
+                                    id="create_description"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer pt-1">
+                    <button onclick="folder_save2()"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                        <i class="fa-save fa-solid"></i></button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
@@ -299,6 +367,15 @@
         $('#Create-Folder2').on('show.bs.modal', function(event) {
             clearFolderFields();
         });
+
+        $(document).ready(function() {
+            $('#Create-Folder').on('hidden.bs.modal', function(event) {
+                document.getElementById('create_folder_name').value = '';
+                $('#create_parent_id').val('').trigger('change');
+                document.getElementById('create_description').value = '';
+            });
+        })
+
 
         function editFolder(id) {
 
@@ -386,6 +463,7 @@
                         // Update the UI with the flash message
                         $('#flash-message-container').html(response.flasher);
                         $('#Create-Folder2').modal('hide');
+
                         location.reload();
                     } else {
                         $('#flash-message-container').html(response.flasher);
@@ -395,6 +473,42 @@
                 error: function() {
 
                 }
+            });
+        }
+
+        function folder_save2() {
+            var name = document.getElementById('create_folder_name').value;
+            var parent_id = document.getElementById('create_parent_id').value;
+            var description = document.getElementById('create_description').value;
+            var airline_id = document.getElementById('create_airline_id').value;
+
+            $.ajax({
+                type: 'POST',
+                url: "{{ route('admin.airline.airline_folder_save') }}",
+                data: {
+                    airline_id: airline_id,
+                    name: name,
+                    parent_id: parent_id,
+                    description: description,
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+
+                    if (response.success) {
+                        $('#Create-Folder').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                        location.reload();
+                    } else {
+                        $('#Create-Folder').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                    }
+
+                },
+                error: function() {
+
+                },
             });
         }
     </script>

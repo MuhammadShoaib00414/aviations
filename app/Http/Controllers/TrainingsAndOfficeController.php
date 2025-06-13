@@ -97,7 +97,7 @@ class TrainingsAndOfficeController extends Controller
             ->where('airport_id', $airportId)
             ->exists();
 
-        Flasher::addWarning("Sla Is not Assigned");
+        Flasher::addWarning("Staff not approved for SLA");
 
         return response()->json([
             'status' => true,

@@ -337,15 +337,7 @@ height: 30px !important;
             <div class="modal-body py-2">
                 <div class="row">
                     <div class="col-lg-3 col-sm-6 mt-4  ">
-                        <label class="fhrLabelmb-0 w-60px ms-2">Airport</label>
-                        {{-- <select class="input  rounded h-25px multiselect" id="airportexport"
-                            name="airport_iata_code[]" multiple>
-                            @foreach ($airport1 as $codes)
-                                <option value="{{ $codes->iata_code }}">
-                                    {{ $codes->icao_code }} | {{ $codes->iata_code }}</option>
-                            @endforeach
-                        </select> --}}
-
+                        <label class="fhrLabel mb-0 w-60px ms-2">Airport</label>
                         <select class="input rounded h-25px" id="airportexport" name="airport_iata_code[]"
                             data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
                             multiple="multiple">
@@ -368,13 +360,13 @@ height: 30px !important;
                             <input type="text" class="datepicker input rounded h-25px ms-2" id="fromDateexport">
                         </div>
                     </div>
-                    <div class="col-lg-3 col-sm-6 mt-4   ">
-                        <label class="fhrLabelmy-0 ms-2">To </label>
+                    <div class="col-lg-3 col-sm-6 mt-4  ps-9 ">
+                        <label class="fhrLabel my-0 ms-2">To </label>
                         <input type="text" class="datepicker input rounded h-25px" id="toDateexport">
                     </div>
                     <div class="col-lg-3 col-sm-6 mt-4  ">
                         <div>
-                            <label class="fhrLabel fs-7 my-0 ms-2">Year</label>
+                            <label class="fhrLabel fs-7 my-0 ms-lg-9">Year</label>
                         </div>
                         <?php
                         $currentYear = date('Y');
@@ -444,7 +436,7 @@ height: 30px !important;
             </div>
             <div class="modal-footer">
                 <button id="exportButton" type="button"
-                    class="submitButton submitButton-yellow h-36px d-flex justify-content-center align-items-center w-auto px-3 me-3">
+                    class="submitButton submitButton-yellow h-36px d-flex justify-content-center align-items-center w-auto px-3 me-1">
                     <span class="me-5">Export</span>
                     <i class="ki-duotone ki-exit-up fs-2 text-light">
                         <span class="path1"></span>

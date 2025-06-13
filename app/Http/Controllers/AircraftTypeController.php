@@ -270,7 +270,7 @@ class AircraftTypeController extends Controller
 
             AircraftType::where('id', $aircraft_type->id)->update(['sub_fleet_id' => $sub_fleet->id]);
 
-            Flasher::addSuccess('Aircraft type successfully created!');
+            Flasher::addSuccess('Aircraft type created');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -408,7 +408,7 @@ class AircraftTypeController extends Controller
 
 //        AircraftType::where('id',$aircraft_type->id)->update(['sub_fleet_id' => $sub_fleet->id]);
 
-        Flasher::addSuccess('Aircraft type successfully updated!');
+        Flasher::addSuccess('Aircraft type updated');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
@@ -423,7 +423,7 @@ class AircraftTypeController extends Controller
             $aircraftType = AircraftType::findOrFail($id);
             $aircraftType->delete();
 
-            Flasher::addSuccess('Aircraft Type successfully deleted!');
+            Flasher::addSuccess('Aircraft Type deleted');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
@@ -432,7 +432,7 @@ class AircraftTypeController extends Controller
 
 
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Aircraft Type not found!');
+            return redirect()->back()->with('error', 'Aircraft Type not found');
         }
     }
 }

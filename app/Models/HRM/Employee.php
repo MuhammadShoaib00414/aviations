@@ -45,6 +45,7 @@ class Employee extends Model
         'salary',
         'created_by',
         'work_type',
+        'shift_id',
         'personal_mobile',
         'designated_approver',
         'mobile_company',
@@ -73,7 +74,11 @@ class Employee extends Model
         'bypass_proxy'
     ];
 
-
+    public function shift()
+    {
+        return $this->belongsTo(Shift::class);
+    }
+    
     public function positionhierarchy()
     {
         return $this->belongsTo(Position::class, 'designation_id');

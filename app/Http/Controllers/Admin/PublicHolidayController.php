@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Flight;
 use App\Models\Department;
+use App\Models\Module;
 use App\Models\SubDepartment;
 use Illuminate\Http\Request;
 use App\Models\PublicHoliday;
 use Carbon\Carbon;
+
 class PublicHolidayController extends Controller
 {
     /**
@@ -18,9 +20,9 @@ class PublicHolidayController extends Controller
     public function index()
     {
         $publicHolidays = PublicHoliday::all();
-        $airports = Airport::where('handling_airport',1)->get();
+        $airports = Airport::where('handling_airport', 1)->get();
 
-        return view('pages.apps.public-holiday.publicholiday', compact('publicHolidays','airports'));
+        return view('pages.apps.public-holiday.publicholiday', compact('publicHolidays', 'airports'));
     }
 
     public function create()
@@ -30,7 +32,7 @@ class PublicHolidayController extends Controller
 
     public function store(Request $request)
     {
-    //    dd($request->all());
+        //    dd($request->all());
 
 
         // Validate the request data
@@ -52,8 +54,30 @@ class PublicHolidayController extends Controller
             $publicHoliday->user_id = \Auth::id();
             $publicHoliday->save();
 
+            // Save User Activity Here
+            $airport = !empty($request->airline_ids) ? Airport::whereIn('id', $request->airline_ids)->pluck('iata_code')->toArray() : [];
+
+            $CreatedValue = [
+                ['key' => 'Name', 'value' => $request->name ? ucwords($request->name) : '-'],
+                ['key' => 'ABBR', 'value' => $request->abbr ? $request->abbr : ''],
+                ['key' => 'Stations', 'value' => !empty($airport) ? implode(', ', $airport) : '-'],
+                ['key' => 'Date', 'value' => $request->date ? Carbon::parse($request->date)->format('Y m d') : '-'],
+                ['key' => 'Note', 'value' => $request->notes ? $request->notes : '-'],
+            ];
+
+            $module = Module::where('name', 'Departments Public Holiday')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' => $request->name ? ucwords($request->name) : '-',
+                ]
+            );
+
             // Redirect back with success message
-            return redirect()->back()->with('success', 'Public Holiday added successfully.');
+            return redirect()->back()->with('success', 'Public Holiday added');
         } catch (\Exception $e) {
             // Log the error message
             \Log::error('Error adding Public Holiday: ' . $e->getMessage());
@@ -85,6 +109,73 @@ class PublicHolidayController extends Controller
             // Find the PublicHoliday record by its ID
             $publicHoliday = PublicHoliday::findOrFail($id);
 
+            // Save User Activity Here
+
+            $oldairport = $publicHoliday->station_id != null ? Airport::whereIn('id', json_decode($publicHoliday->station_id))->pluck('iata_code')->toArray() : [];
+
+            $oldValues = [
+                'Name' =>  $publicHoliday->name ? ucwords($publicHoliday->name) : '',
+                'ABBR' =>  $publicHoliday->abbr ? $publicHoliday->abbr : '',
+                'Stations' =>  !empty($oldairport) ? implode(', ', $oldairport) : '',
+                'Date' =>  $publicHoliday->date ? Carbon::parse($publicHoliday->date)->format('Y m d') : '',
+                'Notes' =>  $publicHoliday->notes ? ucwords($publicHoliday->notes) : '',
+            ];
+
+
+            $newairport = !empty($request->airline_ids) ? Airport::whereIn('id', $request->airline_ids)->pluck('iata_code')->toArray() : [];
+
+            $newValues = [
+                'Name' =>  $request->name ? ucwords($request->name) : '',
+                'ABBR' =>  $request->abbr ? $request->abbr : '',
+                'Stations' =>  !empty($newairport) ? implode(', ', $newairport) : '',
+                'Date' =>  $request->date ? Carbon::parse($request->date)->format('Y m d') : '',
+                'Notes' =>  $request->notes ? ucwords($request->notes) : '',
+            ];
+
+            $changedValues = [];
+
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'Departments Public Holiday')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => $request->name ? ucwords($request->name) : ''
+                    ]
+                );
+            }
+
+
+
             // Update the PublicHoliday fields
             $publicHoliday->name = $request->name;
             $publicHoliday->abbr = $request->abbr;
@@ -94,7 +185,7 @@ class PublicHolidayController extends Controller
             $publicHoliday->save();
 
             // Redirect back with a success message
-            return redirect()->back()->with('success', 'Public Holiday updated successfully.');
+            return redirect()->back()->with('success', 'Public Holiday updated');
         } catch (\Exception $e) {
             // Handle any errors that may occur
             return redirect()->back()->with('error', 'Failed to update Public Holiday.');
@@ -103,12 +194,22 @@ class PublicHolidayController extends Controller
     public function destroy($id)
     {
         $publicHoliday = PublicHoliday::find($id);
-    
+
         if (!$publicHoliday) {
             return redirect()->back()->with('error', 'Public Holiday not found.');
         }
-    
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Departments Public Holiday')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' => ucwords($publicHoliday->name)
+            ]
+        );
         $publicHoliday->delete();
-        return redirect()->back()->with('success', 'Public Holiday deleted successfully.');
+        return redirect()->back()->with('success', 'Public Holiday deleted');
     }
 }

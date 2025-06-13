@@ -98,7 +98,7 @@ class SafetyController extends Controller
         );
 
 
-        Flasher::addSuccess("Safety Created Successfully");
+        Flasher::addSuccess("Safety Created");
 
         return response()->json([
             "status" => true,
@@ -203,7 +203,7 @@ class SafetyController extends Controller
         $safety->published_date = $request->published_date;
         $safety->update();
 
-        Flasher::addSuccess("Safety Updated Successfully");
+        Flasher::addSuccess("Safety Updated");
 
         return response()->json([
             "status" => true,
@@ -238,7 +238,7 @@ class SafetyController extends Controller
 
         $safety->delete();
 
-        Flasher::addSuccess("Safety Deleted Successfully");
+        Flasher::addSuccess("Safety Deleted");
 
         return response()->json([
             "status" => true,

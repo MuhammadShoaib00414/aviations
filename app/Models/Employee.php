@@ -70,7 +70,7 @@ class Employee extends Model
 
     ];
 
-    
+
     public function staffAirports()
     {
         return $this->hasMany(\App\Models\StaffAirport::class, 'employee_id');
@@ -138,7 +138,6 @@ class Employee extends Model
             } else {
                 $total_loan = $loan->amount + $total_loan;
             }
-
         }
 
         //Saturation Deduction
@@ -296,10 +295,15 @@ class Employee extends Model
         return $this->hasOne('App\Models\Designation', 'id', 'designation_id');
     }
 
+    public function position()
+    {
+        return $this->hasOne('App\Models\Position', 'id', 'designation_id');
+    }
+
     public function devicedesignation()
-{
-    return $this->hasOne(Position::class, 'id', 'designation_id');
-}
+    {
+        return $this->hasOne(Position::class, 'id', 'designation_id');
+    }
 
     public function salaryType()
     {
@@ -361,5 +365,4 @@ class Employee extends Model
     {
         return $this->belongsTo(Airport::class);
     }
-    
 }

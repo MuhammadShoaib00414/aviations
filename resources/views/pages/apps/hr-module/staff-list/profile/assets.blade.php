@@ -2,12 +2,12 @@
             <table class="table dataTable no-footer mt-4 tableStandard" id="assetsTable">
                 <thead>
                     <tr>
-                        <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                        <th class="text-center align-middle text-nowrap px-5">No</th>
                         <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
                         <th class="text-center align-middle text-nowrap px-5">Asset Type</th>
                         <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
                         <th class="text-center align-middle text-nowrap px-5">Warranty Expiry Date</th>
-                        <th class="text-center align-middle text-nowrap px-5">Purchase Cost/Value</th>
+                        {{-- <th class="text-center align-middle text-nowrap px-5">Purchase Cost/Value</th> --}}
                         <th class="text-center align-middle text-nowrap px-5">Condition </th>
                         <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
                         <th class="text-center align-middle text-nowrap px-5">Assignment Date</th>
@@ -70,7 +70,7 @@
                         {data: 'asset_type', name: 'asset_type'},
                         {data: 'asset_name', name: 'asset_name'},
                         {data: 'warranty_expiry_date', name: 'warranty_expiry_date'},
-                        {data: 'purchase_cost', name: 'purchase_cost'},
+                        // {data: 'purchase_cost', name: 'purchase_cost'},
                         {data: 'condition', name: 'condition'},
                         {data: 'assigned_by', name: 'assigned_by'},
                         {data: 'assignment_date', name: 'assignment_date'}, // Adjust based on relationship

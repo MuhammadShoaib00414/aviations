@@ -434,6 +434,8 @@
                                 $("#addTerminalModal").modal('hide');
                                 $('#flash-message-container').html(response.flasher);
                                 handlingAirportTable.ajax.reload();
+                                window.location.href = "/admin/airports";
+
                             }
                         },
                         error: function(xhr, status, error) {
