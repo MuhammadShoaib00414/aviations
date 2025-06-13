@@ -5,6 +5,10 @@
     #kt_table_handling_airline_service tr {
         background-color: white !important
     }
+    .checkbox-container:has(> input:disabled:checked)::after {
+    line-height: 15px !important;
+}
+
 </style>
 <div class="row mt-2">
     <div class="col-12 mt-1 ">

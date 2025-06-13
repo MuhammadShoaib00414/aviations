@@ -123,6 +123,9 @@ use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\Occ\PaxReportController;
 
+Route::get('/realtime-chat/{flightId}', function ($flightId) {
+    return view('chat.realtime', compact('flightId'));
+})->middleware('auth');
 
 //     use Webklex\IMAP\Facades\Client;
 //     use App\Models\Admin\IMAPMsgs;
@@ -708,9 +711,14 @@ Route::middleware(['authenticate.both'])->group(function () {
         });
 
         Route::get('/users-admin', [UserManagementController::class, 'userAdminList'])->name('admin-list');
+        Route::post('/users-admin-data', [UserManagementController::class, 'userAdminData'])->name('admin-data');
         Route::post('/update-user-type/{id}', [UserManagementController::class, 'updateUserType'])->name('update.user.type');
         Route::post('/update-user-permission/{id}', [UserManagementController::class, 'updateUserPermission'])->name('update.user.permission');
         Route::post('/handle-user-action/{id}', [UserManagementController::class, 'handleUserAction'])->name('handle.user.action');
+        Route::get('/assign-permissions/{id}/{user_id}', [UserManagementController::class, 'assignPermission'])->name('permissions.assign');
+        Route::post('/assign-permissions-data', [UserManagementController::class, 'assignPermissionData'])->name('permissions.assign.data');
+        Route::post('/update-role-and-permissions/{id}/', [UserManagementController::class, 'updateRoleAndPermission'])->name('update-role-and-permissions');
+
 
         // Route::get('/user/logs', [UserManagementController::class, 'showUserLogs'])->name('test.logs');
 
@@ -816,6 +824,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::put('/update-read-date/{id}', [StaffController::class, 'updateReadDate']);
 
             Route::get('/hr/profileview/{id}', [StaffController::class, 'profiles'])->name('profile.user');
+            Route::post('/hr/profileview/customRangeDuties', [StaffController::class, 'ProfileCustomRangeDuties'])->name('profile.CustomRangeDuties');
 
             Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
             Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);
@@ -850,13 +859,20 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/get-total-roster-hours', [StaffController::class, 'getTotalRosterHours']);
 
             Route::get('user-profile/assets/data', [AssetsController::class, 'getUserProfileAssets'])->name('asset-profile-data');
+            Route::get('accountable-assets-data', [AssetsController::class, 'accountableAsset']);
             Route::get('staff-equipment.data', [EquipmentsController::class, 'getStaffEquipment'])->name('staff-equipment.data');
             Route::post('/save-equipment-mark-hours', [EquipmentsController::class, 'storeEquipmentMarkHours']);
             Route::get('accountable-equipment.data', [EquipmentsController::class, 'getAccountableEquipment']);
+            Route::post('store-equipment-maintenance', [EquipmentsController::class, 'equipmentMarkMaintenance']);
+            Route::get('equipment-history/{id}', [EquipmentsController::class, 'getEquipmentHistory']);
+            Route::delete('delete-equipment-history/{id}', [EquipmentsController::class, 'deleteEquipmentHistory']);
+            Route::post('/equipment-history/update/{id}', [EquipmentsController::class, 'updateEquipmentHistory']);
+
+
 
             //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
-            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
+//            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
             //            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
 
@@ -1477,7 +1493,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
-            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
+//            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
             Route::view('/License-Approval-Log', 'pages.apps.license-approval.log')->name('license-approval-log');
 

@@ -178,6 +178,27 @@ class DepartmentController extends Controller
             'status' => 'active',
             'user_name' => auth()->user()->name,
         ]);
+
+        // Save User Activity Here
+
+        $CreatedValue = [
+            ['key' => 'Name', 'value' => $request->shift_name ? ucwords($request->shift_name) : '-'],
+            ['key' => 'Type', 'value' => $request->shift_type ? $request->shift_type : ''],
+            ['key' => 'Start Time', 'value' => $start_time ?  Carbon::parse($start_time)->format('h:i A') : '-'],
+            ['key' => 'End Time', 'value' => $end_time ? Carbon::parse($end_time)->format('h:i A') : '-'],
+        ];
+
+        $module = Module::where('name', 'Departments Shifts')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' => $request->shift_name ? ucwords($request->shift_name) : '-',
+            ]
+        );
+
         // Add success message to the flasher
         Flasher::addSuccess('Shift created');
 
@@ -207,6 +228,70 @@ class DepartmentController extends Controller
         }
 
         $shift = Shift::findOrFail($id);
+
+        // Save User Activity Here
+
+
+        $oldValues = [
+            'Name' =>  $shift->shift_name ? ucwords($shift->shift_name) : '',
+            'Type' =>  $shift->shift_type ? $shift->shift_type : '',
+            'Start Time' =>  $shift->start_time ? Carbon::parse($shift->start_time)->format('h:i A') : '',
+            'End Time' =>  $shift->end_time ?  Carbon::parse($shift->end_time)->format('h:i A') : '',
+
+        ];
+
+
+
+        $newValues = [
+            'Name' =>  $request->shift_name ? ucwords($request->shift_name) : '',
+            'Type' =>  $request->shift_type ? $request->shift_type : '',
+            'Start Time' =>  $request->start_time ? Carbon::parse($request->start_time)->format('h:i A') : '',
+            'End Time' =>  $request->end_time ? Carbon::parse($request->end_time)->format('h:i A') : '',
+        ];
+
+        $changedValues = [];
+
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Departments Shifts')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $request->shift_name ? ucwords($request->shift_name) : ''
+                ]
+            );
+        }
+
+
         $shift->update([
             'shift_name' => $request->shift_name,
             'shift_type' => $request->shift_type,
@@ -220,6 +305,18 @@ class DepartmentController extends Controller
     public function shift_destroy($id)
     {
         $shift = Shift::findOrFail($id);
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Departments Shifts')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' => ucwords($shift->shift_name)
+            ]
+        );
+
         $shift->delete(); // Soft delete
         return redirect()->back()->with('success', 'Shift Deleted.');
     }

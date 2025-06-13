@@ -186,6 +186,11 @@ class ServiceController extends Controller
     public function getServiceLog()
     {
         $module = Module::where('name', 'Airline Service')->first();
+
+        if (!$module) {
+            return response()->json(['error' => 'Module not found.'], 404);
+        }
+
         $serviceLogs = UserActivity::where('module_id', $module->id)->get();
 
         $data = $serviceLogs->map(function ($log) {
@@ -251,7 +256,7 @@ class ServiceController extends Controller
                 'previous_value' => $updatedValueFormattedData ? $createdValueFormattedData : '-',
                 'new_value' => $updatedValueFormattedData ?  $updatedValueFormattedData : $createdValueFormattedData,
                 'action' => $action,
-                'user' => ucwords($user->name),
+                'user' => $user ? ucwords($user->name) : '-',
                 'time' => $log->time  ? Carbon::parse($log->time)->format('Y-m-d H:i') : '-',
             ];
         });
@@ -398,7 +403,7 @@ class ServiceController extends Controller
                         ];
                     }
                 }
-                
+
                 if (!empty($changedValues)) {
                     $module = Module::where('name', 'Airline Service')->first();
 
@@ -430,8 +435,8 @@ class ServiceController extends Controller
                 }
 
                 Service::where('id', $id)->update($data);
-                Flasher::addSuccess('Service successfully updated!');
-                //                $message = 'Service successfully updated';
+                Flasher::addSuccess('Service updated');
+                //                $message = 'Service updated';
             } else {
                 Service::create($data);
 
@@ -462,7 +467,7 @@ class ServiceController extends Controller
 
                 $module = Module::where('name', 'Airline Service')->first();
 
-                
+
 
                 SaveUserActivity(
                     [
@@ -474,8 +479,8 @@ class ServiceController extends Controller
                 );
 
 
-                Flasher::addSuccess('Service successfully created!');
-                //                $message = 'Service successfully created';
+                Flasher::addSuccess('Service created');
+                //                $message = 'Service created';
             }
             DB::commit();
             return response()->json([
@@ -516,7 +521,7 @@ class ServiceController extends Controller
         $service = Service::find($id);
 
         // Save User Activity Here
-         
+
         $module = Module::where('name', 'Airline Service')->first();
 
         SaveUserActivity(
@@ -529,11 +534,11 @@ class ServiceController extends Controller
 
 
         if (!$service) {
-            return redirect()->back()->with('error', 'Service not found!');
+            return redirect()->back()->with('error', 'Service not found');
         }
 
         $service->delete();
 
-        return redirect()->back()->with('success', 'Service successfully deleted.');
+        return redirect()->back()->with('success', 'Service deleted.');
     }
 }

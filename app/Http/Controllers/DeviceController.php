@@ -218,7 +218,7 @@ class DeviceController extends Controller
 
             $device->save();
 
-            Flasher::addSuccess('Device rejected successfully!');
+            Flasher::addSuccess('Device rejected');
 
             return response()->json([
                 'success' => true,
@@ -234,7 +234,7 @@ class DeviceController extends Controller
         $device = UserDevice::findOrFail($id);
         $device->delete();
 
-        Flasher::addSuccess('Device deleted successfully!');
+        Flasher::addSuccess('Device deleted');
 
         return response()->json([
             'success' => true,

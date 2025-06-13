@@ -84,26 +84,25 @@
 
                 <div class="col-lg-7 col-sm-6 pe-0 d-flex justify-content-end align-items-center">
                     @can('Airline Detail Approved Staff Edit')
-                        <div class="mt-3">
-                            <label class="form-check-label fw-medium" for="approvedStaffSwitch"
-                                style="color: var(--bs-body-color)">Edit </label>
-                            <input class="form-check-input" style="margin-bottom: 7px;" type="checkbox" role="switch"
+                        <div class="form-check form-switch d-flex align-items-center mt-3">
+                            <label class="form-check-label fw-medium me-20 text-dark" for="approvedStaffSwitch">Edit </label>
+                            <input class="form-check-input w-75px h-25px rounded" style="margin-bottom: 7px;" type="checkbox" role="switch"
                                 id="approvedStaffSwitch">
                         </div>
                     @endcan
-
-
+                </div>
+                <div class="col-lg-12 col-sm-6 pe-0 d-flex justify-content-end align-items-center">
                     <button type="button" id="submitSelection"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0 w-95px d-none">Save
+                        class="submitButton mt-2 submitButton-green d-flex justify-content-between align-items-center me-0 w-75px h-25px d-none">Save
                         <i class="fa-save fa-solid"></i></button>
                     <div class="d-flex justify-content-end exportBtns ms-2">
                         @can('Airline Operator Export')
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                            <button type="button" class="btn btn-primary btn-sm w-75px h-25px pt-1" data-kt-menu-trigger="click" style="background-color: #00bec1 !important;"
                                 data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-exit-up fs-2">
+                                {{-- <i class="ki-duotone ki-exit-up fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
-                                </i>
+                                </i> --}}
                                 Export
                             </button>
                         @endCan

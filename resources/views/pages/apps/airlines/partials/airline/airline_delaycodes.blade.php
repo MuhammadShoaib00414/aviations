@@ -53,14 +53,14 @@
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-center">
         @can('Airline Detail Delay Codes Delete')
             <div class="col-sm-7 d-flex ps-10 align-items-center">
-                    <div class="w-90px d-flex align-items-center">
-                        <input class="border border-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
-                            type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
-                        <label class="mb-3" for="selectAllFNCheckbox">Select All</label>
-                    </div>
-                    <div class="ps-1">
-                        <button type="button" class="deleteBtn rounded fs-7 py-1">Delete selected delay codes</button>
-                    </div>
+                <div class="w-90px d-flex align-items-center">
+                    <input class="border border-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
+                        type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
+                    <label class="mb-3" for="selectAllFNCheckbox">Select All</label>
+                </div>
+                <div class="ps-1">
+                    <button type="button" class="deleteBtn rounded fs-7 py-1">Delete selected delay codes</button>
+                </div>
             </div>
         @endCan
         <div class="col-lg-5 col-sm-6">
@@ -110,15 +110,16 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Add New Delay for {{ $airline_name->name }}
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
 
             <div class="modal-body py-2">
                 <div class="row">
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7">
                         <label class=" w-200px">*Code (Numeric)</label>
                         <div class="input-group">
                             <input required="" type="text" id="numericCode" name="numeric_code"
@@ -126,7 +127,7 @@
 
                         </div>
                     </div>
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7">
                         <label class=" w-200px">Code (Alpha)</label>
                         <div class="input-group">
                             <input required="" id="alphaCode" name="alpha_code" name="numeric_code"
@@ -134,7 +135,7 @@
 
                         </div>
                     </div>
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7">
                         <label class=" w-200px">Description</label>
                         <div class="input-group">
                             <input required="" id="description" name="description" name="numeric_code"
@@ -142,7 +143,7 @@
 
                         </div>
                     </div>
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7">
                         <label class=" w-200px">Description (Local)</label>
                         <div class="input-group">
                             <input required="" id="descriptionLocal" name="description_local" name="numeric_code"
@@ -150,7 +151,7 @@
 
                         </div>
                     </div>
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7">
                         <label class=" w-200px">Explanation</label>
                         <div class="input-group">
                             <input required="" type="text" id="explanation" name="explanation"
@@ -158,7 +159,7 @@
 
                         </div>
                     </div>
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7">
                         <label class=" w-200px">Explanation (Local)</label>
                         <div class="input-group">
                             <input required="" type="text" id="explanationLocal" name="explanation_local"
@@ -166,7 +167,7 @@
 
                         </div>
                     </div>
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7">
                         <label class="w-200px">Delay Codes</label>
                         <div class="input-group delay">
                             <select id="delayCodeGroupsDropdown" name="delay_code_group_id"
@@ -188,7 +189,7 @@
                         </div>
                     </div>
 
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7 mb-3">
                         <label class="w-200px">Email Notification</label>
                         <div class="input-group">
                             <select id="emailNotificationGroupsDropdown" name="email_notification_group_id"
@@ -202,7 +203,7 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer py-4">
                 <button type="button"
                     class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"
                     id="add-btn" data-dismiss="modal">Save <i class="fa-save fa-solid"></i></button>
@@ -219,8 +220,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Add New Group
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -229,12 +231,12 @@
                     <label for="newGroupName" class="w-150px">Group Name</label>
                     <input type="text" id="newGroupName" class="input rounded">
                 </div>
-                <div class="col-sm-12 d-flex mt-4">
+                <div class="col-sm-12 d-flex mt-7">
                     <label for="newGroupLocalName" class="w-150px">Group Name (Local)</label>
                     <input type="text" id="newGroupLocalName" class="input rounded">
                 </div>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer py-4">
                 <button type="button" id="saveNewGroupBtn"
                     class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                     <i class="fa-save fa-solid"></i></button>
@@ -251,15 +253,16 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Update Delay for {{ $airline_name->name }}
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
             <div class="modal-body py-2">
                 <div class="row">
                     <!-- Code (Numeric) Field -->
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-4">
                         <label class="w-200px">*Code (Numeric)</label>
                         <div class="input-group">
                             <input required="" type="text" id="editnumericCode" name="editnumeric_code"
@@ -267,7 +270,7 @@
                         </div>
                     </div>
                     <!-- Code (Alpha) Field -->
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7">
                         <label class="w-200px">Code (Alpha)</label>
                         <div class="input-group">
                             <input required="" type="text" id="editalphaCode" name="editalpha_code"
@@ -275,7 +278,7 @@
                         </div>
                     </div>
                     <!-- Description Field -->
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7">
                         <label class="w-200px">Description</label>
                         <div class="input-group">
                             <input required="" type="text" id="editdescription" name="editdescription"
@@ -283,7 +286,7 @@
                         </div>
                     </div>
                     <!-- Description (Local) Field -->
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7">
                         <label class="w-200px">Description (Local)</label>
                         <div class="input-group">
                             <input required="" type="text" id="editdescriptionLocal"
@@ -291,7 +294,7 @@
                         </div>
                     </div>
                     <!-- Explanation Field -->
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7">
                         <label class="w-200px">Explanation</label>
                         <div class="input-group">
                             <input required="" type="text" id="editexplanation" name="editexplanation"
@@ -299,7 +302,7 @@
                         </div>
                     </div>
                     <!-- Explanation (Local) Field -->
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7">
                         <label class="w-200px">Explanation (Local)</label>
                         <div class="input-group">
                             <input required="" type="text" id="editexplanationLocal"
@@ -307,7 +310,7 @@
                         </div>
                     </div>
                     <!-- Delay Codes Dropdown -->
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7">
                         <label class="w-200px">Delay Codes</label>
                         <div class="input-group delay">
                             <select id="editdelayCodeGroupsDropdown" name="editdelay_code_group"
@@ -329,7 +332,7 @@
                         </div>
                     </div>
                     <!-- Email Notification Group Dropdown -->
-                    <div class="col-sm-12 d-flex mt-2">
+                    <div class="col-sm-12 d-flex mt-7 mb-3">
                         <label class="w-200px">Email Notification</label>
                         <div class="input-group">
                             <select id="editemailNotificationGroupsDropdown" name="editemail_notification_group_id"
@@ -357,11 +360,17 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-            $('#delayCodeGroupsDropdown, #emailNotificationGroupsDropdown,#editdelayCodeGroupsDropdown, #editemailNotificationGroupsDropdown')
+            $('#delayCodeGroupsDropdown, #emailNotificationGroupsDropdown')
                 .select2({
                     dropdownAutoWidth: true,
+                    dropdownParent: $('#addnewdelaymodal1'),
                     width: '100%'
                 });
+            $('#editdelayCodeGroupsDropdown, #editemailNotificationGroupsDropdown').select2({
+                dropdownAutoWidth: true,
+                dropdownParent: $('#Editnewdelaymodal'),
+                width: '100%'
+            })
             $('#editnewGroup').prop('disabled', true);
 
             $('#editdelayCodeGroupsDropdown').change(function() {
@@ -382,7 +391,7 @@
                 }
             });
 
-            $("#selectAllFNCheckbox").on("change",function(){
+            $("#selectAllFNCheckbox").on("change", function() {
                 var isChecked = $(this).prop("checked");
 
                 $('.DelaySelect').prop("checked", isChecked);

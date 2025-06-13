@@ -54,11 +54,11 @@ class WorkinghourConroller extends Controller
             Setting::where('name', 'max_hour')->update(['value' => $request->max_hour]);
             Setting::where('name', 'min_hours')->update(['value' => $request->min_hours]);
 
-            session()->flash('success', 'Working hours updated successfully!');
+            session()->flash('success', 'Working hours updated');
 
-            // return response()->json(['message' => 'working hours successfully updated.']);
+            // return response()->json(['message' => 'working hours updated.']);
 
-            return redirect()->route('hr.working-hours.index')->with('success', __('working hours successfully updated.'));
+            return redirect()->route('hr.working-hours.index')->with('success', __('working hours updated.'));
 
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
@@ -88,7 +88,7 @@ class WorkinghourConroller extends Controller
                     return redirect()->route('branch.index')->with('error', __('This branch has employees. Please remove the employee from this branch.'));
                 }
 
-                return redirect()->route('branch.index')->with('success', __('Branch successfully deleted.'));
+                return redirect()->route('branch.index')->with('success', __('Branch deleted.'));
             } else {
                 return redirect()->back()->with('error', __('Permission denied.'));
             }

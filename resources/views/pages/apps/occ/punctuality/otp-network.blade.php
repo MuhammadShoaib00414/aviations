@@ -887,7 +887,7 @@
 
                             }
                         },
-                        colors: ['#50CD89', '#50cd898f', '#f1416c3d', '#f1416c94', '#f1416c'],
+                        colors: ['#24b29a', '#3279f5', 'rgb(253, 126, 20)', 'rgb(220, 53, 69)', '#ff4181'],
                         xaxis: {
                             categories: data.labels,
                             labels: {

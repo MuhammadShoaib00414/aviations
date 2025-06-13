@@ -73,7 +73,12 @@
             </div>
 
 
-            <div class="col-lg-4 col-sm-6 d-flex justify-content-end mt-2">
+            <div class="col-lg-4 col-sm-6 d-flex justify-content-end mt-2 align-items-center">
+                <a href="{{ url('/roles-permissions-name-change') }}" target="_blank">
+                    <button type="button" class="submitButton h-30px mt-0 w-150px me-5">
+                        Edit Permission Name
+                    </button>
+                </a>
                 <button type="reset"
                     class="submitButton h-30px submitButton-orange d-flex justify-content-between mt-0 align-items-center w-95px me-5">
                     Reset <i class="fa-refresh  fa-solid"></i>

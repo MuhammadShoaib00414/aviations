@@ -738,6 +738,7 @@ class OTPNetworkController extends Controller
                 'within_60_mins' => 0,
                 'above_60_mins' => 0,
                 'total_flights' => 0,
+                'other' => 0,
             ]
         ])->toArray();
 
@@ -848,11 +849,10 @@ class OTPNetworkController extends Controller
                 if (in_array($departureAirportId, $handlingAirportIds)) {
                     $actualTime = $flight->atd ? Carbon::parse($flight->atd) : null;
                     $scheduledTime = $flight->std ? Carbon::parse($flight->std) : null;
-                    // if (!$actualTime || !$scheduledTime) {
-                    //     $airportData[$departureAirportId]['other']++;
-                    //     $airportData[$departureAirportId]['total_flights']++;
-                    //     continue;
-                    // }
+                     if (!$actualTime || !$scheduledTime) {
+                         $airportData[$departureAirportId]['other']++;
+                         continue;
+                     }
                     $this->calculateTimeCategories(
                         $actualTime,
                         $scheduledTime,
@@ -870,11 +870,10 @@ class OTPNetworkController extends Controller
                 if (in_array($arrivalAirportId, $handlingAirportIds)) {
                     $actualTime = $flight->ata ? Carbon::parse($flight->ata) : null;
                     $scheduledTime = $flight->sta ? Carbon::parse($flight->sta) : null;
-                    // if (!$actualTime || !$scheduledTime) {
-                    //     $airportData[$arrivalAirportId]['other']++;
-                    //     $airportData[$arrivalAirportId]['total_flights']++;
-                    //     continue;
-                    // }
+                     if (!$actualTime || !$scheduledTime) {
+                         $airportData[$arrivalAirportId]['other']++;
+                         continue;
+                     }
                     $this->calculateTimeCategories(
                         $actualTime,
                         $scheduledTime,
@@ -893,6 +892,8 @@ class OTPNetworkController extends Controller
         // Calculate the Punctuality Table data
         $formattedData = [];
         $totalFlights = max(array_sum(array_column($airportData, 'total_flights')), 1); // Total flights across all airports
+
+        $other =  array_sum(array_column($airportData, 'other'));
 
         $formattedData = [
             [
@@ -920,12 +921,10 @@ class OTPNetworkController extends Controller
                 'count' => array_sum(array_column($airportData, 'above_60_mins')),
                 'percentage' => round((array_sum(array_column($airportData, 'above_60_mins')) / $totalFlights) * 100, 2),
             ],
-            // [
-            //     'time_category' => 'Other',
-            //     'count' => array_sum(array_column($airportData, 'other')),
-            //     'percentage' => round((array_sum(array_column($airportData, 'other')) / $totalFlights) * 100, 2),
-            // ],
+
         ];
+
+
 
         // Create chart data
         $labels = array_column($formattedData, 'time_category');
@@ -1003,7 +1002,7 @@ class OTPNetworkController extends Controller
 
         $tableView = view(
             'pages.apps.occ.punctuality.partials.punctuality-table',
-            compact('formattedData')
+            compact('formattedData','other')
         )->render();
 
         $delayTableView = view(
@@ -1783,7 +1782,7 @@ class OTPNetworkController extends Controller
 
         $flightData = $flightData->get(['departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
 
-           
+
 
         //        //OTP By Airline - Arrival
         $arrivalAirlineData = [];

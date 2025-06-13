@@ -4903,7 +4903,7 @@ class AirlineController extends Controller
                 'iata' => $request->iata,
             ]);
         }
-        return redirect()->route('admin.airlines.index')->with('success', 'Airline successfully created.');
+        return redirect()->route('admin.airlines.index')->with('success', 'Airline created.');
     }
 
 
@@ -4911,10 +4911,10 @@ class AirlineController extends Controller
     {
         $airline = Airline::where('id', $id)->first();
         if (!$airline) {
-            return redirect()->back()->with('error', 'Airline not found!');
+            return redirect()->back()->with('error', 'Airline not found');
         }
         $airline->delete();
-        return redirect()->back()->with('success', 'Airline successfully deleted.');
+        return redirect()->back()->with('success', 'Airline deleted.');
     }
 
     public function airline_handling_airports(Request $request)
@@ -5015,10 +5015,10 @@ class AirlineController extends Controller
                         'created_by' => Auth::user()->id ?? 0
                     ]);
                     $reply = 1;
-                    $msg = "Airline handling airport added successfully.";
+                    $msg = "Airline handling airport added.";
                 } else {
                     $reply = 1;
-                    $msg = "Airline handling airport remove successfully.";
+                    $msg = "Airline handling airport remove.";
                     $caam->delete();
                 }
             } else {
@@ -5039,7 +5039,7 @@ class AirlineController extends Controller
                             'airport_terminal_id' => $request->terminal,
                         ]);
                         $reply = 1;
-                        $msg = "Terminal added successfully.";
+                        $msg = "Terminal added.";
                     }
                 } else {
                     if (!empty($caam)) {
@@ -5054,7 +5054,7 @@ class AirlineController extends Controller
                         }
 
                         $reply = 1;
-                        $msg = "Terminal remove successfully.";
+                        $msg = "Terminal remove.";
                     }
                 }
             }
@@ -5347,7 +5347,7 @@ class AirlineController extends Controller
         $airline->save();
         return response()->json([
             'status' => 'success',
-            'message' => 'Airline Disabled Successfully!',
+            'message' => 'Airline Disabled',
         ]);
     }
 
@@ -5568,14 +5568,14 @@ class AirlineController extends Controller
             }
 
             $aircraft->delete();
-            Flasher::addSuccess('Aircraft Regstration successfully deleted!');
+            Flasher::addSuccess('Aircraft Regstration deleted');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => true,
             ];
             return response()->json($response);
         } catch (\Exception $e) {
-            Flasher::addError('Aircraft Regstration not found!');
+            Flasher::addError('Aircraft Regstration not found');
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => false,
@@ -5696,7 +5696,7 @@ class AirlineController extends Controller
 
         $service->delete();
 
-        return response()->json(['message' => 'Service deleted successfully']);
+        return response()->json(['message' => 'Service deleted']);
     }
 
     public function sla_services_airport(Request $request)
@@ -5720,7 +5720,7 @@ class AirlineController extends Controller
                 }
             }
 
-            return response()->json(['message' => 'Services created successfully']);
+            return response()->json(['message' => 'Services created']);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Error creating record: ' . $e->getMessage()], 500);
         }
@@ -5879,7 +5879,7 @@ class AirlineController extends Controller
             }
         }
 
-        return response()->json(['message' => 'Contact data saved successfully']);
+        return response()->json(['message' => 'Contact data saved']);
     }
 
 
@@ -5939,7 +5939,7 @@ class AirlineController extends Controller
                 }
             }
 
-            Flasher::addSuccess('Employees successfully authorized.');
+            Flasher::addSuccess('Employees authorized.');
 
             return response()->json(['success' => true]);
         } catch (\Exception $e) {
@@ -6027,7 +6027,7 @@ class AirlineController extends Controller
                 ]
             );
         }
-        Flasher::addSuccess('Contacts saved successfully!');
+        Flasher::addSuccess('Contacts saved');
         return response()->json([
             'success' => true,
             'flasher' => Flasher::render(), // Render the flasher script
@@ -6049,7 +6049,7 @@ class AirlineController extends Controller
         if ($contact) {
             $contact->delete();
             // return response()->json(['success' => true]);
-            Flasher::addSuccess('Contact deleted successfully!');
+            Flasher::addSuccess('Contact deleted');
             return response()->json([
                 'success' => true,
                 'flasher' => Flasher::render(), // Render the flasher script
@@ -6087,12 +6087,12 @@ class AirlineController extends Controller
             $airline->picture = null;
             $airline->save();
 
-            Flasher::addSuccess('Document deleted successfully!');
+            Flasher::addSuccess('Document deleted');
 
             return response()->json([
                 'success' => true,
                 'flasher' => Flasher::render(),
-                'message' => 'Image deleted successfully.',
+                'message' => 'Image deleted.',
             ]);
         }
 

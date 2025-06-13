@@ -23,6 +23,7 @@ use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role as ModelsRole;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
 
 class UserManagementController extends Controller
 {
@@ -170,28 +171,67 @@ class UserManagementController extends Controller
 
         //        dd($employees);
 
-        $departments = Cache::remember('departments', 300, function () {
-            return Department::all();
-        });
-
-        $roles = Cache::remember('roles', 300, function () {
-            return Role::select('id', 'name')->get();
-        });
+        $departments = Department::where('deleted_at', null)->orderBy('name', 'asc')->get();
+        $roles = Role::select('id', 'name')->orderBy('name', 'asc')->get();
 
         // Pre-filter roles once before passing to view
         $filteredRoles = $roles->reject(function ($role) {
-            return preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) || $role->name === 'Super Admin';
+            // Match only names with first name + last name pattern (with spaces)
+            // Including special characters (ü, ö, ä, etc.)
+            return preg_match('/^[^\s]+\s[^\s]+\s[^\s]+$/u', $role->name) || preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) ||
+                preg_match('/^.*\s([A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+\s[A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+)$/u', $role->name) ||
+                $role->name === 'Super Admin';
         });
 
         // Build efficient query with eager loading
+
+        // $query = Employee::where('deleted_at', null)->select('id', 'first_name', 'last_name', 'email', 'airport_id', 'department_id', 'designation_id', 'gender', 'user_id', 'is_active')
+        //     ->with([
+        //         'department:id,name',
+        //         'position:id,name',
+        //         'user:id,type,avatar,airport_id'
+        //     ]);
+
+        // // Apply filters conditionally
+        // if ($request->filled('employee_first_name')) {
+        //     $query->where('first_name', 'LIKE', '%' . $request->employee_first_name . '%');
+        // }
+
+        // if ($request->filled('employee_last_name')) {
+        //     $query->where('last_name', 'LIKE', '%' . $request->employee_last_name . '%');
+        // }
+
+        // if ($request->filled('department')) {
+        //     $query->where('department_id', $request->department);
+        // }
+
+        // if ($request->filled('employee_role')) {
+        //     $roleId = $request->employee_role;
+        //     $role = $roles->firstWhere('id', $roleId);
+        //     if ($role) {
+        //         $query->whereHas('user', function ($userQuery) use ($role) {
+        //             $userQuery->where('type', $role->name);
+        //         });
+        //     }
+        // }
+
+
+
+        return view('pages.apps.user-management.users.list', compact('filteredRoles', 'departments'));
+    }
+
+    public function userAdminData(Request $request)
+    {
+
         $query = Employee::where('deleted_at', null)->select('id', 'first_name', 'last_name', 'email', 'airport_id', 'department_id', 'designation_id', 'gender', 'user_id', 'is_active')
             ->with([
                 'department:id,name',
                 'position:id,name',
-                'user:id,type,avatar,airport_id'
+                'user:id,type,avatar,airport_id',
+                'airport:id,iata_code',
+
             ]);
 
-        // Apply filters conditionally
         if ($request->filled('employee_first_name')) {
             $query->where('first_name', 'LIKE', '%' . $request->employee_first_name . '%');
         }
@@ -205,13 +245,12 @@ class UserManagementController extends Controller
         }
 
         if ($request->filled('employee_role')) {
-            $roleId = $request->employee_role;
-            $role = $roles->firstWhere('id', $roleId);
-            if ($role) {
-                $query->whereHas('user', function ($userQuery) use ($role) {
-                    $userQuery->where('type', $role->name);
-                });
-            }
+
+            $role = Role::find($request->employee_role);
+
+            $query->whereHas('user', function ($q) use ($role) {
+                $q->where('type', $role->name);
+            });
         }
 
         $employees = $query->get();
@@ -222,7 +261,18 @@ class UserManagementController extends Controller
         $avatarPath = 'uploads/avatar/';
 
         // Process employee profile images
-        foreach ($employees as $employee) {
+        // foreach ($employees as $employee) {
+        //     if (isset($employee->user) && !empty($employee->user->avatar)) {
+        //         $employee->profileImage = asset($avatarPath . $employee->user->avatar);
+        //     } else {
+        //         $employee->profileImage = ($employee->gender === 'Female')
+        //             ? $femaleDefaultImage
+        //             : $maleDefaultImage;
+        //     }
+        // }
+
+        $data = $employees->map(function ($employee) use ($maleDefaultImage, $femaleDefaultImage, $avatarPath) {
+
             if (isset($employee->user) && !empty($employee->user->avatar)) {
                 $employee->profileImage = asset($avatarPath . $employee->user->avatar);
             } else {
@@ -230,22 +280,113 @@ class UserManagementController extends Controller
                     ? $femaleDefaultImage
                     : $maleDefaultImage;
             }
-        }
 
-        return view('pages.apps.user-management.users.list', compact('employees', 'filteredRoles', 'departments'));
+            $status = '';
+            if ($employee->is_active == 1) {
+                $status = '<span class="badge badge-light-success">Activated</span>';
+            } else {
+                $status = '<span class="badge badge-light-danger">Deactivated</span>';
+            }
+
+
+            return [
+                'profile' => '<span class="theme-avtar">
+                                <img id="blah" width="35" src="' . $employee->profileImage . '"
+                                    loading="lazy" />
+                            </span>',
+                'first_name' => '<a href="' . route('hr.profile.user', ['id' => Crypt::encrypt($employee->id)]) . '"
+                                target="_blank">' . $employee->first_name . '</a>',
+                'last_name' =>  '<a href="' . route('hr.profile.user', ['id' => Crypt::encrypt($employee->id)]) . '"
+                                target="_blank">' . $employee->last_name . '</a>',
+                'email' =>  $employee->email,
+                'base' => $employee->airport?->iata_code,
+                'user_role' => $employee->user->type,
+                'department' => $employee->department ? $employee->department->name : '-',
+                'position' => $employee->position ? $employee->position->name : '-',
+                'status' => $status,
+                'action' => '<div class="d-flex justify-content-center align-items-center">
+                                <select name="user_actions" class="input rounded w-150px h-25px user-actions-select"
+                                    id="user_actions_' . $employee->id . '" data-id="' . $employee->id . '"
+                                    data-user-id="' . $employee->user->id . '">
+                                    <option value="">Select an action</option>
+                                    <option value="Delete staff">Delete staff</option>
+                                    <option value="Bypass Proxy">Bypass Proxy</option>
+                                    <option value="Permanent delete staff">Permanent delete staff</option>
+                                    <option value="Activate staff">Activate staff</option>
+                                    <option value="Reset password">Reset password</option>
+                                    <option value="Forget device">Forget device</option>
+                                    <option value="Delete session">Delete session</option>
+                                    <option value="Block IP">Block IP</option>
+                                    <option value="View Logs">View Logs</option>
+                                    <option value="View Demographics">View Demographics</option>
+                                </select>
+
+                                <a target="_blank" href="' . route("permissions.assign", ['id' => $employee->id, 'user_id' => $employee->user->id]) . '"
+                                    class="submitButton submitButton-green py-2 h-25px w-150px">
+                                    Assign Permission
+                                </a>
+                            </div>',
+            ];
+        });
+
+        return datatables()->of($data)
+            ->rawColumns(['profile', 'first_name', 'last_name', 'status', 'action'])
+            ->make(true);
     }
 
-
-
-
-    public function getRolePermissions(Request $request)
+    public function assignPermission($id, $user_id)
     {
-        $roleId = $request->role_id;
-        $employeeId = $request->employee_id;
 
-        $employee = Employee::with('user')->find($employeeId);
+        $employeeId = $id;
+        $employee = Employee::select(['id','report_id', 'first_name', 'last_name', 'user_id', 'airport_id', 'department_id', 'designation_id','email'])
+            ->with([
+                'user:id,type,avatar',
+                'department:id,name',
+                'position:id,name',
+                'airport:id,iata_code',
+            ])
+            ->findOrFail($employeeId);
+        $reportToPositionId = $employee->report_id;
+        $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id', $employee->airport_id)->select(
+            'id',
+            'user_id',
+            'name',
+            'designation_id',
+            'email',
+            'airport_id'
+        )->first();    
+
+        $roles = Role::select('id', 'name')->orderBy('name', 'asc')->get();
+
+        $filteredRoles = $roles->reject(function ($role) {
+            // Match only names with first name + last name pattern (with spaces)
+            // Including special characters (ü, ö, ä, etc.)
+            return preg_match('/^[^\s]+\s[^\s]+\s[^\s]+$/u', $role->name) || preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) ||
+                preg_match('/^.*\s([A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+\s[A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+)$/u', $role->name) ||
+                $role->name === 'Super Admin';
+        });
+
+
+        return view('pages.apps.user-management.users.permission', compact('employeesReportingTo','filteredRoles', 'employeeId','employee'));
+    }
+
+    public function assignPermissionData(Request $request)
+    {
+
+        $employeeId = $request->employee_id;
+        $employee = Employee::select(['id', 'first_name', 'last_name', 'user_id', 'airport_id', 'department_id', 'designation_id',])
+            ->with([
+                'user:id,type',
+                'department:id,name',
+                'position:id,name',
+                'airport:id,iata_code',
+            ])
+            ->findOrFail($employeeId);
         $user = $employee->user;
 
+        $RoleByType = Role::where('name', $employee->user->type)->first();
+
+        $roleId = $RoleByType->id;
         $baseRole = Role::find($roleId);
 
         $customRoleName = $baseRole->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
@@ -373,6 +514,150 @@ class UserManagementController extends Controller
             $permissionsByModule[] = $moduleRow;
         }
 
+        return response()->json([
+            'success' => true,
+            'permissionsByModule' => $permissionsByModule,
+            'role_has_permissions' => $role_has_permissions,
+        ]);
+    }
+
+
+
+    public function getRolePermissions(Request $request)
+    {
+        $roleId = $request->role_id;
+        $employeeId = $request->employee_id;
+
+        $employee = Employee::with('user')->find($employeeId);
+        $user = $employee->user;
+
+        $baseRole = Role::find($roleId);
+
+        $customRoleName = $baseRole->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
+        $customRole = Role::where('name', $customRoleName)->first();
+
+        $role_has_permissions = [];
+        if ($customRole) {
+            $role_has_permissions = DB::table('role_has_permissions')
+                ->where('role_id', $customRole->id)
+                ->pluck('permission_id')
+                ->toArray();
+        } else {
+            $role_has_permissions = DB::table('role_has_permissions')
+                ->where('role_id', $baseRole->id)
+                ->pluck('permission_id')
+                ->toArray();
+        }
+
+        $modules = Module::with('childModules')->where('parent_id', 0)->get();
+        $permissionsByModule = [];
+
+        foreach ($modules as $module) {
+            $moduleRow = [
+                "name"          => $module->subname,
+                "permission_id" => $module->permission ? $module->permission->id : "",
+                "row_span"      => 0,
+            ];
+
+            $childrenLinks = [];
+            foreach ($module->childModules as $child) {
+                $subLinks = [];
+                $childRowSpan = 0;
+                $subLinks1 = [];
+                if ($child->childModules->isNotEmpty()) {
+                    foreach ($child->childModules as $child1) {
+                        $subLinks1 = [];
+                        $child1RowSpan = 0;
+
+                        if ($child1->childModules->isNotEmpty()) {
+                            foreach ($child1->childModules as $child2) {
+                                $permissions = [];
+                                foreach ($child2->permissions as $permission) {
+                                    if (preg_match('/\b(Create|View|Delete|Edit|Export)\b$/', $permission->name, $matches)) {
+                                        $permissions[] = [
+                                            'permission_id' => $permission->id,
+                                            'name'          => $matches[1],
+                                        ];
+                                    }
+                                }
+
+                                $subLinks1[] = [
+                                    "name"          => $child2->subname,
+                                    "permission_id" => $child2->permission ? $child2->permission->id : "",
+                                    "children"      => $permissions,
+                                    "row_span"      => 1,
+                                ];
+                                $child1RowSpan += 1;
+                            }
+                        } else {
+                            $permissions = [];
+                            foreach ($child1->permissions as $permission) {
+                                if (preg_match('/\b(Create|View|Delete|Edit|Export)\b$/', $permission->name, $matches)) {
+                                    $permissions[] = [
+                                        'permission_id' => $permission->id,
+                                        'name'          => $matches[1],
+                                    ];
+                                }
+                            }
+
+                            $subLinks1[] = [
+                                "name"          => "",
+                                "permission_id" => "",
+                                "children"      => $permissions,
+                                "row_span"      => 1,
+                            ];
+                            $child1RowSpan += 1;
+                        }
+
+                        $subLinks[] = [
+                            "name"          => $child1->subname,
+                            "permission_id" => $child1->permission ? $child1->permission->id : "",
+                            "children"      => $subLinks1,
+                            "row_span"      => $child1RowSpan,
+                        ];
+                        $childRowSpan += $child1RowSpan;
+                    }
+                } else {
+                    $permissions = [];
+                    foreach ($child->permissions as $permission) {
+                        if (preg_match('/\b(Create|View|Delete|Edit|Export)\b$/', $permission->name, $matches)) {
+                            $permissions[] = [
+                                'permission_id' => $permission->id,
+                                'name'          => $matches[1],
+                            ];
+                        }
+                    }
+
+                    $subLinks1[] = [
+                        "name"          => "",
+                        "permission_id" => "",
+                        "children"      => $permissions,
+                        "row_span"      => 1,
+                    ];
+
+                    $subLinks[] = [
+                        "name"          => "",
+                        "permission_id" => "",
+                        "children"      => $subLinks1,
+                        "row_span"      => 1,
+                    ];
+
+                    $childRowSpan = 1;
+                }
+
+                $childrenLinks[] = [
+                    "name"          => $child->subname,
+                    "permission_id" => $child->permission ? $child->permission->id : "",
+                    "children"      => $subLinks,
+                    "row_span"      => $childRowSpan,
+                ];
+                $moduleRow['row_span'] += $childRowSpan;
+            }
+
+            $moduleRow['children'] = $childrenLinks;
+            $permissionsByModule[] = $moduleRow;
+        }
+
 
 
         return response()->json([
@@ -418,7 +703,7 @@ class UserManagementController extends Controller
             $user->syncRoles([$role->name]);
             $user->save();
 
-            Flasher::addSuccess('Existing role assigned successfully.');
+            Flasher::addSuccess('Existing role assigned');
             return response()->json(['success' => true, 'flash' => true]);
         }
         // Create a new dynamic role if permissions changed
@@ -431,7 +716,7 @@ class UserManagementController extends Controller
         $user->syncRoles([$newRole->name]);
         $user->save();
 
-        Flasher::addSuccess('New role created and assigned successfully.');
+        Flasher::addSuccess('New role created and assigned');
         return response()->json([
             'success' => true,
             'flash' => true,
@@ -465,7 +750,7 @@ class UserManagementController extends Controller
     //     $user->type = $currentRole->name;
     //     $user->syncRoles([$newRole->name]);
     //     $user->save();
-    //     Flasher::addSuccess('Permissions updated successfully.');
+    //     Flasher::addSuccess('Permissions updated');
     //     return response()->json([
     //         'success' => true,
     //         'flasher' => Flasher::render(),
@@ -498,7 +783,7 @@ class UserManagementController extends Controller
             $permissionIds = $request->input('permissions', []);
 
             // Validate all permissions in single query
-           $validPermissions = Permission::whereIn('id', $permissionIds)->get();
+            $validPermissions = Permission::whereIn('id', $permissionIds)->get();
 
             // Sync permissions
             $newRole->syncPermissions($validPermissions);
@@ -510,7 +795,7 @@ class UserManagementController extends Controller
 
             DB::commit();
 
-            Flasher::addSuccess('Permissions updated successfully.');
+            Flasher::addSuccess('Permissions updated');
             return response()->json([
                 'success' => true,
                 'flasher' => Flasher::render(),
@@ -522,6 +807,69 @@ class UserManagementController extends Controller
             Flasher::addError('Error updating permissions: ' . $e->getMessage());
             return response()->json(['success' => false, 'flash' => Flasher::render()]);
         }
+    }
+
+    public function updateRoleAndPermission(Request $request, $id)
+    {
+        $employee = Employee::findOrFail($id);
+
+        $roleId = $request->input('privilege');
+        $permissionIds = $request->input('permissions', []);
+
+        // Ensure permissions are valid
+        // $permissions = array_filter($permissions, function ($permission) {
+        //     return is_numeric($permission) && Permission::find($permission);
+        // });
+
+        $permissions = Permission::whereIn('id', $permissionIds)->get();
+
+        $permissions = $permissions ?: []; // Default to empty array
+
+        // Validate role
+        if (!$roleId) {
+            Flasher::addError('No valid role selected.');
+            return response()->json(['success' => false, 'flasher' => Flasher::render(),]);
+        }
+
+        $role = Role::find($roleId);
+        if (!$role) {
+            Flasher::addError('Invalid role selected.');
+            return response()->json(['success' => false, 'flasher' => Flasher::render(),]);
+        }
+
+        // Check if permissions have changed
+        $newPermissionIds = $permissions->pluck('id')->toArray();
+        $currentPermissions = $role->permissions->pluck('id')->toArray();
+        // dd($currentPermissions);
+        $permissionsChanged = !empty(array_diff($newPermissionIds, $currentPermissions)) ||
+            !empty(array_diff($currentPermissions, $newPermissionIds));
+
+        if (!$permissionsChanged) {
+            $user = $employee->user;
+            $user->type = $role->name;
+            $user->syncRoles([$role->name]);
+            $user->save();
+
+            Flasher::addSuccess('Existing role assigned');
+            return response()->json(['success' => true, 'flasher' => Flasher::render(),]);
+        }
+        // Create a new dynamic role if permissions changed
+        $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
+        $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
+        // Use only the new permissions instead of merging with current permissions
+        $newRole->syncPermissions($permissions);
+        $user = $employee->user;
+        $user->type = $role->name;
+        $user->syncRoles([$newRole->name]);
+        $user->save();
+
+        Flasher::addSuccess('New role created and assigned');
+        return response()->json([
+            'success' => true,
+            'flasher' => Flasher::render(),
+            'role' => $role->name,
+            'permissions' => $permissions,
+        ]);
     }
 
     public function handleUserAction(Request $request, $id)
@@ -548,7 +896,7 @@ class UserManagementController extends Controller
         if ($action === 'Reset password') {
             try {
                 $this->resetPassword($employee);
-                Flasher::addSuccess('Password reset email sent successfully.');
+                Flasher::addSuccess('Password reset email sent');
             } catch (\Exception $e) {
                 Flasher::addError($e->getMessage());
                 return response()->json(['success' => false, 'message' => $e->getMessage()]);
@@ -556,29 +904,29 @@ class UserManagementController extends Controller
         } elseif ($action === 'Delete session') {
             try {
                 $this->deleteUserSessions($employee);
-                Flasher::addSuccess('User logged out from all sessions successfully.');
+                Flasher::addSuccess('User logged out from all sessions');
             } catch (\Exception $e) {
                 Flasher::addError($e->getMessage());
                 return response()->json(['success' => false, 'message' => $e->getMessage()]);
             }
         } elseif ($action === 'Block IP') {
             $this->blockUserIp($employee, $request);
-            Flasher::addSuccess('User IP blocked successfully.');
+            Flasher::addSuccess('User IP blocked');
         } elseif ($action === 'Delete staff') {
             $employee->is_active = 0;
             $employee->save();
-            Flasher::addSuccess('Employee deactivated successfully.');
+            Flasher::addSuccess('Employee deactivated');
         } elseif ($action === 'Activate staff') {
             $employee->is_active = 1;
             $employee->save();
-            Flasher::addSuccess('Employee activated successfully.');
+            Flasher::addSuccess('Employee activated');
         } elseif ($action === 'Permanent delete staff') {
             $employee->delete();
             Flasher::addSuccess('Employee permanently deleted.');
         } elseif ($action === 'Bypass Proxy') {
             $employee->bypass_proxy = 1;
             $employee->save();
-            Flasher::addSuccess('Bypass Proxy activated successfully.');
+            Flasher::addSuccess('Bypass Proxy activated');
         }
 
         return response()->json(['success' => true, 'flash' => true]);

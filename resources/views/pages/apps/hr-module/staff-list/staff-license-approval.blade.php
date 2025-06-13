@@ -50,14 +50,12 @@
     <div class="col-xl-12">
         <div class="card p-5">
             @can('Staff Profile License Approvals Create')
-
-                    <div class="row">
-                        <div class="col ps-8">
-                            <button class="submitButton w-200px" id="attachLicenseBtn">Attach Licenses & Approvals
-                            </button>
-                        </div>
+                <div class="row">
+                    <div class="col ps-8">
+                        <button class="submitButton w-200px" id="attachLicenseBtn">Attach Licenses & Approvals
+                        </button>
                     </div>
-
+                </div>
             @endcan
             <div class="data-table table-responsive  ">
                 <table class="table tableStandard table-bordered border-dark mt-2 align-middle" id="attachLicensesTable"
@@ -103,14 +101,14 @@
                         <div class="modal-body py-2">
                             <form id="approvalLicenceForm">
                                 <div class="row">
-                                    <div class="col-sm-12 d-flex mt-4">
+                                    <div class="col-sm-12 d-flex mt-7">
                                         <label class=" w-175px">Staff</label>
                                         <div class="input-group">
 
                                             {{ $employee->name }}
                                         </div>
                                     </div>
-                                    <div class="col-sm-12 d-flex mt-4">
+                                    <div class="col-sm-12 d-flex mt-7">
                                         <label class=" w-150px">License</label>
                                         <div class="input-group ms-6">
                                             <select class="input rounded h-25px" data-control="select2" id="license"
@@ -124,14 +122,14 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-sm-12 d-flex mt-4">
+                                    <div class="col-sm-12 d-flex mt-7">
                                         <label class="w-175px">DOI</label>
                                         <div class="input-group">
                                             <input type="text" class="rounded input dmyDatepicker" id="doi"
                                                 value="{{ $from_date ?? '' }}">
                                         </div>
                                     </div>
-                                    <div class="col-sm-12 d-flex mt-4">
+                                    <div class="col-sm-12 d-flex mt-7 mb-4">
                                         <label class="w-175px">DEX</label>
                                         <div class="input-group">
                                             <input type="text" class="rounded input dmyDatepicker" id="dex"
@@ -141,7 +139,7 @@
                                 </div>
                             </form>
                         </div>
-                        <div class="modal-footer pt-0">
+                        <div class="modal-footer py-4">
                             <div class=" d-flex mt-4">
                                 <button class="submitButton" id="attachBtn">Attach</button>
                             </div>
@@ -211,13 +209,13 @@
                 fixedColumns: {
                     leftColumns: 2,
                 },
-                      initComplete: function() {
-                        const $tableWrapper = $('#attachLicensesTable').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                            .first(); // Use first to avoid multiple matches
-                        enableHorizontalScrollOnDrag($scrollBody);
-                    },
+                initComplete: function() {
+                    const $tableWrapper = $('#attachLicensesTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 ajax: "/hr/attach-licenses/data/{{ Crypt::encrypt($employee->id) }}",
                 columns: [
                     // {
@@ -291,7 +289,7 @@
                         data: 'updated',
                         name: 'updated_at'
                     },
-                                        {
+                    {
                         data: 'history',
                         name: 'history',
                         render: function(data, type, row) {
@@ -321,6 +319,16 @@
             });
 
         }
+
+
+        $('#attachLicenseApproval').on('hidden.bs.modal', function() {
+            $('#approvalLicenceForm')[0].reset();
+            var now = new Date();
+            var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' +
+                now
+                .getDate()).slice(-2);
+            $('#doi').val(today);
+        })
 
 
 
@@ -480,7 +488,7 @@
 <script type="text/javascript">
     $(document).ready(function() {
         $('.dmyDatepicker').datetimepicker({
-            format: 'd-M-Y',
+            format: 'Y-m-d',
             timepicker: false
         });
         // Set today's date for DOI field
@@ -493,7 +501,7 @@
         $('.datepicker').datepicker({
             changeYear: true,
             yearRange: "1900:2030",
-            dateFormat: "yy-mm-dd",
+            dateFormat: "Y-m-d",
             onSelect: function(dateText, inst) {
                 if (inst.id === "doi") {
                     var startDate = $(this).val();
@@ -531,7 +539,6 @@
         $('#doi, #dex').on('change', function() {
             calculateTotalDays();
         });
-
 
 
 

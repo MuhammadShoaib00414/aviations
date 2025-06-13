@@ -168,7 +168,7 @@
                 }
                 @endphp
                 @php
-                     $module = \App\Models\Module::where('name', 'Comments')->with(['childModules.permission'])->first();
+                     $module = \App\Models\Module::where('name', 'Error Reporting')->with(['childModules.permission'])->first();
                      $user = auth()->user();
                      $hasPermission = $user->hasPermissionTo($module->name) ||
                      $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -187,7 +187,7 @@
                 }
                 @endphp
             <div>
-   
+
 
                 @php
                 $module = \App\Models\Module::where('name','Device Registration')->with(['childModules.permission'])->first();
@@ -209,7 +209,7 @@
                 }
                 @endphp
 
-            
+
             </div>
 
                 @php
@@ -261,7 +261,8 @@
                 @endphp
 
                 @php
-                $module = \App\Models\Module::where('name','Fhr')->with(['childModules.permission'])->first();
+                $module = \App\Models\Module::where('name','FHR')->with(['childModules.permission'])->first();
+
                 $user = auth()->user();
                 $hasPermission = $user->hasPermissionTo($module->name) ||
                 $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -309,7 +310,7 @@
             @endif
 
 
-          
+
 
                 @php
                 $module = \App\Models\Module::where('name','General Announcement')->with(['childModules.permission'])->first();
@@ -350,7 +351,7 @@
              }
              @endphp
              </div>
- 
+
             @php
                 $module = \App\Models\Module::where('name','Logs')->with(['childModules.permission'])->first();
                 $user = auth()->user();
@@ -495,25 +496,25 @@
         @endphp
 
 
-        <!-- @php
-        $module = \App\Models\Module::where('name','User Admin')->with(['childModules.permission'])->first();
-        $user = auth()->user();
-        $hasPermission = $user->hasPermissionTo($module->name) ||
-        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-        if($hasPermission){
-        @endphp
-        <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0" href="{{url('User-Modules')}}"
-                target="_blank">
-                <span class="menu-bullet ms-8">
-                    <span class="bullet bullet-dot"></span>
-                </span>
-                <span class="menu-title">User Modules</span>
-            </a>
-        </div>
-        @php
-        }
-        @endphp -->
+        // <!-- @php
+        // $module = \App\Models\Module::where('name','User Admin')->with(['childModules.permission'])->first();
+        // $user = auth()->user();
+        // $hasPermission = $user->hasPermissionTo($module->name) ||
+        // $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+        // if($hasPermission){
+        // @endphp
+        // <div class="menu-item pt-1">
+        //     <a class="menu-link border border-light pe-2 rounded-0" href="{{url('User-Modules')}}"
+        //         target="_blank">
+        //         <span class="menu-bullet ms-8">
+        //             <span class="bullet bullet-dot"></span>
+        //         </span>
+        //         <span class="menu-title">User Modules</span>
+        //     </a>
+        // </div>
+        // @php
+        // }
+        // @endphp -->
     </div>
 </div>
 @php
@@ -800,7 +801,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
                 </span>
-                <span class="menu-title">Trainings and Office Duties</span>
+                <span class="menu-title">Trainings and Other Duties</span>
             </a>
 
         </div>
@@ -1085,6 +1086,7 @@ if($hasPermission){
         <span class="menu-arrow"></span>
     </span>
 
+
     <div class="menu-sub menu-sub-accordion">
 
         <div class="menu-item pt-1">
@@ -1136,6 +1138,28 @@ if($hasPermission){
                 </div>
             </div>
         </div>
+        @php
+    $module = \App\Models\Module::where('name','Flight Comms')->with(['childModules.permission'])->first();
+    $user = auth()->user();
+    $hasPermission = $user->hasPermissionTo($module->name) ||
+    $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+    if($hasPermission){
+    @endphp
+<div class="menu-item pt-1">
+
+    <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flight.comms') }}"
+        target="_blank">
+        <span class="menu-bullet ms-8">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+        <span class="menu-title">Flight Comms</span>
+    </a>
+
+</div>
+@php
+    }
+    @endphp
+
                    <div class="menu-item pt-1">
                 @php
                 $module = \App\Models\Module::where('name','License Approval')->with(['childModules.permission'])->first();
@@ -1366,6 +1390,7 @@ if($hasPermission){
             @php
             }
             @endphp
+
                 @php
                 $module = \App\Models\Module::where('name','Delay Codes')->with(['childModules.permission'])->first();
                 $user = auth()->user();
@@ -1382,6 +1407,27 @@ if($hasPermission){
                             <span class="bullet bullet-dot"></span>
                         </span>
                         <span class="menu-title">Delay Codes</span>
+                    </a>
+                </div>
+                @php
+                }
+                @endphp
+                @php
+                $module = \App\Models\Module::where('name','Upload Delay Codes')->with(['childModules.permission'])->first();
+                $user = auth()->user();
+                $hasPermission = $user->hasPermissionTo($module->name) ||
+                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                if($hasPermission){
+                @endphp
+                <div class="menu-item pt-1">
+                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('/admin/upload-delay-codes') ? 'active' : '' }}"
+                    // <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('comments') ? 'active' : '' }}"
+                        href="{{url('/admin/upload-delay-codes')}}"
+                        target="_blank">
+                        <span class="menu-bullet ms-8">
+                            <span class="bullet bullet-dot"></span>
+                        </span>
+                        <span class="menu-title">Upload Delay Codes</span>
                     </a>
                 </div>
                 @php
@@ -1580,7 +1626,7 @@ if($hasPermission){
 
                 @php
                     $module = \App\Models\Module::where('name','Networks')->with(['childModules.permission'])->first();
-                    
+
                     $user = auth()->user();
                     $hasPermission = $user->hasPermissionTo($module->name) ||
                         $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -1657,12 +1703,13 @@ if($hasPermission){
         </div>
             </div>
         </div>
-      
+
+
+    </div>
+</div>
 @php
 }
 @endphp
-    </div>
-</div>
 
 
 

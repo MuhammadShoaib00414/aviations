@@ -96,7 +96,7 @@ class AttendaceController extends Controller
             'used_proxy' => $usedProxyStatus,
         ]);
 
-        Flasher::addSuccess('Time In recorded successfully');
+        Flasher::addSuccess('Time In recorded');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
@@ -215,7 +215,7 @@ class AttendaceController extends Controller
         $attendance->zipCode = $location->zipCode ?? null;
         $attendance->used_proxy = $usedProxyStatus;
         $attendance->save();
-        return redirect()->back()->with('success', 'Time In recorded successfully.');
+        return redirect()->back()->with('success', 'Time In recorded.');
     }
 
     public function timeOut(Request $request)
@@ -272,7 +272,7 @@ class AttendaceController extends Controller
         $attendance->time_out_cityName = $location->cityName ?? null;
         $attendance->save();
 
-        return redirect()->back()->with('success', 'Time Out recorded successfully.');
+        return redirect()->back()->with('success', 'Time Out recorded.');
     }
 
 
@@ -338,7 +338,7 @@ class AttendaceController extends Controller
             'created_by' => Auth::user()->id,
         ]);
 
-        Flasher::addSuccess('Attendance record updated successfully');
+        Flasher::addSuccess('Attendance record updated');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
@@ -435,7 +435,7 @@ class AttendaceController extends Controller
         }
 
         $attendance->delete();
-        Flasher::addSuccess('Attendance record deleted successfully');
+        Flasher::addSuccess('Attendance record deleted');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
@@ -482,7 +482,7 @@ class AttendaceController extends Controller
         $attendance->updated_by = Auth::user()->id;
         $attendance->save();
 
-        Flasher::addSuccess('Attendance record updated successfully');
+        Flasher::addSuccess('Attendance record updated');
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,

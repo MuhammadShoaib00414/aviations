@@ -134,7 +134,7 @@ class AdminDelayCodeController extends Controller
             $delayCode->save();
 
             // Add success message to Flasher
-            Flasher::addSuccess('The delay code has been successfully added!');
+            Flasher::addSuccess('The delay code has been added');
 
             // Return success response with Flasher message
             $response = [
@@ -203,7 +203,7 @@ class AdminDelayCodeController extends Controller
             'new_group_local' => $request->input('editnew_group_local'),
             'email_notification_group' => $request->input('editemail_notification_group_id'),
         ]);
-        Flasher::addSuccess('The delay code has been successfully updated!');
+        Flasher::addSuccess('The delay code has been updated');
 
         // Return success response with Flasher message
         $response = [
@@ -221,7 +221,7 @@ class AdminDelayCodeController extends Controller
         $ids = $request->input('ids');
         if (!empty($ids)) {
             DelayCode::whereIn('id', $ids)->delete();
-            Flasher::addSuccess('Delay codes successfully deleted');
+            Flasher::addSuccess('Delay codes deleted');
 
             $response = [
                 'flasher' => Flasher::render(),
@@ -247,6 +247,6 @@ class AdminDelayCodeController extends Controller
         DelayCode::whereIn('id', $selectedIds)
             ->update(['email_notification_group' => $request->input('email_notification_group')]);
 
-        return response()->json(['message' => 'Selected delay codes updated successfully']);
+        return response()->json(['message' => 'Selected delay codes updated']);
     }
 }

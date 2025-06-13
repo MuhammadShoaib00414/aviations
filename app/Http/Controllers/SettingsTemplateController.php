@@ -91,7 +91,7 @@ class SettingsTemplateController extends Controller
         ]);
 
         return redirect()->route('admin.settings.index')
-                        ->with('success', 'Template created successfully');
+                        ->with('success', 'Template created');
     }
 
     public function edit($id)
@@ -141,7 +141,7 @@ class SettingsTemplateController extends Controller
         $template = SettingsTemplate::findOrFail($id);
         $template->delete();
 
-        return redirect()->route('admin.settings.index')->with('success', 'Template deleted successfully');
+        return redirect()->route('admin.settings.index')->with('success', 'Template deleted');
     }
 
     public function update(Request $request, $id)
@@ -171,6 +171,6 @@ class SettingsTemplateController extends Controller
             'logout_time' => $validatedData['logout_time']
         ]);
 
-        return redirect()->route('admin.settings.index')->with('success', 'Template updated successfully');
+        return redirect()->route('admin.settings.index')->with('success', 'Template updated');
     }
 }

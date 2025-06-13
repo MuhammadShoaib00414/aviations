@@ -13,6 +13,7 @@ use App\Models\Employee;
 use App\Models\ClientConfiguration;
 use App\Models\PublicHoliday;
 use App\Models\EmployeeOffDay;
+use App\Models\Module;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -68,6 +69,28 @@ class LeaveTypeController extends Controller
         $leaveType->color       = $request->color;
         $leaveType->created_by = \Auth::id();
         $leaveType->save();
+
+        // Save User Activity Here
+
+        $CreatedValue = [
+            ['key' => 'Title', 'value' => ucwords($request->title)],
+            ['key' => 'Days', 'value' => $request->days . ' Days'],
+            ['key' => 'Color', 'value' => $request->color],
+        ];
+
+        $module = Module::where('name', 'Leave Type')->first();
+
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' => ucwords($request->title)
+            ]
+        );
+
         return redirect()->back()->with('success', 'Leave type created.');
         //        } else {
         //            return redirect()->back()->with('error', __('Permission denied.'));
@@ -80,31 +103,87 @@ class LeaveTypeController extends Controller
     {
 
 
-            $validator = \Validator::make(
-                $request->all(),
-                [
-                    'title' => 'required',
-                    'days' => 'required',
-                    'color' => 'required'
-                ]
-            );
+        $validator = \Validator::make(
+            $request->all(),
+            [
+                'title' => 'required',
+                'days' => 'required',
+                'color' => 'required'
+            ]
+        );
 
-            if ($validator->fails()) {
-                $messages = $validator->getMessageBag();
+        if ($validator->fails()) {
+            $messages = $validator->getMessageBag();
 
-                return redirect()->back()->with('error', $messages->first());
+            return redirect()->back()->with('error', $messages->first());
+        }
+
+        $leaveType = LeaveType::find($id);
+
+
+        // Save User Activity Here
+
+        $oldValues = [
+            'Title' => ucwords($leaveType->title),
+            'Days' => $leaveType->days . ' Days',
+            'Color' => $leaveType->color,
+        ];
+
+        $newValues = [
+            'Title' => ucwords($request->title),
+            'Days' => $request->days . ' Days',
+            'Color' => $request->color,
+        ];
+
+        $changedValues = [];
+
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Leave Type')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
             }
 
-            $leaveType = LeaveType::find($id);
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => ucwords($request->title)
+                ]
+            );
+        }
 
 
-            $leaveType->title = $request->title;
-            $leaveType->days  = $request->days;
-            $leaveType->color       = $request->color;
-            $leaveType->created_by = \Auth::id();
-            $leaveType->save();
-            return redirect()->back()->with('success', 'Leave Type updated.');
-
+        $leaveType->title = $request->title;
+        $leaveType->days  = $request->days;
+        $leaveType->color       = $request->color;
+        $leaveType->created_by = \Auth::id();
+        $leaveType->save();
+        return redirect()->back()->with('success', 'Leave Type updated.');
     }
 
     public function deleteLeaveType($id)
@@ -113,12 +192,24 @@ class LeaveTypeController extends Controller
         $leaveType = LeaveType::find($id);
         $leave  = Leave::where('leave_type_id', $id)->get();
         if (count($leave) == 0) {
+
+            // Save User Activity Here
+
+            $module = Module::where('name', 'Leave Type')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Deleted',
+                    'name' => ucwords($leaveType->title)
+                ]
+            );
+
             $leaveType->delete();
         } else {
             return redirect()->back()->with('error', 'This leave Type has leave. Please remove the leave from this leave Type.');
         }
         return redirect()->back()->with('success', 'Leave Type deleted.');
-
     }
 
     // Profile Leave Request
@@ -228,8 +319,8 @@ class LeaveTypeController extends Controller
                     </a>';
                 }
 
-                return '<div class="'.$class.' text-light text-center rounded w-75px h-15px pb-5" data-bs-toggle="modal"
-                data-bs-target="#pendingInfoLeavesDetails" data-leave-id="'.$row->id.'">'.$status.'</div>';
+                return '<div class="' . $class . ' text-light text-center rounded w-75px h-15px pb-5" data-bs-toggle="modal"
+                data-bs-target="#pendingInfoLeavesDetails" data-leave-id="' . $row->id . '">' . $status . '</div>';
             })
 
             ->addColumn('leave_type', function ($row) {
@@ -256,7 +347,7 @@ class LeaveTypeController extends Controller
                     <a href="' . $fileUrl . '" download title="Download">
                         <i class="fa fa-download" style="margin-right: 5px;"></i>
                     </a>
-                    <button class="viewDocumentBtn" data-name="'. $row->employees?->name . '" data-url="' . $row->leave_attachment . '"  title="View">
+                    <button class="viewDocumentBtn" data-name="' . $row->employees?->name . '" data-url="' . $row->leave_attachment . '"  title="View">
                         <i class="fa fa-eye"></i>
                     </button>';
                 }
@@ -299,16 +390,17 @@ class LeaveTypeController extends Controller
 
     // Calculate Total Days
 
-    public function calculateTotalDays(Request $request) {
+    public function calculateTotalDays(Request $request)
+    {
         $start = Carbon::parse($request->start_date);
         $end = Carbon::parse($request->end_date);
 
         $user = Auth::user()->id;
         $staff_id = $request->staff_id;
 
-        if($staff_id){
+        if ($staff_id) {
             $employeeId = $request->staff_id;
-        }else{
+        } else {
             $employee = Employee::where('user_id', $user)->select('id')->first();
             $employeeId = $employee->id;
         }
@@ -359,5 +451,4 @@ class LeaveTypeController extends Controller
 
         return response()->json(['total_days' => $totalDays]);
     }
-
 }

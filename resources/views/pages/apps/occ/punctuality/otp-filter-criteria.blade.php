@@ -795,11 +795,11 @@
 
 
         function getBgColorClass(timeCategory) {
-            if (timeCategory === "On-Time") return "bg-success";
-            if (timeCategory === "Within 15 mins") return "bg-success bg-opacity-50";
-            if (timeCategory === "Within 30 mins") return "bg-danger bg-opacity-25";
-            if (timeCategory === "Within 60 mins") return "bg-danger bg-opacity-50";
-            if (timeCategory === "Above 60 mins") return "bg-danger";
+            if (timeCategory === "On-Time") return "bg-green";
+            if (timeCategory === "Within 15 mins") return "bg-blue";
+            if (timeCategory === "Within 30 mins") return "thirtyMinutes";
+            if (timeCategory === "Within 60 mins") return "sixtyMinutes";
+            if (timeCategory === "Above 60 mins") return "bg-pink";
             return "";
         }
 

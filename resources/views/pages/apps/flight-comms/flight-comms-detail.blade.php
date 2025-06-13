@@ -1786,11 +1786,26 @@
         chatBox.scrollTop(chatBox[0].scrollHeight);
     }
 
-    function chat() {
-        var chat_message = document.getElementById('chat_message').value;
+    async function chat() {
+        var chat_message = document.getElementById('chat_message');
         var flight_id = document.getElementById('c_flight_id').value;
 
-        $.ajax({
+        const message = chat_message.value.trim();
+        if (message === '') return;
+
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+        await addDoc(chatRef, {
+            message: message,
+            sender_id: userId,
+            message_type: 'simple',
+            created_at: new Date(),
+            read_by: [userId]
+        });
+
+        chat_message.value = '';
+
+        {{-- $.ajax({
             type: 'POST',
             url: 'flight-comm/chat_send',
             data: {
@@ -1823,7 +1838,7 @@
             error: function() {
                 alert('An error occurred while sending chat.');
             },
-        });
+        }); --}}
     }
 
     function attach_send() {
@@ -1873,9 +1888,126 @@
         });
     }
 
+    async function markMessagesAsRead(flight_id, user_id) {
+        const chatRef = collection(db, 'chats', flight_id, 'messages');
+
+        onSnapshot(chatRef, (snapshot) => {
+            snapshot.forEach(async (docSnap) => {
+                const data = docSnap.data();
+                if (!data.read_by?.includes(user_id)) {
+                    const msgRef = doc(db, 'chats', flight_id, 'messages', docSnap.id);
+                    await updateDoc(msgRef, {
+                        read_by: arrayUnion(user_id)
+                    });
+                }
+            });
+        });
+
+        $(".msg-count-" + flight_id).html("");
+        
+        {{-- let count = await getUnreadCount(flight_id);
+        if (count > 0) {
+            let counter_html = `
+                <div class="badge badge-success" style="font-size: 0.75rem; padding: 3px 6px; border-radius: 12px;">
+                    ${count}
+                </div>`;
+            $(".msg-count-" + flight_id).html(counter_html);
+        } else {
+            $(".msg-count-" + flight_id).html("");
+        } --}}
+    }
+
 
 
     function get_chat(flight_id = "") {
+        if (flight_id == "") {
+            flight_id = $('#c_flight_id').val();
+        }
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+        const q = query(chatRef, orderBy('created_at'));
+        var chatBox = document.getElementById("chat-body");
+
+        onSnapshot(q, (snapshot) => {
+            chatBox.innerHTML = '';
+            let lastSenderId = null; // 🔑 Track last sender here
+
+            snapshot.forEach(doc => {
+                const msg = doc.data();
+                if (msg.message_type == "simple") {
+                    const html = simpleMessageView(msg, lastSenderId);
+                    chatBox.innerHTML += html;
+                    lastSenderId = msg.sender_id; // 🔄 Update after rendering
+                }
+            });
+
+            scrollToBottom();
+        });
+
+        markMessagesAsRead(String(flight_id), userId);
+    }
+
+    function simpleMessageView(msg, lastSenderId) {
+        var html = "";
+
+        var date = new Date(msg.created_at.seconds * 1000);
+        var options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+
+        var initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        // ✅ Only show name/airport if different from last message sender
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        if (msg.sender_id == userId) {
+            html = `<div class="answer right float-end">
+                <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
+                <div class="chat-message text text-dark">
+                    ${nameHtml}
+                    <div class="message-text p-1 rounded">${msg.message}</div>
+                    <div class="text-end chat-datetime">${formattedTime}</div>
+                </div>
+            </div>`;
+        } else {
+            html = `<div class="answer left text-start float-start">
+                <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
+                <div class="chat-message text text-dark">
+                    ${nameHtml}
+                    <div class="message-text p-1 rounded">${msg.message}</div>
+                    <div class="text-end chat-datetime">${formattedTime}</div>
+                </div>
+            </div>`;
+        }
+
+        return html;
+    }
+
+
+
+
+
+    {{-- function get_chat(flight_id = "") {
         if (flight_id == "") {
             flight_id = $('#c_flight_id').val();
         }
@@ -1904,7 +2036,7 @@
         });
 
         return "get_chat";
-    }
+    } --}}
 
     function seenMessage(flight_id) {
         if (flight_id == "") {

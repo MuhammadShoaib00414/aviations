@@ -845,7 +845,7 @@ class FlightController extends Controller
             flightSequenceStore($flt->flight_datetime);
 
             $reply = 1;
-            $msgs = "Flight update successfully.";
+            $msgs = "Flight update";
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -855,7 +855,7 @@ class FlightController extends Controller
             DB::commit();
 
             // return ajax_form_response($msg, true, '');
-            Flasher::addSuccess("Flight update successfully.");
+            Flasher::addSuccess("Flight update");
 
             return response()->json([
                 'status' => true,

@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Trainings And Office Duties
+        Trainings And Other Duties
     @endsection
     @push('styles')
         <style>
@@ -30,7 +30,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">HR</a></li>
-                <li><a href="#" class="w-250px secondStep">Trainings Office Duties</a></li>
+                <li><a href="#" class="w-250px secondStep">Trainings & Other Duties</a></li>
             </ul>
         </div>
     </div>

@@ -37,7 +37,7 @@ class LicenseApprovalEmailNotifiController extends Controller
             'email_body' => $request->email_body,
         ]);
 
-        return redirect()->route('admin.license-approvals.index')->with('success', 'License approval created successfully');
+        return redirect()->route('admin.license-approvals.index')->with('success', 'License approval created');
     }
 
     /**
@@ -72,7 +72,7 @@ class LicenseApprovalEmailNotifiController extends Controller
             'email_body' => $request->email_body,
         ]);
 
-        return redirect()->route('admin.license-approvals.index')->with('success', 'License approval updated successfully');
+        return redirect()->route('admin.license-approvals.index')->with('success', 'License approval updated');
     }
 
     /**
@@ -83,6 +83,6 @@ class LicenseApprovalEmailNotifiController extends Controller
         $licenseApproval = LicenseApprovalEmailNotifi::findOrFail($id);
         $licenseApproval->delete();
 
-        return redirect()->route('admin.license-approvals.index')->with('success', 'License approval deleted successfully');
+        return redirect()->route('admin.license-approvals.index')->with('success', 'License approval deleted');
     }
 }

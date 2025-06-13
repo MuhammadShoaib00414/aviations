@@ -1,4 +1,11 @@
 <style>
+    .accordion-button::after {
+        display: none;
+    }
+.form-check-input:checked {
+    background-color: rgb(0, 89, 255);
+    border-color: rgb(0, 89, 255);
+}
     .input:focus~label,
     input:valid~label,
     select:valid~label,
@@ -54,34 +61,123 @@
         background: green;
         border-radius: 3px;
     }
+
+    .loader-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(95, 95, 95, 0.6);
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .plane-animation {
+        width: 200px;
+        height: 200px;
+        background-image: url('/storage/uploads/sample/loader-blue.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        animation: fly-plane 1s linear infinite;
+        /* Faster speed (1s instead of 2s) */
+    }
+
+    @keyframes fly-plane {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        25% {
+            transform: rotate(90deg);
+            /* Negative values for anti-clockwise */
+        }
+
+        50% {
+            transform: rotate(180deg);
+        }
+
+        75% {
+            transform: rotate(270deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+            /* Full anti-clockwise rotation */
+        }
+    }
 </style>
 <div id="flash-message-container">
     {!! Flasher::render() !!}
 </div>
-@can('Staff Profile Permission Edit')
-    <div class="d-flex justify-content-end">
-        <div class="form-check form-switch d-flex align-items-center w-225px">
-            <label class="form-check-label fw-medium w-100 mb-0" for="PermissionEditEnabledBtn">
-                Edit Permissions
-            </label>
-            <input class="form-check-input" type="checkbox" id="PermissionEditEnabledBtn">
-        </div>
-        <button id="PermissionEditBtn" type="button"data-id="{{ $employee->id }}" data-role-id="{{ $role->id }}"
-            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center d-none">Save
-            <i class="fa-save fa-solid"></i></button>
-    </div>
-@endcan
-<div class="data-table table-responsive">
-    <table class="table tableStandard table-striped table-sm mb-0" id="StaffProfilePermissionTable">
-        <thead>
-            <tr>
-                <th style="background: #2e4362 !important;color:white !important" class="align-middle">Module</th>
-            </tr>
-        </thead>
-        <tbody>
+<div id="permission-plane-loader" class="loader-overlay">
+    <div class="plane-animation"></div>
+</div>
+<ul class="nav nav-tabs nav-line-tabs px-3" role="tablist">
+    <li class="nav-item-inner ms-1" role="presentation">
+        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative active"
+            href="#generalTab" id="">
+            {{ __('General') }}
+            <span class="underline"></span>
+        </a>
+    </li>
+    <li class="nav-item-inner ms-3" role="presentation">
+        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+            class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative"
+            href="#modules-permissions" id="ModulePermissionTabBtn">
+            {{ __('Airline/Airport') }}
+            <span class="underline"></span>
+        </a>
+    </li>
+</ul>
 
-        </tbody>
-    </table>
+<div class="tab-content">
+    @can('Staff Profile Permission View')
+        <div class="tab-pane fade active show" id="generalTab" aria-labelledby="assetTab">
+            <div class="card-body pe-3 ps-4 py-2">
+                @can('Staff Profile Permission Edit')
+                    <div class="d-flex justify-content-end">
+                        <div class="form-check form-switch d-flex align-items-center w-225px">
+                            <label class="form-check-label fw-medium w-100 mb-0 ms-2" for="PermissionEditEnabledBtn">
+                                Edit Permissions
+                            </label>
+                            <input class="form-check-input h-25px w-75px" type="checkbox" id="PermissionEditEnabledBtn">
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <button id="PermissionEditBtn" type="button"data-id="{{ $employee->id }}"
+                            data-role-id="{{ $role->id }}"
+                            class="w-65px submitButton h-25px submitButton-green d-flex justify-content-between align-items-center d-none me-0">Save
+                            <i class="fa-save fa-solid"></i></button>
+                    </div>
+                @endcan
+                {{-- <div class="data-table table-responsive">
+                    <table class="table tableStandard table-striped table-sm mb-0" id="StaffProfilePermissionTable">
+                        <thead>
+                            <tr>
+                                <th style="background: #2e4362 !important;color:white !important" class="align-middle">
+                                    Module</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </div> --}}
+                <div class="data-table table-responsive">
+                    <div id="StaffProfilePermissionTable"></div>
+                </div>
+
+
+            </div>
+        </div>
+    @endcan
+    <div class="tab-pane fade" id="modules-permissions" role="tabpanel">
+        @include('pages.apps.hr-module.staff-list.module-permissions')
+    </div>
 </div>
 
 <script>
@@ -108,88 +204,142 @@
         //     }
         // });
 
+
         $(document).on('change', "input[type='checkbox']", function() {
             const checkbox = $(this);
             const isChecked = checkbox.is(':checked');
 
-            // Handle parent-to-child propagation
+            // -------------------------------
+            // ✅ PARENT TO CHILD PROPAGATION
+            // -------------------------------
             if (checkbox.hasClass('module-checkbox')) {
-                // Module checkbox changed - update all submodules, links, sublinks and permissions
                 const moduleId = checkbox.data('id');
                 $(`.module-${moduleId}`).prop('checked', isChecked);
             } else if (checkbox.hasClass('submodule-checkbox')) {
-                // Submodule checkbox changed - update all links, sublinks and permissions
                 const submoduleId = checkbox.val();
                 $(`.submodule-${submoduleId}`).prop('checked', isChecked);
-            } else if (checkbox.attr('id') && checkbox.attr('id').startsWith('link-')) {
-                // Link checkbox changed - update all sublinks and permissions
+            } else if (checkbox.attr('id')?.startsWith('link-')) {
                 const linkId = checkbox.val();
                 $(`.link-${linkId}`).prop('checked', isChecked);
-            } else if (checkbox.attr('id') && checkbox.attr('id').startsWith('sublink-')) {
-                // Sublink checkbox changed - update all permissions
+            } else if (checkbox.attr('id')?.startsWith('sublink-')) {
                 const sublinkId = checkbox.val();
                 $(`.sublink-${sublinkId}`).prop('checked', isChecked);
             }
 
-            // Handle child-to-parent propagation
-            if (isChecked) {
-                // Get all classes of the current checkbox
-                const classes = checkbox.attr('class') ? checkbox.attr('class').split(' ') : [];
+            // -------------------------------
+            // ✅ CHILD TO PARENT PROPAGATION
+            // -------------------------------
+            const classes = checkbox.attr('class') ? checkbox.attr('class').split(' ') : [];
 
-                // Check parent checkboxes
+            if (isChecked) {
                 classes.forEach(cls => {
-                    if (cls.startsWith('module-')) {
-                        $(`#module-${cls.replace('module-', '')}`).prop('checked', true);
-                    } else if (cls.startsWith('submodule-')) {
-                        $(`#submodule-${cls.replace('submodule-', '')}`).prop('checked', true);
+                    if (cls.startsWith('sublink-')) {
+                        const sublinkId = cls.replace('sublink-', '');
+                        $(`#sublink-${sublinkId}`).prop('checked', true);
+
+                        const linkId = $(`#sublink-${sublinkId}`).data('link-id');
+                        if (linkId) {
+                            $(`#link-${linkId}`).prop('checked', true);
+
+                            const submoduleId = $(`#link-${linkId}`).data('submodule-id');
+                            if (submoduleId) {
+                                $(`#submodule-${submoduleId}`).prop('checked', true);
+
+                                const moduleId = $(`#submodule-${submoduleId}`).data(
+                                    'module-id');
+                                if (moduleId) {
+                                    $(`#module-${moduleId}`).prop('checked', true);
+                                }
+                            }
+                        }
                     } else if (cls.startsWith('link-')) {
-                        $(`#link-${cls.replace('link-', '')}`).prop('checked', true);
-                    } else if (cls.startsWith('sublink-')) {
-                        $(`#sublink-${cls.replace('sublink-', '')}`).prop('checked', true);
+                        const linkId = cls.replace('link-', '');
+                        $(`#link-${linkId}`).prop('checked', true);
+                    } else if (cls.startsWith('submodule-')) {
+                        const submoduleId = cls.replace('submodule-', '');
+                        $(`#submodule-${submoduleId}`).prop('checked', true);
+                    } else if (cls.startsWith('module-')) {
+                        const moduleId = cls.replace('module-', '');
+                        $(`#module-${moduleId}`).prop('checked', true);
                     }
                 });
 
-                // Special case: If a permission is checked, check its sublink
-                if (checkbox.attr('id') && checkbox.attr('id').includes('permission-')) {
+                // Permission → Sublink
+                if (checkbox.attr('id')?.includes('permission-')) {
                     const sublinkClass = checkbox.attr('class').match(/sublink-\d+/);
                     if (sublinkClass) {
-                        $(`#${sublinkClass[0].replace('sublink-', 'sublink-')}`).prop('checked', true);
+                        const sublinkId = sublinkClass[0].replace('sublink-', '');
+                        $(`#sublink-${sublinkId}`).prop('checked', true);
                     }
                 }
             } else {
-                // Get all classes of the current checkbox
-                const classes = checkbox.attr('class') ? checkbox.attr('class').split(' ') : [];
-
-                // Uncheck parent checkboxes if no children are checked
+                // UNCHECK LOGIC: recursively go up and uncheck if no child is checked
                 classes.forEach(cls => {
+                    if (cls.startsWith('sublink-')) {
+                        const sublinkId = cls.replace('sublink-', '');
+                        if ($(`.sublink-${sublinkId}:checked`).length === 0) {
+                            $(`#sublink-${sublinkId}`).prop('checked', false);
+
+                            const linkId = $(`#sublink-${sublinkId}`).data('link-id');
+                            if (linkId && $(`.link-${linkId}:checked`).length === 0) {
+                                $(`#link-${linkId}`).prop('checked', false);
+
+                                const submoduleId = $(`#link-${linkId}`).data('submodule-id');
+                                if (submoduleId && $(`.submodule-${submoduleId}:checked`)
+                                    .length === 0) {
+                                    $(`#submodule-${submoduleId}`).prop('checked', false);
+
+                                    const moduleId = $(`#submodule-${submoduleId}`).data(
+                                        'module-id');
+                                    if (moduleId && $(`.module-${moduleId}:checked`).length ===
+                                        0) {
+                                        $(`#module-${moduleId}`).prop('checked', false);
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if (cls.startsWith('link-')) {
+                        const linkId = cls.replace('link-', '');
+                        if ($(`.link-${linkId}:checked`).length === 0) {
+                            $(`#link-${linkId}`).prop('checked', false);
+
+                            const submoduleId = $(`#link-${linkId}`).data('submodule-id');
+                            if (submoduleId && $(`.submodule-${submoduleId}:checked`).length ===
+                                0) {
+                                $(`#submodule-${submoduleId}`).prop('checked', false);
+
+                                const moduleId = $(`#submodule-${submoduleId}`).data(
+                                    'module-id');
+                                if (moduleId && $(`.module-${moduleId}:checked`).length === 0) {
+                                    $(`#module-${moduleId}`).prop('checked', false);
+                                }
+                            }
+                        }
+                    }
+
+                    if (cls.startsWith('submodule-')) {
+                        const submoduleId = cls.replace('submodule-', '');
+                        if ($(`.submodule-${submoduleId}:checked`).length === 0) {
+                            $(`#submodule-${submoduleId}`).prop('checked', false);
+
+                            const moduleId = $(`#submodule-${submoduleId}`).data('module-id');
+                            if (moduleId && $(`.module-${moduleId}:checked`).length === 0) {
+                                $(`#module-${moduleId}`).prop('checked', false);
+                            }
+                        }
+                    }
+
                     if (cls.startsWith('module-')) {
                         const moduleId = cls.replace('module-', '');
                         if ($(`.module-${moduleId}:checked`).length === 0) {
                             $(`#module-${moduleId}`).prop('checked', false);
                         }
-                    } else if (cls.startsWith('submodule-')) {
-                        const submoduleId = cls.replace('submodule-', '');
-                        if ($(`.submodule-${submoduleId}:checked`).length === 0) {
-                            $(`#submodule-${submoduleId}`).prop('checked', false);
-                        }
-                    } else if (cls.startsWith('link-')) {
-                        const linkId = cls.replace('link-', '');
-                        if ($(`.link-${linkId}:checked`).length === 0) {
-                            $(`#link-${linkId}`).prop('checked', false);
-                        }
-                    } else if (cls.startsWith('sublink-')) {
-                        const sublinkId = cls.replace('sublink-', '');
-                        if ($(`.sublink-${sublinkId}:checked`).length === 0) {
-                            $(`#sublink-${sublinkId}`).prop('checked', false);
-                        }
                     }
                 });
             }
         });
-
-
-
-
 
 
         // Edit Permission Checkbox Here
@@ -216,7 +366,7 @@
             const RoleID = $(this).data('role-id');
 
             let selectedPermissions = [];
-            $("#StaffProfilePermissionTable tbody")
+            $("#StaffProfilePermissionTable")
                 .find('input[name="permissions[]"]:checked')
                 .each(function() {
                     selectedPermissions.push(parseInt($(this).val()));
@@ -265,13 +415,167 @@
 
         // Fetch Permission Function Here
 
-        function fetchPermission() {
+        //         function fetchPermission() {
 
+        //             const employee = @json($employee);
+        //             const role = @json($role);
+        //             $("#StaffProfilePermissionTable").find("tbody").html(
+        //                 '<tr><td colspan="7" class="text-center">loading permissions...</td></tr>'
+        //             );
+
+        //             $.ajax({
+        //                         url: "{{ route('get-role-permissions') }}",
+        //                         method: "POST",
+        //                         data: {
+        //                             _token: "{{ csrf_token() }}",
+        //                             role_id: role.id,
+        //                             employee_id: employee.id
+        //                         },
+        //                         success: function(response) {
+        //                             console.log("Response from server:", response);
+        //                             if (!response.permissionsByModule || !Array.isArray(response
+        //                                     .permissionsByModule)) {
+        //                                 console.error("permissionsByModule data missing or not an array");
+        //                                 return;
+        //                             }
+
+        //                             let tabNav =
+        //                                 '<ul class="nav nav-tabs nav-line-tabs mb-3" id="moduleTabs" role="tablist">';
+        //                             let tabContent = '<div class="tab-content" id="moduleTabContent">';
+
+        //                             response.permissionsByModule.forEach(function(module, index) {
+        //                                 tabNav += `
+        //                                 <li class="nav-item-inner" role="presentation">
+        //                                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 ${index === 0 ? 'active' : ''}" 
+        //                                     id="tab-${module.permission_id}" 
+        //                                     data-bs-toggle="tab" 
+        //                                     data-bs-target="#module-${module.permission_id}">
+        //                                         ${module.name}
+        //                                     </a>
+        //                                 </li>`;
+        //                             });
+
+        //                             tabContent += `
+        //                 <div class="tab-pane fade ${index === 0 ? 'show active' : ''}" id="module-${module.permission_id}" 
+        //                      role="tabpanel" aria-labelledby="tab-${module.permission_id}">
+        //                     <div class="accordion" id="accordion-${module.permission_id}">
+        //                          <input disabled type="checkbox"  value="${module.permission_id}" name="permissions[]"
+        //                 class="module-checkbox disabled-checkbox h-15px w-15px" data-id="${module.permission_id}"
+        //                 id="module-${module.permission_id}"
+        //                 ${response.role_has_permissions.includes(module.permission_id) ? 'checked' : ''}>
+        //             `;
+
+        //                             module.children.forEach(function(subModule, subIndex) {
+        //                                 tabContent += `
+
+        //                     <div class="accordion-item">
+        //                         <h2 class="accordion-header" id="heading-${subModule.permission_id}">
+        //                             <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse"
+        //                                     data-bs-target="#collapse-${subModule.permission_id}" aria-expanded="false"
+        //                                     aria-controls="collapse-${subModule.permission_id}">
+        // <span>${subModule.name}</span>
+
+        //                             </button>
+        //                         </h2>
+        //                        <div id="collapse-${subModule.permission_id}" class="accordion-collapse collapse"
+        //  aria-labelledby="heading-${subModule.permission_id}">
+        //                             <div class="accordion-body">
+        //                                 <table class="table tableStandard table-striped table-sm mb-0">
+        //                                     <thead>
+        //                                         <tr>
+        //                                             <th class="align-middle" style="width: 20%;">Link</th>
+        //                                             <th class="align-middle" style="width: 20%;">Sublink</th>
+        //                                             <th class="align-middle">Create</th>
+        //                                             <th class="align-middle">View</th>
+        //                                             <th class="align-middle">Edit</th>
+        //                                             <th class="align-middle">Delete</th>
+        //                                             <th class="align-middle">Export</th>
+        //                                         </tr>
+        //                                     </thead>
+        //                                     <tbody>
+        //                 `;
+
+        //                                 subModule.children.forEach(function(link) {
+        //                                     link.children.forEach(function(sublink) {
+        //                                         tabContent += `
+        //                             <tr>
+        //                                 <td style="border-right: 1px solid lightgray !important;width="20%">${renderLinkCheckbox(link, response.role_has_permissions)}</td>
+        //                                 <td style="border: 1px solid lightgray !important;width="20%">${renderLinkCheckbox(sublink, response.role_has_permissions)}</td>
+        //                                 <td style="border: 1px solid lightgray !important;width="10%">${renderPermissionCheckbox('Create', sublink, response.role_has_permissions)}</td>
+        //                                 <td style="border: 1px solid lightgray !important;width="10%">${renderPermissionCheckbox('View', sublink, response.role_has_permissions)}</td>
+        //                                 <td style="border: 1px solid lightgray !important;width="10%">${renderPermissionCheckbox('Edit', sublink, response.role_has_permissions)}</td>
+        //                                 <td style="border: 1px solid lightgray !important;width="10%">${renderPermissionCheckbox('Delete', sublink, response.role_has_permissions)}</td>
+        //                                 <td style="border: 1px solid lightgray !important;width="10%">${renderPermissionCheckbox('Export', sublink, response.role_has_permissions)}</td>
+        //                             </tr>
+        //                         `;
+        //                                     });
+        //                                 });
+
+        //                                 tabContent += `
+        //                                     </tbody>
+        //                                 </table>
+        //                             </div>
+        //                         </div>
+        //                     </div>
+        //                 `;
+        //                             });
+
+        //                             tabContent += `
+        //                     </div>
+        //                 </div>
+        //             `;
+        //                         });
+
+        //                     tabNav += '</ul>'; tabContent += '</div>';
+
+        //                     $('#StaffProfilePermissionTable').html(tabNav + tabContent);
+        //                 },
+        //                 error: function(xhr, status, error) {
+        //                     console.error("Failed to fetch permissions:", error);
+        //                 }
+        //         });
+        // }
+
+        // function renderPermissionCheckbox(type, sublink, rolePermissions) {
+        //     if (!sublink.children) return '';
+
+        //     const permission = sublink.children.find(p => p.name.toLowerCase() === type.toLowerCase());
+        //     if (!permission) return '';
+
+        //     const isChecked = rolePermissions.includes(permission.permission_id) ? 'checked' : '';
+        //     return `
+        //         <div class="checkbox-containers align-items-center">
+        //             <input type="checkbox" class="h-15px w-15px" disabled
+        //                    id="${type.toLowerCase()}-permission-${permission.permission_id}"
+        //                    value="${permission.permission_id}" name="permissions[]" ${isChecked}>
+        //             <label class="mb-0 ms-2 h-15px"for="${type.toLowerCase()}-permission-${permission.permission_id}">${type}</label>
+        //         </div>
+        //     `;
+        // }
+
+        // function renderLinkCheckbox(item, rolePermissions) {
+        //     if (!item.permission_id) return item.name; // Fallback if no permission ID
+
+        //     const isChecked = rolePermissions.includes(item.permission_id) ? 'checked' : '';
+        //     return `
+        // <div class="checkbox-containers align-items-center">
+        //     <input type="checkbox" class="h-15px w-15px" disabled 
+        //            id="link-permission-${item.permission_id}"
+        //            value="${item.permission_id}" name="permissions[]" ${isChecked}>
+        //     <label class="mb-0 ms-2 h-15px" for="link-permission-${item.permission_id}">${item.name}</label>
+        // </div>
+        // `;
+        // }
+
+        // Fetch Permission Function Here
+        // Fetch Permission Function Here
+        function fetchPermission() {
             const employee = @json($employee);
             const role = @json($role);
-            $("#StaffProfilePermissionTable").find("tbody").html(
-                '<tr><td colspan="7" class="text-center">loading permissions...</td></tr>'
+            $("#StaffProfilePermissionTable").html(
+                '<div class="text-center">loading permissions...</div>'
             );
+            document.getElementById('permission-plane-loader').style.display = 'flex';
 
             $.ajax({
                 url: "{{ route('get-role-permissions') }}",
@@ -282,211 +586,223 @@
                     employee_id: employee.id
                 },
                 success: function(response) {
-                    // console.log(response);
                     if (response.success) {
-                        let permissionsHtml = "";
+                        let tabNav =
+                            '<ul class="nav nav-tabs nav-line-tabs mb-3" id="moduleTabs" role="tablist">';
+                        let tabContent = '<div class="tab-content" id="moduleTabContent">';
 
                         // Module loop
-                        response.permissionsByModule.forEach((module) => {
-                            // Module row with collapse trigger
-                            permissionsHtml += `
-        <tr data-bs-toggle="collapse" data-bs-target="#collapse${module.permission_id}"
-            aria-expanded="false" aria-controls="collapse${module.permission_id}">
-            <td class="checkbox-containers align-items-center h-25px">
-                <input disabled type="checkbox"  value="${module.permission_id}" name="permissions[]"
-                    class="module-checkbox disabled-checkbox h-15px w-15px" data-id="${module.permission_id}"
-                    id="module-${module.permission_id}"
-                    ${response.role_has_permissions.includes(module.permission_id) ? 'checked' : ''}>
-                <label class="mb-0 ms-2 h-15px" for="module-${module.permission_id}">${module.name}</label>
-            </td>
-        </tr>
-        <tr class="collapse" id="collapse${module.permission_id}">
-            <td style="padding:3px !important">
-                <div class="data-table table-responsive">
-                    <table class="table tableStandard table-striped table-sm mb-0">
-                        <thead class="h-30px">
-                            <tr>
-                                <th class="align-middle">Sub Modules</th>
-                                <th class="align-middle">Links</th>
-                                <th class="align-middle">Sub Links</th>
-                                <th class="align-middle" colspan="5">Permission</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-        `;
+                        response.permissionsByModule.forEach((module, index) => {
+                            // Tab navigation item
+                            tabNav += `
+                                <li class="nav-item-inner" role="presentation">
+                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 ${index === 0 ? 'active' : ''}" 
+                                    id="tab-${module.permission_id}" 
+                                    data-bs-toggle="tab" 
+                                    data-bs-target="#module-${module.permission_id}" 
+                                    type="button" role="tab" 
+                                    aria-controls="module-${module.permission_id}" 
+                                    aria-selected="${index === 0 ? 'true' : 'false'}">
+                                        ${module.name}
+                                    </a>
+                                </li>`;
+
+                            // Tab content panel
+                            tabContent += `
+                                    <div class="tab-pane fade ${index === 0 ? 'show active' : ''}" 
+                                        id="module-${module.permission_id}" 
+                                        role="tabpanel" 
+                                        aria-labelledby="tab-${module.permission_id}">
+                                        
+                                        <!-- Module Checkbox (Added as per old UI) -->
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="checkbox-containers align-items-center h-15px">
+                                            <input disabled type="checkbox" value="${module.permission_id}" 
+                                                name="permissions[]"
+                                                class="disabled-checkbox h-15px w-15px me-2 module-checkbox" 
+                                                id="module-${module.permission_id}"
+                                                data-id="${module.permission_id}"
+                                                ${response.role_has_permissions.includes(module.permission_id) ? 'checked' : ''}>
+                                                </div>
+                                            <label class="mb-0 ms-2 h-15px fw-bold" for="module-${module.permission_id}">
+                                                ${module.name} Module Permissions
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="accordion" id="accordion-${module.permission_id}">
+                                    `;
 
                             // Sub-modules loop
-                            module.children.forEach((subModule, subModuleIndex) => {
-                                if (subModuleIndex > 0) {
-                                    permissionsHtml += `<tr>`;
-                                }
+                            module.children.forEach((subModule) => {
+                                tabContent += `
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header" id="heading-${subModule.permission_id}">
+                                         <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#collapse-${subModule.permission_id}" aria-expanded="false"
+                                                aria-controls="collapse-${subModule.permission_id}">
+                                                <div class="d-flex align-items-center">
+                                                    <!-- Sub-module Checkbox (Added as per old UI) -->
+                                                    <div class="checkbox-containers align-items-center h-15px">
+                                                        <input disabled type="checkbox" value="${subModule.permission_id}" name="permissions[]"
+                                                            data-module-id='${module.permission_id}'
+                                                            class="disabled-checkbox module-${module.permission_id} h-15px w-15px me-2 submodule-checkbox"
+                                                            id="submodule-${subModule.permission_id}"
+                                                            ${response.role_has_permissions.includes(subModule.permission_id) ? 'checked' : '' }>
+                                                    </div>
+                                                    <label class="mb-0 ms-2 h-15px" for="submodule-${subModule.permission_id}">
+                                                        ${subModule.name}
+                                                    </label>
+                                                </div>
+                                            </button>
+                                        </h2>
+                                        
+                                        <div id="collapse-${subModule.permission_id}" 
+                                            class="accordion-collapse collapse"
+                                            aria-labelledby="heading-${subModule.permission_id}">
+                                            <div class="accordion-body p-0">
+                                                <div class="table-responsive">
+                                                    <table class="table tableStandard table-striped table-sm mb-0">
+                                                        <thead class="h-30px">
+                                                            <tr>
+                                                                <th class="align-middle" style="width: 20%;">Links</th>
+                                                                <th class="align-middle" style="width: 20%;">Sub Links</th>
+                                                                <th class="align-middle" style="width: 12%;">Create</th>
+                                                                <th class="align-middle" style="width: 12%;">View</th>
+                                                                <th class="align-middle" style="width: 12%;">Edit</th>
+                                                                <th class="align-middle" style="width: 12%;">Delete</th>
+                                                                <th class="align-middle" style="width: 12%;">Export</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>`;
 
-                                // Sub Module Name
-                                permissionsHtml += `
-            <td class="checkbox-containers align-items-center h-25px" rowspan="${subModule.row_span}" style="border-right: 1px solid lightgray !important;width:20%">
-                <input type="checkbox" value="${subModule.permission_id}"
-                    name="permissions[]"
-                    disabled
-                    class="module-${module.permission_id} submodule-checkbox h-15px w-15px"
-                    data-id="${module.permission_id}"
-                    id="submodule-${subModule.permission_id}"
-                    ${response.role_has_permissions.includes(subModule.permission_id) ? 'checked' : ''}>
-                <label class="mb-0 ms-2 h-15px" for="submodule-${subModule.permission_id}">${subModule.name}</label>
-            </td>
-            `;
-
-                                // Links and Permissions
-                                subModule.children.forEach((subLink,
-                                    subLinkIndex) => {
-                                    if (subLinkIndex > 0) {
-                                        permissionsHtml += `<tr>`;
-                                    }
-
-                                    // Link Name
-                                    permissionsHtml += `
-                <td class="checkbox-containers align-items-center h-25px" rowspan="${subLink.row_span}" style="border: 1px solid lightgray !important;width:20%">
-                    ${subLink.name ? `
-                    <input type="checkbox" value="${subLink.permission_id}"
-                        name="permissions[]"
-                        disabled
-                        class="module-${module.permission_id} submodule-${subModule.permission_id} h-15px w-15px"
-                        id="link-${subLink.permission_id}"
-                        ${response.role_has_permissions.includes(subLink.permission_id) ? 'checked' : ''}>
-                    <label class="mb-0 ms-2 h-15px" for="link-${subLink.permission_id}">${subLink.name}</label>
-                    ` : ''}
-                </td>
-                `;
-
-                                    // Sub-links
-                                    subLink.children.forEach((subLink1,
-                                        subLinkIndex1) => {
-                                        if (subLinkIndex1 > 0) {
-                                            permissionsHtml +=
-                                                `<tr>`;
-                                        }
-
-                                        // Sub-link Name
-                                        permissionsHtml += `
-                    <td class="checkbox-containers align-items-center h-25px" style="border: 1px solid lightgray !important;width:20%">
-                        ${subLink1.name ? `
-                        <input type="checkbox" value="${subLink1.permission_id}"
-                            name="permissions[]"
-                            disabled
-                            class="module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id}"
-                            id="sublink-${subLink1.permission_id}"
-                            ${response.role_has_permissions.includes(subLink1.permission_id) ? 'checked' : ''}>
-                        <label class="mb-0 ms-2 h-15px" for="sublink-${subLink1.permission_id}">${subLink1.name}</label>
-                        ` : ''}
-                    </td>
-                    `;
-
-                                        // Permissions
-                                        permissionsHtml += `
-                    <td class="checkbox-containers align-items-center h-25px" style="border: 1px solid lightgray !important;width:10%">
-                        ${subLink1.children?.find(p => p.name === 'Create') ? `
-                        <input disabled class="form-check-input1 module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id} sublink-${subLink1.permission_id}"
-                            name="permissions[]" type="checkbox"
-                            value="${subLink1.children.find(p => p.name === 'Create').permission_id}"
-                            id="c-permission-${subLink1.children.find(p => p.name === 'Create').permission_id}"
-                            ${response.role_has_permissions.includes(subLink1.children.find(p => p.name === 'Create').permission_id) ? 'checked' : ''}>
-                        <label class="mb-0 ms-2 h-15px"
-                            for="c-permission-${subLink1.children.find(p => p.name === 'Create').permission_id}">Create</label>
-                        ` : ''}
-                    </td>
-
-                    <td class="checkbox-containers align-items-center h-25px" style="border: 1px solid lightgray !important;width:10%">
-                        ${subLink1.children?.find(p => p.name === 'View') ? `
-                        <input disabled class="form-check-input1 module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id} sublink-${subLink1.permission_id}"
-                            name="permissions[]" type="checkbox"
-                            value="${subLink1.children.find(p => p.name === 'View').permission_id}"
-                            id="v-permission-${subLink1.children.find(p => p.name === 'View').permission_id}"
-                            ${response.role_has_permissions.includes(subLink1.children.find(p => p.name === 'View').permission_id) ? 'checked' : ''}>
-                        <label class="mb-0 ms-2 h-15px"
-                            for="v-permission-${subLink1.children.find(p => p.name === 'View').permission_id}">View</label>
-                        ` : ''}
-                    </td>
-
-                    <td class="checkbox-containers align-items-center h-25px" style="border: 1px solid lightgray !important;width:10%">
-                        ${subLink1.children?.find(p => p.name === 'Edit') ? `
-                        <input disabled class="form-check-input1 module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id} sublink-${subLink1.permission_id}"
-                            name="permissions[]" type="checkbox"
-                            value="${subLink1.children.find(p => p.name === 'Edit').permission_id}"
-                            id="e-permission-${subLink1.children.find(p => p.name === 'Edit').permission_id}"
-                            ${response.role_has_permissions.includes(subLink1.children.find(p => p.name === 'Edit').permission_id) ? 'checked' : ''}>
-                        <label class="mb-0 ms-2 h-15px"
-                            for="e-permission-${subLink1.children.find(p => p.name === 'Edit').permission_id}">Edit</label>
-                        ` : ''}
-                    </td>
-
-                    <td class="checkbox-containers align-items-center h-25px" style="border: 1px solid lightgray !important;width:10%">
-                        ${subLink1.children?.find(p => p.name === 'Delete') ? `
-                        <input disabled class="form-check-input1 module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id} sublink-${subLink1.permission_id}"
-                            name="permissions[]" type="checkbox"
-                            value="${subLink1.children.find(p => p.name === 'Delete').permission_id}"
-                            id="d-permission-${subLink1.children.find(p => p.name === 'Delete').permission_id}"
-                            ${response.role_has_permissions.includes(subLink1.children.find(p => p.name === 'Delete').permission_id) ? 'checked' : ''}>
-                        <label class="mb-0 ms-2 h-15px"
-                            for="d-permission-${subLink1.children.find(p => p.name === 'Delete').permission_id}">Delete</label>
-                        ` : ''}
-                    </td>
-
-                    <td class="checkbox-containers align-items-center h-25px" style="border: 1px solid lightgray !important;width:10%">
-                        ${subLink1.children?.find(p => p.name === 'Export') ? `
-                        <input disabled class="form-check-input1 module-${module.permission_id} submodule-${subModule.permission_id} link-${subLink.permission_id} sublink-${subLink1.permission_id}"
-                            name="permissions[]" type="checkbox"
-                            value="${subLink1.children.find(p => p.name === 'Export').permission_id}"
-                            id="d-permission-${subLink1.children.find(p => p.name === 'Export').permission_id}"
-                            ${response.role_has_permissions.includes(subLink1.children.find(p => p.name === 'Export').permission_id) ? 'checked' : ''}>
-                        <label class="mb-0 ms-2 h-15px"
-                            for="d-permission-${subLink1.children.find(p => p.name === 'Export').permission_id}">Export</label>
-                        ` : ''}
-                    </td>
-                    `;
-
-                                        if (subLinkIndex1 > 0) {
-                                            permissionsHtml +=
-                                                `</tr>`;
-                                        }
+                                // Links and sublinks loop
+                                subModule.children.forEach((link) => {
+                                    link.children.forEach((
+                                        sublink) => {
+                                        tabContent += `
+                                                <tr>
+                                                    <td class="checkbox-containers align-items-center h-25px" style="border-right: 1px solid lightgray !important;">
+                                                        <!-- Link Checkbox (Added as per old UI) -->
+                                                        ${link.name ? `
+                                                        <input type="checkbox" value="${link.permission_id}"
+                                                               name="permissions[]"
+                                                               disabled
+                                                               data-submodule-id='${subModule.permission_id}'
+                                                               class="h-15px w-15px module-${module.permission_id} submodule-${subModule.permission_id}"
+                                                               id="link-${link.permission_id}"
+                                                               ${response.role_has_permissions.includes(link.permission_id) ? 'checked' : ''}>
+                                                        <label class="mb-0 ms-2 h-15px" for="link-${link.permission_id}">${link.name}</label>
+                                                        ` : ''}
+                                                    </td>
+                                                    
+                                                    <td class="checkbox-containers align-items-center h-25px" style="border-right: 1px solid lightgray !important;">
+                                                        <!-- Sublink Checkbox (Added as per old UI) -->
+                                                        ${sublink.name ? `
+                                                        <input type="checkbox" value="${sublink.permission_id}"
+                                                               name="permissions[]"
+                                                               disabled
+                                                               data-link-id='${link.permission_id}'
+                                                               class="h-15px w-15px module-${module.permission_id} submodule-${subModule.permission_id} link-${link.permission_id}"
+                                                               id="sublink-${sublink.permission_id}"
+                                                               ${response.role_has_permissions.includes(sublink.permission_id) ? 'checked' : ''}>
+                                                        <label class="mb-0 ms-2 h-15px" for="sublink-${sublink.permission_id}">${sublink.name}</label>
+                                                        ` : ''}
+                                                    </td>
+                                                    
+                                                    <!-- Permission Checkboxes (Added as per old UI) -->
+                                                    <td class="checkbox-containers align-items-center h-25px text-center">
+                                                        ${sublink.children?.find(p => p.name === 'Create') ? `
+                                                        <input disabled class="form-check-input1 h-15px w-15px module-${module.permission_id} submodule-${subModule.permission_id} link-${link.permission_id} sublink-${sublink.permission_id}"
+                                                               name="permissions[]" type="checkbox"
+                                                               value="${sublink.children.find(p => p.name === 'Create').permission_id}"
+                                                               id="c-permission-${sublink.children.find(p => p.name === 'Create').permission_id}"
+                                                               ${response.role_has_permissions.includes(sublink.children.find(p => p.name === 'Create').permission_id) ? 'checked' : ''}>
+                                                        ` : ''}
+                                                    </td>
+                                                    
+                                                    <td class="checkbox-containers align-items-center h-25px text-center">
+                                                        ${sublink.children?.find(p => p.name === 'View') ? `
+                                                        <input disabled class="form-check-input1 h-15px w-15px module-${module.permission_id} submodule-${subModule.permission_id} link-${link.permission_id} sublink-${sublink.permission_id}"
+                                                               name="permissions[]" type="checkbox"
+                                                               value="${sublink.children.find(p => p.name === 'View').permission_id}"
+                                                               id="v-permission-${sublink.children.find(p => p.name === 'View').permission_id}"
+                                                               ${response.role_has_permissions.includes(sublink.children.find(p => p.name === 'View').permission_id) ? 'checked' : ''}>
+                                                        ` : ''}
+                                                    </td>
+                                                    
+                                                    <td class="checkbox-containers align-items-center h-25px text-center">
+                                                        ${sublink.children?.find(p => p.name === 'Edit') ? `
+                                                        <input disabled class="form-check-input1 h-15px w-15px module-${module.permission_id} submodule-${subModule.permission_id} link-${link.permission_id} sublink-${sublink.permission_id}"
+                                                               name="permissions[]" type="checkbox"
+                                                               value="${sublink.children.find(p => p.name === 'Edit').permission_id}"
+                                                               id="e-permission-${sublink.children.find(p => p.name === 'Edit').permission_id}"
+                                                               ${response.role_has_permissions.includes(sublink.children.find(p => p.name === 'Edit').permission_id) ? 'checked' : ''}>
+                                                        ` : ''}
+                                                    </td>
+                                                    
+                                                    <td class="checkbox-containers align-items-center h-25px text-center">
+                                                        ${sublink.children?.find(p => p.name === 'Delete') ? `
+                                                        <input disabled class="form-check-input1 h-15px w-15px module-${module.permission_id} submodule-${subModule.permission_id} link-${link.permission_id} sublink-${sublink.permission_id}"
+                                                               name="permissions[]" type="checkbox"
+                                                               value="${sublink.children.find(p => p.name === 'Delete').permission_id}"
+                                                               id="d-permission-${sublink.children.find(p => p.name === 'Delete').permission_id}"
+                                                               ${response.role_has_permissions.includes(sublink.children.find(p => p.name === 'Delete').permission_id) ? 'checked' : ''}>
+                                                        ` : ''}
+                                                    </td>
+                                                    
+                                                    <td class="checkbox-containers align-items-center h-25px text-center">
+                                                        ${sublink.children?.find(p => p.name === 'Export') ? `
+                                                        <input disabled class="form-check-input1 h-15px w-15px module-${module.permission_id} submodule-${subModule.permission_id} link-${link.permission_id} sublink-${sublink.permission_id}"
+                                                               name="permissions[]" type="checkbox"
+                                                               value="${sublink.children.find(p => p.name === 'Export').permission_id}"
+                                                               id="ex-permission-${sublink.children.find(p => p.name === 'Export').permission_id}"
+                                                               ${response.role_has_permissions.includes(sublink.children.find(p => p.name === 'Export').permission_id) ? 'checked' : ''}>
+                                                        ` : ''}
+                                                    </td>
+                                                </tr>
+                                `;
                                     });
-
-                                    if (subLinkIndex > 0) {
-                                        permissionsHtml += `</tr>`;
-                                    }
                                 });
 
-                                if (subModuleIndex > 0) {
-                                    permissionsHtml += `</tr>`;
-                                }
+                                tabContent += `
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                            `;
                             });
 
-                            // Close all opened tags
-                            permissionsHtml += `
-                        </tbody>
-                    </table>
-                </div>
-            </td>
-        </tr>
-        `;
+                            tabContent += `
+                                </div> <!-- End Accordion -->
+                            </div> <!-- End Tab Panel -->
+                            `;
                         });
 
+                        tabNav += '</ul>';
+                        tabContent += '</div>';
+
                         // Insert into DOM
-                        $("#StaffProfilePermissionTable").find("tbody").html(permissionsHtml);
+                        $("#StaffProfilePermissionTable").html(tabNav + tabContent);
+                        document.getElementById('permission-plane-loader').style.display = 'none';
 
                     } else {
-                        $("#StaffProfilePermissionTable").find("tbody").html(
-                            '<tr><td colspan="7" class="text-center">Failed to load permissions.</td></tr>'
+                        $("#StaffProfilePermissionTable").html(
+                            '<div class="text-center">Failed to load permissions.</div>'
                         );
+                        document.getElementById('permission-plane-loader').style.display = 'none';
                     }
+
                 },
                 error: function() {
-                    $("#StaffProfilePermissionTable").find("tbody").html(
-                        '<tr><td colspan="7" class="text-center">An error occurred while fetching permissions.</td></tr>'
+                    $("#StaffProfilePermissionTable").html(
+                        '<div class="text-center">An error occurred while fetching permissions.</div>'
                     );
+                    document.getElementById('permission-plane-loader').style.display = 'none';
+
                 }
             });
-
-
-
         }
     })
 </script>

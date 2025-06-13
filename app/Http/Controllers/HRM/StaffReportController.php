@@ -290,7 +290,7 @@ class StaffReportController extends Controller
         }
         $license->save();
 
-        Flasher::addSuccess('License date updated successfully.');
+        Flasher::addSuccess('License date updated');
 
         return response()->json(['success' => true, 'flasher' =>  Flasher::render(),]);
     }

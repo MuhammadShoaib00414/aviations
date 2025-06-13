@@ -15,6 +15,7 @@ use App\Http\Controllers\FlightPositionController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\FlightCommController;
 use App\Http\Controllers\Api\V1\LeaveController;
+use App\Http\Controllers\Api\V1\AttendanceController;
 //
 
 /*
@@ -43,6 +44,13 @@ Route::middleware('guest')->prefix('v1')->as('api.')->group(function () {
 Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group(function () {
    Route::post('logout',        [AuthController::class, 'logout']);
 
+    Route::prefix('attendance')->group(function () {
+        Route::post('track-attendance', [AttendanceController::class, 'trackAttendance']);
+        Route::post('time-in', [AttendanceController::class, 'timeIn']);
+        Route::post('time-out', [AttendanceController::class, 'timeOut']);
+
+    });
+
    Route::prefix('flight-comm')->group(function () {
       Route::post('all-flights', [FlightCommController::class, 'allFlights']);
       Route::post('get-flight-details', [FlightCommController::class, 'flightDetails']);
@@ -70,6 +78,7 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
       Route::post('get-airline-flight-number', [FlightCommController::class, 'getFlightNoThroughAirlin']);
       Route::post('get-airports', [FlightCommController::class, 'airports']);
       Route::post('occ-send', [FlightCommController::class, 'sendOCC']);
+      Route::post('get-all-users', [FlightCommController::class, 'getAllUsers']);
 
    });
 

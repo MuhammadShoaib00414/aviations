@@ -806,7 +806,7 @@ function resetStaffClipboard() {
                         }
                     },
                     items: {
-                        "view": { name: "View All", icon: "paste" },
+                        "view": { name: "View SLAs", icon: "paste" },
                         "new": { name: "Assign Staff", icon: "add" },
                         "cut": { name: "Cut", icon: "add" },
                         "clear": { name: "Clear", icon: "add" },
@@ -820,6 +820,7 @@ function resetStaffClipboard() {
                 $.contextMenu({
                     selector: '.context-menu-two',
                     callback: function(key, opt, e) {
+
 
                          console.log("clicked key", key);
 
@@ -883,6 +884,7 @@ function resetStaffClipboard() {
                         }
 
 
+
                         if (key === "new") {
                             let idString = $(this).attr('id'); // Get the id of the clicked element
                             let parts = idString.split('-');
@@ -944,7 +946,8 @@ function resetStaffClipboard() {
                     },
                     items: {
                         "new": { name: "Assign flight", icon: "add" },
-                        "paste": { name: "Paste", icon: "add" },
+                        "paste": { name: "Paste", icon: "add" }
+
                     }
                 });
 
