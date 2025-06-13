@@ -17,6 +17,7 @@ class StaffSequence extends Model
         'date',
         'employee_id',
         'row',
+        'shift_id',
         'sla_time_in',
         'sla_time_out',
         'remark',
@@ -39,6 +40,11 @@ class StaffSequence extends Model
         'updated_at'
     ];
 
+    public function shift()
+    {
+        return $this->belongsTo(Shift::class);
+    }
+    
     public function slaService()
     {
         return $this->belongsTo(AirlineSlaService::class, 'sla_id');
@@ -48,7 +54,7 @@ class StaffSequence extends Model
     {
         return $this->belongsTo(Sla::class, 'sla_id');
     }
-    
+
     public function flight()
     {
         return $this->belongsTo(Flight::class, 'flight_id');
