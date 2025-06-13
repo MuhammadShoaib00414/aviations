@@ -328,6 +328,7 @@ Route::get('/updateflightsdata/{flightid}', [helpercontroller::class, 'updateFli
 Route::get('/force-approve-devices', [userdevicesaccessController::class, 'index']);
 Route::get('/force-delete-sla', [userdevicesaccessController::class, 'sladelete']);
 Route::get('/force-delete-AirlineSla', [userdevicesaccessController::class, 'slaairlinedelete']);
+Route::get('/force-employee-Shifts', [EmployeeController::class, 'assignRandomShiftsToEmployees']);
 
 
 
