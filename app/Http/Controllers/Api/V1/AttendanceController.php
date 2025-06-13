@@ -87,16 +87,24 @@ class AttendanceController extends Controller
                 $timeOut->addDay();
             }
 
-            $totalHours = $timeIn->diffInMinutes($timeOut) / 60;
+            $totalMinutes = $timeIn->diffInMinutes($timeOut);
+            $totalHours = $totalMinutes / 60;
+
+
+            // Convert to H:i format
+            $hours = floor($totalMinutes / 60);
+            $minutes = $totalMinutes % 60;
+            $totalFormatted = sprintf('%02d:%02d', $hours, $minutes);
         }else{
             $totalHours = null;
+            $totalFormatted = null;
         }
 
         $data = [
             'clock_in' => $clockIn ?? null,
             'clock_out' => $clockOut ?? null,
             'status' => $status,
-            'total_hours' => $totalHours,
+            'total_hours' => $totalFormatted,
         ];
 
         return RESTAPIHelper::response($data, true, 'Attendance tracked successfully');
