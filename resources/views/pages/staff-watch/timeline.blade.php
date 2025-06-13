@@ -735,10 +735,12 @@ function checkYAxisMatch(draggedElement) {
     let response = null;
     timelineTexts.forEach(textElement => {
         let textRect = textElement.getBoundingClientRect();
-        if (
-            (draggedRect.top) < textRect.bottom &&
-            (draggedRect.bottom) > textRect.top
-        ) {
+        let dTop_tBottom = (draggedRect.top) < textRect.bottom;
+        let dBottom_tTop = (draggedRect.bottom) > textRect.top;
+        
+        // console.log("top", dTop_tBottom, dBottom_tTop, textElement);
+
+        if (dTop_tBottom || dBottom_tTop) {
             matched = true;
             // textElement.style.backgroundColor = "green"; // Testing ke liye
             console.log("Y-axis match found with:", textElement);
