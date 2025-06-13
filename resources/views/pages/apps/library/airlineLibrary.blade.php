@@ -183,7 +183,7 @@
                             <li class="mainLi">
                                 <a class="px-2 d-flex align-items-center justify-content-center text-dark text-decoration-none airlineBox cursor-pointer border-box"
                                     data-airline-id="{{ $airline->id }}">
-                                    <img class="mw-85px mh-35px"
+                                    <img class="mw-85px mh-30px"
                                         src="{{ asset('storage/airline_img/' . $airline->picture) }}"
                                         data-bs-custom-class="custom-tooltip" data-bs-title="{{ $airline->name }}"
                                         alt="{{ $airline->name }}" data-bs-placement="right">
