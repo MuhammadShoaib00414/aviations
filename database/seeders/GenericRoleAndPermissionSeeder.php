@@ -99,10 +99,6 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete',
                     ],
-                    'Airline Detail All Airports' => [
-                        'Edit',
-                        'Delete',
-                    ],
                     'Airline Detail FHR' => [
                         'View',
                     ],
@@ -125,6 +121,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Edit',
                         'Delete',
+                    ],
+                    'Airline Detail Aircraft' => [
+                        'View',
                     ],
                     'Airline Detail A/C Type' => [
                         'Create',
