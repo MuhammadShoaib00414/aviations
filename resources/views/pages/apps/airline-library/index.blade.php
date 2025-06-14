@@ -53,157 +53,157 @@
     </div>
     <ul class="nav nav-tabs nav-line-tabs " role="tablist">
     </ul>
-        <div class="add-button px-0 ms-0 text-md-start d-flex justify-content-between my-2">
-            <div>
-                @can('Airline Detail Library Create')
-                    <a href="{{ url('/add-airline-library/' . $airline->id) }}" target="_blank">
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
-                            data-target="#addaircraft">
-                            <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                            Add Document
-                        </button></a>
-                @endcan
-                @can('Airline Detail Library Folder View')
-                    <a href="{{ url('/airline-fold-structure/' . $airline->id) }}" target="_blank">
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
-                            data-target="">
-                            Folder Structure
-                        </button></a>
-                @endcan
-                @can('Airline Library Read & Sign')
-                    <a href="{{ url('/airline/read-sign/' . $airline->id) }}" target="_blank">
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
-                            data-target="">
-                            Read & Sign
-                        </button></a>
-                @endcan
-                @can('Airline Detail Library Folder Create')
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
-                        data-bs-target="#Create-Folder">
+    <div class="add-button px-0 ms-0 text-md-start d-flex justify-content-between my-2">
+        <div>
+            @can('Airline Detail Library Create')
+                <a href="{{ url('/add-airline-library/' . $airline->id) }}" target="_blank">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
+                        data-target="#addaircraft">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                        Create Folder
-                    </button>
-                @endcan
-            </div>
-            <div class="">
-                <img class="mw-80px mh-35px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
-            </div>
+                        Add Document
+                    </button></a>
+            @endcan
+            @can('Airline Detail Library Folder View')
+                <a href="{{ url('/airline-fold-structure/' . $airline->id) }}" target="_blank">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                        data-target="">
+                        Folder Structure
+                    </button></a>
+            @endcan
+            @can('Airline Library Read & Sign')
+                <a href="{{ url('/airline/read-sign/' . $airline->id) }}" target="_blank">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                        data-target="">
+                        Read & Sign
+                    </button></a>
+            @endcan
+            @can('Airline Detail Library Folder Create')
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
+                    data-bs-target="#Create-Folder">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
+                    Create Folder
+                </button>
+            @endcan
         </div>
-        <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
-            <li class="nav-item-inner" role="presentation">
-                <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
-                    class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab text-dark rounded border-0 me-3">
-                    All
-                    <span class="underline"></span>
-                </a>
-            </li>
+        <div class="">
+            <img class="mw-80px mh-35px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
+        </div>
+    </div>
+    <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
+        <li class="nav-item-inner" role="presentation">
+            <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
+                class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab text-dark rounded border-0 me-3">
+                All
+                <span class="underline"></span>
+            </a>
+        </li>
 
-            @foreach ($folders as $folder)
-                @if ($folder->parent_id === null)
-                    <li class="nav-item-inner" role="presentation">
-                        <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-3 text-dark rounded border-0"
-                            role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
-                            {{ $folder->name }}
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                @endif
-            @endforeach
-        </ul>
-        {{-- Second Child --}}
-        <div class="tab-content ">
-            <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
-                <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subfoldersTabList">
-                </ul>
-            </div>
+        @foreach ($folders as $folder)
+            @if ($folder->parent_id === null)
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-3 text-dark rounded border-0"
+                        role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
+                        {{ $folder->name }}
+                        <span class="underline"></span>
+                    </a>
+                </li>
+            @endif
+        @endforeach
+    </ul>
+    {{-- Second Child --}}
+    <div class="tab-content ">
+        <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
+            <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subfoldersTabList">
+            </ul>
         </div>
-        {{-- Third Child --}}
-        <div class="tab-content ">
-            <div class="tab-pane fade  show active" id="subsfoldersTab" role="tabpanel">
-                <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subChildfoldersTabList">
-                </ul>
-            </div>
+    </div>
+    {{-- Third Child --}}
+    <div class="tab-content ">
+        <div class="tab-pane fade  show active" id="subsfoldersTab" role="tabpanel">
+            <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subChildfoldersTabList">
+            </ul>
         </div>
-        <div class="row">
-            <div class="col mt-1 m-t-1">
-                <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-up fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Export
-                    </button>
-                    <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                        data-kt-menu="true">
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
-                        </div>
+    </div>
+    <div class="row">
+        <div class="col mt-1 m-t-1">
+            <div class="d-flex justify-content-end exportBtns">
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-up fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Export
+                </button>
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
-
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                    </div>
                 </div>
+
             </div>
         </div>
-        <div class="tab-pane fade show active" id="taball" role="tabpanel" aria-labelledby="flightsTab-tab">
+    </div>
+    <div class="tab-pane fade show active" id="taball" role="tabpanel" aria-labelledby="flightsTab-tab">
 
-            <div class="data-table table-responsive  ">
-                <table class="table align-middle tableStandard" id="kt_table_library">
-                    <thead class="text-center h-20px">
-                        <tr class="align-middle">
-                            <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Read & Sign</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Location</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Edition No</th>
-                            <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                Created
-                            </th>
-                            <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                Uploaded
-                            </th>
-                            <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                Updated
-                            </th>
+        <div class="data-table table-responsive  ">
+            <table class="table align-middle tableStandard" id="kt_table_library">
+                <thead class="text-center h-20px">
+                    <tr class="align-middle">
+                        <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Read & Sign</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Location</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Edition No</th>
+                        <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                            Created
+                        </th>
+                        <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                            Uploaded
+                        </th>
+                        <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                            Updated
+                        </th>
 
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Attachments</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
-                        </tr>
-                        <tr>
-                            <th class="px-5">User
-                            </th>
-                            <th class="px-5" style="border-right: 1px solid #ddd !important">Time
-                            </th>
-                            <th class="px-5">User
-                            </th>
-                            <th class="px-5" style="border-right: 1px solid #ddd !important">Time
-                            </th>
-                            <th class="px-5">User
-                            </th>
-                            <th class="px-5" style="border-right: 1px solid #ddd !important">Time
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Attachments</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
+                    </tr>
+                    <tr>
+                        <th class="px-5">User
+                        </th>
+                        <th class="px-5" style="border-right: 1px solid #ddd !important">Time
+                        </th>
+                        <th class="px-5">User
+                        </th>
+                        <th class="px-5" style="border-right: 1px solid #ddd !important">Time
+                        </th>
+                        <th class="px-5">User
+                        </th>
+                        <th class="px-5" style="border-right: 1px solid #ddd !important">Time
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
 
-                    </tbody>
-                </table>
-            </div>
+                </tbody>
+            </table>
         </div>
+    </div>
 
     <div class="modal fade" id="Create-Folder" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
@@ -660,7 +660,7 @@
                             class: 'text-nowrap text-center',
                             render: function(data, type, row, meta) {
                                 if (data === null) {
-                                    let ButtonHTML = `@can('Airline Library Attachments')
+                                    let ButtonHTML = `@can('Airline Library Attachments Create')
                                             <button class="rounded uploadBtn w-90px"
                                                     data-id="${row.id}"
                                                     id="uploadButton"
@@ -688,15 +688,22 @@
                                     var downloadUrl =
                                         '{{ route('admin.documents.download', ':libraryId') }}';
                                     downloadUrl = downloadUrl.replace(':libraryId', row.id);
-
-                                    return '<div class="btn-group" role="group">' +
-                                        '<button data-name="' + row.name + '" data-url="' + viewUrl +
-                                        '" class="LibraryDocumentViewBtn rounded-start blueBtn w-65px">View</button>' +
-                                        `<a href="{{ asset('storage/attachment/') }}/${viewUrl}" download><button class="downloadBtn w-90px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>Download</button></a>` +
-                                        '<button type="button" class="rounded-end deleteBtn w-65px" data-id="' +
-                                        row.id + '" onclick="destroy_document(' + row.id +
-                                        ')">Delete</button>' +
-                                        '</div>';
+                                    return `<div class="btn-group" role="group">
+                                        @can('Airline Library Attachments View')
+                                            <button data-name="${row.name}" data-url="${viewUrl}" class="LibraryDocumentViewBtn rounded-start blueBtn w-65px">View</button>
+                                            <a href="{{ asset('storage/attachment/') }}/${viewUrl}" download>
+                                                <button class="downloadBtn w-90px">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                                                    </svg>
+                                                    Download
+                                                </button>
+                                            </a>
+                                        @endcan
+                                        @can('Airline Library Attachments Delete')
+                                            <button type="button" class="rounded-end deleteBtn w-65px" data-id="${row.id}" onclick="destroy_document(${row.id})">Delete</button>
+                                        @endcan
+                                    </div>`;
                                 }
                             }
                         },

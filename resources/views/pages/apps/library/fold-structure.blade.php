@@ -212,11 +212,16 @@
                     </button>
                     <div class="step1 buttons1 rounded-end mb-4">
                         <div class="folder-icons d-flex align-items-center">
-                            <i class="fas fa-edit icon text-dark mx-2" onclick="editFolder({{ $folder->id }})"></i>
-                            @if ($folder->type !== 'gsrm')
-                                <i class="fas fa-trash icon text-dark"
-                                    onclick="deleteFolder({{ $folder->id }})"></i>
-                            @endif
+                            @can('Folder Structure Edit')
+                                <i class="fas fa-edit icon text-dark mx-2" onclick="editFolder({{ $folder->id }})"></i>
+                            @endcan
+                            @can('Folder Structure Delete')
+                                @if ($folder->type !== 'gsrm')
+                                    <i class="fas fa-trash icon text-dark"
+                                        onclick="deleteFolder({{ $folder->id }})"></i>
+                                @endif
+                            @endcan
+
                         </div>
                     </div>
                 </div>
@@ -234,12 +239,18 @@
                                     </button>
                                     <div class="step2 buttons1 rounded-end mb-4">
                                         <div class="folder-icons d-flex align-items-center">
-                                            <i class="fas fa-edit icon text-dark mx-2"
-                                                onclick="editFolder({{ $subfolder->id }})"></i>
-                                            @if ($folder->type !== 'gsrm')
-                                                <i class="fas fa-trash icon text-dark"
-                                                    onclick="deleteFolder({{ $subfolder->id }})"></i>
-                                            @endif
+                                            @can('Folder Structure Edit')
+                                                <i class="fas fa-edit icon text-dark mx-2"
+                                                    onclick="editFolder({{ $subfolder->id }})"></i>
+                                            @endcan
+
+                                            @can('Folder Structure Delete')
+                                                @if ($folder->type !== 'gsrm')
+                                                    <i class="fas fa-trash icon text-dark"
+                                                        onclick="deleteFolder({{ $subfolder->id }})"></i>
+                                                @endif
+                                            @endcan
+
                                         </div>
                                     </div>
                                 </div>
@@ -302,40 +313,40 @@
             });
 
         });
-           function folder_save() {
-                var name = document.getElementById('folder_name').value;
-                var parent_id = document.getElementById('parent_id').value;
-                var description = document.getElementById('description').value;
 
-                $.ajax({
-                    type: 'POST',
-                    url: 'library/folder_save',
-                    data: {
-                        name: name,
-                        parent_id: parent_id,
-                        description: description,
-                    },
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    success: function(response) {
+        function folder_save() {
+            var name = document.getElementById('folder_name').value;
+            var parent_id = document.getElementById('parent_id').value;
+            var description = document.getElementById('description').value;
 
-                        if (response.success) {
-                            $('#Create-Folder').modal('hide');
-                            $('#flash-message-container').html(response.flasher);
-                            location.reload();
-                        } else {
-                            $('#Create-Folder').modal('hide');
-                            $('#flash-message-container').html(response.flasher);
-                        }
+            $.ajax({
+                type: 'POST',
+                url: 'library/folder_save',
+                data: {
+                    name: name,
+                    parent_id: parent_id,
+                    description: description,
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
 
-                    },
-                    error: function() {
+                    if (response.success) {
+                        $('#Create-Folder').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                        location.reload();
+                    } else {
+                        $('#Create-Folder').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                    }
 
-                    },
-                });
-            }
+                },
+                error: function() {
 
+                },
+            });
+        }
     </script>
 
 
