@@ -578,20 +578,21 @@
                             // updateCharts(response.chart);
 
                             var airportLabels = response.chart.airportLabels;
+                            var totalFlights  =  response.chart.total_flights;
 
                             // Update charts
                             loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green',
-                                response.chart.on_time, airportLabels);
+                                response.chart.on_time, airportLabels, totalFlights);
                             loadStationGraph('kt_charts_widget_38chart_1', 'Within 15 min',
-                                '--bs-blue', response.chart.within_15_mins, airportLabels);
+                                '--bs-blue', response.chart.within_15_mins, airportLabels , totalFlights);
                             loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min',
-                                '--bs-orange', response.chart.within_30_mins, airportLabels);
+                                '--bs-orange', response.chart.within_30_mins, airportLabels, totalFlights);
                             loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr',
-                                '--bs-pink', response.chart.above_60_mins, airportLabels);
+                                '--bs-pink', response.chart.above_60_mins, airportLabels , totalFlights);
                             loadStationGraph('kt_charts_widget_38chart_4', 'Within 60 min',
-                                '--bs-red', response.chart.within_60_mins, airportLabels);
+                                '--bs-red', response.chart.within_60_mins, airportLabels, totalFlights);
                             loadStationGraph('kt_charts_widget_38chart_5', 'Other',
-                                '--bs-grey', response.chart.other, airportLabels);
+                                '--bs-grey', response.chart.other, airportLabels, totalFlights);
                         },
                         error: function() {
                             console.log("Request failed");
@@ -602,7 +603,8 @@
 
             var stationCharts = {};
 
-            function loadStationGraph(id, name, color, data, airportLabels) {
+            function loadStationGraph(id, name, color, data, airportLabels,totalFlights) {
+
                 if (stationCharts[id]) {
                     stationCharts[id].destroy();
                 }
@@ -722,8 +724,14 @@
                             fontSize: '12px'
                         },
                         y: {
-                            formatter: function(val) {
-                                return +val;
+                            formatter: function(val, opts) {
+                                const index = opts.dataPointIndex;
+                                const total = totalFlights[index] ?? 0;
+
+                                if (total === 0) return `0 Flights (0%)`;
+
+                                const percentage = ((val / total) * 100).toFixed(2);
+                                return `${val} Flights (${percentage}%)`;
                             }
                         }
                     },
