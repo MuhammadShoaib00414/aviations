@@ -1009,8 +1009,12 @@ class FlightCommController extends Controller
 
     public function dsr_save(Request $request, FlightChatNotifier $notifier)
     {
+        $flight_info = FlightNumber::where('id', $request->flight_no)->value('flight_info');
+
         dsr_save($request ,$notifier);
-        return response()->json(['status' => 'success']);
+        return response()->json(['status' => 'success',
+            'flight_info' => $flight_info,
+        ]);
     }
 
     public function fhr_save(Request $request, FlightChatNotifier $notifier)
