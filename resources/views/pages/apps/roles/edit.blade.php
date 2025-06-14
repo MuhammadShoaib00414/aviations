@@ -170,7 +170,7 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        @foreach ($subModule['children'] as $link)
+                                                        {{-- @foreach ($subModule['children'] as $link)
                                                             @foreach ($link['children'] as $sublink)
                                                                 <tr>
                                                                     <td class="checkbox-containers align-items-center h-25px"
@@ -270,6 +270,119 @@
                                                                     </td>
                                                                 </tr>
                                                             @endforeach
+                                                        @endforeach --}}
+                                                        @foreach ($subModule['children'] as $link)
+                                                            @php
+                                                                $sublinks = $link['children'] ?? [];
+                                                                $rowspan = count($sublinks);
+                                                            @endphp
+
+                                                            @if ($rowspan > 0)
+                                                                {{-- Link has sublinks --}}
+                                                                @foreach ($sublinks as $index => $sublink)
+                                                                    <tr>
+                                                                        {{-- Link cell (only show in first row with rowspan) --}}
+                                                                        @if ($index === 0)
+                                                                            <td class="checkbox-containers align-items-center h-25px"
+                                                                                style="border-right: 1px solid lightgray !important;"
+                                                                                rowspan="{{ $rowspan }}">
+                                                                                @if ($link['name'])
+                                                                                    <input type="checkbox"
+                                                                                        value="{{ $link['permission_id'] }}"
+                                                                                        name="permissions[]"
+                                                                                        data-submodule-id="{{ $subModule['permission_id'] }}"
+                                                                                        class="h-15px w-15px module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }}"
+                                                                                        id="link-{{ $link['permission_id'] }}"
+                                                                                        @if (in_array($link['permission_id'], $role_has_permissions)) checked @endif>
+                                                                                    <label class="mb-0 ms-2 h-15px"
+                                                                                        for="link-{{ $link['permission_id'] }}">{{ $link['name'] }}</label>
+                                                                                @endif
+                                                                            </td>
+                                                                        @endif
+
+                                                                        {{-- Sublink cell --}}
+                                                                        <td class="checkbox-containers align-items-center h-25px"
+                                                                            style="border-right: 1px solid lightgray !important;">
+                                                                            @if ($sublink['name'])
+                                                                                <input type="checkbox"
+                                                                                    value="{{ $sublink['permission_id'] }}"
+                                                                                    name="permissions[]"
+                                                                                    data-link-id="{{ $link['permission_id'] }}"
+                                                                                    class="h-15px w-15px module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }} link-{{ $link['permission_id'] }}"
+                                                                                    id="sublink-{{ $sublink['permission_id'] }}"
+                                                                                    @if (in_array($sublink['permission_id'], $role_has_permissions)) checked @endif>
+                                                                                <label class="mb-0 ms-2 h-15px"
+                                                                                    for="sublink-{{ $sublink['permission_id'] }}">{{ $sublink['name'] }}</label>
+                                                                            @endif
+                                                                        </td>
+
+                                                                        {{-- Permission checkboxes --}}
+                                                                        @foreach (['Create', 'View', 'Edit', 'Delete', 'Export'] as $action)
+                                                                            <td
+                                                                                class="checkbox-containers align-items-center h-25px text-center">
+                                                                                @php
+                                                                                    $permission = collect(
+                                                                                        $sublink['children'] ?? [],
+                                                                                    )->firstWhere('name', $action);
+                                                                                @endphp
+                                                                                @if ($permission)
+                                                                                    <input
+                                                                                        class="form-check-input1 h-15px w-15px module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }} link-{{ $link['permission_id'] }} sublink-{{ $sublink['permission_id'] }}"
+                                                                                        name="permissions[]"
+                                                                                        type="checkbox"
+                                                                                        value="{{ $permission['permission_id'] }}"
+                                                                                        id="{{ strtolower($action[0]) }}-permission-{{ $permission['permission_id'] }}"
+                                                                                        @if (in_array($permission['permission_id'], $role_has_permissions)) checked @endif>
+                                                                                @endif
+                                                                            </td>
+                                                                        @endforeach
+                                                                    </tr>
+                                                                @endforeach
+                                                            @else
+                                                                {{-- Link without sublinks (direct permissions) --}}
+                                                                <tr>
+                                                                    <td class="checkbox-containers align-items-center h-25px"
+                                                                        style="border-right: 1px solid lightgray !important;">
+                                                                        @if ($link['name'])
+                                                                            <input type="checkbox"
+                                                                                value="{{ $link['permission_id'] }}"
+                                                                                name="permissions[]"
+                                                                                data-submodule-id="{{ $subModule['permission_id'] }}"
+                                                                                class="h-15px w-15px module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }}"
+                                                                                id="link-{{ $link['permission_id'] }}"
+                                                                                @if (in_array($link['permission_id'], $role_has_permissions)) checked @endif>
+                                                                            <label class="mb-0 ms-2 h-15px"
+                                                                                for="link-{{ $link['permission_id'] }}">{{ $link['name'] }}</label>
+                                                                        @endif
+                                                                    </td>
+
+                                                                    {{-- Empty sublink cell --}}
+                                                                    <td class="checkbox-containers align-items-center h-25px"
+                                                                        style="border-right: 1px solid lightgray !important;">
+                                                                    </td>
+
+                                                                    {{-- Permission checkboxes --}}
+                                                                    @foreach (['Create', 'View', 'Edit', 'Delete', 'Export'] as $action)
+                                                                        <td
+                                                                            class="checkbox-containers align-items-center h-25px text-center">
+                                                                            @php
+                                                                                $permission = collect(
+                                                                                    $link['children'] ?? [],
+                                                                                )->firstWhere('name', $action);
+                                                                            @endphp
+                                                                            @if ($permission)
+                                                                                <input
+                                                                                    class="form-check-input1 h-15px w-15px module-{{ $module['permission_id'] }} submodule-{{ $subModule['permission_id'] }} link-{{ $link['permission_id'] }}"
+                                                                                    name="permissions[]"
+                                                                                    type="checkbox"
+                                                                                    value="{{ $permission['permission_id'] }}"
+                                                                                    id="{{ strtolower($action[0]) }}-permission-{{ $permission['permission_id'] }}"
+                                                                                    @if (in_array($permission['permission_id'], $role_has_permissions)) checked @endif>
+                                                                            @endif
+                                                                        </td>
+                                                                    @endforeach
+                                                                </tr>
+                                                            @endif
                                                         @endforeach
                                                     </tbody>
                                                 </table>

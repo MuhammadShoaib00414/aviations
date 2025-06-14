@@ -495,8 +495,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Edit',
                     'Entitlements' => [
                         'View',
-                        'Edit',
-                        'Delete',
+                        
                     ],
                     'Leave Requests' => [
                         'View',
@@ -551,9 +550,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 ],
                 'Staff Reports' => [
                     'Roster & Hours Reports' => [
-                        'Roster & Hours Report' => [
-                            'View'
-                        ],
+                        
                         'Hours Report' => [
                             'View'
                         ],
@@ -580,9 +577,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         ]
                     ],
                     'Expiry Reports' => [
-                        'Expiry Report' => [
-                            'View'
-                        ],
+                        
 
                         'Daily Reminder' => [
                             'View'
@@ -612,9 +607,6 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Create',
                         'View',
                         'Edit',
-                    ],
-                    'Staff List' => [
-                        'View'
                     ],
                     'Flights' => [
                         'View',
