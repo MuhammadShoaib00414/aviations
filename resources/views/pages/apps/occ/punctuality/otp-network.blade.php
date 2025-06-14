@@ -834,11 +834,12 @@
                             loadPunctualityChart(response.graphData);
 
                             // Load Delay Chart
-                            loadDelayPieChart(
-                                response.racountpercentage,
-                                response.gacountpercentage,
-                                response.othercountpercentage
-                            );
+                            loadDelayPieChart(response.delaySummary);
+                            // loadDelayPieChart(
+                            //     response.racountpercentage,
+                            //     response.gacountpercentage,
+                            //     response.othercountpercentage
+                            // );
                         },
                         error: function() {
                             console.log("Request failed");
@@ -915,8 +916,11 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: function(val) {
-                                    return val + '%';
+
+                                formatter: function (val, opts) {
+                                    const index = opts.dataPointIndex;
+                                    const count = data.counts[index];
+                                    return `${count} flights`;
                                 }
                             }
                         }
@@ -930,22 +934,37 @@
 
                 let pieChartInstance = null;
 
-                function loadDelayPieChart(raPercentage, gaPercentage, othersPercentage) {
+
+                function loadDelayPieChart(delaySummary) {
                     if (pieChartInstance) {
-                        pieChartInstance.destroy(); // Destroy previous chart instance
+                        pieChartInstance.destroy();
                     }
+
+                    // Generate dynamic labels and data
+                    const labels = delaySummary.map(item => item.code);
+                    const data = delaySummary.map(item => parseFloat(item.percentage.replace('%', '')));
+
+                    // Generate colors dynamically
+                    const colors = [
+                        '#f44336', // Red
+                        '#4CAF50', // Green
+                        '#2196F3', // Blue
+                        '#FF9800', // Orange
+                        '#9C27B0', // Purple
+                        '#E4E6EF'  // Gray for Others
+                    ];
 
                     const ctx = document.getElementById('myChart').getContext('2d');
 
                     pieChartInstance = new Chart(ctx, {
                         type: 'pie',
                         data: {
-                            labels: ['BA RA', 'BA GA', 'Others'],
+                            labels: labels,
                             datasets: [{
                                 label: 'Reasons of Delay',
-                                data: [raPercentage, gaPercentage, othersPercentage],
-                                backgroundColor: ['#f44336', '#4CAF50', '#E4E6EF'],
-                                borderColor: ['#f44336', '#4CAF50', '#E4E6EF'],
+                                data: data,
+                                backgroundColor: colors.slice(0, labels.length),
+                                borderColor: colors.slice(0, labels.length),
                                 borderWidth: 1
                             }]
                         },
