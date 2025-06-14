@@ -606,7 +606,7 @@
 
                     cropper = new Cropper(imageToEdit, {
                         aspectRatio: NaN,
-                        viewMode: 1,
+                        viewMode: 0,
                         autoCropArea: 1,
                         movable: true,
                         zoomable: true,
