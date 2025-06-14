@@ -17,24 +17,27 @@
 </style>
 <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist">
     {{-- @can('General Info Not Available') --}}
-    <li class="nav-item-inner ms-1" role="presentation">
-        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="dutiesTabId"
-            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative active"
-            href="#dutiesTab">
-            {{ __('Duties') }}
-            <span class="underline"></span>
-        </a>
-    </li>
-    <li class="nav-item-inner ms-1" role="presentation">
-        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="reportTabId"
-            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-            href="#reportTab">
-            {{ __('Report') }}
-            <span class="underline"></span>
-        </a>
-    </li>
+    @can('Rosters / Hours Duties View')
+        <li class="nav-item-inner ms-1" role="presentation">
+            <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="dutiesTabId"
+                class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative active"
+                href="#dutiesTab">
+                {{ __('Duties') }}
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
+    @can('Rosters / Hours Reports View')
+        <li class="nav-item-inner ms-1" role="presentation">
+            <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="reportTabId"
+                class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" href="#reportTab">
+                {{ __('Report') }}
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
     {{-- @endcan --}}
-    @can('General Info Not Available')
+    @can('Rosters / Hours Not Available View')
         <li class="nav-item-inner ms-3" role="presentation">
             <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1" id="notAvailabletab"
                 class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
@@ -45,7 +48,7 @@
         </li>
     @endcan
 
-    @can('General Info Day Off')
+    @can('Rosters / Hours Day Off View')
         <li class="nav-item-inner ms-3" role="presentation" id="daysOffTab">
             <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                 class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative" href="#daysOff">
@@ -55,7 +58,7 @@
 
         </li>
     @endcan
-    @can('General Info Attendance')
+    @can('Rosters / Hours Attendance View')
         <li class="nav-item-inner ms-3" role="presentation">
             <a id="AttendanceTabLink" role="tab" aria-selected="false" data-bs-toggle="tab" href="#attendance2"
                 class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative">
@@ -68,325 +71,329 @@
 
 <div class="tab-content">
     {{-- @can('General Info Not Available') --}}
-    <div class="tab-pane fade show active" id="dutiesTab" aria-labelledby="dutiesTabId">
-        @include('pages.apps.hr-module.staff-list.profile.duties',[
-            
-        ])
-    </div>
-    <div class="tab-pane fade" id="reportTab" aria-labelledby="reportTabId">
-        <div class="row">
-            <div class="col-xl-12">
+    @can('Rosters / Hours Duties View')
+        <div class="tab-pane fade show active" id="dutiesTab" aria-labelledby="dutiesTabId">
+            @include('pages.apps.hr-module.staff-list.profile.duties')
+        </div>
+    @endcan
 
-                <div class="card p-5">
-                    <form id="dateRangeForm">
-                        <div class="row ps-5">
-                            <div class="col  ">
-                                <div>
-                                    <label class=" fs-7 my-0 ms-2">Period</label>
-                                </div>
-                                <div class="d-flex">
-                                    <select id="periodSelect" class="input rounded h-25px">
-                                        <option value="" selected disabled>Select Period</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col ">
-                                <div>
-                                    <label class=" fs-7 my-0 ms-lg-9">Year</label>
-                                </div>
-                                <?php
-                                $currentYear = date('Y');
-                                ?>
-                                <div class="d-flex">
-                                    <input type="radio" name="dateToggle"
-                                        class="form-check-input w-18px h-15px mt-2 me-3" id="fromToRadioyear" checked>
-                                    <select name="year" id="yearSelect" class="input rounded h-25px">
-                                        <option value="" selected disabled>Select Year</option>
-                                        @for ($year = $currentYear; $year >= $currentYear - 2; $year--)
-                                            <option value="{{ $year }}">{{ $year }}</option>
-                                        @endfor
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col ps-lg-10">
-                                <div>
-                                    <label class=" fs-7 my-0 ms-2">Month</label>
-                                </div>
-                                <div class="d-flex">
-                                    <select name="month" id="monthSelect" class="input rounded h-25px ">
-                                        <option value="" selected disabled>Select Month</option>
-                                        <option value="1">January</option>
-                                        <option value="2">February</option>
-                                        <option value="3">March</option>
-                                        <option value="4">April</option>
-                                        <option value="5">May</option>
-                                        <option value="6">June</option>
-                                        <option value="7">July</option>
-                                        <option value="8">August</option>
-                                        <option value="9">September</option>
-                                        <option value="10">October</option>
-                                        <option value="11">November</option>
-                                        <option value="12">December</option>
-                                    </select>
-                                </div>
-                            </div>
+    @can('Rosters / Hours Reports View')
+        <div class="tab-pane fade" id="reportTab" aria-labelledby="reportTabId">
+            <div class="row">
+                <div class="col-xl-12">
 
-                            <div class="col">
-                                <div>
-                                    <label class=" fs-7 my-0 ms-lg-9">From</label>
+                    <div class="card p-5">
+                        <form id="dateRangeForm">
+                            <div class="row ps-5">
+                                <div class="col  ">
+                                    <div>
+                                        <label class=" fs-7 my-0 ms-2">Period</label>
+                                    </div>
+                                    <div class="d-flex">
+                                        <select id="periodSelect" class="input rounded h-25px">
+                                            <option value="" selected disabled>Select Period</option>
+                                        </select>
+                                    </div>
                                 </div>
-                                <div class="d-flex">
-                                    {{-- <input class="form-check-input w-18px h-15px mt-1-3" id="from_checkbox"
+                                <div class="col ">
+                                    <div>
+                                        <label class=" fs-7 my-0 ms-lg-9">Year</label>
+                                    </div>
+                                    <?php
+                                    $currentYear = date('Y');
+                                    ?>
+                                    <div class="d-flex">
+                                        <input type="radio" name="dateToggle"
+                                            class="form-check-input w-18px h-15px mt-2 me-3" id="fromToRadioyear" checked>
+                                        <select name="year" id="yearSelect" class="input rounded h-25px">
+                                            <option value="" selected disabled>Select Year</option>
+                                            @for ($year = $currentYear; $year >= $currentYear - 2; $year--)
+                                                <option value="{{ $year }}">{{ $year }}</option>
+                                            @endfor
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col ps-lg-10">
+                                    <div>
+                                        <label class=" fs-7 my-0 ms-2">Month</label>
+                                    </div>
+                                    <div class="d-flex">
+                                        <select name="month" id="monthSelect" class="input rounded h-25px ">
+                                            <option value="" selected disabled>Select Month</option>
+                                            <option value="1">January</option>
+                                            <option value="2">February</option>
+                                            <option value="3">March</option>
+                                            <option value="4">April</option>
+                                            <option value="5">May</option>
+                                            <option value="6">June</option>
+                                            <option value="7">July</option>
+                                            <option value="8">August</option>
+                                            <option value="9">September</option>
+                                            <option value="10">October</option>
+                                            <option value="11">November</option>
+                                            <option value="12">December</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col">
+                                    <div>
+                                        <label class=" fs-7 my-0 ms-lg-9">From</label>
+                                    </div>
+                                    <div class="d-flex">
+                                        {{-- <input class="form-check-input w-18px h-15px mt-1-3" id="from_checkbox"
                                     type="radio"> --}}
-                                    <input type="radio" name="dateToggle"
-                                        class="form-check-input w-18px h-15px mt-2" id="fromToRadio">
-                                    <input class="datetimepicker-input  input  rounded h-25px ms-2"
-                                        id="ros_date_from">
-                                </div>
-                            </div>
-                            <div class="col ps-lg-10">
-                                <label class="my-0 ms-2">To </label>
-                                <input class="datetimepicker-input input  rounded h-25px" id="ros_date_to">
-                            </div>
-                            <div class="col mt-3">
-                                <button type="submit"
-                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-95px rosterBtn float-end me-0">
-                                    Search
-                                    <i class="fa-search  fa-solid"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-
-                    <ul class="nav nav-tabs nav-line-tabs mb-3 ps-5" role="tablist">
-                        <li class="nav-item-inner" role="presentation">
-                            <a role="tab" aria-selected="true" href="#roster" data-bs-toggle="tab"
-                                class="active nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 mt-2">
-                                Duties
-                                <span class="underline"></span>
-
-                            </a>
-                        </li>
-                        <li class="nav-item-inner ms-2" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 mt-2"
-                                role="tab" aria-selected="false" href="#total" data-bs-toggle="tab"
-                                tabindex="-1">
-                                Total
-                                <span class="underline"></span>
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="tab-content ">
-                        <div class="tab-pane fade show active " id="roster" role="tabpanel"
-                            aria-labelledby="flightsTab-tab">
-                            <div class="row">
-                                <div class="col mt-1 m-t-1">
-                                    <div class="d-flex justify-content-end exportBtns">
-                                        <button type="button" class="btn btn-primary btn-sm w-95px"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                            <i class="ki-duotone ki-exit-up fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            Export
-                                        </button>
-                                        <div id="kt_datatable_export_menu"
-                                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                            data-kt-menu="true">
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
-                                                    Clipboard</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportExcel">Export to
-                                                    Excel</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportCsv">Export to
-                                                    CSV</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportPdf">Export to
-                                                    PDF</button>
-                                            </div>
-                                        </div>
-
+                                        <input type="radio" name="dateToggle"
+                                            class="form-check-input w-18px h-15px mt-2" id="fromToRadio">
+                                        <input class="datetimepicker-input  input  rounded h-25px ms-2"
+                                            id="ros_date_from">
                                     </div>
                                 </div>
-                            </div>
-                            <div class="data-table table-responsive align-middle">
-                                <table id="rosterTable" class="table tableStandard mt-2 align-middle">
-                                    <thead class="">
-                                        <tr>
-                                            <th class="px-5 align-middle" nowrap="nowrap">Date</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap">Detail</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap">Service</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap">PLN - Star Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap">ACT - Star Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap">PLN - Release Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap">ACT - Release Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap">Break Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap">RMKS</th>
-
-                                        </tr>
-
-                                    </thead>
-                                    <tbody>
-
-
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                        <div class="tab-pane fade " id="office" role="tabpanel" aria-labelledby="flightsTab-tab">
-                            <div class="row">
-                                <div class="col mt-1 m-t-1">
-                                    <div class="d-flex justify-content-end exportBtns">
-                                        <button type="button" class="btn btn-primary btn-sm w-95px"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                            <i class="ki-duotone ki-exit-up fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            Export
-                                        </button>
-                                        <div id="kt_datatable_export_menu"
-                                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                            data-kt-menu="true">
-                                            <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy
-                                                    to
-                                                    clipboard</a>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3"
-                                                    data-kt-export="excel">Export as
-                                                    Excel</a>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export
-                                                    as
-                                                    CSV</a>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export
-                                                    as
-                                                    PDF</a>
-                                            </div>
-                                        </div>
-
-                                    </div>
+                                <div class="col ps-lg-10">
+                                    <label class="my-0 ms-2">To </label>
+                                    <input class="datetimepicker-input input  rounded h-25px" id="ros_date_to">
+                                </div>
+                                <div class="col mt-3">
+                                    <button type="submit"
+                                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px rosterBtn float-end me-0">
+                                        Search
+                                        <i class="fa-search  fa-solid"></i>
+                                    </button>
                                 </div>
                             </div>
-                            <div class="data-table table-responsive align-middle">
-                                <table id="officeDutiesTable" class="table tableStandard mt-2 align-middle">
-                                    <thead class="">
-                                        <tr>
-                                            <th class="px-5">No</th>
-                                            <th class="px-5">Duty</th>
-                                            <th class="px-5">Airline</th>
-                                            <th class="px-5">Service</th>
-                                            <th class="px-5">Shift</th>
-                                            <th class="px-5" nowrap="nowrap">PLN - Star Date Time</th>
-                                            <th class="px-5" nowrap="nowrap">ACT - Star Date Time</th>
-                                            <th class="px-5" nowrap="nowrap">PLN - Release Date Time</th>
-                                            <th class="px-5" nowrap="nowrap">ACT - Release Date Time</th>
-                                            <th class="px-5" nowrap="nowrap">PLN - Duration</th>
-                                            <th class="px-5" nowrap="nowrap">ACT - Duration</th>
-                                            <th class="px-5">RMKS</th>
-                                            <th class="px-5">Signature</th>
-                                            <th class="px-5">Date</th>
+                        </form>
 
+                        <ul class="nav nav-tabs nav-line-tabs mb-3 ps-5" role="tablist">
+                            <li class="nav-item-inner" role="presentation">
+                                <a role="tab" aria-selected="true" href="#roster" data-bs-toggle="tab"
+                                    class="active nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 mt-2">
+                                    Duties
+                                    <span class="underline"></span>
 
-                                        </tr>
-                                    </thead>
-                                    <tbody>
+                                </a>
+                            </li>
+                            <li class="nav-item-inner ms-2" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 mt-2"
+                                    role="tab" aria-selected="false" href="#total" data-bs-toggle="tab"
+                                    tabindex="-1">
+                                    Total
+                                    <span class="underline"></span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content ">
+                            <div class="tab-pane fade show active " id="roster" role="tabpanel"
+                                aria-labelledby="flightsTab-tab">
+                                <div class="row">
+                                    <div class="col mt-1 m-t-1">
+                                        <div class="d-flex justify-content-end exportBtns">
+                                            <button type="button" class="btn btn-primary btn-sm w-95px"
+                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                <i class="ki-duotone ki-exit-up fs-2">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                                Export
+                                            </button>
+                                            <div id="kt_datatable_export_menu"
+                                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                                data-kt-menu="true">
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to
+                                                        Clipboard</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportExcel">Export to
+                                                        Excel</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportCsv">Export to
+                                                        CSV</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportPdf">Export to
+                                                        PDF</button>
+                                                </div>
+                                            </div>
 
-                                    </tbody>
-                                </table>
-
-                            </div>
-                        </div>
-                        <div class="tab-pane fade " id="total" role="tabpanel" aria-labelledby="flightsTab-tab">
-                            <div class="row">
-                                <div class="col mt-1 m-t-1">
-                                    <div class="d-flex justify-content-end exportBtns">
-                                        <button type="button" class="btn btn-primary btn-sm w-95px"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                            <i class="ki-duotone ki-exit-up fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            Export
-                                        </button>
-                                        <div id="kt_datatable_export_menu"
-                                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                            data-kt-menu="true">
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
-                                                    Clipboard</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportExcel2">Export to
-                                                    Excel</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportCsv2">Export to
-                                                    CSV</button>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <button class="menu-link px-3 tableExportBtns exportPdf2">Export to
-                                                    PDF</button>
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
+                                <div class="data-table table-responsive align-middle">
+                                    <table id="rosterTable" class="table tableStandard mt-2 align-middle">
+                                        <thead class="">
+                                            <tr>
+                                                <th class="px-5 align-middle" nowrap="nowrap">Date</th>
+                                                <th class="px-5 align-middle" nowrap="nowrap">Detail</th>
+                                                <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
+                                                <th class="px-5 align-middle" nowrap="nowrap">Service</th>
+                                                <th class="px-5 align-middle" nowrap="nowrap">PLN - Star Date Time</th>
+                                                <th class="px-5 align-middle" nowrap="nowrap">ACT - Star Date Time</th>
+                                                <th class="px-5 align-middle" nowrap="nowrap">PLN - Release Date Time</th>
+                                                <th class="px-5 align-middle" nowrap="nowrap">ACT - Release Date Time</th>
+                                                <th class="px-5 align-middle" nowrap="nowrap">Break Time</th>
+                                                <th class="px-5 align-middle" nowrap="nowrap">RMKS</th>
+
+                                            </tr>
+
+                                        </thead>
+                                        <tbody>
+
+
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
-                            <div class="data-table table-responsive align-middle">
-                                <table id="totalDutiesTable" class="table tableStandard mt-2 align-middle">
-                                    <thead class="">
-                                        <tr>
-                                            <th class="align-middle text-nowrap px-5">Total Office Duties Planned Hours
-                                            </th>
-                                            <th class="align-middle text-nowrap px-5">Total Office Duties Actual Hours
-                                            </th>
-                                            <th class="align-middle text-nowrap px-5">Total Planned Hours</th>
-                                            <th class="align-middle text-nowrap px-5">Total Actual Hours</th>
-                                            <th class="align-middle text-nowrap px-5">Total Total Planned Hours</th>
-                                            <th class="align-middle text-nowrap px-5">Total Total Actual Hours</th>
-                                            <th class="align-middle text-nowrap px-5">Normal Hours</th>
-                                            <th class="align-middle text-nowrap px-5">Night Shift (NS)</th>
-                                            <th class="align-middle text-nowrap px-5">Weekend (WE)</th>
-                                            <th class="align-middle text-nowrap px-5">Public Holiday (PH)</th>
+                            <div class="tab-pane fade " id="office" role="tabpanel" aria-labelledby="flightsTab-tab">
+                                <div class="row">
+                                    <div class="col mt-1 m-t-1">
+                                        <div class="d-flex justify-content-end exportBtns">
+                                            <button type="button" class="btn btn-primary btn-sm w-95px"
+                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                <i class="ki-duotone ki-exit-up fs-2">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                                Export
+                                            </button>
+                                            <div id="kt_datatable_export_menu"
+                                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                                data-kt-menu="true">
+                                                <div class="menu-item px-3">
+                                                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy
+                                                        to
+                                                        clipboard</a>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <a href="#" class="menu-link px-3"
+                                                        data-kt-export="excel">Export as
+                                                        Excel</a>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export
+                                                        as
+                                                        CSV</a>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export
+                                                        as
+                                                        PDF</a>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="data-table table-responsive align-middle">
+                                    <table id="officeDutiesTable" class="table tableStandard mt-2 align-middle">
+                                        <thead class="">
+                                            <tr>
+                                                <th class="px-5">No</th>
+                                                <th class="px-5">Duty</th>
+                                                <th class="px-5">Airline</th>
+                                                <th class="px-5">Service</th>
+                                                <th class="px-5">Shift</th>
+                                                <th class="px-5" nowrap="nowrap">PLN - Star Date Time</th>
+                                                <th class="px-5" nowrap="nowrap">ACT - Star Date Time</th>
+                                                <th class="px-5" nowrap="nowrap">PLN - Release Date Time</th>
+                                                <th class="px-5" nowrap="nowrap">ACT - Release Date Time</th>
+                                                <th class="px-5" nowrap="nowrap">PLN - Duration</th>
+                                                <th class="px-5" nowrap="nowrap">ACT - Duration</th>
+                                                <th class="px-5">RMKS</th>
+                                                <th class="px-5">Signature</th>
+                                                <th class="px-5">Date</th>
 
 
-                                        </tr>
-                                    </thead>
-                                    <tbody>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
 
-                                    </tbody>
-                                </table>
+                                        </tbody>
+                                    </table>
 
+                                </div>
                             </div>
-                        </div>
-                        <div class="tab-pane fade " id="daily" role="tabpanel" aria-labelledby="flightsTab-tab">
-                            Daily
-                        </div>
-                        <div class="tab-pane fade " id="monthly" role="tabpanel" aria-labelledby="flightsTab-tab">
-                            Monthly
-                        </div>
-                        <div class="tab-pane fade " id="yearly" role="tabpanel" aria-labelledby="flightsTab-tab">
+                            <div class="tab-pane fade " id="total" role="tabpanel" aria-labelledby="flightsTab-tab">
+                                <div class="row">
+                                    <div class="col mt-1 m-t-1">
+                                        <div class="d-flex justify-content-end exportBtns">
+                                            <button type="button" class="btn btn-primary btn-sm w-95px"
+                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                <i class="ki-duotone ki-exit-up fs-2">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                                Export
+                                            </button>
+                                            <div id="kt_datatable_export_menu"
+                                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                                data-kt-menu="true">
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
+                                                        Clipboard</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportExcel2">Export to
+                                                        Excel</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportCsv2">Export to
+                                                        CSV</button>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <button class="menu-link px-3 tableExportBtns exportPdf2">Export to
+                                                        PDF</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="data-table table-responsive align-middle">
+                                    <table id="totalDutiesTable" class="table tableStandard mt-2 align-middle">
+                                        <thead class="">
+                                            <tr>
+                                                <th class="align-middle text-nowrap px-5">Total Office Duties Planned Hours
+                                                </th>
+                                                <th class="align-middle text-nowrap px-5">Total Office Duties Actual Hours
+                                                </th>
+                                                <th class="align-middle text-nowrap px-5">Total Planned Hours</th>
+                                                <th class="align-middle text-nowrap px-5">Total Actual Hours</th>
+                                                <th class="align-middle text-nowrap px-5">Total Total Planned Hours</th>
+                                                <th class="align-middle text-nowrap px-5">Total Total Actual Hours</th>
+                                                <th class="align-middle text-nowrap px-5">Normal Hours</th>
+                                                <th class="align-middle text-nowrap px-5">Night Shift (NS)</th>
+                                                <th class="align-middle text-nowrap px-5">Weekend (WE)</th>
+                                                <th class="align-middle text-nowrap px-5">Public Holiday (PH)</th>
 
-                            Yearly
+
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+                            <div class="tab-pane fade " id="daily" role="tabpanel" aria-labelledby="flightsTab-tab">
+                                Daily
+                            </div>
+                            <div class="tab-pane fade " id="monthly" role="tabpanel" aria-labelledby="flightsTab-tab">
+                                Monthly
+                            </div>
+                            <div class="tab-pane fade " id="yearly" role="tabpanel" aria-labelledby="flightsTab-tab">
+
+                                Yearly
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    @endcan
+
     {{-- @endcan --}}
-    @can('General Info Not Available')
+    @can('Rosters / Hours Not Available View')
         <div class="tab-pane fade" id="not_available_for_work" aria-labelledby="notAvailabletab">
             @include('pages.apps.hr-module.staff-list.profile.not_work_days', [
                 'employeenotavailability' => $employeenotavailability,
@@ -395,7 +402,7 @@
         </div>
     @endcan
 
-    @can('General Info Day Off')
+    @can('Rosters / Hours Day Off View')
         <div class="tab-pane fade" id="daysOff" aria-labelledby="daysOffTab">
             {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
             @csrf
@@ -471,7 +478,7 @@
                 <input type="hidden" name="employee_id" id="employee_id" value="{{ $userDetail->id }}">
                 <input type="hidden" name="user_profile" value="day_off">
 
-                @can('General Info Day Off Create')
+                @can('Rosters / Hours Day Off Create')
                     <div class="col-lg-12 text-end">
                         <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green"
                             style="width: 8rem !important">
@@ -484,7 +491,7 @@
             </form>
         </div>
     @endcan
-    @can('General Info Attendance')
+    @can('Rosters / Hours Attendance View')
         <div class="tab-pane fade" id="attendance2" role="tabpanel" aria-labelledby="AttendanceTabLink">
             <div class="card-body py-3">
                 @include('pages.apps.hr-module.staff-list.profile.attendence2')

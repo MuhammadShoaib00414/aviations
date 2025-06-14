@@ -21,7 +21,7 @@
                     @endif
                 @endcan
 
-                @can('Organization View')
+                @can('Departments Organization View')
                     @if (Request::is('department-organisation*'))
                         <li><a href="{{ url('department-organisation') }}">Organisation</a></li>
                     @endif
@@ -33,7 +33,7 @@
                     @endif
                 @endcan
 
-                @can('Leave Type View')
+                @can('Departments Leave Type View')
                     @if (Request::is('leave-type*'))
                         <li><a href="{{ url('leave-type') }}"> Leave Type</a></li>
                     @endif
@@ -71,7 +71,7 @@
                     </a>
                 </li>
             @endcan
-            @can('Organization View')
+            @can('Departments Organization View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         href="{{ url('organisation-hierarchy') }}">
@@ -103,7 +103,7 @@
                     </a>
                 </li>
             @endcan
-            @can('Departments Public Holiday View')
+            @can('Public Holiday View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         href="{{ url('public-holiday') }}">
@@ -111,7 +111,7 @@
                     </a>
                 </li>
             @endcan
-            @can('Departments Shifts View')
+            @can('Shifts View')
                 <li class="nav-item-inner px-0" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         href="{{ url('Shifts') }}">

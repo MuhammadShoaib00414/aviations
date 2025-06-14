@@ -920,7 +920,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
             @endphp
 
         @php
-            $module = \App\Models\Module::where('name','Departments')->with(['childModules.permission'])->first();
+            $module = \App\Models\Module::where('name','HR Settings')->with(['childModules.permission'])->first();
             $user = auth()->user();
             $hasPermission = $user->hasPermissionTo($module->name) ||
             $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -1180,6 +1180,13 @@ if($hasPermission){
                 @endphp
             </div>
             <div class="menu-item pt-1">
+                @php
+                $module = \App\Models\Module::where('name','License Approval Log')->with(['childModules.permission'])->first();
+                $user = auth()->user();
+                $hasPermission = $user->hasPermissionTo($module->name) ||
+                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                if($hasPermission){
+                @endphp
                 <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.license-approval-log') ? 'active' : '' }}"
                     href="{{ url('/License-Approval-Log') }}" target="_blank">
                     <span class="menu-bullet ms-8">
@@ -1187,6 +1194,9 @@ if($hasPermission){
                     </span>
                     <span class="menu-title">Licenses & Approvals Log</span>
                 </a>
+                @php
+                }
+                @endphp
             </div>
             @php
             $module = \App\Models\Module::where('name','Monthly Statics')->with(['childModules.permission'])->first();
