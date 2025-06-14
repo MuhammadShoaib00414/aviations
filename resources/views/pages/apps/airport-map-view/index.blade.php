@@ -1107,10 +1107,14 @@
 
             .text-danger.fw-semibold.fs-xxl-8.fs-9 {
                 font-size: 0.7rem !important;
-                bottom: 2px !important
             }
             .text-success.fw-semibold.fs-xxl-8.fs-9 {
                 font-size: 0.7rem !important;
+            }
+            .text-danger.fw-semibold.fs-xxl-8.fs-9 span{
+                bottom: 2px !important
+            }
+            .text-success.fw-semibold.fs-xxl-8.fs-9 span{
                 bottom: 2px !important
             }
 
