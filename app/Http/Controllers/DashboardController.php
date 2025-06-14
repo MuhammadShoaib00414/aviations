@@ -249,6 +249,7 @@ class DashboardController extends Controller
             'within15MinData'   =>  $within15MinData,
             'within30MinData'   =>  $within30MinData,
             'above60MinData'    =>  $above60MinData,
+            'total_flights'     => $totalFlightsData,
         ];
 
         return response()->json($data);
@@ -355,6 +356,8 @@ class DashboardController extends Controller
             'within15MinSum'    =>  $within15MinSum,
             'within30MinSum'    =>  $within30MinSum,
             'above60MinSum'     =>  $above60MinSum,
+            'totalFlightsSum'  => $totalFlightsSum,
+
         ];
 
 

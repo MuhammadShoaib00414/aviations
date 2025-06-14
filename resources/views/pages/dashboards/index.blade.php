@@ -1960,13 +1960,15 @@
                     $("#totalFlightsByStation").text('Total : ' + response.flight_count + ' Flights')
                     $("#flightDateRange").text(response.fromDate + ' - ' + response.toDate);
 
-                    loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.onTimeData);
+                    var totalFlights  =  response.total_flights;
+
+                    loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.onTimeData , totalFlights);
                     loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min', '--bs-orange', response
-                        .within30MinData);
+                        .within30MinData , totalFlights);
                     loadStationGraph('kt_charts_widget_38chart_1', 'Within 15 min', '--bs-blue', response
-                        .within15MinData);
+                        .within15MinData, totalFlights);
                     loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr', '--bs-pink', response
-                        .above60MinData);
+                        .above60MinData , totalFlights);
                     // $("#otpByStation").html(response);
                     // jQuery('#otpByStation').html(response);
                 },
@@ -1989,12 +1991,14 @@
                 success: function(response) {
                     $("#totalFlightsByOTP").text('Total : ' + response.flight_count + ' Flights')
 
+
                     // Load the graph with response data
                     loadOTPGraph([
                         response.onTimeSum,
                         response.within15MinSum,
                         response.within30MinSum,
-                        response.above60MinSum
+                        response.above60MinSum,
+                        response.totalFlightsSum,
                     ]);
                 },
                 error: function() {
@@ -2006,7 +2010,7 @@
 
         var stationCharts = {};
 
-        function loadStationGraph(id, name, color, data) {
+        function loadStationGraph(id, name, color, data, totalFlights) {
             var airportLabels = @json($airportLabels);
 
             if (stationCharts[id]) {
@@ -2128,8 +2132,14 @@
                         fontSize: '12px'
                     },
                     y: {
-                        formatter: function(val) {
-                            return +val
+                        formatter: function(val, opts) {
+                            const index = opts.dataPointIndex;
+                            const total = totalFlights[index] ?? 0;
+
+                            if (total === 0) return '0%';
+
+                            const percentage = ((val / total) * 100).toFixed(2);
+                            return `${percentage}%`;
                         }
                     }
                 },
@@ -2171,7 +2181,7 @@
             var options = {
                 series: [{
                     name: 'Flights',
-                    data: data || [0, 0, 0, 0] // Default data if none is passed
+                    data: data.slice(0, 4) // Default data if none is passed
                 }],
                 chart: {
                     fontFamily: 'inherit',
@@ -2240,8 +2250,15 @@
                         fontSize: '12px'
                     },
                     y: {
-                        formatter: function(val) {
-                            return val + ' Flights';
+                        formatter: function(val, opts) {
+                            const totalFlights = data[4]; // This is now the sum of all flights
+
+                            if (!totalFlights || totalFlights === 0) {
+                                return `${val} Flights (0%)`;
+                            }
+
+                            const percent = ((val / totalFlights) * 100).toFixed(2);
+                            return `${percent}%`;
                         }
                     }
                 }

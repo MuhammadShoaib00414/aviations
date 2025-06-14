@@ -406,10 +406,10 @@ class AttendaceController extends Controller
 
                 $button = '<div class="btn-group btn-group-sm" role="group">';
 
-                if (auth()->user()->can('General Info Attendance Edit')) {
+                if (auth()->user()->can('Rosters / Hours Attendance Edit')) {
                     $button .= '<button class="editBtn editAttendanceBtn rounded-start w-45px" data-id="' . $row->id . '">Edit</button>';
                 }
-                if (auth()->user()->can('General Info Attendance Delete')) {
+                if (auth()->user()->can('Rosters / Hours Attendance Delete')) {
 
                     $button .= '<button class="deleteBtn delAttendanceBtn rounded-end w-45px" data-id="' . $row->id . '">Delete</button>';
                 }

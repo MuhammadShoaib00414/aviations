@@ -56,7 +56,7 @@
     @include('pages.apps.inner-navbar')
 
     <div class="row mt-2">
-        @can('Departments Public Holiday Create')
+        @can('Public Holiday Create')
             <div class="add-button col-lg-2 col-sm-6  text-md-start mt-1">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
                     data-bs-target="#holiday">
@@ -161,11 +161,11 @@
 
                         <td class="text-center">
                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                @can('Departments Public Holiday Edit')
+                                @can('Public Holiday Edit')
                                     <button type="button" class="editBtn w-45px rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editpublicholiday{{ $data->id }}">Edit</button>
                                 @endcan
-                                @can('Departments Public Holiday Delete')
+                                @can('Public Holiday Delete')
                                     {{-- <button type="button" class="deleteBtn w-45px rounded-end" data-bs-toggle="modal"
                                         data-bs-target="#confirmDelete{{ $data->id }}">Delete</button> --}}
                                     <form action="{{ route('hr.public-holiday.destroy', $data->id) }}" method="POST"

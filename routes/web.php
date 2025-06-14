@@ -758,13 +758,13 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
                 Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List');
                 Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List');
-                Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index')->middleware('can:Departments');
+                Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index');
                 Route::resource('department-organisation', OrganizationController::class)->middleware('can:Department Organization');
                 Route::resource('leave-type', LeaveTypeController::class);
                 Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Departments Public Holiday');
                 Route::view('/payroll-hours/report', 'pages.apps.hr-module.payroll.payroll-hours-report')->name('hr.Payroll');
-                Route::resource('department-positions', PositionController::class)->middleware('can:Positions');
-                Route::resource('leave-hierarchy', LeaveHierarchyController::class)->middleware('can:Leave Hierarchy');
+                Route::resource('department-positions', PositionController::class);
+                Route::resource('leave-hierarchy', LeaveHierarchyController::class);
 
                 Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Public Holiday');
 
@@ -931,7 +931,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::resource('/hr/designation', DesignationController::class);
             Route::resource('/hr/document', DocumentController::class);
 
-            Route::get('/Shifts', [DepartmentController::class, 'shift_index'])->name('shift.index')->middleware('can:Departments Shifts');
+            Route::get('/Shifts', [DepartmentController::class, 'shift_index'])->name('shift.index');
             Route::post('/Shifts/store', [DepartmentController::class, 'shift_store'])->name('shift.store');
             Route::put('/Shifts/{id}/update', [DepartmentController::class, 'shift_update'])->name('shift.update');
             Route::delete('/Shifts/{id}/delete', [DepartmentController::class, 'shift_destroy'])->name('shift.destroy');

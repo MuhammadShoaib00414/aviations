@@ -495,7 +495,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Edit',
                     'Entitlements' => [
                         'View',
-                        
+
                     ],
                     'Leave Requests' => [
                         'View',
@@ -550,7 +550,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 ],
                 'Staff Reports' => [
                     'Roster & Hours Reports' => [
-                        
+
                         'Hours Report' => [
                             'View'
                         ],
@@ -577,7 +577,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         ]
                     ],
                     'Expiry Reports' => [
-                        
+
 
                         'Daily Reminder' => [
                             'View'
@@ -634,6 +634,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Edit',
                         'Delete'
+                    ],
+                    'Trainigs And Office Duties Log' => [
+                        'View',
                     ]
                 ],
                 'Load And Publish' => [
@@ -658,7 +661,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Upload Staff List' => [
                     'Create',
                 ],
-                'Departments' => [
+                'HR Settings' => [
                     'Department' => [
                         'Create',
                         'View',
@@ -683,7 +686,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete'
                     ],
-                    'Departments Organization' => [
+                    'Organisation' => [
                         'Create',
                         'View',
                         'Edit',
@@ -693,41 +696,25 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Edit'
                     ],
-                    'Departments Leave Type' => [
+                    'Leave Type' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete'
                     ],
-                    'Departments Public Holiday' => [
+                    'Public Holiday' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete'
                     ],
-                    'Departments Shifts' => [
+                    'Shifts' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete'
                     ],
 
-                ],
-                'Organisation' => [
-                    'View',
-                ],
-                'Leave Type' => [
-                    'Create',
-                    'View',
-                    'Edit',
-                    'Delete'
-                ],
-
-                'Public Holiday' => [
-                    'Create',
-                    'View',
-                    'Edit',
-                    'Delete',
                 ],
                 'My Duties' => [
                     'View',
@@ -751,82 +738,84 @@ class GenericRoleAndPermissionSeeder extends Seeder
 
                     ],
                     'Staff Profile Read & Sign' => [
-                        'Create',
                         'View',
                     ],
                     'Staff Profile Service' => [
-                        'Create',
                         'View',
+                        'Edit',
                     ],
                     'Staff Profile License Approvals' => [
                         'Create',
                         'View',
                     ],
                     'Staff Profile Leave Information' => [
-                        'General Info Leave Information' => [
+                        'Leave Information My Leave' => [
                             'View',
                         ],
-                        'General Info Request Leave' => [
+                        'Leave Information Request Leave' => [
                             'Create',
                             'View',
                         ],
-                        'General Info Leave Entitlement' => [
+                        'Leave Information Leave Entitlement' => [
                             'View',
                         ],
-                        'General Info Employee Leave Request' => [
+                        'Leave Information Employee Leave Request' => [
                             'View',
                         ],
                     ],
                     'Staff Profile Rosters / Hours' => [
-                        'Duties' => [
+                        'Rosters / Hours Duties' => [
+                            'View',
+                            'Edit',
+                        ],
+                        'Rosters / Hours Reports' => [
+                            'View',
+                        ],
+                        'Rosters / Hours Not Available' => [
                             'Create',
                             'View',
                         ],
-                        'Reports' => [
+                        'Rosters / Hours Day Off' => [
                             'Create',
                             'View',
                         ],
-                        'General Info Attendance' => [
+                        'Rosters / Hours Attendance' => [
                             'View',
                             'Edit',
                             'Delete',
                         ],
-                        'General Info Day Off' => [
-                            'Create',
-                            'View',
-                        ],
-                        'General Info Not Available' => [
-                            'Create',
-                            'View',
-                        ],
+
+
                     ],
 
-                    'Staff Permissions' => [
-                        'Staff Profile Modules Permissions' => [
-                            'Create',
-                            'View',
-                        ],
-
-                        'Staff Profile Permission' => [
+                    'Staff Profile Permissions' => [
+                        'Permissions General' => [
                             'View',
                             'Edit',
                         ],
-                    ],
-                    'Staff Asset Management' => [
-                        'General Info Asset' => [
-                            'View',
-                        ],
-                        'General Info Staff Equipment' => [
-                            'View',
-                        ],
-                        'General Info Accountable Equipment' => [
+                        'Permissions Airline/Airport' => [
+                            'Create',
                             'View',
                         ],
                     ],
-                    'Staff Asset Accountable' => [
-                        'View',
-                        'Edit'
-                    ]
+                    'Staff Profile Asset Management' => [
+                        'Asset Management Asset' => [
+                            'View',
+                        ],
+                        'Asset Management Asset Accountable' => [
+                            'View',
+                        ],
+                        'Asset Management Authorized Equipment' => [
+                            'View',
+                            'Edit',
+                        ],
+                        'Asset Management Accountable Equipment' => [
+                            'View',
+                            'Edit',
+                        ],
+
+                    ],
+
                 ],
 
             ],

@@ -118,29 +118,35 @@
     <div class="plane-animation"></div>
 </div>
 <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist">
-    <li class="nav-item-inner ms-1" role="presentation">
-        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative active"
-            href="#generalTab" id="">
-            {{ __('General') }}
-            <span class="underline"></span>
-        </a>
-    </li>
-    <li class="nav-item-inner ms-3" role="presentation">
-        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-            class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative"
-            href="#modules-permissions" id="ModulePermissionTabBtn">
-            {{ __('Airline/Airport') }}
-            <span class="underline"></span>
-        </a>
-    </li>
+    @can('Permissions General View')
+        <li class="nav-item-inner ms-1" role="presentation">
+            <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative active"
+                href="#generalTab" id="">
+                {{ __('General') }}
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
+
+    @can('Permissions Airline/Airport View')
+        <li class="nav-item-inner ms-3" role="presentation">
+            <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative"
+                href="#modules-permissions" id="ModulePermissionTabBtn">
+                {{ __('Airline/Airport') }}
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
+
 </ul>
 
 <div class="tab-content">
-    @can('Staff Profile Permission View')
+    @can('Permissions General View')
         <div class="tab-pane fade active show" id="generalTab" aria-labelledby="assetTab">
             <div class="card-body pe-3 ps-4 py-2">
-                @can('Staff Profile Permission Edit')
+                @can('Permissions General Edit')
                     <div class="d-flex justify-content-end">
                         <div class="form-check form-switch d-flex align-items-center w-225px">
                             <label class="form-check-label fw-medium w-100 mb-0 ms-2" for="PermissionEditEnabledBtn">
@@ -177,9 +183,12 @@
             </div>
         </div>
     @endcan
-    <div class="tab-pane fade" id="modules-permissions" role="tabpanel">
-        @include('pages.apps.hr-module.staff-list.module-permissions')
-    </div>
+    @can('Permissions Airline/Airport View')
+        <div class="tab-pane fade" id="modules-permissions" role="tabpanel">
+            @include('pages.apps.hr-module.staff-list.module-permissions')
+        </div>
+    @endcan
+
 </div>
 
 <script>
