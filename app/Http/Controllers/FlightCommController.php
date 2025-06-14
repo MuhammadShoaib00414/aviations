@@ -997,6 +997,7 @@ class FlightCommController extends Controller
 
     public function ssr_save(Request $request, FlightChatNotifier $notifier)
     {
+
         ssr_save($request ,$notifier );
         return response()->json(['status' => 'success']);
     }
