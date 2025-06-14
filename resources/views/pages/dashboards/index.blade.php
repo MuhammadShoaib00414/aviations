@@ -52,6 +52,43 @@
             width: 100%;
         }
 
+        /* Remove 3D rotation animation from title-spinner */
+        .title-spinner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Faces start invisible */
+        .title-spinner .face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 10px;
+            box-sizing: border-box;
+            backface-visibility: hidden;
+            box-shadow: rgb(255 255 255 / 41%) 0px 4px 12px;
+
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .news-ticker-container:hover .cubespinner.announcement-spinner {
+            animation-play-state: paused !important;
+        }
+
+        /* Active face is visible */
+        .title-spinner .face.active {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 2;
+        }
+
         /* === TEXT ROTATION ONLY === */
         .cube-wrapper {
             position: relative;
@@ -69,7 +106,8 @@
             height: 100%;
             transform-style: preserve-3d;
             transform-origin: center center;
-            animation: rotateTextCube 12s infinite ease-in-out;
+            animation: rotateTextCube 11s ease-in-out infinite;
+            animation-timing-function: ease-in-out;
         }
 
         /* Each text face */
@@ -109,18 +147,38 @@
                 transform: rotateX(0deg);
             }
 
+            15% {
+                transform: rotateX(-0deg);
+            }
+
+            /* Pause at face 1 */
             25% {
                 transform: rotateX(-90deg);
             }
 
+            40% {
+                transform: rotateX(-90deg);
+            }
+
+            /* Pause at face 2 */
             50% {
                 transform: rotateX(-180deg);
             }
 
+            65% {
+                transform: rotateX(-180deg);
+            }
+
+            /* Pause at face 3 */
             75% {
                 transform: rotateX(-270deg);
             }
 
+            90% {
+                transform: rotateX(-270deg);
+            }
+
+            /* Pause at face 4 */
             100% {
                 transform: rotateX(-360deg);
             }
@@ -167,7 +225,7 @@
             display: inline-flex;">
 
                             <div class="cube-wrapper">
-                                <div class="cubespinner title-spinner">
+                                <div class="title-spinner">
                                     @foreach ($repeatedAnnouncements as $announcement)
                                         <div class="face">
                                             <span class="unskew p-0 fs-7">
@@ -197,22 +255,9 @@
                         </div>
                     </a>
                 </div>
-
-
-
-
             </div>
         </div>
     @endif
-
-
-
-
-
-
-    {{--
-    <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
-    <script src="assets/plugins/global/plugins.bundle.js"></script> --}}
     <div class="card-toolbar justify-content-end d-flex pb-6">
         <input class="border-0 bg-light fs-8 cursor-pointer" placeholder="Pick date rage" id="kt_daterangepicker_4" />
 
@@ -222,9 +267,6 @@
 
     </div>
     <div class="row g-5 g-xl-3 pb-10">
-
-
-        <!--begin::Col-->
         <div class="col-xl-4 mb-md-2 mb-xl-4" id="safety_security">
             <!--begin::Table widget 14-->
             <div class="card h-md-100">
@@ -232,15 +274,7 @@
                 <div class="card-header border-0 pt-0 px-5">
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Safety & Security</span>
-
-                        {{-- <span class="text-muted mt-1 fw-semibold fs-7">Total 424,567 deliveries</span> --}}
                     </h3>
-
-                    <!--begin::Toolbar-->
-                    {{-- <div class="card-toolbar">
-                        <a href="#" class="btn btn-sm btn-light">Report Cecnter</a>
-                    </div> --}}
-                    <!--end::Toolbar-->
                 </div>
                 <!--end::Header-->
 
@@ -1807,8 +1841,62 @@
 
             showItem(current);
         });
+        document.addEventListener('DOMContentLoaded', function() {
+            const titleFaces = document.querySelectorAll('.title-spinner .face');
+            const redCube = document.querySelector('.cubespinner.announcement-spinner');
+            const newsTicker = document.querySelector('.news-ticker-container');
+            const totalFaces = titleFaces.length;
+            let currentIndex = 0;
 
+            function showTitleFace(index) {
+                titleFaces.forEach((face, i) => {
+                    face.classList.toggle('active', i === index);
+                });
+            }
 
+            // Show first face initially
+            showTitleFace(currentIndex);
+
+            if (!redCube || !newsTicker) {
+                console.warn('Required elements not found!');
+                return;
+            }
+
+            const animationDuration = 10000; // 11s to match your CSS
+            const faceDuration = animationDuration / totalFaces; // e.g. 2750ms
+
+            let animationStartTime = performance.now();
+            let rafId = null;
+            let isPaused = false;
+
+            function updateTitleFace() {
+                if (isPaused) {
+                    rafId = requestAnimationFrame(updateTitleFace);
+                    return;
+                }
+                const elapsed = (performance.now() - animationStartTime) % animationDuration;
+                const newIndex = Math.floor(elapsed / faceDuration);
+                if (newIndex !== currentIndex) {
+                    currentIndex = newIndex;
+                    showTitleFace(currentIndex);
+                }
+                rafId = requestAnimationFrame(updateTitleFace);
+            }
+
+            redCube.addEventListener('animationiteration', () => {
+                animationStartTime = performance.now();
+            });
+
+            newsTicker.addEventListener('mouseenter', () => {
+                isPaused = true;
+            });
+            newsTicker.addEventListener('mouseleave', () => {
+                isPaused = false;
+                animationStartTime = performance.now() - currentIndex * faceDuration;
+            });
+
+            updateTitleFace();
+        });
         // cb(start, end);
         // Initialize the date range picker
         function cb(start, end) {
@@ -1872,13 +1960,15 @@
                     $("#totalFlightsByStation").text('Total : ' + response.flight_count + ' Flights')
                     $("#flightDateRange").text(response.fromDate + ' - ' + response.toDate);
 
-                    loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.onTimeData);
+                    var totalFlights  =  response.total_flights;
+
+                    loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.onTimeData , totalFlights);
                     loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min', '--bs-orange', response
-                        .within30MinData);
+                        .within30MinData , totalFlights);
                     loadStationGraph('kt_charts_widget_38chart_1', 'Within 15 min', '--bs-blue', response
-                        .within15MinData);
+                        .within15MinData, totalFlights);
                     loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr', '--bs-pink', response
-                        .above60MinData);
+                        .above60MinData , totalFlights);
                     // $("#otpByStation").html(response);
                     // jQuery('#otpByStation').html(response);
                 },
@@ -1901,12 +1991,14 @@
                 success: function(response) {
                     $("#totalFlightsByOTP").text('Total : ' + response.flight_count + ' Flights')
 
+
                     // Load the graph with response data
                     loadOTPGraph([
                         response.onTimeSum,
                         response.within15MinSum,
                         response.within30MinSum,
-                        response.above60MinSum
+                        response.above60MinSum,
+                        response.totalFlightsSum,
                     ]);
                 },
                 error: function() {
@@ -1918,7 +2010,7 @@
 
         var stationCharts = {};
 
-        function loadStationGraph(id, name, color, data) {
+        function loadStationGraph(id, name, color, data, totalFlights) {
             var airportLabels = @json($airportLabels);
 
             if (stationCharts[id]) {
@@ -2040,8 +2132,14 @@
                         fontSize: '12px'
                     },
                     y: {
-                        formatter: function(val) {
-                            return +val
+                        formatter: function(val, opts) {
+                            const index = opts.dataPointIndex;
+                            const total = totalFlights[index] ?? 0;
+
+                            if (total === 0) return '0%';
+
+                            const percentage = ((val / total) * 100).toFixed(2);
+                            return `${percentage}%`;
                         }
                     }
                 },
@@ -2083,7 +2181,7 @@
             var options = {
                 series: [{
                     name: 'Flights',
-                    data: data || [0, 0, 0, 0] // Default data if none is passed
+                    data: data.slice(0, 4) // Default data if none is passed
                 }],
                 chart: {
                     fontFamily: 'inherit',
@@ -2152,8 +2250,15 @@
                         fontSize: '12px'
                     },
                     y: {
-                        formatter: function(val) {
-                            return val + ' Flights';
+                        formatter: function(val, opts) {
+                            const totalFlights = data[4]; // This is now the sum of all flights
+
+                            if (!totalFlights || totalFlights === 0) {
+                                return `${val} Flights (0%)`;
+                            }
+
+                            const percent = ((val / totalFlights) * 100).toFixed(2);
+                            return `${percent}%`;
                         }
                     }
                 }
