@@ -57,10 +57,14 @@
                         role="tab">Condition</a>
                 </li>
             @endcan
-            <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
-                    data-bs-toggle="tab" href="#logTab" id="LogTabButton" aria-selected="false" tabindex="-1" role="tab">Log</a>
-            </li>
+            @can('Trainigs And Office Duties Log View')
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                        data-bs-toggle="tab" href="#logTab" id="LogTabButton" aria-selected="false" tabindex="-1"
+                        role="tab">Log</a>
+                </li>
+            @endcan
+
         </ul>
 
         <div class="tab-content">
@@ -265,9 +269,12 @@
 
                 </div>
             @endcan
-            <div class="tab-pane fade" id="logTab">
-                @include('pages.apps.hr-module.trainings-and-office-duties.log')
-            </div>
+            @can('Trainigs And Office Duties Log View')
+                <div class="tab-pane fade" id="logTab">
+                    @include('pages.apps.hr-module.trainings-and-office-duties.log')
+                </div>
+            @endcan
+
         </div>
     </div>
 
