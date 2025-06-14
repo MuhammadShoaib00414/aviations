@@ -1124,7 +1124,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
             Route::post('/staff-location/store', [StaffLocationController::class, 'store'])->name('admin.staff-location.store');
 
-            Route::resource('/admin/airlines', AirlineController::class)->middleware('can:Airline');
+            Route::resource('/admin/airlines', AirlineController::class);
             Route::resource('/otp-network', NetworkOTPController::class);
 
 

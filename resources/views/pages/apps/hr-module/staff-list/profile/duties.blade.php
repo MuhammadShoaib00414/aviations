@@ -371,17 +371,65 @@
             border-color: #00695c !important;
             box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
         }
+
+        .loader-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(95, 95, 95, 0.6);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .plane-animation {
+            width: 200px;
+            height: 200px;
+            background-image: url('/storage/uploads/sample/loader-blue.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: fly-plane 1s linear infinite;
+            /* Faster speed (1s instead of 2s) */
+        }
+
+        @keyframes fly-plane {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(90deg);
+                /* Negative values for anti-clockwise */
+            }
+
+            50% {
+                transform: rotate(180deg);
+            }
+
+            75% {
+                transform: rotate(270deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+                /* Full anti-clockwise rotation */
+            }
+        }
     </style>
 @endpush
 <div id="flash-message-container">
     {!! Flasher::render() !!}
 </div>
-
+<div id="duties-plane-loader" class="loader-overlay">
+    <div class="plane-animation"></div>
+</div>
 <div class="navigation my-1 ">
     <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
         <li class="nav-item-inner ps-4" role="presentation">
-            <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 active "
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 active "
                 data-bs-toggle="tab" href="#TodayData" aria-selected="true" role="tab" tabindex="-1">
                 Today</button>
         </li>
@@ -1262,6 +1310,8 @@
         // });
 
         // Custom Date Range Fetch Here
+        document.getElementById('duties-plane-loader').style.display = 'none';
+
         $(document).ready(function() {
             let updateTimer = null;
 
@@ -1480,6 +1530,8 @@
             $("#FilterForm").submit(function(event) {
                 event.preventDefault();
                 $("#customDutiesContainer").html("");
+                document.getElementById('duties-plane-loader').style.display = 'flex';
+
 
 
                 let data = {
@@ -1496,6 +1548,9 @@
                     dataType: "json",
                     success: function(response) {
                         $('#flash-message-container').html(response.flasher);
+                        document.getElementById('duties-plane-loader').style.display =
+                            'none';
+
 
                         if (response['status'] == true) {
                             $("#customDutiesContainer").html(response['view']);

@@ -28,8 +28,14 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Delete',
                     ],
                     'Airline Library' => [
-                        'Airline Library Attachments',
-                        'Airline Library Read & Sign'
+                        'Airline Library Attachments' => [
+                            'Create',
+                            'View',
+                            'Delete',
+                        ],
+                        'Airline Library Read & Sign' => [
+                            'View',
+                        ]
                     ],
 
                     'Airline Operator' => [
@@ -93,10 +99,6 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete',
                     ],
-                    'Airline Detail All Airports' => [
-                        'Edit',
-                        'Delete',
-                    ],
                     'Airline Detail FHR' => [
                         'View',
                     ],
@@ -119,6 +121,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Edit',
                         'Delete',
+                    ],
+                    'Airline Detail Aircraft' => [
+                        'View',
                     ],
                     'Airline Detail A/C Type' => [
                         'Create',
@@ -247,8 +252,15 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Delete',
                 ],
                 'Device Registration' => [
+                    'Register Devices' => [
+                        'View',
+                        'Delete',
+                    ],
                     'Pending Devices' => [
-                        'Create',
+                        'View',
+                        'Edit',
+                    ],
+                    'Rejected Devices' => [
                         'View',
                         'Edit',
                         'Delete'
@@ -298,11 +310,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Delete',
                     ],
                     'Attachment' => [
-                        'upload' => [
-                            'View',
-                            'Delete',
-
-                        ],
+                        'Create',
+                        'View',
+                        'Delete',
                     ],
                     'Add Library' => [
                         'Create'
@@ -372,6 +382,10 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Company Settings' => [
                         'Create',
                         'View',
+                    ],
+                    'Notification Settings' => [
+                        'View',
+                        'Edit',
                     ]
                 ],
 
@@ -481,8 +495,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Edit',
                     'Entitlements' => [
                         'View',
-                        'Edit',
-                        'Delete',
+                        
                     ],
                     'Leave Requests' => [
                         'View',
@@ -537,9 +550,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 ],
                 'Staff Reports' => [
                     'Roster & Hours Reports' => [
-                        'Roster & Hours Report' => [
-                            'View'
-                        ],
+                        
                         'Hours Report' => [
                             'View'
                         ],
@@ -566,9 +577,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         ]
                     ],
                     'Expiry Reports' => [
-                        'Expiry Report' => [
-                            'View'
-                        ],
+                        
 
                         'Daily Reminder' => [
                             'View'
@@ -598,9 +607,6 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Create',
                         'View',
                         'Edit',
-                    ],
-                    'Staff List' => [
-                        'View'
                     ],
                     'Flights' => [
                         'View',

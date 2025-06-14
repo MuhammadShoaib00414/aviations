@@ -242,54 +242,57 @@
                 </div>
             </div>
         @endcan
-        <div class="tab-pane fade" id="tabairline" role="tabpanel">
-            <div class="row mt-2">
-                <div class="col">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
-                                    Clipboard</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+        @can('Library Airline View')
+            <div class="tab-pane fade" id="tabairline" role="tabpanel">
+                <div class="row mt-2">
+                    <div class="col">
+                        <div class="d-flex justify-content-end exportBtns">
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-exit-up fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Export
+                            </button>
+                            <div id="kt_datatable_export_menu"
+                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                data-kt-menu="true">
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
+                                        Clipboard</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="data-table">
-                <table class="table tableStandard" id="kt_table_airline_library" style="width: 100% !important">
-                    <thead class="text-center">
-                        <tr class="align-middle">
-                            <th class="px-5">No</th>
-                            <th class="px-5">Logo</th>
-                            <th class="px-5">IATA</th>
-                            <th class="px-5">ICAO</th>
-                            <th class="px-5">No of Documents</th>
-                            <th class="px-5">Last Updated</th>
-                        </tr>
-                    </thead>
+                <div class="data-table">
+                    <table class="table tableStandard" id="kt_table_airline_library" style="width: 100% !important">
+                        <thead class="text-center">
+                            <tr class="align-middle">
+                                <th class="px-5">No</th>
+                                <th class="px-5">Logo</th>
+                                <th class="px-5">IATA</th>
+                                <th class="px-5">ICAO</th>
+                                <th class="px-5">No of Documents</th>
+                                <th class="px-5">Last Updated</th>
+                            </tr>
+                        </thead>
 
-                </table>
+                    </table>
+                </div>
             </div>
-        </div>
+        @endcan
+
     </div>
     <div class="modal fade" id="Create-Folder" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
@@ -750,7 +753,7 @@
                             @can('Attachment')
                                 render: function(data, type, row, meta) {
                                     if (data === null) {
-                                        return `@can('Attachment')<button class="uploadBtn w-90px rounded" data-id="${row.id}" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
+                                        return `@can('Attachment Create')<button class="uploadBtn w-90px rounded" data-id="${row.id}" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
   <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
 </svg>Upload</button>@else${''}@endcan`;
                                     } else {
@@ -759,7 +762,7 @@
                                         var downloadUrl = '{{ asset('storage/attachment') }}/' + data;
 
                                         return '<div class="btn-group" role="group">' +
-                                            @can('upload View')
+                                            @can('Attachment View')
                                                 '<a href="javascript:void(0)" data-name="' + row
                                                     .raw_name +
                                                     '" data-url="' + viewUrl +
@@ -770,7 +773,7 @@
                                                     '<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />' +
                                                     '</svg>Download</button>' +
                                             @endcan
-                                        @can('upload Delete')
+                                        @can('Attachment Delete')
                                             '<button type="button" class="rounded-end deleteBtn w-65px" data-id="' +
                                             row.id + '" onclick="destroy_document(' + row.id +
                                                 ')">Delete</button>' +

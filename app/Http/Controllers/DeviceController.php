@@ -47,10 +47,10 @@ class DeviceController extends Controller
                 'user.employee.devicedesignation:id,name',
                 'user.employee.airport:id,iata_code',
 
-                )->where('status', $status);
+            )->where('status', $status);
 
             return DataTables::of($query)
-            ->addIndexColumn()
+                ->addIndexColumn()
                 ->addColumn('user_name', function ($device) {
                     return $device->user->name ?? 'N/A';
                 })
@@ -95,16 +95,22 @@ class DeviceController extends Controller
 
                     switch ($device->status) {
                         case 'approved':
-                            $btnGroup .= '
+                            if (auth()->user()->can('Register Devices Delete')) {
+                                $btnGroup .= '
                                 <button class="deleteBtn rounded w-45px softDeleteBtn" data-id="' . $device->id . '">Delete</button>
                             ';
+                            }
+
                             break;
 
                         case 'pending':
-                            $btnGroup .= '
+                            if (auth()->user()->can('Pending Devices Edit')) {
+                                $btnGroup .= '
                                 <button class="blueBtn rounded-start w-55px registerBtn" data-id="' . $device->id . '">Register</button>
                                 <button class="deleteBtn rounded-end w-55px rejectBtn" data-id="' . $device->id . '">Reject</button>
                             ';
+                            }
+                            
                             break;
 
                         case 'temporary':
@@ -115,10 +121,16 @@ class DeviceController extends Controller
                             break;
 
                         case 'rejected':
-                            $btnGroup .= '
-                            <button class="blueBtn restoreBtn rounded-start" data-id="' . $device->id . '">Restore</button>
-                            <button class="deleteBtn rounded-end w-45px softDeleteBtn" data-id="' . $device->id . '">Delete</button>
-                        ';
+                            if (auth()->user()->can('Rejected Devices Delete')) {
+                                 $btnGroup .= '
+                            <button class="blueBtn restoreBtn rounded-start" data-id="' . $device->id . '">Restore</button>';
+                            }
+
+                            if (auth()->user()->can('Rejected Devices Delete')) {
+                                $btnGroup .= '
+                                <button class="deleteBtn rounded-end w-45px softDeleteBtn" data-id="' . $device->id . '">Delete</button>
+                            ';
+                            }
                             break;
                     }
 
