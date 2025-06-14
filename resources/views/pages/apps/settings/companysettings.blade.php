@@ -353,7 +353,7 @@
                         }
                         cropper = new Cropper(imageToEdit, {
                             aspectRatio: NaN, // Square aspect ratio
-                            viewMode: 1,
+                            viewMode: 0,
                             autoCropArea: 1,
                             crop: function(event) {
                                 // Update the cropped preview
