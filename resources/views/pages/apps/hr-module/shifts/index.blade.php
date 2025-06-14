@@ -9,7 +9,7 @@
 
     <div class="row mt-2">
         <div class="add-button col-lg-3 col-sm-6 mt-1 text-md-start">
-            @can('Departments Shifts Create')
+            @can('Shifts Create')
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
                     data-bs-target="#addNewShift">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -73,7 +73,7 @@
                         <td class="text-center">{{ $shift->status }}</td>
                         <td class="text-center">
                             <div class="btn-group btn-group-sm" role="group">
-                                @can('Departments Shifts Edit')
+                                @can('Shifts Edit')
                                     <button class="editBtn rounded-start w-45px" data-bs-toggle="modal"
                                         data-id="{{ $shift->id }}" data-name="{{ $shift->shift_name }}"
                                         data-type="{{ $shift->shift_type }}"
@@ -82,7 +82,7 @@
                                         Edit
                                     </button>
                                 @endcan
-                                @can('Departments Shifts Delete')
+                                @can('Shifts Delete')
                                     <form action="{{ route('hr.shift.destroy', $shift->id) }}" method="POST"
                                         onsubmit="return confirm('Are you sure you want to delete this {{ $shift->shift_name }}?');"
                                         style="display:inline;">

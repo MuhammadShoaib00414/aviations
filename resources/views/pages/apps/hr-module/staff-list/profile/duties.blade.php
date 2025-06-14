@@ -456,19 +456,22 @@
             <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">{{ \Carbon\Carbon::parse($todayDate)->format('Y-m-d l') ?? '-' }}
             </h5>
             <div class="mt-5 ms-2 d-flex align-items-center">
-                @if ($todayDuties->isNotEmpty())
-                    <button type="button"
-                        class="submitButton AddBreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
-                        data-date="{{ $todayDate }}" data-employee="{{ $EmployeeId }}"
-                        data-start-time="{{ $todayStartTime !== null ? \Carbon\Carbon::parse($todayStartTime)->format('H:i') : '-' }}"
-                        data-end-time="{{ $todayEndTime !== null ? \Carbon\Carbon::parse($todayEndTime)->format('H:i') : '-' }}">Add
-                        Break Time
-                        <i class="ki-duotone ki-plus-circle fs-2 text-white">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                    </button>
-                @endif
+                @can('Rosters / Hours Duties Edit')
+                    @if ($todayDuties->isNotEmpty())
+                        <button type="button"
+                            class="submitButton AddBreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
+                            data-date="{{ $todayDate }}" data-employee="{{ $EmployeeId }}"
+                            data-start-time="{{ $todayStartTime !== null ? \Carbon\Carbon::parse($todayStartTime)->format('H:i') : '-' }}"
+                            data-end-time="{{ $todayEndTime !== null ? \Carbon\Carbon::parse($todayEndTime)->format('H:i') : '-' }}">Add
+                            Break Time
+                            <i class="ki-duotone ki-plus-circle fs-2 text-white">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                        </button>
+                    @endif
+
+                @endcan
 
                 <span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
                     time
@@ -617,23 +620,26 @@
                                     </p>
                                 </div>
                             </div>
-                            @if ($ActualTimeIn == null && $ActualTimeOut == null)
-                                <button
-                                    class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                    data-bs-toggle="modal" data-bs-target="#inputTime"
-                                    data-roster-id="{{ $duty->id }}"
-                                    @if ($roster->type == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                            @can('Rosters / Hours Duties Edit')
+                                @if ($ActualTimeIn == null && $ActualTimeOut == null)
+                                    <button
+                                        class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                        data-bs-toggle="modal" data-bs-target="#inputTime"
+                                        data-roster-id="{{ $duty->id }}"
+                                        @if ($roster->type == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
                                 data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
                                 data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
                                 data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
                                 @elseif($roster->type == 2)
                                     data-condition-name="{{ $condition_name }}"
                                 data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
-                                    data-roster-type="{{ $roster->type }}" data-planned-start="{{ $duty->time_in }}"
-                                    data-roster="{{ $roster }}" data-service="{{ $slaService }}"
-                                    data-planned-end="{{ $duty->time_out }}">Mark
-                                    Duty</button>
-                            @endif
+                                        data-roster-type="{{ $roster->type }}" data-planned-start="{{ $duty->time_in }}"
+                                        data-roster="{{ $roster }}" data-service="{{ $slaService }}"
+                                        data-planned-end="{{ $duty->time_out }}">Mark
+                                        Duty</button>
+                                @endif
+                            @endcan
+
 
                         </div>
                     </div>
@@ -812,18 +818,21 @@
                                 </h5>
 
                                 <div class="d-flex align-items-center mt-5 ms-2">
-                                    <button type="button"
-                                        class="submitButton AddBreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
-                                        data-date="{{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d') }}"
-                                        data-employee="{{ $EmployeeId }}"
-                                        data-start-time="{{ $day['StartTime'] !== null ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}"
-                                        data-end-time="{{ $day['EndTime'] !== null ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '-' }}">Add
-                                        Break Time
-                                        <i class="ki-duotone ki-plus-circle fs-2 text-white">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                    </button>
+                                    @can('Rosters / Hours Duties Edit')
+                                        <button type="button"
+                                            class="submitButton AddBreakTimeBtn h-28px w-125px d-flex justify-content-between align-items-center me-3 my-0 text-nowrap"
+                                            data-date="{{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d') }}"
+                                            data-employee="{{ $EmployeeId }}"
+                                            data-start-time="{{ $day['StartTime'] !== null ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}"
+                                            data-end-time="{{ $day['EndTime'] !== null ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '-' }}">Add
+                                            Break Time
+                                            <i class="ki-duotone ki-plus-circle fs-2 text-white">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                        </button>
+                                    @endcan
+
                                     <span class="label-warning-PlnStaff rounded fs-6 text-light p-1">Start
                                         time
                                         {{ $day['StartTime'] ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}
@@ -950,24 +959,27 @@
                                             </div>
                                         </div>
 
-                                        @if ($ActualTimeIn == null && $ActualTimeOut == null)
-                                            <button
-                                                class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
-                                                data-bs-toggle="modal" data-bs-target="#inputTime"
-                                                data-roster-id="{{ $duty->id }}"
-                                                @if ($roster->type == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                        @can('Rosters / Hours Duties Edit')
+                                            @if ($ActualTimeIn == null && $ActualTimeOut == null)
+                                                <button
+                                                    class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
+                                                    data-bs-toggle="modal" data-bs-target="#inputTime"
+                                                    data-roster-id="{{ $duty->id }}"
+                                                    @if ($roster->type == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
                                             data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
                                             data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
                                             data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
                                             @elseif($roster->type == 2)
                                                 data-condition-name="{{ $condition_name }}"
                                             data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
-                                                data-roster-type="{{ $roster->type }}"
-                                                data-planned-start="{{ $duty->time_in }}"
-                                                data-roster="{{ $roster }}" data-service="{{ $slaService }}"
-                                                data-planned-end="{{ $duty->time_out }}">Mark
-                                                Duty</button>
-                                        @endif
+                                                    data-roster-type="{{ $roster->type }}"
+                                                    data-planned-start="{{ $duty->time_in }}"
+                                                    data-roster="{{ $roster }}" data-service="{{ $slaService }}"
+                                                    data-planned-end="{{ $duty->time_out }}">Mark
+                                                    Duty</button>
+                                            @endif
+                                        @endcan
+
                                     </div>
                                 </div>
                             @endforeach

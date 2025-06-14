@@ -194,7 +194,7 @@
         <input type="hidden" name="email" id="email3" value="{{ $userDetail->email }}">
         <input type="hidden" name="staff_id" id="staff_id" value="{{ $userDetail->id }}">
         <input type="hidden" name="user_profile" value="not_work_availability">
-        @can('General Info Not Available Create')
+        @can('Rosters / Hours Not Available Create')
             <div class="col-lg-12 text-end">
                 <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green"
                     style="width: 8rem !important">

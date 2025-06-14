@@ -54,7 +54,7 @@
         <div class="card">
             {{--            <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist" id="useradd-sidenav"> --}}
             <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist" id="useradd-sidenav">
-                @can('General Info Profile')
+                @can('General Info Profile View')
                     <li class="nav-item-inner" role="presentation">
                         <a id="ProfileTabLink" role="tab" aria-selected="true" data-bs-toggle="tab" href="#ProfileTab"
                             class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative active">
@@ -64,7 +64,7 @@
                     </li>
                 @endcan
 
-                @can('General Info Detail')
+                @can('General Info Detail View')
                     <li class="nav-item-inner ms-3" role="presentation">
                         <a id="DetailsTabLink" role="tab" aria-selected="false" data-bs-toggle="tab" href="#details"
                             class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative">

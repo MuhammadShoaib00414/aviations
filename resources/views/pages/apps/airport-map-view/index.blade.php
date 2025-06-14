@@ -327,15 +327,9 @@
             }
 
             .two.fs-xxl-7.fs-8.text-dark.fw-bold.ps-1.w-65px.inline-flex {
-                width: 50px !important;
+                padding-left: 1.25rem !important;
                 font-size: 0.8rem !important;
             }
-
-            .time-span-position {
-                font-size: 0.75rem !important;
-                margin-top: 5px;
-            }
-
             .two.fs-xxl-7.fs-8.text-dark.fw-bold.ps-1.w-80px.inline-flex {
                 font-size: 0.8rem !important;
                 width: 70px !important;
@@ -359,10 +353,9 @@
             }
 
             .favorite-icon {
-                top: 1px !important
+                top: 2px !important;
+                right: 4px !important
             }
-        </style>
-        <style>
             .fweight500 {
                 font-weight: 500;
             }
@@ -1251,6 +1244,8 @@
                 position: absolute;
                 bottom: 0px;
                 top: 2px;
+                 font-size: 0.75rem !important;
+                margin-top: 1px;
             }
 
             /* Additional styling */

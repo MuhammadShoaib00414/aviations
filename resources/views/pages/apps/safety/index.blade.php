@@ -15,7 +15,7 @@
     </div>
 
     <div class="row mt-2">
-        @can('Safety & Security Create')
+        @can('Safety Security Create')
             <div class="add-button col mt-2 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
                     data-bs-target="#addNewSafety">
@@ -26,7 +26,7 @@
         @endcan
 
         <div class="col-sm-5 mt-1 ">
-            @can('Safety & Security Export')
+            @can('Safety Security Export')
                 <div class="d-flex justify-content-end exportBtns">
                     <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
