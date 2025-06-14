@@ -731,7 +731,7 @@
                                 if (total === 0) return `0 Flights (0%)`;
 
                                 const percentage = ((val / total) * 100).toFixed(2);
-                                return `${val} Flights (${percentage}%)`;
+                                return `${percentage}%`;
                             }
                         }
                     },
