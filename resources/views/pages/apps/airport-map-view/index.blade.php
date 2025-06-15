@@ -1588,7 +1588,7 @@
                     <!-- Centered Date/Time Block -->
                     <div class="position-absolute start-50 translate-middle-x w-475px text-center">
                         <span class="text-white">{{ !empty(\Request::get('date')) ? \Request::get('date') : date('l, d-M-Y') }}</span>
-                        <!-- <span class="px-2 timeNow" id="timeNow"></span> -->
+                        <span class="px-2 timeNow" id="timeNow"></span>
                     </div>
 
                     <!-- Right Corner Search Block -->
@@ -2612,6 +2612,22 @@
                 });
             }
 
+            // Create airport icon function
+            function createAirportIcon(isHandlingAirport = false) {
+                const iconSize = isHandlingAirport ? [20, 20] : [16, 16];
+                const iconAnchor = isHandlingAirport ? [10, 10] : [8, 8];
+                const className = isHandlingAirport ? 'airport-icon handling-airport' : 'airport-icon regular-airport';
+                
+                return L.divIcon({
+                    html: isHandlingAirport ? 
+                        '<div class="airport-marker handling"><span>✈</span></div>' : 
+                        '<div class="airport-marker regular"><span> <img src="/airport-icon-1.png" style="width: 20px;" alt="airport"></span></div>',
+                    iconSize: iconSize,
+                    iconAnchor: iconAnchor,
+                    className: className
+                });
+            }
+
             // Aircraft icon colors (keeping original logic)
             var purpleIcon = createAircraftIcon();
             var blueIcon = createAircraftIcon();
@@ -2619,7 +2635,12 @@
 
             // Flight data - use existing data if available
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
+            
+            // Airport data for displaying all airports
+            var allAirportsData = JSON.parse('{!! addslashes(json_encode($allAirports)) !!}');
+            
             var markers = {};
+            var airportMarkers = {};
             var existingBadges = []; // Track badge positions for collision detection
 
             function createMarkerWithLabel(point, iconColor, index) {
@@ -2721,7 +2742,7 @@
                 return group;
             }
 
-            // Add markers with labels to map
+            // Add aircraft markers with labels to map
             flightData.forEach(function (point, index) {
                 if (point.flight_position?.lat && point.flight_position?.lon) {
                     let iconColor;
@@ -2739,6 +2760,88 @@
                     markers[markerId] = markerGroup;
                 }
             });
+
+            // Function to create airport markers
+            function createAirportMarker(airport) {
+                const isHandlingAirport = airport.handling_airport == 1;
+                const airportIcon = createAirportIcon(isHandlingAirport);
+                
+                const marker = L.marker([airport.latitude, airport.longitude], {
+                    icon: airportIcon,
+                    zIndexOffset: isHandlingAirport ? 500 : 200
+                });
+
+                // Create popup content
+                const popupContent = `
+                    <div class="airport-popup">
+                        <h6 class="mb-2">${airport.name}</h6>
+                        <div class="airport-details">
+                            <div><strong>IATA:</strong> ${airport.iata_code || 'N/A'}</div>
+                            <div><strong>ICAO:</strong> ${airport.icao_code || 'N/A'}</div>
+                            <div><strong>City:</strong> ${airport.city || 'N/A'}</div>
+                            <div><strong>Country:</strong> ${airport.country || 'N/A'}</div>
+                            ${isHandlingAirport ? '<div class="handling-badge">Handling Airport</div>' : ''}
+                        </div>
+                    </div>
+                `;
+
+                marker.bindPopup(popupContent, {
+                    maxWidth: 250,
+                    className: 'airport-popup-container'
+                });
+
+                // Show popup on hover for better UX
+                marker.on('mouseover', function() {
+                    this.openPopup();
+                });
+
+                marker.on('mouseout', function() {
+                    setTimeout(() => {
+                        this.closePopup();
+                    }, 2000); // Keep popup open for 2 seconds
+                });
+
+                return marker;
+            }
+
+            // Add all airports to map with layer control
+            const airportLayers = {
+                all: L.layerGroup(),
+                handling: L.layerGroup(),
+                regular: L.layerGroup()
+            };
+
+            // Add airports to respective layers
+            allAirportsData.forEach(function(airport) {
+                const marker = createAirportMarker(airport);
+                const isHandlingAirport = airport.handling_airport == 1;
+                
+                // Add to appropriate layers
+                airportLayers.all.addLayer(marker);
+                if (isHandlingAirport) {
+                    airportLayers.handling.addLayer(marker);
+                } else {
+                    airportLayers.regular.addLayer(marker);
+                }
+                
+                // Store reference
+                airportMarkers[airport.id] = marker;
+            });
+
+            // Add only handling airports by default
+            airportLayers.handling.addTo(map);
+
+            // Add layer control for airports
+            const overlayMaps = {
+                "Handling Airports": airportLayers.handling,
+                "All Airports": airportLayers.all,
+                // "Regular Airports": airportLayers.regular
+            };
+
+            L.control.layers(null, overlayMaps, {
+                position: 'topright',
+                collapsed: false
+            }).addTo(map);
 
             // Debounce function to prevent too many rapid updates
             let repositionTimeout;
@@ -2886,7 +2989,7 @@
                 .flight-label .last_updated_date_class {
                     background: rgba(50, 50, 50, 0.95) !important;
                     color: white !important;
-                    padding: 6px 10px;
+                    padding: 0px 0px;
                     border-radius: 4px;
                     font-size: 11px;
                     white-space: nowrap;
@@ -2906,17 +3009,17 @@
                 }
 
                 /* Tail connection line */
-                .badge-tail .fs-8::before,
-                .badge-tail .last_updated_date_class::before {
-                    content: '';
-                    position: absolute;
-                    top: 50%;
-                    left: -20px;
-                    width: 20px;
-                    height: 2px;
-                    background: rgba(50, 50, 50, 0.95);
-                    transform: translateY(-50%);
-                }
+                // .badge-tail .fs-8::before,
+                // .badge-tail .last_updated_date_class::before {
+                //     content: '';
+                //     position: absolute;
+                //     top: 50%;
+                //     left: -20px;
+                //     width: 20px;
+                //     height: 2px;
+                //     background: rgba(50, 50, 50, 0.95);
+                //     transform: translateY(-50%);
+                // }
 
                 /* Arrow indicator */
                 .badge-tail .fs-8::after,
@@ -3014,6 +3117,103 @@
 
                 .zoom-btn:focus {
                     outline: none;
+                }
+
+                /* Airport marker styling */
+                .airport-marker {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 50%;
+                    border: 2px solid white;
+                    font-weight: bold;
+                    text-align: center;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                    transition: all 0.2s ease;
+                }
+
+                .airport-marker.handling {
+                    background: #0077b6;
+                    color: white;
+                    width: 20px;
+                    height: 20px;
+                    font-size: 12px;
+                }
+
+                .airport-marker.regular {
+                    background: #48cae4;
+                    color: white;
+                    width: 16px;
+                    height: 16px;
+                    font-size: 10px;
+                }
+
+                .airport-marker:hover {
+                    transform: scale(1.2);
+                    box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+                }
+
+                /* Airport popup styling */
+                .airport-popup-container .leaflet-popup-content-wrapper {
+                    border-radius: 8px;
+                    padding: 0;
+                }
+
+                .airport-popup {
+                    padding: 12px;
+                    min-width: 200px;
+                }
+
+                .airport-popup h6 {
+                    color: #0077b6;
+                    margin-bottom: 8px;
+                    font-weight: 600;
+                }
+
+                .airport-details div {
+                    padding: 2px 0;
+                    font-size: 13px;
+                }
+
+                .handling-badge {
+                    background: #0077b6;
+                    color: white;
+                    padding: 4px 8px;
+                    border-radius: 4px;
+                    font-size: 11px;
+                    margin-top: 8px;
+                    text-align: center;
+                    font-weight: 600;
+                }
+
+                /* Layer control styling */
+                .leaflet-control-layers {
+                    background: rgba(255, 255, 255, 0.95);
+                    border-radius: 8px;
+                    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+                }
+
+                .leaflet-control-layers-expanded {
+                    padding: 10px;
+                }
+
+                .leaflet-control-layers label {
+                    font-size: 13px;
+                    margin-bottom: 5px;
+                    font-weight: 500;
+                }
+
+                /* Ensure airports stay below aircraft */
+                .airport-icon {
+                    z-index: 300 !important;
+                }
+
+                .handling-airport {
+                    z-index: 500 !important;
+                }
+
+                .regular-airport {
+                    z-index: 200 !important;
                 }
             `;
             document.head.appendChild(style);

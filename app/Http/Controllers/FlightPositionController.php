@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\Airport;
+use App\Models\Admin\Country;
 use App\Models\Admin\Flight;
 use App\Models\ClientConfiguration;
 use App\Models\FlightPosition;
@@ -95,12 +96,36 @@ class FlightPositionController extends Controller
         //     $tooltip_timings = $timingData['tooltip_timings'];
         // }
         $airports = Airport::where('handling_airport', 1)->get();
+        
+        // Get all airports with coordinates for map display
+        $allAirports = Cache::remember('all_airports_map', 7200, function () {
+            return Airport::whereNotNull('latitude')
+                ->whereNotNull('longitude')
+                ->whereNotNull('iata_code')
+                ->select(['id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude', 'city', 'country_id', 'handling_airport'])
+                ->with('country:id,name')
+                ->get()
+                ->map(function ($airport) {
+                    return [
+                        'id' => $airport->id,
+                        'name' => $airport->name,
+                        'iata_code' => $airport->iata_code,
+                        'icao_code' => $airport->icao_code,
+                        'city' => $airport->city,
+                        'country' => $airport->country->name ?? '',
+                        'latitude' => (float) $airport->latitude,
+                        'longitude' => (float) $airport->longitude,
+                        'handling_airport' => $airport->handling_airport
+                    ];
+                });
+        });
+        
         $lastItem = end($loginLocations);
         $lastUpdatedTime = $lastItem['flight_position']['last_updated_date'] ?? null;
         $lastUpdatedTime = Carbon::parse($lastUpdatedTime)->diffForHumans();
         
         // dd($loginLocations);
-        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports','country_name','lastUpdatedTime'));
+        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports','country_name','lastUpdatedTime', 'allAirports'));
     }
 
     public function getTimelineData(Request $request,$flights_id)
@@ -139,7 +164,7 @@ class FlightPositionController extends Controller
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
-            // ->limit(5)
+            // ->limit(7)
             ->get();
 
         // Get airport coordinates for rotation calculation
@@ -151,7 +176,7 @@ class FlightPositionController extends Controller
                 ->keyBy('iata_code')
                 ->map(function ($airport) {
                     return [
-                        'lat' => (float) $airport->latitude,
+                        // 'lat' => (float) $airport->latitude,
                         'lng' => (float) $airport->longitude
                     ];
                 })
@@ -479,7 +504,7 @@ class FlightPositionController extends Controller
         }
         
         return '<div class="fs-8 pt-3 last_updated_date_class'.$data['tooltip_cross_class'].'">
-                    <div class="w--150px ms-2">' . $data['flight_info'] . ' | ' . $data['departureAirport'] . ' - ' . $data['arrivalAirport'] . '</div>
+                    <div class="w150px ms-1" style="font-size: 8px;font-weight: 300;position: relative;top: -4px;">' . $data['flight_info'] . ' | ' . $data['departureAirport'] . '-' . $data['arrivalAirport'] . '</div>
                     ' . $timings_html . $data['delays_html'] . '
                 </div>';
         
