@@ -96,7 +96,7 @@
 </div>
 <div class="card p-5">
     <div class="d-flex justify-content-end">
-        @can('Staff Profile Service Create')
+        @can('Staff Profile Service Edit')
             <div class="form-check form-switch d-flex align-items-center w-275px">
                 <label class="form-check-label w-150px fw-mediu mb-0" for="ahaSwitch">
                     Edit Airline Services

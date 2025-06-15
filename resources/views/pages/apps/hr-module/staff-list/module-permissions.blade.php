@@ -7,7 +7,7 @@
             <div class="card-body p-0">
 
 
-                @can('Staff Profile Modules Permissions Create')
+                @can('Permissions Airline/Airport Create')
                     <form id="selectionForm">
                         <div class="row justify-content-center pb-3">
                             <!-- Airline Dropdown -->
@@ -57,6 +57,7 @@
 
                             <!-- Submit Button -->
                             <div class="col mt-5">
+
                                 <button type="submit" id="submitSelection"
                                     class="submitButton py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center w-95px float-end me-0">
                                     Save

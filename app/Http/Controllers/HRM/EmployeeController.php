@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Models\Asset;
 use App\Models\Branch;
 use App\Models\Airline;
+use App\Models\Airport;
 use App\Models\Company;
 use App\Models\PaySlip;
 use App\Models\Service;
@@ -18,6 +19,7 @@ use App\Mail\UserCreate;
 use App\Models\Contract;
 use App\Models\Document;
 use App\Models\Employee;
+use App\Models\HRM\Shift;
 use App\Models\LeaveType;
 use App\Models\Department;
 use App\Models\Designation;
@@ -29,10 +31,10 @@ use App\Models\StaffAirlineSla;
 use Illuminate\Validation\Rule;
 use App\Exports\EmployeesExport;
 use App\Imports\EmployeesImport;
-use App\Models\Airport;
 use App\Models\EmployeeDocument;
 use Illuminate\Support\Facades\DB;
 use App\Models\Leave as LocalLeave;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -40,7 +42,6 @@ use Maatwebsite\Excel\Facades\Excel;
 use App\Models\ExperienceCertificate;
 use Illuminate\Support\Facades\Crypt;
 use App\Models\EmployeeNotAvailability;
-use App\Http\Controllers\Controller;
 
 //use Faker\Provider\File;
 
@@ -77,14 +78,14 @@ class EmployeeController extends Controller
             $designations     = Designation::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
             $employees        = User::where('created_by', \Auth::user()->creatorId())->get();
             $employeesId      = \Auth::user()->employeeIdFormat($this->employeeNumber());
-            $users            = Employee::with(['designation', 'branch'])->where('report_id', '!=' , null)->get();
+            $users            = Employee::with(['designation', 'branch'])->where('report_id', '!=', null)->get();
             $maxHour = Setting::where('name', 'max_hour')->value('value');
             $minHours = Setting::where('name', 'min_hours')->value('value');
             $leaveType = LeaveType::get()->toArray();
             $airports = DB::table('airports')->where('handling_airport', 1)->get();
             $companies = Company::where('status', 1)->get();
 
-            return view('employee.create', compact('companies', 'leaveType','maxHour','minHours','users','airports','employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings'));
+            return view('employee.create', compact('companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -107,7 +108,7 @@ class EmployeeController extends Controller
                     'email' => 'required|unique:users',
                     'password' => 'required',
                     'report_id' => 'required',
-                    'airports_id'=> 'required|array'
+                    'airports_id' => 'required|array'
                     // 'branch_id' => 'required',
                     // 'department_id' => 'required',
                     // 'designation_id' => 'required',
@@ -235,8 +236,8 @@ class EmployeeController extends Controller
             );
 
             $employee->airports()->attach($request['airports_id']);
-             $daysOfWeek = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
-             foreach ($daysOfWeek as $day) {
+            $daysOfWeek = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+            foreach ($daysOfWeek as $day) {
 
                 // Create a new EmployeeNotAvailability instance for each day
                 $availability = new EmployeeNotAvailability([
@@ -319,9 +320,9 @@ class EmployeeController extends Controller
             $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
             $assets =    Asset::where('created_by', '=', \Auth::user()->creatorId())->get();
             // dd($assets );
-            $userDetail =  Employee::with('user','airports')->find($id);
+            $userDetail =  Employee::with('user', 'airports')->find($id);
 
-            $reportto   = Employee::with('user')->where('id',$userDetail->report_id)->first();
+            $reportto   = Employee::with('user')->where('id', $userDetail->report_id)->first();
 
             $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)
                 ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
@@ -336,8 +337,8 @@ class EmployeeController extends Controller
                 $query->where('handling_airport', 1);
             })->with('airports')->get();
             $allAirports = Airport::where('handling_airport', 1)->get();
-            $users            = Employee::with(['designation', 'branch'])->where('report_id', '!=' , null)->get();
-            return view('employee.edit', compact('users','allAirports','employees_airport','companies', 'reportto','airports', 'leaves','employeenotavailability','userDetail','assets','employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+            $users            = Employee::with(['designation', 'branch'])->where('report_id', '!=', null)->get();
+            return view('employee.edit', compact('users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -358,7 +359,7 @@ class EmployeeController extends Controller
             $assets =    Asset::where('created_by', '=', \Auth::user()->creatorId())->get();
             // dd($assets );
             $userDetail =  Employee::with('user', 'user.airport', 'user.staffAirlineServices')->find($id);
-            $employeenotavailability =  EmployeeNotAvailability::where('employee_id',$id)->get();
+            $employeenotavailability =  EmployeeNotAvailability::where('employee_id', $id)->get();
 
             $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
 
@@ -372,10 +373,10 @@ class EmployeeController extends Controller
             $services = Service::distinct('abbr')->get();
             $airlineData = Airline::with('country')
 
-            ->orderByDesc('picture')->get();
+                ->orderByDesc('picture')->get();
 
             // return view('assets.index', compact('assets'));
-            return view('employee.module-permission', compact('airlineData','services','instance','leaves','employeenotavailability','userDetail','assets','employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+            return view('employee.module-permission', compact('airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -396,7 +397,7 @@ class EmployeeController extends Controller
             $assets =    Asset::where('created_by', '=', \Auth::user()->creatorId())->get();
             // dd($assets );
             $userDetail =  Employee::with('user', 'user.airport', 'user.staffAirlineServices')->find($id);
-            $employeenotavailability =  EmployeeNotAvailability::where('employee_id',$id)->get();
+            $employeenotavailability =  EmployeeNotAvailability::where('employee_id', $id)->get();
 
             $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
 
@@ -409,10 +410,10 @@ class EmployeeController extends Controller
             // }
             $services = Service::distinct('abbr')->get();
             $airlineData = Airline::with('country')
-            ->orderByDesc('picture')->get();
+                ->orderByDesc('picture')->get();
 
             // return view('assets.index', compact('assets'));
-            return view('employee.staff-services', compact('airlineData','services','instance','leaves','employeenotavailability','userDetail','assets','employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+            return view('employee.staff-services', compact('airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -449,8 +450,7 @@ class EmployeeController extends Controller
 
     public function storeStaffAllServices(Request $request)
     {
-        foreach($request->allCheckboxes as $data)
-        {
+        foreach ($request->allCheckboxes as $data) {
             $isChecked = $data['isChecked'];
 
             $data = [
@@ -485,12 +485,12 @@ class EmployeeController extends Controller
             // dd($assets );
             $userDetail =  Employee::with('user')->find($id);
 
-            $employeenotavailability =  EmployeeNotAvailability::where('employee_id',$id)->get();
+            $employeenotavailability =  EmployeeNotAvailability::where('employee_id', $id)->get();
 
             $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
             // dd( $leaves);
             // return view('assets.index', compact('assets'));
-            return view('employee.readsign', compact('leaves','employeenotavailability','userDetail','assets','employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+            return view('employee.readsign', compact('leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -1099,5 +1099,25 @@ class EmployeeController extends Controller
         $employee = LoginDetail::where('user_id', $id)->delete();
 
         return redirect()->back()->with('success', 'Employee deleted.');
+    }
+
+    // A function to add shifts to employee randomly!
+    public function assignRandomShiftsToEmployees()
+    {
+        $shifts = Shift::pluck('id')->toArray();
+
+        if (empty($shifts)) {
+            dd('No shifts found.');
+        }
+
+        $employees = Employee::whereNull('shift_id')->get();
+
+        foreach ($employees as $employee) {
+            $randomShiftId = $shifts[array_rand($shifts)];
+            $employee->shift_id = $randomShiftId;
+            $employee->save();
+        }
+
+        dd('Random shift assignment completed for ' . count($employees) . ' employees.');
     }
 }

@@ -72,19 +72,22 @@
                         <div class="col-sm-2 mt-3">
                             <div class="d-flex justify-content-between">
                                 <label class="mb-0 ps-2">Condition <span style="color: red">*</span></label>
-                                <div class="d-flex align-items-center mt-n2">
-                                    <button class="button bg-transparent border-0 pe-0" data-bs-toggle="modal"
-                                        data-bs-target="#CreateConditionMultiple">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                            <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                        </svg>
-                                    </button>
+                                @can('Condition Create')
+                                    <div class="d-flex align-items-center mt-n2">
+                                        <button class="button bg-transparent border-0 pe-0" data-bs-toggle="modal"
+                                            data-bs-target="#CreateConditionMultiple">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                                <path d="M12 16V8" stroke-width="1.5"></path>
+                                            </svg>
+                                        </button>
 
-                                </div>
+                                    </div>
+                                @endcan
+
                             </div>
                             <div class="input-group d-flex">
                                 {{--

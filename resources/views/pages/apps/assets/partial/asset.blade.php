@@ -288,9 +288,10 @@
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
+                                                data-position="{{ $item->position?->name ?? '' }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
-                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -305,9 +306,10 @@
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
+                                                data-position="{{ $item->position?->name ?? '' }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
-                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -323,9 +325,10 @@
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
+                                                data-position="{{ $item->position?->name ?? '' }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
-                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -530,9 +533,10 @@
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
+                                                data-position="{{ $item->position?->name ?? '' }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
-                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -547,9 +551,10 @@
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
+                                                data-position="{{ $item->position?->name ?? '' }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
-                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -565,9 +570,10 @@
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
+                                                data-position="{{ $item->position?->name ?? '' }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
-                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -692,10 +698,10 @@
                                         @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
                                                 data-department="{{ $item->department_id }}"
-                                                data-position="{{ $item->designation_id }}"
+                                                data-position="{{ $item->position?->name ?? '' }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
-                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -734,8 +740,9 @@
                                         <option value="select-all">Select All</option>
                                         @foreach ($employees as $item)
                                             <option data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                data-position="{{ $item->position?->name ?? '' }}"
                                                 data-name="{{ $item->name }}" value="{{ $item->id }}">
-                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -857,10 +864,10 @@
                                         @foreach ($employees as $item)
                                             <option value="{{ $item->id }}"
                                                 data-department="{{ $item->department_id }}"
-                                                data-position="{{ $item->designation_id }}"
+                                                data-position="{{ $item->position?->name ?? '' }}"
                                                 data-iata="{{ $item->airport->iata_code ?? '' }}"
                                                 data-name="{{ $item->name }}">
-                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -899,8 +906,9 @@
                                         <option value="select-all">Select All</option>
                                         @foreach ($employees as $item)
                                             <option data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                                data-position="{{ $item->position?->name ?? '' }}"
                                                 data-name="{{ $item->name }}" value="{{ $item->id }}">
-                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                                {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -1022,10 +1030,10 @@
                                     @foreach ($employees as $item)
                                         <option value="{{ $item->id }}"
                                             data-department="{{ $item->department_id }}"
-                                            data-position="{{ $item->designation_id }}"
+                                            data-position="{{ $item->position?->name ?? '' }}"
                                             data-iata="{{ $item->airport->iata_code ?? '' }}"
                                             data-name="{{ $item->name }}">
-                                            {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                            {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -1182,10 +1190,10 @@
                                     <option value="" selected disabled>Select employee</option>
                                     @foreach ($employees as $item)
                                         <option value="{{ $item->id }}"
-                                            data-position="{{ $item->designation_id }}"
+                                            data-position="{{ $item->position?->name ?? '' }}"
                                             data-iata="{{ $item->airport->iata_code ?? '' }}"
                                             data-name="{{ $item->name }}">
-                                            {{ ($item->airport?->iata_code ?? '') . ' | ' . $item->name }}
+                                            {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -1885,7 +1893,7 @@
 
             let formData = {};
             let isValid = true;
-            let requiredFields = ['asset_type', 'asset_name', 'asset','manually_asset_id'];
+            let requiredFields = ['asset_type', 'asset_name', 'asset', 'manually_asset_id'];
             let errorMessages = {
                 'asset_type': 'Asset type is required',
                 'asset_name': 'Asset name is required',
@@ -1915,12 +1923,14 @@
                 return;
             }
 
-            $('#addasset :input').not('[name="asset_type"], [name="asset_name"], [name="asset"], [name="manually_asset_id"]').each(function() {
-                let name = $(this).attr('name');
-                if (name) {
-                    formData[name] = $(this).val();
-                }
-            });
+            $('#addasset :input').not(
+                '[name="asset_type"], [name="asset_name"], [name="asset"], [name="manually_asset_id"]').each(
+                function() {
+                    let name = $(this).attr('name');
+                    if (name) {
+                        formData[name] = $(this).val();
+                    }
+                });
 
 
             sessionStorage.setItem('AssetData', JSON.stringify(formData));
@@ -2512,7 +2522,8 @@
                                 'change');
                         $('#EditassetForm input[name="asset"]').val(response.asset_id);
                         $('#EditassetForm input[name="asset_name"]').val(response.asset_name);
-                        $('#EditassetForm input[name="manually_asset_id"]').val(response.manual_asset_id);
+                        $('#EditassetForm input[name="manually_asset_id"]').val(response
+                            .manual_asset_id);
                         $('#EditassetForm input[name="brand"]').val(response.brand);
                         $('#EditassetForm input[name="model"]').val(response.model);
                         $('#EditassetForm input[name="serial_number"]').val(response
@@ -2594,7 +2605,9 @@
                     return;
                 }
 
-                $('#EditassetForm :input').not('[name="asset_type"], [name="asset_name"], [name="asset"], [name="manually_asset_id"]')
+                $('#EditassetForm :input').not(
+                        '[name="asset_type"], [name="asset_name"], [name="asset"], [name="manually_asset_id"]'
+                        )
                     .each(
                         function() {
                             let name = $(this).attr('name');

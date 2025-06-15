@@ -4800,7 +4800,7 @@ class AirlineController extends Controller
                     return '<td data-sort="' . $row->name . '">
                     <div class="btn-group btn-group-sm" role="group">
                         <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">
-                            <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;" data-bs-toggle="tooltip" data-bs-placement="right"
+                            <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 28px;" data-bs-toggle="tooltip" data-bs-placement="right"
                                         data-bs-custom-class="custom-tooltip" data-bs-title="' . $row->name . '"/>
                         </a>
                     </div>
@@ -5375,7 +5375,7 @@ class AirlineController extends Controller
                     $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
                     return '<div class="btn-group btn-group-sm" role="group" data-sort="' . $row->name . '">
         <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">
-            <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"
+            <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 28px;"
                 data-bs-toggle="tooltip" data-bs-placement="right"
                 data-bs-custom-class="custom-tooltip" data-bs-title="' . $row->name . '"/>
         </a>

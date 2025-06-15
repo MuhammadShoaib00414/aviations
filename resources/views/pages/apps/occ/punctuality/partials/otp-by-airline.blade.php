@@ -41,129 +41,141 @@
                                 @php
                                     $airline = \App\Models\Admin\Airline::find($airlineId);
                                 @endphp
-                                <div class="d-flex flex-stack">
-                                    <div class="d-flex align-items-center me-0 ms-20">
-                                        <img class="ops-airline-logo w-125px"
-                                            src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
-                                        <span class="py-2 label bg-color-yellow text-light text-center fs-7 h-25px w-85px ms-20" style="padding-top: 0.2rem !important">
-                                            <span class="">
-                                                {{ $data['total_flights'] }} Flights
-                                            </span>
+                                <div class="d-flex align-items-center justify-content-around">
 
+                                    <img class="ops-airline-logo w-125px"
+                                        src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
+                                    <span class="py-2 fw-bold text-nowrap text-blue text-center fs-6" style="color: #3279f5">
+                                        <span class="">
+                                            {{ $data['total_flights'] }} Flights
                                         </span>
-                                    </div>
 
-                                    <div class="progressBars d-flex justify-content-around" style="width: 80%">
-                                        <div class="mt-8">
-                                            @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'thirtyMinutes', 'within_60_min' => 'sixtyMinutes', 'above_60_min' => 'bg-pink'] as $key => $color)
-                                                @php
-                                                    $percentage =
-                                                        $data['total_flights'] > 0
-                                                            ? round(($data[$key] / $data['total_flights']) * 100, 2)
-                                                            : 0;
-                                                @endphp
-                                                <div
-                                                    class="d-flex align-items-center w-100 justify-content-between mt-2">
-                                                    <span class="text-gray-500 fw-semibold pe-3 w-150px">
-                                                        {{ ucfirst(str_replace('_', ' ', $key)) }}
-                                                    </span>
-                                                    <div>
-                                                        <div
-                                                            class="d-flex justify-content-between align-items-center w-200px">
-                                                            <div class="w-xxl-150px w-lg-125px w-xl-125px">
-                                                                <div class="text-gray-500 fw-semibold text-center fs-9">
-                                                                    {{ $percentage }}%
-                                                                </div>
-                                                                <div class="progress h-10px w-100 me-3">
-                                                                    <div class="progress-bar {{ $color }}"
-                                                                        role="progressbar"
-                                                                        style="width: {{ $percentage }}%"
-                                                                        aria-valuenow="{{ $data[$key] }}"
-                                                                        aria-valuemin="0" aria-valuemax="100">
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="w-35px">
-                                                                <span class="text-gray-500 fw-semibold ms-3">
-                                                                    {{ $data[$key] }}
-                                                                </span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                        {{-- Consolidated Section --}}
-                                        <div class="ps-">
-                                            <p class="text-center my-2 fw-bold">Consolidated</p>
+                                    </span>
+
+
+
+                                    <div class="mt-8">
+                                        @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'thirtyMinutes', 'within_60_min' => 'sixtyMinutes', 'above_60_min' => 'bg-pink'] as $key => $color)
                                             @php
-                                                $consolidatedData = [
-                                                 'On Time' => $data['on_time'],
-                                                 'Within 15 min' => $data['on_time'] + $data['within_15_min'],
-                                                 'Within 30 min' => $data['on_time'] + $data['within_15_min'] + $data['within_30_min'],
-                                                 'Within 60 min' => $data['on_time'] + $data['within_15_min'] + $data['within_30_min'] + $data['within_60_min'],
-                                                ];
-
-                                                 $consolidatedColors = [
-                                                    'On Time' => 'bg-green',
-                                                    'Within 15 min' => 'bg-blue',
-                                                    'Within 30 min' => 'thirtyMinutes',
-                                                    'Within 60 min' => 'sixtyMinutes',
-                                                ];
-
-                                                 $totalFlights = $data['total_flights'] ?? 0;
-                                                 $totalCount = $data['on_time'] + $data['within_15_min'] + $data['within_30_min'] + $data['within_60_min'] + $data['above_60_min'];
-                                            @endphp
-
-                                            @foreach ($consolidatedData as $label => $consolidatedValue)
-                                                @php
-                                                    $consolidatedPercentage = $totalFlights > 0
-                                                        ? round(($consolidatedValue / $totalFlights) * 100, 2)
+                                                $percentage =
+                                                    $data['total_flights'] > 0
+                                                        ? round(($data[$key] / $data['total_flights']) * 100, 2)
                                                         : 0;
-                                                    $color = $consolidatedColors[$label];
-                                                @endphp
-
-                                                <div class="d-flex align-items-center w-100 justify-content-center mt-2">
-                                                    <div>
-                                                        <div class="d-flex justify-content-between align-items-center w-200px">
-                                                            <div class="w-xxl-150px w-lg-125px w-xl-125px">
-                                                                <div class="text-gray-500 fw-semibold text-center fs-9">
-                                                                    {{ $consolidatedPercentage }}%
-                                                                </div>
-                                                                <div class="progress h-10px w-100 me-3">
-                                                                    <div class="progress-bar {{ $color }}"
-                                                                         role="progressbar"
-                                                                         style="width: {{ $consolidatedPercentage }}%"
-                                                                         aria-valuenow="{{ $consolidatedValue }}"
-                                                                         aria-valuemin="0" aria-valuemax="100">
-                                                                    </div>
-                                                                </div>
+                                            @endphp
+                                            <div class="d-flex align-items-center w-100 justify-content-between mt-2">
+                                                <span class="text-gray-500 fw-semibold pe-3 w-150px">
+                                                    {{ ucfirst(str_replace('_', ' ', $key)) }}
+                                                </span>
+                                                <div>
+                                                    <div
+                                                        class="d-flex justify-content-between align-items-center w-200px">
+                                                        <div class="w-xxl-150px w-lg-125px w-xl-125px">
+                                                            <div class="text-gray-500 fw-semibold text-center fs-9">
+                                                                {{ $percentage }}%
                                                             </div>
-                                                            <div class="w-35px">
-                                                                <span class="text-gray-500 fw-semibold ms-3">
-                                                                    {{ $consolidatedValue }}
-                                                                </span>
+                                                            <div class="progress h-10px w-100 me-3">
+                                                                <div class="progress-bar {{ $color }}"
+                                                                    role="progressbar"
+                                                                    style="width: {{ $percentage }}%"
+                                                                    aria-valuenow="{{ $data[$key] }}"
+                                                                    aria-valuemin="0" aria-valuemax="100">
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                </div>
-                                            @endforeach
-
-                                            {{-- Total row (no percentage bar) --}}
-                                            <div class="d-flex align-items-center w-100 justify-content-center mt-3 border-top pt-2">
-                                                <div class="d-flex justify-content-between align-items-center w-200px">
-                                                    <div class="text-gray-700 fw-bold text-center w-xxl-150px w-lg-125px w-xl-125px">
-                                                        Total
-                                                    </div>
-                                                    <div class="w-35px">
-                                                    <span class="text-dark fw-bold ms-3">
-                                                        {{ $totalCount }}
-                                                    </span>
+                                                        <div class="w-35px">
+                                                            <span class="text-gray-500 fw-semibold ms-3">
+                                                                {{ $data[$key] }}
+                                                            </span>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
+                                        @endforeach
+                                    </div>
+                                    {{-- Consolidated Section --}}
+                                    <div class="ps-">
+                                        <p class="text-center my-2 fw-bold">Consolidated</p>
+                                        @php
+                                            $consolidatedData = [
+                                                'On Time' => $data['on_time'],
+                                                'Within 15 min' => $data['on_time'] + $data['within_15_min'],
+                                                'Within 30 min' =>
+                                                    $data['on_time'] + $data['within_15_min'] + $data['within_30_min'],
+                                                'Within 60 min' =>
+                                                    $data['on_time'] +
+                                                    $data['within_15_min'] +
+                                                    $data['within_30_min'] +
+                                                    $data['within_60_min'],
+                                            ];
 
+                                            $consolidatedColors = [
+                                                'On Time' => 'bg-green',
+                                                'Within 15 min' => 'bg-blue',
+                                                'Within 30 min' => 'thirtyMinutes',
+                                                'Within 60 min' => 'sixtyMinutes',
+                                            ];
+
+                                            $totalFlights = $data['total_flights'] ?? 0;
+                                            $totalCount =
+                                                $data['on_time'] +
+                                                $data['within_15_min'] +
+                                                $data['within_30_min'] +
+                                                $data['within_60_min'] +
+                                                $data['above_60_min'];
+                                        @endphp
+
+                                        @foreach ($consolidatedData as $label => $consolidatedValue)
+                                            @php
+                                                $consolidatedPercentage =
+                                                    $totalFlights > 0
+                                                        ? round(($consolidatedValue / $totalFlights) * 100, 2)
+                                                        : 0;
+                                                $color = $consolidatedColors[$label];
+                                            @endphp
+
+                                            <div class="d-flex align-items-center w-100 justify-content-center mt-2">
+                                                <div>
+                                                    <div
+                                                        class="d-flex justify-content-between align-items-center w-200px">
+                                                        <div class="w-xxl-150px w-lg-125px w-xl-125px">
+                                                            <div class="text-gray-500 fw-semibold text-center fs-9">
+                                                                {{ $consolidatedPercentage }}%
+                                                            </div>
+                                                            <div class="progress h-10px w-100 me-3">
+                                                                <div class="progress-bar {{ $color }}"
+                                                                    role="progressbar"
+                                                                    style="width: {{ $consolidatedPercentage }}%"
+                                                                    aria-valuenow="{{ $consolidatedValue }}"
+                                                                    aria-valuemin="0" aria-valuemax="100">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="w-35px">
+                                                            <span class="text-gray-500 fw-semibold ms-3">
+                                                                {{ $consolidatedValue }}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endforeach
+
+                                        {{-- Total row (no percentage bar) --}}
+                                        <div
+                                            class="d-flex align-items-center w-100 justify-content-center mt-3 border-top pt-2">
+                                            <div class="d-flex justify-content-between align-items-center w-200px">
+                                                <div
+                                                    class="text-gray-700 fw-bold text-center w-xxl-150px w-lg-125px w-xl-125px">
+                                                    Total
+                                                </div>
+                                                <div class="w-35px">
+                                                    <span class="text-dark fw-bold ms-3">
+                                                        {{ $totalCount }}
+                                                    </span>
+                                                </div>
+                                            </div>
                                         </div>
+
                                     </div>
                                 </div>
 
@@ -183,126 +195,138 @@
                                 @php
                                     $airline = \App\Models\Admin\Airline::find($airlineId);
                                 @endphp
-                                <div class="d-flex flex-stack">
-                                    <div class="d-flex align-items-center me-0 ms-20">
-                                        <img class="ops-airline-logo w-125px"
-                                            src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
-                                        <span class="py-2 label bg-color-yellow text-light text-center fs-7 h-25px w-85px ms-20" style="padding-top: 0.2rem !important">
-                                            <span class="">
-                                                {{ $data['total_flights'] }} Flights
-                                            </span>
+                                <div class="d-flex align-items-center justify-content-around">
 
+                                    <img class="ops-airline-logo w-125px"
+                                        src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
+                                    <span class="py-2 fw-bold text-nowrap text-blue text-center fs-6" style="color: #3279f5">
+                                        <span class="">
+                                            {{ $data['total_flights'] }} Flights
                                         </span>
+
+                                    </span>
+
+
+
+                                    <div class="mt-8">
+                                        @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'thirtyMinutes', 'within_60_min' => 'sixtyMinutes', 'above_60_min' => 'bg-pink'] as $key => $color)
+                                            @php
+                                                $percentage =
+                                                    $data['total_flights'] > 0
+                                                        ? round(($data[$key] / $data['total_flights']) * 100, 2)
+                                                        : 0;
+                                            @endphp
+                                            <div class="d-flex align-items-center w-100 justify-content-between mt-2">
+                                                <span class="text-gray-500 fw-semibold pe-3 w-150px">
+                                                    {{ ucfirst(str_replace('_', ' ', $key)) }}
+                                                </span>
+                                                <div>
+                                                    <div
+                                                        class="d-flex justify-content-between align-items-center w-200px">
+                                                        <div class="w-xxl-150px w-lg-125px w-xl-125px">
+                                                            <div class="text-gray-500 fw-semibold text-center fs-9">
+                                                                {{ $percentage }}%
+                                                            </div>
+                                                            <div class="progress h-10px w-100 me-3">
+                                                                <div class="progress-bar {{ $color }}"
+                                                                    role="progressbar"
+                                                                    style="width: {{ $percentage }}%"
+                                                                    aria-valuenow="{{ $data[$key] }}"
+                                                                    aria-valuemin="0" aria-valuemax="100">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="w-35px">
+                                                            <span class="text-gray-500 fw-semibold ms-3">
+                                                                {{ $data[$key] }}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endforeach
                                     </div>
 
-                                    <div class="progressBars d-flex justify-content-around" style="width: 80%">
-                                        <div class="mt-8">
-                                            @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'thirtyMinutes', 'within_60_min' => 'sixtyMinutes', 'above_60_min' => 'bg-pink'] as $key => $color)
-                                                @php
-                                                    $percentage =
-                                                        $data['total_flights'] > 0
-                                                            ? round(($data[$key] / $data['total_flights']) * 100, 2)
-                                                            : 0;
-                                                @endphp
-                                                <div
-                                                    class="d-flex align-items-center w-100 justify-content-between mt-2">
-                                                    <span class="text-gray-500 fw-semibold pe-3 w-150px">
-                                                        {{ ucfirst(str_replace('_', ' ', $key)) }}
-                                                    </span>
-                                                    <div>
-                                                        <div
-                                                            class="d-flex justify-content-between align-items-center w-200px">
-                                                            <div class="w-xxl-150px w-lg-125px w-xl-125px">
-                                                                <div class="text-gray-500 fw-semibold text-center fs-9">
-                                                                    {{ $percentage }}%
-                                                                </div>
-                                                                <div class="progress h-10px w-100 me-3">
-                                                                    <div class="progress-bar {{ $color }}"
-                                                                        role="progressbar"
-                                                                        style="width: {{ $percentage }}%"
-                                                                        aria-valuenow="{{ $data[$key] }}"
-                                                                        aria-valuemin="0" aria-valuemax="100">
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="w-35px">
-                                                                <span class="text-gray-500 fw-semibold ms-3">
-                                                                    {{ $data[$key] }}
-                                                                </span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
+                                    {{-- Consolidated Section --}}
+                                    <div class="ps-">
+                                        <p class="text-center my-2 fw-bold">Consolidated</p>
+                                        @php
+                                            $consolidatedData = [
+                                                'On Time' => $data['on_time'],
+                                                'Within 15 min' => $data['on_time'] + $data['within_15_min'],
+                                                'Within 30 min' =>
+                                                    $data['on_time'] + $data['within_15_min'] + $data['within_30_min'],
+                                                'Within 60 min' =>
+                                                    $data['on_time'] +
+                                                    $data['within_15_min'] +
+                                                    $data['within_30_min'] +
+                                                    $data['within_60_min'],
+                                            ];
 
-                                        {{-- Consolidated Section --}}
-                                        <div class="ps-">
-                                            <p class="text-center my-2 fw-bold">Consolidated</p>
+                                            $consolidatedColors = [
+                                                'On Time' => 'bg-green',
+                                                'Within 15 min' => 'bg-blue',
+                                                'Within 30 min' => 'thirtyMinutes',
+                                                'Within 60 min' => 'sixtyMinutes',
+                                            ];
+
+                                            $totalFlights = $data['total_flights'] ?? 0;
+                                            $totalCount =
+                                                $data['on_time'] +
+                                                $data['within_15_min'] +
+                                                $data['within_30_min'] +
+                                                $data['within_60_min'] +
+                                                $data['above_60_min'];
+                                        @endphp
+
+                                        @foreach ($consolidatedData as $label => $consolidatedValue)
                                             @php
-                                                $consolidatedData = [
-                                                    'On Time' => $data['on_time'],
-                                                    'Within 15 min' => $data['on_time'] + $data['within_15_min'],
-                                                    'Within 30 min' => $data['on_time'] + $data['within_15_min'] + $data['within_30_min'],
-                                                    'Within 60 min' => $data['on_time'] + $data['within_15_min'] + $data['within_30_min'] + $data['within_60_min'],
-                                                ];
-
-                                                $consolidatedColors = [
-                                                    'On Time' => 'bg-green',
-                                                    'Within 15 min' => 'bg-blue',
-                                                    'Within 30 min' => 'thirtyMinutes',
-                                                    'Within 60 min' => 'sixtyMinutes',
-                                                ];
-
-                                                 $totalFlights = $data['total_flights'] ?? 0;
-                                                 $totalCount = $data['on_time'] + $data['within_15_min'] + $data['within_30_min'] + $data['within_60_min'] + $data['above_60_min'];
-                                            @endphp
-
-                                            @foreach ($consolidatedData as $label => $consolidatedValue)
-                                                @php
-                                                    $consolidatedPercentage = $totalFlights > 0
+                                                $consolidatedPercentage =
+                                                    $totalFlights > 0
                                                         ? round(($consolidatedValue / $totalFlights) * 100, 2)
                                                         : 0;
-                                                    $color = $consolidatedColors[$label];
-                                                @endphp
+                                                $color = $consolidatedColors[$label];
+                                            @endphp
 
-                                                <div class="d-flex align-items-center w-100 justify-content-center mt-2">
-                                                    <div>
-                                                        <div class="d-flex justify-content-between align-items-center w-200px">
-                                                            <div class="w-xxl-150px w-lg-125px w-xl-125px">
-                                                                <div class="text-gray-500 fw-semibold text-center fs-9">
-                                                                    {{ $consolidatedPercentage }}%
-                                                                </div>
-                                                                <div class="progress h-10px w-100 me-3">
-                                                                    <div class="progress-bar {{ $color }}"
-                                                                         role="progressbar"
-                                                                         style="width: {{ $consolidatedPercentage }}%"
-                                                                         aria-valuenow="{{ $consolidatedValue }}"
-                                                                         aria-valuemin="0" aria-valuemax="100">
-                                                                    </div>
+                                            <div class="d-flex align-items-center w-100 justify-content-center mt-2">
+                                                <div>
+                                                    <div
+                                                        class="d-flex justify-content-between align-items-center w-200px">
+                                                        <div class="w-xxl-150px w-lg-125px w-xl-125px">
+                                                            <div class="text-gray-500 fw-semibold text-center fs-9">
+                                                                {{ $consolidatedPercentage }}%
+                                                            </div>
+                                                            <div class="progress h-10px w-100 me-3">
+                                                                <div class="progress-bar {{ $color }}"
+                                                                    role="progressbar"
+                                                                    style="width: {{ $consolidatedPercentage }}%"
+                                                                    aria-valuenow="{{ $consolidatedValue }}"
+                                                                    aria-valuemin="0" aria-valuemax="100">
                                                                 </div>
                                                             </div>
-                                                            <div class="w-35px">
-                                                                <span class="text-gray-500 fw-semibold ms-3">
-                                                                    {{ $consolidatedValue }}
-                                                                </span>
-                                                            </div>
+                                                        </div>
+                                                        <div class="w-35px">
+                                                            <span class="text-gray-500 fw-semibold ms-3">
+                                                                {{ $consolidatedValue }}
+                                                            </span>
                                                         </div>
                                                     </div>
                                                 </div>
-                                            @endforeach
+                                            </div>
+                                        @endforeach
 
-                                            {{-- Total row (no percentage bar) --}}
-                                            <div class="d-flex align-items-center w-100 justify-content-center mt-3 border-top pt-2">
-                                                <div class="d-flex justify-content-between align-items-center w-200px">
-                                                    <div class="text-gray-700 fw-bold text-center w-xxl-150px w-lg-125px w-xl-125px">
-                                                        Total
-                                                    </div>
-                                                    <div class="w-35px">
-                                                        <span class="text-dark fw-bold ms-3">
-                                                            {{ $totalCount }}
-                                                        </span>
-                                                    </div>
+                                        {{-- Total row (no percentage bar) --}}
+                                        <div
+                                            class="d-flex align-items-center w-100 justify-content-center mt-3 border-top pt-2">
+                                            <div class="d-flex justify-content-between align-items-center w-200px">
+                                                <div
+                                                    class="text-gray-700 fw-bold text-center w-xxl-150px w-lg-125px w-xl-125px">
+                                                    Total
+                                                </div>
+                                                <div class="w-35px">
+                                                    <span class="text-dark fw-bold ms-3">
+                                                        {{ $totalCount }}
+                                                    </span>
                                                 </div>
                                             </div>
                                         </div>

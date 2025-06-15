@@ -119,7 +119,8 @@ class StaffController extends Controller
             'gender',
             'address',
             'designation_id',
-            'staff_no'
+            'staff_no',
+            'work_type'
 
         ])
             ->with([
@@ -223,7 +224,6 @@ class StaffController extends Controller
 
 
 
-
             return [
                 'no' => $key + 1,
                 'picture' => $picture,
@@ -231,6 +231,7 @@ class StaffController extends Controller
                 'last_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->last_name}</a>",
                 'branch_id' => $employee->branch_id ?? 'N/A',
                 'station' => $employee->airport?->iata_code ?? '',
+                'work_type' => $employee->work_type ?? '',
                 'company' => $company = $employee->staffcompany?->name ?? $employee->company,
                 'department' => $employee->department?->name ?? '',
                 'position' => $employee->position?->name ?? '',
