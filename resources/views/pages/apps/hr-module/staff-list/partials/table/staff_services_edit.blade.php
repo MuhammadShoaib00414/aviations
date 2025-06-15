@@ -21,7 +21,7 @@
                     <td class="text-center" data-sort="{{ $record['name'] }}">
                         @if (!empty($record['picture']))
                             <a href="{{ route('admin.airline-list.index', $record['id']) }}" target="_blank">
-                                <img src="{{ $record['picture'] }}" style="max-width: 80px; max-height: 35px;"
+                                <img src="{{ $record['picture'] }}" style="max-width: 80px; max-height: 28px;"
                                     data-bs-toggle="tooltip" data-bs-placement="right"
                                     data-bs-custom-class="custom-tooltip" data-bs-title="{{ $record['name'] }}">
                             </a>

@@ -3,9 +3,11 @@
     @csrf
     <div class="container-fluid pe-0">
         @if ($mode === 'edit')
-            <button type="submit" create="" id="btnGeneral"
-                class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end me-1 mt-3">Save
-                Changes <i class="fa-save fa-solid"></i></button>
+            @can('Airline Detail General Edit')
+                <button type="submit" create="" id="btnGeneral"
+                    class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end me-1 mt-3">Save
+                    Changes <i class="fa-save fa-solid"></i></button>
+            @endcan
         @endif
         <br>
         <div class="row mt-3 justify-content-between px-10 w-100">

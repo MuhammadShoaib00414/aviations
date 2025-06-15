@@ -5,6 +5,53 @@
         "version": "1.0.0"
     },
     "paths": {
+        "/api/v1/attendance/check-location": {
+            "post": {
+                "tags": [
+                    "Attendance"
+                ],
+                "summary": "Check Location",
+                "description": "Check Location through System Settings , Vpn Allow  and  User IP.",
+                "operationId": "checkLocation",
+                "responses": {
+                    "200": {
+                        "description": "Data Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Data Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/attendance/track-attendance": {
             "post": {
                 "tags": [

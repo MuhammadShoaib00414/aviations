@@ -20,131 +20,136 @@
 </ul>
 
 <div class="tab-content">
-    <div class="tab-pane fade active show" id="tablists" role="tabpanel" aria-labelledby="flightsTab-tab">
-        <div class="row mt-2">
-            @can('Services Create')
-                <div class="add-button px-1 ms-2 col-lg-2 text-center text-md-start">
-                    <a href="{{ route('admin.services.create') }}">
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
-                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add Service
-                        </button>
-                    </a>
-                </div>
-            @endCan
-            <div class="col mt-1 ">
-                <div class="d-flex justify-content-end exportBtns">
-                    @can('Services Export')
-                        <button type="button" class="btn btn-primary btn-sm  w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                    @endCan
-                    <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                        data-kt-menu="true">
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+    @can('Services List View')
+        <div class="tab-pane fade active show" id="tablists" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="row mt-2">
+                @can('Services Create')
+                    <div class="add-button px-1 ms-2 col-lg-2 text-center text-md-start">
+                        <a href="{{ route('admin.services.create') }}">
+                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
+                                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                Add Service
+                            </button>
+                        </a>
+                    </div>
+                @endCan
+                <div class="col mt-1 ">
+                    <div class="d-flex justify-content-end exportBtns">
+                        @can('Services Export')
+                            <button type="button" class="btn btn-primary btn-sm  w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-exit-up fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Export
+                            </button>
+                        @endCan
+                        <div id="kt_datatable_export_menu"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+            <div class="data-table table-responsive align-middle">
+                <table class="table align-middle" id="kt_table_airline_service">
+                    <thead class="text-center h-20px">
+                        <tr class="align-middle">
+                            <th nowrap="nowrap" class="align-middle text-center px-2" rowspan="2">No.</th>
+                            <th nowrap="nowrap" class="px-5" rowspan="2">Service</th>
+                            <th nowrap="nowrap" class="px-5" rowspan="2">Decode</th>
+                            <th nowrap="nowrap" class="px-5" rowspan="2">Include All Stations</th>
+                            <th nowrap="nowrap" class="px-5 text-center" colspan="5">Turnaround
+                                Services
+                            </th>
+                            <th nowrap="nowrap" colspan="5" class="text-center">
+                                Arrival Services
+                            </th>
+                            <th nowrap="nowrap" colspan="5" class="text-center">
+                                Departure Services
+                            </th>
+                            <th nowrap="nowrap" colspan="2" class="px-5     text-center">
+                                Effective Time
+                            </th>
+                            <th nowrap="nowrap" rowspan="2">Actions</th>
+                        </tr>
+                        <tr>
+                            <th nowrap="nowrap" class="px-5">Staff Req
+                            </th>
+                            <th nowrap="nowrap" class="px-5">Staff Min
+                            </th>
+                            <th nowrap="nowrap" class="px-5">Start Time
+                            </th>
+                            <th nowrap="nowrap" class="px-1">Release Time</th>
+                            <th nowrap="nowrap" class="px-5">Duration
+                            </th>
+                            <th nowrap="nowrap" class="px-5">Staff Req
+                            </th>
+                            <th nowrap="nowrap" class="px-5">Staff Min
+                            </th>
+                            <th nowrap="nowrap" class="px-5">Start Time
+                            </th>
+                            <th nowrap="nowrap" class="px-1">Release Time</th>
+                            <th nowrap="nowrap" class="px-5">Duration
+                            </th>
+                            <th nowrap="nowrap" class="px-5">Staff Req
+                            </th>
+                            <th nowrap="nowrap" class="px-5">Staff Min
+                            </th>
+                            <th nowrap="nowrap" class="px-5">Start Time
+                            </th>
+                            <th nowrap="nowrap" class="px-1">Release Time</th>
+                            <th nowrap="nowrap" class="px-5">Duration
+                            </th>
+                            <th nowrap="nowrap" class="px-5">
+                                From</th>
+                            <th nowrap="nowrap">To
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
         </div>
-        <div class="data-table table-responsive align-middle">
-            <table class="table align-middle" id="kt_table_airline_service">
-                <thead class="text-center h-20px">
-                    <tr class="align-middle">
-                        <th nowrap="nowrap" class="align-middle text-center px-2" rowspan="2">No.</th>
-                        <th nowrap="nowrap" class="px-5" rowspan="2">Service</th>
-                        <th nowrap="nowrap" class="px-5" rowspan="2">Decode</th>
-                        <th nowrap="nowrap" class="px-5" rowspan="2">Include All Stations</th>
-                        <th nowrap="nowrap" class="px-5 text-center" colspan="5">Turnaround
-                            Services
-                        </th>
-                        <th nowrap="nowrap" colspan="5" class="text-center">
-                            Arrival Services
-                        </th>
-                        <th nowrap="nowrap" colspan="5" class="text-center">
-                            Departure Services
-                        </th>
-                        <th nowrap="nowrap" colspan="2" class="px-5     text-center">
-                            Effective Time
-                        </th>
-                        <th nowrap="nowrap" rowspan="2">Actions</th>
-                    </tr>
-                    <tr>
-                        <th nowrap="nowrap" class="px-5">Staff Req
-                        </th>
-                        <th nowrap="nowrap" class="px-5">Staff Min
-                        </th>
-                        <th nowrap="nowrap" class="px-5">Start Time
-                        </th>
-                        <th nowrap="nowrap" class="px-1">Release Time</th>
-                        <th nowrap="nowrap" class="px-5">Duration
-                        </th>
-                        <th nowrap="nowrap" class="px-5">Staff Req
-                        </th>
-                        <th nowrap="nowrap" class="px-5">Staff Min
-                        </th>
-                        <th nowrap="nowrap" class="px-5">Start Time
-                        </th>
-                        <th nowrap="nowrap" class="px-1">Release Time</th>
-                        <th nowrap="nowrap" class="px-5">Duration
-                        </th>
-                        <th nowrap="nowrap" class="px-5">Staff Req
-                        </th>
-                        <th nowrap="nowrap" class="px-5">Staff Min
-                        </th>
-                        <th nowrap="nowrap" class="px-5">Start Time
-                        </th>
-                        <th nowrap="nowrap" class="px-1">Release Time</th>
-                        <th nowrap="nowrap" class="px-5">Duration
-                        </th>
-                        <th nowrap="nowrap" class="px-5">
-                            From</th>
-                        <th nowrap="nowrap">To
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                </tbody>
-            </table>
+    @endcan
+    @can('Services Log View')
+        <div class="tab-pane fade" role="tabpanel" id="tablog">
+            <div class="table-responsive">
+                <table class="table mt-1 tableStandard" id="ServiceLogTable">
+                    <thead class="text-center">
+                        <tr>
+                            <th class="px-5 align-middle text-center">No.</th>
+                            <th class="px-5 align-middle text-center">SLA</th>
+                            <th class="px-5 align-middle text-center">Previous Values</th>
+                            <th class="px-5 align-middle text-center">New Values</th>
+                            <th class="px-5 align-middle text-center">Action</th>
+                            <th class="px-5 align-middle text-center">User</th>
+                            <th class="px-5 align-middle text-center">Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+
+                    </tbody>
+                </table>
+            </div>
         </div>
-    </div>
-    <div class="tab-pane fade" role="tabpanel" id="tablog">
-        <div class="table-responsive">
-            <table class="table mt-1 tableStandard" id="ServiceLogTable">
-                <thead class="text-center">
-                    <tr>
-                        <th class="px-5 align-middle text-center">No.</th>
-                        <th class="px-5 align-middle text-center">SLA</th>
-                        <th class="px-5 align-middle text-center">Previous Values</th>
-                        <th class="px-5 align-middle text-center">New Values</th>
-                        <th class="px-5 align-middle text-center">Action</th>                    
-                        <th class="px-5 align-middle text-center">User</th>
-                        <th class="px-5 align-middle text-center">Time</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    
-                   
-                </tbody>
-            </table>
-        </div>
-    </div>
+    @endcan
+
 </div>
 @push('scripts')
     <script>
@@ -232,7 +237,7 @@
                             data: 'include_all_stations',
                             render: function(data) {
                                 return data ?
-                                    '✔️'  :
+                                    '✔️' :
                                     '❌';
                             }
                         },
@@ -413,7 +418,7 @@
                         enableExport: true,
                         paging: true,
                         pageLength: 500,
-                       
+
                         lengthMenu: [
                             [10, 25, 50, 100, 500, -1],
                             [10, 25, 50, 100, 500, "All"]

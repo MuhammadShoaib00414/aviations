@@ -2279,21 +2279,8 @@ if(!function_exists('ssr_save')){
          $flight_id = $request->flight_id;
          $ssrFields = $request->ssr_fields;
 
-         $ssr_data = [];
-
          if (isset($ssrFields) && count($ssrFields) > 0) {
              ChatSsr::where('flight_id', $flight_id)->delete();
-             $group = '';
-
-             $group .= '
-            <table class="table chat-table">
-                <thead>
-                    <tr>
-                        <th>SSR Name</th>
-                        <th>SSR Value</th>
-                    </tr>
-                </thead>
-                <tbody>';
 
              foreach ($ssrFields as $key => $ssr) {
                  $data = [
@@ -2303,48 +2290,15 @@ if(!function_exists('ssr_save')){
                  ];
 
                  if (!empty($ssr)) {
-                     $group .= '<tr>
-                        <td>' . $key . '</td>
-                        <td>' . $ssr . '</td>
-                    </tr>';
+
                      ChatSsr::create($data);
                  }
 
-                 $ssr_data[] = [
-                     'ssr_name' => $key,
-                     'ssr_value' => $ssr,
-                 ];
              }
 
-
-             $group .= '</tbody>
-            </table>';
-
-             $group = preg_replace('/\s+/', ' ', $group);
-             $group = trim($group);
-
-             $data = [
-                 'flight_id' => $flight_id,
-                 'sender_id' => Auth::id(),
-                 'other' => "<div class='rounded'>$group</div>",
-                 'message_from' => 'SSR',
-                 'json_chat' => json_encode($ssr_data),
-             ];
-
-             $chat = Chat::create($data);
-
-             if ($chat) {
-                 $recipients = User::where('id', '!=', Auth::id())->pluck('id');
-                 foreach ($recipients as $recipient_id) {
-                     ChatRecipient::create([
-                         'chat_id' => $chat->id,
-                         'recipient_id' => $recipient_id,
-                     ]);
-                 }
-             }
          }
 
-         $notifier->notify($chat);
+//         $notifier->notify($chat);
 
          return true;
      }
@@ -2353,81 +2307,8 @@ if(!function_exists('ssr_save')){
 if (!function_exists('arr_save')) {
     function arr_save($request, $notifier) {
 
-
         $flight_id = $request->flight_id;
-
         $arr_exist = Arr::where('flight_id', $flight_id)->first();
-
-        $group = "";
-        $arr_data = [];
-
-        $lofo = isset($request->lofo) ? ' ' . $request->lofo : ' ';
-        $lofo_remarks = isset($request->lofo_remarks) ? ' ' . $request->lofo_remarks : ' ';
-        $start_time = isset($request->start_time) ? ' ' . $request->start_time : ' ';
-        $end_time = isset($request->end_time) ? ' ' . $request->end_time : ' ';
-        $mhb_ahl = isset($request->mhb_ahl) ? ' ' . $request->mhb_ahl : ' ';
-        $ohd = isset($request->ohd) ? ' ' . $request->ohd : ' ';
-        $dpr = isset($request->dpr) ? ' ' . $request->dpr : ' ';
-
-        if (
-            !empty($lofo) || !empty($lofo_remarks) || !empty($start_time) || !empty($end_time)
-            || !empty($mhb_ahl) || !empty($ohd) || !empty($ohd)
-        ) {
-            $lofo = !empty($lofo) ? $lofo : $arr_exist->lofo;
-            $lofo_remarks = !empty($lofo_remarks) ? $lofo_remarks : $arr_exist->lofo_remarks;
-            $start_time = !empty($start_time) ? $start_time : $arr_exist->start_time;
-            $end_time = !empty($end_time) ? $end_time : $arr_exist->end_time;
-            $mhb_ahl = !empty($mhb_ahl) ? $mhb_ahl : $arr_exist->mhb_ahl;
-            $ohd = !empty($ohd) ? $ohd : $arr_exist->ohd;
-            $dpr = !empty($dpr) ? $dpr : $arr_exist->dpr;
-
-            $group .= '<table class="table chat-table">
-                        <thead>
-                            <tr>
-                                <th>Lofo Staff</th>
-                                <th>Lofo Remarks</th>
-                                <th>Start Time</th>
-                                <th>End Time</th>
-                                <th>MHB AHL</th>
-                                <th>OHD</th>
-                                <th>DPR</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        <tr>
-                          <td>' . $lofo . '</td>
-                          <td>' . $lofo_remarks . '</td>
-                          <td>' . $start_time . '</td>
-                          <td>' . $end_time . '</td>
-                          <td>' . $mhb_ahl . '</td>
-                          <td>' . $ohd . '</td>
-                          <td>' . $dpr . '</td>
-                        </tr>
-                        </tbody>
-                    </table>';
-
-            $group = preg_replace('/\s+/', ' ', $group);
-            $group = trim($group);
-
-
-            $arrData = [
-                'Lofo Staff' => $lofo,
-                'Lofo Remarks' => $lofo_remarks,
-                'Start Time' => $start_time,
-                'End Time' => $end_time,
-                'MHB AHL' => $mhb_ahl,
-                'OHD' => $ohd,
-                'DPR' => $dpr,
-            ];
-        }
-
-        $data = [
-            'flight_id' => $request->flight_id,
-            'sender_id' => Auth::user()->id,
-            'other' => "<div class='rounded'>$group</div>",
-            'message_from' => 'ARR',
-            'json_chat'    => json_encode($arrData, JSON_UNESCAPED_UNICODE),
-        ];
 
         if ($arr_exist) {
 
@@ -2454,7 +2335,8 @@ if (!function_exists('arr_save')) {
             }
 
             $arr_exist->save();
-        } else {
+        }
+        else {
             $arr = new Arr;
             if (!is_null($request->lofo)) {
                 $arr->lofo = $request->lofo;
@@ -2482,22 +2364,7 @@ if (!function_exists('arr_save')) {
             $arr->save();
         }
 
-        $chat = Chat::create($data);
-        if (!empty($chat)) {
-            $users = User::select('id')->get();
-            foreach ($users as $key => $user) {
-                // $is_seen    =   0;
-                if (Auth::user()->id != $user->id) {
-                    ChatRecipient::create([
-                        'chat_id' => $chat->id,
-                        'recipient_id' => $user->id,
-                    ]);
-                }
-            }
-        }
-        $notifier->notify($chat);
-
-
+//        $notifier->notify($chat);
         return true;
     }
 }
@@ -3366,82 +3233,6 @@ if (!function_exists('dsr_save')){
 
         $dsr_exits = Dsr::where('flight_id', $flight_id)->first();
 
-        $group = "";
-        $dsr_data = [];
-
-        $flight_no = isset($request->flight_no) ? ' ' . $request->flight_no : ' ';
-        $doi = isset($request->doi) ? ' ' . $request->doi : ' ';
-        $date = isset($request->date) ? ' ' . $request->date : ' ';
-        $pax_name = isset($request->pax_name) ? ' ' . $request->pax_name : ' ';
-        $currency = isset($request->currency) ? ' ' . $request->currency : ' ';
-        $amount = isset($request->amount) ? ' ' . $request->amount : ' ';
-        $pnr = isset($request->pnr) ? ' ' . $request->pnr : ' ';
-        $fop = isset($request->fop) ? ' ' . $request->fop : ' ';
-        $service_type = isset($request->service_type) ? ' ' . $request->service_type : ' ';
-
-        if (
-            !empty($flight_no) || !empty($doi) || !empty($date) || !empty($pax_name)
-            || !empty($currency) || !empty($amount) || !empty($pnr) || !empty($fop) || !empty($service_type)
-        ) {
-
-            $flight_info = FlightNumber::where('id', $request->flight_no)->value('flight_info');
-
-            //            $flight_no          =   !empty($flight_no)?$flight_no:$dsr_exits->flt_no;
-            //            $doi                =   !empty($doi)?$doi:$dsr_exits->doi;
-            //            $date               =   !empty($date)?$date:$dsr_exits->date;
-            //            $pax_name           =   !empty($pax_name)?$pax_name:$dsr_exits->pax_name;
-            //            $currency           =   !empty($currency)?$currency:$dsr_exits->currency;
-            //            $amount             =   !empty($amount)?$amount:$dsr_exits->amount;
-            //            $pnr                =   !empty($pnr)?$pnr:$dsr_exits->pnr;
-            //            $fop                =   !empty($fop)?$fop:$dsr_exits->fop;
-            //            $service_type       =   !empty($service_type)?$service_type:$dsr_exits->service_type;
-
-            $group .= '<table class="table chat-table">
-                        <thead>
-                            <tr>
-                                <th>Flight No</th>
-                                <th>DOI</th>
-                                <th>Date</th>
-                                <th>Pax Name</th>
-                                <th>Currency</th>
-                                <th>Amount</th>
-                                <th>PNR</th>
-                                <th>FOP</th>
-                                <th>Service Type</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        <tr>
-                          <td>' . $flight_info . '</td>
-                          <td>' . $doi . '</td>
-                          <td>' . $date . '</td>
-                          <td>' . $pax_name . '</td>
-                          <td>' . $currency . '</td>
-                          <td>' . $amount . '</td>
-                          <td>' . $pnr . '</td>
-                          <td>' . $fop . '</td>
-                          <td>' . $service_type . '</td>
-                        </tr>
-                        </tbody>
-                    </table>';
-
-            $group = preg_replace('/\s+/', ' ', $group);
-            $group = trim($group);
-
-            $dsr_data = [
-                'flight_no' => $flight_info,
-                'doi' => $doi,
-                'date' => $date,
-                'pax_name' => $pax_name,
-                'currency' => $currency,
-                'amount' => $amount,
-                'pnr' => $pnr,
-                'fop' => $fop,
-                'service_type' => $service_type,
-            ];
-        }
-
-
         if ($dsr_exits) {
             if (!is_null($request->flight_no)) {
                 $dsr_exits->flt_no = $request->flight_no;
@@ -3507,29 +3298,7 @@ if (!function_exists('dsr_save')){
             $dsr->save();
         }
 
-        $data = [
-            'flight_id' => $request->flight_id,
-            'sender_id' => Auth::user()->id,
-            'other' => "<div class='rounded'>$group</div>",
-            'message_from' => 'DSR',
-            'json_chat'    => json_encode($dsr_data),
-        ];
-
-        $chat = Chat::create($data);
-
-        if (!empty($chat)) {
-            $users = User::select('id')->get();
-            foreach ($users as $key => $user) {
-                // $is_seen    =   0;
-                if (Auth::user()->id != $user->id) {
-                    ChatRecipient::create([
-                        'chat_id' => $chat->id,
-                        'recipient_id' => $user->id,
-                    ]);
-                }
-            }
-        }
-        $notifier->notify($chat);
+//        $notifier->notify($chat);
 
         return true;
 

@@ -1342,6 +1342,7 @@ class EquipmentsController extends Controller
                     $filePath = public_path('attachments/' . $row->attachment);
                     if (file_exists($filePath)) {
                         // $publicUrl = asset('attachments/' . $row->equipment->registration_number);
+
                         return '<div class="btn-group btn-group-sm" role="group">
                                     <button class="blueBtn EquipviewDocumentBtn w-70px viewDocument rounded" data-name="' . $row->equipment->equipment_name . '" data-url="' . $row->attachment . '">View</button>
                                 </div>';
@@ -1377,13 +1378,17 @@ class EquipmentsController extends Controller
                 return $equipmentHour ? $equipmentHour->fuel_consumption : '-';
             })
             ->addColumn('action', function ($row) {
-                return '<div class="btn-group btn-group-sm" role="group">
+                if (auth()->user()->can('Asset Management Authorized Equipment Edit')) {
+                    return '<div class="btn-group btn-group-sm" role="group">
                     <button class="editBtn eq-model rounded-start w-80px"
                         data-bs-target="#markHour"  data-id="' . $row->id . '" data-bs-toggle="modal">Mark Hours</button>
                     <a href="' . url('equipment-history/' . $row->id) . '" target="_blank">
                         <button class="blueBtn rounded-end">History</button>
                     </a>
-                </div>';
+                 </div>';
+                } else {
+                    return '';
+                }
             })
             ->rawColumns(['action', 'attachment'])
             ->make(true);
@@ -1467,12 +1472,18 @@ class EquipmentsController extends Controller
             })
 
             ->addColumn('action', function ($row) {
-                return '<div class="btn-group btn-group-sm" role="group">
+                if (auth()->user()->can('Asset Management Accountable Equipment Edit')) {
+                    return '<div class="btn-group btn-group-sm" role="group">
                 <button class="editBtn rounded w-80px accountableEdit"
                         data-bs-target="#markMaintainance"
                         data-bs-toggle="modal"
                         data-id="' . $row->id . '">Edit</button>
             </div>';
+                }
+                else{
+
+                    return '';
+                }
             })
 
             ->rawColumns(['attachment', 'action']) // Ensures raw HTML is rendered

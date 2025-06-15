@@ -40,6 +40,7 @@
                 <th nowrap="nowrap" class="text-dark px-5 align-middle">Last Name</th>
                 <th class="text-dark px-5 align-middle">Location</th>
                 <th class="text-dark px-5 align-middle">Station</th>
+                <th class="text-dark px-5 align-middle">Work Type</th>
                 <th class="text-dark px-5 align-middle">Company</th>
                 <th class="text-dark px-5 align-middle">Department</th>
                 <th class="text-dark px-5 align-middle">Position</th>
@@ -63,6 +64,7 @@
                     <td>{!! $row['last_name'] !!}</td>
                     <td>{!! $row['branch_id'] !!}</td>
                     <td>{!! $row['station'] !!}</td>
+                    <td>{!! $row['work_type'] !!}</td>
                     <td>{!! $row['company'] !!}</td>
                     <td>{!! $row['department'] !!}</td>
                     <td>{!! $row['position'] !!}</td>

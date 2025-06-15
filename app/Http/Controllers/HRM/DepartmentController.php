@@ -188,7 +188,7 @@ class DepartmentController extends Controller
             ['key' => 'End Time', 'value' => $end_time ? Carbon::parse($end_time)->format('h:i A') : '-'],
         ];
 
-        $module = Module::where('name', 'Departments Shifts')->first();
+        $module = Module::where('name', 'Shifts')->first();
 
         SaveUserActivity(
             [
@@ -262,7 +262,7 @@ class DepartmentController extends Controller
         }
 
         if (!empty($changedValues)) {
-            $module = Module::where('name', 'Departments Shifts')->first();
+            $module = Module::where('name', 'Shifts')->first();
 
 
             $previousValues = [];
@@ -307,7 +307,7 @@ class DepartmentController extends Controller
         $shift = Shift::findOrFail($id);
         // Save User Activity Here
 
-        $module = Module::where('name', 'Departments Shifts')->first();
+        $module = Module::where('name', 'Shifts')->first();
 
         SaveUserActivity(
             [

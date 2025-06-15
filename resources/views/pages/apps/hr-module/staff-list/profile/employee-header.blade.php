@@ -417,7 +417,7 @@
             </li>
         @endcan
 
-        @can('Staff Profile Read & Sign')
+        @can('Staff Profile Read & Sign View')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#read-sign" role="tab" id="readSignTab">
@@ -426,7 +426,7 @@
             </li>
         @endcan
 
-        @can('Staff Profile Service')
+        @can('Staff Profile Service View')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#services" role="tab" id="serviceTab">
@@ -435,7 +435,7 @@
             </li>
         @endcan
 
-        @can('Staff Profile License Approvals')
+        @can('Staff Profile License Approvals View')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                     data-bs-toggle="tab" href="#license-approvals" role="tab" id="licenseApprovalTab">
@@ -443,14 +443,14 @@
                 </a>
             </li>
         @endcan
-        {{-- @can('Staff Profile License Approvals') --}}
+        @can('Staff Profile Leave Information')
         <li class="nav-item-inner px-0" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                 data-bs-toggle="tab" href="#LeaveManagement" role="tab" id="LeaveManagementTab">
                 {{ __('Leave Information') }}
             </a>
         </li>
-        {{-- @endcan --}}
+        @endcan
         @can('Staff Profile Rosters / Hours')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
@@ -459,7 +459,7 @@
                 </a>
             </li>
         @endcan
-        @can('Staff Profile Permission')
+        @can('Staff Profile Permissions')
             <li class="nav-item-inner px-0" role="presentation">
                 <a id="PermissionTabBtn"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
@@ -468,14 +468,14 @@
                 </a>
             </li>
         @endcan
-        {{-- @can('Staff Profile License Approvals') --}}
+        @can('Staff Profile Asset Management')
         <li class="nav-item-inner px-0" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                 data-bs-toggle="tab" href="#AssetManagement" role="tab" id="AssetManagementTab">
                 {{ __('Assets Management') }}
             </a>
         </li>
-        {{-- @endcan --}}
+        @endcan
     </ul>
 
     <!-- Tab Content -->
@@ -487,41 +487,41 @@
         @endcan
 
 
-        @can('Staff Profile Read & Sign')
+        @can('Staff Profile Read & Sign View')
             <div class="tab-pane fade" id="read-sign" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-redesign')
             </div>
         @endcan
 
-        @can('Staff Profile Service')
+        @can('Staff Profile Service View')
             <div class="tab-pane fade" id="services" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-services')
             </div>
         @endcan
 
-        @can('Staff Profile License Approvals')
+        @can('Staff Profile License Approvals View')
             <div class="tab-pane fade" id="license-approvals" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-license-approval')
 
             </div>
         @endcan
-        {{-- @can('Staff Profile License Approvals') --}}
+        @can('Staff Profile Leave Information')
             <div class="tab-pane fade" id="LeaveManagement" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.leaveManagementMain')
             </div>
-        {{-- @endcan --}}
-        {{-- @can('Staff Profile License Approvals') --}}
+        @endcan
+        @can('Staff Profile Asset Management')
             <div class="tab-pane fade" id="AssetManagement" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.AssetManagementMain')
             </div>
-        {{-- @endcan --}}
+        @endcan
         @can('Staff Profile Rosters / Hours')
             <div class="tab-pane fade" id="rosters-hours" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-roster-hours')
             </div>
         @endcan
 
-        @can('Staff Profile Permission')
+        @can('Staff Profile Permissions')
             <div class="tab-pane fade" id="permission" role="tabpanel">
                 @include('pages.apps.hr-module.staff-list.staff-permission')
             </div>
@@ -682,7 +682,7 @@
                 }
                 cropper = new Cropper(imageToEdit, {
                     aspectRatio: NaN, // Free aspect ratio
-                    viewMode: 1,
+                    viewMode: 0,
                     autoCropArea: 1,
                     scalable: true,
                     zoomable: true,

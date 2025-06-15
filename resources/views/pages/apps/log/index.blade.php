@@ -36,6 +36,19 @@
                             </select>
                         </div>
                         <div class="col-lg-2 mt-4">
+                            <label class="mb-0 ms-2">Sub Module</label>
+                            <select autocomplete="off" disabled class="input rounded h-25px" id="sub_module_id"
+                                name="sub_module_id[]" data-allow-clear="true" data-close-on-select="false"
+                                data-placeholder="Select Sub Module" multiple="multiple">
+                                <option value="select-all">Select all</option>
+                                @foreach ($submodules as $module)
+                                    <option value="{{ $module->id }}" data-parent="{{ $module->parent_id }}">
+                                        {{ ucwords($module->subname) }}</option>
+                                @endforeach
+
+                            </select>
+                        </div>
+                        <div class="col-lg-2 mt-4">
                             <label class="mb-0 ms-2">User</label>
                             <select class="input rounded h-25px " id="user_id" name="user_id[]"
                                 data-allow-clear="true" data-close-on-select="false" data-placeholder="Select User"
@@ -407,8 +420,43 @@
                     }
 
                     MultiSelect2('#module_id')
+                    MultiSelect2('#sub_module_id')
                     MultiSelect2('#user_id')
                     $('#action').select2()
+
+
+                    const allSubModules = $('#sub_module_id option').clone();
+
+
+                    $('#module_id').on('change', function() {
+                        const moduleIds = $(this).val();
+
+                        if (moduleIds && moduleIds.length > 0) {
+
+                            const filteredSubModules = allSubModules.filter(function() {
+
+                                const isSelectAllOption = $(this).val() === "select-all" || $(this).text()
+                                    .toLowerCase().includes("select-all");
+
+                                return !isSelectAllOption && moduleIds.includes($(this).data(
+                                    'parent').toString()) || $(
+                                    this).val() === "";
+                            });
+
+                            var firstOption = $('#sub_module_id option:first');
+                            $('#sub_module_id').empty()
+                                .append(firstOption)
+                                .append(filteredSubModules)
+                                .val("")
+                                .show()
+                                .trigger('change');
+                            $("#sub_module_id").prop("disabled", false);
+
+                        } else {
+                            $("#sub_module_id").val([]).trigger("change");
+                            $("#sub_module_id").prop("disabled", true);
+                        }
+                    });
 
                     function LogDataFetch() {
                         LogTable = $('#LogTable').DataTable({
@@ -433,6 +481,7 @@
                                 data: {
                                     filter_status: 'Y',
                                     module_id: $('#module_id').val(),
+                                    submodule_id: $('#sub_module_id').val(),
                                     user_id: $('#user_id').val(),
                                     action: $('#action').val(),
                                     fromDate: $('#fromDate').val(),
@@ -512,6 +561,7 @@
                         $('#FilterForm')[0].reset();
 
                         $('#module_id').val('').trigger('change')
+                        $('#sub_module_id').val('').trigger('change')
                         $('#user_id').val('').trigger('change')
                         $('#action').val('').trigger('change')
 

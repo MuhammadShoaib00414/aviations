@@ -51,6 +51,14 @@
             <input class="input rounded w-200px h-25px" type="text" name="company_name" id="company_name"
                 value="{{ old('company_name', $logo->company_name ?? '') }}" />
         </div>
+        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
+            <label class="fs-7 mb-0 ms-2 w-125px" for=" ">Legal Name</label>
+            <input class="input rounded w-200px h-25px" type="text" name=" " id=" " value="" />
+        </div>
+        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
+            <label class="fs-7 mb-0 ms-2 w-125px" for=" ">Abbreviation</label>
+            <input class="input rounded w-200px h-25px" type="text" name=" " id=" " value="" />
+        </div>
 
         <div class="col-lg-4 col-sm-6 mt-1 mb-4">
             <label class="fs-7 mb-0 ms-2 w-125px" for="country_selector">Country</label>
@@ -62,7 +70,11 @@
         </div>
 
         <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Contact</label>
+            <label class="fs-7 mb-0 ms-2 w-125px" for="">Phone</label>
+            <input class="input rounded w-200px h-25px" type="text" id="">
+        </div>
+        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
+            <label class="fs-7 mb-0 ms-2 w-125px" for="">Email</label>
             <input class="input rounded w-200px h-25px" type="text" id="">
         </div>
 
@@ -70,53 +82,13 @@
             <label class="fs-7 mb-0 ms-2 me-1 w-125px" for="">Address</label>
             <textarea class="input rounded w-200px" type="text" id=""></textarea>
         </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Unit</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
-        </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Weight</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
-        </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Distance</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
-        </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Pressure</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
-        </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Capacity</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
-        </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Mass</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
-        </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Legnth</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
-        </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Time</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
+        <div class="col-lg-4 col-sm-6 mt-1 mb-4 d-flex align-items-center">
+                <label class="fs-7 mb-0 ms-2 me-1 w-125px" for="">Default color</label>
+                <div class="d-flex justify-content-center mb-3">
+                    <input type="color" id="customColor"
+                        class="form-control form-control-color rounded-circle border h-30px w-30px" value="#ffffff"
+                        title="Choose custom color"style="border: 1px solid #ccc;box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);">
+                </div>
         </div>
         <hr class="my-2">
     </div>
@@ -137,7 +109,8 @@
                 <option value="" selected disabled>Select</option>
                 <option value="working_days" {{ $logo->leave_type == 'working_days' ? 'selected' : '' }}>Working Days
                 </option>
-                <option value="calendar_days" {{ $logo->leave_type == 'calendar_days' ? 'selected' : '' }}>Calendar Days
+                <option value="calendar_days" {{ $logo->leave_type == 'calendar_days' ? 'selected' : '' }}>Calendar
+                    Days
                 </option>
             </select>
         </div>
@@ -353,7 +326,7 @@
                         }
                         cropper = new Cropper(imageToEdit, {
                             aspectRatio: NaN, // Square aspect ratio
-                            viewMode: 1,
+                            viewMode: 0,
                             autoCropArea: 1,
                             crop: function(event) {
                                 // Update the cropped preview

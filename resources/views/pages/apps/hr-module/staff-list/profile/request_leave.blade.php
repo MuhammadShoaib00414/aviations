@@ -17,7 +17,7 @@
     <div class="row ">
         <div class="col ps-lg-9">
 
-            @can('General Info Request Leave Create')
+            @can('Leave Information Request Leave Create')
                 <button data-url="" data-title="{{ __('Apply for Leave') }}" data-size="lg" data-bs-toggle="modal"
                     data-bs-target="#applyLeave" class="submitButton" data-bs-toggle="tooltip"
                     data-bs-original-title="{{ __('Apply for Leave') }}" style="width: 10rem">

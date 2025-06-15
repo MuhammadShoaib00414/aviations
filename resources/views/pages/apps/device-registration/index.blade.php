@@ -14,21 +14,28 @@
         </div>
     </div>
     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
-        <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#RegisteredDevices" data-bs-toggle="tab" id="tab-registered"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
-                tabindex="-1">Registered Devices
-                <span class="underline"></span>
-            </a>
-        </li>
-        <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#PendingDevices" data-bs-toggle="tab" id="tab-pending"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
-                tabindex="-1">
-                Pending Devices
-                <span class="underline"></span>
-            </a>
-        </li>
+        @can('Register Devices View')
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="false" href="#RegisteredDevices" data-bs-toggle="tab" id="tab-registered"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
+                    tabindex="-1">Registered Devices
+                    <span class="underline"></span>
+                </a>
+            </li>
+        @endcan
+
+
+        @can('Pending Devices View')
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="false" href="#PendingDevices" data-bs-toggle="tab" id="tab-pending"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
+                    tabindex="-1">
+                    Pending Devices
+                    <span class="underline"></span>
+                </a>
+            </li>
+        @endcan
+
         {{-- <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#TemporaryDevices" data-bs-toggle="tab" id="tab-temp"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
@@ -37,137 +44,146 @@
                 <span class="underline"></span>
             </a>
         </li> --}}
-        <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="false" href="#RejectedDevices" data-bs-toggle="tab" id="tab-rejected"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
-                tabindex="-1">
-                Rejected Devices
-                <span class="underline"></span>
-            </a>
-        </li>
+        @can('Rejected Devices View')
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="false" href="#RejectedDevices" data-bs-toggle="tab" id="tab-rejected"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
+                    tabindex="-1">
+                    Rejected Devices
+                    <span class="underline"></span>
+                </a>
+            </li>
+        @endcan
+
     </ul>
     <div class="tab-content">
-        <div class="tab-pane fade show active" id="RegisteredDevices" role="tabpanel">
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
+        @can('Register Devices View')
+            <div class="tab-pane fade show active" id="RegisteredDevices" role="tabpanel">
+                <div class="row mt-2">
+                    <div class="col ms-0 searchCol">
 
-                </div>
-                <div class="col-sm-5 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns copyToClipboard1">Copy to
-                                    Clipboard</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportExcel1">Export to Excel</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportCsv1">Export to CSV</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportPdf1">Export to PDF</button>
+                    </div>
+                    <div class="col-sm-5 mt-1 ">
+                        <div class="d-flex justify-content-end exportBtns">
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-exit-up fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Export
+                            </button>
+                            <div id="kt_datatable_export_menu"
+                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                data-kt-menu="true">
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns copyToClipboard1">Copy to
+                                        Clipboard</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportExcel1">Export to Excel</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportCsv1">Export to CSV</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportPdf1">Export to PDF</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <!-- Device Data Table -->
-            <div class="data-table table-responsive">
-                <table class="table dataTable no-footer mt-4 tableStandard" id="devicesTable">
-                    <thead class="h-20px">
-                        <tr>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
-                            <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
-                        </tr>
-                        <tr>
-                            <th class="text-center align-middle px-5">By</th>
-                            <th class="text-center align-middle px-5">Datetime</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="PendingDevices" role="tabpanel">
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
+                <!-- Device Data Table -->
+                <div class="data-table table-responsive">
+                    <table class="table dataTable no-footer mt-4 tableStandard" id="devicesTable">
+                        <thead class="h-20px">
+                            <tr>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Status</th>
+                                <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
+                            </tr>
+                            <tr>
+                                <th class="text-center align-middle px-5">By</th>
+                                <th class="text-center align-middle px-5">Datetime</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
                 </div>
-                <div class="col-sm-5 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
-                                    Clipboard</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+            </div>
+        @endcan
+
+        @can('Pending Devices View')
+            <div class="tab-pane fade" id="PendingDevices" role="tabpanel">
+                <div class="row mt-2">
+                    <div class="col ms-0 searchCol">
+                    </div>
+                    <div class="col-sm-5 mt-1 ">
+                        <div class="d-flex justify-content-end exportBtns">
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-exit-up fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Export
+                            </button>
+                            <div id="kt_datatable_export_menu"
+                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                data-kt-menu="true">
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns copyToClipboard2">Copy to
+                                        Clipboard</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportExcel2">Export to Excel</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportCsv2">Export to CSV</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportPdf2">Export to PDF</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+                <!-- Device Data Table -->
+                <div class="data-table table-responsive">
+                    <table class="table dataTable no-footer mt-4 tableStandard" id="pendingDevicesTable">
+                        <thead class="h-20px">
+                            <tr>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
+                                <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
+                            </tr>
+                            <tr>
+                                <th class="text-center align-middle px-5">By</th>
+                                <th class="text-center align-middle px-5">Datetime</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-            <!-- Device Data Table -->
-            <div class="data-table table-responsive">
-                <table class="table dataTable no-footer mt-4 tableStandard" id="pendingDevicesTable">
-                    <thead class="h-20px">
-                        <tr>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
-                            <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
-                        </tr>
-                        <tr>
-                            <th class="text-center align-middle px-5">By</th>
-                            <th class="text-center align-middle px-5">Datetime</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-        <div class="tab-pane fade" id="yyDevices" role="tabpanel">
+        @endcan
+
+        {{-- <div class="tab-pane fade" id="yyDevices" role="tabpanel">
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
                 </div>
@@ -226,67 +242,70 @@
                     </tbody>
                 </table>
             </div>
-        </div>
-        <div class="tab-pane fade" id="RejectedDevices" role="tabpanel">
-            <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                </div>
-                <div class="col-sm-5 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns copyToClipboard4">Copy to
-                                    Clipboard</button>
+        </div> --}}
+        @can('Rejected Devices View')
+            <div class="tab-pane fade" id="RejectedDevices" role="tabpanel">
+                <div class="row mt-2">
+                    <div class="col ms-0 searchCol">
+                    </div>
+                    <div class="col-sm-5 mt-1 ">
+                        <div class="d-flex justify-content-end exportBtns">
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-exit-up fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Export
+                            </button>
+                            <div id="kt_datatable_export_menu"
+                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                data-kt-menu="true">
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns copyToClipboard4">Copy to
+                                        Clipboard</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportExcel4">Export to Excel</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportCsv4">Export to CSV</button>
+                                </div>
+                                <div class="menu-item px-3">
+                                    <button class="menu-link px-3 tableExportBtns exportPdf4">Export to PDF</button>
+                                </div>
                             </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportExcel4">Export to Excel</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportCsv4">Export to CSV</button>
-                            </div>
-                            <div class="menu-item px-3">
-                                <button class="menu-link px-3 tableExportBtns exportPdf4">Export to PDF</button>
-                            </div>
-                        </div>
 
+                        </div>
                     </div>
                 </div>
+                <!-- Device Data Table -->
+                <div class="data-table table-responsive">
+                    <table class="table dataTable no-footer mt-4 tableStandard" id="rejectedDevicesTable">
+                        <thead class="h-20px">
+                            <tr>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
+                                <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
+                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
+                            </tr>
+                            <tr>
+                                <th class="text-center align-middle px-5">By</th>
+                                <th class="text-center align-middle px-5">Datetime</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-            <!-- Device Data Table -->
-            <div class="data-table table-responsive">
-                <table class="table dataTable no-footer mt-4 tableStandard" id="rejectedDevicesTable">
-                    <thead class="h-20px">
-                        <tr>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Staff Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Station</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Department</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Name</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Device Type</th>
-                            <th colspan="2" class="text-center align-middle text-nowrap px-5">Updated</th>
-                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
-                        </tr>
-                        <tr>
-                            <th class="text-center align-middle px-5">By</th>
-                            <th class="text-center align-middle px-5">Datetime</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+        @endcan
+
     </div>
     <div class="modal fade" id="addNewDevice" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
@@ -482,7 +501,7 @@
             });
             // $(window).on('load', function() {
             function initializeDevicesTable() {
-                
+
                 if ($.fn.DataTable.isDataTable('#devicesTable')) {
                     let table = $('#devicesTable').DataTable();
                     table.destroy();
@@ -576,11 +595,14 @@
                             data: 'device_status',
                             render: function(data, type, row) {
                                 return `
-                            <select class="input rounded w-100px assignedDropdown" data-id="${row.id}" name="assigned_by">
-                            <option disabled value="" ${!data ? 'selected' : ''}>Select</option>
-                            <option value="Active" ${data === 'Active' ? 'selected' : ''}>Active</option>
-                            <option value="Inactive" ${data === 'Inactive' ? 'selected' : ''}>Deactivate</option>
-                            </select>
+                                @can('Register Devices Edit')
+                                    <select class="input rounded w-100px assignedDropdown" data-id="${row.id}" name="assigned_by">
+                                    <option disabled value="" ${!data ? 'selected' : ''}>Select</option>
+                                    <option value="Active" ${data === 'Active' ? 'selected' : ''}>Active</option>
+                                    <option value="Inactive" ${data === 'Inactive' ? 'selected' : ''}>Deactivate</option>
+                                    </select>
+                                @endcan
+                            
                             `;
                             }
                         },
