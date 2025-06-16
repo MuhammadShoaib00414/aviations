@@ -514,49 +514,43 @@
 
             <div class="row my-4">
                 <h3 class="">Unit Configration</h3>
-                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
-                    <label class="fs-7 mb-0 ms-2 w-125px" for="">Unit</label>
-                    <select name="" id=" " class="input rounded h-25px">
-                        <option value="" selected disabled>Select</option>
-                    </select>
-                </div>
-                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="">Weight</label>
                     <select name="" id=" " class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
                     </select>
                 </div>
-                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="">Distance</label>
                     <select name="" id=" " class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
                     </select>
                 </div>
-                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="">Pressure</label>
                     <select name="" id=" " class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
                     </select>
                 </div>
-                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="">Capacity</label>
                     <select name="" id=" " class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
                     </select>
                 </div>
-                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="">Mass</label>
                     <select name="" id=" " class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
                     </select>
                 </div>
-                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="">Legnth</label>
                     <select name="" id=" " class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
                     </select>
                 </div>
-                <div class="col-lg-3 col-sm-6 mt-1 mt-6">
+                <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="">Time</label>
                     <select name="" id=" " class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>

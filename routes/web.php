@@ -1649,6 +1649,9 @@ Route::middleware(['authenticate.both'])->group(function () {
             //     return view('pages.apps.hr-module.staff-list.module-permissions',compact('userDetail'));
             // });
             // Route::view('/modulespermissions', 'pages.apps.hr-module.staff-list.module-permissions');
+            Route::view('/Leave-Setting', 'pages.apps.hr-module.leaveSetting.index');
+            Route::view('/Attendance-Setting', 'pages.apps.hr-module.attendanceSetting.index');
+            Route::view('/Gender-Setting', 'pages.apps.hr-module.genderSetting.index');
             Route::view('/comments', 'pages.apps.comments.index');
             Route::view('/rostershours', 'pages.apps.hr-module.staff-list.roster-hours');
             Route::view('/officedutiestraining', 'pages.apps.hr-module.staff-list.office-duties');
