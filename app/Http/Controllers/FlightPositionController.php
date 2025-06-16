@@ -104,6 +104,7 @@ class FlightPositionController extends Controller
                 ->whereNotNull('iata_code')
                 ->select(['id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude', 'city', 'country_id', 'handling_airport'])
                 ->with('country:id,name')
+                ->limit(500) // Move limit before get()
                 ->get()
                 ->map(function ($airport) {
                     return [
@@ -160,11 +161,11 @@ class FlightPositionController extends Controller
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
-            ->whereIn('flight_id', $flights_id)
+            // ->whereIn('flight_id', $flights_id)
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
-            // ->limit(7)
+            ->limit(7)
             ->get();
 
         // Get airport coordinates for rotation calculation
@@ -718,6 +719,7 @@ class FlightPositionController extends Controller
         $date = $now->toDateString(); // e.g., '2025-05-27'
         // ->whereDate('flight_datetime', $date)
         $flights = DB::table('flights')->orderBy('id', 'asc')->get();
+    
         return response()->json([
             'flight_count' => count($flights),
             'flight' => $flights,

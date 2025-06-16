@@ -16,6 +16,12 @@
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <style>
+            @media (min-width: 992px) {
+                .modal-lg,
+                .modal-xl {
+                    --bs-modal-width: 1700px !important;
+                }
+            }
             .last_updated_date_class {
                 display: inline-block;
                 padding: 4px 2px 2px 2px;
@@ -397,8 +403,8 @@
             }
 
             /*.tab-pane {
-                                                                                                    animation: slideIn 0.5s ease-in-out;
-                                                                                                }*/
+                                                                                                            animation: slideIn 0.5s ease-in-out;
+                                                                                                        }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -537,7 +543,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                                                                                                    min-width: 315px;*/
+                                                                                                            min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -634,15 +640,6 @@
                 font-size: 12px !important;
             }
 
-            /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                                                                                                    content: "";
-                                                                                                    position: absolute;
-                                                                                                    width: 6px;
-                                                                                                    min-height: 46px;
-                                                                                                    background-color: #0040ff;
-                                                                                                    top: 0px;
-                                                                                                    left: 0px;
-                                                                                                }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -871,8 +868,8 @@
             }
 
             /* .leftPanelItem:active {
-                                    background: pink;
-                                } */
+                                            background: pink;
+                                        } */
 
             .leftPanelItem {
                 background: #ffffac;
@@ -1108,13 +1105,16 @@
             .text-danger.fw-semibold.fs-xxl-8.fs-9 {
                 font-size: 0.7rem !important;
             }
+
             .text-success.fw-semibold.fs-xxl-8.fs-9 {
                 font-size: 0.7rem !important;
             }
-            .text-danger.fw-semibold.fs-xxl-8.fs-9 span{
+
+            .text-danger.fw-semibold.fs-xxl-8.fs-9 span {
                 bottom: 2px !important
             }
-            .text-success.fw-semibold.fs-xxl-8.fs-9 span{
+
+            .text-success.fw-semibold.fs-xxl-8.fs-9 span {
                 bottom: 2px !important
             }
 
@@ -1269,8 +1269,8 @@
 
             /* Additional styling */
             /*.scroll-y {
-                                                                                                    overflow-y: auto;
-                                                                                                }*/
+                                                                                                            overflow-y: auto;
+                                                                                                        }*/
 
             /* Make card-header sticky */
             .sticky {
@@ -1319,9 +1319,9 @@
             }
 
             /*.cfgHeading, .bkdHeading, .actHeading {
-                                                                                                    font-weight:700!important;
-                                                                                                    color: rgb(12, 175, 85)!important;
-                                                                                                }*/
+                                                                                                            font-weight:700!important;
+                                                                                                            color: rgb(12, 175, 85)!important;
+                                                                                                        }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1601,7 +1601,8 @@
                     class="midHead text-light d-flex justify-content-between w-100 align-items-center position-relative">
                     <!-- Centered Date/Time Block -->
                     <div class="position-absolute start-50 translate-middle-x w-475px text-center">
-                        <span class="text-white">{{ !empty(\Request::get('date')) ? \Request::get('date') : date('l, d-M-Y') }}</span>
+                        <span
+                            class="text-white">{{ !empty(\Request::get('date')) ? \Request::get('date') : date('l, d-M-Y') }}</span>
                         <span class="px-2 timeNow" id="timeNow"></span>
                     </div>
 
@@ -1625,8 +1626,7 @@
             </div>
             <div class="map position-relative w-100">
                 <div style="position: relative; padding-bottom:75%; height: 0; overflow: hidden;">
-                    <div id="map"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
+                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
                     </div>
                 </div>
             </div>
@@ -1671,10 +1671,51 @@
             </div>
         </div>
     </div>
+
+    <!-- Airport Map Modal -->
+    <div class="modal fade" id="airportMapModal" tabindex="-1" aria-labelledby="airportMapModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="airportMapModalLabel">Airport Map</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0" style="height: 80vh;">
+                    <!-- Loading indicator -->
+                    <div id="airportMapLoading" class="d-flex justify-content-center align-items-center"
+                        style="height: 100%; background-color: #f8f9fa;">
+                        <div class="text-center">
+                            <div class="spinner-border text-primary mb-3" role="status"
+                                style="width: 3rem; height: 3rem;">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <div class="h5 text-muted">Loading Airport Map...</div>
+                            <div class="text-muted">Please wait while we load the airport layout</div>
+                        </div>
+                    </div>
+                    <!-- Iframe (initially hidden) -->
+                    <iframe id="airportMapFrame" 
+                            class="d-none w-100 h-100" 
+                            style="border: none; height: 100%;"
+                            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+                            allow="fullscreen"
+                            referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a id="openInNewTab" href="#" target="_blank" class="btn btn-primary">Open in New Tab</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     @push('scripts')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-        <!-- <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script> -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+        <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
@@ -1711,7 +1752,7 @@
                     columnDefs: [{
                         targets: 0,
                         type: 'strip-html',
-                        render: function(data, type, row) {
+                        render: function (data, type, row) {
                             if (type === 'filter') {
                                 // Create a temporary div to parse HTML
                                 let div = document.createElement('div');
@@ -1726,7 +1767,7 @@
                                 // Get airline codes and flight numbers - expanded selector
                                 let airlineCodes = div.querySelectorAll(
                                     '.fs-8, .fw-bold, img[alt], .text-dark');
-                                airlineCodes.forEach(function(element) {
+                                airlineCodes.forEach(function (element) {
                                     // Get text content
                                     let content = element.textContent || element.innerText || '';
                                     // Also check alt attribute for airline codes
@@ -1736,14 +1777,14 @@
 
                                 // Get any additional flight data from spans and divs
                                 let additionalInfo = div.querySelectorAll('span, div');
-                                additionalInfo.forEach(function(element) {
+                                additionalInfo.forEach(function (element) {
                                     let content = element.textContent || element.innerText || '';
                                     flightInfo += ' ' + content;
                                 });
 
                                 // Extract airline codes from image filenames
                                 let images = div.querySelectorAll('img');
-                                images.forEach(function(img) {
+                                images.forEach(function (img) {
                                     let src = img.getAttribute('src') || '';
                                     // Extract airline code from src if present
                                     let matches = src.match(/airline[_-]([A-Z]{2})/i);
@@ -1772,7 +1813,7 @@
                         regex: false,
                         caseInsensitive: true
                     },
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -1804,7 +1845,7 @@
                     columnDefs: [{
                         targets: 0,
                         type: 'strip-html',
-                        render: function(data, type, row) {
+                        render: function (data, type, row) {
                             if (type === 'filter') {
                                 // Create a temporary div to parse HTML
                                 let div = document.createElement('div');
@@ -1819,7 +1860,7 @@
                                 // Get airline codes and flight numbers - expanded selector
                                 let airlineCodes = div.querySelectorAll(
                                     '.fs-8, .fw-bold, img[alt], .text-dark');
-                                airlineCodes.forEach(function(element) {
+                                airlineCodes.forEach(function (element) {
                                     // Get text content
                                     let content = element.textContent || element.innerText || '';
                                     // Also check alt attribute for airline codes
@@ -1829,14 +1870,14 @@
 
                                 // Get any additional flight data from spans and divs
                                 let additionalInfo = div.querySelectorAll('span, div');
-                                additionalInfo.forEach(function(element) {
+                                additionalInfo.forEach(function (element) {
                                     let content = element.textContent || element.innerText || '';
                                     flightInfo += ' ' + content;
                                 });
 
                                 // Extract airline codes from image filenames
                                 let images = div.querySelectorAll('img');
-                                images.forEach(function(img) {
+                                images.forEach(function (img) {
                                     let src = img.getAttribute('src') || '';
                                     // Extract airline code from src if present
                                     let matches = src.match(/airline[_-]([A-Z]{2})/i);
@@ -1865,7 +1906,7 @@
                         regex: false,
                         caseInsensitive: true
                     },
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -1902,7 +1943,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -1917,7 +1958,7 @@
 
                 $('#all-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchAllFlight').on('keyup', function() {
+                $('#searchAllFlight').on('keyup', function () {
                     allFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -1943,7 +1984,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -1958,7 +1999,7 @@
 
                 $('#cancelled-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchCancelledFlight').on('keyup', function() {
+                $('#searchCancelledFlight').on('keyup', function () {
                     cancelledFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -1987,13 +2028,13 @@
                 cancelledFlightsTable.search(searchValue).draw();
             }
 
-            $(document).ready(function() {
+            $(document).ready(function () {
                 const $searchContainer = $('.flightSearchContainer');
                 const $searchIcon = $('.searchFlight');
                 const $searchInput = $('#searchAllFlights');
 
                 // Toggle visibility on icon click
-                $searchIcon.on('click', function(e) {
+                $searchIcon.on('click', function (e) {
                     e.stopPropagation();
 
                     const isVisible = !$searchContainer.hasClass('d-none');
@@ -2014,9 +2055,9 @@
 
                         // Use setTimeout to let this click finish before listening to outside clicks
                         setTimeout(() => {
-                            $(document).one('click.closeSearch', function(event) {
+                            $(document).one('click.closeSearch', function (event) {
                                 if (!$(event.target).closest(
-                                        '.flightSearchContainer, .searchFlight').length) {
+                                    '.flightSearchContainer, .searchFlight').length) {
                                     $searchContainer.addClass('d-none');
                                     // Clear search when closing
                                     $searchInput.val('');
@@ -2033,12 +2074,12 @@
                 });
 
                 // Prevent click inside input from closing
-                $searchContainer.on('click', function(e) {
+                $searchContainer.on('click', function (e) {
                     e.stopPropagation();
                 });
 
                 // Handle search input
-                $searchInput.on('keyup', function() {
+                $searchInput.on('keyup', function () {
                     const searchValue = $(this).val();
 
                     // Apply search to all tables
@@ -2049,7 +2090,7 @@
                 });
 
                 // ESC closes search
-                $(document).on('keydown', function(e) {
+                $(document).on('keydown', function (e) {
                     if (e.key === 'Escape') {
                         $searchContainer.addClass('d-none');
                         // Clear search when closing
@@ -2068,7 +2109,7 @@
 
 
                 // Modify the airport link click handler
-                $(document).on('click', '.airport-link', function(e) {
+                $(document).on('click', '.airport-link', function (e) {
                     e.preventDefault();
 
                     let airportId = $(this).data('airport-id');
@@ -2101,7 +2142,7 @@
                         loadFlights();
                     }
 
-                    loadFlightsInterval = setInterval(function() {
+                    loadFlightsInterval = setInterval(function () {
                         loadFlights(true);
                     }, 5000000);
                 });
@@ -2163,7 +2204,7 @@
                 } else {
                     loadFlights();
                 }
-                loadFlightsInterval = setInterval(function() {
+                loadFlightsInterval = setInterval(function () {
                     loadFlights(true);
                 }, 5000000);
             }
@@ -2187,7 +2228,7 @@
                         flight_id: flight_id,
                         airport_id: airport_id
                     },
-                    success: function(data) {
+                    success: function (data) {
                         if (updateOnly && depFlightsTable) {
                             updateDataTable(data);
                         } else {
@@ -2280,7 +2321,7 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function(response) {
+                    success: function (response) {
                         $('.flightcommdetailget').empty();
                         $('.flightcommdetailget').html(response);
 
@@ -2292,12 +2333,12 @@
                         get_chat(flight_id);
                         seenMessage(flight_id);
                         // get_attach(flight_id);
-                        loadChatsInterval = setInterval(function() {
+                        loadChatsInterval = setInterval(function () {
                             get_chat(flight_id);
                         }, 5000000);
 
                     },
-                    error: function() {
+                    error: function () {
                         alert('An error occurred while fetching flight details.');
                     },
                 });
@@ -2305,7 +2346,7 @@
         </script>
     @endpush
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
 
             var countryName = "{{ $country_name }}";
             // var countryName = "Frankfurt";
@@ -2421,7 +2462,7 @@
             var osMapTitle = L.control({
                 position: 'topright'
             });
-            osMapTitle.onAdd = function(map) {
+            osMapTitle.onAdd = function (map) {
                 var div = L.DomUtil.create('div', 'osmap-title');
                 div.innerHTML = '<span style="font-size: 18px; font-weight: 500; color: #0077b6;">osMap</span>';
                 return div;
@@ -2436,12 +2477,17 @@
             // Remove default zoom controls
             map.removeControl(map.zoomControl);
 
+            // Store initial zoom level and set minimum zoom limit
+            var initialZoom = mapConfig.zoom;
+            var minZoom = Math.max(1, initialZoom - 4); // 4 steps down from initial zoom
+            var maxZoom = 18; // Maximum zoom level
+
             // Add custom zoom control
             var customZoomControl = L.control({
                 position: 'bottomright'
             });
 
-            customZoomControl.onAdd = function(map) {
+            customZoomControl.onAdd = function (map) {
                 var div = L.DomUtil.create('div', 'custom-zoom-control');
                 div.innerHTML = `
                     <div class="zoom-button" title="Zoom In">
@@ -2461,19 +2507,67 @@
                     </div>
                 `;
 
-                // Add click handlers
-                setTimeout(function() {
-                    document.getElementById('zoom-in-btn').addEventListener('click', function(e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        map.setZoom(map.getZoom() + 1);
-                    });
+                // Function to update button states
+                function updateZoomButtons() {
+                    var currentZoom = map.getZoom();
+                    var zoomInBtn = document.getElementById('zoom-in-btn');
+                    var zoomOutBtn = document.getElementById('zoom-out-btn');
 
-                    document.getElementById('zoom-out-btn').addEventListener('click', function(e) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        map.setZoom(map.getZoom() - 1);
-                    });
+                    if (zoomInBtn && zoomOutBtn) {
+                        // Disable zoom in if at max zoom
+                        if (currentZoom >= maxZoom) {
+                            zoomInBtn.disabled = true;
+                            zoomInBtn.style.opacity = '0.5';
+                            zoomInBtn.style.cursor = 'not-allowed';
+                        } else {
+                            zoomInBtn.disabled = false;
+                            zoomInBtn.style.opacity = '1';
+                            zoomInBtn.style.cursor = 'pointer';
+                        }
+
+                        // Disable zoom out if at minimum zoom (4 steps from initial)
+                        if (currentZoom <= minZoom) {
+                            zoomOutBtn.disabled = true;
+                            zoomOutBtn.style.opacity = '0.5';
+                            zoomOutBtn.style.cursor = 'not-allowed';
+                        } else {
+                            zoomOutBtn.disabled = false;
+                            zoomOutBtn.style.opacity = '1';
+                            zoomOutBtn.style.cursor = 'pointer';
+                        }
+                    }
+                }
+
+                // Add click handlers
+                setTimeout(function () {
+                    var zoomInBtn = document.getElementById('zoom-in-btn');
+                    var zoomOutBtn = document.getElementById('zoom-out-btn');
+
+                    if (zoomInBtn) {
+                        zoomInBtn.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            if (!this.disabled && map.getZoom() < maxZoom) {
+                                map.setZoom(map.getZoom() + 1);
+                            }
+                        });
+                    }
+
+                    if (zoomOutBtn) {
+                        zoomOutBtn.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            if (!this.disabled && map.getZoom() > minZoom) {
+                                map.setZoom(map.getZoom() - 1);
+                            }
+                        });
+                    }
+
+                    // Initial button state update
+                    updateZoomButtons();
+
+                    // Update button states on zoom changes
+                    map.on('zoomend', updateZoomButtons);
                 }, 100);
 
                 return div;
@@ -2532,7 +2626,7 @@
                     // Strategy 1: Tail-based positioning with rotation
                     {
                         name: 'tail',
-                        generatePositions: function() {
+                        generatePositions: function () {
                             const positions = [];
                             const tailAngle = ((aircraftRotation + 180) % 360) * (Math.PI / 180);
 
@@ -2562,28 +2656,28 @@
                     // Strategy 2: Cardinal directions
                     {
                         name: 'cardinal',
-                        generatePositions: function() {
+                        generatePositions: function () {
                             const positions = [];
                             const directions = [{
-                                    x: 0,
-                                    y: -1,
-                                    name: 'top'
-                                }, // Top
-                                {
-                                    x: 1,
-                                    y: 0,
-                                    name: 'right'
-                                }, // Right
-                                {
-                                    x: 0,
-                                    y: 1,
-                                    name: 'bottom'
-                                }, // Bottom
-                                {
-                                    x: -1,
-                                    y: 0,
-                                    name: 'left'
-                                } // Left
+                                x: 0,
+                                y: -1,
+                                name: 'top'
+                            }, // Top
+                            {
+                                x: 1,
+                                y: 0,
+                                name: 'right'
+                            }, // Right
+                            {
+                                x: 0,
+                                y: 1,
+                                name: 'bottom'
+                            }, // Bottom
+                            {
+                                x: -1,
+                                y: 0,
+                                name: 'left'
+                            } // Left
                             ];
 
                             for (let distance = BASE_DISTANCE; distance <= BASE_DISTANCE * 2; distance +=
@@ -2609,7 +2703,7 @@
                     // Strategy 3: Spiral positioning
                     {
                         name: 'spiral',
-                        generatePositions: function() {
+                        generatePositions: function () {
                             const positions = [];
                             let angle = 0;
                             let distance = BASE_DISTANCE;
@@ -2704,7 +2798,7 @@
                     iconUrl: '/aircraft.png',
                     iconSize: [28, 28],
                     iconAnchor: [14, 14],
-                    className: `aircraft-icon aircraft-rotation-${Math.round(rotation)}`
+                    className: 'aircraft-icon'
                 });
             }
 
@@ -2713,11 +2807,11 @@
                 const iconSize = isHandlingAirport ? [20, 20] : [16, 16];
                 const iconAnchor = isHandlingAirport ? [10, 10] : [8, 8];
                 const className = isHandlingAirport ? 'airport-icon handling-airport' : 'airport-icon regular-airport';
-                
+
                 return L.divIcon({
-                    html: isHandlingAirport ? 
-                        '<div class="airport-marker handling"><span>✈</span></div>' : 
-                        '<div class="airport-marker regular"><span> <img src="/airport-icon-1.png" style="width: 20px;" alt="airport"></span></div>',
+                    html: isHandlingAirport ?
+                        '<div class="airport-marker handling"><span>✈</span></div>' :
+                        '<div class="airport-marker regular"><span> <img src="/airport-icon-1.png" style="width: 25px;" alt="airport"></span></div>',
                     iconSize: iconSize,
                     iconAnchor: iconAnchor,
                     className: className
@@ -2731,10 +2825,10 @@
 
             // Flight data - use existing data if available
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
-            
+
             // Airport data for displaying all airports
             var allAirportsData = JSON.parse('{!! addslashes(json_encode($allAirports)) !!}');
-            
+
             var markers = {};
             var airportMarkers = {};
             var existingBadges = []; // Track badge positions for collision detection
@@ -2744,9 +2838,16 @@
 
                 // Calculate aircraft rotation towards destination using schd_to
                 let rotation = 0;
-                if (point.flight_position?.schd_to && point.airport_coordinates) {
+                let rotationSource = 'none';
+
+                if (point.flight_position?.schd_to && point.airport_coordinates) { 
                     const destAirportCode = point.flight_position.schd_to;
                     const destAirport = point.airport_coordinates[destAirportCode];
+                   
+                    console.log('point.flight_position.lat', point.flight_position.lat);
+                    console.log('point.flight_position.lon', point.flight_position.lon);
+                    console.log('destAirport.lat', destAirport.lat);
+                    console.log('destAirport.lng', destAirport.lng);
                     if (destAirport) {
                         rotation = calculateBearing(
                             point.flight_position.lat,
@@ -2754,18 +2855,40 @@
                             destAirport.lat,
                             destAirport.lng
                         );
-                        console.log(`Aircraft rotating towards ${destAirportCode}: ${rotation}°`);
+                        rotationSource = `destination ${destAirportCode}`;
+                        console.log(`Aircraft ${point.flight_position.flight_id || index} rotating towards ${destAirportCode}: ${rotation}°`);
                     } else {
-                        console.log(`Destination airport ${destAirportCode} not found in coordinates`);
+                        console.log(`Destination airport ${destAirportCode} not found in coordinates for flight ${point.flight_position.flight_id || index}`);
                     }
                 } else {
-                    console.log('Missing schd_to or airport_coordinates data');
+                    console.log(`Missing schd_to or airport_coordinates data for flight ${point.flight_position.flight_id || index}`);
                 }
 
-                // Create marker with calculated rotation and higher z-index
-                const aircraftIcon = createAircraftIcon(rotation);
+                // Fallback: use flight heading if available
+                if (rotation === 0 && point.flight_position?.heading) {
+                    rotation = parseFloat(point.flight_position.heading);
+                    rotationSource = 'flight heading';
+                    console.log(`Using flight heading for aircraft ${point.flight_position.flight_id || index}: ${rotation}°`);
+                }
+
+                // Another fallback: use track if available
+                if (rotation === 0 && point.flight_position?.track) {
+                    rotation = parseFloat(point.flight_position.track);
+                    rotationSource = 'flight track';
+                    console.log(`Using flight track for aircraft ${point.flight_position.flight_id || index}: ${rotation}°`);
+                }
+
+                // Store rotation source for debugging
+                if (point.flight_position) {
+                    point.flight_position.rotationSource = rotationSource;
+                }
+
+                // Create marker with calculated rotation using leaflet-rotatedmarker
+                const aircraftIcon = createAircraftIcon();
                 const marker = L.marker([point.flight_position.lat, point.flight_position.lon], {
                     icon: aircraftIcon,
+                    rotationAngle: rotation, // Use leaflet-rotatedmarker rotation
+                    rotationOrigin: 'center center',
                     zIndexOffset: 2000 // Much higher z-index to ensure aircraft is always on top
                 });
 
@@ -2783,13 +2906,15 @@
                     zIndexOffset: 100 // Much lower z-index than aircraft
                 });
 
-                // Apply rotation and z-index via CSS after marker is added to map
+                // Set rotation using leaflet-rotatedmarker and apply z-index
+                marker.setRotationAngle(rotation);
+
                 setTimeout(() => {
                     const iconElement = marker.getElement();
                     if (iconElement) {
-                        iconElement.style.transform += ` rotate(${rotation}deg)`;
                         iconElement.style.zIndex = '2001'; // Ensure aircraft stays on top
                         iconElement.style.position = 'relative';
+                        console.log(`Applied rotation ${rotation}° to aircraft using leaflet-rotatedmarker`);
                     }
 
                     // Ensure label has lower z-index
@@ -2819,7 +2944,7 @@
                     className: 'custom-popup'
                 });
 
-                marker.on('mouseover', function(e) {
+                marker.on('mouseover', function (e) {
                     this.openPopup();
                     // Ensure aircraft stays on top during hover
                     if (this.getElement()) {
@@ -2827,7 +2952,7 @@
                     }
                 });
 
-                marker.on('mouseout', function(e) {
+                marker.on('mouseout', function (e) {
                     this.closePopup();
                     // Restore normal z-index
                     if (this.getElement()) {
@@ -2866,7 +2991,7 @@
             function createAirportMarker(airport) {
                 const isHandlingAirport = airport.handling_airport == 1;
                 const airportIcon = createAirportIcon(isHandlingAirport);
-                
+
                 const marker = L.marker([airport.latitude, airport.longitude], {
                     icon: airportIcon,
                     zIndexOffset: isHandlingAirport ? 500 : 200
@@ -2892,15 +3017,241 @@
                 });
 
                 // Show popup on hover for better UX
-                marker.on('mouseover', function() {
+                marker.on('mouseover', function () {
                     this.openPopup();
                 });
 
-                marker.on('mouseout', function() {
+                marker.on('mouseout', function () {
                     setTimeout(() => {
                         this.closePopup();
                     }, 2000); // Keep popup open for 2 seconds
                 });
+
+                // Open modal with OpenAirportMap iframe on click
+                marker.on('click', function () {
+                    const icaoCode = airport.icao_code;
+                    if (icaoCode) {
+                        // Update modal title
+                        document.getElementById('airportMapModalLabel').textContent = `${airport.name} (${icaoCode}) - Airport Map`;
+
+                        // Show loading indicator and hide iframe
+                        const loadingDiv = document.getElementById('airportMapLoading');
+                        const iframe = document.getElementById('airportMapFrame');
+                        const openInNewTabBtn = document.getElementById('openInNewTab');
+
+                        // Reset modal state
+                        loadingDiv.classList.remove('d-none');
+                        iframe.classList.add('d-none');
+                        iframe.src = ''; // Clear previous src
+
+                        // URLs for API and map
+                      
+                        const apiUrl = `https://openairportmap.org/api/airport/${icaoCode}`;
+                        const mapUrl = `https://openairportmap.org/${icaoCode}`;
+                        const mapUrlWithCoords = `https://openairportmap.org/${icaoCode}#map=16.75/-3.583198/143.669081`;
+                        openInNewTabBtn.href = mapUrlWithCoords;
+
+                        // Show the modal using Bootstrap's modal API
+                        const modal = new bootstrap.Modal(document.getElementById('airportMapModal'));
+                        modal.show();
+
+                        // First, call the API to validate airport data exists
+                        fetch(apiUrl)
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                                }
+                                return response.json();
+                            })
+                            .then(data => {
+                                // Check if airport data exists (has elements)
+                                if (!data.elements || data.elements.length === 0) {
+                                    throw new Error('No airport data found');
+                                }
+
+                                console.log(`Airport ${icaoCode} validated - found ${data.elements.length} elements`);
+
+                                // Update loading message to show API validation success
+                                loadingDiv.innerHTML = `
+                                    <div class="text-center">
+                                        <div class="spinner-border text-success mb-3" role="status" style="width: 3rem; height: 3rem;">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <div class="h5 text-success">Airport Data Found!</div>
+                                        <div class="text-muted">Loading airport map with ${data.elements.length} elements...</div>
+                                    </div>
+                                `;
+
+                                                            // Load iframe after API validation
+                            setTimeout(() => {
+                                // Update loading message
+                                loadingDiv.innerHTML = `
+                                    <div class="text-center">
+                                        <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <div class="h5 text-primary">Loading Interactive Map...</div>
+                                        <div class="text-muted">Embedding OpenAirportMap for ${icaoCode}</div>
+                                    </div>
+                                `;
+                                
+                                // Try to load iframe
+                                iframe.src = mapUrl;
+                                
+                                // Track if iframe loaded successfully
+                                let iframeLoaded = false;
+                                let iframeErrorOccurred = false;
+                                
+                                // Handle iframe load event
+                                iframe.onload = function () {
+                                    console.log('Iframe loaded successfully');
+                                    iframeLoaded = true;
+                                    
+                                    // Additional check to see if content actually loaded
+                                    setTimeout(() => {
+                                        try {
+                                            // Try to access iframe content (will fail due to CORS but that's expected)
+                                            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                                            console.log('Iframe content accessible');
+                                        } catch (e) {
+                                            // This is expected due to CORS, but iframe should still show content
+                                            console.log('Iframe CORS restriction (normal):', e.message);
+                                        }
+                                        
+                                        if (!iframeErrorOccurred) {
+                                            loadingDiv.classList.add('d-none');
+                                            iframe.classList.remove('d-none');
+                                        }
+                                    }, 2000);
+                                };
+                                
+                                // Handle iframe error event
+                                iframe.onerror = function () {
+                                    console.error('Iframe failed to load');
+                                    iframeErrorOccurred = true;
+                                    showIframeError(loadingDiv, mapUrlWithCoords, icaoCode);
+                                };
+                                
+                                // Comprehensive fallback timeout
+                                setTimeout(() => {
+                                    if (!iframeLoaded && !iframeErrorOccurred) {
+                                        console.warn('Iframe load timeout - likely blocked by X-Frame-Options');
+                                        showIframeError(loadingDiv, mapUrlWithCoords, icaoCode, 'timeout');
+                                    } else if (iframeLoaded && iframe.classList.contains('d-none')) {
+                                        // Force show iframe if it loaded but didn't become visible
+                                        loadingDiv.classList.add('d-none');
+                                        iframe.classList.remove('d-none');
+                                    }
+                                }, 8000); // 8 second timeout
+                                
+                            }, 1000); // 1 second delay to show success message
+                            })
+                            .catch(error => {
+                                console.error(`API call failed for ${icaoCode}:`, error);
+
+                                // Determine error type and show appropriate message
+                                let errorMessage = 'Unknown error occurred';
+                                let errorDetails = '';
+
+                                if (error.message.includes('HTTP 404')) {
+                                    errorMessage = 'Airport Not Found';
+                                    errorDetails = `Airport ${icaoCode} is not available in OpenAirportMap database`;
+                                } else if (error.message.includes('No airport data found')) {
+                                    errorMessage = 'No Airport Data';
+                                    errorDetails = `Airport ${icaoCode} exists but has no map data available`;
+                                } else if (error.message.includes('NetworkError') || error.message.includes('fetch')) {
+                                    errorMessage = 'Connection Error';
+                                    errorDetails = 'Unable to connect to OpenAirportMap. Please check your internet connection.';
+                                } else {
+                                    errorMessage = 'API Error';
+                                    errorDetails = error.message;
+                                }
+
+                                showMapError(loadingDiv, mapUrl, 'api_error', errorMessage, errorDetails);
+                            });
+
+                    } else {
+                        console.warn('No ICAO code available for airport:', airport.name);
+                    }
+                });
+
+                // Helper function to show API error messages
+                function showMapError(loadingDiv, mapUrl, errorType, title = 'Failed to Load Airport Map', details = 'Unable to load the airport layout') {
+                    loadingDiv.innerHTML = `
+                        <div class="text-center">
+                            <div class="text-danger mb-3">
+                                <i class="fas fa-exclamation-triangle fa-3x"></i>
+                            </div>
+                            <div class="h5 text-danger">${title}</div>
+                            <div class="text-muted mb-3">${details}</div>
+                            <div class="d-flex gap-2 justify-content-center">
+                                <a href="${mapUrl}" target="_blank" class="btn btn-primary">
+                                    <i class="fas fa-external-link-alt me-1"></i>Open in New Tab
+                                </a>
+                                <button type="button" class="btn btn-secondary" onclick="location.reload()">
+                                    <i class="fas fa-refresh me-1"></i>Retry
+                                </button>
+                            </div>
+                            <div class="mt-2">
+                                <small class="text-muted">Error Type: ${errorType}</small>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Helper function specifically for iframe embedding issues
+                function showIframeError(loadingDiv, mapUrl, icaoCode, errorType = 'embedding') {
+                    const errorMessages = {
+                        'timeout': {
+                            title: 'Map Embedding Blocked',
+                            details: 'OpenAirportMap prevents embedding in iframes for security reasons.',
+                            icon: 'fas fa-shield-alt fa-3x text-warning'
+                        },
+                        'embedding': {
+                            title: 'Cannot Embed Map',
+                            details: 'This airport map cannot be displayed within this page due to security restrictions.',
+                            icon: 'fas fa-external-link-alt fa-3x text-info'
+                        },
+                        'iframe_error': {
+                            title: 'Map Loading Failed',
+                            details: 'Failed to load the embedded airport map.',
+                            icon: 'fas fa-exclamation-triangle fa-3x text-danger'
+                        }
+                    };
+                    
+                    const error = errorMessages[errorType] || errorMessages['embedding'];
+                    
+                    loadingDiv.innerHTML = `
+                        <div class="text-center">
+                            <div class="mb-4">
+                                <i class="${error.icon}"></i>
+                            </div>
+                            <div class="h4 mb-3">${error.title}</div>
+                            <div class="text-muted mb-4">${error.details}</div>
+                            
+                            <div class="alert alert-info mb-4" role="alert">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Why this happens:</strong> Many mapping services block iframe embedding 
+                                to prevent clickjacking attacks and ensure optimal performance.
+                            </div>
+                            
+                            <div class="d-flex gap-2 justify-content-center flex-wrap">
+                                <a href="${mapUrl}" target="_blank" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-external-link-alt me-2"></i>View ${icaoCode} Airport Map
+                                </a>
+                                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                    <i class="fas fa-times me-1"></i>Close
+                                </button>
+                            </div>
+                            
+                            <div class="mt-3">
+                                <small class="text-muted">
+                                    The map will open in a new tab with full functionality
+                                </small>
+                            </div>
+                        </div>
+                    `;
+                }
 
                 return marker;
             }
@@ -2913,10 +3264,10 @@
             };
 
             // Add airports to respective layers
-            allAirportsData.forEach(function(airport) {
+            allAirportsData.forEach(function (airport) {
                 const marker = createAirportMarker(airport);
                 const isHandlingAirport = airport.handling_airport == 1;
-                
+
                 // Add to appropriate layers
                 airportLayers.all.addLayer(marker);
                 if (isHandlingAirport) {
@@ -2924,7 +3275,7 @@
                 } else {
                     airportLayers.regular.addLayer(marker);
                 }
-                
+
                 // Store reference
                 airportMarkers[airport.id] = marker;
             });
@@ -2958,7 +3309,7 @@
             map.on('zoomend moveend', debouncedReposition);
 
             // Also reposition on zoom start to provide immediate feedback
-            map.on('zoomstart', function() {
+            map.on('zoomstart', function () {
                 clearTimeout(repositionTimeout);
                 setTimeout(() => {
                     repositionAllBadges();
@@ -2971,7 +3322,7 @@
                 const badgeData = []; // Store data for sorting by priority
 
                 // First pass: collect all badge data
-                flightData.forEach(function(point, index) {
+                flightData.forEach(function (point, index) {
                     const markerId = point.flight_position?.flight_id || `marker_${index}`;
                     if (point.flight_position?.lat && point.flight_position?.lon && markers[markerId]) {
                         const markerGroup = markers[markerId];
@@ -2981,20 +3332,18 @@
                             const label = layers[0]; // Badge label (first in group)
                             const marker = layers[1]; // Aircraft marker (second in group)
 
-                            // Get the current rotation from the marker's element
-                            const iconElement = marker.getElement();
+                            // Get the current rotation from the marker (leaflet-rotatedmarker)
                             let currentRotation = 0;
-                            if (iconElement) {
-                                const transform = iconElement.style.transform;
-                                const rotateMatch = transform.match(/rotate\(([-\d.]+)deg\)/);
-                                if (rotateMatch) {
-                                    currentRotation = parseFloat(rotateMatch[1]);
-                                }
+
+                            // Try to get rotation from leaflet-rotatedmarker
+                            if (marker.options && marker.options.rotationAngle) {
+                                currentRotation = marker.options.rotationAngle;
+                            } else if (marker._rotationAngle !== undefined) {
+                                currentRotation = marker._rotationAngle;
                             }
 
                             // Recalculate rotation only if destination data exists and rotation is not already set
-                            if (!currentRotation && point.flight_position?.schd_to && point
-                                .airport_coordinates) {
+                            if (!currentRotation && point.flight_position?.schd_to && point.airport_coordinates) {
                                 const destAirportCode = point.flight_position.schd_to;
                                 const destAirport = point.airport_coordinates[destAirportCode];
                                 if (destAirport) {
@@ -3004,6 +3353,9 @@
                                         destAirport.lat,
                                         destAirport.lng
                                     );
+
+                                    // Update the marker rotation
+                                    marker.setRotationAngle(currentRotation);
                                 }
                             }
 
@@ -3028,7 +3380,7 @@
                 badgeData.sort((a, b) => a.priority - b.priority);
 
                 // Second pass: position badges in priority order
-                badgeData.forEach(function(data) {
+                badgeData.forEach(function (data) {
                     // Find new position for this badge
                     const badgePosition = findBestBadgePosition(data.marker, existingBadges, map, data
                         .currentRotation);
@@ -3052,14 +3404,13 @@
 
                     // Preserve rotation and ensure proper z-index after repositioning
                     setTimeout(() => {
+                        // Ensure rotation is maintained using leaflet-rotatedmarker
+                        if (data.currentRotation) {
+                            data.marker.setRotationAngle(data.currentRotation);
+                        }
+
                         const iconElement = data.marker.getElement();
                         if (iconElement) {
-                            // Remove any existing rotation first
-                            let baseTransform = iconElement.style.transform.replace(
-                                /rotate\([^)]*\)/, '').trim();
-                            // Add the rotation back
-                            iconElement.style.transform =
-                                `${baseTransform} rotate(${data.currentRotation}deg)`;
                             iconElement.style.zIndex = '2001';
                             iconElement.style.position = 'relative';
                         }
@@ -3323,6 +3674,31 @@
                 }
             `;
             document.head.appendChild(style);
+
+            // Handle modal cleanup when closed
+            document.getElementById('airportMapModal').addEventListener('hidden.bs.modal', function () {
+                const iframe = document.getElementById('airportMapFrame');
+                const loadingDiv = document.getElementById('airportMapLoading');
+
+                // Clear iframe src to stop loading
+                iframe.src = '';
+
+                // Reset modal state for next use
+                iframe.classList.add('d-none');
+                loadingDiv.classList.remove('d-none');
+
+                // Reset loading content in case it was changed due to error
+                loadingDiv.innerHTML = `
+                    <div class="text-center">
+                        <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <div class="h5 text-muted">Loading Airport Map...</div>
+                        <div class="text-muted">Please wait while we load the airport layout</div>
+                    </div>
+                `;
+            });
+
         });
     </script>
 
