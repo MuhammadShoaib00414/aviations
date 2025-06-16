@@ -13,6 +13,9 @@
         border: 1px solid #ccc;
         margin-top: 20px;
     }
+    .country-select.inside{
+        width: 100%;
+    }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/country-select-js/2.0.1/css/countrySelect.min.css">
 
