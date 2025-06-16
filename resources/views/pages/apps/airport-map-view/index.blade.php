@@ -22,7 +22,7 @@
                     --bs-modal-width: 1700px !important;
                 }
             }
-            .last_updated_date_class {
+            .-last_updated_date_class {
                 display: inline-block;
                 padding: 4px 2px 2px 2px;
                 border-radius: 0px;

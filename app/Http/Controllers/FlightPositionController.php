@@ -161,11 +161,11 @@ class FlightPositionController extends Controller
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
-            // ->whereIn('flight_id', $flights_id)
+            //->whereIn('flight_id', $flights_id) 
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
-            ->limit(7)
+             ->limit(5)
             ->get();
 
         // Get airport coordinates for rotation calculation
@@ -472,7 +472,7 @@ class FlightPositionController extends Controller
         $bags_info = !empty($data['total_bags']) ? 'BAGS: ' . $data['total_bags'] . ' PCs' : '';
 
         return '<div class="fs-8 pt-0 '.$data['tooltip_cross_class'].'">
-                    <img src="' . asset('storage/airline_img/' . $data['airline_picture']) . '" class="w-60px mt-n1 mb-2" alt="" /><br>
+                    <img src="' . asset('storage/airline_img/' . $data['airline_picture']) . '" class="w-50px mt-n1 mb-2" alt="" /><br>
                     <div class="w-150px ms-2">' . $data['flight_info'] . ' | ' . $data['call_sign'] . '</div>
                     <div class="w-150px ms-2"> ' . $data['departureAirport'] . '<img src="' . asset('assets/media/1.png') . '" class="w-20px mx-3" alt="" /> ' . $data['arrivalAirport'] . '</div>
                     ' . $aircraft_info . '
@@ -489,10 +489,7 @@ class FlightPositionController extends Controller
             $aircraft_info .= $data['aircraft_regisration'] . " | ";
         }
         $aircraft_info .= str_replace(['(', ')'], ['', ''], $data['aircraft_type_icao']);
-    
         $bags_info = !empty($data['total_bags']) ? 'BAGS: ' . $data['total_bags'] . ' PCs' : '';
-    
-       
         $timings_html = '';
 
         if (strpos($data['tooltip_timings'], 'ETA') !== false) {
