@@ -45,7 +45,7 @@
         </div>
     </div>
     <div class="data-table table-responsive  ">
-        <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="example">
+        <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="genderTable">
             <thead class="h-25px">
                 <tr>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
@@ -62,26 +62,12 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>Male</td>
-                    <td>Jannat Khan</td>
-                    <td>2024-06-06 13:51</td>
-                    <td>Jannat Khan</td>
-                    <td>2024-06-16 18:23</td>
-                    <td class="text-center">
-                        <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
 
-                            <button type="button" class="editBtn h-25px rounded-start w-65px"
-                                data-id="10">Edit</button>
-                            <button type="submit" class="deleteBtn h-25px rounded-end w-65px">Delete</button>
-                        </div>
-                    </td>
-                </tr>
             </tbody>
 
         </table>
     </div>
+
     <div class="modal fade" id="addNewGender" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -96,25 +82,237 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-
-                <div class="modal-body py-2">
-                    <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Name</label>
-                            <div class="input-group w-75">
-                                <input type="text" name="" class="input rounded h-25px">
+                <form method="post" id="addGenderForm">
+                    @csrf
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Name</label>
+                                <div class="input-group w-75">
+                                    <input type="text" name="name" id="name" class="input rounded h-25px">
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="modal-footer py-4">
-                    <button type="submit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0 px-1">Save<i
-                            class="fa-save fa-solid"></i></button>
-                </div>
+                    <div class="modal-footer py-4">
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0 px-1">Save<i
+                                class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
 
+    <div class="modal fade" id="editNewGender" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-light">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Edit Gender
+                    </h5>
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <form method="post" id="editGenderForm">
+                    @csrf
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Name</label>
+                                <div class="input-group w-75">
+                                    <input type="text" name="name" id="name"
+                                        class="input rounded h-25px">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="genderId" id="genderId">
+
+                    <div class="modal-footer py-4">
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0 px-1">Save<i
+                                class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    @push('scripts')
+        <script>
+            $(document).ready(function() {
+                function DataTableInitialize() {
+
+                    if ($.fn.DataTable.isDataTable('#genderTable')) {
+                        $('#genderTable').DataTable().destroy();
+                    }
+
+                    const genderTable = $('#genderTable').DataTable({
+                        processing: true,
+                        searching: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        ajax: {
+                            url: '/genders-data',
+                            type: 'GET',
+                        },
+                        initComplete: function() {
+                            const $tableWrapper = $('#genderTable').closest(
+                                '.dataTables_wrapper');
+                            const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                                .first(); // Use first to avoid multiple matches
+                            enableHorizontalScrollOnDrag($scrollBody);
+                        },
+                        columns: [{
+                                data: null,
+                                name: 'serial',
+                                render: function(data, type, row, meta) {
+                                    return meta.row + 1;
+                                }
+                            },
+                            {
+                                data: 'name',
+                                name: 'name'
+                            },
+                            {
+                                data: 'created_by',
+                                name: 'created_by'
+                            },
+                            {
+                                data: 'created_date',
+                                name: 'created_date'
+                            },
+                            {
+                                data: 'updated_by',
+                                name: 'updated_by'
+                            },
+                            {
+                                data: 'updated_date',
+                                name: 'updated_date'
+                            },
+                            {
+                                data: 'actions',
+                                name: 'actions',
+                                class: 'text-center',
+                                orderable: false,
+                                searchable: false
+                            },
+                        ],
+                    });
+                }
+
+                DataTableInitialize();
+
+                $('#addNewGender').on('hidden.bs.modal', function() {
+                    $('#addGenderForm')[0].reset();
+                });
+
+
+                $('#addGenderForm').on('submit', function(e) {
+                    e.preventDefault();
+                    let formData = new FormData(this);
+
+                    $.ajax({
+                        url: "{{ route('hr.gender.settings.store') }}",
+                        method: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(response) {
+                            $('#flash-message-container').html(response.flasher);
+                            DataTableInitialize();
+                            $('#addNewGender').modal('hide');
+                            $('#addGenderForm')[0].reset();
+                        },
+                        error: function(xhr) {
+                            $('#response-message').text('Something went wrong.').css('color',
+                                'red');
+                        }
+                    });
+                });
+
+                $('#genderTable').on('click', '.edit-btn', function() {
+                    const id = $(this).data('id');
+
+
+                    $.ajax({
+                        url: `/genders/${id}/edit`,
+                        type: 'GET',
+                        success: function(response) {
+                            const gender = response.gender;
+                            $("#editGenderForm input[name='name']").val(gender.name);
+                            $("#genderId").val(gender.id);
+                            $('#editNewGender').modal('show');
+
+                        },
+                        error: function(xhr) {
+                            console.log(xhr);
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Oops...',
+                                text: 'Failed to fetch gender data.',
+                            });
+                        },
+                    });
+                });
+
+                $('#editGenderForm').on('submit', function(e) {
+                    e.preventDefault();
+                    let formData = new FormData(this);
+
+                    $.ajax({
+                        url: "{{ route('hr.gender.settings.update') }}",
+                        method: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(response) {
+                            $('#flash-message-container').html(response.flasher);
+                            DataTableInitialize();
+                            $('#editNewGender').modal('hide');
+                            $('#editGenderForm')[0].reset();
+                        },
+                        error: function(xhr) {
+                            $('#response-message').text('Something went wrong.').css('color',
+                                'red');
+                        }
+                    });
+                });
+
+                $('#genderTable').on('click', '.delete-btn', function() {
+                    const id = $(this).data('id');
+                    if (confirm("Are you sure you want to delete this?")) {
+
+                        $.ajax({
+                            url: `/genders/${id}/delete`,
+                            type: 'DELETE',
+                            data: {
+                                _token: '{{ csrf_token() }}',
+                            },
+                            success: function(response) {
+                                $('#flash-message-container').html(response.flasher);
+                                DataTableInitialize();
+
+                            },
+                            error: function(xhr) {
+                                alert('Error deleting gender');
+                            },
+                        });
+                    }
+                });
+            });
+        </script>
+    @endpush
 </x-default-layout>
