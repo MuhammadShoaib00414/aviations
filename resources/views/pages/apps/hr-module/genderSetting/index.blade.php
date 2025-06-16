@@ -46,13 +46,13 @@
     </div>
     <div class="data-table table-responsive  ">
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="example">
-            <thead>
+            <thead class="h-25px">
                 <tr>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
                     <th class="text-center align-middle text-nowrap px-5" colspan="2">Created By</th>
                     <th class="text-center align-middle text-nowrap px-5" colspan="2">Updated By</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">{{ __('Action') }}</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Action</th>
                 </tr>
                 <tr>
                     <th class="text-center align-middle text-nowrap px-5">User</th>
@@ -62,6 +62,22 @@
                 </tr>
             </thead>
             <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Male</td>
+                    <td>Jannat Khan</td>
+                    <td>2024-06-06 13:51</td>
+                    <td>Jannat Khan</td>
+                    <td>2024-06-16 18:23</td>
+                    <td class="text-center">
+                        <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+
+                            <button type="button" class="editBtn h-25px rounded-start w-65px"
+                                data-id="10">Edit</button>
+                            <button type="submit" class="deleteBtn h-25px rounded-end w-65px">Delete</button>
+                        </div>
+                    </td>
+                </tr>
             </tbody>
 
         </table>
@@ -85,7 +101,8 @@
                     <div class="row">
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Name</label>
-                            <div class=" h-25pxinput-group w-75">
+                            <div class="input-group w-75">
+                                <input type="text" name="" class="input rounded h-25px">
                             </div>
                         </div>
                     </div>
@@ -93,8 +110,8 @@
 
                 <div class="modal-footer py-4">
                     <button type="submit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
-                        Changes<i class="fa-save fa-solid"></i></button>
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0 px-1">Save<i
+                            class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
