@@ -262,7 +262,7 @@
                                     tabindex="-1">General</a>
                             </li>
                         @endCan
-                        @can('Airline Detail Sla View')
+                        @can('Airline Detail SLA View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true"
@@ -270,7 +270,7 @@
                             </li>
                         @endCan
 
-                        @can('Airline Detail Fhr View')
+                        @can('Airline Detail FHR View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="clickFhr" href="#tabfhr" aria-selected="false"
@@ -353,14 +353,14 @@
                             </div>
                         @endcan
 
-                        @can('Airline Detail Sla View')
+                        @can('Airline Detail SLA View')
                             <div class="tab-pane fade airlineDetailsTable" id="tabsla" role="tabpanel"
                                 aria-labelledby="flightsTab-tab">
                                 @include('pages.apps.airlines.partials.airline.airline_sla')
                             </div>
                         @endcan
 
-                        @can('Airline Detail Fhr View')
+                        @can('Airline Detail FHR View')
                             <div class="tab-pane fade airlineDetailsTable" id="tabfhr" role="tabpanel"
                                 aria-labelledby="flightsTab-tab">
                                 @include('pages.apps.airlines.partials.airline.airline_fhr')

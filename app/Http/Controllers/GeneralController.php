@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Admin\Airline;
 use App\Models\Admin\ContactGeneral;
+use App\Models\Admin\Country;
 use App\Models\Admin\General;
+use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -36,7 +38,102 @@ class GeneralController extends Controller
                     'sita' => 'nullable',
                     'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif',
                 ]);
+
                 $airline = Airline::find($id);
+
+                // Save User Activity Here
+                
+                $oldCountry = $airline->country_id ? Country::find($airline->country_id) : null;
+
+                $oldValues = [
+                    'Airline' => $airline->name ? ucwords($airline->name) : 'N/A',
+                    'ICAO' => $airline->icao ? strtoupper($airline->icao) : 'N/A',
+                    'IATA' => $airline->iata ? strtoupper($airline->iata) : 'N/A',
+                    'Callsign' => $airline->callsign ? ucwords($airline->callsign) : 'N/A',
+                    'IATA Form' => $airline->iata_form ? strtoupper($airline->iata_form) : 'N/A',
+                    'Country' => $oldCountry ? ucwords($oldCountry->name) : 'N/A',
+                    'Founded' => $airline->founded ? $airline->founded : 'N/A',
+                    'Frequent Flyer' => $airline->frequent_flyer ? $airline->frequent_flyer : 'N/A',
+                    'Fleet Size' => $airline->fleet_size ? $airline->fleet_size : 'N/A',
+                    'Destinations' => $airline->destinations ? $airline->destinations : 'N/A',
+                    'Key People' => $airline->key_people ? $airline->key_people : 'N/A',
+                    'Headquarters' => $airline->headquarters ? $airline->headquarters : 'N/A',
+                    'Employees' => $airline->employees ? $airline->employees : 'N/A',
+                    'Hubs' => $airline->hubs ? $airline->hubs : 'N/A',
+                    'Parent Company' => $airline->parent_company ? $airline->parent_company : 'N/A',
+                    'Websites' => $airline->website ? $airline->website : 'N/A',
+                    'Slogans' => $airline->slogan ? $airline->slogan : 'N/A',
+                    'Operation Bases' => $airline->operating_bases ? $airline->operating_bases : 'N/A',
+                ];
+
+
+                $newCountry = $airline->country_id ? Country::find($request->country_id) : null;
+
+                $newValues = [
+                    'Airline' => $request->group_name ? ucwords($request->group_name) : 'N/A',
+                    'ICAO' => $request->icao ? strtoupper($request->icao) : 'N/A',
+                    'IATA' => $request->iata ? strtoupper($request->iata) : 'N/A',
+                    'Callsign' => $request->callsign ? ucwords($request->callsign) : 'N/A',
+                    'IATA Form' => $request->iata_form ? strtoupper($request->iata_form) : 'N/A',
+                    'Country' => $newCountry ? ucwords($newCountry->name) : 'N/A',
+                    'Founded' => $request->founded ? $request->founded : 'N/A',
+                    'Frequent Flyer' => $request->frequent_flyer ? $request->frequent_flyer : 'N/A',
+                    'Fleet Size' => $request->fleet_size ? $request->fleet_size : 'N/A',
+                    'Destinations' => $request->destinations ? $request->destinations : 'N/A',
+                    'Key People' => $request->key_people ? $request->key_people : 'N/A',
+                    'Headquarters' => $request->headquarters ? $request->headquarters : 'N/A',
+                    'Employees' => $request->employees ? $request->employees : 'N/A',
+                    'Hubs' => $request->hubs ? $request->hubs : 'N/A',
+                    'Parent Company' => $request->parent_company ? $request->parent_company : 'N/A',
+                    'Websites' => $request->websites ? $request->websites : 'N/A',
+                    'Slogans' => $request->slogans ? $request->slogans : 'N/A',
+                    'Operation Bases' => $request->operation_base ? $request->operation_base : 'N/A',
+                ];
+
+
+                $changedValues = [];
+                foreach ($newValues as $key => $newValue) {
+                    if ($oldValues[$key] != $newValue) {
+                        $changedValues[] = [
+                            'key' => $key,
+                            'old_value' => $oldValues[$key],
+                            'new_value' => $newValue
+                        ];
+                    }
+                }
+
+
+                if (!empty($changedValues)) {
+                    $module = Module::where('name', 'Airline')->first();
+
+
+                    $previousValues = [];
+                    $updatedValues = [];
+
+                    foreach ($changedValues as $change) {
+                        $previousValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['old_value']
+                        ];
+
+                        $updatedValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['new_value']
+                        ];
+                    }
+
+                    SaveUserActivity(
+                        [
+                            'moduleId' =>  $module->id,
+                            'action' =>  'Updated',
+                            'createdValue' =>  $previousValues,
+                            'updatedValue' =>   $updatedValues,
+                            'name' => $request->group_name ? ucwords($request->group_name) : ($request->icao && $request->iata ? strtoupper($request->icao) . ' (' . strtoupper($request->iata) . ')' : 'N/A'),
+                        ]
+                    );
+                }
+
+
                 $airline->icao = $request->input('icao');
                 $airline->iata = $request->input('iata');
                 $airline->callsign = $request->input('callsign');
@@ -67,7 +164,12 @@ class GeneralController extends Controller
                     $request->file('logo')->move(public_path('storage/airline_img'), $logoFilename);
                     $airline->picture = $logoFilename;
                 }
+
+
                 $airline->save();
+
+
+
                 Flasher::addSuccess('Airline Updated.');
                 return response()->json(['success' => true]);
             }

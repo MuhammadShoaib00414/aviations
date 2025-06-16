@@ -34,6 +34,7 @@ use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
 use App\Models\Admin\EmailNotificationGroup;
 use App\Models\Admin\ClientAirportAirlineMapping;
+use App\Models\Module;
 
 class AirlineController extends Controller
 {
@@ -4902,6 +4903,26 @@ class AirlineController extends Controller
                 'icao' => $request->icao,
                 'iata' => $request->iata,
             ]);
+
+            // Save User Activity Here
+
+            $CreatedValue = [
+                ['key' => 'ICAO Code', 'value' => $request->icao],
+                ['key' => 'IATA Code', 'value' =>  $request->iata],
+            ];
+
+            $module = Module::where('name', 'Airline')->first();
+
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  $request->icao . ' - ' . $request->iata,
+                ]
+            );
         }
         return redirect()->route('admin.airlines.index')->with('success', 'Airline created.');
     }
@@ -4914,6 +4935,18 @@ class AirlineController extends Controller
             return redirect()->back()->with('error', 'Airline not found');
         }
         $airline->delete();
+        
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Airline')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+               'name' =>  $airline->icao . ' - ' . $airline->iata,
+            ]
+        );
         return redirect()->back()->with('success', 'Airline deleted.');
     }
 
@@ -5222,7 +5255,8 @@ class AirlineController extends Controller
 
             $master_aircraft_types = MasterAircraftType::select('id', 'name', 'iata', 'icao')->get();
 
-            return view('pages.apps.airlines.partials.list',
+            return view(
+                'pages.apps.airlines.partials.list',
                 [
                     'mode' => $request->mode,
                     'users' => $users,
