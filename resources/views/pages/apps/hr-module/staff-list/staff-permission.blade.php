@@ -352,7 +352,6 @@
             }
         });
 
-
         // Edit Permission Checkbox Here
 
         $(document).on('change', "#PermissionEditEnabledBtn", function() {
