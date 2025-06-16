@@ -271,30 +271,10 @@
                     <div class="col-6 mt-4">
                         <div class="BlueBg px-2 py-1 text-light">Reasons Of Delay</div>
                         <div class="card-body pt-2 pb-4">
-                            {{--                        <div class="d-flex justify-content-center w-100"> --}}
-                            {{--                            <div class="d-flex fs-6 fw-semibold align-items-center"> --}}
-                            {{--                                <div class="bullet w-8px h-6px rounded-2 bg-danger me-3"></div> --}}
-                            {{--                                <div class="text-gray-500 flex-grow-1 me-4">BA RA</div> --}}
-                            {{--                            </div> --}}
-                            {{--                            <div class="d-flex fs-6 fw-semibold align-items-center my-3"> --}}
-                            {{--                                <div class="bullet w-8px h-6px rounded-2 bg-success me-3"></div> --}}
-                            {{--                                <div class="text-gray-500 flex-grow-1 me-4">BA GA</div> --}}
-                            {{--                            </div> --}}
-                            {{--                            <div class="d-flex fs-6 fw-semibold align-items-center"> --}}
-                            {{--                                <div class="bullet w-8px h-6px rounded-2 me-3" style="background-color: #E4E6EF"> --}}
-                            {{--                                </div> --}}
-                            {{--                                <div class="text-gray-500 flex-grow-1 me-4">Others</div> --}}
-                            {{--                            </div> --}}
-                            {{--                        </div> --}}
                             <div class="d-flex flex-center me-5 pt-2">
-                                {{--                            <div id="kt_card_widget_4_chart" style="min-width: 200px; min-height: 200px" --}}
-                                {{--                                 data-kt-size="200" data-kt-line="50"> --}}
-                                {{--                                <span></span> --}}
-                                {{--                                <canvas height="20" width="10"></canvas> --}}
-                                {{--                            </div> --}}
-                                <div id="kt_card_widget_4_chart" style="min-width: 200px; min-height: 200px"
+                                <div id="kt_card_widget_4_chart" style="min-width: 280px; min-height: 200px"
                                     data-kt-size="200" data-kt-line="50">
-                                    <canvas id="myChart" width="200" height="200"></canvas>
+                                    <canvas id="myChart" width="280" height="200"></canvas>
                                 </div>
                             </div>
                         </div>
@@ -370,6 +350,14 @@
                             }
                         }
                     ],
+                    ,
+                    initComplete: function() {
+                        const $tableWrapper = $('#OtpReportTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    }
                     serverSide: false,
                     processing: true,
                     searching: true,
@@ -946,8 +934,8 @@
 
                     // Generate colors dynamically
                     const colors = [
-                        '#f44336', // Red
-                        '#4CAF50', // Green
+                        '#ff4181', // Red
+                        '#24b29a', // Green
                         '#2196F3', // Blue
                         '#FF9800', // Orange
                         '#9C27B0', // Purple
@@ -972,7 +960,7 @@
                             responsive: true,
                             plugins: {
                                 legend: {
-                                    position: 'top'
+                                    position: 'bottom'
                                 },
                                 tooltip: {
                                     callbacks: {
