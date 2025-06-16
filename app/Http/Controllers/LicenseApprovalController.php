@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\Airline;
 use App\Models\HRM\Employee;
 use App\Models\Position;
 use App\Models\Admin\Sla;
@@ -724,6 +725,32 @@ class LicenseApprovalController extends Controller
         $attchLicense->airline_id = $request->airline_id;
         $attchLicense->service_id = $request->service_id;
         $attchLicense->save();
+
+
+        // Save User Activity Here
+
+        $licenses = LicenseApproval::whereIn('id', $request->license_ids)->pluck('name')->toArray();
+        $airline = Airline::find($request->airline_id);
+        $service = Service::find($request->service_id);
+
+        $CreatedValue = [
+            ['key' => 'Airline', 'value' => $airline && $airline->name ? ucwords($airline->name) : ($airline->icao && $airline->iata ? strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')' : 'N/A')],
+            ['key' => 'Service', 'value' => $service && $service->abbr ? ucwords($service->abbr) : 'N/A'],
+            ['key' => 'Licenses', 'value' => $licenses ? implode(', ', $licenses) : 'N/A'],
+        ];
+
+        $module = Module::where('name', 'Airline Detail Licence Approval')->first();
+
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' => $airline && $airline->name ? ucwords($airline->name) : ($airline->icao && $airline->iata ? strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')' : 'N/A'),
+            ]
+        );
 
         Flasher::addSuccess('License attached!');
         $response = [
