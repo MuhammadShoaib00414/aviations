@@ -72,6 +72,7 @@ class ScrapFlightPositionJob implements ShouldQueue
             return;
         }
         $data = json_decode($response, true);
+        dd($data);
         if (!isset($data['results']) || !is_array($data['results'])) {
             Log::warning("Unexpected API response for {$this->name}: " . $response);
             return;

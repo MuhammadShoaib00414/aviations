@@ -27,12 +27,14 @@ class FlightPosition extends Model
         'flight',
         'operator',
         'operator_id',
+        'track',
         'last_updated_date',
     ];
 
     protected $casts = [
         'lat' => 'float',
         'lon' => 'float',
+        'track' => 'float',
         'operator_id' => 'integer',
         'last_updated_date' => 'datetime',
     ];
