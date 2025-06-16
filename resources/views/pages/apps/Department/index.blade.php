@@ -58,7 +58,7 @@
                     <li><a href="{{ url('Attendance-Setting') }}" class="w-225px"> Attendance Setting</a></li>
                 @endif
                 @if (Request::is('Gender-Setting*'))
-                    <li><a href="{{ url('Gender-Setting') }}"> Gender Setting</a></li>
+                    <li><a href="{{ url('Gender-Setting') }}" class="w-200px"> Gender Setting</a></li>
                 @endif
 
             </ul>

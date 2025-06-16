@@ -41,27 +41,27 @@
     <table class="table  dataTable mt-4 tableStandard" id="OtpReportTable">
         <thead>
         <tr>
-            <th class="px-4 text-nowrap">No</th>
-            <th class="px-4">Airline</th>
-            <th class="px-4">Date</th>
-            <th class="px-4 text-nowrap">Flight Number</th>
-            <th class="px-4">Note</th>
-            <th class="px-4">From</th>
-            <th class="px-4">To</th>
-            <th class="px-4">AC</th>
-            <th class="px-4 text-nowrap">AC Type</th>
-            <th class="px-4">STD</th>
-            <th class="px-4">PTD</th>
-            <th class="px-4">ETD</th>
-            <th class="px-4">ATD</th>
-            <th class="px-4">ABN</th>
-            <th class="px-4">DL</th>
-            <th class="px-4">TIME</th>
-            <th class="px-4">STA</th>
-            <th class="px-4">PTA</th>
-            <th class="px-4">ETA</th>
-            <th class="px-4">ATA</th>
-            <th class="px-4">TDN</th> 
+            <th class="px-4 align-middle text-nowrap">No</th>
+            <th class="px-4 align-middle">Airline</th>
+            <th class="px-4 align-middle">Date</th>
+            <th class="px-4 align-middle text-nowrap">Flight Number</th>
+            <th class="px-4 align-middle">Note</th>
+            <th class="px-4 align-middle">From</th>
+            <th class="px-4 align-middle">To</th>
+            <th class="px-4 align-middle">AC</th>
+            <th class="px-4 align-middle text-nowrap">AC Type</th>
+            <th class="px-4 align-middle">STD</th>
+            <th class="px-4 align-middle">PTD</th>
+            <th class="px-4 align-middle">ETD</th>
+            <th class="px-4 align-middle">ATD</th>
+            <th class="px-4 align-middle">ABN</th>
+            <th class="px-4 align-middle">DL</th>
+            <th class="px-4 align-middle">TIME</th>
+            <th class="px-4 align-middle">STA</th>
+            <th class="px-4 align-middle">PTA</th>
+            <th class="px-4 align-middle">ETA</th>
+            <th class="px-4 align-middle">ATA</th>
+            <th class="px-4 align-middle">TDN</th> 
         </tr>
         </thead>
         <tbody>
