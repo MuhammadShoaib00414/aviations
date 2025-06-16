@@ -1466,127 +1466,77 @@
                 const markerPoint = map.latLngToContainerPoint(marker.getLatLng());
                 const BADGE_WIDTH = 120;
                 const BADGE_HEIGHT = 25;
-                const MIN_SPACING = 20; // Increased spacing
-                const BASE_DISTANCE = 80; // Increased base distance
-                const MAX_ATTEMPTS = 24; // More position attempts
+                const MIN_SPACING = 15;
+                
+                // Calculate minimum distance based on zoom level to prevent overlap
+                const currentZoom = map.getZoom();
+                const zoomFactor = Math.max(1, currentZoom / 10); // Scale with zoom
+                const MIN_DISTANCE = Math.max(50, 35 * zoomFactor); // Minimum distance from aircraft center
+                
+                // Calculate exact tail position based on aircraft rotation
+                const tailAngle = ((aircraftRotation + 180) % 360) * (Math.PI / 180);
+                const tailDistance = MIN_DISTANCE;
+                
+                // Primary tail position (directly behind aircraft)
+                const primaryTailOffset = {
+                    x: Math.cos(tailAngle) * tailDistance,
+                    y: Math.sin(tailAngle) * tailDistance
+                };
 
-                // Define multiple position strategies
-                const strategies = [
-                    // Strategy 1: Tail-based positioning with rotation
-                    {
-                        name: 'tail',
-                        generatePositions: function () {
-                            const positions = [];
-                            const tailAngle = ((aircraftRotation + 180) % 360) * (Math.PI / 180);
+                const primaryTailPoint = {
+                    x: markerPoint.x + primaryTailOffset.x,
+                    y: markerPoint.y + primaryTailOffset.y
+                };
 
-                            // Multiple distances from aircraft
-                            for (let distance = BASE_DISTANCE; distance <= BASE_DISTANCE * 2; distance +=
-                                20) {
-                                // Multiple angles around the tail
-                                for (let angleOffset = -60; angleOffset <= 60; angleOffset += 15) {
-                                    const angle = tailAngle + (angleOffset * Math.PI / 180);
-                                    const offset = {
-                                        x: Math.cos(angle) * distance,
-                                        y: Math.sin(angle) * distance
-                                    };
+                const primaryTailRect = {
+                    left: primaryTailPoint.x - BADGE_WIDTH / 2 - MIN_SPACING,
+                    top: primaryTailPoint.y - BADGE_HEIGHT / 2 - MIN_SPACING,
+                    right: primaryTailPoint.x + BADGE_WIDTH / 2 + MIN_SPACING,
+                    bottom: primaryTailPoint.y + BADGE_HEIGHT / 2 + MIN_SPACING
+                };
 
-                                    positions.push({
-                                        anchor: [60 - offset.x, 15 - offset.y],
-                                        offset: offset,
-                                        distance: distance,
-                                        angle: angleOffset
-                                    });
-                                }
-                            }
-                            return positions;
-                        }
-                    },
+                // Check if primary tail position is within map bounds
+                const mapSize = map.getSize();
+                const isWithinBounds = primaryTailRect.left >= 0 && primaryTailRect.top >= 0 &&
+                                     primaryTailRect.right <= mapSize.x && primaryTailRect.bottom <= mapSize.y;
 
-                    // Strategy 2: Cardinal directions
-                    {
-                        name: 'cardinal',
-                        generatePositions: function () {
-                            const positions = [];
-                            const directions = [{
-                                x: 0,
-                                y: -1,
-                                name: 'top'
-                            }, // Top
-                            {
-                                x: 1,
-                                y: 0,
-                                name: 'right'
-                            }, // Right
-                            {
-                                x: 0,
-                                y: 1,
-                                name: 'bottom'
-                            }, // Bottom
-                            {
-                                x: -1,
-                                y: 0,
-                                name: 'left'
-                            } // Left
-                            ];
-
-                            for (let distance = BASE_DISTANCE; distance <= BASE_DISTANCE * 2; distance +=
-                                30) {
-                                directions.forEach(dir => {
-                                    const offset = {
-                                        x: dir.x * distance,
-                                        y: dir.y * distance
-                                    };
-
-                                    positions.push({
-                                        anchor: [60 - offset.x, 15 - offset.y],
-                                        offset: offset,
-                                        distance: distance,
-                                        direction: dir.name
-                                    });
-                                });
-                            }
-                            return positions;
-                        }
-                    },
-
-                    // Strategy 3: Spiral positioning
-                    {
-                        name: 'spiral',
-                        generatePositions: function () {
-                            const positions = [];
-                            let angle = 0;
-                            let distance = BASE_DISTANCE;
-
-                            for (let i = 0; i < 16; i++) {
-                                const radians = angle * Math.PI / 180;
-                                const offset = {
-                                    x: Math.cos(radians) * distance,
-                                    y: Math.sin(radians) * distance
-                                };
-
-                                positions.push({
-                                    anchor: [60 - offset.x, 15 - offset.y],
-                                    offset: offset,
-                                    distance: distance,
-                                    angle: angle
-                                });
-
-                                angle += 22.5; // 16 positions around circle
-                                if (i % 8 === 7) distance += 25; // Increase distance every 8 positions
-                            }
-                            return positions;
+                // Check for collisions with existing badges at primary position
+                let primaryCollides = false;
+                if (isWithinBounds) {
+                    for (let existingBadge of existingBadges) {
+                        if (rectanglesOverlap(primaryTailRect, existingBadge.rect)) {
+                            primaryCollides = true;
+                            break;
                         }
                     }
-                ];
+                }
 
-                // Test all position strategies
-                for (let strategy of strategies) {
-                    const positions = strategy.generatePositions();
+                // If primary position is clear, use it
+                if (isWithinBounds && !primaryCollides) {
+                    return {
+                        anchor: [60 - primaryTailOffset.x, 15 - primaryTailOffset.y],
+                        className: 'badge-tail',
+                        rect: primaryTailRect,
+                        strategy: 'primary-tail'
+                    };
+                }
 
-                    for (let position of positions) {
+                // Generate alternative tail positions with slight offsets
+                const alternativePositions = [];
+                
+                for (let angleOffset = -45; angleOffset <= 45; angleOffset += 15) {
+                    for (let distanceMultiplier = 1.2; distanceMultiplier <= 2.0; distanceMultiplier += 0.3) {
+                        const adjustedAngle = tailAngle + (angleOffset * Math.PI / 180);
+                        const adjustedDistance = tailDistance * distanceMultiplier;
+                        
+                        const offset = {
+                            x: Math.cos(adjustedAngle) * adjustedDistance,
+                            y: Math.sin(adjustedAngle) * adjustedDistance
+                        };
+
                         const testPoint = {
-                            x: markerPoint.x + position.offset.x,
-                            y: markerPoint.y + position.offset.y
+                            x: markerPoint.x + offset.x,
+                            y: markerPoint.y + offset.y
                         };
 
                         const testRect = {
@@ -1596,48 +1546,62 @@
                             bottom: testPoint.y + BADGE_HEIGHT / 2 + MIN_SPACING
                         };
 
-                        // Check if position is within map bounds
-                        const mapSize = map.getSize();
-                        if (testRect.left < 0 || testRect.top < 0 ||
-                            testRect.right > mapSize.x || testRect.bottom > mapSize.y) {
-                            continue; // Skip positions outside map
-                        }
-
-                        // Check for collisions with existing badges
-                        let collides = false;
-                        for (let existingBadge of existingBadges) {
-                            if (rectanglesOverlap(testRect, existingBadge.rect)) {
-                                collides = true;
-                                break;
-                            }
-                        }
-
-                        if (!collides) {
-                            return {
-                                anchor: position.anchor,
-                                className: 'badge-tail',
-                                rect: testRect,
-                                strategy: strategy.name,
-                                position: position
-                            };
-                        }
+                        alternativePositions.push({
+                            anchor: [60 - offset.x, 15 - offset.y],
+                            offset: offset,
+                            rect: testRect,
+                            distance: adjustedDistance,
+                            angleOffset: angleOffset
+                        });
                     }
                 }
 
-                // Ultimate fallback - force position above aircraft with dynamic spacing
-                const fallbackDistance = BASE_DISTANCE + (existingBadges.length * 40);
+                // Test alternative positions
+                for (let position of alternativePositions) {
+                    // Check bounds
+                    if (position.rect.left < 0 || position.rect.top < 0 ||
+                        position.rect.right > mapSize.x || position.rect.bottom > mapSize.y) {
+                        continue;
+                    }
+
+                    // Check collisions
+                    let collides = false;
+                    for (let existingBadge of existingBadges) {
+                        if (rectanglesOverlap(position.rect, existingBadge.rect)) {
+                            collides = true;
+                            break;
+                        }
+                    }
+
+                    if (!collides) {
+                        return {
+                            anchor: position.anchor,
+                            className: 'badge-tail',
+                            rect: position.rect,
+                            strategy: 'alternative-tail'
+                        };
+                    }
+                }
+
+                // Final fallback - force position at tail with increased distance
+                const fallbackDistance = MIN_DISTANCE * 2.5 + (existingBadges.length * 20);
+                const fallbackOffset = {
+                    x: Math.cos(tailAngle) * fallbackDistance,
+                    y: Math.sin(tailAngle) * fallbackDistance
+                };
+                
                 const fallbackRect = {
-                    left: markerPoint.x - BADGE_WIDTH / 2 - MIN_SPACING,
-                    top: markerPoint.y - fallbackDistance - BADGE_HEIGHT - MIN_SPACING,
-                    right: markerPoint.x + BADGE_WIDTH / 2 + MIN_SPACING,
-                    bottom: markerPoint.y - fallbackDistance + MIN_SPACING
+                    left: markerPoint.x + fallbackOffset.x - BADGE_WIDTH / 2 - MIN_SPACING,
+                    top: markerPoint.y + fallbackOffset.y - BADGE_HEIGHT / 2 - MIN_SPACING,
+                    right: markerPoint.x + fallbackOffset.x + BADGE_WIDTH / 2 + MIN_SPACING,
+                    bottom: markerPoint.y + fallbackOffset.y + BADGE_HEIGHT / 2 + MIN_SPACING
                 };
 
                 return {
-                    anchor: [60, 15 + fallbackDistance],
+                    anchor: [60 - fallbackOffset.x, 15 - fallbackOffset.y],
                     className: 'badge-tail',
                     rect: fallbackRect,
-                    strategy: 'fallback'
+                    strategy: 'fallback-tail'
                 };
             }
 
@@ -2295,52 +2259,56 @@
                 .flight-label .last_updated_date_class {
                     background: rgba(50, 50, 50, 0.95) !important;
                     color: white !important;
-                    padding: 0px 0px;
+                    // padding: 4px 8px;
                     border-radius: 4px;
                     font-size: 11px;
                     white-space: nowrap;
                     border: 1px solid rgba(255, 255, 255, 0.2);
                     box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-                    text-align: left;
+                    text-align: center;
                     pointer-events: none;
                     min-width: 80px;
                     position: relative;
                     font-weight: bold;
                     line-height: 1.2;
                     z-index: 100 !important;
-                    margin-left: 20px;
                     display: inline-block;
                     transition: all 0.3s ease;
                     backdrop-filter: blur(2px);
+                    margin-left: 15px;
                 }
 
-                /* Tail connection line */
+                /* Connection line from badge to aircraft */
                 // .badge-tail .fs-8::before,
                 // .badge-tail .last_updated_date_class::before {
                 //     content: '';
                 //     position: absolute;
                 //     top: 50%;
-                //     left: -20px;
-                //     width: 20px;
+                //     left: 50%;
+                //     width: 30px;
                 //     height: 2px;
-                //     background: rgba(50, 50, 50, 0.95);
-                //     transform: translateY(-50%);
+                //     background: rgba(50, 50, 50, 0.7);
+                //     transform-origin: left center;
+                //     z-index: 99;
+                //     pointer-events: none;
                 // }
 
-                /* Arrow indicator */
-                .badge-tail .fs-8::after,
-                .badge-tail .last_updated_date_class::after {
-                    content: '';
-                    position: absolute;
-                    top: 50%;
-                    left: -8px;
-                    transform: translateY(-50%);
-                    width: 0;
-                    height: 0;
-                    border-top: 6px solid transparent;
-                    border-bottom: 6px solid transparent;
-                    border-right: 8px solid rgba(50, 50, 50, 0.95);
-                }
+                /* Arrow pointing toward aircraft */
+                // .badge-tail .fs-8::after,
+                // .badge-tail .last_updated_date_class::after {
+                //     content: '';
+                //     position: absolute;
+                //     top: 50%;
+                //     left: 50%;
+                //     transform: translate(28px, -50%);
+                //     width: 0;
+                //     height: 0;
+                //     border-top: 4px solid transparent;
+                //     border-bottom: 4px solid transparent;
+                //     border-left: 6px solid rgba(50, 50, 50, 0.7);
+                //     z-index: 99;
+                //     pointer-events: none;
+                // }
 
                 /* Sequential badge spacing */
                 .flight-label > div:not(:first-child) {
@@ -2353,12 +2321,7 @@
                     z-index: 1;
                 }
 
-                .leaflet-map-pane .leaflet-marker-pane .aircraft-icon {
-                    z-index: 2001 !important;
-                   position: relative !important;
-                    top: 19px;
-                    left: 9px;
-                }
+              
 
                 /* Event handling */
                 .flight-label, 
