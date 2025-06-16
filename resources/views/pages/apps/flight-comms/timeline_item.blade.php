@@ -63,7 +63,7 @@
         $sta = (isset($item->sta) and !empty($item->sta) and $item->sta != '--') ? formatTimestamps($item->sta) : '';
         if (isset($std) and !empty($std)) {
             $outbound_html .=
-                '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn h-15px" style="margin-top:0.35rem">STD</div></div>
+                '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn h-15px" style="margin-top:0.45rem">STD</div></div>
                     <div class="ps-2 text-dark fs-xxl-8 fs-9 w-75px fw-semibold time-position mt-1"><span class="time-span-position">' .
                 $std['day_time'] .
                 '</span></div>';
@@ -110,7 +110,7 @@
         // }
 
         $outbound_html .=
-            '<div class="text-dark w-28px align-items"><div style="margin-top:0.35rem" class="badge h-15px ' .
+            '<div class="text-dark w-28px align-items"><div style="margin-top:0.45rem" class="badge h-15px ' .
             $obo_color .
             '">' .
             $obo_title .
@@ -143,7 +143,7 @@
         $std = (isset($item->std) and !empty($item->std) and $item->std != '--') ? formatTimestamps($item->std) : '';
         if (isset($sta) && !empty($sta)) {
             $inbound_html .=
-                '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn h-15px" style="margin-top:0.35rem">STA</div></div>
+                '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn h-15px" style="margin-top:0.45rem">STA</div></div>
                     <div class="ps-2 text-dark fs-xxl-8 fs-9 w-75px fw-semibold time-position mt-1"><span class="time-span-position">' .
                 $sta['day_time'] .
                 '</span></div>';
@@ -206,7 +206,7 @@
         } else {
             if (isset($std) && !empty($std)) {
                 $inbound_html =
-                    '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn h-15px" style="margin-top:0.35rem">STD</div></div>
+                    '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn h-15px" style="margin-top:0.45rem">STD</div></div>
                         <div class="ps-2 text-dark fs-xxl-8 fs-9 w-75px fw-semibold time-position mt-1"><span class="time-span-position">' .
                     $std['day_time'] .
                     '</span></div>';
@@ -225,7 +225,7 @@
         // }
 
         $inbound_html .=
-            '<div class="text-dark w-28px align-items"><div style="margin-top:0.35rem" class="badge h-15px ' .
+            '<div class="text-dark w-28px align-items"><div style="margin-top:0.45rem" class="badge h-15px ' .
             $ibo_color .
             '">' .
             $ibo_title .

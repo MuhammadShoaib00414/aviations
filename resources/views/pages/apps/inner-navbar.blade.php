@@ -23,6 +23,15 @@
             @if (Request::is('Shifts*'))
                 <li><a href="{{ url('Shifts') }}"> Shifts</a></li>
             @endif
+            @if (Request::is('Leave-Setting*'))
+                <li><a href="{{ url('Leave-Setting') }}"> Leave Setting</a></li>
+            @endif
+            @if (Request::is('Attendance-Setting*'))
+                <li><a href="{{ url('Attendance-Setting') }}" class="w-225px"> Attendance Setting</a></li>
+            @endif
+            @if (Request::is('Gender-Setting*'))
+                <li><a href="{{ url('Gender-Setting') }}"> Gender Setting</a></li>
+            @endif
             {{-- @if (Request::is('Device-registration*'))
                 <li><a href="{{ url('Device-registration') }}" class="w-175px"> Device Registration</a></li>
             @endif --}}
@@ -95,6 +104,32 @@
                 </a>
             </li>
         @endcan
-
+        {{-- @can('Leave Setting') --}}
+        <li class="nav-item-inner px-0" role="presentation">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
+              {{ Request::is('Leave-Setting') ? 'active' : '' }}"
+                href="{{ url('Leave-Setting') }}">
+                Leave Setting
+            </a>
+        </li>
+        {{-- @endcan --}}
+        {{-- @can('Attendance Setting') --}}
+        <li class="nav-item-inner px-0" role="presentation">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
+              {{ Request::is('Attendance-Setting') ? 'active' : '' }}"
+                href="{{ url('Attendance-Setting') }}">
+                Attendance Setting
+            </a>
+        </li>
+        {{-- @endcan --}}
+        {{-- @can('Gender Setting') --}}
+        <li class="nav-item-inner px-0" role="presentation">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
+              {{ Request::is('Gender-Setting') ? 'active' : '' }}"
+                href="{{ url('Gender-Setting') }}">
+                Gender Setting
+            </a>
+        </li>
+        {{-- @endcan --}}
     </ul>
 </div>
