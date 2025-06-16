@@ -115,10 +115,11 @@
                         autocomplete="off"> --}}
                     <select name="work_type" id="work_type" class="input rounded h-30px ">
                         <option value="" selected>Select Work Type</option>
-                        <option value="Full Time (F)">Full Time (F)</option>
-                        <option value="Part Time (P)">Part Time (P)</option>
-                        <option value="Student (S)">Student (S)</option>
-                        <option value="Mini Jobber (M)">Mini Jobber (M)</option>
+
+                        <option value="full_time" {{ $userDetail->work_type == 'full_time' ? 'selected' : '' }}>Full Time (F)</option>
+                        <option value="part_time" {{ $userDetail->work_type == 'part_time' ? 'selected' : '' }}>Part Time (P)</option>
+                        <option value="student" {{ $userDetail->work_type == 'student' ? 'selected' : '' }}>Student (S)</option>
+                        <option value="mini_jobber" {{ $userDetail->work_type == 'mini_jobber' ? 'selected' : '' }}>Mini Jobber (M)</option>
                     </select>
                 </div>
             </div>
@@ -137,7 +138,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="mt-8 col-lg-6 col-sm-6">
             <div class="row w-100">
                 <div class="col-4">
@@ -280,7 +281,7 @@
             <div class="row w-100">
                 <div class="col-4 pe-0 ms-8">
                     {{ Form::label('department_id', __('Department'), ['class' => 'text-dark']) }}
-                    <span class="text-danger pl-1"> *</span>
+
                 </div>
                 <div class="col-7 px-0">
                     <div class="form-icon-user">
@@ -293,7 +294,7 @@
             <div class="row w-100">
                 <div class="col-4">
                     {{ Form::label('designation_id', __('Position'), ['class' => 'text-dark']) }}
-                    <span class="text-danger pl-1"> *</span>
+
                 </div>
                 <div class="col-7">
                     <div class="form-icon-user designation_div">
@@ -428,7 +429,7 @@
         <div class="col-md-6 mt-4">
             <div class="row w-100">
                 <div class="col-4">
-                    {!! Form::label('gender', __('Gender'), ['class' => 'text-dark mt-3']) !!}<span class="text-danger pl-1 "> *</span>
+                    {!! Form::label('gender', __('Gender'), ['class' => 'text-dark mt-3']) !!}
                 </div>
                 <div class="d-flex col-8" style="gap:15px;">
                     <div class="d-flex justify-content-center align-items-center">
