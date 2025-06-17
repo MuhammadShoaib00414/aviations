@@ -17,11 +17,30 @@
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <style>
             @media (min-width: 992px) {
+
                 .modal-lg,
                 .modal-xl {
                     --bs-modal-width: 1700px !important;
                 }
             }
+
+            @media (min-width: 992px) {
+                .app-container {
+                    padding-left: 10px !important;
+                    padding-right: 10px !important;
+                }
+
+                .col-lg-6 {
+                    flex: 0 0 auto;
+                    width: 58% !important;
+                }
+
+                .col-lg-3 {
+                    flex: 0 0 auto;
+                    width: 21% !important;
+                }
+            }
+
             .-last_updated_date_class {
                 display: inline-block;
                 padding: 4px 2px 2px 2px;
@@ -45,9 +64,11 @@
             .last_updated_date_class span.fixd_style {
                 color: white !important;
             }
-     .last_updated_date_class .last_updated_date {
+
+            .last_updated_date_class .last_updated_date {
                 display: none !important;
-            }   
+            }
+
             #map {
                 height: 500px;
             }
@@ -251,7 +272,7 @@
                 display: none !important
             }
 
-                .flightSearchContainer {
+            .flightSearchContainer {
                 position: absolute;
                 z-index: 99;
                 right: 20.5%;
@@ -286,7 +307,8 @@
                 padding: 2px;
                 border-radius: 2px;
             }
-                        .w-65px.mh-21px {
+
+            .w-65px.mh-21px {
                 width: 50px !important;
             }
 
@@ -329,7 +351,8 @@
             .fweight500 {
                 font-weight: 500;
             }
-             .flight-badges-container {
+
+            .flight-badges-container {
                 position: absolute;
                 bottom: 0;
                 left: 0;
@@ -370,7 +393,8 @@
                 width: 16px;
                 height: 16px;
             }
-             .time-position {
+
+            .time-position {
                 position: relative !important;
                 height: 18px !important;
             }
@@ -475,7 +499,7 @@
             </div>
             <div class="map position-relative w-100">
                 <div style="position: relative; padding-bottom:75%; height: 0; overflow: hidden;">
-                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
+                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
                     </div>
                 </div>
             </div>
@@ -544,12 +568,9 @@
                         </div>
                     </div>
                     <!-- Iframe (initially hidden) -->
-                    <iframe id="airportMapFrame" 
-                            class="d-none w-100 h-100" 
-                            style="border: none; height: 100%;"
-                            sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-                            allow="fullscreen"
-                            referrerpolicy="no-referrer-when-downgrade">
+                    <iframe id="airportMapFrame" class="d-none w-100 h-100" style="border: none; height: 100%;"
+                        sandbox="allow-scripts allow-same-origin allow-popups allow-forms" allow="fullscreen"
+                        referrerpolicy="no-referrer-when-downgrade">
                     </iframe>
                 </div>
                 <div class="modal-footer">
@@ -1467,16 +1488,16 @@
                 const BADGE_WIDTH = 120;
                 const BADGE_HEIGHT = 25;
                 const MIN_SPACING = 15;
-                
+
                 // Calculate minimum distance based on zoom level to prevent overlap
                 const currentZoom = map.getZoom();
                 const zoomFactor = Math.max(1, currentZoom / 10); // Scale with zoom
                 const MIN_DISTANCE = Math.max(50, 35 * zoomFactor); // Minimum distance from aircraft center
-                
+
                 // Calculate exact tail position based on aircraft rotation
                 const tailAngle = ((aircraftRotation + 180) % 360) * (Math.PI / 180);
                 const tailDistance = MIN_DISTANCE;
-                
+
                 // Primary tail position (directly behind aircraft)
                 const primaryTailOffset = {
                     x: Math.cos(tailAngle) * tailDistance,
@@ -1498,7 +1519,7 @@
                 // Check if primary tail position is within map bounds
                 const mapSize = map.getSize();
                 const isWithinBounds = primaryTailRect.left >= 0 && primaryTailRect.top >= 0 &&
-                                     primaryTailRect.right <= mapSize.x && primaryTailRect.bottom <= mapSize.y;
+                    primaryTailRect.right <= mapSize.x && primaryTailRect.bottom <= mapSize.y;
 
                 // Check for collisions with existing badges at primary position
                 let primaryCollides = false;
@@ -1523,12 +1544,12 @@
 
                 // Generate alternative tail positions with slight offsets
                 const alternativePositions = [];
-                
+
                 for (let angleOffset = -45; angleOffset <= 45; angleOffset += 15) {
                     for (let distanceMultiplier = 1.2; distanceMultiplier <= 2.0; distanceMultiplier += 0.3) {
                         const adjustedAngle = tailAngle + (angleOffset * Math.PI / 180);
                         const adjustedDistance = tailDistance * distanceMultiplier;
-                        
+
                         const offset = {
                             x: Math.cos(adjustedAngle) * adjustedDistance,
                             y: Math.sin(adjustedAngle) * adjustedDistance
@@ -1589,7 +1610,7 @@
                     x: Math.cos(tailAngle) * fallbackDistance,
                     y: Math.sin(tailAngle) * fallbackDistance
                 };
-                
+
                 const fallbackRect = {
                     left: markerPoint.x + fallbackOffset.x - BADGE_WIDTH / 2 - MIN_SPACING,
                     top: markerPoint.y + fallbackOffset.y - BADGE_HEIGHT / 2 - MIN_SPACING,
@@ -1653,10 +1674,10 @@
                 let rotation = 0;
                 let rotationSource = 'none';
 
-                if (point.flight_position?.schd_to && point.airport_coordinates) { 
+                if (point.flight_position?.schd_to && point.airport_coordinates) {
                     const destAirportCode = point.flight_position.schd_to;
                     const destAirport = point.airport_coordinates[destAirportCode];
-                   
+
                     console.log('point.flight_position.lat', point.flight_position.lat);
                     console.log('point.flight_position.lon', point.flight_position.lon);
                     console.log('destAirport.lat', destAirport.lat);
@@ -1858,7 +1879,7 @@
                         iframe.src = ''; // Clear previous src
 
                         // URLs for API and map
-                      
+
                         const apiUrl = `https://openairportmap.org/api/airport/${icaoCode}`;
                         const mapUrl = `https://openairportmap.org/${icaoCode}`;
                         const mapUrlWithCoords = `https://openairportmap.org/${icaoCode}#map=16.75/-3.583198/143.669081`;
@@ -1895,10 +1916,10 @@
                                     </div>
                                 `;
 
-                                                            // Load iframe after API validation
-                            setTimeout(() => {
-                                // Update loading message
-                                loadingDiv.innerHTML = `
+                                // Load iframe after API validation
+                                setTimeout(() => {
+                                    // Update loading message
+                                    loadingDiv.innerHTML = `
                                     <div class="text-center">
                                         <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
                                             <span class="visually-hidden">Loading...</span>
@@ -1907,57 +1928,57 @@
                                         <div class="text-muted">Embedding OpenAirportMap for ${icaoCode}</div>
                                     </div>
                                 `;
-                                
-                                // Try to load iframe
-                                iframe.src = mapUrl;
-                                
-                                // Track if iframe loaded successfully
-                                let iframeLoaded = false;
-                                let iframeErrorOccurred = false;
-                                
-                                // Handle iframe load event
-                                iframe.onload = function () {
-                                    console.log('Iframe loaded successfully');
-                                    iframeLoaded = true;
-                                    
-                                    // Additional check to see if content actually loaded
+
+                                    // Try to load iframe
+                                    iframe.src = mapUrl;
+
+                                    // Track if iframe loaded successfully
+                                    let iframeLoaded = false;
+                                    let iframeErrorOccurred = false;
+
+                                    // Handle iframe load event
+                                    iframe.onload = function () {
+                                        console.log('Iframe loaded successfully');
+                                        iframeLoaded = true;
+
+                                        // Additional check to see if content actually loaded
+                                        setTimeout(() => {
+                                            try {
+                                                // Try to access iframe content (will fail due to CORS but that's expected)
+                                                const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                                                console.log('Iframe content accessible');
+                                            } catch (e) {
+                                                // This is expected due to CORS, but iframe should still show content
+                                                console.log('Iframe CORS restriction (normal):', e.message);
+                                            }
+
+                                            if (!iframeErrorOccurred) {
+                                                loadingDiv.classList.add('d-none');
+                                                iframe.classList.remove('d-none');
+                                            }
+                                        }, 2000);
+                                    };
+
+                                    // Handle iframe error event
+                                    iframe.onerror = function () {
+                                        console.error('Iframe failed to load');
+                                        iframeErrorOccurred = true;
+                                        showIframeError(loadingDiv, mapUrlWithCoords, icaoCode);
+                                    };
+
+                                    // Comprehensive fallback timeout
                                     setTimeout(() => {
-                                        try {
-                                            // Try to access iframe content (will fail due to CORS but that's expected)
-                                            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
-                                            console.log('Iframe content accessible');
-                                        } catch (e) {
-                                            // This is expected due to CORS, but iframe should still show content
-                                            console.log('Iframe CORS restriction (normal):', e.message);
-                                        }
-                                        
-                                        if (!iframeErrorOccurred) {
+                                        if (!iframeLoaded && !iframeErrorOccurred) {
+                                            console.warn('Iframe load timeout - likely blocked by X-Frame-Options');
+                                            showIframeError(loadingDiv, mapUrlWithCoords, icaoCode, 'timeout');
+                                        } else if (iframeLoaded && iframe.classList.contains('d-none')) {
+                                            // Force show iframe if it loaded but didn't become visible
                                             loadingDiv.classList.add('d-none');
                                             iframe.classList.remove('d-none');
                                         }
-                                    }, 2000);
-                                };
-                                
-                                // Handle iframe error event
-                                iframe.onerror = function () {
-                                    console.error('Iframe failed to load');
-                                    iframeErrorOccurred = true;
-                                    showIframeError(loadingDiv, mapUrlWithCoords, icaoCode);
-                                };
-                                
-                                // Comprehensive fallback timeout
-                                setTimeout(() => {
-                                    if (!iframeLoaded && !iframeErrorOccurred) {
-                                        console.warn('Iframe load timeout - likely blocked by X-Frame-Options');
-                                        showIframeError(loadingDiv, mapUrlWithCoords, icaoCode, 'timeout');
-                                    } else if (iframeLoaded && iframe.classList.contains('d-none')) {
-                                        // Force show iframe if it loaded but didn't become visible
-                                        loadingDiv.classList.add('d-none');
-                                        iframe.classList.remove('d-none');
-                                    }
-                                }, 8000); // 8 second timeout
-                                
-                            }, 1000); // 1 second delay to show success message
+                                    }, 8000); // 8 second timeout
+
+                                }, 1000); // 1 second delay to show success message
                             })
                             .catch(error => {
                                 console.error(`API call failed for ${icaoCode}:`, error);
@@ -2031,9 +2052,9 @@
                             icon: 'fas fa-exclamation-triangle fa-3x text-danger'
                         }
                     };
-                    
+
                     const error = errorMessages[errorType] || errorMessages['embedding'];
-                    
+
                     loadingDiv.innerHTML = `
                         <div class="text-center">
                             <div class="mb-4">
