@@ -51,6 +51,7 @@ class Airline extends Model
         'updated_ip',
         'created_by',
         'updated_by',
+        'mobile_logo',
     ];
     protected $dates = ['deleted_at']; // Ensure 'deleted_at' is treated as a date
 

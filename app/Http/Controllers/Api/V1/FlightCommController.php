@@ -38,6 +38,8 @@ use Validator;
 class FlightCommController extends Controller
 {
 
+
+
     // Get Flights in Flight Comm
     /**
      * @OA\Post(
@@ -3746,6 +3748,126 @@ class FlightCommController extends Controller
 
         return null;
     }
+
+
+    // Get All Airlines
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/upload-logo",
+     *     operationId="uploadLogo",
+     *     tags={"Flight Comm"},
+     *     summary="Upload Logo",
+     *     description="Upload Logo for Airline",
+     *     security={{ "bearerAuth": {} }},
+
+     *     @OA\Response(
+     *          response=200,
+     *          description="Upload Successfully",
+     *          @OA\JsonContent()
+     *      ),
+     *          @OA\Response(
+     *          response=201,
+     *          description="Upload Successfully",
+     *          @OA\JsonContent()
+     *      ),
+     *      @OA\Response(
+     *          response=422,
+     *          description="Unprocessable Entity",
+     *          @OA\JsonContent()
+     *      ),
+     *
+     *      @OA\Response(response=400, description="Bad request"),
+     *      @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+
+
+    // Upload Logo for Airline
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/upload-logo",
+     *     operationId="uploadLogo",
+     *     tags={"Flight Comm"},
+     *     summary="Upload Logo",
+     *     description="Upload Logo for Airline",
+     *     security={{ "bearerAuth": {} }},
+     *
+     *     @OA\RequestBody(
+     *
+     *         @OA\MediaType(
+     *             mediaType="multipart/form-data",
+     *             @OA\Schema(
+
+     *                 @OA\Property(
+     *                      property="airline_id",
+     *                      type="number",
+     *                      format="int",
+     *                      example="2"
+     *                  ),
+     *                 @OA\Property(
+     *                     property="file",
+     *                     type="string",
+     *                     format="binary",
+     *                     description="File to upload"
+     *                 )
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *          response=200,
+     *          description="Upload Successfully",
+     *          @OA\JsonContent()
+     *      ),
+     *          @OA\Response(
+     *          response=201,
+     *          description="Upload Successfully",
+     *          @OA\JsonContent()
+     *      ),
+     *      @OA\Response(
+     *          response=422,
+     *          description="Unprocessable Entity",
+     *          @OA\JsonContent()
+     *      ),
+     *
+     *      @OA\Response(response=400, description="Bad request"),
+     *      @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function uploadLogo(Request $request)
+    {
+
+        $airline = Airline::where('id', $request->airline_id)->first();
+        if (!$airline) {
+            return RESTAPIHelper::response('Airline not found.', false, 'not_found');
+        }
+
+        if ($request->hasFile('file')) {
+            $file = $request->file('file');
+            $fileName = time() . '_' . $file->getClientOriginalName();
+            $destinationPath = public_path('storage/airline_img/');
+            $file->move($destinationPath, $fileName);
+
+            // Update logo path
+            $airline->mobile_logo =  $fileName;
+            $airline->save();
+        }
+
+        $data = [
+            'id' => $airline->id,
+            'name' => $airline->name,
+            'logo' => $airline->mobile_logo ? asset('storage/airline_img/' . $airline->mobile_logo ) : null,
+        ];
+
+
+        return RESTAPIHelper::response($data, true, 'Image Uploaded successfully!');
+
+    }
+
+
 }
 
 
