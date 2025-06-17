@@ -2877,144 +2877,135 @@ class StaffWatchController extends Controller
 
     //     return response()->json(['message' => 'Shifts assigned successfully.']);
     // }
-    public function assignShiftToStaffSequence($airportId, $date)
-    {
-        $shifts = Shift::where('status', 1)->get(); // active shifts
+public function assignShiftToStaffSequence($airportId, $date)
+{
+    $shifts = Shift::where('status', 1)->get();
 
-        $unassignedSequences = StaffSequence::with(['slaService.airlineSla.services', 'flight'])
-            ->whereNull('employee_id')
-            ->where('airport_id', $airportId)
-            ->whereDate('date', $date)
-            ->whereNotNull('sla_id')
-            ->orderBy('sla_time_in')
-            ->get();
+    $unassignedSequences = StaffSequence::with(['slaService.airlineSla.services', 'flight'])
+        ->whereNull('employee_id')
+        ->where('airport_id', $airportId)
+        ->whereDate('date', $date)
+        ->whereNotNull('sla_id')
+        ->orderBy('sla_time_in')
+        ->get();
 
-        // Step 1: Assign sequences that fully fall within one shift
-        $assignedSequenceIds = [];
-        $groupedByFlight = $unassignedSequences->groupBy('flight_id');
+    $AllowEarlyMinutes = 120;
+    $graceMinutes = 20;
 
-        foreach ($groupedByFlight as $flightId => $sequences) {
-            if (!$flightId) continue;
+    $assignedSequenceIds = [];
+    $assignedFlightIds = []; // Track flights already assigned
+    $firstSlaInTimePerShift = [];
 
-            $startTime = $sequences->min('sla_time_in');
-            $endTime = $sequences->max('sla_time_out');
-            $startTimeOnly = Carbon::parse($startTime)->format('H:i:s');
-            $endTimeOnly = Carbon::parse($endTime)->format('H:i:s');
+    foreach ($shifts as $shift) {
+        // Parse shift times as pure time values
+        $shiftStartStr = date('H:i:s', strtotime($shift->start_time));
+        $shiftEndStr = date('H:i:s', strtotime($shift->end_time));
 
-            // Find shift where entire flight service range fits
-            $perfectShift = $shifts->first(function ($shift) use ($startTimeOnly, $endTimeOnly) {
-                // Constraint 1: SLA must fully fit in shift
-                $fitsInShift = $startTimeOnly >= $shift->start_time && $endTimeOnly <= $shift->end_time;
+        $shiftStart = strtotime("1970-01-01 $shiftStartStr UTC");
+        $shiftEnd = strtotime("1970-01-01 $shiftEndStr UTC");
 
-                // Constraint 2: Start should not be too far from shift start (e.g., max 1 hour gap)
-                $maxAllowedIdleStartGap = 130 * 60; // 1 hour in seconds
-                $gap = strtotime($startTimeOnly) - strtotime($shift->start_time);
-                $maxAllowedIdleEndGap = 180 * 60; // 1 hour in seconds
-                $endgap = strtotime($shift->end_time) - strtotime($endTimeOnly);
+        // Handle overnight shifts
+        $isOvernightShift = $shiftEnd <= $shiftStart;
+        if ($isOvernightShift) {
+            $shiftEnd += 24 * 3600;
+        }
 
-                return $fitsInShift
-                    && $gap <= $maxAllowedIdleStartGap
-                    && $endgap <= $maxAllowedIdleEndGap;
-            });
+        // Calculate shift duration
+        $shiftDuration = $shiftEnd - $shiftStart;
 
-            if ($perfectShift) {
+        // Define full scheduling window based on shift start & early access
+        $windowStart = $shiftStart - $AllowEarlyMinutes * 60;
+        $windowEnd = $shiftEnd + $graceMinutes * 60;
+
+        // Group unassigned sequences by flight
+        $sequencesByFlight = $unassignedSequences
+            ->filter(fn($seq) => !in_array($seq->id, $assignedSequenceIds) && !in_array($seq->flight_id, $assignedFlightIds))
+            ->groupBy('flight_id');
+
+        // Find first SLA in time for this shift
+        $firstSlaInTimeForShift = null;
+
+        foreach ($sequencesByFlight as $flightId => $sequences) {
+            foreach ($sequences as $sequence) {
+                // Parse SLA times
+                $slaInTimeStr = date('H:i:s', strtotime($sequence->sla_time_in));
+                $slaOutTimeStr = date('H:i:s', strtotime($sequence->sla_time_out));
+
+                $slaIn = strtotime("1970-01-01 $slaInTimeStr UTC");
+                $slaOut = strtotime("1970-01-01 $slaOutTimeStr UTC");
+
+                // Handle overnight wrap
+                if ($isOvernightShift && $slaIn < $shiftStart) {
+                    $slaIn += 24 * 3600;
+                    $slaOut += 24 * 3600;
+                }
+
+                // Match condition to find first SLA
+                if ($slaIn >= $windowStart && $slaOut <= $windowEnd) {
+                    if ($firstSlaInTimeForShift === null || $slaIn < $firstSlaInTimeForShift) {
+                        $firstSlaInTimeForShift = $slaIn;
+                    }
+                    break; // no need to check more SLAs from same flight
+                }
+            }
+        }
+
+        // Skip if no flight matched
+        if ($firstSlaInTimeForShift === null) {
+            continue;
+        }
+
+        // Save first SLA in time
+        $firstSlaInTimePerShift[$shift->id] = date('H:i:s', $firstSlaInTimeForShift);
+
+        // Recalculate adjusted end time
+        $adjustedEndTime = $firstSlaInTimeForShift + $shiftDuration;
+        $adjustedEndTimeWithGrace = $adjustedEndTime + $graceMinutes * 60;
+
+        // Now loop through flights and assign all SLAs if any match
+        foreach ($sequencesByFlight as $flightId => $sequences) {
+            $anySlaMatches = false;
+
+            // First pass: check if any SLA matches
+            foreach ($sequences as $sequence) {
+                $slaInTimeStr = date('H:i:s', strtotime($sequence->sla_time_in));
+                $slaOutTimeStr = date('H:i:s', strtotime($sequence->sla_time_out));
+
+                $slaIn = strtotime("1970-01-01 $slaInTimeStr UTC");
+                $slaOut = strtotime("1970-01-01 $slaOutTimeStr UTC");
+
+                if ($isOvernightShift && $slaIn < $shiftStart) {
+                    $slaIn += 24 * 3600;
+                    $slaOut += 24 * 3600;
+                }
+
+                if ($slaIn >= $firstSlaInTimeForShift && $slaOut <= $adjustedEndTimeWithGrace) {
+                    $anySlaMatches = true;
+                    break;
+                }
+            }
+
+            // Second pass: assign all SLAs of matching flight
+            if ($anySlaMatches) {
                 foreach ($sequences as $sequence) {
-                    $sequence->shift_id = $perfectShift->id;
+                    $sequence->shift_id = $shift->id;
                     $sequence->save();
                     $assignedSequenceIds[] = $sequence->id;
                 }
+                $assignedFlightIds[] = $flightId;
             }
         }
-
-        // Step 2: Handle unassigned sequences individually (not based on flight anymore)
-
-        $remainingSequences = StaffSequence::with('flight', 'slaService.airlineSla.services')
-            ->whereNull('employee_id')
-            ->where('airport_id', $airportId)
-            ->whereDate('date', $date)
-            ->whereNotNull('sla_id')
-            ->whereNotIn('id', $assignedSequenceIds)
-            ->orderBy('sla_time_in')
-            ->get();
-
-        $groupedByFlight = $remainingSequences->groupBy('flight_id');
-
-        foreach ($groupedByFlight as $flightId => $sequences) {
-            $bestShift = null;
-            $bestMatchCount = 0;
-            $bestMatchingSequences = [];
-
-            $logFlightInfo = "Flight ID: $flightId";
-
-            foreach ($shifts as $shift) {
-                $matching = [];
-                $shiftStart = strtotime($shift->start_time);
-                $shiftEnd = strtotime($shift->end_time);
-                $logShiftReason = [];
-
-                foreach ($sequences as $seq) {
-                    $seqId = $seq->id;
-                    $seqStart = strtotime(Carbon::parse($seq->sla_time_in)->format('H:i:s'));
-                    $seqEnd = strtotime(Carbon::parse($seq->sla_time_out)->format('H:i:s'));
-
-                    $gapAtStart = $seqStart - $shiftStart;
-                    $gapAtEnd = $shiftEnd - $seqEnd;
-
-                    $maxStartGap = 2 * 60 * 60; // 2 hrs
-                    $maxEndGap = 3 * 60 * 60;   // 3 hrs
-
-                    $overlaps = $seqEnd > $shiftStart && $seqStart < $shiftEnd;
-
-                    if (!$overlaps) {
-                        $logShiftReason[] = "SLA $seqId does not overlap shift {$shift->name}";
-                        continue;
-                    }
-
-                    if ($gapAtStart > $maxStartGap) {
-                        $logShiftReason[] = "SLA $seqId starts too late in shift {$shift->name} (gap: " . gmdate("H:i:s", $gapAtStart) . ")";
-                        continue;
-                    }
-
-                    // if ($gapAtEnd > $maxEndGap) {
-                    //     $logShiftReason[] = "SLA $seqId ends too early before shift {$shift->name} ends (gap: " . gmdate("H:i:s", $gapAtEnd) . ")";
-                    //     continue;
-                    // }
-
-                    // Valid sequence for this shift
-                    $matching[] = $seq;
-                }
-
-                if (count($matching) > $bestMatchCount) {
-                    $bestMatchCount = count($matching);
-                    $bestShift = $shift;
-                    $bestMatchingSequences = $matching;
-                }
-
-                // Log why other sequences didn't match this shift
-                if (!empty($logShiftReason)) {
-                    Log::info("$logFlightInfo — Shift {$shift->name} analysis:", $logShiftReason);
-                }
-            }
-
-            if ($bestShift && $bestMatchCount > 0) {
-                foreach ($bestMatchingSequences as $matchedSeq) {
-                    $matchedSeq->shift_id = $bestShift->id;
-                    $matchedSeq->save();
-                    $assignedSequenceIds[] = $matchedSeq->id;
-                }
-                Log::info("$logFlightInfo — Assigned to best shift '{$bestShift->name}' with {$bestMatchCount} matched SLAs.");
-            } else {
-                foreach ($sequences as $seq) {
-                    $seq->row = 498;
-                    $seq->save();
-                }
-                Log::warning("$logFlightInfo — No suitable shift found. All SLAs marked for manual review.");
-            }
-        }
-
-
-        return response()->json(['message' => 'Smart shift assignment completed.']);
     }
+
+    return response()->json([
+        'message' => 'SLAs grouped by flight and assigned to shifts',
+        'first_sla_in_times' => $firstSlaInTimePerShift,
+        'total_assigned' => count($assignedSequenceIds),
+    ]);
+}
+
+
+
 
     // public function staffSequenceAutoAssign(Request $request)
     // {
@@ -3173,6 +3164,7 @@ class StaffWatchController extends Controller
         // Group sequences by flight_id
         // $groupedSequences = $unassignedSequences->groupBy('flight_id');
         $groupedSequences = $unassignedSequences
+            ->where('shift_id', 1)
             ->whereNotNull('shift_id')
             ->groupBy('shift_id')
             ->map(function ($sequences) {
@@ -3231,8 +3223,6 @@ class StaffWatchController extends Controller
         //         }
         //     }
         // }
-
-
 
         return response()->json([
             'message' => 'Staff sequences assigned (no eligibility check, grouped by flight)',
