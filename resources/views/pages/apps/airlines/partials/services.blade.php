@@ -1,3 +1,14 @@
+<style>
+    #kt_table_airline_service thead th.dtfc-fixed-right {
+        overflow: visible !important;
+        position: relative !important;
+        /* ensure relative for absolute positioning */
+    }
+
+    .scroll-indicator-arrow {
+        z-index: 10;
+    }
+</style>
 <ul class="nav nav-tabs nav-line-tabs ps-5" id="myTab" role="tablist">
     @can('Services List View')
         <li class="nav-item-inner" role="presentation">
@@ -405,10 +416,9 @@
                         const $tableWrapper = $('#kt_table_airline_service').closest(
                             '.dataTables_wrapper');
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                            .first(); // Use first to avoid multiple matches
+                            .first();
                         enableHorizontalScrollOnDrag($scrollBody);
                     }
-
                 });
 
                 function ServiceLogDataFetch() {
