@@ -148,7 +148,7 @@ class FlightCommController extends Controller
             'arrival_airport_id', 'scheduled_departure_time', 'scheduled_arrival_time', 'status',
             'aircraft_id', 'std', 'atd', 'sta', 'ata')
             ->with([
-                'airline:id,picture', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'aircraft:id,name,aircraft_type_id',
+                'airline:id,picture,mobile_logo', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'aircraft:id,name,aircraft_type_id',
                 'aircraft.aircraftType:id,icao', 'flightDelays:id,flight_id,delay_type,delay_code,delay_date'
             ])
             ->withCount([
