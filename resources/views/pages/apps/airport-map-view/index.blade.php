@@ -1,7 +1,7 @@
 <x-fullscreen-layout>
 
     @section('title')
-        Map View
+        Map View -
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
 
@@ -475,7 +475,7 @@
             </div>
             <div class="map position-relative w-100">
                 <div style="position: relative; padding-bottom:75%; height: 0; overflow: hidden;">
-                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
+                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;">
                     </div>
                 </div>
             </div>
@@ -2276,39 +2276,39 @@
                     transition: all 0.3s ease;
                     backdrop-filter: blur(2px);
                     margin-left: 15px;
+                    top: -15px;
                 }
 
                 /* Connection line from badge to aircraft */
-                // .badge-tail .fs-8::before,
-                // .badge-tail .last_updated_date_class::before {
-                //     content: '';
-                //     position: absolute;
-                //     top: 50%;
-                //     left: 50%;
-                //     width: 30px;
-                //     height: 2px;
-                //     background: rgba(50, 50, 50, 0.7);
-                //     transform-origin: left center;
-                //     z-index: 99;
-                //     pointer-events: none;
-                // }
+                .badge-tail .fs-8::before,
+                .badge-tail .last_updated_date_class::before {
+                    content: '';
+                    position: absolute;
+                    top: 50%;
+                    right: -25px;
+                    width: 25px;
+                    height: 1px;
+                    background: rgba(255, 255, 255, 0.8);
+                    z-index: 98;
+                    pointer-events: none;
+                }
 
                 /* Arrow pointing toward aircraft */
-                // .badge-tail .fs-8::after,
-                // .badge-tail .last_updated_date_class::after {
-                //     content: '';
-                //     position: absolute;
-                //     top: 50%;
-                //     left: 50%;
-                //     transform: translate(28px, -50%);
-                //     width: 0;
-                //     height: 0;
-                //     border-top: 4px solid transparent;
-                //     border-bottom: 4px solid transparent;
-                //     border-left: 6px solid rgba(50, 50, 50, 0.7);
-                //     z-index: 99;
-                //     pointer-events: none;
-                // }
+                .badge-tail .fs-8::after,
+                .badge-tail .last_updated_date_class::after {
+                    content: '';
+                    position: absolute;
+                    top: 50%;
+                    right: -30px;
+                    transform: translateY(-50%);
+                    width: 0;
+                    height: 0;
+                    border-top: 3px solid transparent;
+                    border-bottom: 3px solid transparent;
+                    border-left: 5px solid rgba(255, 255, 255, 0.8);
+                    z-index: 98;
+                    pointer-events: none;
+                }
 
                 /* Sequential badge spacing */
                 .flight-label > div:not(:first-child) {
