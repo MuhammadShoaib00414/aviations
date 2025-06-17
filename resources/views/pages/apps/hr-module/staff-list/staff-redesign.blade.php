@@ -241,6 +241,9 @@
                             "render": function(data, type, row) {
                                 if (!row.viewed_signed) {
                                     return `
+                                    @can('Staff Profile Read & Sign Edit')
+                                        
+                                    
                             <td style="border: 1px solid #ddd !important;" class="text-start">
                                 <div class="text-danger text-nowrap">
                                     Please view or download the document and then sign it.
@@ -252,7 +255,7 @@
                                 <div class="btn-group btn-group-sx p-0" role="group">
                                     <button type="button" class="submitButton submitButton-green confirmBtn rounded ms-0" data-id="${row.read_id}">Confirm</button>
                                 </div>
-                            </td>`;
+                            </td>@endcan`;
                                 } else {
                                     return `<td style="border: 1px solid #ddd !important;">✔️ Signed</td>`;
                                 }

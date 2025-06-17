@@ -10,7 +10,7 @@
             </ul>
         </div>
     </div>
-    <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+    <ul class="nav nav-tabs nav-line-tabs my-2" role="tablist">
         @can('Main Dashboard')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" href="#DashboardTab" data-bs-toggle="tab"
@@ -23,7 +23,7 @@
         @can('Company Settings')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#Companysettings" data-bs-toggle="tab"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0">
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-3 text-dark rounded border-0">
                     Company Settings
                 </a>
             </li>
@@ -31,7 +31,7 @@
         @can('Notification Settings View')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#notificationSettings" data-bs-toggle="tab"
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0">
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-3 text-dark rounded border-0">
                     Notification Settings
                 </a>
             </li>

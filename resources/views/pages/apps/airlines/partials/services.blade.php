@@ -412,37 +412,6 @@
                             data: 'actions'
                         },
                     ],
-                    drawCallback: function(settings) {
-                        const $tableWrapper = $('#kt_table_airline_service').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                            .first();
-
-                        // Show arrow only if horizontal scroll is possible
-                        if ($scrollBody[0].scrollWidth > $scrollBody.outerWidth()) {
-                            // Target the fixed right header cell in original table
-                            const $rightFixedHeader = $(
-                                    '#kt_table_airline_service thead th.dtfc-fixed-right')
-                                .first();
-
-                            if ($rightFixedHeader.length) {
-                                // Remove any existing arrow to avoid duplicates
-                                $rightFixedHeader.find('.scroll-indicator-arrow').remove();
-
-                                // Append the arrow with styles and tooltip
-                                $rightFixedHeader.css('position', 'relative').append(
-                                    '<span class="scroll-indicator-arrow" title="Scroll right for more" ' +
-                                    'style="position:absolute; right:5px; top:50%; transform: translateY(-50%); ' +
-                                    'font-size:18px; color:#666; cursor:pointer; user-select:none;">&#8594;</span>'
-                                );
-                            }
-                        } else {
-                            // Remove arrow if no horizontal scroll
-                            $('#kt_table_airline_service thead th.dtfc-fixed-right .scroll-indicator-arrow')
-                                .remove();
-                        }
-                    },
-
                     initComplete: function() {
                         const $tableWrapper = $('#kt_table_airline_service').closest(
                             '.dataTables_wrapper');

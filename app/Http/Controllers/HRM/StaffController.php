@@ -1370,7 +1370,7 @@ class StaffController extends Controller
 
         $PositionById  = Position::find($request['designation_id']);
         $role = null;
-        if (!empty($PositionById)) {
+        if ($PositionById != null) {
             $role = Role::find($PositionById->role_id);
         } else {
             $role = Role::where('name', 'User')->first();

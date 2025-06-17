@@ -141,7 +141,7 @@
             </div>
         </div>
     </div>
-    @can('Folder Structure Create')
+    @can('Airline Detail Library Folder Create')
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
             data-bs-target="#Create-Folder">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
