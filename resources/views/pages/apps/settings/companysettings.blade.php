@@ -42,12 +42,22 @@
     <h3 class="mt-3 mb-0 ms-5">General Setting</h3>
     <div class="row ps-3">
         <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="company_name">Upload Logo</label>
+            <label class="fs-7 mb-0 ms-2 w-115px" for="company_name">Upload Logo</label>
             <img id="imagePreview" class="logo-img mw-175px mh-150px"
-                src="{{ $logo ? asset($logo->logo_path) : 'https://via.placeholder.com/150' }}" alt="Default Image">
-            <!-- Hidden File Input -->
+                src="{{ $logo && $logo->logo_path ? asset($logo->logo_path) : asset('storage/airline_img/Upload.jpg') }}"
+                alt="Default Image">
+
             <input type="file" id="fileInput" style="display: none;" accept="image/*">
         </div>
+        @can('Company Settings Create')
+            <div class="col">
+                <div class="d-flex justify-content-end">
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0">Save<i
+                            class="fa-save fa-solid"></i></button>
+                </div>
+            </div>
+        @endcan
     </div>
     <div class="row ps-3">
         <div class="col-lg-8 col-sm-6 my-5 d-flex align-items-center">
@@ -101,26 +111,25 @@
             <label class="fs-7 mb-0 mx-2 w-125px" for="">Address</label>
             <textarea class="input rounded ms-2" type="text" name="company_address" id="company_address">{{ old('company_address', $logo->company_address ?? '') }}</textarea>
         </div>
-        <hr class="my-2">
+        <hr class="my-9">
     </div>
     <div class="row ps-3">
         <h3 class="mt-3 mb-0 ms-2">Notification Setting</h3>
         <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
             <label class="fs-7 mb-0 ms-2 w-175px" for="notification_audio">Upload Notification Sound</label>
-            <input class="input rounded h-25px" type="file" id="notification_audio" name="notification_audio"
-                accept="audio/*">
+            <input class="input rounded h-25px w-200px" type="file" id="notification_audio"
+                name="notification_audio" accept="audio/*">
         </div>
-        <hr class="my-2">
-    </div>
-    @can('Company Settings Create')
-        <div class="col-12">
-            <div class="d-flex justify-content-end">
-                <button type="submit"
-                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
-                        class="fa-save fa-solid"></i></button>
+        @can('Company Settings Create')
+            <div class="col">
+                <div class="d-flex justify-content-end">
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0">Save<i
+                            class="fa-save fa-solid"></i></button>
+                </div>
             </div>
-        </div>
-    @endcan
+        @endcan
+    </div>
 </form>
 
 <div id="response-message" style="margin-top: 10px;"></div>
