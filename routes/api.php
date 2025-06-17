@@ -53,6 +53,8 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
     });
 
    Route::prefix('flight-comm')->group(function () {
+
+      Route::post('upload-logo', [FlightCommController::class, 'uploadLogo']);
       Route::post('all-flights', [FlightCommController::class, 'allFlights']);
       Route::post('get-flight-details', [FlightCommController::class, 'flightDetails']);
       Route::post('get-chat', [FlightCommController::class, 'getChat']);

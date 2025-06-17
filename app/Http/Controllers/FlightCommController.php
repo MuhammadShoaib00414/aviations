@@ -1020,6 +1020,8 @@ class FlightCommController extends Controller
 
     public function fhr_save(Request $request, FlightChatNotifier $notifier)
     {
+//        return $request->all();
+
         fhr_save($request ,$notifier);
         return response()->json(['status' => 'success']);
     }
@@ -1030,11 +1032,19 @@ class FlightCommController extends Controller
 
         $data = occ_save($request,$notifier);
 
+
+        return response()->json([
+            'status' => true,
+            'flight_ids' => $flight_ids,
+        ]);
+
+
         return response()->json($flight_id);
     }
 
     public function pts_save(Request $request, FlightChatNotifier $notifier)
     {
+
         $flight_id = $request->flight_id;
 
         pts_save($request ,$notifier);

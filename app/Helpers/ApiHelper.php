@@ -2375,516 +2375,6 @@ if (!function_exists('pts_save')) {
         $flight_id = $request->flight_id;
 
         $Pts_exist = Pts::where('flight_id', $flight_id)->first();
-        // $all_doors_and_panels_closed = $request->all_doors_and_panels_are_closed ? 1 : '';
-
-        // Group 1
-        $group_1 = "";
-        $pts_data = [];
-        $utc_or_local = isset($request->utc_or_local) ? $request->utc_or_local : '';
-
-        $jetway_steps = !empty($request->jetway_steps) ? $request->jetway_steps : '';
-        $jetway_on = !empty($request->jetway_on) ? $request->jetway_on : '';
-        $back_steps_used = !empty($request->back_steps_used) ? $request->back_steps_used : '';
-        $first_pax_off = !empty($request->first_pax_off) ? $request->first_pax_off : '';
-        $last_pax_off = !empty($request->last_pax_off) ? $request->last_pax_off : '';
-        $clearners_on_board = !empty($request->clearners_on_board) ? $request->clearners_on_board : '';
-        $clearners_off_board = !empty($request->clearners_off_board) ? $request->clearners_off_board : '';
-        $fueling_start = !empty($request->fueling_start) ? $request->fueling_start : '';
-        $fueling_completed = !empty($request->fueling_completed) ? $request->fueling_completed : '';
-        $gate_open = !empty($request->gate_open) ? $request->gate_open : '';
-        $crew_at_gate = !empty($request->crew_at_gate) ? $request->crew_at_gate : '';
-        $first_pax_on_board = !empty($request->first_pax_on_board) ? $request->first_pax_on_board : '';
-        $last_pax_on_board = !empty($request->last_pax_on_board) ? $request->last_pax_on_board : '';
-        $first_bag_loaded = !empty($request->first_bag_loaded) ? $request->first_bag_loaded : '';
-        $last_bag_loaded = !empty($request->last_bag_loaded) ? $request->last_bag_loaded : '';
-        $bag_search_started = !empty($request->bag_search_started) ? $request->bag_search_started : '';
-        $bag_search_finished = !empty($request->bag_search_finished) ? $request->bag_search_finished : '';
-        $loadsheet_on_board = !empty($request->loadsheet_on_board) ? $request->loadsheet_on_board : '';
-        $all_doors_closed = !empty($request->all_doors_closed) ? $request->all_doors_closed : '';
-        $jetway_steps_off = !empty($request->jetway_steps_off) ? $request->jetway_steps_off : '';
-        $tug_connected = !empty($request->tug_connected) ? $request->tug_connected : '';
-        $final_walk_around = !empty($request->final_walk_around) ? $request->final_walk_around : '';
-        $pilot_headset = !empty($request->pilot_headset) ? $request->pilot_headset : '';
-        $ready_to_go = !empty($request->ready_to_go) ? $request->ready_to_go : '';
-        $pushback = !empty($request->pushback) ? $request->pushback : '';
-        $cabin_bags_at_checkin = !empty($request->cabin_bags_at_checkin) ? $request->cabin_bags_at_checkin : '';
-        $cabin_bags_at_gate = !empty($request->cabin_bags_at_gate) ? $request->cabin_bags_at_gate : '';
-
-        $all_doors_and_panels_are_closed = !empty($request->all_doors_and_panels_are_closed) && ($request->all_doors_and_panels_are_closed == "Yes") ? $request->all_doors_and_panels_are_closed : '';
-
-        $ckin_open = !empty($request->ckin_open) ? $request->ckin_open : '';
-        $ckin_closed = !empty($request->ckin_closed) ? $request->ckin_closed : '';
-        $accepted_pax = !empty($request->accepted_pax) ? $request->accepted_pax : '';
-        $boarding_start_time = !empty($request->boarding_start_time) ? $request->boarding_start_time : '';
-        $pre_boarding_started = !empty($request->pre_boarding_started) ? $request->pre_boarding_started : '';
-        $first_pax_boarding_at_gate = !empty($request->first_pax_boarding_at_gate) ? $request->first_pax_boarding_at_gate : '';
-        $last_pax_boarding_at_gate = !empty($request->last_pax_boarding_at_gate) ? $request->last_pax_boarding_at_gate : '';
-        $gate_bags_collects_by_loading_team = !empty($request->gate_bags_collects_by_loading_team) ? $request->gate_bags_collects_by_loading_team : '';
-
-        $catering_start = !empty($request->catering_start) ? $request->catering_start : '';
-        $catering_end = !empty($request->catering_end) ? $request->catering_end : '';
-        $first_bag_offloaded = !empty($request->first_bag_offloaded) ? $request->first_bag_offloaded : '';
-        $last_bag_offloaded = !empty($request->last_bag_offloaded) ? $request->last_bag_offloaded : '';
-        $first_bag_baggage_belt = !empty($request->first_bag_baggage_belt) ? $request->first_bag_baggage_belt : '';
-        $last_bag_baggage_belt = !empty($request->last_bag_baggage_belt) ? $request->last_bag_baggage_belt : '';
-
-        $mhb_ahl = !empty($request->mhb_ahl) ? $request->mhb_ahl : '';
-        $mhb_ohd = !empty($request->mhb_ohd) ? $request->mhb_ohd : '';
-        $mhb_dhr = !empty($request->mhb_dhr) ? $request->mhb_dhr : '';
-
-
-        $group_1 .= '<table class="table chat-table"><tbody>';
-
-        if (!empty($jetway_steps)) {
-            $jetway_steps = !empty($jetway_steps) ? highlightChanges($Pts_exist->jetway_steps ?? '', $jetway_steps) : ($Pts_exist->jetway_steps ?? null);
-
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>JETWAY / STEPS</td>';
-            $group_1 .= '<th>' . $jetway_steps . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($jetway_on)) {
-            $jetway_on = !empty($jetway_on) ? highlightChanges($Pts_exist->jetway_on ?? '', $jetway_on) : $Pts_exist->jetway_on ?? null;
-
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>JETWAY ON</td>';
-            $group_1 .= '<th>' . $jetway_on . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($back_steps_used)) {
-            $back_steps_used = !empty($back_steps_used) ? highlightChanges($Pts_exist->back_steps_used ?? '', $back_steps_used) : $Pts_exist->back_steps_used ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>BACK STEPS USED</td>';
-            $group_1 .= '<th>' . $back_steps_used . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($first_pax_off)) {
-            $first_pax_off = !empty($first_pax_off) ? highlightChanges($Pts_exist->first_pax_off ?? '', $first_pax_off) : $Pts_exist->first_pax_off ?? null;
-
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>FIRST PAX OFF</td>';
-            $group_1 .= '<th>' . $first_pax_off . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($last_pax_off)) {
-            $last_pax_off = !empty($last_pax_off) ? highlightChanges($Pts_exist->last_pax_off ?? '', $last_pax_off) : $Pts_exist->last_pax_off ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>LAST PAX OFF</td>';
-            $group_1 .= '<th>' . $last_pax_off . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($clearners_off_board)) {
-            $clearners_on_board = !empty($clearners_on_board) ? highlightChanges($Pts_exist->clearners_on_board ?? '', $clearners_on_board) : $Pts_exist->clearners_on_board ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>CLEANERS ON BOARD</td>';
-            $group_1 .= '<th>' . $clearners_on_board . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($clearners_off_board)) {
-            $clearners_off_board = !empty($clearners_off_board) ? highlightChanges($Pts_exist->clearners_off_board ?? '', $clearners_off_board) : $Pts_exist->clearners_off_board ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>CLEANERS OFF</td>';
-            $group_1 .= '<th>' . $clearners_off_board . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($fueling_start)) {
-            $fueling_start = !empty($fueling_start) ? highlightChanges($Pts_exist->fueling_start ?? '', $fueling_start) : $Pts_exist->fueling_start ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>FUELLING START</td>';
-            $group_1 .= '<th>' . $fueling_start . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($fueling_completed)) {
-            $fueling_completed = !empty($fueling_completed) ? highlightChanges($Pts_exist->fueling_completed ?? '', $fueling_completed) : $Pts_exist->fueling_completed ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>FUELLING COMPLETED</td>';
-            $group_1 .= '<th>' . $fueling_completed . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($gate_open)) {
-            $gate_open = !empty($gate_open) ? highlightChanges($Pts_exist->gate_open ?? '', $gate_open) : $Pts_exist->gate_open ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>GATE OPEN</td>';
-            $group_1 .= '<th>' . $gate_open . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($crew_at_gate)) {
-            $crew_at_gate = !empty($crew_at_gate) ? highlightChanges($Pts_exist->crew_at_gate ?? '', $crew_at_gate) : $Pts_exist->crew_at_gate ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>CREW AT GATE</td>';
-            $group_1 .= '<th>' . $crew_at_gate . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($first_pax_on_board)) {
-            $first_pax_on_board = !empty($first_pax_on_board) ? highlightChanges($Pts_exist->first_pax_on_board ?? '', $first_pax_on_board) : $Pts_exist->first_pax_on_board ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>1ST PAX ON BOARD</td>';
-            $group_1 .= '<th>' . $first_pax_on_board . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($last_pax_on_board)) {
-            $last_pax_on_board = !empty($last_pax_on_board) ? highlightChanges($Pts_exist->last_pax_on_board ?? '', $last_pax_on_board) : $Pts_exist->last_pax_on_board ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>LAST PAX ON BOARD</td>';
-            $group_1 .= '<th>' . $last_pax_on_board . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($first_bag_loaded)) {
-            $first_bag_loaded = !empty($first_bag_loaded) ? highlightChanges($Pts_exist->first_bag_loaded ?? '', $first_bag_loaded) : $Pts_exist->first_bag_loaded ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>1ST BAG LOADED</td>';
-            $group_1 .= '<th>' . $first_bag_loaded . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($last_bag_loaded)) {
-            $last_bag_loaded = highlightChanges(
-                $Pts_exist->last_bag_loaded ?? '',
-                $last_bag_loaded
-            ) ?: ($Pts_exist->last_bag_loaded ?? null);
-
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>LAST BAG LOADED</td>';
-            $group_1 .= '<th>' . $last_bag_loaded . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($first_bag_offloaded)) {
-            $first_bag_offloaded = highlightChanges(
-                $Pts_exist->first_bag_offloaded ?? '',
-                $first_bag_offloaded
-            ) ?: ($Pts_exist->first_bag_offloaded ?? null);
-
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>1ST BAG OFFLOADED</td>';
-            $group_1 .= '<th>' . $first_bag_offloaded . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($last_bag_offloaded)) {
-            $last_bag_offloaded = highlightChanges(
-                $Pts_exist->last_bag_offloaded ?? '',
-                $last_bag_offloaded
-            ) ?: ($Pts_exist->last_bag_offloaded ?? null);
-
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>LAST BAG OFFLOADED</td>';
-            $group_1 .= '<th>' . $last_bag_offloaded . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-
-        if (!empty($bag_search_started)) {
-            $bag_search_started = !empty($bag_search_started) ? highlightChanges($Pts_exist->bag_search_started ?? '', $bag_search_started) : $Pts_exist->bag_search_started ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>BAG SEARCH STARTED</td>';
-            $group_1 .= '<th>' . $bag_search_started . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($bag_search_finished)) {
-            $bag_search_finished = !empty($bag_search_finished) ? highlightChanges($Pts_exist->bag_search_finished ?? '', $bag_search_finished) : $Pts_exist->bag_search_finished ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>BAG SEARCH FINISHED</td>';
-            $group_1 .= '<th>' . $bag_search_finished . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($loadsheet_on_board)) {
-            $loadsheet_on_board = !empty($loadsheet_on_board) ? highlightChanges($Pts_exist->loadsheet_on_board ?? '', $loadsheet_on_board) : $Pts_exist->loadsheet_on_board ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>LOADSHEET ON BOARD</td>';
-            $group_1 .= '<th>' . $loadsheet_on_board . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($all_doors_closed)) {
-            $all_doors_closed = !empty($all_doors_closed) ? highlightChanges($Pts_exist->all_doors_closed ?? '', $all_doors_closed) : $Pts_exist->all_doors_closed ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>ALL DOORS CLOSED</td>';
-            $group_1 .= '<th>' . $all_doors_closed . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($jetway_steps_off)) {
-            $jetway_steps_off = !empty($jetway_steps_off) ? highlightChanges($Pts_exist->jetway_steps_off ?? '', $jetway_steps_off) : $Pts_exist->jetway_steps_off ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>JETWAY/STEPS OFF</td>';
-            $group_1 .= '<th>' . $jetway_steps_off . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($tug_connected)) {
-            $tug_connected = !empty($tug_connected) ? highlightChanges($Pts_exist->tug_connected ?? '', $tug_connected) : $Pts_exist->tug_connected ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>TUG CONNECTED</td>';
-            $group_1 .= '<th>' . $tug_connected . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($final_walk_around)) {
-            $final_walk_around = !empty($final_walk_around) ? highlightChanges($Pts_exist->final_walk_around ?? '', $final_walk_around) : $Pts_exist->final_walk_around ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>FINAL WALK AROUND</td>';
-            $group_1 .= '<th>' . $final_walk_around . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($pilot_headset)) {
-            $pilot_headset = !empty($pilot_headset) ? highlightChanges($Pts_exist->pilot_headset ?? '', $pilot_headset) : $Pts_exist->pilot_headset ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>PILOT HEADSET</td>';
-            $group_1 .= '<th>' . $pilot_headset . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($ready_to_go)) {
-            $ready_to_go = !empty($ready_to_go) ? highlightChanges($Pts_exist->ready_to_go ?? '', $ready_to_go) : $Pts_exist->ready_to_go ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>READY TO GO</td>';
-            $group_1 .= '<th>' . $ready_to_go . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($pushback)) {
-            $pushback = !empty($pushback) ? highlightChanges($Pts_exist->pushback ?? '', $pushback) : $Pts_exist->pushback ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>PUSHBACK</td>';
-            $group_1 .= '<th>' . $pushback . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($cabin_bags_at_checkin)) {
-            $cabin_bags_at_checkin = !empty($cabin_bags_at_checkin) ? highlightChanges($Pts_exist->cabin_bags_at_checkin ?? '', $cabin_bags_at_checkin) : $Pts_exist->cabin_bags_at_checkin ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>CABIN BAGS AT CHECK-IN</td>';
-            $group_1 .= '<th>' . $cabin_bags_at_checkin . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($cabin_bags_at_gate)) {
-            $cabin_bags_at_gate = !empty($cabin_bags_at_gate) ? highlightChanges($Pts_exist->cabin_bags_at_gate ?? '', $cabin_bags_at_gate) : $Pts_exist->cabin_bags_at_gate ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>CABIN BAGS AT GATE</td>';
-            $group_1 .= '<th>' . $cabin_bags_at_gate . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($all_doors_and_panels_are_closed)) {
-
-            $all_doors_and_panels_are_closed = "Yes";
-
-            if (
-                !empty($Pts_exist->all_doors_and_panels_are_closed)
-                && $all_doors_and_panels_are_closed != "Yes"
-            ) {
-                $all_doors_and_panels_are_closed = "Yes";
-            }
-
-            // Add row to group
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>ALL DOORS AND PANEL ARE CLOSED</td>';
-            $group_1 .= '<th>' . $all_doors_and_panels_are_closed . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($ckin_open)) {
-            $ckin_open = !empty($ckin_open) ? highlightChanges($Pts_exist->ckin_open ?? '', $ckin_open) : $Pts_exist->ckin_open ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>CKIN OPENED</td>';
-            $group_1 .= '<th>' . $ckin_open . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($ckin_closed)) {
-            $ckin_closed = !empty($ckin_closed) ? highlightChanges($Pts_exist->ckin_closed ?? '', $ckin_closed) : $Pts_exist->ckin_closed ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>CKIN CLOSED</td>';
-            $group_1 .= '<th>' . $ckin_closed . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($catering_start)) {
-            $catering_start = !empty($catering_start) ? highlightChanges($Pts_exist->catering_start ?? '', $catering_start) : $Pts_exist->catering_start ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>CATERING LOADING STARTED</td>';
-            $group_1 .= '<th>' . $catering_start . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($catering_end)) {
-            $catering_end = !empty($catering_end) ? highlightChanges($Pts_exist->catering_end ?? '', $catering_end) : $Pts_exist->catering_end ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>CATERING LOADING COMPLETED</td>';
-            $group_1 .= '<th>' . $catering_end . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($accepted_pax)) {
-            $accepted_pax = !empty($accepted_pax) ? highlightChanges($Pts_exist->accepted_pax ?? '', $accepted_pax) : $Pts_exist->accepted_pax ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>ACCEPTED PAX</td>';
-            $group_1 .= '<th>' . $accepted_pax . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($boarding_start_time)) {
-            $boarding_start_time = !empty($boarding_start_time) ? highlightChanges($Pts_exist->boarding_start_time ?? '', $boarding_start_time) : $Pts_exist->boarding_start_time ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>BOARDING START TIME</td>';
-            $group_1 .= '<th>' . $boarding_start_time . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($pre_boarding_started)) {
-            $pre_boarding_started = !empty($pre_boarding_started) ? highlightChanges($Pts_exist->pre_boarding_started ?? '', $pre_boarding_started) : $Pts_exist->pre_boarding_started ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>PRE-BOARDING STARTED</td>';
-            $group_1 .= '<th>' . $pre_boarding_started . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($first_pax_boarding_at_gate)) {
-            $first_pax_boarding_at_gate = !empty($first_pax_boarding_at_gate) ? highlightChanges($Pts_exist->first_pax_boarding_at_gate ?? '', $first_pax_boarding_at_gate) : $Pts_exist->first_pax_boarding_at_gate ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>1ST PAX BOARDED AT GATE</td>';
-            $group_1 .= '<th>' . $first_pax_boarding_at_gate . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($last_pax_boarding_at_gate)) {
-            $last_pax_boarding_at_gate = !empty($last_pax_boarding_at_gate) ? highlightChanges($Pts_exist->last_pax_boarding_at_gate ?? '', $last_pax_boarding_at_gate) : $Pts_exist->last_pax_boarding_at_gate ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>LAST PAX BOARDED AT GATE</td>';
-            $group_1 .= '<th>' . $last_pax_boarding_at_gate . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($gate_bags_collects_by_loading_team)) {
-            $gate_bags_collects_by_loading_team = highlightChanges(
-                $Pts_exist->gate_bags_collects_by_loading_team ?? '',
-                $gate_bags_collects_by_loading_team
-            );
-
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>GATE BAGS COLLECT BY LOADING TEAM</td>';
-            $group_1 .= '<th>' . $gate_bags_collects_by_loading_team . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($first_bag_baggage_belt)) {
-            $first_bag_baggage_belt = !empty($first_bag_baggage_belt) ? highlightChanges($Pts_exist->first_bag_baggage_belt ?? '', $first_bag_baggage_belt) : $Pts_exist->first_bag_baggage_belt ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>1ST BAG ON BAGGAGE BELT</td>';
-            $group_1 .= '<th>' . $first_bag_baggage_belt . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($last_bag_baggage_belt)) {
-            $last_bag_baggage_belt = !empty($last_bag_baggage_belt) ? highlightChanges($Pts_exist->last_bag_baggage_belt ?? '', $last_bag_baggage_belt) : $Pts_exist->last_bag_baggage_belt ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>LAST BAG ON BAGGAGE BELT</td>';
-            $group_1 .= '<th>' . $last_bag_baggage_belt . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-
-        if (!empty($mhb_ahl)) {
-            $mhb_ahl = !empty($mhb_ahl) ? highlightChanges($Pts_exist->mhb_ahl ?? '', $mhb_ahl) : $Pts_exist->mhb_ahl ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>MHB AHL</td>';
-            $group_1 .= '<th>' . $mhb_ahl . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($mhb_ohd)) {
-            $mhb_ohd = !empty($mhb_ohd) ? highlightChanges($Pts_exist->mhb_ohd ?? '', $mhb_ohd) : $Pts_exist->mhb_ohd ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>MHB OHD</td>';
-            $group_1 .= '<th>' . $mhb_ohd . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-        if (!empty($mhb_dhr)) {
-            $mhb_dhr = !empty($mhb_dhr) ? highlightChanges($Pts_exist->mhb_dhr ?? '', $mhb_dhr) : $Pts_exist->mhb_dhr ?? null;
-            $group_1 .= '<tr>';
-            $group_1 .= '<td>MHB DPR</td>';
-            $group_1 .= '<th>' . $mhb_dhr . '</th>';
-            $group_1 .= '</tr>';
-        }
-
-
-        $group_1 .= '</tbody></table>';
-
-        $group_1 = preg_replace('/\s+/', ' ', $group_1);
-        $group_1 = trim($group_1);
-
-         $pts_data = [
-            'utc_or_local' => $utc_or_local,
-            'jetway_steps' => $jetway_steps,
-            'jetway_on' => $jetway_on,
-            'back_steps_used' => $back_steps_used,
-            'first_pax_off' => $first_pax_off,
-            'last_pax_off' => $last_pax_off,
-            'clearners_on_board' => $clearners_on_board,
-            'clearners_off_board' => $clearners_off_board,
-            'fueling_start' => $fueling_start,
-            'fueling_completed' => $fueling_completed,
-            'gate_open' => $gate_open,
-            'crew_at_gate' => $crew_at_gate,
-            'first_pax_on_board' => $first_pax_on_board,
-            'last_pax_on_board' => $last_pax_on_board,
-            'first_bag_loaded' => $first_bag_loaded,
-            'last_bag_loaded' => $last_bag_loaded,
-            'bag_search_started' => $bag_search_started,
-            'bag_search_finished' => $bag_search_finished,
-            'loadsheet_on_board' => $loadsheet_on_board,
-            'all_doors_closed' => $all_doors_closed,
-            'jetway_steps_off' => $jetway_steps_off,
-            'tug_connected' => $tug_connected,
-            'final_walk_around' => $final_walk_around,
-            'pilot_headset' => $pilot_headset,
-            'ready_to_go' => $ready_to_go,
-            'pushback' => $pushback,
-            'cabin_bags_at_checkin' => $cabin_bags_at_checkin,
-            'cabin_bags_at_gate' => $cabin_bags_at_gate,
-            'all_doors_and_panels_are_closed' => $all_doors_and_panels_are_closed,
-
-            // Group 2
-            'ckin_opened' => $ckin_open ?? '',
-            'ckin_closed' => $ckin_closed ?? '',
-            'accepted_pax' => $accepted_pax ?? '',
-            'boarding_start_time' => $boarding_start_time ?? '',
-            'pre_boarding_started' => $pre_boarding_started ?? '',
-            'first_pax_boarding_at_gate' => $first_pax_boarding_at_gate ?? '',
-            'last_pax_boarding_at_gate' => $last_pax_boarding_at_gate ?? '',
-            'gate_bags_collects_by_loading_team' => $gate_bags_collects_by_loading_team ?? '',
-            'catering_start' => $catering_start ?? '',
-            'catering_end' => $catering_end ?? '',
-            'first_bag_offloaded' => $first_bag_offloaded ?? '',
-            'last_bag_offloaded' => $last_bag_offloaded ?? '',
-            'first_bag_baggage_belt' => $first_bag_baggage_belt ?? '',
-            'last_bag_baggage_belt' => $last_bag_baggage_belt ?? '',
-            'mhb_ahl' => $mhb_ahl ?? '',
-            'mhb_ohd' => $mhb_ohd ?? '',
-            'mhb_dhr' => $mhb_dhr ?? '',
-
-         ];
-
-
         if ($Pts_exist) {
             if (!is_null($request->utc_or_local)) {
                 $Pts_exist->utc_or_local = $request->utc_or_local;
@@ -3037,7 +2527,8 @@ if (!function_exists('pts_save')) {
                 $Pts_exist->mhb_dhr = $request->mhb_dhr;
             }
             $Pts_exist->save();
-        } else {
+        }
+        else {
             $Pts = new Pts();
             if (!is_null($request->utc_or_local)) {
                 $Pts->utc_or_local = $request->utc_or_local;
@@ -3192,35 +2683,8 @@ if (!function_exists('pts_save')) {
             $Pts->save();
         }
 
-        if (!empty($group_1)) {
 
-            $data = [
-                'flight_id' => $request->flight_id,
-                'sender_id' => Auth::user()->id,
-                'other' => "<div class='rounded'>$group_1</div>",
-                'message_from' => 'PTS',
-                 'json_data' => json_encode($pts_data),
-            ];
-
-            $chat = Chat::create($data);
-            if (!empty($chat)) {
-                $users = User::select('id')->get();
-                foreach ($users as $key => $user) {
-                    // $is_seen    =   0;
-                    if (Auth::user()->id != $user->id) {
-                        ChatRecipient::create([
-                            'chat_id' => $chat->id,
-                            'recipient_id' => $user->id,
-                        ]);
-                    }
-                }
-            }
-        }
-
-        $notifier->notify($chat);
-
-
-
+//        $notifier->notify($chat);
 
         return true;
     }
@@ -3308,38 +2772,6 @@ if (!function_exists('dsr_save')){
 if (!function_exists('fhr_save')){
     function fhr_save($request, $notifier)
     {
-        $group = "";
-        $fhr_data = [];
-        if (isset($request->records) && count($request->records) > 0) {
-
-
-            $group .= '<table class="table chat-table">
-                           <tbody>';
-            foreach ($request->records as $key => $record) {
-                $normalizedName = str_replace('_', ' ', $record['name']);
-                $record['name'] = $normalizedName;
-                $group .= '
-                    <tr>
-                        <td>' . $normalizedName . ':</td>
-                    </tr>
-                    <tr>
-                        <td><div class="border">' . $record['value'] . '</div></td>
-                    </tr>';
-
-                $fhr_data[] = [
-                    'name' => $normalizedName,
-                    'value' => $record['value'],
-                ];
-            }
-
-            $group .= '</tbody>
-                        </table>';
-        } else {
-            return;
-        }
-
-        $group = preg_replace('/\s+/', ' ', $group);
-        $group = trim($group);
 
         $flight_id = $request->flight_id;
         $records = $request->records;
@@ -3363,30 +2795,67 @@ if (!function_exists('fhr_save')){
             }
         }
 
-        $data = [
-            'flight_id' => $request->flight_id,
-            'sender_id' => Auth::user()->id,
-            'other' => "<div class='rounded'>$group</div>",
-            'message_from' => 'FHR',
-            'json_chat'    => json_encode($fhr_data),
-
-        ];
 
 
-        $chat = Chat::create($data);
-        if (!empty($chat)) {
-            $users = User::select('id')->get();
-            foreach ($users as $key => $user) {
-                // $is_seen    =   0;
-                if (Auth::user()->id != $user->id) {
-                    ChatRecipient::create([
-                        'chat_id' => $chat->id,
-                        'recipient_id' => $user->id,
-                    ]);
-                }
-            }
-        }
-        $notifier->notify($chat);
+//        $group = "";
+//        $fhr_data = [];
+//        if (isset($request->records) && count($request->records) > 0) {
+//
+//
+//            $group .= '<table class="table chat-table">
+//                           <tbody>';
+//            foreach ($request->records as $key => $record) {
+//                $normalizedName = str_replace('_', ' ', $record['name']);
+//                $record['name'] = $normalizedName;
+//                $group .= '
+//                    <tr>
+//                        <td>' . $normalizedName . ':</td>
+//                    </tr>
+//                    <tr>
+//                        <td><div class="border">' . $record['value'] . '</div></td>
+//                    </tr>';
+//
+////                $fhr_data[] = [
+////                    'name' => $normalizedName,
+////                    'value' => $record['value'],
+////                ];
+//            }
+
+//            $group .= '</tbody>
+//                        </table>';
+//        } else {
+//            return;
+//        }
+
+//        $group = preg_replace('/\s+/', ' ', $group);
+//        $group = trim($group);
+
+
+
+//        $data = [
+//            'flight_id' => $request->flight_id,
+//            'sender_id' => Auth::user()->id,
+//            'other' => "<div class='rounded'>$group</div>",
+//            'message_from' => 'FHR',
+//            'json_chat'    => json_encode($fhr_data),
+//
+//        ];
+
+
+//        $chat = Chat::create($data);
+//        if (!empty($chat)) {
+//            $users = User::select('id')->get();
+//            foreach ($users as $key => $user) {
+//                // $is_seen    =   0;
+//                if (Auth::user()->id != $user->id) {
+//                    ChatRecipient::create([
+//                        'chat_id' => $chat->id,
+//                        'recipient_id' => $user->id,
+//                    ]);
+//                }
+//            }
+//        }
+//        $notifier->notify($chat);
 
         return true;
 
@@ -3440,61 +2909,61 @@ if (!function_exists('occ_save')){
 
          $occ->save();
 
-         $group = "";
-         $occ_data = [];
-
-
+//         $group = "";
+//         $occ_data = [];
+//
+//
          $from = isset($request->from) ? $request->from : '';
          $to = isset($request->to) ? $request->to : '';
          $airline = isset($request->to) ? $request->airline : '';
          $flight_no = $flight_no ?? [];
          $airport = $airport ?? [];
          $type = $request->type ?? '';
-         $broadcast_message = isset($request->broadcast_message) ? $request->broadcast_message : '';
+//         $broadcast_message = isset($request->broadcast_message) ? $request->broadcast_message : '';
+//
+//         if (!empty($broadcast_message)) {
+//
+//
+//             $group .= '<table class="table chat-table">
+//
+//                        <tbody>
+//                        <tr>
+//                          <th>' . $broadcast_message . '</th>
+//                        </tr>
+//                        </tbody>
+//                    </table>';
+//
+//             $group = preg_replace('/\s+/', ' ', $group);
+//             $group = trim($group);
+//
+//             $occ_data = [
+//                 'broadcast_message' => $broadcast_message,
+//             ];
+//         }
+//
+//         $flight_id = $request->flight_id;
+//
+//         $data = [
+//             'flight_id' => $flight_id, // User's specific flight ID
+//             'sender_id' => Auth::user()->id,
+//             'other' => "<div class='rounded'>$group</div>",
+//             'message_from' => 'Broadcast Message',
+//             'json_chat'    => json_encode($occ_data),
+//         ];
+//         $chat = Chat::create($data);
 
-         if (!empty($broadcast_message)) {
-
-
-             $group .= '<table class="table chat-table">
-
-                        <tbody>
-                        <tr>
-                          <th>' . $broadcast_message . '</th>
-                        </tr>
-                        </tbody>
-                    </table>';
-
-             $group = preg_replace('/\s+/', ' ', $group);
-             $group = trim($group);
-
-             $occ_data = [
-                 'broadcast_message' => $broadcast_message,
-             ];
-         }
-
-         $flight_id = $request->flight_id;
-
-         $data = [
-             'flight_id' => $flight_id, // User's specific flight ID
-             'sender_id' => Auth::user()->id,
-             'other' => "<div class='rounded'>$group</div>",
-             'message_from' => 'Broadcast Message',
-             'json_chat'    => json_encode($occ_data),
-         ];
-         $chat = Chat::create($data);
-
-         if (!empty($chat)) {
-             $users = User::select('id')->get();
-             foreach ($users as $key => $user) {
-                 // $is_seen    =   0;
-                 if (Auth::user()->id != $user->id) {
-                     ChatRecipient::create([
-                         'chat_id' => $chat->id,
-                         'recipient_id' => $user->id,
-                     ]);
-                 }
-             }
-         }
+//         if (!empty($chat)) {
+//             $users = User::select('id')->get();
+//             foreach ($users as $key => $user) {
+//                 // $is_seen    =   0;
+//                 if (Auth::user()->id != $user->id) {
+//                     ChatRecipient::create([
+//                         'chat_id' => $chat->id,
+//                         'recipient_id' => $user->id,
+//                     ]);
+//                 }
+//             }
+//         }
 
          $flights = Flight::query();
 
@@ -3526,26 +2995,23 @@ if (!function_exists('occ_save')){
          $flight_ids = $flights->pluck('id')->toArray();
 
 
-         //        $data = [];
+//                 $data = [];
+//
+//         foreach ($flight_ids as $flightid) {
+//             $data = [
+//                 'flight_id' => $flightid,
+//                 'sender_id' => Auth::user()->id,
+//                 'other' => "<div class='p-1 rounded'>$group</div>",
+//                 'message_from' => 'Broadcast Message',
+//                 'json_chat'    => json_encode($occ_data),
+//             ];
+//             Chat::create($data);
+//         }
 
-         foreach ($flight_ids as $flightid) {
-             $data = [
-                 'flight_id' => $flightid,
-                 'sender_id' => Auth::user()->id,
-                 'other' => "<div class='p-1 rounded'>$group</div>",
-                 'message_from' => 'Broadcast Message',
-                 'json_chat'    => json_encode($occ_data),
-             ];
-             Chat::create($data);
-         }
 
-         //        if (!empty($flight_ids)) {
-         //            Chat::insert($data);
-         //        }
+//         $notifier->notify($chat);
 
-         $notifier->notify($chat);
-
-         return true;
+         return $flight_ids;
 
 
      }
