@@ -19,6 +19,153 @@ use Validator;
 
 class AttendanceController extends Controller
 {
+     // Check Location through System Settings
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/attendance/check-location",
+     *     operationId="checkLocation",
+     *     tags={"Attendance"},
+     *     summary="Check Location",
+     *     description="Check Location through System Settings , Vpn Allow  and  User IP.",
+     *     security={{ "bearerAuth": {} }},
+     *
+     *     @OA\Response(
+     *         response=200,
+     *         description="Data Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Data Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+
+    public function checkLocation(Request $request){
+        $config = ClientConfiguration::first();
+
+        if(!$config) {
+            return RESTAPIHelper::response('Configuration not found', false, 'Configuration not found');
+        }
+
+        if($config->location_required === null ){
+            $locationRequired = 'no';
+        } else {
+            $locationRequired = $config->location_required;
+        }
+
+
+        $data = [
+            'location_required' => $locationRequired,
+            'attendance_proxy' => $config->attendance_proxy,
+            'ip_require' => $config->ip_require,
+        ];
+
+        return RESTAPIHelper::response($data , true, 'Location settings retrieved successfully');
+    }
+
+    // Track Attendance
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/attendance/track-attendance",
+     *     operationId="trackAttendance",
+     *     tags={"Attendance"},
+     *     summary="Track Attendance",
+     *     description="Track Attendance.",
+     *     security={{ "bearerAuth": {} }},
+     *
+     *     @OA\Response(
+     *         response=200,
+     *         description="Data Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Data Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+
+    public function trackAttendance(Request $request){
+
+
+        $user = Auth::user();
+        $employee = Employee::where('user_id', $user->id)->first();
+
+        $attendance = StaffAttendance::where('employee_id', $employee->id)
+            ->where('date', now()->format('Y-m-d'))
+            ->orderBy('id', 'desc')
+            ->first();
+
+        $clockIn = $attendance?->time_in;
+        $clockOut = $attendance?->time_out;
+
+        if ($clockIn && !$clockOut) {
+            $status = 'time_in';
+        } elseif ($clockIn && $clockOut) {
+            $status = 'time_out';
+        } else {
+            $status = 'no_record';
+        }
+
+
+
+
+
+        if ($clockIn && $clockOut) {
+
+            $timeIn = Carbon::createFromFormat('H:i', $attendance->time_in);
+            $timeOut = Carbon::createFromFormat('H:i', $attendance->time_out);
+
+            if ($timeOut->lessThan($timeIn)) {
+                $timeOut->addDay();
+            }
+
+            $totalMinutes = $timeIn->diffInMinutes($timeOut);
+            $totalHours = $totalMinutes / 60;
+
+
+            // Convert to H:i format
+            $hours = floor($totalMinutes / 60);
+            $minutes = $totalMinutes % 60;
+            $totalFormatted = sprintf('%02d:%02d', $hours, $minutes);
+        }else{
+            $totalHours = null;
+            $totalFormatted = null;
+        }
+
+        $data = [
+            'clock_in' => $clockIn ?? null,
+            'clock_out' => $clockOut ?? null,
+            'status' => $status,
+            'total_hours' => $totalFormatted,
+        ];
+
+        return RESTAPIHelper::response($data, true, 'Attendance tracked successfully');
+    }
+
+
+
     // Time In
 
     /**

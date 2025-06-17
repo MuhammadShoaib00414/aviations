@@ -255,14 +255,14 @@
 
                 <div class="navigation mt-5 border-bottom-0">
                     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
-                        @can('Airline Detail General')
+                        @can('Airline Detail General View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
                                     data-bs-toggle="tab" href="#tabgeneral" aria-selected="false" role="tab"
                                     tabindex="-1">General</a>
                             </li>
                         @endCan
-                        @can('Airline Detail Sla')
+                        @can('Airline Detail SLA View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true"
@@ -270,14 +270,14 @@
                             </li>
                         @endCan
 
-                        @can('Airline Detail Fhr')
+                        @can('Airline Detail FHR View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="clickFhr" href="#tabfhr" aria-selected="false"
                                     role="tab" tabindex="-1">FHR</a>
                             </li>
                         @endCan
-                        @can('Airline Detail Licence Approval')
+                        @can('Airline Detail Licence Approval View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="licenseApprovalTab" href="#tablicapproval"
@@ -287,7 +287,7 @@
                             </li>
                         @endCan
 
-                        @can('Airline Detail Approved Staff')
+                        @can('Airline Detail Approved Staff View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="approvedStaffTab" href="#appstaff" role="tab"
@@ -295,14 +295,14 @@
                             </li>
                         @endCan
 
-                        @can('Aircraft')
+                        @can('Airline Detail Aircraft View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="aircraft" href="#tabaircraft" aria-selected="false"
                                     role="tab">Aircraft</a>
                             </li>
                         @endCan
-                        @can('Airline Detail Delay Codes')
+                        @can('Airline Detail Delay Codes View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="delcode" href="#tabdc" aria-selected="false"
@@ -310,7 +310,7 @@
                             </li>
                         @endCan
 
-                        @can('Airline Detail Flight Numbers')
+                        @can('Airline Detail Flight Numbers View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                                     data-bs-toggle="tab" id="flnum" href="#tabflightno" aria-selected="false"
@@ -318,7 +318,7 @@
                             </li>
                         @endCan
 
-                        @can('Airline Detail Flight Schedule')
+                        @can('Airline Detail Flight Schedule View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                                     data-bs-toggle="tab" href="#tabschedule" aria-selected="false" tabindex="-1"
@@ -326,7 +326,7 @@
                             </li>
                         @endCan
 
-                        @can('Airline Library')
+                        @can('Airline Detail Library View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 libraryTab"
                                     href="{{ url('/airline-library/' . $airlineId) }}" aria-selected="false"
@@ -334,7 +334,7 @@
                             </li>
                         @endCan
 
-                        @can('Airline Detail Contact')
+                        @can('Airline Detail Contact View')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
                                     data-bs-toggle="tab" href="#tabContact" aria-selected="false" tabindex="-1"
@@ -346,73 +346,76 @@
                 </div>
                 <div class="row px-2 align-items-center mt-md-1">
                     <div class="tab-content pe-0" id="">
-                        @can('Airline Detail General')
+                        @can('Airline Detail General View')
                             <div class="tab-pane fade active show" id="tabgeneral" role="tabpanel"
                                 aria-labelledby="flightsTab-tab">
                                 @include('pages.apps.airlines.partials.airline.airline_general')
                             </div>
                         @endcan
 
-                        @can('Airline Detail Sla')
+                        @can('Airline Detail SLA View')
                             <div class="tab-pane fade airlineDetailsTable" id="tabsla" role="tabpanel"
                                 aria-labelledby="flightsTab-tab">
                                 @include('pages.apps.airlines.partials.airline.airline_sla')
                             </div>
                         @endcan
 
-                        @can('Airline Detail Fhr')
+                        @can('Airline Detail FHR View')
                             <div class="tab-pane fade airlineDetailsTable" id="tabfhr" role="tabpanel"
                                 aria-labelledby="flightsTab-tab">
                                 @include('pages.apps.airlines.partials.airline.airline_fhr')
                             </div>
                         @endcan
 
-                        @can('License Approval')
+                        @can('Airline Detail Licence Approval View')
                             <div class="tab-pane fade airlineDetailsTable" id="tablicapproval" role="tabpanel"
                                 aria-labelledby="flightsTab-tab">
                                 @include('pages.apps.airlines.partials.airline.airline_approval')
                             </div>
                         @endcan
 
-                        @can('Airline Detail Approved Staff')
+                        @can('Airline Detail Approved Staff View')
                             <div class="tab-pane fade airlineDetailsTable" id="appstaff" role="tabpanel"
                                 aria-labelledby="approvedStaffTab">
                                 @include('pages.apps.airlines.partials.airline.airline_approved_staff')
                             </div>
                         @endcan
 
-                        @can('Aircraft')
+                        @can('Airline Detail Aircraft View')
                             <div class="tab-pane fade airlineDetailsTable" id="tabaircraft" role="tabpanel"
                                 aria-labelledby="flightsTab-tab">
                                 @include('pages.apps.airlines.partials.airline.airline_aircraft')
                             </div>
                         @endcan
 
-                        @can('Airline Detail Delay Codes')
+                        @can('Airline Detail Delay Codes View')
                             <div class="tab-pane fade airlineDetailsTable" id="tabdc" role="tabpanel"
                                 aria-labelledby="flightsTab-tab">
                                 @include('pages.apps.airlines.partials.airline.airline_delaycodes')
                             </div>
                         @endcan
 
-                        @can('Airline Detail Flight Numbers')
+                        @can('Airline Detail Flight Numbers View')
                             <div class="tab-pane fade airlineDetailsTable" id="tabflightno" role="tabpanel"
                                 aria-labelledby="flightsTab-tab">
                                 @include('pages.apps.airlines.partials.airline.airline_flight_numbers')
                             </div>
                         @endcan
 
-                        @can('Airline Detail Flight Schedule')
+                        @can('Airline Detail Flight Schedule View')
                             <div class="tab-pane fade airlineDetailsTable" id="tabschedule" role="tabpanel"
                                 aria-labelledby="flightsTab-tab">
                                 @include('pages.apps.airlines.partials.airline.airline_schedule')
                             </div>
                         @endcan
 
-                        <div class="tab-pane fade airlineDetailsTable" id="tabContact" role="tabpanel"
-                            aria-labelledby="flightsTab-tab">
-                            @include('pages.apps.airlines.partials.airline.airline_contact')
-                        </div>
+                        @can('Airline Detail Contact View')
+                            <div class="tab-pane fade airlineDetailsTable" id="tabContact" role="tabpanel"
+                                aria-labelledby="flightsTab-tab">
+                                @include('pages.apps.airlines.partials.airline.airline_contact')
+                            </div>
+                        @endcan
+
                     </div>
                 </div>
             </div>

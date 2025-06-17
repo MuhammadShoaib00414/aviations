@@ -309,6 +309,7 @@ class EquipmentsController extends Controller
             $validatedData = $request->validate([
                 'equipment_type' => 'required|string',
                 'Equipment_name' => 'required|string',
+                'manual_equipment_id' => 'required',
                 'Company_name' => 'required|string',
                 'Model' => 'nullable|string',
                 'Serial_number' => 'nullable|string',
@@ -362,6 +363,7 @@ class EquipmentsController extends Controller
             $equipment = Equipment::create([
                 'equipment_type' => $request->input('equipment_type'), // Correct way to get input
                 'equipment_id' => $equipment_id, // Placeholder for now
+                'manual_equipment_id' => $request->input('manual_equipment_id'),
                 'equipment_name' => $request->input('Equipment_name'),
                 'company_name' => $request->input('Company_name'),
                 'model' => $request->input('Model') ?? null,
@@ -512,6 +514,7 @@ class EquipmentsController extends Controller
                 'equipment_type' => 'required|string',
                 'Equipment_name' => 'required|string',
                 'Company_name' => 'required|string',
+                'manual_equipment_id' => 'required',
                 'Model' => 'nullable|string',
                 'Serial_number' => 'nullable|string',
                 'Registration_number' => 'nullable|string',
@@ -562,6 +565,7 @@ class EquipmentsController extends Controller
             $equipment = Equipment::create([
                 'equipment_type' => $ValidatedEquipmentData['equipment_type'], // Correct way to get input
                 'equipment_id' => $equipment_id, // Placeholder for now
+                'manual_equipment_id' => $ValidatedEquipmentData['manual_equipment_id'],
                 'equipment_name' => $ValidatedEquipmentData['Equipment_name'],
                 'company_name' => $ValidatedEquipmentData['Company_name'],
                 'model' => $ValidatedEquipmentData['Model'] ?? null,
@@ -735,6 +739,7 @@ class EquipmentsController extends Controller
                 'Equipment_name' => 'required|string',
                 'Company_name' => 'required|string',
                 'Equipment_ID' => 'required',
+                'manual_equipment_id' => 'required',
                 'Model' => 'nullable|string',
                 'Serial_number' => 'nullable|string',
                 'Registration_number' => 'nullable|string',
@@ -787,6 +792,7 @@ class EquipmentsController extends Controller
             $equipment->update([
                 'equipment_type' => $ValidatedEquipmentData['equipment_type'], // Correct way to get input
                 'equipment_id' => $equipment_id, // Placeholder for now
+                'manual_equipment_id' => $ValidatedEquipmentData['manual_equipment_id'],
                 'equipment_name' => $ValidatedEquipmentData['Equipment_name'],
                 'company_name' => $ValidatedEquipmentData['Company_name'],
                 'model' => $ValidatedEquipmentData['Model'] ?? null,
@@ -951,6 +957,7 @@ class EquipmentsController extends Controller
                     'id' => $equipment->id,
                     'equipment_id' => $equipment->equipment_id,
                     'equipment_type' => $equipment->equipmentType->name ?? 'N/A',
+                    'manual_equipment_id' => $equipment->manual_equipment_id ?? 'N/A',
                     'company_name' => $equipment->company_name ?? 'N/A',
                     'equipment_name' => $equipment->equipment_name ?? 'N/A',
                     'model' => $equipment->model ?? 'N/A',
@@ -1175,6 +1182,7 @@ class EquipmentsController extends Controller
         $validator = Validator::make($request->all(), [
             'Equipment_ID'       => 'nullable|integer|exists:equipments,id',
             'equipment_type'     => 'required|string|max:255',
+            'manual_equipment_id' => 'required',
             'equipment'          => 'required|string|max:255',
             'Equipment_name'     => 'required|string|max:255',
             'Company_name'       => 'required|string|max:255',
@@ -1213,6 +1221,7 @@ class EquipmentsController extends Controller
         $equipments->update([
             'equipment_type' => $request->input('equipment_type'),
             'equipment_id' => $request->input('equipment'),
+            'manual_equipment_id' => $request->input('manual_equipment_id'),
             'equipment_name' => $request->input('Equipment_name'),
             'company_name' => $request->input('Company_name'),
             'model' => $request->input('Model'),
@@ -1333,6 +1342,7 @@ class EquipmentsController extends Controller
                     $filePath = public_path('attachments/' . $row->attachment);
                     if (file_exists($filePath)) {
                         // $publicUrl = asset('attachments/' . $row->equipment->registration_number);
+
                         return '<div class="btn-group btn-group-sm" role="group">
                                     <button class="blueBtn EquipviewDocumentBtn w-70px viewDocument rounded" data-name="' . $row->equipment->equipment_name . '" data-url="' . $row->attachment . '">View</button>
                                 </div>';
@@ -1368,13 +1378,17 @@ class EquipmentsController extends Controller
                 return $equipmentHour ? $equipmentHour->fuel_consumption : '-';
             })
             ->addColumn('action', function ($row) {
-                return '<div class="btn-group btn-group-sm" role="group">
+                if (auth()->user()->can('Asset Management Authorized Equipment Edit')) {
+                    return '<div class="btn-group btn-group-sm" role="group">
                     <button class="editBtn eq-model rounded-start w-80px"
                         data-bs-target="#markHour"  data-id="' . $row->id . '" data-bs-toggle="modal">Mark Hours</button>
                     <a href="' . url('equipment-history/' . $row->id) . '" target="_blank">
                         <button class="blueBtn rounded-end">History</button>
                     </a>
-                </div>';
+                 </div>';
+                } else {
+                    return '';
+                }
             })
             ->rawColumns(['action', 'attachment'])
             ->make(true);
@@ -1458,12 +1472,18 @@ class EquipmentsController extends Controller
             })
 
             ->addColumn('action', function ($row) {
-                return '<div class="btn-group btn-group-sm" role="group">
+                if (auth()->user()->can('Asset Management Accountable Equipment Edit')) {
+                    return '<div class="btn-group btn-group-sm" role="group">
                 <button class="editBtn rounded w-80px accountableEdit"
                         data-bs-target="#markMaintainance"
                         data-bs-toggle="modal"
                         data-id="' . $row->id . '">Edit</button>
             </div>';
+                }
+                else{
+
+                    return '';
+                }
             })
 
             ->rawColumns(['attachment', 'action']) // Ensures raw HTML is rendered

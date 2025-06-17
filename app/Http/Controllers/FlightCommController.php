@@ -83,6 +83,7 @@ class FlightCommController extends Controller
             'status' => $status
         ]);
     }
+
     public function flightCommsDataNewFlightPosotion(Request $request)
     {
 
@@ -440,7 +441,8 @@ class FlightCommController extends Controller
             $item->is_favorite = in_array($item->id, $favFlightIds); // inject favorite flag
 
             return [
-                'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render()
+                'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render(),
+
             ];
         })->filter()->values();
         //DEPARTURE FLIGHTS
@@ -470,7 +472,8 @@ class FlightCommController extends Controller
             $item->is_favorite = in_array($item->id, $favFlightIds); // inject favorite flag
 
             return [
-                'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render()
+                'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render(),
+                'flight_id' =>  $item->id
             ];
         })->filter()->values();
         //ARRIVAL FLIGHTS
@@ -994,6 +997,7 @@ class FlightCommController extends Controller
 
     public function ssr_save(Request $request, FlightChatNotifier $notifier)
     {
+
         ssr_save($request ,$notifier );
         return response()->json(['status' => 'success']);
     }
@@ -1006,8 +1010,12 @@ class FlightCommController extends Controller
 
     public function dsr_save(Request $request, FlightChatNotifier $notifier)
     {
+        $flight_info = FlightNumber::where('id', $request->flight_no)->value('flight_info');
+
         dsr_save($request ,$notifier);
-        return response()->json(['status' => 'success']);
+        return response()->json(['status' => 'success',
+            'flight_info' => $flight_info,
+        ]);
     }
 
     public function fhr_save(Request $request, FlightChatNotifier $notifier)

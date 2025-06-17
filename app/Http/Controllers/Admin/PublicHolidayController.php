@@ -65,7 +65,7 @@ class PublicHolidayController extends Controller
                 ['key' => 'Note', 'value' => $request->notes ? $request->notes : '-'],
             ];
 
-            $module = Module::where('name', 'Departments Public Holiday')->first();
+            $module = Module::where('name', 'Public Holiday')->first();
 
             SaveUserActivity(
                 [
@@ -145,7 +145,7 @@ class PublicHolidayController extends Controller
             }
 
             if (!empty($changedValues)) {
-                $module = Module::where('name', 'Departments Public Holiday')->first();
+                $module = Module::where('name', 'Public Holiday')->first();
 
 
                 $previousValues = [];
@@ -200,7 +200,7 @@ class PublicHolidayController extends Controller
         }
         // Save User Activity Here
 
-        $module = Module::where('name', 'Departments Public Holiday')->first();
+        $module = Module::where('name', 'Public Holiday')->first();
 
         SaveUserActivity(
             [

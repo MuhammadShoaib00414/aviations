@@ -329,12 +329,12 @@ class UserController extends Controller
                     'first_name' => 'required',
                     'last_name' => 'required',
                     'name' => 'required',
-                    'gender' => 'required',
-                    'company_doj' => 'required',
+//                    'gender' => 'required',
+//                    'company_doj' => 'required',
                     // 'email' => 'required|unique:users',
                     // 'password' => 'required',
-                    'report_id' => 'required',
-                    'airports_id' => 'required'
+//                    'report_id' => 'required',
+//                    'airports_id' => 'required'
                 ]
             );
             if ($validator->fails()) {

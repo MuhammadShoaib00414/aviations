@@ -63,8 +63,8 @@
         $sta = (isset($item->sta) and !empty($item->sta) and $item->sta != '--') ? formatTimestamps($item->sta) : '';
         if (isset($std) and !empty($std)) {
             $outbound_html .=
-                '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn">STD</div></div>
-                    <div class="ps-2 text-dark fs-xxl-6 fs-7 w-75px fw-semibold time-position"><span class="time-span-position">' .
+                '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn h-15px" style="margin-top:0.45rem">STD</div></div>
+                    <div class="ps-2 text-dark fs-xxl-8 fs-9 w-75px fw-semibold time-position mt-1"><span class="time-span-position">' .
                 $std['day_time'] .
                 '</span></div>';
         } else {
@@ -110,16 +110,16 @@
         // }
 
         $outbound_html .=
-            '<div class="text-dark w-28px align-items"><div class="badge h-15px ' .
+            '<div class="text-dark w-28px align-items"><div style="margin-top:0.45rem" class="badge h-15px ' .
             $obo_color .
             '">' .
             $obo_title .
-            '</div></div><div class="ps-2 text-dark fs-7 fs-xxl-6 w-75px fw-semibold time-position"><span class="time-span-position">' .
+            '</div></div><div class="ps-2 text-dark fs-xxl-8 fs-9 w-75px fw-semibold time-position mt-1"><span class="time-span-position">' .
             $obo_time .
             '</span></div>';
 
         $outbound_html .=
-            '<div class="text-danger fw-semibold fs-7 fs-xxl-6 align-items ms-2"><span style="position:absolute;bottom:2px">' .
+            '<div class="text-danger fw-semibold fs-xxl-8 fs-9 align-items ms-2"><span style="position:absolute;bottom:1px">' .
             $flight_delays .
             '</span></div>';
 
@@ -127,7 +127,7 @@
             $outbound_html .=
                 '<div class="' .
                 $delay_color .
-                ' fw-semibold fs-7 fs-xxl-6 align-items" style="width: 36px;position:absolute;right:13px;bottom:0"><span style="position:absolute;bottom:2px;margin-left: 7px;">' .
+                ' fw-semibold fs-xxl-8 fs-9 align-items" style="width: 36px;position:absolute;right:13px;bottom:0"><span style="position:absolute;bottom:1px;margin-left: 7px;">' .
                 $delayTime .
                 '</span></div>';
         }
@@ -143,8 +143,8 @@
         $std = (isset($item->std) and !empty($item->std) and $item->std != '--') ? formatTimestamps($item->std) : '';
         if (isset($sta) && !empty($sta)) {
             $inbound_html .=
-                '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn">STA</div></div>
-                    <div class="ps-2 text-dark fs-7 fs-xxl-6 w-75px fw-semibold time-position"><span class="time-span-position">' .
+                '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn h-15px" style="margin-top:0.45rem">STA</div></div>
+                    <div class="ps-2 text-dark fs-xxl-8 fs-9 w-75px fw-semibold time-position mt-1"><span class="time-span-position">' .
                 $sta['day_time'] .
                 '</span></div>';
         } else {
@@ -206,8 +206,8 @@
         } else {
             if (isset($std) && !empty($std)) {
                 $inbound_html =
-                    '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn">STD</div></div>
-                        <div class="ps-2 text-dark fs-7 fs-xxl-6 w-75px fw-semibold time-position"><span class="time-span-position">' .
+                    '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn h-15px" style="margin-top:0.45rem">STD</div></div>
+                        <div class="ps-2 text-dark fs-xxl-8 fs-9 w-75px fw-semibold time-position mt-1"><span class="time-span-position">' .
                     $std['day_time'] .
                     '</span></div>';
             } else {
@@ -225,20 +225,20 @@
         // }
 
         $inbound_html .=
-            '<div class="text-dark w-28px align-items"><div class="badge h-15px ' .
+            '<div class="text-dark w-28px align-items"><div style="margin-top:0.45rem" class="badge h-15px ' .
             $ibo_color .
             '">' .
             $ibo_title .
-            '</div></div><div class="ps-2 text-dark fs-7 fs-xxl-6 w-75px fw-semibold time-position"><span class="time-span-position">' .
+            '</div></div><div class="ps-2 text-dark fs-xxl-8 fs-9 w-75px fw-semibold time-position mt-1"><span class="time-span-position">' .
             $ibo_time .
             '</span></div>';
 
-        // $inbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7  align-items ms-2"><span style="position:absolute;bottom:2px">'.$delay_title.'</span></div>';
+        // $inbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7  align-items ms-2"><span style="position:absolute;bottom:1px">'.$delay_title.'</span></div>';
 
         if (!empty($delay)) {
             if ($delay_color == 'text-danger') {
                 $inbound_html .=
-                    '<div class="text-danger fw-semibold fs-7 fs-xxl-6  align-items ms-2"><span style="position:absolute;bottom:2px">' .
+                    '<div class="text-danger fw-semibold fs-xxl-8 fs-9  align-items ms-2"><span style="position:absolute;bottom:1px">' .
                     $flight_delays .
                     '</span></div>';
             }
@@ -246,7 +246,7 @@
             $inbound_html .=
                 '<div class="' .
                 $delay_color .
-                ' fw-semibold fs-7 fs-xxl-6 align-items" style="width: 36px;position:absolute;right:13px;bottom:0"><span style="position:absolute;bottom:2px;margin-left: 7px;">' .
+                ' fw-semibold fs-xxl-8 fs-9 align-items" style="width: 36px;position:absolute;right:13px;bottom:0"><span style="position:absolute;bottom:1px;margin-left: 7px;">' .
                 $delay .
                 '</span></div>';
 
@@ -264,7 +264,7 @@
 </div>
 <a href="javascript:void(0);" onClick="hit_me({{ $item->id }})" id="{{ $item->id }}">
     <div
-        class="timeline-item d-flex flex-column {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{ $flight_id == $item->id ? 'leftPanelItemActive' : '' }} {{ $item->status == 'Cancelled' ? 'min-h-65px' : 'min-h-45px' }} pb-1">
+        class="timeline-item d-flex flex-column {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{ $flight_id == $item->id ? 'leftPanelItemActive' : '' }} {{ $item->status == 'Cancelled' ? 'min-h-65px cancelled-cross' : 'min-h-45px' }} pb-1">
         @if ($item->status == 'Cancelled')
             <!-- <div class="cancel-badge  redBtn2 ms-12 ps-2 mt-1">
                 FLIGHT CANCELLED
@@ -284,17 +284,17 @@
                 <div class="favorite-icon"
                 data-id="{{ $item->id }}"
                 onclick="toggleFavorite(this)"
-                style="position: absolute; top: 8px; right: 8px; cursor: pointer; z-index: 10;">
+                style="position: absolute; top: 1px; right: 8px; cursor: pointer; z-index: 10;">
                @if ($item->is_favorite)
-                   <i class="bi bi-star-fill text-warning fs-5" style="color: #ffc107 !important;"></i>
+                   <i class="bi bi-star-fill text-warning fs-7" style="color: #ffc107 !important;"></i>
                @else
-                   <i class="bi bi-star text-muted fs-5" style="color: #6c757d !important;"></i>
+                   <i class="bi bi-star text-muted fs-7" style="color: #6c757d !important;"></i>
                @endif
            </div>
                 <div class="m-0 d-flex">
                     <div class="w-70px">
                         <img src="{{ asset('storage/airline_img/' . $item->airline?->picture) }}"
-                            class="w-65px mh-21px">
+                            class="w-60px mh-21px">
                     </div>
                     <div class="two fs-xxl-7 fs-8 text-dark fw-bold ps-1 w-65px inline-flex">{{ $item->flight_info }}
                     </div>
@@ -303,15 +303,8 @@
                     </div>
                     <div class="one fs-xxl-8 fs-9 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
 
-                    <div class="one fs-xxl-8 fs-9 text-dark ms-2 inline-flex cursor-pointer" 
-                        id="msg-count-{{ $item->id }}"
-                        onclick="window.location.href='/flight-comms?date=' + getCurrentDate() + '&flight_id={{ $item->id }}'"
-                        style="height:20px;position:absolute;right: 20px;">
-                        @if ($item->unseen_chats_count > 0)
-                            <div class="badge badge-success "
-                                style="font-size: 0.75rem;padding: 3px 6px;border-radius: 12px;">
-                                {{ $item->unseen_chats_count }}</div>
-                        @endif
+                    <div class="one fs-xxl-8 fs-9 text-dark ms-2 inline-flex cursor-pointer msg-count-{{ $item->id }}" onclick="window.location.href='/flight-comms?date=' + getCurrentDate() + '&flight_id={{ $item->id }}'" style="height:41px;position:absolute;right: 8px;">
+                        
                     </div>
                 </div>
 
@@ -334,8 +327,8 @@
 
     // Immediate UI update (optimistic update)
     elem.innerHTML = wasFavorite
-        ? '<i class="bi bi-star text-muted fs-5" style="color: #6c757d !important;"></i>'
-        : '<i class="bi bi-star-fill text-warning fs-5" style="color: #ffc107 !important;"></i>';
+        ? '<i class="bi bi-star text-muted fs-7" style="color: #6c757d !important;"></i>'
+        : '<i class="bi bi-star-fill text-warning fs-7" style="color: #ffc107 !important;"></i>';
 
     // Disable the button during request to prevent rapid clicks
     elem.style.pointerEvents = 'none';
@@ -359,16 +352,16 @@
         // Only update if server response differs from our optimistic update
         if ((data.status === 'added' && wasFavorite) || (data.status === 'removed' && !wasFavorite)) {
             elem.innerHTML = data.status === 'added'
-                ? '<i class="bi bi-star-fill text-warning fs-5" style="color: #ffc107 !important;"></i>'
-                : '<i class="bi bi-star text-muted fs-5" style="color: #6c757d !important;"></i>';
+                ? '<i class="bi bi-star-fill text-warning fs-7" style="color: #ffc107 !important;"></i>'
+                : '<i class="bi bi-star text-muted fs-7" style="color: #6c757d !important;"></i>';
         }
     })
     .catch(error => {
         console.error('Error:', error);
         // Revert to original state if error occurs
         elem.innerHTML = wasFavorite
-            ? '<i class="bi bi-star-fill text-warning fs-5" style="color: #ffc107 !important;"></i>'
-            : '<i class="bi bi-star text-muted fs-5" style="color: #6c757d !important;"></i>';
+            ? '<i class="bi bi-star-fill text-warning fs-7" style="color: #ffc107 !important;"></i>'
+            : '<i class="bi bi-star text-muted fs-7" style="color: #6c757d !important;"></i>';
     })
     .finally(() => {
         elem.style.pointerEvents = 'auto';
@@ -411,9 +404,9 @@
 //         $('#flash-message-container').html(data.flasher);
 
 //         if (data.status === 'added') {
-//             elem.innerHTML = '<i class="bi bi-star-fill text-warning fs-5" style="color: #ffc107 !important;"></i>';
+//             elem.innerHTML = '<i class="bi bi-star-fill text-warning fs-7" style="color: #ffc107 !important;"></i>';
 //         } else {
-//             elem.innerHTML = '<i class="bi bi-star text-muted fs-5" style="color: #6c757d !important;"></i>';
+//             elem.innerHTML = '<i class="bi bi-star text-muted fs-7" style="color: #6c757d !important;"></i>';
 //         }
 //     })
 //     .catch(error => console.error('Error:', error));

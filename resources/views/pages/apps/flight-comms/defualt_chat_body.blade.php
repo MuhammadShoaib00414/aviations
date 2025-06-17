@@ -2,10 +2,10 @@
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row w-100">
             <div class="col-md-12">
-                <h5 class="align-items ms-2">Please select a flight</h5>
+                <h5 class="align-items ps-5 pt-6 ">Please select a flight</h5>
             </div>
         </div>
-        <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6" role="tablist">
+        {{-- <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6" role="tablist">
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link active " data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"
                     role="tab">Chat</a>
@@ -106,7 +106,7 @@
 
 
 
-        </ul>
+        </ul> --}}
     </div>
 
     <div class="tab-content">

@@ -1786,6 +1786,7 @@
         chatBox.scrollTop(chatBox[0].scrollHeight);
     }
 
+    // Send chat message
     async function chat() {
         var chat_message = document.getElementById('chat_message');
         var flight_id = document.getElementById('c_flight_id').value;
@@ -1805,40 +1806,224 @@
 
         chat_message.value = '';
 
-        {{-- $.ajax({
+    }
+
+    // Save SSR data
+    function ssr_save() {
+        var flight_id = document.getElementById('c_flight_id').value;
+
+        var ssrData = {};
+        $('.ssr_field input').each(function() {
+            var fieldId = $(this).attr('id');
+            var fieldValue = $(this).val();
+            ssrData[fieldId] = fieldValue;
+        });
+
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+        $.ajax({
             type: 'POST',
-            url: 'flight-comm/chat_send',
+            url: 'flight-comm/ssr_save',
             data: {
-                chat_message: chat_message,
-                flight_id: flight_id
+                flight_id: flight_id,
+                ssr_fields: ssrData,
             },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             beforeSend: function() {
-                $('.sendMsgBtn').prop('disabled', true).text('Wait...');
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
             },
             success: function(response) {
-                document.getElementById('chat_message').value = '';
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
 
-                if (loadChatsInterval) {
-                    clearInterval(loadChatsInterval);
-                }
-                firstLoad = 0;
-                get_chat(flight_id);
-                $('.sendMsgBtn').prop('disabled', false).text('Send');
-                playSendMessageBeep();
-                seenMessage(flight_id);
-                // get_attach(flight_id);
-                // loadChatsInterval = setInterval(function() {
-                //     get_chat(flight_id);
-                // }, 5000);
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
+
+                            message: ssrData,
+                            message_type: 'ssr',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
+
+                        toggleTabButton();
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+
+                // playSendMessageBeep();
 
             },
             error: function() {
-                alert('An error occurred while sending chat.');
+                alert('error occured .');
             },
-        }); --}}
+        });
+    }
+
+    // Save ARR data
+    function arr_save() {
+        var flight_id = document.getElementById('c_flight_id').value;
+        var lofo = document.getElementById('lofo').value;
+        var lofo_remarks = document.getElementById('lofo_remarks').value;
+        var start_time = document.getElementById('start_time').value;
+        var end_time = document.getElementById('end_time').value;
+        var mhb_ahl = document.getElementById('mhb_ahl').value;
+        var ohd = document.getElementById('ohd').value;
+        var dpr = document.getElementById('dpr').value;
+
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/arr_save',
+            data: {
+                flight_id: flight_id,
+                lofo: lofo,
+                lofo_remarks: lofo_remarks,
+                start_time: start_time,
+                end_time: end_time,
+                mhb_ahl: mhb_ahl,
+                ohd: ohd,
+                dpr: dpr,
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
+            success: function(response) {
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
+
+                            message: {
+                                lofo: lofo,
+                                lofo_remarks: lofo_remarks,
+                                start_time: start_time,
+                                end_time: end_time,
+                                mhb_ahl: mhb_ahl,
+                                ohd: ohd,
+                                dpr: dpr
+                            },
+                            message_type: 'arr',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
+
+                        toggleTabButton();
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+
+            },
+            error: function() {
+                alert('error occured .');
+            },
+        });
+    }
+
+    // Save DSR data
+    function dsr_save() {
+        var flight_id = document.getElementById('c_flight_id').value;
+        var flight_no = document.getElementById('flight_no').value;
+        var doi = document.getElementById('doi').value;
+        var date = document.getElementById('date').value;
+        var pax_name = document.getElementById('pax_name').value;
+        var currency = document.getElementById('currency').value;
+        var amount = document.getElementById('amount').value;
+        var pnr = document.getElementById('pnr').value;
+        var fop = document.getElementById('fop').value;
+        var service_type = document.getElementById('service_type').value;
+
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/dsr_save',
+            data: {
+                flight_id: flight_id,
+                flight_no: flight_no,
+                doi: doi,
+                date: date,
+                pax_name: pax_name,
+                currency: currency,
+                amount: amount,
+                pnr: pnr,
+                fop: fop,
+                service_type: service_type,
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
+            success: function(response) {
+
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+                const flightInfo = response.flight_info;
+
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
+
+                            message: {
+                                flight_no: flightInfo,
+                                doi: doi,
+                                date: date,
+                                pax_name: pax_name,
+                                currency: currency,
+                                amount: amount,
+                                pnr: pnr,
+                                fop: fop,
+                                service_type: service_type
+                            },
+                            message_type: 'dsr',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
+
+                        toggleTabButton();
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+
+
+                // Clear all form fields
+
+                $('#flight_no').val('').trigger('change');
+                document.getElementById('doi').value = '';
+                document.getElementById('date').value = '';
+                document.getElementById('pax_name').value = '';
+                $('#currency').val('').trigger('change');
+                document.getElementById('amount').value = '';
+                document.getElementById('pnr').value = '';
+                $('#fop').val('').trigger('change');
+                $('#service_type').val('').trigger('change');
+            },
+            error: function() {
+                alert('error occured .');
+            },
+        });
     }
 
     function attach_send() {
@@ -1888,7 +2073,7 @@
         });
     }
 
-    function markMessagesAsRead(flight_id, user_id) {
+    async function markMessagesAsRead(flight_id, user_id) {
         const chatRef = collection(db, 'chats', flight_id, 'messages');
 
         onSnapshot(chatRef, (snapshot) => {
@@ -1902,6 +2087,19 @@
                 }
             });
         });
+
+        $(".msg-count-" + flight_id).html("");
+
+        {{-- let count = await getUnreadCount(flight_id);
+        if (count > 0) {
+            let counter_html = `
+                <div class="badge badge-success" style="font-size: 0.75rem; padding: 3px 6px; border-radius: 12px;">
+                    ${count}
+                </div>`;
+            $(".msg-count-" + flight_id).html(counter_html);
+        } else {
+            $(".msg-count-" + flight_id).html("");
+        } --}}
     }
 
 
@@ -1925,6 +2123,18 @@
                     const html = simpleMessageView(msg, lastSenderId);
                     chatBox.innerHTML += html;
                     lastSenderId = msg.sender_id; // 🔄 Update after rendering
+                } else if (msg.message_type == "ssr") {
+                    const html = ssrMessageView(msg, lastSenderId);
+                    chatBox.innerHTML += html;
+                    lastSenderId = msg.sender_id;
+                } else if (msg.message_type == "arr") {
+                    const html = arrMessageView(msg, lastSenderId);
+                    chatBox.innerHTML += html;
+                    lastSenderId = msg.sender_id;
+                } else if (msg.message_type == "dsr") {
+                    const html = dsrMessageView(msg, lastSenderId);
+                    chatBox.innerHTML += html;
+                    lastSenderId = msg.sender_id;
                 }
             });
 
@@ -1934,6 +2144,7 @@
         markMessagesAsRead(String(flight_id), userId);
     }
 
+    // Simple Message view
     function simpleMessageView(msg, lastSenderId) {
         var html = "";
 
@@ -1989,6 +2200,272 @@
 
         return html;
     }
+
+    // SSR Message View
+    function ssrMessageView(msg, lastSenderId) {
+        var html = "";
+
+        var date = new Date(msg.created_at.seconds * 1000);
+        var options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+
+        var initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        const m = msg.message;
+
+        // SSR Table Format: Name / Value
+        let tableRows = '';
+        for (let key in m) {
+            tableRows += `<tr><td style="text-transform: capitalize;">${key.replace(/_/g, ' ')}</td><td>${m[key]}</td></tr>`;
+        }
+
+        const ssrTable = `
+    <div class="table-responsive">
+        <table class="table chat-table m-0" style="font-size: 13px;">
+            <thead>
+                <tr>
+                    <th>SSR Name</th>
+                    <th>SSR Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${tableRows}
+            </tbody>
+        </table>
+    </div>`;
+
+        if (msg.sender_id == userId) {
+            html = `<div class="answer right float-end">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">SSR</span>
+                ${nameHtml}
+                ${ssrTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        } else {
+            html = `<div class="answer left text-start float-start">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">SSR</span>
+                ${nameHtml}
+                ${ssrTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        }
+
+        return html;
+    }
+
+
+    // Arr Message View
+    function arrMessageView(msg, lastSenderId) {
+        var html = "";
+
+        var date = new Date(msg.created_at.seconds * 1000);
+        var options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+
+        var initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        const m = msg.message;
+
+
+        const lofoTable = `
+        <div class="table-responsive">
+            <table class="table chat-table m-0" style="font-size: 13px;">
+                <thead class="">
+                    <tr>
+                        <th>Lofo Staff</th>
+                        <th>Lofo Remarks</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>MHB AHL</th>
+                        <th>OHD</th>
+                        <th>DPR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>${m.lofo}</td>
+                        <td>${m.lofo_remarks}</td>
+                        <td>${m.start_time}</td>
+                        <td>${m.end_time}</td>
+                        <td>${m.mhb_ahl}</td>
+                        <td>${m.ohd}</td>
+                        <td>${m.dpr}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>`;
+
+        if (msg.sender_id == userId) {
+            html = `<div class="answer right float-end">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">ARR</span>
+                ${nameHtml}
+                ${lofoTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        } else {
+            html = `<div class="answer left text-start float-start">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">ARR</span>
+                ${nameHtml}
+                ${lofoTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        }
+
+        return html;
+    }
+
+    // DSR Message View
+
+    function dsrMessageView(msg, lastSenderId) {
+        var html = "";
+
+        var date = new Date(msg.created_at.seconds * 1000);
+        var options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+
+        var initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        const dsr = msg.message;
+
+        const dsrTable = `
+        <div class="table-responsive">
+            <table class="table chat-table m-0" style="font-size: 13px;">
+                <thead class="">
+                    <tr>
+                        <th>Flight No</th>
+                        <th>Date of Issue</th>
+                        <th>Date</th>
+                        <th>Pax Name</th>
+                        <th>Currency</th>
+                        <th>Amount</th>
+                        <th>PNR</th>
+                        <th>FOP</th>
+                        <th>Service</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>${dsr.flight_no || '-'}</td>
+                        <td>${dsr.doi || '-'}</td>
+                        <td>${dsr.date || '-'}</td>
+                        <td>${dsr.pax_name || '-'}</td>
+                        <td>${dsr.currency || '-'}</td>
+                        <td>${dsr.amount || '-'}</td>
+                        <td>${dsr.pnr || '-'}</td>
+                        <td>${dsr.fop || '-'}</td>
+                        <td>${dsr.service_type || '-'}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>`;
+
+        if (msg.sender_id == userId) {
+            html = `<div class="answer right float-end">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                 <span class="messageFromRight">DSR</span>
+                ${nameHtml}
+                ${dsrTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        } else {
+            html = `<div class="answer left text-start float-start">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                 <span class="messageFromRight">DSR</span>
+                ${nameHtml}
+                ${dsrTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        }
+
+        return html;
+    }
+
+
 
 
 
@@ -2224,162 +2701,11 @@
     }
 
 
-    function ssr_save() {
-        var flight_id = document.getElementById('c_flight_id').value;
 
-        var ssrData = {};
-        $('.ssr_field input').each(function() {
-            var fieldId = $(this).attr('id');
-            var fieldValue = $(this).val();
-            ssrData[fieldId] = fieldValue;
-        });
 
-        $.ajax({
-            type: 'POST',
-            url: 'flight-comm/ssr_save',
-            data: {
-                flight_id: flight_id,
-                ssr_fields: ssrData,
-            },
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            beforeSend: function() {
-                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
-            },
-            success: function(response) {
-                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                if (loadChatsInterval) {
-                    clearInterval(loadChatsInterval);
-                }
-                firstLoad = 0;
-                get_chat(flight_id);
-                playSendMessageBeep();
-                toggleTabButton();
-                seenMessage(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
-            },
-            error: function() {
-                alert('error occured .');
-            },
-        });
-    }
 
-    function arr_save() {
-        var flight_id = document.getElementById('c_flight_id').value;
-        var lofo = document.getElementById('lofo').value;
-        var lofo_remarks = document.getElementById('lofo_remarks').value;
-        var start_time = document.getElementById('start_time').value;
-        var end_time = document.getElementById('end_time').value;
-        var mhb_ahl = document.getElementById('mhb_ahl').value;
-        var ohd = document.getElementById('ohd').value;
-        var dpr = document.getElementById('dpr').value;
 
-        $.ajax({
-            type: 'POST',
-            url: 'flight-comm/arr_save',
-            data: {
-                flight_id: flight_id,
-                lofo: lofo,
-                lofo_remarks: lofo_remarks,
-                start_time: start_time,
-                end_time: end_time,
-                mhb_ahl: mhb_ahl,
-                ohd: ohd,
-                dpr: dpr,
-            },
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            beforeSend: function() {
-                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
-            },
-            success: function(response) {
-                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                if (loadChatsInterval) {
-                    clearInterval(loadChatsInterval);
-                }
-                firstLoad = 0;
-                get_chat(flight_id);
-                playSendMessageBeep();
-                toggleTabButton();
-                seenMessage(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
-            },
-            error: function() {
-                alert('error occured .');
-            },
-        });
-    }
 
-    function dsr_save() {
-        var flight_id = document.getElementById('c_flight_id').value;
-        var flight_no = document.getElementById('flight_no').value;
-        var doi = document.getElementById('doi').value;
-        var date = document.getElementById('date').value;
-        var pax_name = document.getElementById('pax_name').value;
-        var currency = document.getElementById('currency').value;
-        var amount = document.getElementById('amount').value;
-        var pnr = document.getElementById('pnr').value;
-        var fop = document.getElementById('fop').value;
-        var service_type = document.getElementById('service_type').value;
-
-        $.ajax({
-            type: 'POST',
-            url: 'flight-comm/dsr_save',
-            data: {
-                flight_id: flight_id,
-                flight_no: flight_no,
-                doi: doi,
-                date: date,
-                pax_name: pax_name,
-                currency: currency,
-                amount: amount,
-                pnr: pnr,
-                fop: fop,
-                service_type: service_type,
-            },
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            beforeSend: function() {
-                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
-            },
-            success: function(response) {
-                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                if (loadChatsInterval) {
-                    clearInterval(loadChatsInterval);
-                }
-                firstLoad = 0;
-                get_chat(flight_id);
-                playSendMessageBeep();
-                toggleTabButton();
-                seenMessage(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
-
-                // Clear all form fields
-
-                $('#flight_no').val('').trigger('change');
-                document.getElementById('doi').value = '';
-                document.getElementById('date').value = '';
-                document.getElementById('pax_name').value = '';
-                $('#currency').val('').trigger('change');
-                document.getElementById('amount').value = '';
-                document.getElementById('pnr').value = '';
-                $('#fop').val('').trigger('change');
-                $('#service_type').val('').trigger('change');
-            },
-            error: function() {
-                alert('error occured .');
-            },
-        });
-    }
 
     function fhr_save() {
         var fhrFieldArray = [];

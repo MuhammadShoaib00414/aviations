@@ -283,6 +283,7 @@ class AssetsController extends Controller
             $validatedData = $request->validate([
                 'asset_type' => 'required|string',
                 'asset_name' => 'required|string',
+                'manually_asset_id' => 'required',
                 'brand' => 'nullable|string',
                 'model' => 'nullable|string',
                 'serial_number' => 'nullable|string',
@@ -324,11 +325,13 @@ class AssetsController extends Controller
 
             // Generate the new asset_id with a hyphen separator
             $asset_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+            $asset_id = strtoupper($asset_id);
 
             if (!$request->input('allocate_now')) {
                 $asset = Asset::create([
                     'asset_type' => $request->input('asset_type'), // Correct way to get input
                     'asset_id' => $asset_id, // Placeholder for now
+                    'manual_asset_id' => $request->input('manually_asset_id'),
                     'asset_name' => $request->input('asset_name'),
                     'brand' => $request->input('brand'),
                     'model' => $request->input('model'),
@@ -393,9 +396,12 @@ class AssetsController extends Controller
             ], 404);
         }
 
+        // dd($request->all());
+
         // Validate only fields that are present in the request
         $validatedData = $request->validate([
             'asset' => 'nullable|string',
+            'manually_asset_id' => 'required',
             'asset_type' => 'nullable|string',
             'asset_name' => 'nullable|string',
             'brand' => 'nullable|string',
@@ -415,6 +421,7 @@ class AssetsController extends Controller
         // Update the asset with validated data
         $asset->update([
             'asset_id' => $validatedData['asset'],
+            'manual_asset_id' => $validatedData['manually_asset_id'],
             'asset_type' => $validatedData['asset_type'],
             'asset_name' => $validatedData['asset_name'],
             'brand' => $validatedData['brand'],
@@ -513,6 +520,7 @@ class AssetsController extends Controller
             $assetValidated = Validator::make($assetData, [
                 'asset_type' => 'required',
                 'asset_name' => 'required|string',
+                'manually_asset_id' => 'required',
                 'brand' => 'nullable|string',
                 'model' => 'nullable|string',
                 'serial_number' => 'nullable|string',
@@ -554,10 +562,12 @@ class AssetsController extends Controller
 
             // Generate the new asset_id with a hyphen separator
             $assetType_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
+            $assetType_id = strtoupper($assetType_id);
 
             $asset = Asset::create([
                 'asset_type' => $assetValidated['asset_type'],
                 'asset_id' => $assetType_id,
+                'manual_asset_id' => $assetValidated['manually_asset_id'],
                 'asset_name' => $assetValidated['asset_name'],
                 'brand' => $assetValidated['brand'] ?? null,
                 'model' => $assetValidated['model'] ?? null,
@@ -734,6 +744,7 @@ class AssetsController extends Controller
                 'asset_type' => 'required',
                 'asset' => 'required',
                 'assetId' => 'required',
+                'manually_asset_id' => 'required',
                 'asset_name' => 'required|string',
                 'brand' => 'nullable|string',
                 'model' => 'nullable|string',
@@ -758,6 +769,7 @@ class AssetsController extends Controller
                 [
                     'asset_type' => $assetValidated['asset_type'],
                     'asset_id' => $assetValidated['asset'],
+                    'manual_asset_id' => $assetValidated['manually_asset_id'],
                     'asset_name' => $assetValidated['asset_name'],
                     'brand' => $assetValidated['brand'] ?? null,
                     'model' => $assetValidated['model'] ?? null,
@@ -1068,6 +1080,7 @@ class AssetsController extends Controller
                 return [
                     'id' => $asset->id,
                     'asset_id' => $asset->asset_id,
+                    'manually_asset_id' => $asset->manual_asset_id,
                     'asset_type' => $asset->assetType->name ?? '', // Access the name of the asset type
                     'asset_name' => $asset->asset_name ?? '',
                     'brand' => $asset->brand ?? '',

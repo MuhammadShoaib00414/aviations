@@ -31,12 +31,12 @@ class SafetyController extends Controller
                     $id = $row->id;
                     $button = '<div class="btn-group btn-group-sm" role="group">';
 
-                    if (auth()->user()->can('Safety & Security Edit')) {
+                    if (auth()->user()->can('Safety Security Edit')) {
 
                         $button .= '<button data-id="' . $id . '" class="editBtn rounded-start w-45px">Edit</button>';
                     }
 
-                    if (auth()->user()->can('Safety & Security Edit')) {
+                    if (auth()->user()->can('Safety Security Edit')) {
 
                         $button .= '<button data-id="' . $id . '" class="deleteBtn rounded-end w-45px">Delete</button>';
                     }
@@ -84,7 +84,7 @@ class SafetyController extends Controller
 
         ];
 
-        $module = Module::where('name', 'Safety & Security')->first();
+        $module = Module::where('name', 'Safety Security')->first();
 
 
 
@@ -165,7 +165,7 @@ class SafetyController extends Controller
         }
 
         if (!empty($changedValues)) {
-            $module = Module::where('name', 'Safety & Security')->first();
+            $module = Module::where('name', 'Safety Security')->first();
 
 
             $previousValues = [];
@@ -226,7 +226,7 @@ class SafetyController extends Controller
             ]);
         }
 
-        $module = Module::where('name', 'Safety & Security')->first();
+        $module = Module::where('name', 'Safety Security')->first();
 
         SaveUserActivity(
             [

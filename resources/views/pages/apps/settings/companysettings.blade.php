@@ -13,6 +13,9 @@
         border: 1px solid #ccc;
         margin-top: 20px;
     }
+    .country-select.inside{
+        width: 100%;
+    }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/country-select-js/2.0.1/css/countrySelect.min.css">
 
@@ -37,7 +40,7 @@
     @csrf
     <h3 class="mt-3 mb-0 ms-5">General Setting</h3>
     <div class="row ps-3">
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
             <label class="fs-7 mb-0 ms-2 w-125px" for="company_name">Upload Logo</label>
             <img id="imagePreview" class="logo-img mw-175px mh-150px"
                 src="{{ $logo ? asset($logo->logo_path) : 'https://via.placeholder.com/150' }}" alt="Default Image">
@@ -46,98 +49,71 @@
         </div>
     </div>
     <div class="row ps-3">
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="company_name">Company Name</label>
-            <input class="input rounded w-200px h-25px" type="text" name="company_name" id="company_name"
+        <div class="col-lg-8 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 mx-2 w-125px" for="company_name">Company Name</label>
+            <input class="input rounded h-25px ms-2" type="text" name="company_name" id="company_name"
                 value="{{ old('company_name', $logo->company_name ?? '') }}" />
         </div>
-
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="country_selector">Country</label>
-            <input class="input rounded w-200px h-25px" type="text" id="country_selector">
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for=" ">Legal Name</label>
+            <input class="input rounded h-25px" type="text" name=" " id=" " value="" />
         </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Currency</label>
-            <input class="input rounded w-200px h-25px" type="text" name="" id="" value="" />
-        </div>
-
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Contact</label>
-            <input class="input rounded w-200px h-25px" type="text" id="">
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for=" ">Abbreviation</label>
+            <input class="input rounded h-25px" type="text" name=" " id=" " value="" />
         </div>
 
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4 d-flex align-items-center">
-            <label class="fs-7 mb-0 ms-2 me-1 w-125px" for="">Address</label>
-            <textarea class="input rounded w-200px" type="text" id=""></textarea>
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for="country_selector">Country</label>
+            <input class="input rounded h-25px" type="text" id="country_selector">
         </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Unit</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for="">Biiling Currency</label>
+            <input class="input rounded h-25px" type="text" name="" id="" value="" />
         </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Weight</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
+
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for="">Phone</label>
+            <input class="input rounded h-25px" type="text" id="">
         </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Distance</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for="">Email</label>
+            <input class="input rounded h-25px" type="text" id="">
         </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Pressure</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
+
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+                <label class="fs-7 mb-0 ms-2 me-1 w-125px" for="">Default color</label>
+                <div class="d-flex justify-content-center mb-3">
+                    <input type="color" id="customColor"
+                        class="form-control form-control-color rounded-circle border h-30px w-30px" value="#ffffff"
+                        title="Choose custom color"style="border: 1px solid #ccc;box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);">
+                </div>
         </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Capacity</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
-        </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Mass</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
-        </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Legnth</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
-        </div>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Time</label>
-            <select name="" id=" " class="input rounded w-200px h-25px">
-                <option value="" selected disabled>Select</option>
-            </select>
+        <div class="col-lg-8 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 mx-2 w-125px" for="">Address</label>
+            <textarea class="input rounded ms-2" type="text" id=""></textarea>
         </div>
         <hr class="my-2">
     </div>
     <div class="row ps-3">
         <h3 class="mt-3 mb-0 ms-2">Notification Setting</h3>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="notification_audio">Upload Notification Sound</label>
-            <input class="input rounded w-200px h-25px" type="file" id="notification_audio" name="notification_audio"
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for="notification_audio">Upload Notification Sound</label>
+            <input class="input rounded h-25px" type="file" id="notification_audio" name="notification_audio"
                 accept="audio/*">
         </div>
         <hr class="my-2">
     </div>
     <div class="row ps-3">
         <h3 class="mt-3 mb-0 ms-2">Leave Setting</h3>
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Leave Type</label>
-            <select name="leave_type" id="leave_type" class="input rounded w-200px h-25px">
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for="">Leave Type</label>
+            <select name="leave_type" id="leave_type" class="input rounded h-25px">
                 <option value="" selected disabled>Select</option>
                 <option value="working_days" {{ $logo->leave_type == 'working_days' ? 'selected' : '' }}>Working Days
                 </option>
-                <option value="calendar_days" {{ $logo->leave_type == 'calendar_days' ? 'selected' : '' }}>Calendar Days
+                <option value="calendar_days" {{ $logo->leave_type == 'calendar_days' ? 'selected' : '' }}>Calendar
+                    Days
                 </option>
             </select>
         </div>
@@ -147,9 +123,9 @@
     <div class="row ps-3">
         <h3 class="mt-3 mb-0 ms-2">Attendance Setting</h3>
 
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Attendance on Proxy</label>
-            <select name="attendance_proxy" id="attendance_proxy" class="input rounded w-200px h-25px">
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for="">Attendance on Proxy</label>
+            <select name="attendance_proxy" id="attendance_proxy" class="input rounded h-25px">
                 <option value="" selected disabled>Select</option>
                 <option value="allowed" {{ $logo->attendance_proxy == 'allowed' ? 'selected' : '' }}>Allowed</option>
                 <option value="not_allowed" {{ $logo->attendance_proxy == 'not_allowed' ? 'selected' : '' }}>Not
@@ -158,18 +134,18 @@
             </select>
         </div>
 
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Location Required</label>
-            <select name="location_required" id="location_required" class="input rounded w-200px h-25px">
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for="">Location Required</label>
+            <select name="location_required" id="location_required" class="input rounded h-25px">
                 <option value="" selected disabled>Select</option>
                 <option value="yes" {{ $logo->location_required == 'yes' ? 'selected' : '' }}>Yes</option>
                 <option value="no" {{ $logo->location_required == 'no' ? 'selected' : '' }}>No</option>
             </select>
         </div>
 
-        <div class="col-lg-4 col-sm-6 mt-1 mb-4">
-            <label class="fs-7 mb-0 ms-2 w-125px" for="">Ip Require</label>
-            <select name="ip_require" id="ip_require" class="input rounded w-200px h-25px">
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for="">Ip Require</label>
+            <select name="ip_require" id="ip_require" class="input rounded h-25px">
                 <option value="" selected disabled>Select</option>
                 <option value="yes" {{ $logo->ip_require == 'yes' ? 'selected' : '' }}>Yes</option>
                 <option value="no" {{ $logo->ip_require == 'no' ? 'selected' : '' }}>No</option>

@@ -681,7 +681,7 @@
                 color: var(--bs-primary-inverse) !important;
                 padding: 2px 4px 2px 4px !important;
                 border-radius: 0.2rem;
-                font-size: 10px;
+                font-size: 8px;
             }
 
             .redBtn {
@@ -689,7 +689,7 @@
                 color: var(--bs-primary-inverse) !important;
                 padding: 2px 4px 2px 4px !important;
                 border-radius: 0.2rem;
-                font-size: 10px;
+                font-size: 8px;
             }
 
             .redBtn2 {
@@ -699,7 +699,7 @@
                 border-radius: 0.2rem;
                 width: 107px;
                 margin-top: 2px;
-                font-size: 10px;
+                font-size: 8px;
             }
 
             .greenBtn {
@@ -707,7 +707,7 @@
                 color: var(--bs-primary-inverse) !important;
                 padding: 2px 4px 2px 4px !important;
                 border-radius: 0.2rem;
-                font-size: 10px;
+                font-size: 8px;
             }
 
             .yellowBtn {
@@ -715,7 +715,7 @@
                 color: var(--bs-primary-inverse) !important;
                 padding: 2px 4px 2px 4px !important;
                 border-radius: 0.2rem;
-                font-size: 10px;
+                font-size: 8px;
             }
 
             .inline-flex {
@@ -1158,7 +1158,7 @@
         <div class="row pt-5">
             <div class="flex-column  mb-10 mb-lg-1 pe-1 leftSide">
                 <div class="card card-flush leftSideSticky">
-                    <div class="card-header p-2 pt-4" id="kt_chat_contacts_header">
+                    <div class="card-header p-2 pt-4 pb-0" id="kt_chat_contacts_header">
                         <div class="m-demo__preview m-demo__preview--btn">
                             <div class="input-group input-group-sm mb-3 flightCommsDateContainer">
 
@@ -1236,6 +1236,10 @@
                     <div class="tab-content">
                         <!-- All Flights Begin -->
                         <div class="tab-pane bg-color-white w-100 allFlightTab" id="AllFlightTab">
+                            <div class="header-container fw-bold mb-0">
+                                <span class="text-danger headerDate"></span>
+                                <span class="px-2 timeNow fs-6" id="timeNow"></span>
+                            </div>
                             <form class="w-100 position-relative py-3 px-2" autocomplete="off">
                                 <input type="text" class="py-2 w-100 px-2 rounded" id="searchAllFlight"
                                     name="search" value="" placeholder="Search">
@@ -1249,10 +1253,6 @@
                                     data-kt-scroll-offset="5px">
                                     <div class="card card-flush ms-1 me-2" id="checking">
 
-                                        <div class="header-container fw-bold">
-                                            <span class="text-danger headerDate"></span>
-                                            <span class="px-2 timeNow" id="timeNow"></span>
-                                        </div>
 
                                         <div class="card-body p-0 pt-0">
                                             <div class="timeline timeline-5">
@@ -1270,6 +1270,10 @@
 
                         <!-- My Flights Begin -->
                         <div class="tab-pane bg-color-white w-100 myFlightTab" id="MyFlightTab">
+                            <div class="header-container fw-bold mb-0">
+                                <span class="text-danger headerDate"></span>
+                                <span class="px-2 timeNow fs-6" id="timeNow"></span>
+                            </div>
                             <form class="w-100 position-relative py-3 px-2" autocomplete="off">
                                 <input type="text" class="py-2 w-100 px-2 rounded" id="searchMYFlight"
                                     name="search" value="" placeholder="Search">
@@ -1283,10 +1287,6 @@
                                     data-kt-scroll-offset="5px">
                                     <div class="card card-flush ms-1 me-2" id="checking">
 
-                                        <div class="header-container fw-bold">
-                                            <span class="text-danger headerDate"></span>
-                                            <span class="px-2 timeNow" id="timeNow"></span>
-                                        </div>
 
                                         <div class="card-body p-0 pt-0">
                                             <div class="timeline timeline-5">
@@ -1304,6 +1304,10 @@
 
                         <!-- Arrival Flights Begin -->
                         <div class="tab-pane bg-color-white w-100 arrivalFlightTab" id="ArrivalsFlightTab">
+                            <div class="header-container fw-bold mb-0">
+                                <span class="text-danger headerDate"></span>
+                                <span class="px-2 timeNow fs-6" id="timeNow"></span>
+                            </div>
                             <form class="w-100 position-relative py-3 px-2" autocomplete="off">
                                 <input type="text" class="py-2 w-100 px-2 rounded" id="searchArrivalsFlight"
                                     name="search" value="" placeholder="Search">
@@ -1318,10 +1322,6 @@
                                     <div class="card card-flush ms-1 me-2" id="checking">
 
 
-                                        <div class="header-container fw-bold">
-                                            <span class="text-danger headerDate"></span>
-                                            <span class="px-2 timeNow" id="timeNow"></span>
-                                        </div>
 
                                         <div class="card-body p-0 pt-0">
                                             <div class="timeline timeline-5">
@@ -1339,6 +1339,10 @@
 
                         <!-- Departure Flights Begin -->
                         <div class="tab-pane active bg-color-white w-100 departureFlightTab" id="DeparturesFlightTab">
+                            <div class="header-container fw-bold mb-0">
+                                <span class="text-danger headerDate"></span>
+                                <span class="px-2 timeNow fs-6" id="timeNow"></span>
+                            </div>
                             <form class="w-100 position-relative py-3 px-2" autocomplete="off">
                                 <input type="text" class="py-2 w-100 px-2 rounded" id="searchDeparturesFlight"
                                     name="search" value="" placeholder="Search">
@@ -1353,10 +1357,6 @@
                                     <div class="card card-flush ms-1 me-2" id="checking">
 
 
-                                        <div class="header-container fw-bold">
-                                            <span class="text-danger headerDate"></span>
-                                            <span class="px-2 timeNow" id="timeNow"></span>
-                                        </div>
 
                                         <div class="card-body p-0 pt-0">
                                             <div class="timeline timeline-5">
@@ -1374,6 +1374,10 @@
 
                         <!-- Cancelled Flights Begin -->
                         <div class="tab-pane bg-color-white w-100 cancelledFlightTab" id="CancelledFlightTab">
+                            <div class="header-container fw-bold mb-0">
+                                <span class="text-danger headerDate"></span>
+                                <span class="px-2 timeNow fs-6" id="timeNow"></span>
+                            </div>
                             <form class="w-100 position-relative py-3 px-2" autocomplete="off">
                                 <input type="text" class="py-2 w-100 px-2 rounded" id="searchCancelledFlight"
                                     name="search" value="" placeholder="Search">
@@ -1387,10 +1391,6 @@
                                     data-kt-scroll-offset="5px">
                                     <div class="card card-flush ms-1 me-2" id="checking">
 
-                                        <div class="header-container fw-bold">
-                                            <span class="text-danger headerDate"></span>
-                                            <span class="px-2 timeNow" id="timeNow"></span>
-                                        </div>
 
                                         <div class="card-body p-0 pt-0">
                                             <div class="timeline timeline-5">
@@ -1425,14 +1425,18 @@
             } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
             import {
                 getFirestore,
+                collectionGroup,
                 collection,
                 addDoc,
                 query,
+                limit,
                 orderBy,
                 onSnapshot,
                 updateDoc, 
                 arrayUnion, 
-                doc
+                getDocs,
+                doc,
+                where
             } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
             const firebaseConfig = {
@@ -1457,6 +1461,48 @@
             window.doc = doc;
             window.updateDoc = updateDoc;
             window.arrayUnion = arrayUnion;
+            window.limit = limit;
+            window.collectionGroup = collectionGroup;
+            window.getDocs = getDocs;
+            window.where = where;
+            let initialLoadDone = false;
+            const db1 = getFirestore();
+            // Listen to ALL `messages` subcollections across flights, just the latest one
+            const q = query(
+              collectionGroup(db1, "messages"),
+              orderBy("created_at", "desc"),
+              limit(1)
+            );
+
+            // This will trigger ONLY when the newest message changes
+            onSnapshot(q, (snapshot) => {
+                if (!initialLoadDone) {
+                // Ignore initial snapshot
+                initialLoadDone = true;
+                return;
+              }
+              snapshot.docChanges().forEach(change => {
+              
+                if (change.type === "added") {
+                  const newMessage = change.doc.data();
+                  const path = change.doc.ref.path; // e.g., chats/1234/messages/msgid
+                  const flightId = path.split("/")[1];
+                  // 🎯 Trigger your handler here
+                  onNewMessageReceived(newMessage, flightId);
+                }
+              });
+            });
+
+            async function onNewMessageReceived(message, flightId) {
+                let count = await getUnreadCount(flightId);
+                if (count > 0) {
+                    let counter_html = `
+                        <div class="badge badge-success" style="font-size: 0.65rem; padding: 2px 4px; border-radius: 12px;">
+                            ${count}
+                        </div>`;
+                    $(".msg-count-" + flightId).html(counter_html);
+                }
+            }
         </script>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
@@ -1871,10 +1917,10 @@
                 }
                 loadFlightsInterval = setInterval(function() {
                     loadFlights(true);
-                }, 60000);
+                }, 60000000);
             }
 
-            function loadFlights(updateOnly = false) {
+            async function loadFlights(updateOnly = false) {
                 var date = $("#input_date").val();
                 var flight_id = getQueryParam('flight_id');
 
@@ -1885,7 +1931,7 @@
                         date: date,
                         flight_id: flight_id,
                     },
-                    success: function(data) {
+                    success: async function(data) {
                         if (updateOnly && depFlightsTable) {
                             updateDataTable(data);
                         } else {
@@ -1895,12 +1941,89 @@
                             initializeMyDataTable(data.my_flights);
                             initializeCencelledDataTable(data.cancelled_flights);
                         }
+
+                        const flightIds = data.all_flights.map(f => String(f.flight_id));
+                        const unreadMap = await fetchUnreadCounts(userId, flightIds);
+
+                        data.all_flights.forEach(flight => {
+                          const flightId = String(flight.flight_id);
+                          const count = unreadMap[flightId] || 0;
+
+                          if (count > 0) {
+                            const counter_html = `
+                              <div class="badge badge-success" style="font-size: 0.65rem; padding: 2px 4px; border-radius: 12px;">
+                                ${count}
+                              </div>`;
+                            $(".msg-count-" + flightId).html(counter_html);
+                          } else {
+                            $(".msg-count-" + flightId).html("");
+                          }
+                        });
+                    }
+                });
+            }
+
+            async function fetchUnreadCounts(userId, flightIds = []) {
+              const db = window.db;
+
+              const unreadCountMap = {};
+
+              const promises = flightIds.map(async (flightId) => {
+                const messagesRef = window.collection(db, "chats", String(flightId), "messages");
+
+                // Only fetch latest X messages to limit reads — optimize as needed
+                const q = window.query(messagesRef, window.orderBy("created_at", "desc"));
+                const snapshot = await window.getDocs(q);
+
+                let unreadCount = 0;
+
+                snapshot.forEach(docSnap => {
+                  const data = docSnap.data();
+                  const read_by = data.read_by || [];
+                  if (!read_by.includes(userId)) {
+                    unreadCount++;
+                  }
+                });
+
+                if (unreadCount > 0) {
+                  unreadCountMap[flightId] = unreadCount;
+                }
+              });
+
+              await Promise.all(promises);
+              return unreadCountMap;
+            }
+                        {{-- for (const flight of data.all_flights) {
+                            let count = await getUnreadCount(flight.flight_id);
+                            if (count > 0) {
+                                let counter_html = `
+                                    <div class="badge badge-success" style="font-size: 0.65rem; padding: 2px 4px; border-radius: 12px;">
+                                        ${count}
+                                    </div>`;
+                                $(".msg-count-" + flight.flight_id).html(counter_html);
+                            }
+                        }
+
                         if (data.newMessageAlert > 0) {
                             var beepRec = new Audio("{{ asset('assets/media/receive_message.mp3') }}");
                             beepRec.play();
-                        }
+                        } --}}
+
+            async function getUnreadCount(flight_id) {
+                const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+                const q = query(chatRef); // Optional: Add filters if needed
+
+                const snapshot = await getDocs(q);
+                let unreadCount = 0;
+
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    if (!data.read_by?.includes(userId)) {
+                        unreadCount++;
                     }
                 });
+
+                return unreadCount;
             }
 
             function removeFlightFromUrl() {
@@ -1989,7 +2112,7 @@
 
                         firstLoad = 0;
                         get_chat(flight_id);
-                        seenMessage(flight_id);
+                        {{-- seenMessage(flight_id); --}}
                         // get_attach(flight_id);
                         {{-- loadChatsInterval = setInterval(function() {
                             get_chat(flight_id);
