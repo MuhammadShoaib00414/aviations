@@ -472,7 +472,7 @@ class FlightPositionController extends Controller
         $bags_info = !empty($data['total_bags']) ? 'BAGS: ' . $data['total_bags'] . ' PCs' : '';
 
         return '<div class="fs-8 pt-0 '.$data['tooltip_cross_class'].'">
-                    <img src="' . asset('storage/airline_img/' . $data['airline_picture']) . '" class="w-50px mt-n1" alt="" /><br>
+                    <img src="' . asset('storage/airline_img/' . $data['airline_picture']) . '" class="w-0px mt-n1 mb-2" alt="" /><br>
                     <div class="w-150px ms-2">' . $data['flight_info'] . ' | ' . $data['call_sign'] . '</div>
                     <div class="w-150px ms-2"> ' . $data['departureAirport'] . '<img src="' . asset('assets/media/1.png') . '" class="w-20px mx-3" alt="" /> ' . $data['arrivalAirport'] . '</div>
                     ' . $aircraft_info . '
@@ -500,9 +500,12 @@ class FlightPositionController extends Controller
                 $timings_html = $matches[0] . '<br>';
             }
         }
-        
+          // 
         return '<div class="fs-8 pt-3 last_updated_date_class'.$data['tooltip_cross_class'].'">
-                    <div class="w150px ms-1" style="font-size: 8px;font-weight: 300;position: relative;top: -4px;">' . $data['flight_info'] . ' | ' . $data['departureAirport'] . '-' . $data['arrivalAirport'] . '</div>
+                    <div class="w150px ms-1" style="font-size: 8px;font-weight: 300;position: relative;top: -4px;">
+                     <img src="' . ('/storage/airline_img/airline_tumb.png') . '" class="w-20px mx-3" alt="" />
+                    
+                    ' . $data['flight_info'] . ' | ' . $data['departureAirport'] . '-' . $data['arrivalAirport'] . '</div>
                     ' . $timings_html . $data['delays_html'] . '
                 </div>';
         
