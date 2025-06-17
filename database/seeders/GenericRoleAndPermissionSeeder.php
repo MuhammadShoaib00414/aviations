@@ -27,16 +27,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Delete',
                     ],
-                    'Airline Library' => [
-                        'Airline Library Attachments' => [
-                            'Create',
-                            'View',
-                            'Delete',
-                        ],
-                        'Airline Library Read & Sign' => [
-                            'View',
-                        ]
-                    ],
+
 
                     'Airline Operator' => [
                         'Create',
@@ -176,6 +167,17 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete'
                     ],
+                    'Airline Library' => [
+                        'Airline Library Attachments' => [
+                            'Create',
+                            'View',
+                            'Delete',
+                        ],
+                        'Airline Library Read & Sign' => [
+                            'View',
+                        ]
+                    ],
+
                     'Airline Detail Library Folder' => [
                         'Create',
                         'View',
@@ -739,6 +741,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ],
                     'Staff Profile Read & Sign' => [
                         'View',
+                        'Edit',
                     ],
                     'Staff Profile Service' => [
                         'View',

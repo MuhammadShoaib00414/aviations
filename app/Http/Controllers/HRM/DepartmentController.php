@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use App\Models\HRM\Condition;
 use Flasher\Laravel\Facade\Flasher;
 use App\Http\Controllers\Controller;
+use App\Models\ClientConfiguration;
 use App\Models\Module;
 use Illuminate\Support\Facades\Validator;
 use Yajra\DataTables\Facades\DataTables;
@@ -564,5 +565,69 @@ class DepartmentController extends Controller
 
 
             ->make(true);
+    }
+
+    public function leave_settings()
+    {
+        $logo = ClientConfiguration::first();
+
+
+        return view('pages.apps.hr-module.leaveSetting.index', compact('logo'));
+    }
+
+    public function leave_settings_update(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'leave_type' => 'required|string|max:255',
+        ]);
+
+        if ($validator->fails()) {
+            Flasher::addError($validator->errors()->first());
+
+            return response()->json([
+                'status' => false,
+                'flasher' => Flasher::render(),
+
+                'message' => $validator->errors()->first(),
+            ], 422);
+        }
+
+
+        $config = ClientConfiguration::firstOrNew();
+        $config->leave_type = $request->leave_type;
+        $config->save();
+
+        Flasher::addSuccess('Leave settings updated');
+
+        return response()->json([
+            'status' => true,
+            'flasher' => Flasher::render(),
+            'message' => 'Leave settings updated',
+        ]);
+    }
+
+    public function attendance_settings()
+    {
+        $logo = ClientConfiguration::first();
+
+        return view('pages.apps.hr-module.attendanceSetting.index', compact('logo'));
+    }
+
+    public function attendance_settings_update(Request $request)
+    {
+        
+        $config = ClientConfiguration::firstOrNew();
+        $config->attendance_proxy = $request->attendance_proxy;
+        $config->location_required = $request->location_required;
+        $config->ip_require = $request->ip_require;
+        $config->save();
+
+        Flasher::addSuccess('Attendance settings updated');
+
+        return response()->json([
+            'status' => true,
+            'flasher' => Flasher::render(),
+            'message' => 'Attendance settings updated',
+        ]);
     }
 }

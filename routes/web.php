@@ -119,6 +119,7 @@ use App\Http\Controllers\StaffModulePermissionController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\Admin\LogsController;
+use App\Http\Controllers\GenderController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\Occ\PaxReportController;
@@ -765,6 +766,21 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::view('/payroll-hours/report', 'pages.apps.hr-module.payroll.payroll-hours-report')->name('hr.Payroll');
                 Route::resource('department-positions', PositionController::class);
                 Route::resource('leave-hierarchy', LeaveHierarchyController::class);
+
+                Route::get('/Leave-Setting', [DepartmentController::class, 'leave_settings'])->name('leave.settings');
+                Route::post('/Leave-Setting/Update', [DepartmentController::class, 'leave_settings_update'])->name('leave.settings.update');
+
+                Route::get('/Attendance-Setting', [DepartmentController::class, 'attendance_settings'])->name('attendance.settings');
+                Route::post('/Attendance-Setting/Update', [DepartmentController::class, 'attendance_settings_update'])->name('attendance.settings.update');
+
+                Route::get('/Gender-Setting',[GenderController::class, 'index'])->name('gender.settings.index');
+                Route::get('/genders-data',[GenderController::class, 'data'])->name('gender.settings.data');
+                Route::post('/genders-data-store',[GenderController::class, 'store'])->name('gender.settings.store');
+                Route::get('/genders/{id}/edit',[GenderController::class, 'edit'])->name('gender.settings.edit');
+                Route::post('/genders/update',[GenderController::class, 'update'])->name('gender.settings.update');
+                Route::delete('/genders/{id}/delete',[GenderController::class, 'destroy'])->name('gender.settings.destroy');
+
+
 
                 Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Public Holiday');
 
@@ -1649,9 +1665,9 @@ Route::middleware(['authenticate.both'])->group(function () {
             //     return view('pages.apps.hr-module.staff-list.module-permissions',compact('userDetail'));
             // });
             // Route::view('/modulespermissions', 'pages.apps.hr-module.staff-list.module-permissions');
-            Route::view('/Leave-Setting', 'pages.apps.hr-module.leaveSetting.index');
-            Route::view('/Attendance-Setting', 'pages.apps.hr-module.attendanceSetting.index');
-            Route::view('/Gender-Setting', 'pages.apps.hr-module.genderSetting.index');
+            // Route::view('/Leave-Setting', 'pages.apps.hr-module.leaveSetting.index');
+            // Route::view('/Attendance-Setting', 'pages.apps.hr-module.attendanceSetting.index');
+            // Route::view('/Gender-Setting', 'pages.apps.hr-module.genderSetting.index');
             Route::view('/comments', 'pages.apps.comments.index');
             Route::view('/rostershours', 'pages.apps.hr-module.staff-list.roster-hours');
             Route::view('/officedutiestraining', 'pages.apps.hr-module.staff-list.office-duties');
