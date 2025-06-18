@@ -1440,14 +1440,14 @@
             } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
             const firebaseConfig = {
-                apiKey: "AIzaSyBUOeOLYT_nbKCfj7yPJA23689_lkTkRGI",
-                authDomain: "gsrm-44069.firebaseapp.com",
-                projectId: "gsrm-44069",
-                storageBucket: "gsrm-44069.firebasestorage.app",
-                messagingSenderId: "773569883624",
-                appId: "1:773569883624:web:9450d280d2f7185b21085d"
+                apiKey: "{{ config('firebase.api_key') }}",
+                authDomain: "{{ config('firebase.auth_domain') }}",
+                projectId: "{{ config('firebase.project_id') }}",
+                storageBucket: "{{ config('firebase.storage_bucket') }}",
+                messagingSenderId: "{{ config('firebase.messaging_sender_id') }}",
+                appId: "{{ config('firebase.app_id') }}"
             };
-
+            console.log(firebaseConfig);
             const app = initializeApp(firebaseConfig);
             const db = getFirestore(app);
 
