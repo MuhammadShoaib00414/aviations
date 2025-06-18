@@ -146,7 +146,7 @@ class FlightCommController extends Controller
 
         $query = Flight::select('id', 'flight_info', 'airline_id', 'departure_airport_id',
             'arrival_airport_id', 'scheduled_departure_time', 'scheduled_arrival_time', 'status',
-            'aircraft_id', 'std', 'atd', 'sta', 'ata')
+            'aircraft_id', 'std', 'atd', 'sta', 'ata','eta')
             ->with([
                 'airline:id,picture,mobile_logo', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'aircraft:id,name,aircraft_type_id',
                 'aircraft.aircraftType:id,icao', 'flightDelays:id,flight_id,delay_type,delay_code,delay_date'
@@ -197,6 +197,7 @@ class FlightCommController extends Controller
                 $sta = $item->sta ? Carbon::parse($item->sta) : null;
                 $ata = $item->ata ? Carbon::parse($item->ata) : null;
 
+
                 if ($std && $atd) {
                     $depDiff = $atd->diffInMinutes($std, false);
                     $item->departure_delay_minutes = $depDiff;
@@ -237,6 +238,7 @@ class FlightCommController extends Controller
                 $atd = $item->atd ? Carbon::parse($item->atd) : null;
                 $sta = $item->sta ? Carbon::parse($item->sta) : null;
                 $ata = $item->ata ? Carbon::parse($item->ata) : null;
+                $eta = $item->eta ? Carbon::parse($item->eta) : null;
 
                 if ($std && $atd) {
                     $depDiff = $atd->diffInMinutes($std, false);
@@ -246,6 +248,10 @@ class FlightCommController extends Controller
 
                 if ($sta && $ata) {
                     $arrDiff = $ata->diffInMinutes($sta, false);
+                    $item->arrival_delay_minutes = $arrDiff;
+                    $item->arrival_delay_color = $arrDiff < 0 ? 'red' : 'green';
+                }else if ($sta && $eta) {
+                    $arrDiff = $eta->diffInMinutes($sta, false);
                     $item->arrival_delay_minutes = $arrDiff;
                     $item->arrival_delay_color = $arrDiff < 0 ? 'red' : 'green';
                 }
