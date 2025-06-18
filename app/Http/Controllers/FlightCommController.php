@@ -410,7 +410,22 @@ class FlightCommController extends Controller
                         ->where('chat_recipients.is_seen', 0);
                 }
             ])
-            ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
+            ->where(function ($q) {
+                $q->whereNotNull('departure_airport_id')
+                  ->where('departure_airport_id', '!=', '')
+                  ->where('departure_airport_id', '<>', 0);
+            })
+            ->where(function ($q) {
+                $q->whereNotNull('arrival_airport_id')
+                  ->where('arrival_airport_id', '!=', '')
+                  ->where('arrival_airport_id', '<>', 0);
+            })
+            ->where(function ($q) {
+                $q->whereNotNull('airline_id')
+                  ->where('airline_id', '!=', '')
+                  ->where('airline_id', '<>', 0);
+            })
+            // ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
             ->where('status', '<>', 'Removed')
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('scheduled_arrival_time', '>=', $startDate)
