@@ -82,6 +82,8 @@
                         class="btn btn-primary btn-sm text-nowrap ms-5">Authorize Access</button>
                 </div>
 
+
+
                 <div class="col-lg-7 col-sm-6 pe-0 d-flex justify-content-end align-items-center">
                     @can('Airline Detail Approved Staff Edit')
                         <div class="form-check form-switch d-flex align-items-center mt-3">
@@ -129,9 +131,22 @@
                 </div>
             </div>
 
+            <div class="col-sm-7 d-flex ps-10 align-items-center">
+                <div class="w-90px d-flex align-items-center">
+                    <input class="border border-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
+                           type="checkbox" id="selectAllSTAFF" aria-label="Select All">
+                    <label class="mb-3" for="selectAllSTAFF">Select All</label>
+                </div>
+                <div class="ps-1">
+                    <button type="button" class="deleteBtn delStaffBTN rounded fs-7 py-1">Delete selected staff</button>
+                </div>
+            </div>
+
             @include('pages.apps.airlines.partials.airline.approved_staff_listing')
 
         </div>
+
+
     @endif
 
 
@@ -370,5 +385,57 @@
                 let message = xhr.responseJSON?.message || 'An unexpected error occurred.';
                 toastr.error(message);
             }
+
+            // Bulk Delete Staff
+            $(document).on('change', '#selectAllSTAFF', function() {
+                $('.staff-checkbox').prop('checked', $(this).is(':checked'));
+            });
+
+            // Uncheck "Select All" if any single checkbox is unchecked
+            $(document).on('change', '.staff-checkbox', function() {
+                if (!$(this).is(':checked')) {
+                    $('#selectAllSTAFF').prop('checked', false);
+                }
+            });
+
+            $(document).on('click', '.delStaffBTN', function () {
+                let selectedStaff = [];
+
+                $('.staff-checkbox:checked').each(function () {
+                    selectedStaff.push({
+                        staff_id: $(this).val(),
+                        airline_id: $(this).data('airline-id')
+                    });
+                });
+
+                if (selectedStaff.length === 0) {
+                    alert('Please select at least one staff to delete.');
+                    return;
+                }
+
+                if (!confirm("Are you sure you want to delete selected staff?")) {
+                    return;
+                }
+
+                $.ajax({
+                    url: '/delete-bulk-approve-staff',
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        staff: selectedStaff // send array of objects
+                    },
+                    success: function (response) {
+                        $.get('/get-flash-message', function(flasherHtml) {
+                            $('#flash-message-container').html(flasherHtml);
+                        });
+                        view_airline_approved_staff();
+                    },
+                    error: function () {
+                        alert("Server error occurred.");
+                    }
+                });
+            });
+
+
         </script>
     @endpush

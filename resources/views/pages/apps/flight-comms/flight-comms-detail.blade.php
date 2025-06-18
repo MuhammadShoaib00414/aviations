@@ -2295,7 +2295,7 @@
 
 
                     // 🧨 Now fire Firebase save loop for each flight_id
-                    saveOccToFirebase(flight_ids);
+                    saveOccToFirebase(flight_ids, message);
 
                     toggleTabButton();
 
@@ -3330,7 +3330,7 @@
             serviceEmployees[serviceId] = selectedEmployees || [];
         });
 
-        console.log(serviceEmployees);
+
 
 
 
