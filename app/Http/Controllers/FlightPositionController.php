@@ -161,11 +161,11 @@ class FlightPositionController extends Controller
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
-            // ->whereIn('flight_id', $flights_id)
+            ->whereIn('flight_id', $flights_id)
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
-             ->limit(5)
+            //  ->limit(5)
             ->get();
 
         // Get airport coordinates for rotation calculation
