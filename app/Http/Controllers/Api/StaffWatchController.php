@@ -2873,12 +2873,6 @@ class StaffWatchController extends Controller
         //     }
         // }
 
-
-
-
-
-
-
         // Step 1: Get all unassigned rows
         $getStaffSequencesLinesAll = StaffSequence::whereNull('employee_id')
             ->where('airport_id', $airport_id)
