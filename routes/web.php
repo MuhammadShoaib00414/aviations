@@ -835,6 +835,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/hr/store-staff-all-services', [StaffController::class, 'storeStaffAllServices'])->name('storeStaffAllServices');
 
             Route::post('/hr/delete-employee-airline', [StaffController::class, 'deleteEmployeeAirline'])->name('deleteEmployeeAirline');
+            Route::post('/delete-bulk-approve-staff', [StaffController::class, 'deleteBulkApprovedStaff']);
 
             Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
             Route::get('/hr/read-sign/{id}/change', [StaffController::class, 'getReadAndSignsData'])->name('readsign.data');

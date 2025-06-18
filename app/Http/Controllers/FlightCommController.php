@@ -1030,7 +1030,7 @@ class FlightCommController extends Controller
     {
         $flight_id = $request->flight_id;
 
-        $data = occ_save($request,$notifier);
+        $flight_ids  = occ_save($request,$notifier);
 
 
         return response()->json([
@@ -1039,7 +1039,7 @@ class FlightCommController extends Controller
         ]);
 
 
-        return response()->json($flight_id);
+//        return response()->json($flight_id);
     }
 
     public function pts_save(Request $request, FlightChatNotifier $notifier)
