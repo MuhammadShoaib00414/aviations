@@ -2354,7 +2354,7 @@
                 }
 .flight-label .fs-8,
 .flight-label .last_updated_date_class {
-background: rgba(0, 0, 0, 0.35) !important;
+    background: rgba(0, 0, 0, 0.35) !important;
     color: #003593 !important;
     border-radius: 4px;
     font-size: 11px;
@@ -2373,9 +2373,10 @@ background: rgba(0, 0, 0, 0.35) !important;
     backdrop-filter: blur(1px);
     margin-left: 13px;
     top: 36px;
+    overflow: visible;
 }
 
-/* Clean triangle tail from top-left */
+/* Tail from top-left, with simulated solid color matching rgba(0,0,0,0.35) */
 .flight-label .fs-8::before,
 .flight-label .last_updated_date_class::before {
     content: '';
@@ -2385,11 +2386,13 @@ background: rgba(0, 0, 0, 0.35) !important;
     width: 0;
     height: 0;
     border-left: 11px solid transparent;
-    border-bottom: 9px solid rgba(0, 0, 0, 0.35);
+    border-bottom: 9px solid #939393; /* Approx. solid version of rgba(0,0,0,0.35) */
     transform: rotate(61deg);
     z-index: 99;
     pointer-events: none;
 }
+
+
 
 
 
