@@ -594,11 +594,11 @@
         aria-hidden="true">
         <div class="modal-dialog modal-xl">
             <div class="modal-content">
-                <div class="modal-header">
+                <div class="modal-header py-3">
                     <h5 class="modal-title" id="airportMapModalLabel">Airport Map</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body p-0" style="height: 80vh;">
+                <div class="modal-body p-0" style="height: 90vh;">
                     <!-- Loading indicator -->
                     <div id="airportMapLoading" class="d-flex justify-content-center align-items-center"
                         style="height: 100%; background-color: #f8f9fa;">
@@ -617,7 +617,7 @@
                         referrerpolicy="no-referrer-when-downgrade">
                     </iframe>
                 </div>
-                <div class="modal-footer">
+                <div class="modal-footer d-none">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     <a id="openInNewTab" href="#" target="_blank" class="btn btn-primary">Open in New Tab</a>
                 </div>
