@@ -3,13 +3,228 @@
     @section('title')
         Flight Comms
     @endsection
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-
     @push('styles')
+        <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-          <link rel="stylesheet" href="{{ asset('assets/js/custom/staff-timeline/timeline.css') }}">
         <style>
+            .day_off,
+            div.timeline-frame div.day_off {
+                background: #ffcfce;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .reported_sick,
+            div.timeline-frame div.reported_sick {
+                background: #ffe6cf;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .leave,
+            div.timeline-frame div.leave {
+                background: #656565;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .GTMP,
+            div.timeline-frame div.GTMP {
+                background: #6e823d;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .GDOC,
+            div.timeline-frame div.GDOC {
+                background: #a1644b;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .ACCS,
+            div.timeline-frame div.ACCS {
+                background: #2466a1;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .SPVR,
+            div.timeline-frame div.SPVR {
+                background: #000080b3;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .CKIN,
+            div.timeline-frame div.CKIN {
+                background: #369eac;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            /*Trainees*/
+            .CKIN-T,
+            .GATE-T,
+            .LOFO-T,
+            .TKTG-T,
+            .TRC-T,
+            div.timeline-frame div.CKIN-T,
+            div.timeline-frame div.GATE-T,
+            div.timeline-frame div.LOFO-T,
+            div.timeline-frame div.TKTG-T,
+            div.timeline-frame div.TRC-T {
+                background: #ce6db6;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            /*******/
+            .GATE,
+            .GATE2,
+            .GATE3,
+            div.timeline-frame div.GATE,
+            div.timeline-frame div.GATE2,
+            div.timeline-frame div.GATE3 {
+                background: #1f456e;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .TKTG,
+            div.timeline-frame div.TKTG {
+                background: #6b2222;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .TRC,
+            div.timeline-frame div.TRC {
+                background: #8f5e04d1;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .QHOST,
+            div.timeline-frame div.QHOST {
+                background: #d47a04;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .TRC2,
+            div.timeline-frame div.TRC2 {
+                background: #8f5e0494;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .WOUT,
+            div.timeline-frame div.WOUT {
+                background: #ee0045;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .LOFO,
+            div.timeline-frame div.LOFO {
+                background: #8f8c2b;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .SECS,
+            div.timeline-frame div.SECS {
+                background: #035503 !important;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .DOCC,
+            div.timeline-frame div.DOCC {
+                background: #c20960;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .ASVC,
+            div.timeline-frame div.ASVC {
+                background: #740000;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .MAAS,
+            div.timeline-frame div.MAAS {
+                background: #c852c8;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .ADMN,
+            div.timeline-frame div.ADMN {
+                background: #0047ab;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .AUX,
+            div.timeline-frame div.AUX {
+                background: #5c1da0;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .SECG,
+            div.timeline-frame div.SECG {
+                background: #435b61;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .CSD,
+            div.timeline-frame div.CSD {
+                background: #008376;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .FDOC,
+            div.timeline-frame div.FDOC {
+                background: rgb(0, 187, 255);
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .LDCL,
+            div.timeline-frame div.LDCL {
+                background: #cd6d00;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .OCC,
+            div.timeline-frame div.OCC {
+                background: mediumblue;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .GHBG,
+            div.timeline-frame div.GHBG {
+                background: orangered;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .TURN,
+            div.timeline-frame div.TURN {
+                background: #d300b4;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
             .fweight500 {
                 font-weight: 500;
             }
@@ -49,8 +264,8 @@
             }
 
             /*.tab-pane {
-                                                animation: slideIn 0.5s ease-in-out;
-                                            }*/
+                                                    animation: slideIn 0.5s ease-in-out;
+                                                }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -189,7 +404,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                                                min-width: 315px;*/
+                                                    min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -287,14 +502,14 @@
             }
 
             /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                                                content: "";
-                                                position: absolute;
-                                                width: 6px;
-                                                min-height: 46px;
-                                                background-color: #0040ff;
-                                                top: 0px;
-                                                left: 0px;
-                                            }*/
+                                                    content: "";
+                                                    position: absolute;
+                                                    width: 6px;
+                                                    min-height: 46px;
+                                                    background-color: #0040ff;
+                                                    top: 0px;
+                                                    left: 0px;
+                                                }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -884,8 +1099,8 @@
 
             /* Additional styling */
             /*.scroll-y {
-                                                overflow-y: auto;
-                                            }*/
+                                                    overflow-y: auto;
+                                                }*/
 
             /* Make card-header sticky */
             .sticky {
@@ -934,9 +1149,9 @@
             }
 
             /*.cfgHeading, .bkdHeading, .actHeading {
-                                                font-weight:700!important;
-                                                color: rgb(12, 175, 85)!important;
-                                            }*/
+                                                    font-weight:700!important;
+                                                    color: rgb(12, 175, 85)!important;
+                                                }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1113,7 +1328,7 @@
                 opacity: 0;
                 transition: all 0.3s ease;
                 border: none !important;
-                box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
             }
 
             .answer:hover .delete-chat-btn {
@@ -1123,7 +1338,7 @@
             .delete-chat-btn:hover {
                 background-color: #dc3545 !important;
                 transform: scale(1.2);
-                box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+                box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
             }
 
             /* Make sure the answer div has relative positioning for absolute positioning of delete button */
@@ -1191,7 +1406,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="w-100 position-relative nav nav-tabs justify-content-between" style="border-bottom:none;">
+                        <div class="w-100 position-relative nav nav-tabs justify-content-between"
+                            style="border-bottom:none;">
                             <a role="tab" id="all_flights" aria-selected="false" href="#AllFlightTab"
                                 data-bs-toggle="tab">
                                 <button type="button"
@@ -1223,8 +1439,8 @@
                                     class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
                                     Watch</button>
                             </a>
-                            <a role="tab" id="My_flights" aria-selected="false" href="#MyFlightTab" class="d-block w-100 "
-                                data-bs-toggle="tab">
+                            <a role="tab" id="My_flights" aria-selected="false" href="#MyFlightTab"
+                                class="d-block w-100 " data-bs-toggle="tab">
                                 <button type="button"
                                     class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom w-100 mt-2 fs-8 text-center d-flex justify-content-center oceanBg filterBtn text-ligt">My
                                     Flights</button>
@@ -1432,8 +1648,8 @@
                 limit,
                 orderBy,
                 onSnapshot,
-                updateDoc, 
-                arrayUnion, 
+                updateDoc,
+                arrayUnion,
                 getDocs,
                 doc,
                 where
@@ -1469,28 +1685,28 @@
             const db1 = getFirestore();
             // Listen to ALL `messages` subcollections across flights, just the latest one
             const q = query(
-              collectionGroup(db1, "messages"),
-              orderBy("created_at", "desc"),
-              limit(1)
+                collectionGroup(db1, "messages"),
+                orderBy("created_at", "desc"),
+                limit(1)
             );
 
             // This will trigger ONLY when the newest message changes
             onSnapshot(q, (snapshot) => {
                 if (!initialLoadDone) {
-                // Ignore initial snapshot
-                initialLoadDone = true;
-                return;
-              }
-              snapshot.docChanges().forEach(change => {
-              
-                if (change.type === "added") {
-                  const newMessage = change.doc.data();
-                  const path = change.doc.ref.path; // e.g., chats/1234/messages/msgid
-                  const flightId = path.split("/")[1];
-                  // 🎯 Trigger your handler here
-                  onNewMessageReceived(newMessage, flightId);
+                    // Ignore initial snapshot
+                    initialLoadDone = true;
+                    return;
                 }
-              });
+                snapshot.docChanges().forEach(change => {
+
+                    if (change.type === "added") {
+                        const newMessage = change.doc.data();
+                        const path = change.doc.ref.path; // e.g., chats/1234/messages/msgid
+                        const flightId = path.split("/")[1];
+                        // 🎯 Trigger your handler here
+                        onNewMessageReceived(newMessage, flightId);
+                    }
+                });
             });
 
             async function onNewMessageReceived(message, flightId) {
@@ -1514,10 +1730,10 @@
         <script>
             const userId = "{{ auth()->id() }}";
             const userName = "{{ auth()->user()->name }}";
-            
+
             @php
-                $allUsers = \Illuminate\Support\Facades\Cache::remember('allUsers', 3600, function() {
-                    return \App\Models\User::with('airport:id,iata_code,icao_code')->select('id', 'name', 'avatar','airport_id')->get();
+                $allUsers = \Illuminate\Support\Facades\Cache::remember('allUsers', 3600, function () {
+                    return \App\Models\User::with('airport:id,iata_code,icao_code')->select('id', 'name', 'avatar', 'airport_id')->get();
                 });
             @endphp
 
@@ -1946,54 +2162,54 @@
                         const unreadMap = await fetchUnreadCounts(userId, flightIds);
 
                         data.all_flights.forEach(flight => {
-                          const flightId = String(flight.flight_id);
-                          const count = unreadMap[flightId] || 0;
+                            const flightId = String(flight.flight_id);
+                            const count = unreadMap[flightId] || 0;
 
-                          if (count > 0) {
-                            const counter_html = `
+                            if (count > 0) {
+                                const counter_html = `
                               <div class="badge badge-success" style="font-size: 0.65rem; padding: 2px 4px; border-radius: 12px;">
                                 ${count}
                               </div>`;
-                            $(".msg-count-" + flightId).html(counter_html);
-                          } else {
-                            $(".msg-count-" + flightId).html("");
-                          }
+                                $(".msg-count-" + flightId).html(counter_html);
+                            } else {
+                                $(".msg-count-" + flightId).html("");
+                            }
                         });
                     }
                 });
             }
 
             async function fetchUnreadCounts(userId, flightIds = []) {
-              const db = window.db;
+                const db = window.db;
 
-              const unreadCountMap = {};
+                const unreadCountMap = {};
 
-              const promises = flightIds.map(async (flightId) => {
-                const messagesRef = window.collection(db, "chats", String(flightId), "messages");
+                const promises = flightIds.map(async (flightId) => {
+                    const messagesRef = window.collection(db, "chats", String(flightId), "messages");
 
-                // Only fetch latest X messages to limit reads — optimize as needed
-                const q = window.query(messagesRef, window.orderBy("created_at", "desc"));
-                const snapshot = await window.getDocs(q);
+                    // Only fetch latest X messages to limit reads — optimize as needed
+                    const q = window.query(messagesRef, window.orderBy("created_at", "desc"));
+                    const snapshot = await window.getDocs(q);
 
-                let unreadCount = 0;
+                    let unreadCount = 0;
 
-                snapshot.forEach(docSnap => {
-                  const data = docSnap.data();
-                  const read_by = data.read_by || [];
-                  if (!read_by.includes(userId)) {
-                    unreadCount++;
-                  }
+                    snapshot.forEach(docSnap => {
+                        const data = docSnap.data();
+                        const read_by = data.read_by || [];
+                        if (!read_by.includes(userId)) {
+                            unreadCount++;
+                        }
+                    });
+
+                    if (unreadCount > 0) {
+                        unreadCountMap[flightId] = unreadCount;
+                    }
                 });
 
-                if (unreadCount > 0) {
-                  unreadCountMap[flightId] = unreadCount;
-                }
-              });
-
-              await Promise.all(promises);
-              return unreadCountMap;
+                await Promise.all(promises);
+                return unreadCountMap;
             }
-                        {{-- for (const flight of data.all_flights) {
+            {{-- for (const flight of data.all_flights) {
                             let count = await getUnreadCount(flight.flight_id);
                             if (count > 0) {
                                 let counter_html = `
@@ -2128,7 +2344,6 @@
             function getUserById(id) {
                 return window.allUsers.find(user => user.id == id);
             }
-
         </script>
     @endpush
 </x-fullscreen-layout>

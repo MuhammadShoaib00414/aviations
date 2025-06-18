@@ -3256,7 +3256,7 @@ class StaffController extends Controller
 
 
 
-        // Duties Fetch Here    
+        // Duties Fetch Here
 
         $todayDate = Carbon::now()->toDateString();
         $todayDayName = Carbon::parse($todayDate)->format('l');
@@ -4893,6 +4893,43 @@ class StaffController extends Controller
         // , 'data' => $newData
         return response()->json(['success' => 'Employee Airline deleted'], 200);
     }
+
+
+    public function deleteBulkApprovedStaff(Request $request)
+    {
+        $staffRecords = $request->input('staff', []);
+
+        if (empty($staffRecords)) {
+            return response()->json(['error' => 'No staff selected for deletion'], 400);
+        }
+
+        foreach ($staffRecords as $staff) {
+            $employeeId = $staff['staff_id'] ?? null;
+            $airlineId = $staff['airline_id'] ?? null;
+
+            if (!$employeeId || !$airlineId) {
+                continue; // skip if any required field is missing
+            }
+
+            $user = Employee::find($employeeId);
+
+            if ($user) {
+                DB::table('staff_airport')
+                    ->where('employee_id', $employeeId)
+                    ->where('airline_id', $airlineId)
+                    ->delete();
+
+                DB::table('staff_airline_slas')
+                    ->where('airline_id', $airlineId)
+                    ->where('staff_id', $user->id)
+                    ->delete();
+            }
+        }
+
+        Flasher::addSuccess('Selected staff have been deleted.');
+        return response()->json(['success' => 'Selected staff deleted successfully.'], 200);
+    }
+
 
 
     public function MyDutiesReport()
