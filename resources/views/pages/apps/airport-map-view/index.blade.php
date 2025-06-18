@@ -2354,18 +2354,18 @@
                 }
 .flight-label .fs-8,
 .flight-label .last_updated_date_class {
-    background: rgba(0, 0, 0, 0.35) !important;
-    color: white !important;
+background: rgba(0, 0, 0, 0.35) !important;
+    color: #003593 !important;
     border-radius: 4px;
     font-size: 11px;
     white-space: nowrap;
     border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
     text-align: center;
     pointer-events: none;
-    min-width: 100px;
+    min-width: 80px;
     position: relative;
-    font-weight: bold;
+    font-weight: bolder;
     line-height: 1.2;
     z-index: 100 !important;
     display: inline-block;

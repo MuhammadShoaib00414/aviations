@@ -503,8 +503,8 @@ class FlightPositionController extends Controller
         // 
         return '<div class="fs-8 pt-1 px-1 last_updated_date_class' . $data['tooltip_cross_class'] . '">
                     <div class="w150px ms-1" style="font-size: 8px;font-weight: 300;position: relative;top: -4px;"> <img src="' . ('/storage/airline_img/airline_tumb.png') . '" class="w-20px mt-n1 mx-1" alt="" />
-                    <p class="mb-0 mt-n1">' . $data['flight_info'] . ' | ' . $data['aircraft_regisration'] . $data['aircraft_type_icao'] .'</p>
-                   <p class="mb-0">' . $data['departureAirport'] . '-' . $data['arrivalAirport'] . '</p></div>
+                    <p class="mb-0 mt-n1">' . $data['flight_info'] . ' | ' . $data['departureAirport'] . '-' . $data['arrivalAirport'] .  '</p>
+                   <p class="mb-0">'. $data['aircraft_regisration'] . '  ' . $data['aircraft_type_icao'] .'</p></div>
                     ' . $timings_html . $data['delays_html'] . '
                 </div>';
     }
