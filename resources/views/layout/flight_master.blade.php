@@ -229,7 +229,7 @@
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
         // Firebase config
-        const firebaseConfig = {
+        {{-- const firebaseConfig = {
             apiKey: "AIzaSyBUOeOLYT_nbKCfj7yPJA23689_lkTkRGI",
             authDomain: "gsrm-44069.firebaseapp.com",
             databaseURL: "https://gsrm-44069-default-rtdb.firebaseio.com",
@@ -238,6 +238,14 @@
             messagingSenderId: "773569883624",
             appId: "1:773569883624:web:9450d280d2f7185b21085d",
             measurementId: "G-9SFBEQ9XC4"
+        }; --}}
+        const firebaseConfig = {
+            apiKey: "{{ config('firebase.api_key') }}",
+            authDomain: "{{ config('firebase.auth_domain') }}",
+            projectId: "{{ config('firebase.project_id') }}",
+            storageBucket: "{{ config('firebase.storage_bucket') }}",
+            messagingSenderId: "{{ config('firebase.messaging_sender_id') }}",
+            appId: "{{ config('firebase.app_id') }}"
         };
         // Initialize Firebase
         const app = initializeApp(firebaseConfig);
