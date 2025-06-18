@@ -1620,16 +1620,19 @@ class FlightCommController extends Controller
 
 
 
+
         if (!empty($serviceEmployees)) {
-            $group = '';
-            $group .= '<table class="table chat-table">
-             <thead>
-                <tr>
-                    <th>Service Name</th>
-                    <th>Employee Names</th>
-                </tr>
-            </thead>
-            <tbody>';
+//            $group = '';
+//            $group .= '<table class="table chat-table">
+//             <thead>
+//                <tr>
+//                    <th>Service Name</th>
+//                    <th>Employee Names</th>
+//                </tr>
+//            </thead>
+//            <tbody>';
+
+            $responseServices = [];
 
             foreach ($serviceEmployees as $service_id => $employee_ids) {
                 // Fetch the service name from your service table (assuming you have a Service model)
@@ -1637,56 +1640,67 @@ class FlightCommController extends Controller
 
 
                 if ($service) {
+
+                    $serviceAbbr = $service->abbr;
                     // Fetch the employee names from the Employee model
                     $employeeNames = Employee::whereIn('id', $employee_ids)
                         ->selectRaw('CONCAT(first_name, " ", last_name) as full_name')
                         ->pluck('full_name')
                         ->implode(', ');
 
-                    // Append the service and employee names to the table
-                    $group .= '<tr>
-                      <td>' . $service->abbr . '</td>
-                      <td>' . $employeeNames . '</td>
-                   </tr>';
+                    $responseServices[] = [
+                        'service' => $service->abbr,
+                        'employeeNames' => implode(', ', $employeeNames),
+                    ];
+
+//                    // Append the service and employee names to the table
+//                    $group .= '<tr>
+//                      <td>' . $service->abbr . '</td>
+//                      <td>' . $employeeNames . '</td>
+//                   </tr>';
                 }
             }
 
-            $group .= '</tbody></table>';
-
-            // Clean up the HTML string
-            $group = trim(preg_replace('/\s+/', ' ', $group));
+//            $group .= '</tbody></table>';
+//
+//            // Clean up the HTML string
+//            $group = trim(preg_replace('/\s+/', ' ', $group));
 
             // Prepare data for the chat
-            $data = [
-                'flight_id' => $request->flight_id,
-                'sender_id' => Auth::user()->id,
-                'other' => "<div class='rounded'>$group</div>",
-                'message_from' => 'STAFF',
-            ];
+//            $data = [
+//                'flight_id' => $request->flight_id,
+//                'sender_id' => Auth::user()->id,
+//                'other' => "<div class='rounded'>$group</div>",
+//                'message_from' => 'STAFF',
+//            ];
 
             // Save the chat record
-            $chat = Chat::create($data);
-
-            if (!empty($chat)) {
-                // Fetch all users except the sender
-                $users = User::where('id', '!=', Auth::user()->id)->pluck('id');
-
-                // Create chat recipients for each user
-                $recipients = $users->map(function ($user_id) use ($chat) {
-                    return [
-                        'chat_id' => $chat->id,
-                        'recipient_id' => $user_id,
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ];
-                });
-
-                // Insert all recipients in a single query
-                ChatRecipient::insert($recipients->toArray());
-            }
+//            $chat = Chat::create($data);
+//
+//            if (!empty($chat)) {
+//                // Fetch all users except the sender
+//                $users = User::where('id', '!=', Auth::user()->id)->pluck('id');
+//
+//                // Create chat recipients for each user
+//                $recipients = $users->map(function ($user_id) use ($chat) {
+//                    return [
+//                        'chat_id' => $chat->id,
+//                        'recipient_id' => $user_id,
+//                        'created_at' => now(),
+//                        'updated_at' => now(),
+//                    ];
+//                });
+//
+//                // Insert all recipients in a single query
+//                ChatRecipient::insert($recipients->toArray());
+//            }
         }
 
-        return response()->json(['status' => 'success']);
+        return $responseServices;
+
+        return response()->json([
+            'services' => $responseServices,
+        ]);
     }
 
     // Delete Chat Message

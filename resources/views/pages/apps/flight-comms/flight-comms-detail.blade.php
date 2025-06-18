@@ -2214,6 +2214,126 @@
         });
     }
 
+    // Staff Save Button
+    function staff_save() {
+        // var employeeSelect = document.getElementById('staff_employees');
+        // var selectedEmployees = Array.from(employeeSelect.selectedOptions).map(option => option.value);
+
+        var services = $('input[name="service_id[]"]').map(function() {
+            if ($(this).is(':checked')) {
+                var ischecked = 1;
+            } else {
+                var ischecked = 0;
+            }
+            return {
+                roster_id: $(this).data('roster_id'),
+                service_id: $(this).data('service_id'),
+                airline_id: $(this).data('airline_id'),
+                flight_id: $(this).data('flight_id'),
+                ischecked: ischecked,
+            };
+        }).get();
+
+        var serviceEmployees = {};
+        $('input[name="service_id[]"]:checked').each(function() {
+            var serviceId = $(this).data('service_id');
+            var selectedEmployees = $(`.staff_${serviceId}`).val();
+            serviceEmployees[serviceId] = selectedEmployees || [];
+        });
+
+
+
+
+
+        var serviceTimes = [];
+        $('input[name="start_time_sla[]"]').each(function(index) {
+            var employeeId = $(this).data('emp-id');
+
+            // Push the data for this specific employee and their times
+            serviceTimes.push({
+                employee_id: employeeId,
+                startTimeSla: $(this).val(),
+                startTimePln: $('input[name="start_time_pln[]"]').eq(index).val(),
+                startTimeAct: $('input[name="start_time_act[]"]').eq(index).val(),
+                releaseTimeSla: $('input[name="release_time_sla[]"]').eq(index).val(),
+                releaseTimePln: $('input[name="release_time_pln[]"]').eq(index).val(),
+                releaseTimeAct: $('input[name="release_time_act[]"]').eq(index).val(),
+            });
+        });
+
+        if (services != '') {
+            $.ajax({
+                type: 'POST',
+                url: 'flight-comm/staff_save',
+                data: {
+                    flight_id: flight_id,
+                    serviceEmployees: serviceEmployees,
+                    services: services,
+                    serviceTimes: serviceTimes,
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                beforeSend: function() {
+                    $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+                },
+                success: function(response) {
+
+                    $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+                    $("#addNewStaffModalMain").modal('hide');
+                    toggleTabButton();
+                    saveStaffDataToFirebase(response, flight_id);
+
+
+
+                    // if (loadChatsInterval) {
+                    //     clearInterval(loadChatsInterval);
+                    // }
+                    // firstLoad = 0;
+                    // get_chat(flight_id);
+                    // playSendMessageBeep();
+
+                    // seenMessage(flight_id);
+                    // loadChatsInterval = setInterval(function() {
+                    //     get_chat(flight_id);
+                    // }, 5000);
+
+
+                },
+                error: function() {
+                    alert('Error occurred.');
+                },
+            });
+
+        }
+    }
+
+    function saveStaffDataToFirebase(servicesData , flight_id) {
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+
+
+        (async () => {
+            try {
+                await addDoc(chatRef, {
+                    message: {
+                        staff: servicesData
+                    },
+                    message_type: 'staff',
+                    sender_id: userId,
+                    created_at: new Date(),
+                    read_by: [userId]
+
+                });
+
+            } catch (error) {
+                console.error("Firebase Error:", error);
+                alert("Firebase save failed.");
+            }
+        })();
+    }
+
 
     // Save OCC Data
 
@@ -3301,97 +3421,7 @@
 
 
 
-    // Staff Save Button
 
-
-    function staff_save() {
-        // var employeeSelect = document.getElementById('staff_employees');
-        // var selectedEmployees = Array.from(employeeSelect.selectedOptions).map(option => option.value);
-
-        var services = $('input[name="service_id[]"]').map(function() {
-            if ($(this).is(':checked')) {
-                var ischecked = 1;
-            } else {
-                var ischecked = 0;
-            }
-            return {
-                roster_id: $(this).data('roster_id'),
-                service_id: $(this).data('service_id'),
-                airline_id: $(this).data('airline_id'),
-                flight_id: $(this).data('flight_id'),
-                ischecked: ischecked,
-            };
-        }).get();
-
-        var serviceEmployees = {};
-        $('input[name="service_id[]"]:checked').each(function() {
-            var serviceId = $(this).data('service_id');
-            var selectedEmployees = $(`.staff_${serviceId}`).val();
-            serviceEmployees[serviceId] = selectedEmployees || [];
-        });
-
-
-
-
-
-        var serviceTimes = [];
-        $('input[name="start_time_sla[]"]').each(function(index) {
-            var employeeId = $(this).data('emp-id');
-
-            // Push the data for this specific employee and their times
-            serviceTimes.push({
-                employee_id: employeeId,
-                startTimeSla: $(this).val(),
-                startTimePln: $('input[name="start_time_pln[]"]').eq(index).val(),
-                startTimeAct: $('input[name="start_time_act[]"]').eq(index).val(),
-                releaseTimeSla: $('input[name="release_time_sla[]"]').eq(index).val(),
-                releaseTimePln: $('input[name="release_time_pln[]"]').eq(index).val(),
-                releaseTimeAct: $('input[name="release_time_act[]"]').eq(index).val(),
-            });
-        });
-
-        if (services != '') {
-            $.ajax({
-                type: 'POST',
-                url: 'flight-comm/staff_save',
-                data: {
-                    flight_id: flight_id,
-                    serviceEmployees: serviceEmployees,
-                    services: services,
-                    serviceTimes: serviceTimes,
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                beforeSend: function() {
-                    $('.saveChangesBtn').prop('disabled', true).text('Wait...');
-                },
-                success: function(response) {
-                    $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                    $("#addNewStaffModalMain").modal('hide');
-
-
-                    if (loadChatsInterval) {
-                        clearInterval(loadChatsInterval);
-                    }
-                    firstLoad = 0;
-                    get_chat(flight_id);
-                    playSendMessageBeep();
-                    toggleTabButton();
-                    seenMessage(flight_id);
-                    loadChatsInterval = setInterval(function() {
-                        get_chat(flight_id);
-                    }, 5000);
-
-
-                },
-                error: function() {
-                    alert('Error occurred.');
-                },
-            });
-
-        }
-    }
 
     // Remove Staff
     function staff_remove(button) {
