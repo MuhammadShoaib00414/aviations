@@ -2344,7 +2344,7 @@
                 .flight-label {
                     background: transparent;
                     border: none;
-                    z-index: 100 !important;
+                    z-index: 10000 !important;
                     position: relative !important;
                     pointer-events: none;
                     display: flex;
@@ -2352,47 +2352,48 @@
                     align-items: flex-start;
                     gap: 6px;
                 }
+.flight-label .fs-8,
+.flight-label .last_updated_date_class {
+    background: rgba(0, 0, 0, 0.35) !important;
+    color: white !important;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    text-align: center;
+    pointer-events: none;
+    min-width: 100px;
+    position: relative;
+    font-weight: bold;
+    line-height: 1.2;
+    z-index: 100 !important;
+    display: inline-block;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(1px);
+    margin-left: 13px;
+    top: 36px;
+}
 
-                .flight-label .fs-8,
-                .flight-label .last_updated_date_class {
-                    background:rgb(0 0 0 / 38%) !important;
-                    color: white !important;
-                    // padding: 4px 8px;
-                    border-radius: 4px;
-                    font-size: 11px;
-                    white-space: nowrap;
-                    border: 1px solid rgba(255, 255, 255, 0.2);
-                    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-                    text-align: center;
-                    pointer-events: none;
-                    min-width: 80px;
-                    position: relative;
-                    font-weight: bold;
-                    line-height: 1.2;
-                    z-index: 100 !important;
-                    display: inline-block;
-                    transition: all 0.3s ease;
-                    backdrop-filter: blur(2px);
-                    margin-left: 23px;
-                    top: 6px;
-                }
-
-                /* Connection line from badge to aircraft */
-                .badge-tail .fs-8::before,
-                .badge-tail .last_updated_date_class::before {
+/* Clean triangle tail from top-left */
+.flight-label .fs-8::before,
+.flight-label .last_updated_date_class::before {
     content: '';
     position: absolute;
-    top: 50%;
-    left: -8px;
-    transform: translateY(-50%);
+    top: -7px;
+    left: -3px;
     width: 0;
     height: 0;
-    border-top: 6px solid transparent;
-    border-bottom: 6px solid transparent;
-    border-right: 9px solid rgb(0 0 0 / 38%) !important;
-    z-index: 98;
+    border-left: 11px solid transparent;
+    border-bottom: 9px solid rgba(0, 0, 0, 0.35);
+    transform: rotate(61deg);
+    z-index: 99;
     pointer-events: none;
-                }
+}
+
+
+
+
     .leaflet-top .leaflet-control {
     margin-top: 35px !important;
 }
