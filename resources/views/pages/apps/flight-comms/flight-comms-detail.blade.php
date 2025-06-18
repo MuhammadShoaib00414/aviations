@@ -131,11 +131,26 @@
 
             <div class="col-lg-9 ps-5">
                 <div>
+                    @php
+                        $gate = $flight_details['flight']['gate'] ?? null;
+                        $pos = $flight_details['flight']['pos'] ?? null;
+                    @endphp
                     <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
                         href="#">{{ $flight_details['flight']['flight_info'] }} |
                         {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
-                    <a class="gatePost ps-3">GATE: {{ $flight_details['flight']['gate'] }} | POS:
-                        {{ $flight_details['flight']['pos'] }}</a>
+                    <a class="gatePost ps-3">
+                        @if($gate)
+                            GATE: {{ $gate }}
+                        @endif
+
+                        @if($gate && $pos)
+                            &nbsp;|&nbsp;
+                        @endif
+
+                        @if($pos)
+                            POS: {{ $pos }}
+                        @endif
+                    </a>
                 </div>
             </div>
 
@@ -3739,7 +3754,7 @@
             var airport_name = $('#airportIataIcao').val();
 
             $.ajax({
-                url: "{{ url('api/staff-watch/add-new-form-popup') }}",
+                url: "{{ url('fligh-comm/add-staff_model') }}",
                 method: 'GET',
                 data: {
                     'flight_id': flight_id,
@@ -3776,54 +3791,6 @@
                 }
             });
 
-            {{-- $.ajax({ --}}
-            {{--    type: 'GET', --}}
-            {{--    url: "{{url('api/staff-watch/add-new-form-popup')}}", --}}
-
-            {{--    data: { --}}
-            {{--        flight_id: flightId, --}}
-            {{--        date : date, --}}
-            {{--        airport_id : airport_id, --}}
-            {{--        airline_id : airline_id, --}}
-            {{--        airport_name : airport_name, --}}
-
-            {{--    }, --}}
-
-
-            {{--    success: function(response) { --}}
-            {{--        $("#addNewStaffFormBody").html(response); // Populate the modal body --}}
-            {{--        $("#addNewStaffModalMain").modal('show'); // Show the modal --}}
-            {{--        $('select[data-control="select2"]').each(function () { --}}
-            {{--            $(this).select2({ --}}
-            {{--                dropdownParent: $('.addNewStaffModalMain'), --}}
-            {{--                closeOnSelect: $(this).data('close-on-select') === true, --}}
-            {{--                placeholder: $(this).data('placeholder'), --}}
-            {{--                allowClear: $(this).data('allow-clear') === true --}}
-            {{--            }); --}}
-            {{--        }); --}}
-            {{--        $('.dmyDatepicker').datetimepicker({ --}}
-            {{--            format: 'd-M-Y', --}}
-            {{--            timepicker: false --}}
-            {{--        }); --}}
-
-            {{--        initDateTimePicker(); --}}
-
-            {{--        // $('.staff_employees').multiselect({ --}}
-            {{--        //     columns: 1, --}}
-            {{--        //     texts: { --}}
-            {{--        //         placeholder: 'Select', --}}
-            {{--        //         search: 'Search' --}}
-            {{--        //     }, --}}
-            {{--        //     width: '100%', --}}
-            {{--        //     search: true, // Enable search --}}
-            {{--        //     selectAll: true // Enable "Select All" option --}}
-            {{--        // }); --}}
-            {{--    }, --}}
-            {{--    error: function(xhr, status, error) { --}}
-            {{--        alert("Failed to fetch staff data. Please try again."); --}}
-            {{--    } --}}
-
-            {{-- }); --}}
 
         });
 

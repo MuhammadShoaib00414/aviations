@@ -1781,6 +1781,8 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::post('/flights/{flight}/toggle-favorite', [FlightCommController::class, 'toggleFavorite'])->name('flights.toggleFavorite');
     Route::get('/delete-message/{id}', [FlightCommController::class, 'deleteChatMessage']);
 
+    Route::get('/fligh-comm/add-staff_model', [FlightCommController::class, 'addStaffModel']);
+
     Route::get('/update-sequence/{date}', function ($date) {
         // FlightSequence::truncate();
         flightSequenceStoreNew($date);
