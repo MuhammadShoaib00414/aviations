@@ -166,6 +166,32 @@ class AircraftTypeController extends Controller
         return $response;
     }
 
+//    public function subFleetSave(Request $request)
+//    {
+//        $sf = SubFleet::create([
+//            'airline_id' => $request->airline_id,
+//            'name' => $request->sub_fleet_name,
+//            'created_by' => auth()->user()->id ?? 0,
+//        ]);
+//
+//        $sub_fleets = SubFleet::where('airline_id', $request->airline_id)->get();
+//        $response = "<option selected disabled value=''>Select Sub Fleet</option>";
+//        if (isset($sub_fleets) && count($sub_fleets) > 0) {
+//            foreach ($sub_fleets as $key => $sub_fleet) {
+//                $sltd = "";
+//                if ($sf->id == $sub_fleet->id) {
+//                    $sltd = "selected";
+//                }
+//                $response .= "<option $sltd  value='" . $sub_fleet->id . "'>" . $sub_fleet->name . "</option>";
+//            }
+//        }
+//
+//        Flasher::addSuccess('Sub Fleet created');
+//
+//
+//        return $response;
+//    }
+
     public function subFleetSave(Request $request)
     {
         $sf = SubFleet::create([
@@ -175,17 +201,20 @@ class AircraftTypeController extends Controller
         ]);
 
         $sub_fleets = SubFleet::where('airline_id', $request->airline_id)->get();
-        $response = "<option selected disabled value=''>Select Sub Fleet</option>";
-        if (isset($sub_fleets) && count($sub_fleets) > 0) {
-            foreach ($sub_fleets as $key => $sub_fleet) {
-                $sltd = "";
-                if ($sf->id == $sub_fleet->id) {
-                    $sltd = "selected";
-                }
-                $response .= "<option $sltd  value='" . $sub_fleet->id . "'>" . $sub_fleet->name . "</option>";
-            }
+        $options = "<option selected disabled value=''>Select Sub Fleet</option>";
+
+        foreach ($sub_fleets as $sub_fleet) {
+            $selected = $sf->id == $sub_fleet->id ? 'selected' : '';
+            $options .= "<option $selected value='{$sub_fleet->id}'>{$sub_fleet->name}</option>";
         }
-        return $response;
+        Flasher::addSuccess('Sub Fleet created successfully.');
+
+        
+        return response()->json([
+            'flasher' => Flasher::render(),
+            'success' => true,
+            'options' => $options
+        ]);
     }
 
 
