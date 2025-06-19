@@ -131,11 +131,26 @@
 
             <div class="col-lg-9 ps-5">
                 <div>
+                    @php
+                        $gate = $flight_details['flight']['gate'] ?? null;
+                        $pos = $flight_details['flight']['pos'] ?? null;
+                    @endphp
                     <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
                         href="#">{{ $flight_details['flight']['flight_info'] }} |
                         {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
-                    <a class="gatePost ps-3">GATE: {{ $flight_details['flight']['gate'] }} | POS:
-                        {{ $flight_details['flight']['pos'] }}</a>
+                    <a class="gatePost ps-3">
+                        @if($gate)
+                            GATE: {{ $gate }}
+                        @endif
+
+                        @if($gate && $pos)
+                            &nbsp;|&nbsp;
+                        @endif
+
+                        @if($pos)
+                            POS: {{ $pos }}
+                        @endif
+                    </a>
                 </div>
             </div>
 
@@ -2214,6 +2229,126 @@
         });
     }
 
+    // Staff Save Button
+    function staff_save() {
+        // var employeeSelect = document.getElementById('staff_employees');
+        // var selectedEmployees = Array.from(employeeSelect.selectedOptions).map(option => option.value);
+
+        var services = $('input[name="service_id[]"]').map(function() {
+            if ($(this).is(':checked')) {
+                var ischecked = 1;
+            } else {
+                var ischecked = 0;
+            }
+            return {
+                roster_id: $(this).data('roster_id'),
+                service_id: $(this).data('service_id'),
+                airline_id: $(this).data('airline_id'),
+                flight_id: $(this).data('flight_id'),
+                ischecked: ischecked,
+            };
+        }).get();
+
+        var serviceEmployees = {};
+        $('input[name="service_id[]"]:checked').each(function() {
+            var serviceId = $(this).data('service_id');
+            var selectedEmployees = $(`.staff_${serviceId}`).val();
+            serviceEmployees[serviceId] = selectedEmployees || [];
+        });
+
+
+
+
+
+        var serviceTimes = [];
+        $('input[name="start_time_sla[]"]').each(function(index) {
+            var employeeId = $(this).data('emp-id');
+
+            // Push the data for this specific employee and their times
+            serviceTimes.push({
+                employee_id: employeeId,
+                startTimeSla: $(this).val(),
+                startTimePln: $('input[name="start_time_pln[]"]').eq(index).val(),
+                startTimeAct: $('input[name="start_time_act[]"]').eq(index).val(),
+                releaseTimeSla: $('input[name="release_time_sla[]"]').eq(index).val(),
+                releaseTimePln: $('input[name="release_time_pln[]"]').eq(index).val(),
+                releaseTimeAct: $('input[name="release_time_act[]"]').eq(index).val(),
+            });
+        });
+
+        if (services != '') {
+            $.ajax({
+                type: 'POST',
+                url: 'flight-comm/staff_save',
+                data: {
+                    flight_id: flight_id,
+                    serviceEmployees: serviceEmployees,
+                    services: services,
+                    serviceTimes: serviceTimes,
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                beforeSend: function() {
+                    $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+                },
+                success: function(response) {
+
+                    $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+                    $("#addNewStaffModalMain").modal('hide');
+                    toggleTabButton();
+                    saveStaffDataToFirebase(response, flight_id);
+
+
+
+                    // if (loadChatsInterval) {
+                    //     clearInterval(loadChatsInterval);
+                    // }
+                    // firstLoad = 0;
+                    // get_chat(flight_id);
+                    // playSendMessageBeep();
+
+                    // seenMessage(flight_id);
+                    // loadChatsInterval = setInterval(function() {
+                    //     get_chat(flight_id);
+                    // }, 5000);
+
+
+                },
+                error: function() {
+                    alert('Error occurred.');
+                },
+            });
+
+        }
+    }
+
+    function saveStaffDataToFirebase(servicesData , flight_id) {
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+
+
+        (async () => {
+            try {
+                await addDoc(chatRef, {
+                    message: {
+                        staff: servicesData
+                    },
+                    message_type: 'staff',
+                    sender_id: userId,
+                    created_at: new Date(),
+                    read_by: [userId]
+
+                });
+
+            } catch (error) {
+                console.error("Firebase Error:", error);
+                alert("Firebase save failed.");
+            }
+        })();
+    }
+
 
     // Save OCC Data
 
@@ -3301,97 +3436,7 @@
 
 
 
-    // Staff Save Button
 
-
-    function staff_save() {
-        // var employeeSelect = document.getElementById('staff_employees');
-        // var selectedEmployees = Array.from(employeeSelect.selectedOptions).map(option => option.value);
-
-        var services = $('input[name="service_id[]"]').map(function() {
-            if ($(this).is(':checked')) {
-                var ischecked = 1;
-            } else {
-                var ischecked = 0;
-            }
-            return {
-                roster_id: $(this).data('roster_id'),
-                service_id: $(this).data('service_id'),
-                airline_id: $(this).data('airline_id'),
-                flight_id: $(this).data('flight_id'),
-                ischecked: ischecked,
-            };
-        }).get();
-
-        var serviceEmployees = {};
-        $('input[name="service_id[]"]:checked').each(function() {
-            var serviceId = $(this).data('service_id');
-            var selectedEmployees = $(`.staff_${serviceId}`).val();
-            serviceEmployees[serviceId] = selectedEmployees || [];
-        });
-
-
-
-
-
-        var serviceTimes = [];
-        $('input[name="start_time_sla[]"]').each(function(index) {
-            var employeeId = $(this).data('emp-id');
-
-            // Push the data for this specific employee and their times
-            serviceTimes.push({
-                employee_id: employeeId,
-                startTimeSla: $(this).val(),
-                startTimePln: $('input[name="start_time_pln[]"]').eq(index).val(),
-                startTimeAct: $('input[name="start_time_act[]"]').eq(index).val(),
-                releaseTimeSla: $('input[name="release_time_sla[]"]').eq(index).val(),
-                releaseTimePln: $('input[name="release_time_pln[]"]').eq(index).val(),
-                releaseTimeAct: $('input[name="release_time_act[]"]').eq(index).val(),
-            });
-        });
-
-        if (services != '') {
-            $.ajax({
-                type: 'POST',
-                url: 'flight-comm/staff_save',
-                data: {
-                    flight_id: flight_id,
-                    serviceEmployees: serviceEmployees,
-                    services: services,
-                    serviceTimes: serviceTimes,
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                beforeSend: function() {
-                    $('.saveChangesBtn').prop('disabled', true).text('Wait...');
-                },
-                success: function(response) {
-                    $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                    $("#addNewStaffModalMain").modal('hide');
-
-
-                    if (loadChatsInterval) {
-                        clearInterval(loadChatsInterval);
-                    }
-                    firstLoad = 0;
-                    get_chat(flight_id);
-                    playSendMessageBeep();
-                    toggleTabButton();
-                    seenMessage(flight_id);
-                    loadChatsInterval = setInterval(function() {
-                        get_chat(flight_id);
-                    }, 5000);
-
-
-                },
-                error: function() {
-                    alert('Error occurred.');
-                },
-            });
-
-        }
-    }
 
     // Remove Staff
     function staff_remove(button) {
@@ -3709,7 +3754,7 @@
             var airport_name = $('#airportIataIcao').val();
 
             $.ajax({
-                url: "{{ url('api/staff-watch/add-new-form-popup') }}",
+                url: "{{ url('fligh-comm/add-staff_model') }}",
                 method: 'GET',
                 data: {
                     'flight_id': flight_id,
@@ -3746,54 +3791,6 @@
                 }
             });
 
-            {{-- $.ajax({ --}}
-            {{--    type: 'GET', --}}
-            {{--    url: "{{url('api/staff-watch/add-new-form-popup')}}", --}}
-
-            {{--    data: { --}}
-            {{--        flight_id: flightId, --}}
-            {{--        date : date, --}}
-            {{--        airport_id : airport_id, --}}
-            {{--        airline_id : airline_id, --}}
-            {{--        airport_name : airport_name, --}}
-
-            {{--    }, --}}
-
-
-            {{--    success: function(response) { --}}
-            {{--        $("#addNewStaffFormBody").html(response); // Populate the modal body --}}
-            {{--        $("#addNewStaffModalMain").modal('show'); // Show the modal --}}
-            {{--        $('select[data-control="select2"]').each(function () { --}}
-            {{--            $(this).select2({ --}}
-            {{--                dropdownParent: $('.addNewStaffModalMain'), --}}
-            {{--                closeOnSelect: $(this).data('close-on-select') === true, --}}
-            {{--                placeholder: $(this).data('placeholder'), --}}
-            {{--                allowClear: $(this).data('allow-clear') === true --}}
-            {{--            }); --}}
-            {{--        }); --}}
-            {{--        $('.dmyDatepicker').datetimepicker({ --}}
-            {{--            format: 'd-M-Y', --}}
-            {{--            timepicker: false --}}
-            {{--        }); --}}
-
-            {{--        initDateTimePicker(); --}}
-
-            {{--        // $('.staff_employees').multiselect({ --}}
-            {{--        //     columns: 1, --}}
-            {{--        //     texts: { --}}
-            {{--        //         placeholder: 'Select', --}}
-            {{--        //         search: 'Search' --}}
-            {{--        //     }, --}}
-            {{--        //     width: '100%', --}}
-            {{--        //     search: true, // Enable search --}}
-            {{--        //     selectAll: true // Enable "Select All" option --}}
-            {{--        // }); --}}
-            {{--    }, --}}
-            {{--    error: function(xhr, status, error) { --}}
-            {{--        alert("Failed to fetch staff data. Please try again."); --}}
-            {{--    } --}}
-
-            {{-- }); --}}
 
         });
 

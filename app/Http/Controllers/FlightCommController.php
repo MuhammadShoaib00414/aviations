@@ -410,7 +410,22 @@ class FlightCommController extends Controller
                         ->where('chat_recipients.is_seen', 0);
                 }
             ])
-            ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
+            ->where(function ($q) {
+                $q->whereNotNull('departure_airport_id')
+                  ->where('departure_airport_id', '!=', '')
+                  ->where('departure_airport_id', '<>', 0);
+            })
+            ->where(function ($q) {
+                $q->whereNotNull('arrival_airport_id')
+                  ->where('arrival_airport_id', '!=', '')
+                  ->where('arrival_airport_id', '<>', 0);
+            })
+            ->where(function ($q) {
+                $q->whereNotNull('airline_id')
+                  ->where('airline_id', '!=', '')
+                  ->where('airline_id', '<>', 0);
+            })
+            // ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
             ->where('status', '<>', 'Removed')
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('scheduled_arrival_time', '>=', $startDate)
@@ -1340,29 +1355,22 @@ class FlightCommController extends Controller
         return view('pages.apps.flight-comms.partials.pts_bottom', compact('airline_pts_fields', 'lastpts'));
     }
 
-    public function addNewStaffData(Request $request)
+    public function addStaffModel(Request $request)
     {
-        //        dd($request->all());
-        $flight = Flight::find($request->flight_id);
-        //        dd($flight);
+        $validated = $request->validate([
+            'flight_id'  => 'exists:flights,id',
+            'airport_id' => 'required|exists:airports,id',
+            'date'       => 'required',
+        ]);
 
-        $airport = Airport::where('id', $flight->departure_airport_id)->select('iata_code')->first();
-        $airport_name = $airport->iata_code;
-        $flight_airport_id = $flight->departure_airport_id;
-
-        $datetime = $flight->flight_datetime;
-
-        $date = \Illuminate\Support\Carbon::parse($datetime)->format('Y-m-d');
-
-
-        $flight_id = $request->flight_id;
-        $airport_id = $flight->departure_airport_id;
-        $airline_id = $flight->airline_id;
-        $airport_name = $airport_name;
-        $date = $request->date;
-        $date = \Illuminate\Support\Carbon::parse($date)->format('Y-m-d');
-        $startDate = \Carbon\Carbon::parse($date . ' 00:00:00');
-        $endDate = \Illuminate\Support\Carbon::parse($date . ' 11:59:59');
+        $flight_id    = $validated['flight_id'];
+        $airport_id   = $validated['airport_id'];
+        $airline_id   = $request->airline_id;
+        $airport_name = $request->airport_name;
+        $date         = $request->date;
+        $date         = \Illuminate\Support\Carbon::parse($date)->format('Y-m-d');
+        $startDate    = Carbon::parse($date . ' 00:00:00');
+        $endDate      = Carbon::parse($date . ' 11:59:59');
 
         $firstQuery = DB::table('flights')
             ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -1406,21 +1414,33 @@ class FlightCommController extends Controller
             ->select('rosters.id')
             ->first();
 
+        // $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
+        //                         ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+        //                             $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
+        //                         })
+        //                         ->wherehas('user', function ($query) use ($airport_id) {
+        //                             $query->where('airport_id', $airport_id);
+        //                         })
+        //                         ->where('is_active', 1)
+        //                     ->orderBy('first_name')
+        //                     ->get();
         $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
-            ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
-                $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
+            ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
+                $query->where('airline_id', $airline_id)
+                    ->whereNotNull('service_id');
             })
-            ->wherehas('user', function ($query) use ($airport_id) {
-                $query->where('airport_id', $airport_id);
+            // ->whereHas('user', function ($query) use ($airport_id) {
+            //     $query->where('airport_id', $airport_id); // base airport
+            // })
+            ->whereHas('staffAirports', function ($query) use ($airline_id) {
+                $query->where('airline_id', $airline_id);
             })
             ->where('is_active', 1)
             ->orderBy('first_name')
             ->get();
+        // dd($employees);
 
-        return response()->json([
-            'html' => view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate', 'flight_airport_id'))->render(),
-            'flight_airport_id' => $flight_airport_id,
-        ]);
+        return view('pages.apps.flight-comms.partials.add_staff_model', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
 
         //        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate','flight_airport_id'));
     }
@@ -1620,16 +1640,19 @@ class FlightCommController extends Controller
 
 
 
+
         if (!empty($serviceEmployees)) {
-            $group = '';
-            $group .= '<table class="table chat-table">
-             <thead>
-                <tr>
-                    <th>Service Name</th>
-                    <th>Employee Names</th>
-                </tr>
-            </thead>
-            <tbody>';
+//            $group = '';
+//            $group .= '<table class="table chat-table">
+//             <thead>
+//                <tr>
+//                    <th>Service Name</th>
+//                    <th>Employee Names</th>
+//                </tr>
+//            </thead>
+//            <tbody>';
+
+            $responseServices = [];
 
             foreach ($serviceEmployees as $service_id => $employee_ids) {
                 // Fetch the service name from your service table (assuming you have a Service model)
@@ -1637,56 +1660,67 @@ class FlightCommController extends Controller
 
 
                 if ($service) {
+
+                    $serviceAbbr = $service->abbr;
                     // Fetch the employee names from the Employee model
                     $employeeNames = Employee::whereIn('id', $employee_ids)
                         ->selectRaw('CONCAT(first_name, " ", last_name) as full_name')
                         ->pluck('full_name')
                         ->implode(', ');
 
-                    // Append the service and employee names to the table
-                    $group .= '<tr>
-                      <td>' . $service->abbr . '</td>
-                      <td>' . $employeeNames . '</td>
-                   </tr>';
+                    $responseServices[] = [
+                        'service' => $service->abbr,
+                        'employeeNames' => implode(', ', $employeeNames),
+                    ];
+
+//                    // Append the service and employee names to the table
+//                    $group .= '<tr>
+//                      <td>' . $service->abbr . '</td>
+//                      <td>' . $employeeNames . '</td>
+//                   </tr>';
                 }
             }
 
-            $group .= '</tbody></table>';
-
-            // Clean up the HTML string
-            $group = trim(preg_replace('/\s+/', ' ', $group));
+//            $group .= '</tbody></table>';
+//
+//            // Clean up the HTML string
+//            $group = trim(preg_replace('/\s+/', ' ', $group));
 
             // Prepare data for the chat
-            $data = [
-                'flight_id' => $request->flight_id,
-                'sender_id' => Auth::user()->id,
-                'other' => "<div class='rounded'>$group</div>",
-                'message_from' => 'STAFF',
-            ];
+//            $data = [
+//                'flight_id' => $request->flight_id,
+//                'sender_id' => Auth::user()->id,
+//                'other' => "<div class='rounded'>$group</div>",
+//                'message_from' => 'STAFF',
+//            ];
 
             // Save the chat record
-            $chat = Chat::create($data);
-
-            if (!empty($chat)) {
-                // Fetch all users except the sender
-                $users = User::where('id', '!=', Auth::user()->id)->pluck('id');
-
-                // Create chat recipients for each user
-                $recipients = $users->map(function ($user_id) use ($chat) {
-                    return [
-                        'chat_id' => $chat->id,
-                        'recipient_id' => $user_id,
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ];
-                });
-
-                // Insert all recipients in a single query
-                ChatRecipient::insert($recipients->toArray());
-            }
+//            $chat = Chat::create($data);
+//
+//            if (!empty($chat)) {
+//                // Fetch all users except the sender
+//                $users = User::where('id', '!=', Auth::user()->id)->pluck('id');
+//
+//                // Create chat recipients for each user
+//                $recipients = $users->map(function ($user_id) use ($chat) {
+//                    return [
+//                        'chat_id' => $chat->id,
+//                        'recipient_id' => $user_id,
+//                        'created_at' => now(),
+//                        'updated_at' => now(),
+//                    ];
+//                });
+//
+//                // Insert all recipients in a single query
+//                ChatRecipient::insert($recipients->toArray());
+//            }
         }
 
-        return response()->json(['status' => 'success']);
+        return $responseServices;
+
+        return response()->json([
+            'services' => $responseServices,
+        ]);
     }
 
     // Delete Chat Message
