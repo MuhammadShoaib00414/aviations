@@ -72,14 +72,14 @@
         @endcan
 
         <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-4 text-dark rounded border-0"
                 role="tab" aria-selected="false" href="#certificates" data-bs-toggle="tab" tabindex="-1">
                 Certificates
             </button>
         </li>
         @can('Engine View')
             <li class="nav-item-inner px-0" role="presentation">
-                <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-4 text-dark rounded border-0"
                     role="tab" aria-selected="false" href="#engine" data-bs-toggle="tab" tabindex="-1">
                     Engine
                 </button>
@@ -109,7 +109,7 @@
                         <div class="row d-flex">
                             <div class="col-sm-12 col-lg-5">
                                 <div class="row">
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <input type="hidden" id="editAcreg">
                                         <label class=" w-175px">Name</label>
                                         <div class="input-group w-200px ">
@@ -118,7 +118,7 @@
                                         </div>
 
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
                                         <label class=" w-175px">MVT Name</label>
                                         <div class="input-group w-200px ">
@@ -127,7 +127,7 @@
                                         </div>
 
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
                                         <label class=" w-175px">HEX Code</label>
                                         <div class="input-group w-200px ">
@@ -136,7 +136,7 @@
                                         </div>
 
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <label class=" w-175px">Owner Operator</label>
                                         <div class="input-group w-200px">
                                             {{-- <select class="input rounded w-200px" id="owner_operator_id"
@@ -163,7 +163,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <label class=" w-175px">Airline</label>
                                         <div class="input-group w-200px">
                                             <select class="input rounded w-200px" id="airline_id"
@@ -180,7 +180,7 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <label class="w-175px">Type</label>
                                         <div class="input-group w-200px">
                                             <select id="aircraft_type" class="input rounded w-200px"
@@ -189,7 +189,7 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
                                         <label class=" w-175px">Engine</label>
                                         <div class="input-group w-200px">
@@ -205,7 +205,7 @@
 
                                     </div>
 
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
                                         <label class=" w-175px">Delivery Date</label>
                                         <div class="input-group w-200px ">
@@ -214,7 +214,7 @@
                                                 value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
                                         <label class=" w-175px">Description</label>
                                         <div class="input-group w-200px ">
@@ -222,7 +222,7 @@
                                                 value=""></textarea>
                                         </div>
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
                                         <label class=" w-175px">Construction Number MSN</label>
                                         <div class="input-group w-200px ">
@@ -230,7 +230,7 @@
                                                 class="input rounded w-200px" value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
                                         <label class=" w-175px">Line Number</label>
                                         <div class="input-group w-200px">
@@ -238,7 +238,7 @@
                                                 class="input rounded w-200px" value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <label class=" w-175px">First Flight</label>
                                         <div class="input-group w-200px">
                                             <input type="text" id="first_flight" name="text"
@@ -246,7 +246,7 @@
                                                 value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <label class=" w-175px">Airline Status</label>
                                         <div class="input-group w-200px">
                                             <select id="status_select" data-control="select2" type="text"
@@ -257,14 +257,14 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <label class=" w-175px">Noise Category</label>
                                         <div class="input-group w-200px ">
                                             <input type="text" id="noise_category" name="text"
                                                 autocomplete="off" class="input rounded w-200px" value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <label class=" w-175px">Cargo Compartments
                                         </label>
                                         <div class="input-group w-200px ">
@@ -272,7 +272,7 @@
                                                 autocomplete="off" class="input rounded w-200px" value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <label class=" w-175px">Total Cargo Volume
                                         </label>
                                         <div class="input-group w-200px ">
@@ -280,7 +280,7 @@
                                                 autocomplete="off" class="input rounded w-200px" value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <label class=" w-175px">Hourly Feul Consumption
                                         </label>
                                         <div class="input-group w-200px ">
@@ -288,7 +288,7 @@
                                                 autocomplete="off" class="input rounded w-200px" value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <label class=" w-175px">Email Recipients
                                         </label>
                                         <div class="input-group w-200px ">
@@ -296,7 +296,7 @@
                                                 value=""></textarea>
                                         </div>
                                     </div>
-                                    <div class="col-sm-11 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <label class="w-175px">Stop Email Forwarding</label>
                                         <div class="input-group w-200px">
                                             <span class="d-flex">
@@ -351,7 +351,7 @@
                                         <div class="row">
 
                                             <input type="hidden" id="first_class" value="first_class">
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class=" w-175px">Capactiy</label>
                                                 <div class="input-group w-200px ">
                                                     <input type="text" name="text" id="f_capacity"
@@ -360,7 +360,7 @@
                                                 </div>
 
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class=" w-175px">Row Starts</label>
                                                 <div class="input-group w-200px ">
                                                     <input type="text" name="text" id="f_row_starts"
@@ -369,7 +369,7 @@
                                                 </div>
 
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class=" w-175px">Row End</label>
                                                 <div class="input-group w-200px ">
                                                     <input type="text" name="text" id="f_row_end"
@@ -379,7 +379,7 @@
 
                                             </div>
 
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class=" w-175px">Seat Letters</label>
                                                 <div class="d-flex align-items-center w-200px">
                                                     <div class="input-group w-80px">
@@ -401,7 +401,7 @@
                                             </div>
 
 
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class=" w-175px">Empty Rows
                                                 </label>
                                                 <div class="input-group w-200px ">
@@ -411,7 +411,7 @@
                                                 </div>
 
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class=" w-175px">Empty Seats
                                                 </label>
                                                 <div class="input-group w-200px ">
@@ -421,7 +421,7 @@
                                                 </div>
 
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class=" w-175px">Extra Space
                                                 </label>
                                                 <div class="input-group w-200px ">
@@ -432,7 +432,7 @@
 
                                             </div>
 
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class=" w-175px">Flexi Config
                                                 </label>
                                                 <div class="form-check form-switch">
@@ -441,7 +441,7 @@
                                                 </div>
 
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class=" w-175px">Number Of Decks
                                                 </label>
                                                 <div class="input-group w-200px ">
@@ -451,7 +451,7 @@
                                                 </div>
 
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Set As Aircraft Default Configuration</label>
                                                 <div class="input-group w-200px">
                                                     <span class="d-flex">
@@ -471,7 +471,7 @@
                                         aria-labelledby="flightsTab-tab">
                                         <div class="row">
                                             <input type="hidden" id="bussiness_class" value="bussiness_class">
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Capacity</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="b_capacity" name="text"
@@ -479,7 +479,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Row Starts</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="b_row_starts" name="text"
@@ -487,7 +487,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Row End</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="b_row_end" name="text"
@@ -495,7 +495,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Seat Letters</label>
                                                 <div class="d-flex align-items-center w-200px">
                                                     <div class="input-group w-80px">
@@ -515,7 +515,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Empty Rows</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="b_empty_rows" name="text"
@@ -523,7 +523,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Empty Seats</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="b_empty_seats" name="text"
@@ -531,7 +531,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Extra Space</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="b_extra_seat" name="text"
@@ -539,14 +539,14 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Flexi Config</label>
                                                 <div class="form-check form-switch">
                                                     <input class="form-check-input" id="b_flexi_config"
                                                         type="checkbox" role="switch">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Number Of Decks</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="b_number_decks" name="text"
@@ -554,7 +554,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Set As Aircraft Default Configuration</label>
                                                 <div class="input-group w-200px">
                                                     <input type="checkbox" id="b_default_configuration"
@@ -566,7 +566,7 @@
                                     <div class="tab-pane fade ps-2" id="premiumeconomyclass" role="tabpanel"
                                         aria-labelledby="flightsTab-tab">
                                         <div class="row">
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Capacity</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="p_capacity" name="text"
@@ -574,7 +574,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Row Starts</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="p_row_starts" name="text"
@@ -582,7 +582,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Row End</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="p_row_end" name="text"
@@ -590,7 +590,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Seat Letters</label>
                                                 <div class="d-flex align-items-center w-200px">
                                                     <div class="input-group w-80px">
@@ -610,7 +610,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Empty Rows</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="p_empty_rows" name="text"
@@ -618,7 +618,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Empty Seats</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="p_empty_seats" name="text"
@@ -626,7 +626,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Extra Space</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="p_extra_seat" name="text"
@@ -634,14 +634,14 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Flexi Config</label>
                                                 <div class="form-check form-switch">
                                                     <input class="form-check-input" id="p_flexi_config"
                                                         type="checkbox" role="switch">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Number Of Decks</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="p_number_decks" name="text"
@@ -649,7 +649,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Set As Aircraft Default Configuration</label>
                                                 <div class="input-group w-200px">
                                                     <input type="checkbox" id="p_default_configuration"
@@ -661,7 +661,7 @@
                                     <div class="tab-pane fade ps-2" id="economyclass" role="tabpanel"
                                         aria-labelledby="flightsTab-tab">
                                         <div class="row">
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Capacity</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="e_capacity" name="text"
@@ -669,7 +669,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Row Starts</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="e_row_starts" name="text"
@@ -677,7 +677,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Row End</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="e_row_end" name="text"
@@ -685,7 +685,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Seat Letters</label>
                                                 <div class="d-flex align-items-center w-200px">
                                                     <div class="input-group w-80px">
@@ -705,7 +705,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Empty Rows</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="e_empty_rows" name="text"
@@ -713,7 +713,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Empty Seats</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="e_empty_seats" name="text"
@@ -721,7 +721,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Extra Space</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="e_extra_seat" name="text"
@@ -729,14 +729,14 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Flexi Config</label>
                                                 <div class="form-check form-switch">
                                                     <input class="form-check-input" id="e_flexi_config"
                                                         type="checkbox" role="switch">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Number Of Decks</label>
                                                 <div class="input-group w-200px">
                                                     <input type="text" id="e_number_decks" name="text"
@@ -744,7 +744,7 @@
                                                         value="">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-10 d-flex mt-4">
+                                            <div class="col-sm-10 d-flex mt-6">
                                                 <label class="w-175px">Set As Aircraft Default Configuration</label>
                                                 <div class="input-group w-200px">
                                                     <input type="checkbox" id="e_default_configuration"
@@ -761,7 +761,7 @@
                     </form>
 
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <div class="col-sm-8 d-flex mt-4 justify-content-end">
                         <button type="button" onclick="Aircraftreg_save()"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">
@@ -809,7 +809,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-8">
                                 <label class="w-150px">Type</label>
                                 <div class="input-group ms-6" id="type">
                                     <select id="aircraftType" data-control="select2" class="input rounded">
@@ -818,7 +818,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-8">
                                 <label class="w-150px">Owner Operator</label>
                                 <div class="input-group ms-6">
                                     <select class="input rounded w-200px" id="owner_operator_ID"
@@ -834,7 +834,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-8">
                                 <label class="w-150px">Body Type</label>
                                 <div class="input-group ms-6">
                                     <select class="input rounded w-200px" id="body_type" data-control="select2"
@@ -846,10 +846,10 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-8">
                                 <label class="w-150px"><b>Default Configuration</b></label>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-8">
                                 <label class="w-150px" for="fInput">F</label>
                                 <div class="input-group">
                                     <input type="number" class="rounded input w-85px me-2" id="fInput">
@@ -867,7 +867,7 @@
                                     <input type="number" class="rounded input w-85px" id="yInput">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-8">
                                 <label class=" w-125px">Flexi Config
                                 </label>
                                 <div class="form-check form-switch ms-4">
@@ -879,7 +879,7 @@
                     </form>
                 </div>
 
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <div class=" d-flex ">
                         <button
                             class="bulk_save  submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
@@ -910,7 +910,7 @@
                 <div class="modal-body">
                     <div class="row">
                         <input type="hidden" id="engineId">
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-6">
                             <label class="w-150px">Name</label>
                             <div class="input-group ms-6">
                                 <input type="text" name="name" id="engine_name" class="input rounded">
@@ -1071,8 +1071,8 @@
                 var AT_REGtable = $('#kt_table_aircraft_registration').DataTable({
                     "ajax": "{{ route('admin.Aircraft_reg_index') }}",
                     processing: true,
-                    serverSide: false,
-                    // searching: true,
+                    // serverSide: false,
+                    searching: true,
                     enableExport: true,
                     paging: true,
                     pageLength: 500,
@@ -1080,7 +1080,7 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
-                    // dom: 'lfrtip',
+                    dom: 'lfrtip',
                     fixedHeader: true,
                     buttons: [{
                             extend: 'excelHtml5',

@@ -1709,6 +1709,7 @@
 
             var markers = {};
             var airportMarkers = {};
+            var trajectoryLines = {}; // Track trajectory lines for each flight
             var existingBadges = []; // Track badge positions for collision detection
 
             function createMarkerWithLabel(point, iconColor, index) {
@@ -1852,7 +1853,7 @@
                 return group;
             }
 
-            // Add aircraft markers with labels to map
+            // Add aircraft markers with labels and trajectory lines to map
             flightData.forEach(function(point, index) {
                 if (point.flight_position?.lat && point.flight_position?.lon) {
                     let iconColor;
@@ -1865,6 +1866,51 @@
                             break;
                         default:
                             iconColor = 'cyan';
+                    }
+
+                    // Create trajectory line if data exists
+                    if (point.flight_trajectory && point.flight_trajectory.first && point.flight_trajectory.latest) {
+                        const trajectory = point.flight_trajectory;
+                        
+                        // Create line between first and latest positions
+                        const trajectoryLine = L.polyline([
+                            [trajectory.first.lat, trajectory.first.lon],
+                            [trajectory.latest.lat, trajectory.latest.lon]
+                        ], {
+                            color: '#0077b6',
+                            weight: 2,
+                            opacity: 0.7,
+                            dashArray: '5, 5', // Dashed line
+                            interactive: false // Don't interfere with map interactions
+                        });
+
+                        trajectoryLine.addTo(map);
+                        
+                        // Store trajectory line reference
+                        const flightId = point.flight_position?.flight_id || `flight_${index}`;
+                        trajectoryLines[flightId] = trajectoryLine;
+
+                        // Add start point marker (smaller circle)
+                        const startMarker = L.circleMarker([trajectory.first.lat, trajectory.first.lon], {
+                            radius: 3,
+                            fillColor: '#28a745',
+                            color: '#ffffff',
+                            weight: 1,
+                            opacity: 1,
+                            fillOpacity: 0.8,
+                            interactive: false
+                        });
+                        startMarker.addTo(map);
+                        
+                        // Optionally add a tooltip to show it's the start position
+                        startMarker.bindTooltip('Start Position', {
+                            permanent: false,
+                            direction: 'top',
+                            className: 'trajectory-tooltip'
+                        });
+
+                        // Store start marker with trajectory
+                        trajectoryLines[flightId + '_start'] = startMarker;
                     }
 
                     const markerGroup = createMarkerWithLabel(point, iconColor, index);
@@ -2578,6 +2624,27 @@ display:none !important
 
                 .regular-airport {
                     z-index: 200 !important;
+                }
+
+                /* Trajectory line styling */
+                .trajectory-tooltip {
+                    background: rgba(40, 167, 69, 0.9) !important;
+                    color: white !important;
+                    border: none !important;
+                    border-radius: 4px !important;
+                    font-size: 11px !important;
+                    font-weight: 500 !important;
+                    padding: 4px 8px !important;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
+                }
+
+                .trajectory-tooltip::before {
+                    border-top-color: rgba(40, 167, 69, 0.9) !important;
+                }
+
+                /* Trajectory line z-index (below aircraft but above map) */
+                .leaflet-overlay-pane svg {
+                    z-index: 50 !important;
                 }
             `;
             document.head.appendChild(style);

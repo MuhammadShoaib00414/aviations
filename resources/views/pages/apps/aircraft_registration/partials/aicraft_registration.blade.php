@@ -34,16 +34,16 @@
 <div class="tab-content mb-2">
     <div class="tab-pane fade show active" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="row mt-2">
-            <div class="col searchCol ps-5">
-                <div class="d-flex align-items-center position-relative my-1">
-                    <label>Search: <input type="text" data-kt-docs-table-filter="search" id="aircraftSearch"
-                            name="datatables-search" class="input rounded py-2 w-200px ps-4 h-35px"
-                            style="border-radius: 8px !important;">
-                    </label>
-                </div>
-            </div>
+{{--            <div class="col searchCol ps-5">--}}
+{{--                <div class="d-flex align-items-center position-relative my-1">--}}
+{{--                    <label>Search: <input type="text" data-kt-docs-table-filter="search" id="aircraftSearch"--}}
+{{--                            name="datatables-search" class="input rounded py-2 w-200px ps-4 h-35px"--}}
+{{--                            style="border-radius: 8px !important;">--}}
+{{--                    </label>--}}
+{{--                </div>--}}
+{{--            </div>--}}
 
-            <div class="col-lg-8 col-sm-6 mt-2">
+            <div class="col-lg-12 col-sm-6 mt-1 m-t-1">
 
                 <div class="d-flex justify-content-end exportBtns">
                     @can('Aircraft Registration Delete')
