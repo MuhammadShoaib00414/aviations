@@ -36,10 +36,10 @@ class GenderController extends Controller
                 'updated_date' => $gender->updated_at_time ? Carbon::parse($gender->updated_at_time)->format('Y-m-d H:i:s') : 'N/A',
                 'actions' => '
                         <div class="btn-group btn-group-sm">' .
-                    (auth()->user()->can('Asset Type Edit') ?
+                    (auth()->user()->can('Gender Setting Edit') ?
                         '<button class="editBtn w-45px rounded-start edit-btn" data-id="' . $gender->id . '">Edit</button>'
                         : '') .
-                    (auth()->user()->can('Asset Type Delete') ?
+                    (auth()->user()->can('Gender Setting Delete') ?
                         '<button class="deleteBtn w-45px rounded-end delete-btn" data-id="' . $gender->id . '">Delete</button>'
                         : '') .
                     '</div>',
