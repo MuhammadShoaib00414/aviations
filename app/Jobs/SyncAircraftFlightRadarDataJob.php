@@ -65,20 +65,20 @@ class SyncAircraftFlightRadarDataJob implements ShouldQueue
     protected function processAircraft(Aircraft $aircraft): void
     {
         try {
-            Log::info("Processing aircraft: {$aircraft->name} with IATA code: {$aircraft->iata_code}");
+            Log::info("Processing aircraft: {$aircraft->iata_code} with IATA code: {$aircraft->iata_code}");
 
             $apiData = $this->callFlightRadarApi($aircraft->iata_code);
             
             
             if (!$apiData) {
-                Log::warning("No data received from API for aircraft: {$aircraft->name}");
+                Log::warning("No data received from API for aircraft: {$aircraft->iata_code}");
                 return;
             }
 
             // Update aircraft with hex_code
             if (!empty($apiData['hex'])) {
                 $aircraft->update(['hex_code' => $apiData['hex']]);
-                Log::info("Updated hex_code for aircraft {$aircraft->name}: {$apiData['hex']}");
+                Log::info("Updated hex_code for aircraft {$aircraft->iata_code}: {$apiData['hex']}");
             }
 
             // Handle equip (aircraft type) data
