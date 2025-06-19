@@ -8,6 +8,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use App\Models\Admin\IMAPMsgs;
 use App\Models\Admin\Flight;
 use App\Models\Admin\Airport;
+use App\Models\Admin\Airline;
 use App\Models\Admin\FlightNumber;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
@@ -188,7 +189,7 @@ class ApiTestingController extends Controller
             }
         }*/
 
-        $flights =  Flight::where(function ($query)  {
+        /*$flights =  Flight::where(function ($query)  {
                         $query->whereIn('departure_airport_id', ['', 0, null])
                             ->orWhereIn('arrival_airport_id',['', 0, null]);
                     })
@@ -203,6 +204,26 @@ class ApiTestingController extends Controller
             }
         } else {
             dd("Else");
+        }*/
+
+        $airline_ids = Airline::pluck('id')->toArray();
+        $flights =  Flight::where(function ($query) use ($airline_ids) {
+                $query->whereNotIn('airline_id', $airline_ids);
+            })->get();
+        if (isset($flights) && count($flights) > 0) {
+            foreach ($flights as $key => $flight) {
+                \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
+                \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
+                \App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->delete();
+                $messages = \App\Models\Admin\Messages::where('flight_id',$flight->id)->get();
+                if (isset($messages) && count($messages) > 0) {
+                    foreach ($messages as $key => $message) {
+                        \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
+                        $message->delete();
+                   }   
+                }
+                $flight->forceDelete(); 
+            }
         }
     }
 
