@@ -15,14 +15,14 @@ class FirebaseService
 
     public function __construct()
     {
-        $this->projectId = config('app.FIREBASE_PROJECT_ID');
-        $this->credentials = json_decode(file_get_contents(storage_path('firebase/gsrm-service-account.json')), true);
+        $this->projectId = config('firebase.project_id');
+        $this->credentials = json_decode(file_get_contents(storage_path(config('firebase.fireabse_credentials'))), true);
         $this->messagingUrl = "https://fcm.googleapis.com/v1/projects/{$this->projectId}/messages:send";
 
         //For Flights
             $factory = (new Factory)
-                ->withServiceAccount(storage_path('firebase/gsrm-service-account.json'))
-                ->withDatabaseUri('https://gsrm-44069-default-rtdb.firebaseio.com');
+                ->withServiceAccount(storage_path(config('firebase.fireabse_credentials')))
+                ->withDatabaseUri(config('firebase.database_url'));
 
             $this->database = $factory->createDatabase();
         //For Flights
