@@ -272,7 +272,7 @@
         <div id="addNewService">
         </div>
         <hr>
-        <button id="saveReportButton" type="submit"
+        <button id="saveReportButton" type="button"
                 class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn  float-end me-0">Save
             <i class="fa-save fa-solid"></i></button>
     </form>
@@ -523,93 +523,93 @@
             $(this).closest('.dynamic-row').remove();
         });
 
-        $('#saveReportButton').on('click', function(event) {
-            event.preventDefault();
-            var services = $('input[name="employee_id[]"]').map(function() {
-                return {
-                    service_id: $(this).data('service_id'),
-                    departure_service: $(this).data('departure_service'),
-                    arrival_service: $(this).data('arrival_service'),
-                    turnaround_service: $(this).data('turnaround_service'),
-                    employee_id: $(this).val(),
-                    department_id: $(this).data('department_id')
-                };
-            }).get();
+        {{--$('#saveReportButton').on('click', function(event) {--}}
+        {{--    event.preventDefault();--}}
+        {{--    var services = $('input[name="employee_id[]"]').map(function() {--}}
+        {{--        return {--}}
+        {{--            service_id: $(this).data('service_id'),--}}
+        {{--            departure_service: $(this).data('departure_service'),--}}
+        {{--            arrival_service: $(this).data('arrival_service'),--}}
+        {{--            turnaround_service: $(this).data('turnaround_service'),--}}
+        {{--            employee_id: $(this).val(),--}}
+        {{--            department_id: $(this).data('department_id')--}}
+        {{--        };--}}
+        {{--    }).get();--}}
 
-            var serviceTimes = [];
-            var totalElements = $('input[name="start_time_sla[]"]').length;
-            for (var i = 0; i < totalElements; i++) {
-                var startTimeSla = $('input[name="start_time_sla[]"]').eq(i).val();
-                var startTimeAct = $('input[name="start_time_act[]"]').eq(i).val();
-                var startTimePln = $('input[name="start_time_pln[]"]').eq(i).val();
-                var releaseTimeSla = $('input[name="release_time_sla[]"]').eq(i).val();
-                var releaseTimePln = $('input[name="release_time_pln[]"]').eq(i).val();
-                var releaseTimeAct = $('input[name="release_time_act[]"]').eq(i).val();
+        {{--    var serviceTimes = [];--}}
+        {{--    var totalElements = $('input[name="start_time_sla[]"]').length;--}}
+        {{--    for (var i = 0; i < totalElements; i++) {--}}
+        {{--        var startTimeSla = $('input[name="start_time_sla[]"]').eq(i).val();--}}
+        {{--        var startTimeAct = $('input[name="start_time_act[]"]').eq(i).val();--}}
+        {{--        var startTimePln = $('input[name="start_time_pln[]"]').eq(i).val();--}}
+        {{--        var releaseTimeSla = $('input[name="release_time_sla[]"]').eq(i).val();--}}
+        {{--        var releaseTimePln = $('input[name="release_time_pln[]"]').eq(i).val();--}}
+        {{--        var releaseTimeAct = $('input[name="release_time_act[]"]').eq(i).val();--}}
 
-                serviceTimes.push({
-                    startTimeSla: startTimeSla,
-                    startTimeAct: startTimeAct,
-                    startTimePln: startTimePln,
-                    releaseTimeSla: releaseTimeSla,
-                    releaseTimePln: releaseTimePln,
-                    releaseTimeAct: releaseTimeAct,
-                });
-            }
-            $('#loader').show()
-            $.ajax({
-                url: '{{ route('admin.assignEmployee') }}',
-                type: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                data: {
-                    _token: '{{ csrf_token() }}',
-                    airport_id: $('#airport').find(":selected").val(),
-                    date: $('.dateFilter').val(),
-                    airline_id: $('.airline_id').val(),
-                    flight_id: $('.flight_id').val(),
-                    flight_scheduled_arrival_time: $('.flight_scheduled_arrival_time').val(),
-                    flight_scheduled_departure_time: $('.flight_scheduled_departure_time')
-                        .val(),
-                    services: services,
-                    serviceTimes: serviceTimes,
-                    sendChat: $('#sendChat').val(),
+        {{--        serviceTimes.push({--}}
+        {{--            startTimeSla: startTimeSla,--}}
+        {{--            startTimeAct: startTimeAct,--}}
+        {{--            startTimePln: startTimePln,--}}
+        {{--            releaseTimeSla: releaseTimeSla,--}}
+        {{--            releaseTimePln: releaseTimePln,--}}
+        {{--            releaseTimeAct: releaseTimeAct,--}}
+        {{--        });--}}
+        {{--    }--}}
+        {{--    $('#loader').show()--}}
+        {{--    $.ajax({--}}
+        {{--        url: '{{ route('flight_comm_staff_save') }}',--}}
+        {{--        type: 'POST',--}}
+        {{--        headers: {--}}
+        {{--            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')--}}
+        {{--        },--}}
+        {{--        data: {--}}
+        {{--            _token: '{{ csrf_token() }}',--}}
+        {{--            airport_id: $('#airport').find(":selected").val(),--}}
+        {{--            date: $('.dateFilter').val(),--}}
+        {{--            airline_id: $('.airline_id').val(),--}}
+        {{--            flight_id: $('.flight_id').val(),--}}
+        {{--            flight_scheduled_arrival_time: $('.flight_scheduled_arrival_time').val(),--}}
+        {{--            flight_scheduled_departure_time: $('.flight_scheduled_departure_time')--}}
+        {{--                .val(),--}}
+        {{--            services: services,--}}
+        {{--            serviceTimes: serviceTimes,--}}
+        {{--            sendChat: $('#sendChat').val(),--}}
 
-                },
-                success: function(response) {
+        {{--        },--}}
+        {{--        success: function(response) {--}}
 
-                    // Handle success
-                    $('#loader').hide();
+        {{--            // Handle success--}}
+        {{--            $('#loader').hide();--}}
 
-                    $("#addNewStaffModalMain").modal('hide');
-                    var inputDate = $(".dateFilter").val();
-                    var airlines = jQuery('#airline').val();
-                    var airport = jQuery('#airport').val();
-                    customMethod(inputDate, airlines, airport);
-                    // toastr.success("Success", "Roster created successfully.", 'Success');
-                    renderFlasher(
-                        'success', // Type (success/error/warning/info)
-                        'Staff Watch', // Title
-                        'Roster created successfully.' // Message
-                    );
-                },
-                error: function(xhr) {
-                    $('#loader').hide();
-                    // Handle error
-                    if (xhr.status === 422) {
-                        let errors = JSON.parse(xhr.responseText).errors;
-                        let errorMessage = '';
-                        for (let key in errors) {
-                            errorMessage += errors[key].join('<br>');
-                        }
-                        $('#reportResult').html('<div class="alert alert-danger">' +
-                            errorMessage + '</div>');
-                    } else {
-                        console.log(xhr.responseText);
-                        alert('An error occurred. Please try again.');
-                    }
-                }
-            });
-        });
+        {{--            $("#addNewStaffModalMain").modal('hide');--}}
+        {{--            var inputDate = $(".dateFilter").val();--}}
+        {{--            var airlines = jQuery('#airline').val();--}}
+        {{--            var airport = jQuery('#airport').val();--}}
+        {{--            customMethod(inputDate, airlines, airport);--}}
+        {{--            // toastr.success("Success", "Roster created successfully.", 'Success');--}}
+        {{--            renderFlasher(--}}
+        {{--                'success', // Type (success/error/warning/info)--}}
+        {{--                'Staff Watch', // Title--}}
+        {{--                'Roster created successfully.' // Message--}}
+        {{--            );--}}
+        {{--        },--}}
+        {{--        error: function(xhr) {--}}
+        {{--            $('#loader').hide();--}}
+        {{--            // Handle error--}}
+        {{--            if (xhr.status === 422) {--}}
+        {{--                let errors = JSON.parse(xhr.responseText).errors;--}}
+        {{--                let errorMessage = '';--}}
+        {{--                for (let key in errors) {--}}
+        {{--                    errorMessage += errors[key].join('<br>');--}}
+        {{--                }--}}
+        {{--                $('#reportResult').html('<div class="alert alert-danger">' +--}}
+        {{--                    errorMessage + '</div>');--}}
+        {{--            } else {--}}
+        {{--                console.log(xhr.responseText);--}}
+        {{--                alert('An error occurred. Please try again.');--}}
+        {{--            }--}}
+        {{--        }--}}
+        {{--    });--}}
+        {{--});--}}
     });
 </script>
