@@ -1071,8 +1071,8 @@
                 var AT_REGtable = $('#kt_table_aircraft_registration').DataTable({
                     "ajax": "{{ route('admin.Aircraft_reg_index') }}",
                     processing: true,
-                    serverSide: false,
-                    // searching: true,
+                    // serverSide: false,
+                    searching: true,
                     enableExport: true,
                     paging: true,
                     pageLength: 500,
@@ -1080,7 +1080,7 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
-                    // dom: 'lfrtip',
+                    dom: 'lfrtip',
                     fixedHeader: true,
                     buttons: [{
                             extend: 'excelHtml5',
