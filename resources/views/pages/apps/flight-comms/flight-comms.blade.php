@@ -225,10 +225,6 @@
                 padding: 0 !important;
             }
 
-            .fweight500 {
-                font-weight: 500;
-            }
-
             .gatePost {
                 font-size: 1rem !important;
                 color: #11769e !important;
@@ -264,8 +260,8 @@
             }
 
             /*.tab-pane {
-                                                    animation: slideIn 0.5s ease-in-out;
-                                                }*/
+                                                        animation: slideIn 0.5s ease-in-out;
+                                                    }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -404,7 +400,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                                                    min-width: 315px;*/
+                                                        min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -500,16 +496,6 @@
             .message-text {
                 font-size: 12px !important;
             }
-
-            /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                                                    content: "";
-                                                    position: absolute;
-                                                    width: 6px;
-                                                    min-height: 46px;
-                                                    background-color: #0040ff;
-                                                    top: 0px;
-                                                    left: 0px;
-                                                }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -1096,13 +1082,6 @@
                 bottom: 0px;
                 top: 2px;
             }
-
-            /* Additional styling */
-            /*.scroll-y {
-                                                    overflow-y: auto;
-                                                }*/
-
-            /* Make card-header sticky */
             .sticky {
                 position: -webkit-sticky;
                 position: sticky;
@@ -1148,10 +1127,6 @@
                 background: white;
             }
 
-            /*.cfgHeading, .bkdHeading, .actHeading {
-                                                    font-weight:700!important;
-                                                    color: rgb(12, 175, 85)!important;
-                                                }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1321,9 +1296,6 @@
             .numInputWrapper span:after {
                 right: 1px !important;
             }
-        </style>
-        <style>
-            /* CSS for delete button hover effects */
             .delete-chat-btn {
                 opacity: 0;
                 transition: all 0.3s ease;
@@ -1341,7 +1313,6 @@
                 box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
             }
 
-            /* Make sure the answer div has relative positioning for absolute positioning of delete button */
             .answer {
                 position: relative;
                 margin-bottom: 10px;
