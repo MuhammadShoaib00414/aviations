@@ -20,13 +20,14 @@ class FlightChatNotifier
         $this->firebaseService = $firebaseService;
     }
 
-    public function notify(Chat $chat)
+    public function notify($flightId)
     {
-        $flightId = $chat->flight_id;
-        $senderId = $chat->sender_id;
+//        $flightId = $chat->flight_id;
+//        $senderId = $chat->sender_id;
         $authUserId = auth()->id();
+        $senderName = auth()->user()->name ?? 'Someone';
 
-        $senderName = optional(User::find($senderId))->name ?? 'Someone';
+//        $senderName = optional(User::find($senderId))->name ?? 'Someone';
 
         // 1. Get roster services for this flight
         $rosterServiceIds = RosterService::where('flight_id', $flightId)->pluck('id');

@@ -2364,7 +2364,7 @@ if (!function_exists('arr_save')) {
             $arr->save();
         }
 
-//        $notifier->notify($chat);
+        $notifier->notify($flight_id);
         return true;
     }
 }
