@@ -116,10 +116,14 @@
                     <select name="work_type" id="work_type" class="input rounded h-30px ">
                         <option value="" selected>Select Work Type</option>
 
-                        <option value="full_time" {{ $userDetail->work_type == 'full_time' ? 'selected' : '' }}>Full Time (F)</option>
-                        <option value="part_time" {{ $userDetail->work_type == 'part_time' ? 'selected' : '' }}>Part Time (P)</option>
-                        <option value="student" {{ $userDetail->work_type == 'student' ? 'selected' : '' }}>Student (S)</option>
-                        <option value="mini_jobber" {{ $userDetail->work_type == 'mini_jobber' ? 'selected' : '' }}>Mini Jobber (M)</option>
+                        <option value="full_time" {{ $userDetail->work_type == 'full_time' ? 'selected' : '' }}>Full
+                            Time (F)</option>
+                        <option value="part_time" {{ $userDetail->work_type == 'part_time' ? 'selected' : '' }}>Part
+                            Time (P)</option>
+                        <option value="student" {{ $userDetail->work_type == 'student' ? 'selected' : '' }}>Student (S)
+                        </option>
+                        <option value="mini_jobber" {{ $userDetail->work_type == 'mini_jobber' ? 'selected' : '' }}>
+                            Mini Jobber (M)</option>
                     </select>
                 </div>
             </div>
@@ -148,7 +152,9 @@
                     <select name="shift_id" id="shift" class="input rounded h-30px ">
                         <option value="" selected>Select Shift Type</option>
                         @foreach ($shift as $item)
-                            <option value="{{ $item->id }}"  {{ $userDetail->shift_id == $item->id ? 'selected' : '' }}>{{ $item->shift_name }}</option>
+                            <option value="{{ $item->id }}"
+                                {{ $userDetail->shift_id == $item->id ? 'selected' : '' }}>{{ $item->shift_name }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
@@ -432,7 +438,15 @@
                     {!! Form::label('gender', __('Gender'), ['class' => 'text-dark mt-3']) !!}
                 </div>
                 <div class="d-flex col-8" style="gap:15px;">
-                    <div class="d-flex justify-content-center align-items-center">
+                    @foreach ($genders as $gender)
+                        <div class="d-flex justify-content-center align-items-center">
+                            <input type="radio" id="g_{{ strtolower($gender->name) }}" value="{{ $gender->id }}" name="gender" class="h-40px"
+                                {{ $userDetail->gender_id == $gender->id ? 'checked' : '' }}>
+                            <label class="form-check-label bg-transparent mt-n2 fs-5 ms-2"
+                                for="g_{{ strtolower($gender->name) }}">{{ __($gender->name) }}</label>
+                        </div>
+                    @endforeach
+                    {{-- <div class="d-flex justify-content-center align-items-center">
                         <input type="radio" id="g_male" value="Male" name="gender" class="h-40px"
                             {{ $userDetail->gender == 'Male' ? 'checked' : '' }}>
                         <label class="form-check-label bg-transparent mt-n2 fs-5 ms-2"
@@ -449,7 +463,7 @@
                             {{ $userDetail->gender == 'Diver' ? 'checked' : '' }}>
                         <label class="form-check-label bg-transparent mt-n2 fs-5 ms-2"
                             for="g_diver">{{ __('Diver') }}</label>
-                    </div>
+                    </div> --}}
 
                 </div>
             </div>

@@ -7,6 +7,7 @@ use App\Models\HRM\Employee;
 use Carbon\Carbon;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class GenderController extends Controller
@@ -157,5 +158,23 @@ class GenderController extends Controller
         return response()->json([
             'flasher' => Flasher::render(),
         ]);
+    }
+
+    public function updateEmployeeGender()
+    {
+        $employees = Employee::all();
+
+        foreach ($employees as $employee) {
+            $gender = DB::table('genders')
+                ->where('name', $employee->gender)
+                ->first();
+
+            if ($gender) {
+                $employee->gender_id = $gender->id;
+                $employee->save();
+            }
+        }
+
+        return "Employees genders updated!";
     }
 }

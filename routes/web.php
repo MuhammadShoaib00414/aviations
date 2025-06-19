@@ -779,6 +779,7 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::get('/genders/{id}/edit',[GenderController::class, 'edit'])->name('gender.settings.edit');
                 Route::post('/genders/update',[GenderController::class, 'update'])->name('gender.settings.update');
                 Route::delete('/genders/{id}/delete',[GenderController::class, 'destroy'])->name('gender.settings.destroy');
+                Route::get('/employee/genders/update',[GenderController::class, 'updateEmployeeGender'])->name('gender.updateEmployeeGender');
 
 
 
