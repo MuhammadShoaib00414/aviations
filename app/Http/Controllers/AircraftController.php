@@ -723,6 +723,9 @@ class AircraftController extends Controller
                     }
                     return $airline_name;
                 })
+                ->addColumn('aircraft_name', function ($row) {
+                    return $row->name ?? '-'; // assuming 'name' holds the aircraft name
+                })
                 ->addColumn('owner_operator_name', function ($row) {
                     $owner_operator_name =  "";
                     if ($row->owner_operator_id) {

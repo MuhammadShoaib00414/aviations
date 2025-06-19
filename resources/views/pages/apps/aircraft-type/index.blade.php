@@ -695,17 +695,26 @@
                                 "sub_fleet_name": sub_fleet_name
                             },
                             success: function(response) {
-                                var sub_fleet_id = $('#sub_fleet_id');
-                                sub_fleet_id.empty();
-                                sub_fleet_id.append(response)
-                                $("#subFleetForm").slideToggle(500);
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Success',
-                                    text: 'Sub fleet add successfully',
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
+
+                                if (response.success) {
+
+                                    $('#flash-message-container').html(response.flasher);
+                                    // var sub_fleet_id = $('#sub_fleet_id');
+                                    // sub_fleet_id.empty();
+                                    // sub_fleet_id.append(response)
+                                    // $("#subFleetForm").slideToggle(500);
+                                    var sub_fleet_id = $('#sub_fleet_id');
+                                    sub_fleet_id.empty();
+                                    sub_fleet_id.append(response.options);
+                                    $("#subFleetForm").slideToggle(500);
+
+
+                                } else {
+                                    alert('could not save aircraft type');
+                                }
+
+
+
                             },
                             error: function(xhr, status, error) {
 
@@ -738,11 +747,11 @@
                                 $("#fcmPolicyInput").val(response.policy_fcm);
                             },
                             error: function(xhr, status, error) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: 'Failed to fetching master aircraft type'
-                                });
+                                // Swal.fire({
+                                //     icon: 'error',
+                                //     title: 'Error',
+                                //     text: 'Failed to fetching master aircraft type'
+                                // });
                             }
                         });
                     }
