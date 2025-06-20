@@ -132,7 +132,12 @@
                     }
                 },
                 error: function(xhr) {
-                    toastr.error("Failed to add staff location.");
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'Failed to add staff location' // Message
+                    );
+                    // toastr.error("Failed to add staff location.");
                     console.error(xhr.responseText);
                 }
             });
@@ -276,7 +281,7 @@
                     {
                         data: 'actions',
                         name: 'actions',
-                        class:'text-center',
+                        class: 'text-center',
                         orderable: false,
                         searchable: false
                     },
@@ -329,7 +334,12 @@
                         $('#kt_table_handling_stafflocations').DataTable().ajax.reload(null, false);
                     },
                     error: function(xhr) {
-                        alert("Something went wrong.");
+                        // alert("Something went wrong.");
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            'Something went wrong' // Message
+                        );
                         console.error(xhr.responseText);
                     }
                 });

@@ -29,7 +29,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
+                <li><a href="{{ url('/airline-library-index/' . $airline->airline_id) }}" aria-current="page">Library</a></li>
                 <li><a href="#" class="w-225px pe-0"> Edit Airline Document</a></li>
             </ul>
         </div>
@@ -182,8 +182,9 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Assign Document
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -272,6 +273,8 @@
 
                 $('#departmentSelect').select2({
                     dropdownAutoWidth: true,
+                    dropdownParent: $('#readAndsignModal'),
+
                     closeOnSelect: false
                 });
                 $('#locations').select2({
