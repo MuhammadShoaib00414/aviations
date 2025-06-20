@@ -1875,6 +1875,22 @@
 
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
 
+
+
+                trcFieldsArray.push(
+                    {
+                        name: 'aircraft_type_icao',
+                        value: response.aircraft_type_icao ?? ''
+                    },
+                    {
+                        name: 'aircraft_icao',
+                        value: response.aircraft_icao ?? ''
+                    }
+                );
+
+
+
+
                 (async () => {
                     try {
                         await addDoc(chatRef, {
@@ -2766,148 +2782,6 @@
 
     // TRC Message View load From Firebase
 
-    // function trcMessageView(msg, lastSenderId) {
-    //     let html = "";
-    //
-    //     // Format timestamp
-    //     let date;
-    //     if (msg.created_at && msg.created_at.seconds) {
-    //         date = new Date(msg.created_at.seconds * 1000);
-    //     } else if (msg.created_at) {
-    //         date = new Date(msg.created_at);
-    //     } else {
-    //         date = new Date();
-    //     }
-    //
-    //     const options = {
-    //         day: '2-digit',
-    //         month: 'short',
-    //         year: '2-digit',
-    //         hour: '2-digit',
-    //         minute: '2-digit',
-    //         hour12: false
-    //     };
-    //
-    //     const sender = getUserById(msg.sender_id);
-    //     const initials = sender.name.split(' ').map(w => w.charAt(0).toUpperCase()).join('');
-    //     let profile = initials;
-    //
-    //     if (sender.avatar) {
-    //         profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
-    //     }
-    //
-    //     const formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
-    //
-    //     let nameHtml = '';
-    //     if (lastSenderId !== msg.sender_id) {
-    //         nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
-    //     }
-    //
-    //         const messageArray = msg.message || [];
-    //         let messageData = {};
-    //
-    //         messageArray.forEach(field => {
-    //             if (field.name && field.value !== undefined && field.value !== null && field.value !== '') {
-    //                 messageData[field.name.toLowerCase()] = field.value.toString().trim();
-    //             }
-    //         });
-    //
-    //     //     // Generate tables based on existing data
-    //         let tablesHtml = '';
-    //
-    //         // Group 1: Aircraft Information Table
-    //         const aircraftData = {
-    //             aircraft_type_id: messageData.aircraft_type_id || messageData.aircrafttype || '',
-    //             aircraft_id: messageData.aircraft_id || messageData.aircraftid || messageData.registration || '',
-    //             gate_trc: messageData.gate_trc || messageData.gate || '',
-    //             stand: messageData.stand || messageData.parking || '',
-    //             baggage_belt_trc: messageData.baggage_belt_trc || messageData.baggage || messageData.belt || ''
-    //         };
-    //
-    //         const hasAircraftData = Object.values(aircraftData).some(val => val !== '');
-    //
-    //         if (hasAircraftData) {
-    //             tablesHtml += `
-    //         <div class="table-responsive mb-2">
-    //             <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
-    //                 <thead style="background-color: #f8f9fa;">
-    //                     <tr>
-    //                         <td style="font-weight: bold; padding: 8px;">AIRCRAFT TYPE</td>
-    //                         <td style="font-weight: bold; padding: 8px;">AIRCRAFT REGN</td>
-    //                         <td style="font-weight: bold; padding: 8px;">GATE</td>
-    //                         <td style="font-weight: bold; padding: 8px;">STAND</td>
-    //                         <td style="font-weight: bold; padding: 8px;">BAGGAGE BELT</td>
-    //                     </tr>
-    //                 </thead>
-    //                 <tbody>
-    //                     <tr>
-    //                         <td style="padding: 8px;">${aircraftData.aircraft_type_id}</td>
-    //                         <td style="padding: 8px;">${aircraftData.aircraft_id}</td>
-    //                         <td style="padding: 8px;">${aircraftData.gate_trc}</td>
-    //                         <td style="padding: 8px;">${aircraftData.stand}</td>
-    //                         <td style="padding: 8px;">${aircraftData.baggage_belt_trc}</td>
-    //                     </tr>
-    //                 </tbody>
-    //             </table>
-    //         </div>`;
-    //         }
-    //
-    //         // Group 2: Contact Information Table
-    //         const contactData = {
-    //             name: messageData.name || '',
-    //             mobile: messageData.mobile || messageData.phone || '',
-    //             remarks: messageData.remarks || messageData.comment || messageData.note || ''
-    //         };
-    //
-    //         const hasContactData = Object.values(contactData).some(val => val !== '');
-    //
-    //         if (hasContactData) {
-    //             tablesHtml += `
-    //         <div class="table-responsive mb-2">
-    //             <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
-    //                 <tbody>
-    //                     <tr style="background-color: #f8f9fa;">
-    //                         <td style="font-weight: bold; padding: 8px; width: 15%;">Name</td>
-    //                         <td style="padding: 8px; width: 35%;">${contactData.name}</td>
-    //                         <td style="font-weight: bold; padding: 8px; width: 15%;">Mobile</td>
-    //                         <td style="padding: 8px; width: 35%;">${contactData.mobile}</td>
-    //                     </tr>
-    //                     <tr>
-    //                         <td style="font-weight: bold; padding: 8px; background-color: #f8f9fa;">Remarks</td>
-    //                         <td colspan="3" style="padding: 8px;">${contactData.remarks}</td>
-    //                     </tr>
-    //                 </tbody>
-    //             </table>
-    //         </div>`;
-    //         }
-    //
-    //     // 🧱 Final message HTML
-    //     if (msg.sender_id == userId) {
-    //         html = `<div class="answer right float-end">
-    //         <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437; border: 1px solid #FFD699; font-weight: bold;">${profile}</div>
-    //         <div class="chat-message text text-dark w-100">
-    //             <span class="messageFromRight">TRC</span>
-    //             ${nameHtml}
-    //              ${tablesHtml}
-    //             <div class="text-end chat-datetime">${formattedTime}</div>
-    //         </div>
-    //     </div>`;
-    //     } else {
-    //         html = `<div class="answer left text-start float-start">
-    //         <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437; border: 1px solid #FFD699; font-weight: bold;">${profile}</div>
-    //         <div class="chat-message text text-dark w-100">
-    //             <span class="messageFromRight">TRC</span>
-    //             ${nameHtml}
-    //              ${tablesHtml}
-    //             <div class="text-end chat-datetime">${formattedTime}</div>
-    //         </div>
-    //     </div>`;
-    //     }
-    //
-    //     return html;
-    // }
-
-
     function trcMessageView(msg, lastSenderId) {
         let html = '';
 
@@ -2947,8 +2821,8 @@
 
         // Group 1: Aircraft Info
         const group1Data = {
-            aircraft_type_id: messageData.aircraft_type_id || '',
-            aircraft_id: messageData.aircraft_id || '',
+            aircraft_type_id: messageData.aircraft_type_icao || '',
+            aircraft_id: messageData.aircraft_icao || '',
             gate_trc: messageData.gate_trc || '',
             stand: messageData.stand || '',
             baggage_belt_trc: messageData.baggage_belt_trc || ''
@@ -2981,9 +2855,7 @@
 
         // Group 2: Contact Info
         const group2Data = {
-            name: messageData.name || '',
-            mobile: messageData.mobile || '',
-            remarks: messageData.remarks || ''
+            name: messageData.name || '', mobile: messageData.mobile || '', remarks: messageData.remarks || ''
         };
 
         let group_2 = '';
@@ -3007,12 +2879,9 @@
 
         // Group 3: A/C Data
         const group3Data = {
-            crew: messageData.crew || '',
-            pantry: messageData.pantry || '',
-            captain: messageData.captain || '',
-            dow: messageData.dow || '',
-            doi_trc: messageData.doi_trc || '',
-            mtow: messageData.mtow || '',
+            crew: messageData.crew || '', pantry: messageData.pantry || '',
+            captain: messageData.captain || '', dow: messageData.dow || '',
+            doi_trc: messageData.doi_trc || '', mtow: messageData.mtow || '',
             rtow: messageData.rtow || ''
         };
 
@@ -3094,12 +2963,9 @@
 
         // Group 5: Fuel Data
         const fuelData = {
-            taxi: messageData.taxi || '',
-            block: messageData.block || '',
-            trip: messageData.trip || '',
-            eet: messageData.eet || '',
-            tof_fuel: messageData.tof_fuel || '',
-            uplifted: messageData.uplifted || '',
+            taxi: messageData.taxi || '', block: messageData.block || '',
+            trip: messageData.trip || '', eet: messageData.eet || '',
+            tof_fuel: messageData.tof_fuel || '', uplifted: messageData.uplifted || '',
             altn: messageData.altn || ''
         };
 
@@ -3158,313 +3024,6 @@
         return html;
     }
 
-
-
-
-
-    // function trcMessageView(msg, lastSenderId) {
-    //     var html = "";
-    //
-    //     // Handle created_at format
-    //     let date;
-    //     if (msg.created_at && msg.created_at.seconds) {
-    //         date = new Date(msg.created_at.seconds * 1000);
-    //     } else if (msg.created_at) {
-    //         date = new Date(msg.created_at);
-    //     } else {
-    //         date = new Date();
-    //     }
-    //
-    //     const options = {
-    //         day: '2-digit',
-    //         month: 'short',
-    //         year: '2-digit',
-    //         hour: '2-digit',
-    //         minute: '2-digit',
-    //         hour12: false
-    //     };
-    //
-    //     const sender = getUserById(msg.sender_id);
-    //     const initials = sender.name.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
-    //     var profile = initials;
-    //
-    //     if (sender.avatar) {
-    //         profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
-    //     }
-    //
-    //     const formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
-    //
-    //     let nameHtml = '';
-    //     if (lastSenderId !== msg.sender_id) {
-    //         nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
-    //     }
-    //
-    //     // Extract message data from Firebase format
-    //     const messageArray = msg.message || [];
-    //     let messageData = {};
-    //
-    //     messageArray.forEach(field => {
-    //         if (field.name && field.value !== undefined && field.value !== null && field.value !== '') {
-    //             messageData[field.name.toLowerCase()] = field.value.toString().trim();
-    //         }
-    //     });
-    //
-    //     // Generate tables based on existing data
-    //     let tablesHtml = '';
-    //
-    //     // Group 1: Aircraft Information Table
-    //     const aircraftData = {
-    //         aircraft_type_id: messageData.aircraft_type_id || messageData.aircrafttype || '',
-    //         aircraft_id: messageData.aircraft_id || messageData.aircraftid || messageData.registration || '',
-    //         gate_trc: messageData.gate_trc || messageData.gate || '',
-    //         stand: messageData.stand || messageData.parking || '',
-    //         baggage_belt_trc: messageData.baggage_belt_trc || messageData.baggage || messageData.belt || ''
-    //     };
-    //
-    //     const hasAircraftData = Object.values(aircraftData).some(val => val !== '');
-    //
-    //     if (hasAircraftData) {
-    //         tablesHtml += `
-    //     <div class="table-responsive mb-2">
-    //         <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
-    //             <thead style="background-color: #f8f9fa;">
-    //                 <tr>
-    //                     <td style="font-weight: bold; padding: 8px;">AIRCRAFT TYPE</td>
-    //                     <td style="font-weight: bold; padding: 8px;">AIRCRAFT REGN</td>
-    //                     <td style="font-weight: bold; padding: 8px;">GATE</td>
-    //                     <td style="font-weight: bold; padding: 8px;">STAND</td>
-    //                     <td style="font-weight: bold; padding: 8px;">BAGGAGE BELT</td>
-    //                 </tr>
-    //             </thead>
-    //             <tbody>
-    //                 <tr>
-    //                     <td style="padding: 8px;">${aircraftData.aircraft_type_id}</td>
-    //                     <td style="padding: 8px;">${aircraftData.aircraft_id}</td>
-    //                     <td style="padding: 8px;">${aircraftData.gate_trc}</td>
-    //                     <td style="padding: 8px;">${aircraftData.stand}</td>
-    //                     <td style="padding: 8px;">${aircraftData.baggage_belt_trc}</td>
-    //                 </tr>
-    //             </tbody>
-    //         </table>
-    //     </div>`;
-    //     }
-    //
-    //     // Group 2: Contact Information Table
-    //     const contactData = {
-    //         name: messageData.name || '',
-    //         mobile: messageData.mobile || messageData.phone || '',
-    //         remarks: messageData.remarks || messageData.comment || messageData.note || ''
-    //     };
-    //
-    //     const hasContactData = Object.values(contactData).some(val => val !== '');
-    //
-    //     if (hasContactData) {
-    //         tablesHtml += `
-    //     <div class="table-responsive mb-2">
-    //         <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
-    //             <tbody>
-    //                 <tr style="background-color: #f8f9fa;">
-    //                     <td style="font-weight: bold; padding: 8px; width: 15%;">Name</td>
-    //                     <td style="padding: 8px; width: 35%;">${contactData.name}</td>
-    //                     <td style="font-weight: bold; padding: 8px; width: 15%;">Mobile</td>
-    //                     <td style="padding: 8px; width: 35%;">${contactData.mobile}</td>
-    //                 </tr>
-    //                 <tr>
-    //                     <td style="font-weight: bold; padding: 8px; background-color: #f8f9fa;">Remarks</td>
-    //                     <td colspan="3" style="padding: 8px;">${contactData.remarks}</td>
-    //                 </tr>
-    //             </tbody>
-    //         </table>
-    //     </div>`;
-    //     }
-    //
-    //     // Group 3: A/C Data Table
-    //     const acData = {
-    //         crew: messageData.crew || messageData.crewcount || '',
-    //         pantry: messageData.pantry || '',
-    //         captain: messageData.captain || messageData.pic || '',
-    //         dow: messageData.dow || '',
-    //         doi_trc: messageData.doi_trc || messageData.doi || '',
-    //         mtow: messageData.mtow || '',
-    //         rtow: messageData.rtow || ''
-    //     };
-    //
-    //     const hasAcData = Object.values(acData).some(val => val !== '');
-    //
-    //     if (hasAcData) {
-    //         tablesHtml += `
-    //     <div class="table-responsive mb-2">
-    //         <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
-    //             <thead style="background-color: #e3f2fd;">
-    //                 <tr>
-    //                     <th colspan="8" style="text-align: center; padding: 10px; font-weight: bold;">A/C Data</th>
-    //                 </tr>
-    //             </thead>
-    //             <tbody>
-    //                 <tr>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">CREW</td>
-    //                     <td style="padding: 6px;">${acData.crew}</td>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">PANTRY</td>
-    //                     <td style="padding: 6px;">${acData.pantry}</td>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">CAPTAIN</td>
-    //                     <td colspan="3" style="padding: 6px;">${acData.captain}</td>
-    //                 </tr>
-    //                 <tr>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">DOW</td>
-    //                     <td style="padding: 6px;">${acData.dow}</td>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">DOI</td>
-    //                     <td style="padding: 6px;">${acData.doi_trc}</td>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">MTOW</td>
-    //                     <td style="padding: 6px;">${acData.mtow}</td>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">RTOW</td>
-    //                     <td style="padding: 6px;">${acData.rtow}</td>
-    //                 </tr>
-    //             </tbody>
-    //         </table>
-    //     </div>`;
-    //     }
-    //
-    //     // Group 4: Fuel Data Table
-    //     const fuelData = {
-    //         eet: messageData.eet || '',
-    //         altn: messageData.altn || messageData.alternate || '',
-    //         block: messageData.block || messageData.blockfuel || '',
-    //         taxi: messageData.taxi || messageData.taxifuel || '',
-    //         tof_fuel: messageData.tof_fuel || messageData.takeoff || messageData.tof || '',
-    //         trip: messageData.trip || messageData.tripfuel || '',
-    //         uplifted: messageData.uplifted || messageData.uplift || ''
-    //     };
-    //
-    //     const hasFuelData = Object.values(fuelData).some(val => val !== '');
-    //
-    //     if (hasFuelData) {
-    //         tablesHtml += `
-    //     <div class="table-responsive mb-2">
-    //         <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
-    //             <thead style="background-color: #fff3e0;">
-    //                 <tr>
-    //                     <th colspan="8" style="text-align: center; padding: 10px; font-weight: bold;">Fuel Data</th>
-    //                 </tr>
-    //             </thead>
-    //             <tbody>
-    //                 <tr>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">TAXI</td>
-    //                     <td style="padding: 6px;">${fuelData.taxi}</td>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">BLOCK FUEL</td>
-    //                     <td style="padding: 6px;">${fuelData.block}</td>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">TRIP</td>
-    //                     <td style="padding: 6px;">${fuelData.trip}</td>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">E.E.T.</td>
-    //                     <td style="padding: 6px;">${fuelData.eet}</td>
-    //                 </tr>
-    //                 <tr>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">TOF</td>
-    //                     <td style="padding: 6px;">${fuelData.tof_fuel}</td>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">UPLIFTED</td>
-    //                     <td style="padding: 6px;">${fuelData.uplifted}</td>
-    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">ALTN</td>
-    //                     <td style="padding: 6px;">${fuelData.altn}</td>
-    //                     <td></td>
-    //                     <td></td>
-    //                 </tr>
-    //             </tbody>
-    //         </table>
-    //     </div>`;
-    //     }
-    //
-    //     // Group 5: F.O.D. Table
-    //     const fodData = {
-    //         before_arrival: messageData.before_arrival || messageData.beforearrival || '',
-    //         before_departure: messageData.before_departure || messageData.beforedeparture || '',
-    //         after_departure: messageData.after_departure || messageData.afterdeparture || ''
-    //     };
-    //
-    //     const hasFodData = Object.values(fodData).some(val => val !== '');
-    //
-    //     if (hasFodData) {
-    //         tablesHtml += `
-    //     <div class="table-responsive mb-2">
-    //         <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
-    //             <thead style="background-color: #f3e5f5;">
-    //                 <tr>
-    //                     <th colspan="2" style="text-align: center; padding: 10px; font-weight: bold;">F.O.D.</th>
-    //                 </tr>
-    //             </thead>
-    //             <tbody>`;
-    //
-    //         if (fodData.before_arrival) {
-    //             tablesHtml += `
-    //                 <tr>
-    //                     <td style="font-weight: bold; padding: 8px; background-color: #f8f9fa; width: 30%;">Before Arrival</td>
-    //                     <td style="padding: 8px;">${fodData.before_arrival}</td>
-    //                 </tr>`;
-    //         }
-    //
-    //         if (fodData.before_departure) {
-    //             tablesHtml += `
-    //                 <tr>
-    //                     <td style="font-weight: bold; padding: 8px; background-color: #f8f9fa; width: 30%;">Before Departure</td>
-    //                     <td style="padding: 8px;">${fodData.before_departure}</td>
-    //                 </tr>`;
-    //         }
-    //
-    //         if (fodData.after_departure) {
-    //             tablesHtml += `
-    //                 <tr>
-    //                     <td style="font-weight: bold; padding: 8px; background-color: #f8f9fa; width: 30%;">After Departure</td>
-    //                     <td style="padding: 8px;">${fodData.after_departure}</td>
-    //                 </tr>`;
-    //         }
-    //
-    //         tablesHtml += `
-    //             </tbody>
-    //         </table>
-    //     </div>`;
-    //     }
-    //
-    //     // If no tables generated, show basic message
-    //     if (!tablesHtml) {
-    //         tablesHtml = `
-    //     <div class="alert alert-info m-0" style="font-size: 12px; padding: 8px;">
-    //         <strong>TRC Message:</strong> No data fields found
-    //     </div>`;
-    //     }
-    //
-    //     // Build final HTML
-    //     if (msg.sender_id == userId) {
-    //         html = `
-    //     <div class="answer right float-end" style="margin-bottom: 15px;">
-    //         <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
-    //             ${profile}
-    //         </div>
-    //         <div class="chat-message text text-dark w-100" style="max-width: 70%;">
-    //             <span class="messageFromRight" style="background-color: #007bff; color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px;">TRC</span>
-    //             ${nameHtml}
-    //             <div style="margin-top: 8px;">
-    //                 ${tablesHtml}
-    //             </div>
-    //             <div class="text-end chat-datetime" style="font-size: 10px; color: #666; margin-top: 5px;">${formattedTime}</div>
-    //         </div>
-    //     </div>`;
-    //     } else {
-    //         html = `
-    //     <div class="answer left text-start float-start" style="margin-bottom: 15px;">
-    //         <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
-    //             ${profile}
-    //         </div>
-    //         <div class="chat-message text text-dark w-100" style="max-width: 70%;">
-    //             <span class="messageFromRight" style="background-color: #28a745; color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px;">TRC</span>
-    //             ${nameHtml}
-    //             <div style="margin-top: 8px;">
-    //                 ${tablesHtml}
-    //             </div>
-    //             <div class="text-end chat-datetime" style="font-size: 10px; color: #666; margin-top: 5px;">${formattedTime}</div>
-    //         </div>
-    //     </div>`;
-    //     }
-    //
-    //     return html;
-    // }
 
 
 
