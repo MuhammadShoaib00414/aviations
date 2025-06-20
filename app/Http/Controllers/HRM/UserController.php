@@ -371,7 +371,7 @@ class UserController extends Controller
                 'company' => $request->contractor == 0 ? $request->input('company') : null,
                 'company_id' => $request->contractor == 1 ? $request->input('company_id') : null,
                 'contractor' => $request->input('contractor'),
-                'gender' => $request->input('gender'),
+                'gender_id' => $request->input('gender'),
                 'report_id' => $request->input('report_id'),
                 'alternate_report_to' => $request->input('alternate_report_to'),
                 'designated_approver' => $request->input('designated_approver'),
