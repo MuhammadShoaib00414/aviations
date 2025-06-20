@@ -1,8 +1,8 @@
 <table class="table mt-4 align-middle tableStandard" id="approved_staff_listing">
     <thead>
         <tr>
-            <th class="px-2 sorting_disabled" scope="col" style="width: 50px !important">
-                <input type="checkbox" id="selectAllSTAFF" class="form-check-input">
+            <th class="px-2 sorting_disabled align-middle" scope="col" style="width: 50px !important">
+                <input type="checkbox" id="selectAllSTAFF" class=" rounded-0">
             </th>
             <th class="text-center px-3 align-middle">No.</th>
             <th class="text-center px-3 align-middle">Picture</th>
@@ -34,7 +34,7 @@
                     <tr>
                         <td class="text-center">
                             @if ($k == 0)
-                                <input type="checkbox" class="form-check-input staff-checkbox"  value="{{ $rec->employee_id }}" data-airline-id="{{ $rec->airline_id }}" >
+                                <input type="checkbox" class=" rounded-0 staff-checkbox"  value="{{ $rec->employee_id }}" data-airline-id="{{ $rec->airline_id }}" >
                             @endif
                         </td>
 
