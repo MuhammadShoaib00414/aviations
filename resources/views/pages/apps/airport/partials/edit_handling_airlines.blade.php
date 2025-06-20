@@ -198,7 +198,12 @@
                 },
                 success: function(data) {
                     if (data.status == false) {
-                        toastr.error("", data.message, '');
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            data.message // Message
+                        );
+                        // toastr.error("", data.message, '');
                     } else {
                         DataTable.ajax.reload();
                         // toastr.success("", data.message, '');
@@ -207,7 +212,12 @@
                 error: function(xhr, status, error) {
                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                         .responseJSON.message : "Failed to remove flight";
-                    toastr.error("", errorMessage, '');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        errorMessage // Message
+                    );
+                    // toastr.error("", errorMessage, '');
                 }
             });
         });

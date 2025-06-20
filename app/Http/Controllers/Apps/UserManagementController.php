@@ -172,16 +172,10 @@ class UserManagementController extends Controller
         //        dd($employees);
 
         $departments = Department::where('deleted_at', null)->orderBy('name', 'asc')->get();
-        $roles = Role::select('id', 'name')->orderBy('name', 'asc')->get();
+        $filteredRoles = Role::select('id', 'name')->orderBy('name', 'asc')->whereNotNull('role_level')->get();
 
         // Pre-filter roles once before passing to view
-        $filteredRoles = $roles->reject(function ($role) {
-            // Match only names with first name + last name pattern (with spaces)
-            // Including special characters (ü, ö, ä, etc.)
-            return preg_match('/^[^\s]+\s[^\s]+\s[^\s]+$/u', $role->name) || preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) ||
-                preg_match('/^.*\s([A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+\s[A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+)$/u', $role->name) ||
-                $role->name === 'Super Admin';
-        });
+        
 
         // Build efficient query with eager loading
 
@@ -339,7 +333,7 @@ class UserManagementController extends Controller
     {
 
         $employeeId = $id;
-        $employee = Employee::select(['id', 'report_id', 'first_name', 'last_name', 'user_id', 'airport_id', 'department_id','gender_id' ,'designation_id', 'email'])
+        $employee = Employee::select(['id', 'report_id', 'first_name', 'last_name', 'user_id', 'airport_id', 'department_id', 'gender_id', 'designation_id', 'email'])
             ->with([
                 'user:id,type,avatar',
                 'department:id,name',
@@ -358,15 +352,8 @@ class UserManagementController extends Controller
             'airport_id'
         )->first();
 
-        $roles = Role::select('id', 'name')->orderBy('name', 'asc')->get();
+        $filteredRoles = Role::select('id', 'name')->orderBy('name', 'asc')->whereNotNull('role_level')->get();
 
-        $filteredRoles = $roles->reject(function ($role) {
-            // Match only names with first name + last name pattern (with spaces)
-            // Including special characters (ü, ö, ä, etc.)
-            return preg_match('/^[^\s]+\s[^\s]+\s[^\s]+$/u', $role->name) || preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) ||
-                preg_match('/^.*\s([A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+\s[A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+)$/u', $role->name) ||
-                $role->name === 'Super Admin';
-        });
 
 
         return view('pages.apps.user-management.users.permission', compact('employeesReportingTo', 'filteredRoles', 'employeeId', 'employee'));
