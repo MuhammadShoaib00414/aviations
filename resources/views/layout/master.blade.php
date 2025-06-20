@@ -140,7 +140,7 @@
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-messaging.js";
 
         // Firebase Configuration
-        const firebaseConfig = {
+        {{-- const firebaseConfig = {
             apiKey: "AIzaSyBUOeOLYT_nbKCfj7yPJA23689_lkTkRGI",
             authDomain: "gsrm-44069.firebaseapp.com",
             databaseURL: "https://gsrm-44069-default-rtdb.firebaseio.com",
@@ -149,6 +149,17 @@
             messagingSenderId: "773569883624",
             appId: "1:773569883624:web:9450d280d2f7185b21085d",
             measurementId: "G-9SFBEQ9XC4"
+        }; --}}
+
+
+        const firebaseConfig = {
+            apiKey: "{{ config('firebase.api_key') }}",
+            authDomain: "{{ config('firebase.auth_domain') }}",
+            databaseURL: "{{ config('firebase.database_url') }}",
+            projectId: "{{ config('firebase.project_id') }}",
+            storageBucket: "{{ config('firebase.storage_bucket') }}",
+            messagingSenderId: "{{ config('firebase.messaging_sender_id') }}",
+            appId: "{{ config('firebase.app_id') }}"
         };
         const app = initializeApp(firebaseConfig);
         const messaging = getMessaging(app);
@@ -164,15 +175,13 @@
                 // if (!isLoggedIn || localStorage.getItem('fcmTokenSent')) {
                 //     return;
                 // }
-
                 const token = await getToken(messaging, {
-                    vapidKey: "BJDg3jY2oKIm0iH7MEsdQBhOy1_t00UHQERflPq485CH6XY6OdEDy182CQ3oQct4XZJlo7UVCNATPJzkRS2HMgk"
+                    vapidKey: "{{config("firebase.web_push_certificates")}}"
                 });
 
                 if (token) {
                     // Check if token is already saved (prevent duplicate API calls)
                     const lastSavedToken = localStorage.getItem('fcmToken');
-                    console.log(token);
                     if (lastSavedToken === token) {
                         return;
                     }
