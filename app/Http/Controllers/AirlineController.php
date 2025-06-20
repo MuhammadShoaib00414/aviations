@@ -5120,7 +5120,7 @@ class AirlineController extends Controller
 
     public function list(Request $request, $id)
     {
-        if (\Auth::user()->can('Airline Create')) {
+        if (\Auth::user()->can('Airline Operator')) {
             $users = User::select('id', 'name')->get();
             $other_operators = OtherOperator::all();
             $engines = Engine::all();
