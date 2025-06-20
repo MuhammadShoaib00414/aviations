@@ -350,7 +350,6 @@
                             }
                         }
                     ],
-                    ,
                     initComplete: function() {
                         const $tableWrapper = $('#OtpReportTable').closest(
                             '.dataTables_wrapper');
