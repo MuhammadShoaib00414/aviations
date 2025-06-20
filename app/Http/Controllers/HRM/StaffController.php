@@ -68,6 +68,7 @@ use PhpOffice\PhpSpreadsheet\Shared\Date;
 use App\Models\HRM\EmployeeNotAvailability;
 use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Http\Controllers\StaffModulePermissionController;
+use App\Models\Gender;
 use Spatie\Permission\Models\Role;
 
 class StaffController extends Controller
@@ -76,11 +77,11 @@ class StaffController extends Controller
     public function index(Request $request)
     {
         if (Auth::user()->type == 'employee') {
-            $employees = Employee::with('staffcompany')->where('user_id', '=', Auth::user()->id)->get();
+            $employees = Employee::with('staffcompany','gender')->where('user_id', '=', Auth::user()->id)->get();
             $airports = Airport::where('handling_airport', 1)->pluck('iata_code', 'id');
             $departments = Department::get()->pluck('abbr', 'id');
         } else {
-            $employees = Employee::with('staffcompany')->with(['branch', 'department', 'designation', 'user'])->get();
+            $employees = Employee::with('staffcompany')->with(['branch', 'department', 'designation', 'user','gender'])->get();
             $airports = Airport::where('handling_airport', 1)->pluck('iata_code', 'id');
             $departments = Department::get()->pluck('abbr', 'id');
         }
@@ -116,7 +117,7 @@ class StaffController extends Controller
             'company_id',
             'department_id',
             'user_id',
-            'gender',
+            'gender_id',
             'address',
             'designation_id',
             'staff_no',
@@ -128,6 +129,7 @@ class StaffController extends Controller
                 'airport:id,iata_code',
                 'department:id,name',
                 'position:id,name',
+                'gender:id,name',
                 'user:id,email,avatar,is_active,is_disable',
                 'user.role:id,role_level'
             ])->whereNull('deleted_at');
@@ -180,7 +182,7 @@ class StaffController extends Controller
             $leave_data = "{$used_leave_days}/{$annual_leave}";
 
 
-            $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')));
+            $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender != null && $employee->gender->name === 'Female' ? 'female.jpg' : 'male.jpg')));
 
             $picture = "
             <span class='theme-avtar'>
@@ -558,7 +560,7 @@ class StaffController extends Controller
             'company_id',
             'department_id',
             'user_id',
-            'gender',
+            'gender_id',
             'address',
             'designation_id'
         ])
@@ -566,6 +568,7 @@ class StaffController extends Controller
                 'staffcompany:id,name',
                 'airport:id,iata_code',
                 'department:id,name',
+                'gender:id,name',
                 'position:id,name',
                 'user:id,email,avatar,is_active,is_disable',
                 'user.role:id,role_level'
@@ -604,7 +607,7 @@ class StaffController extends Controller
         }
 
         $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit, $roleLevel, $request) {
-            $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')));
+            $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender != null && $employee->gender->name === 'Female' ? 'female.jpg' : 'male.jpg')));
 
             $picture = "
             <span class='theme-avtar'>
@@ -1200,6 +1203,7 @@ class StaffController extends Controller
         $documents = Document::where('created_by', \Auth::user()->id)->get();
         $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
         $departments = Department::get()->pluck('name', 'id');
+        $genders = Gender::where('deleted_at',null)->get();
 
         $shift = Shift::get();
         // $designations     = Designation::get()->pluck('name', 'id');
@@ -1215,7 +1219,7 @@ class StaffController extends Controller
         $airports = DB::table('airports')->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
         $companies = Company::where('status', 1)->get();
         $logo = ClientConfiguration::first();
-        return view('pages.apps.hr-module.staff-list.create', compact('logo', 'companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings','shift'));
+        return view('pages.apps.hr-module.staff-list.create', compact('logo','genders', 'companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings','shift'));
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
@@ -1308,6 +1312,7 @@ class StaffController extends Controller
         // } else {
         //     return redirect()->back()->with('error', __('Your employee limit is over, Please upgrade plan.'));
         // }
+        // dd($request['gender']);
 
 
         if (!empty($request->document) && !is_null($request->document)) {
@@ -1330,7 +1335,8 @@ class StaffController extends Controller
                 'id_card_expiry' => $request['id_card_expiry'],
                 'contractor' => $request['contractor'],
                 'dob' => $request['dob'],
-                'gender' => $request['gender'] ?? 'null',
+                'gender' => 'null',
+                'gender_id' => $request['gender'] ?? 0,
                 'phone' => $request->input('phone'),
                 'personal_mobile' => $request->input('personal_mobile'),
                 'mobile_company' => $request->input('mobile_company'),
@@ -3182,7 +3188,7 @@ class StaffController extends Controller
         $positionName = Department::get()->pluck('name', 'id');
         //        $employee = Employee::find($id);
         $shift = Shift::get();
-        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id')->where('id', $id)->with(['user:id,type'])->first();
+        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id','gender_id')->where('id', $id)->with(['user:id,type','gender:id,name'])->first();
         $role = Role::where('name', $employee->user->type)->select('id', 'name')->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
@@ -3308,7 +3314,7 @@ class StaffController extends Controller
 
 
         // Get data for each week
-        for ($i = 0; $i < 4; $i++) {
+        for ($i = 0; $i < 5; $i++) {
             $weekStart = $today->copy()->addWeeks($i)->startOfWeek();
             $weekEnd = $weekStart->copy()->endOfWeek();
 
@@ -3399,10 +3405,12 @@ class StaffController extends Controller
             $weeksData[] = $weekData;
         }
 
+        $genders = Gender::where('deleted_at',null)->get();
 
         return view('pages.apps.hr-module.staff-list.staffprofile', array_merge(
             compact(
                 'positionName',
+                'genders',
                 'employeesReportingTo',
                 'employeeassets',
                 //                'users',
@@ -4987,7 +4995,7 @@ class StaffController extends Controller
 
 
         // Get data for each week
-        for ($i = 0; $i < 4; $i++) {
+        for ($i = 0; $i < 5; $i++) {
             $weekStart = $today->copy()->addWeeks($i)->startOfWeek();
             $weekEnd = $weekStart->copy()->endOfWeek();
 

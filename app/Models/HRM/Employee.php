@@ -24,6 +24,7 @@ class Employee extends Model
         'contractor',
         'dob',
         'gender',
+        'gender_id',
         'phone',
         'address',
         'email',
@@ -346,6 +347,11 @@ class Employee extends Model
     public function position()
     {
         return $this->hasOne('App\Models\Position', 'id', 'designation_id');
+    }
+
+    public function gender()
+    {
+        return $this->hasOne('App\Models\Gender', 'id', 'gender_id');
     }
 
 

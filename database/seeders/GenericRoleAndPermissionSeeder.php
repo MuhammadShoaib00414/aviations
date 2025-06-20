@@ -716,6 +716,20 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete'
                     ],
+                    'Leave Setting' => [
+                        'View',
+                        'Edit'
+                    ],
+                    'Attendance Setting' => [
+                        'View',
+                        'Edit'
+                    ],
+                    'Gender Setting' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ]
 
                 ],
                 'My Duties' => [
