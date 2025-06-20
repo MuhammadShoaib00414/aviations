@@ -352,7 +352,12 @@
                     error: function(xhr, status, error) {
                         // Handle the error response
                         console.error(error);
-                        toastr.error(error);
+                        // toastr.error(error);
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            error // Message
+                        );
                     }
                 });
 
@@ -385,7 +390,12 @@
                         error: function(xhr, status, error) {
                             // Handle the error response
                             console.error(error);
-                            toastr.error(error);
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                error // Message
+                            );
+                            // toastr.error(error);
                         }
                     });
                 }
@@ -441,7 +451,12 @@
                         error: function(xhr, status, error) {
                             // Handle the error response
                             console.error(error);
-                            alert('an error occur');
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                'an error occur' // Message
+                            );
+                            // alert('an error occur');
                         }
                     });
                 }
@@ -476,7 +491,12 @@
                     error: function(xhr, status, error) {
                         // Handle the error response
                         console.error(error);
-                        toastr.error(error);
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            error // Message
+                        );
+                        // toastr.error(error);
                     }
                 });
             });

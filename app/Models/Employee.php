@@ -20,6 +20,7 @@ class Employee extends Model
         'contractor',
         'dob',
         'gender',
+        'gender_id',
         'phone',
         'address',
         'email',

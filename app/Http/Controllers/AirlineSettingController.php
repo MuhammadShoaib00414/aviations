@@ -224,6 +224,13 @@ class AirlineSettingController extends Controller
                     'delay_codes' => $request->delay_codes,
                     'airline_operations_type' => $request->airline_operations_type,
                     'flight_auto_created_by' => $request->flight_auto_created_by,
+                    'weight' => $request->weight,   
+                    'distance' => $request->distance,
+                    'pressure' => $request->pressure,
+                    'capacity' => $request->capacity,
+                    'mass' => $request->mass,
+                    'length' => $request->length,
+                    'time' => $request->time,
                 ]
             );
 

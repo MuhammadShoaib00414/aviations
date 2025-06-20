@@ -469,6 +469,7 @@
                                 department.name + '</option>');
                         });
                         departmentDropdown.select2({
+                            dropdownParent : $('#readAndsignModal'),
                             placeholder: 'Select Department'
                         });
                     }

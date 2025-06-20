@@ -381,7 +381,7 @@ class AirlineLibraryController extends Controller
                 'url' => url('/airline-library-index/' . $request->airline_id),
                 'document' => null,
             ]);
-            $employees = HRMEmployee::whereIn('id', $request->employee_id)->get();
+            $employees = !empty($request->employee_id) ? HRMEmployee::whereIn('id', $request->employee_id)->get() : [];
 
             foreach ($employees as $employee) {
                 $Nuser = User::where('id', $employee->user_id)->first();
@@ -419,10 +419,12 @@ class AirlineLibraryController extends Controller
             ]);
         }
 
+
         // Handle Read and Sign assignments based on the conditions
         $library->readAndSign()->delete(); // Clear existing assignments
 
         $employees = collect();
+        
 
         if (!empty($validatedData['department_id'])) {
             // Scenario 1: Only Department Selected
@@ -430,13 +432,14 @@ class AirlineLibraryController extends Controller
                 $employees = DB::table('hrm_employees')
                     ->where('department_id', $validatedData['department_id'])
                     ->get();
-            }
-            // Scenario 2: Department and Positions Selected
-            elseif (!empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
-                $employees = DB::table('hrm_employees')
+                }
+                // Scenario 2: Department and Positions Selected
+                elseif (!empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
+                    $employees = DB::table('hrm_employees')
                     ->where('department_id', $validatedData['department_id'])
                     ->whereIn('designation_id', $validatedData['position_id'])
                     ->get();
+                    
             }
             // Scenario 3: Department, Positions, and Employees Selected
             elseif (!empty($validatedData['position_id']) && !empty($validatedData['employee_id'])) {
@@ -444,6 +447,8 @@ class AirlineLibraryController extends Controller
                     ->whereIn('id', $validatedData['employee_id'])
                     ->get();
             }
+
+            
 
 
             if ($request->toggleInputButton == "true") {
@@ -460,6 +465,7 @@ class AirlineLibraryController extends Controller
                     ]);
                 }
             }
+            
         }
 
 
@@ -727,7 +733,7 @@ class AirlineLibraryController extends Controller
             } else {
                 // Create a new folder
                 $folder = LibraryClosure::create($validatedData);
-                $message = $request->filled('parent_id') ? 'Subfoldercreated' : 'Foldercreated';
+                $message = $request->filled('parent_id') ? 'Sub folder created' : 'Folder created';
             }
 
             Flasher::addSuccess($message);

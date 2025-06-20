@@ -21,13 +21,15 @@ class OtherOperatorController extends Controller
                 ->addIndexColumn()
                 ->addColumn('action', function ($row) {
 
-                    return '<div class="btn-group btn-group-sm">
-                    <button class="editBtn editOperator  edit-btn rounded-start w-45px" data-id="' . $row->id . '">
-                            Edit
-                        </button>
-                        <button class="deleteBtn deleteOperator delete-btn rounded-end w-45px" data-id="' . $row->id . '">
-                            Delete
-                        </button></div>';
+                    $buttons = '<div class="btn-group btn-group-sm">';
+                    if (auth()->user()->can('Airline Other Operator Edit')) {
+                        $buttons .= '<button class="editBtn editOperator edit-btn rounded-start w-45px" data-id="' . $row->id . '">Edit</button>';
+                    }
+                    if (auth()->user()->can('Airline Other Operator Delete')) {
+                        $buttons .= '<button class="deleteBtn deleteOperator delete-btn rounded-end w-45px" data-id="' . $row->id . '">Delete</button>';
+                    }
+                    $buttons .= '</div>';
+                    return $buttons;
                 })
                 ->rawColumns(['action'])
                 ->make(true);
@@ -52,7 +54,7 @@ class OtherOperatorController extends Controller
             ['key' => 'Iata', 'value' => $request->iata],
         ];
 
-        $module = Module::where('name', 'Airline Operator')->first();
+        $module = Module::where('name', 'Airline Other Operator')->first();
 
 
 
@@ -79,7 +81,7 @@ class OtherOperatorController extends Controller
         if ($operator) {
 
             // Save User Activity Here
-            $module = Module::where('name', 'Airline Operator')->first();
+            $module = Module::where('name', 'Airline Other Operator')->first();
 
             SaveUserActivity(
                 [
@@ -145,7 +147,7 @@ class OtherOperatorController extends Controller
         }
 
         if (!empty($changedValues)) {
-            $module = Module::where('name', 'Airline Operator')->first();
+            $module = Module::where('name', 'Airline Other Operator')->first();
 
 
             $previousValues = [];

@@ -25,13 +25,16 @@
                 </select>
 
             </div>
-            <div class="col-12">
-                <div class="d-flex justify-content-end">
-                    <button type="submit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
-                            class="fa-save fa-solid"></i></button>
+            @can('Leave Setting Edit')
+                <div class="col-12">
+                    <div class="d-flex justify-content-end">
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                                class="fa-save fa-solid"></i></button>
+                    </div>
                 </div>
-            </div>
+            @endcan
+
         </form>
 
         <hr class="my-2">
