@@ -1823,6 +1823,100 @@
 
     }
 
+    // Save TRC data
+
+    var trcFieldsArray = [];
+    $(document).ready(function() {
+
+        $(document).on("change",
+            "#aircraft_type_id_trc,#uplifted,#altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
+            function() {
+                const fieldName = $(this).attr('name');
+                const fieldValue = $(this).val();
+
+                const existingFieldIndex = trcFieldsArray.findIndex(field => field.name === fieldName);
+
+                if (existingFieldIndex > -1) {
+                    trcFieldsArray[existingFieldIndex].value = fieldValue;
+                } else {
+                    trcFieldsArray.push({
+                        name: fieldName,
+                        value: fieldValue
+                    });
+                }
+            });
+    });
+
+    function trc_save() {
+
+        trcFieldsArray.push({
+            name: 'flight_id',
+            value: flight_id
+        });
+
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+        $.ajax({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            type: 'POST',
+            url: 'flight-comm/trc_save',
+            data: trcFieldsArray,
+            // data: {
+            //     flight_id: flight_id,  // Separately send flight_id for backend
+            //     trc_fields: trcFieldsArray  // TRC fields for Firebase/other processing
+            // },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
+            success: function(response) {
+
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
+
+                            message: trcFieldsArray,
+                            message_type: 'trc',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
+
+                        toggleTabButton();
+                        trcFieldsArray = [];
+
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+
+                // if (response.status == 'success') {
+                //     if (loadChatsInterval) {
+                //         clearInterval(loadChatsInterval);
+                //     }
+                //     firstLoad = 0;
+                //     get_chat(flight_id);
+                //     playSendMessageBeep();
+                //     toggleTabButton();
+                //     seenMessage(flight_id);
+                //     // get_attach(flight_id);
+                //     loadChatsInterval = setInterval(function() {
+                //         get_chat(flight_id);
+                //     }, 5000);
+                // }
+            },
+            error: function() {
+                alert('Error occurred.');
+            },
+        });
+    }
+
     // Save SSR data
     function ssr_save() {
         var flight_id = document.getElementById('c_flight_id').value;
@@ -2572,6 +2666,10 @@
                     const html = simpleMessageView(msg, lastSenderId);
                     chatBox.innerHTML += html;
                     lastSenderId = msg.sender_id; // 🔄 Update after rendering
+                } else if (msg.message_type == "trc") {
+                    const html = trcMessageView(msg, lastSenderId);
+                    chatBox.innerHTML += html;
+                    lastSenderId = msg.sender_id;
                 } else if (msg.message_type == "ssr") {
                     const html = ssrMessageView(msg, lastSenderId);
                     chatBox.innerHTML += html;
@@ -2665,6 +2763,710 @@
 
         return html;
     }
+
+    // TRC Message View load From Firebase
+
+    // function trcMessageView(msg, lastSenderId) {
+    //     let html = "";
+    //
+    //     // Format timestamp
+    //     let date;
+    //     if (msg.created_at && msg.created_at.seconds) {
+    //         date = new Date(msg.created_at.seconds * 1000);
+    //     } else if (msg.created_at) {
+    //         date = new Date(msg.created_at);
+    //     } else {
+    //         date = new Date();
+    //     }
+    //
+    //     const options = {
+    //         day: '2-digit',
+    //         month: 'short',
+    //         year: '2-digit',
+    //         hour: '2-digit',
+    //         minute: '2-digit',
+    //         hour12: false
+    //     };
+    //
+    //     const sender = getUserById(msg.sender_id);
+    //     const initials = sender.name.split(' ').map(w => w.charAt(0).toUpperCase()).join('');
+    //     let profile = initials;
+    //
+    //     if (sender.avatar) {
+    //         profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+    //     }
+    //
+    //     const formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+    //
+    //     let nameHtml = '';
+    //     if (lastSenderId !== msg.sender_id) {
+    //         nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+    //     }
+    //
+    //         const messageArray = msg.message || [];
+    //         let messageData = {};
+    //
+    //         messageArray.forEach(field => {
+    //             if (field.name && field.value !== undefined && field.value !== null && field.value !== '') {
+    //                 messageData[field.name.toLowerCase()] = field.value.toString().trim();
+    //             }
+    //         });
+    //
+    //     //     // Generate tables based on existing data
+    //         let tablesHtml = '';
+    //
+    //         // Group 1: Aircraft Information Table
+    //         const aircraftData = {
+    //             aircraft_type_id: messageData.aircraft_type_id || messageData.aircrafttype || '',
+    //             aircraft_id: messageData.aircraft_id || messageData.aircraftid || messageData.registration || '',
+    //             gate_trc: messageData.gate_trc || messageData.gate || '',
+    //             stand: messageData.stand || messageData.parking || '',
+    //             baggage_belt_trc: messageData.baggage_belt_trc || messageData.baggage || messageData.belt || ''
+    //         };
+    //
+    //         const hasAircraftData = Object.values(aircraftData).some(val => val !== '');
+    //
+    //         if (hasAircraftData) {
+    //             tablesHtml += `
+    //         <div class="table-responsive mb-2">
+    //             <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
+    //                 <thead style="background-color: #f8f9fa;">
+    //                     <tr>
+    //                         <td style="font-weight: bold; padding: 8px;">AIRCRAFT TYPE</td>
+    //                         <td style="font-weight: bold; padding: 8px;">AIRCRAFT REGN</td>
+    //                         <td style="font-weight: bold; padding: 8px;">GATE</td>
+    //                         <td style="font-weight: bold; padding: 8px;">STAND</td>
+    //                         <td style="font-weight: bold; padding: 8px;">BAGGAGE BELT</td>
+    //                     </tr>
+    //                 </thead>
+    //                 <tbody>
+    //                     <tr>
+    //                         <td style="padding: 8px;">${aircraftData.aircraft_type_id}</td>
+    //                         <td style="padding: 8px;">${aircraftData.aircraft_id}</td>
+    //                         <td style="padding: 8px;">${aircraftData.gate_trc}</td>
+    //                         <td style="padding: 8px;">${aircraftData.stand}</td>
+    //                         <td style="padding: 8px;">${aircraftData.baggage_belt_trc}</td>
+    //                     </tr>
+    //                 </tbody>
+    //             </table>
+    //         </div>`;
+    //         }
+    //
+    //         // Group 2: Contact Information Table
+    //         const contactData = {
+    //             name: messageData.name || '',
+    //             mobile: messageData.mobile || messageData.phone || '',
+    //             remarks: messageData.remarks || messageData.comment || messageData.note || ''
+    //         };
+    //
+    //         const hasContactData = Object.values(contactData).some(val => val !== '');
+    //
+    //         if (hasContactData) {
+    //             tablesHtml += `
+    //         <div class="table-responsive mb-2">
+    //             <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
+    //                 <tbody>
+    //                     <tr style="background-color: #f8f9fa;">
+    //                         <td style="font-weight: bold; padding: 8px; width: 15%;">Name</td>
+    //                         <td style="padding: 8px; width: 35%;">${contactData.name}</td>
+    //                         <td style="font-weight: bold; padding: 8px; width: 15%;">Mobile</td>
+    //                         <td style="padding: 8px; width: 35%;">${contactData.mobile}</td>
+    //                     </tr>
+    //                     <tr>
+    //                         <td style="font-weight: bold; padding: 8px; background-color: #f8f9fa;">Remarks</td>
+    //                         <td colspan="3" style="padding: 8px;">${contactData.remarks}</td>
+    //                     </tr>
+    //                 </tbody>
+    //             </table>
+    //         </div>`;
+    //         }
+    //
+    //     // 🧱 Final message HTML
+    //     if (msg.sender_id == userId) {
+    //         html = `<div class="answer right float-end">
+    //         <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437; border: 1px solid #FFD699; font-weight: bold;">${profile}</div>
+    //         <div class="chat-message text text-dark w-100">
+    //             <span class="messageFromRight">TRC</span>
+    //             ${nameHtml}
+    //              ${tablesHtml}
+    //             <div class="text-end chat-datetime">${formattedTime}</div>
+    //         </div>
+    //     </div>`;
+    //     } else {
+    //         html = `<div class="answer left text-start float-start">
+    //         <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437; border: 1px solid #FFD699; font-weight: bold;">${profile}</div>
+    //         <div class="chat-message text text-dark w-100">
+    //             <span class="messageFromRight">TRC</span>
+    //             ${nameHtml}
+    //              ${tablesHtml}
+    //             <div class="text-end chat-datetime">${formattedTime}</div>
+    //         </div>
+    //     </div>`;
+    //     }
+    //
+    //     return html;
+    // }
+
+
+    function trcMessageView(msg, lastSenderId) {
+        let html = '';
+
+        let date = new Date();
+        if (msg.created_at?.seconds) {
+            date = new Date(msg.created_at.seconds * 1000);
+        } else if (msg.created_at) {
+            date = new Date(msg.created_at);
+        }
+
+        const formattedTime = new Intl.DateTimeFormat('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        }).format(date).replace(',', '');
+
+        const sender = getUserById(msg.sender_id);
+        const initials = sender.name.split(' ').map(w => w.charAt(0).toUpperCase()).join('');
+        const profile = sender.avatar
+            ? `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`
+            : initials;
+
+        const nameHtml = lastSenderId !== msg.sender_id
+            ? `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding:3px 0; font-size: 11px;">${sender.name} - ${sender.airport?.iata_code}</div>`
+            : '';
+
+        const messageArray = Array.isArray(msg.message) ? msg.message : [];
+        let messageData = {};
+        messageArray.forEach(field => {
+            if (field?.name && field.value !== undefined && field.value !== null && field.value !== '') {
+                messageData[field.name.toLowerCase()] = String(field.value).trim();
+            }
+        });
+
+        // Group 1: Aircraft Info
+        const group1Data = {
+            aircraft_type_id: messageData.aircraft_type_id || '',
+            aircraft_id: messageData.aircraft_id || '',
+            gate_trc: messageData.gate_trc || '',
+            stand: messageData.stand || '',
+            baggage_belt_trc: messageData.baggage_belt_trc || ''
+        };
+
+        let group_1 = '';
+        if (Object.values(group1Data).some(val => val !== '')) {
+            group_1 += `
+        <table class="table chat-table">
+            <thead>
+                <tr>
+                    <td>AIRCRAFT TYPE</td>
+                    <td>AIRCRAFT REGN</td>
+                    <td>GATE</td>
+                    <td>STAND</td>
+                    <td>BAGGAGE BELT</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>${group1Data.aircraft_type_id}</td>
+                    <td>${group1Data.aircraft_id}</td>
+                    <td>${group1Data.gate_trc}</td>
+                    <td>${group1Data.stand}</td>
+                    <td>${group1Data.baggage_belt_trc}</td>
+                </tr>
+            </tbody>
+        </table>`;
+        }
+
+        // Group 2: Contact Info
+        const group2Data = {
+            name: messageData.name || '',
+            mobile: messageData.mobile || '',
+            remarks: messageData.remarks || ''
+        };
+
+        let group_2 = '';
+        if (Object.values(group2Data).some(val => val !== '')) {
+            group_2 += `
+        <table class="table chat-table">
+            <tbody>
+                <tr>
+                    <td>Name</td>
+                    <td>${group2Data.name}</td>
+                    <td>Mobile</td>
+                    <td>${group2Data.mobile}</td>
+                </tr>
+                <tr>
+                    <td>Remarks</td>
+                    <td colspan="3">${group2Data.remarks}</td>
+                </tr>
+            </tbody>
+        </table>`;
+        }
+
+        // Group 3: A/C Data
+        const group3Data = {
+            crew: messageData.crew || '',
+            pantry: messageData.pantry || '',
+            captain: messageData.captain || '',
+            dow: messageData.dow || '',
+            doi_trc: messageData.doi_trc || '',
+            mtow: messageData.mtow || '',
+            rtow: messageData.rtow || ''
+        };
+
+        let group_3 = '';
+        if (Object.values(group3Data).some(val => val !== '')) {
+            group_3 += `
+        <table class="table chat-table">
+            <thead>
+                <tr>
+                    <th colspan="8">A/C Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>CREW</td>
+                    <td>${group3Data.crew}</td>
+                    <td>PANTRY</td>
+                    <td>${group3Data.pantry}</td>
+                    <td>CAPTAIN</td>
+                    <td colspan="3">${group3Data.captain}</td>
+                </tr>
+                <tr>
+                    <td>DOW</td>
+                    <td>${group3Data.dow}</td>
+                    <td>DOI</td>
+                    <td>${group3Data.doi_trc}</td>
+                    <td>MTOW</td>
+                    <td>${group3Data.mtow}</td>
+                    <td>RTOW</td>
+                    <td>${group3Data.rtow}</td>
+                </tr>
+            </tbody>
+        </table>`;
+        }
+
+        const group4Data = {
+            before_arrival: messageData.before_arrival || '',
+            before_departure: messageData.before_departure || '',
+            after_departure: messageData.after_departure || ''
+        };
+
+        let group_4 = '';
+        if (Object.values(group4Data).some(val => val !== '')) {
+            group_4 += `
+        <table class="table chat-table">
+            <thead>
+                <tr>
+                    <th colspan="8">F.O.D.</th>
+                </tr>
+            </thead>
+            <tbody>`;
+
+            if (group4Data.before_arrival) {
+                group_4 += `
+            <tr>
+                <td>Before Arrival</td>
+                <th>${group4Data.before_arrival}</th>
+            </tr>`;
+            }
+
+            if (group4Data.before_departure) {
+                group_4 += `
+            <tr>
+                <td>Before Departure</td>
+                <th>${group4Data.before_departure}</th>
+            </tr>`;
+            }
+
+            if (group4Data.after_departure) {
+                group_4 += `
+            <tr>
+                <td>After Departure</td>
+                <th>${group4Data.after_departure}</th>
+            </tr>`;
+            }
+
+            group_4 += `</tbody></table>`;
+        }
+
+        // Group 5: Fuel Data
+        const fuelData = {
+            taxi: messageData.taxi || '',
+            block: messageData.block || '',
+            trip: messageData.trip || '',
+            eet: messageData.eet || '',
+            tof_fuel: messageData.tof_fuel || '',
+            uplifted: messageData.uplifted || '',
+            altn: messageData.altn || ''
+        };
+
+        let group_5 = '';
+        const hasFuelData = Object.values(fuelData).some(val => val !== '');
+
+        if (hasFuelData) {
+            group_5 += `
+    <table class="table chat-table">
+        <thead>
+            <tr>
+                <th colspan="8">Fuel Data</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>TAXI</td>
+                <td>${fuelData.taxi}</td>
+                <td>BLOCK FUEL</td>
+                <td>${fuelData.block}</td>
+                <td>TRIP</td>
+                <td>${fuelData.trip}</td>
+                <td>E.E.T.</td>
+                <td>${fuelData.eet}</td>
+            </tr>
+            <tr>
+                <td>TOF</td>
+                <td>${fuelData.tof_fuel}</td>
+                <td>UPLIFTED</td>
+                <td>${fuelData.uplifted}</td>
+                <td>ALTN</td>
+                <td>${fuelData.altn}</td>
+            </tr>
+        </tbody>
+    </table>`;
+        }
+
+
+
+        const tablesHtml = group_1 + group_2 + group_3 + group_4 + group_5;
+
+        html = `
+        <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+                ${profile}
+            </div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">TRC</span>
+                ${nameHtml}
+                ${tablesHtml}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+
+        return html;
+    }
+
+
+
+
+
+    // function trcMessageView(msg, lastSenderId) {
+    //     var html = "";
+    //
+    //     // Handle created_at format
+    //     let date;
+    //     if (msg.created_at && msg.created_at.seconds) {
+    //         date = new Date(msg.created_at.seconds * 1000);
+    //     } else if (msg.created_at) {
+    //         date = new Date(msg.created_at);
+    //     } else {
+    //         date = new Date();
+    //     }
+    //
+    //     const options = {
+    //         day: '2-digit',
+    //         month: 'short',
+    //         year: '2-digit',
+    //         hour: '2-digit',
+    //         minute: '2-digit',
+    //         hour12: false
+    //     };
+    //
+    //     const sender = getUserById(msg.sender_id);
+    //     const initials = sender.name.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
+    //     var profile = initials;
+    //
+    //     if (sender.avatar) {
+    //         profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+    //     }
+    //
+    //     const formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+    //
+    //     let nameHtml = '';
+    //     if (lastSenderId !== msg.sender_id) {
+    //         nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+    //     }
+    //
+    //     // Extract message data from Firebase format
+    //     const messageArray = msg.message || [];
+    //     let messageData = {};
+    //
+    //     messageArray.forEach(field => {
+    //         if (field.name && field.value !== undefined && field.value !== null && field.value !== '') {
+    //             messageData[field.name.toLowerCase()] = field.value.toString().trim();
+    //         }
+    //     });
+    //
+    //     // Generate tables based on existing data
+    //     let tablesHtml = '';
+    //
+    //     // Group 1: Aircraft Information Table
+    //     const aircraftData = {
+    //         aircraft_type_id: messageData.aircraft_type_id || messageData.aircrafttype || '',
+    //         aircraft_id: messageData.aircraft_id || messageData.aircraftid || messageData.registration || '',
+    //         gate_trc: messageData.gate_trc || messageData.gate || '',
+    //         stand: messageData.stand || messageData.parking || '',
+    //         baggage_belt_trc: messageData.baggage_belt_trc || messageData.baggage || messageData.belt || ''
+    //     };
+    //
+    //     const hasAircraftData = Object.values(aircraftData).some(val => val !== '');
+    //
+    //     if (hasAircraftData) {
+    //         tablesHtml += `
+    //     <div class="table-responsive mb-2">
+    //         <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
+    //             <thead style="background-color: #f8f9fa;">
+    //                 <tr>
+    //                     <td style="font-weight: bold; padding: 8px;">AIRCRAFT TYPE</td>
+    //                     <td style="font-weight: bold; padding: 8px;">AIRCRAFT REGN</td>
+    //                     <td style="font-weight: bold; padding: 8px;">GATE</td>
+    //                     <td style="font-weight: bold; padding: 8px;">STAND</td>
+    //                     <td style="font-weight: bold; padding: 8px;">BAGGAGE BELT</td>
+    //                 </tr>
+    //             </thead>
+    //             <tbody>
+    //                 <tr>
+    //                     <td style="padding: 8px;">${aircraftData.aircraft_type_id}</td>
+    //                     <td style="padding: 8px;">${aircraftData.aircraft_id}</td>
+    //                     <td style="padding: 8px;">${aircraftData.gate_trc}</td>
+    //                     <td style="padding: 8px;">${aircraftData.stand}</td>
+    //                     <td style="padding: 8px;">${aircraftData.baggage_belt_trc}</td>
+    //                 </tr>
+    //             </tbody>
+    //         </table>
+    //     </div>`;
+    //     }
+    //
+    //     // Group 2: Contact Information Table
+    //     const contactData = {
+    //         name: messageData.name || '',
+    //         mobile: messageData.mobile || messageData.phone || '',
+    //         remarks: messageData.remarks || messageData.comment || messageData.note || ''
+    //     };
+    //
+    //     const hasContactData = Object.values(contactData).some(val => val !== '');
+    //
+    //     if (hasContactData) {
+    //         tablesHtml += `
+    //     <div class="table-responsive mb-2">
+    //         <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
+    //             <tbody>
+    //                 <tr style="background-color: #f8f9fa;">
+    //                     <td style="font-weight: bold; padding: 8px; width: 15%;">Name</td>
+    //                     <td style="padding: 8px; width: 35%;">${contactData.name}</td>
+    //                     <td style="font-weight: bold; padding: 8px; width: 15%;">Mobile</td>
+    //                     <td style="padding: 8px; width: 35%;">${contactData.mobile}</td>
+    //                 </tr>
+    //                 <tr>
+    //                     <td style="font-weight: bold; padding: 8px; background-color: #f8f9fa;">Remarks</td>
+    //                     <td colspan="3" style="padding: 8px;">${contactData.remarks}</td>
+    //                 </tr>
+    //             </tbody>
+    //         </table>
+    //     </div>`;
+    //     }
+    //
+    //     // Group 3: A/C Data Table
+    //     const acData = {
+    //         crew: messageData.crew || messageData.crewcount || '',
+    //         pantry: messageData.pantry || '',
+    //         captain: messageData.captain || messageData.pic || '',
+    //         dow: messageData.dow || '',
+    //         doi_trc: messageData.doi_trc || messageData.doi || '',
+    //         mtow: messageData.mtow || '',
+    //         rtow: messageData.rtow || ''
+    //     };
+    //
+    //     const hasAcData = Object.values(acData).some(val => val !== '');
+    //
+    //     if (hasAcData) {
+    //         tablesHtml += `
+    //     <div class="table-responsive mb-2">
+    //         <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
+    //             <thead style="background-color: #e3f2fd;">
+    //                 <tr>
+    //                     <th colspan="8" style="text-align: center; padding: 10px; font-weight: bold;">A/C Data</th>
+    //                 </tr>
+    //             </thead>
+    //             <tbody>
+    //                 <tr>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">CREW</td>
+    //                     <td style="padding: 6px;">${acData.crew}</td>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">PANTRY</td>
+    //                     <td style="padding: 6px;">${acData.pantry}</td>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">CAPTAIN</td>
+    //                     <td colspan="3" style="padding: 6px;">${acData.captain}</td>
+    //                 </tr>
+    //                 <tr>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">DOW</td>
+    //                     <td style="padding: 6px;">${acData.dow}</td>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">DOI</td>
+    //                     <td style="padding: 6px;">${acData.doi_trc}</td>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">MTOW</td>
+    //                     <td style="padding: 6px;">${acData.mtow}</td>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">RTOW</td>
+    //                     <td style="padding: 6px;">${acData.rtow}</td>
+    //                 </tr>
+    //             </tbody>
+    //         </table>
+    //     </div>`;
+    //     }
+    //
+    //     // Group 4: Fuel Data Table
+    //     const fuelData = {
+    //         eet: messageData.eet || '',
+    //         altn: messageData.altn || messageData.alternate || '',
+    //         block: messageData.block || messageData.blockfuel || '',
+    //         taxi: messageData.taxi || messageData.taxifuel || '',
+    //         tof_fuel: messageData.tof_fuel || messageData.takeoff || messageData.tof || '',
+    //         trip: messageData.trip || messageData.tripfuel || '',
+    //         uplifted: messageData.uplifted || messageData.uplift || ''
+    //     };
+    //
+    //     const hasFuelData = Object.values(fuelData).some(val => val !== '');
+    //
+    //     if (hasFuelData) {
+    //         tablesHtml += `
+    //     <div class="table-responsive mb-2">
+    //         <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
+    //             <thead style="background-color: #fff3e0;">
+    //                 <tr>
+    //                     <th colspan="8" style="text-align: center; padding: 10px; font-weight: bold;">Fuel Data</th>
+    //                 </tr>
+    //             </thead>
+    //             <tbody>
+    //                 <tr>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">TAXI</td>
+    //                     <td style="padding: 6px;">${fuelData.taxi}</td>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">BLOCK FUEL</td>
+    //                     <td style="padding: 6px;">${fuelData.block}</td>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">TRIP</td>
+    //                     <td style="padding: 6px;">${fuelData.trip}</td>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">E.E.T.</td>
+    //                     <td style="padding: 6px;">${fuelData.eet}</td>
+    //                 </tr>
+    //                 <tr>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">TOF</td>
+    //                     <td style="padding: 6px;">${fuelData.tof_fuel}</td>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">UPLIFTED</td>
+    //                     <td style="padding: 6px;">${fuelData.uplifted}</td>
+    //                     <td style="font-weight: bold; padding: 6px; background-color: #f8f9fa;">ALTN</td>
+    //                     <td style="padding: 6px;">${fuelData.altn}</td>
+    //                     <td></td>
+    //                     <td></td>
+    //                 </tr>
+    //             </tbody>
+    //         </table>
+    //     </div>`;
+    //     }
+    //
+    //     // Group 5: F.O.D. Table
+    //     const fodData = {
+    //         before_arrival: messageData.before_arrival || messageData.beforearrival || '',
+    //         before_departure: messageData.before_departure || messageData.beforedeparture || '',
+    //         after_departure: messageData.after_departure || messageData.afterdeparture || ''
+    //     };
+    //
+    //     const hasFodData = Object.values(fodData).some(val => val !== '');
+    //
+    //     if (hasFodData) {
+    //         tablesHtml += `
+    //     <div class="table-responsive mb-2">
+    //         <table class="table chat-table m-0" style="font-size: 13px; border: 1px solid #ddd;">
+    //             <thead style="background-color: #f3e5f5;">
+    //                 <tr>
+    //                     <th colspan="2" style="text-align: center; padding: 10px; font-weight: bold;">F.O.D.</th>
+    //                 </tr>
+    //             </thead>
+    //             <tbody>`;
+    //
+    //         if (fodData.before_arrival) {
+    //             tablesHtml += `
+    //                 <tr>
+    //                     <td style="font-weight: bold; padding: 8px; background-color: #f8f9fa; width: 30%;">Before Arrival</td>
+    //                     <td style="padding: 8px;">${fodData.before_arrival}</td>
+    //                 </tr>`;
+    //         }
+    //
+    //         if (fodData.before_departure) {
+    //             tablesHtml += `
+    //                 <tr>
+    //                     <td style="font-weight: bold; padding: 8px; background-color: #f8f9fa; width: 30%;">Before Departure</td>
+    //                     <td style="padding: 8px;">${fodData.before_departure}</td>
+    //                 </tr>`;
+    //         }
+    //
+    //         if (fodData.after_departure) {
+    //             tablesHtml += `
+    //                 <tr>
+    //                     <td style="font-weight: bold; padding: 8px; background-color: #f8f9fa; width: 30%;">After Departure</td>
+    //                     <td style="padding: 8px;">${fodData.after_departure}</td>
+    //                 </tr>`;
+    //         }
+    //
+    //         tablesHtml += `
+    //             </tbody>
+    //         </table>
+    //     </div>`;
+    //     }
+    //
+    //     // If no tables generated, show basic message
+    //     if (!tablesHtml) {
+    //         tablesHtml = `
+    //     <div class="alert alert-info m-0" style="font-size: 12px; padding: 8px;">
+    //         <strong>TRC Message:</strong> No data fields found
+    //     </div>`;
+    //     }
+    //
+    //     // Build final HTML
+    //     if (msg.sender_id == userId) {
+    //         html = `
+    //     <div class="answer right float-end" style="margin-bottom: 15px;">
+    //         <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+    //             ${profile}
+    //         </div>
+    //         <div class="chat-message text text-dark w-100" style="max-width: 70%;">
+    //             <span class="messageFromRight" style="background-color: #007bff; color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px;">TRC</span>
+    //             ${nameHtml}
+    //             <div style="margin-top: 8px;">
+    //                 ${tablesHtml}
+    //             </div>
+    //             <div class="text-end chat-datetime" style="font-size: 10px; color: #666; margin-top: 5px;">${formattedTime}</div>
+    //         </div>
+    //     </div>`;
+    //     } else {
+    //         html = `
+    //     <div class="answer left text-start float-start" style="margin-bottom: 15px;">
+    //         <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+    //             ${profile}
+    //         </div>
+    //         <div class="chat-message text text-dark w-100" style="max-width: 70%;">
+    //             <span class="messageFromRight" style="background-color: #28a745; color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px;">TRC</span>
+    //             ${nameHtml}
+    //             <div style="margin-top: 8px;">
+    //                 ${tablesHtml}
+    //             </div>
+    //             <div class="text-end chat-datetime" style="font-size: 10px; color: #666; margin-top: 5px;">${formattedTime}</div>
+    //         </div>
+    //     </div>`;
+    //     }
+    //
+    //     return html;
+    // }
+
+
 
     // SSR Message View load From Firebase
     function ssrMessageView(msg, lastSenderId) {
@@ -3560,66 +4362,7 @@
     /*
     FOR TRC
     */
-    var trcFieldsArray = [];
-    $(document).ready(function() {
 
-        $(document).on("change",
-            "#aircraft_type_id_trc,#uplifted,#altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
-            function() {
-                const fieldName = $(this).attr('name');
-                const fieldValue = $(this).val();
-
-                const existingFieldIndex = trcFieldsArray.findIndex(field => field.name === fieldName);
-
-                if (existingFieldIndex > -1) {
-                    trcFieldsArray[existingFieldIndex].value = fieldValue;
-                } else {
-                    trcFieldsArray.push({
-                        name: fieldName,
-                        value: fieldValue
-                    });
-                }
-            });
-    });
-
-    function trc_save() {
-        trcFieldsArray.push({
-            name: 'flight_id',
-            value: flight_id
-        });
-        $.ajax({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            type: 'POST',
-            url: 'flight-comm/trc_save',
-            data: trcFieldsArray,
-            beforeSend: function() {
-                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
-            },
-            success: function(response) {
-                trcFieldsArray = [];
-                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                if (response.status == 'success') {
-                    if (loadChatsInterval) {
-                        clearInterval(loadChatsInterval);
-                    }
-                    firstLoad = 0;
-                    get_chat(flight_id);
-                    playSendMessageBeep();
-                    toggleTabButton();
-                    seenMessage(flight_id);
-                    // get_attach(flight_id);
-                    loadChatsInterval = setInterval(function() {
-                        get_chat(flight_id);
-                    }, 5000);
-                }
-            },
-            error: function() {
-                alert('Error occurred.');
-            },
-        });
-    }
     /*
     FOR TRC
     */
