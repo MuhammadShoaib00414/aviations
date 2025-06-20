@@ -103,8 +103,9 @@
                         Add Airport Number
                     </h5>
                 </div>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -423,9 +424,19 @@
                             },
                             success: function(data) {
                                 if (data.status == false) {
-                                    toastr.error(data.message);
+                                    renderFlasher(
+                                        'error', // Type (success/error/warning/info)
+                                        'Error', // Title
+                                        data.message // Message
+                                    );
+                                    // toastr.error(data.message);
                                 } else {
-                                    toastr.success(data.message);
+                                    // toastr.success(data.message);
+                                    renderFlasher(
+                                        'success', // Type (success/error/warning/info)
+                                        'Success', // Title
+                                        data.message // Message
+                                    );
                                     $(".aaSelectAllCheckbox").prop('checked', false);
                                     allAirportTable.ajax.reload();
                                 }
@@ -434,12 +445,22 @@
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON
                                     .message ? xhr
                                     .responseJSON.message : "Failed to remove flight";
-                                toastr.error("Error", errorMessage, '');
+                                // toastr.error("Error", errorMessage, '');
+                                renderFlasher(
+                                    'error', // Type (success/error/warning/info)
+                                    'Error', // Title
+                                    errorMessage // Message
+                                );
                             }
                         });
                     }
                 } else {
-                    toastr.error("Please checked the checkbox first");
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'Please checked the checkbox first' // Message
+                    );
+                    // toastr.error("Please checked the checkbox first");
                 }
             });
         })

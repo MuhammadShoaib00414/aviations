@@ -19,17 +19,20 @@ class RolesPermissionsController extends Controller
     public function index()
     {
 
-        
+
         // ::with('role', 'permission')->
-        $roles_all = Role::all();
+        $roles = Role::whereNotNull('role_level')->get();
         // $roles = ModelsRole::all();
         $employees = Employee::with('staffcompany')
             ->with(['branch', 'department', 'designation', 'user'])
             ->get();
 
-            $roles = $roles_all->filter(function ($role) {
-            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name);
-        });
+        // $roles = $roles_all->filter(function ($role) {
+        //     return preg_match('/^[^\s]+\s[^\s]+\s[^\s]+$/u', $role->name) || preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) ||
+        //         preg_match('/^.*\s([A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+\s[A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+)$/u', $role->name) ||
+        //         $role->name === 'Super Admin';
+        // });
+        
 
         return view('pages.apps.roles.index', compact('roles'));
     }
@@ -38,7 +41,7 @@ class RolesPermissionsController extends Controller
     public function create()
     {
 
-               
+
         // $role = Role::findByName('admin');
         // $permissions = $role->permissions;
 
@@ -261,7 +264,7 @@ class RolesPermissionsController extends Controller
             $moduleRow['children'] = $childrenLinks;
             $permissionsByModule[] = $moduleRow;
         }
-        
+
         // dd($permissionsByModule);
         return view('pages.apps.roles.add-role', compact('permissionsByModule'));
     }
@@ -280,7 +283,7 @@ class RolesPermissionsController extends Controller
             'name' => $request->input('name'),
             'role_level' => $request->input('role_level')
         ]);
-        
+
         $role->syncPermissions($request->input('permissions'));
         if ($role) {
             return redirect()->back()->with('success', 'Role permission assigned');
@@ -297,7 +300,7 @@ class RolesPermissionsController extends Controller
     public function edit($id)
     {
         $role = Role::find($id);
-        
+
         $role_has_permissions = DB::table('role_has_permissions')->where('role_id', $role->id)->pluck('permission_id')->toArray();
 
         $modules = Module::with('childModules')->where('parent_id', 0)->get();
@@ -408,8 +411,8 @@ class RolesPermissionsController extends Controller
             $moduleRow['children'] = $childrenLinks;
             $permissionsByModule[] = $moduleRow;
         }
-       
-        return view('pages.apps.roles.edit', compact('role', 'permissionsByModule','role_has_permissions'));
+
+        return view('pages.apps.roles.edit', compact('role', 'permissionsByModule', 'role_has_permissions'));
     }
 
     // Update a role-permission assignment
@@ -429,7 +432,7 @@ class RolesPermissionsController extends Controller
         ]);
 
         $role = Role::findOrFail($id);
-        $role->update(['name' => $request->input('name') , 'role_level' => $request->input('role_level')]);
+        $role->update(['name' => $request->input('name'), 'role_level' => $request->input('role_level')]);
 
         $syncStatus = $role->syncPermissions($request->input('permissions', [])); // Sync permissions
 
@@ -509,7 +512,6 @@ class RolesPermissionsController extends Controller
         }
 
         return $permissionsByModule;
-
     }
 
 
@@ -518,7 +520,7 @@ class RolesPermissionsController extends Controller
         $modules = Module::with('childModules')->where('parent_id', 0)->get();
         // dd($modules);
         $permissionsByModule = [];
-    
+
         foreach ($modules as $module) {
             $moduleRow = [
                 "name"          => $module->name,
@@ -527,17 +529,17 @@ class RolesPermissionsController extends Controller
                 "module_id" => $module->id,  // Add this
                 "row_span"      => 0,
             ];
-    
+
             $childrenLinks = [];
             foreach ($module->childModules as $child) {
                 $subLinks = [];
                 $childRowSpan = 0;
-    
+
                 if ($child->childModules->isNotEmpty()) {
                     foreach ($child->childModules as $child1) {
                         $subLinks1 = [];
                         $child1RowSpan = 0;
-    
+
                         if ($child1->childModules->isNotEmpty()) {
                             foreach ($child1->childModules as $child2) {
                                 $permissions = [];
@@ -549,7 +551,7 @@ class RolesPermissionsController extends Controller
                                         ];
                                     }
                                 }
-    
+
                                 $subLinks1[] = [
                                     "name"          => $child2->name,
                                     "subname"       => $child2->subname, // Add subname for child2
@@ -570,7 +572,7 @@ class RolesPermissionsController extends Controller
                                     ];
                                 }
                             }
-    
+
                             $subLinks1[] = [
                                 "name"          => "",
                                 "subname"       => "", // Add subname for empty children
@@ -581,7 +583,7 @@ class RolesPermissionsController extends Controller
                             ];
                             $child1RowSpan += 1;
                         }
-    
+
                         $subLinks[] = [
                             "name"          => $child1->name,
                             "subname"       => $child1->subname, // Add subname for child1
@@ -602,7 +604,7 @@ class RolesPermissionsController extends Controller
                             ];
                         }
                     }
-    
+
                     $subLinks[] = [
                         "name"          => "",
                         "subname"       => "", // Add subname for empty children
@@ -612,7 +614,7 @@ class RolesPermissionsController extends Controller
                     ];
                     $childRowSpan = 1;
                 }
-    
+
                 $childrenLinks[] = [
                     "name"          => $child->name,
                     "subname"       => $child->subname, // Add subname for child
@@ -623,29 +625,30 @@ class RolesPermissionsController extends Controller
                 ];
                 $moduleRow['row_span'] += $childRowSpan;
             }
-    
+
             $moduleRow['children'] = $childrenLinks;
             $permissionsByModule[] = $moduleRow;
-        } 
-    
+        }
+
         // dd($permissionsByModule);
         return view('role_name_change', compact('permissionsByModule'));
     }
-    
 
-    public function permmison_name_change_store(Request $request){
-                // dd($request->all());
-                $request->validate([
-                    'name' => 'required|unique:roles,name',
-                ]);
-        
-                $role = Role::create(['name' => $request->input('name')]);
-                $role->syncPermissions($request->input('permissions'));
-                if ($role) {
-                    return redirect()->back()->with('success', 'Role permission assigned');
-                } else {
-                    return redirect()->back()->with('success', 'Role not assigned something went wrong');
-                }
+
+    public function permmison_name_change_store(Request $request)
+    {
+        // dd($request->all());
+        $request->validate([
+            'name' => 'required|unique:roles,name',
+        ]);
+
+        $role = Role::create(['name' => $request->input('name')]);
+        $role->syncPermissions($request->input('permissions'));
+        if ($role) {
+            return redirect()->back()->with('success', 'Role permission assigned');
+        } else {
+            return redirect()->back()->with('success', 'Role not assigned something went wrong');
+        }
     }
 
     public function updateModuleName(Request $request)
@@ -655,12 +658,12 @@ class RolesPermissionsController extends Controller
             'new_name' => 'required|string|max:255',
             'type' => 'required|in:module,submodule,link,sublink'
         ]);
-    
+
         try {
             $module = Module::findOrFail($request->module_id);
             $module->subname = $request->new_name;
             $module->save();
-    
+
             return response()->json([
                 'success' => true,
                 'message' => 'Name updated'
