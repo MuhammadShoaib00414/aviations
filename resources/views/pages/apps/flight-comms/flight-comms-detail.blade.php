@@ -2230,98 +2230,94 @@
     }
 
     // Staff Save Button
-    function staff_save() {
-        // var employeeSelect = document.getElementById('staff_employees');
-        // var selectedEmployees = Array.from(employeeSelect.selectedOptions).map(option => option.value);
 
-        var services = $('input[name="service_id[]"]').map(function() {
-            if ($(this).is(':checked')) {
-                var ischecked = 1;
-            } else {
-                var ischecked = 0;
-            }
+    $(document).on('click', '#saveReportButton', function() {
+        event.preventDefault();
+        var services = $('input[name="employee_id[]"]').map(function() {
             return {
-                roster_id: $(this).data('roster_id'),
                 service_id: $(this).data('service_id'),
-                airline_id: $(this).data('airline_id'),
-                flight_id: $(this).data('flight_id'),
-                ischecked: ischecked,
+                departure_service: $(this).data('departure_service'),
+                arrival_service: $(this).data('arrival_service'),
+                turnaround_service: $(this).data('turnaround_service'),
+                employee_id: $(this).val(),
+                department_id: $(this).data('department_id')
             };
         }).get();
 
-        var serviceEmployees = {};
-        $('input[name="service_id[]"]:checked').each(function() {
-            var serviceId = $(this).data('service_id');
-            var selectedEmployees = $(`.staff_${serviceId}`).val();
-            serviceEmployees[serviceId] = selectedEmployees || [];
-        });
-
-
-
-
-
         var serviceTimes = [];
-        $('input[name="start_time_sla[]"]').each(function(index) {
-            var employeeId = $(this).data('emp-id');
+        var totalElements = $('input[name="start_time_sla[]"]').length;
+        for (var i = 0; i < totalElements; i++) {
+            var startTimeSla = $('input[name="start_time_sla[]"]').eq(i).val();
+            var startTimeAct = $('input[name="start_time_act[]"]').eq(i).val();
+            var startTimePln = $('input[name="start_time_pln[]"]').eq(i).val();
+            var releaseTimeSla = $('input[name="release_time_sla[]"]').eq(i).val();
+            var releaseTimePln = $('input[name="release_time_pln[]"]').eq(i).val();
+            var releaseTimeAct = $('input[name="release_time_act[]"]').eq(i).val();
 
-            // Push the data for this specific employee and their times
             serviceTimes.push({
-                employee_id: employeeId,
-                startTimeSla: $(this).val(),
-                startTimePln: $('input[name="start_time_pln[]"]').eq(index).val(),
-                startTimeAct: $('input[name="start_time_act[]"]').eq(index).val(),
-                releaseTimeSla: $('input[name="release_time_sla[]"]').eq(index).val(),
-                releaseTimePln: $('input[name="release_time_pln[]"]').eq(index).val(),
-                releaseTimeAct: $('input[name="release_time_act[]"]').eq(index).val(),
+                startTimeSla: startTimeSla,
+                startTimeAct: startTimeAct,
+                startTimePln: startTimePln,
+                releaseTimeSla: releaseTimeSla,
+                releaseTimePln: releaseTimePln,
+                releaseTimeAct: releaseTimeAct,
             });
-        });
-
-        if (services != '') {
-            $.ajax({
-                type: 'POST',
-                url: 'flight-comm/staff_save',
-                data: {
-                    flight_id: flight_id,
-                    serviceEmployees: serviceEmployees,
-                    services: services,
-                    serviceTimes: serviceTimes,
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                beforeSend: function() {
-                    $('.saveChangesBtn').prop('disabled', true).text('Wait...');
-                },
-                success: function(response) {
-
-                    $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                    $("#addNewStaffModalMain").modal('hide');
-                    toggleTabButton();
-                    saveStaffDataToFirebase(response, flight_id);
-
-
-
-                    // if (loadChatsInterval) {
-                    //     clearInterval(loadChatsInterval);
-                    // }
-                    // firstLoad = 0;
-                    // get_chat(flight_id);
-                    // playSendMessageBeep();
-
-                    // seenMessage(flight_id);
-                    // loadChatsInterval = setInterval(function() {
-                    //     get_chat(flight_id);
-                    // }, 5000);
-
-
-                },
-                error: function() {
-                    alert('Error occurred.');
-                },
-            });
-
         }
-    }
+        $('#loader').show()
+        $.ajax({
+            url: '{{ route('flight_comm_staff_save') }}',
+            type: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            data: {
+                _token: '{{ csrf_token() }}',
+                airport_id: $('#airport').find(":selected").val(),
+                date: $('.dateFilter').val(),
+                airline_id: $('.airline_id').val(),
+                flight_id: $('.flight_id').val(),
+                flight_scheduled_arrival_time: $('.flight_scheduled_arrival_time').val(),
+                flight_scheduled_departure_time: $('.flight_scheduled_departure_time')
+                    .val(),
+                services: services,
+                serviceTimes: serviceTimes,
+                sendChat: $('#sendChat').val(),
+
+            },
+            success: function(response) {
+
+                // Handle success
+                // $('#loader').hide();
+
+
+                toggleTabButton();
+                saveStaffDataToFirebase(response, flight_id);
+
+                $("#addNewStaffModalMain").modal('hide');
+                var inputDate = $(".dateFilter").val();
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
+                customMethod(inputDate, airlines, airport);
+
+            },
+            error: function(xhr) {
+                $('#loader').hide();
+                // Handle error
+                if (xhr.status === 422) {
+                    let errors = JSON.parse(xhr.responseText).errors;
+                    let errorMessage = '';
+                    for (let key in errors) {
+                        errorMessage += errors[key].join('<br>');
+                    }
+                    $('#reportResult').html('<div class="alert alert-danger">' +
+                        errorMessage + '</div>');
+                } else {
+                    console.log(xhr.responseText);
+                    alert('An error occurred. Please try again.');
+                }
+            }
+        });
+    });
 
     function saveStaffDataToFirebase(servicesData , flight_id) {
         const db = window.db;
@@ -2333,7 +2329,7 @@
             try {
                 await addDoc(chatRef, {
                     message: {
-                        staff: servicesData
+                        servicesData
                     },
                     message_type: 'staff',
                     sender_id: userId,
@@ -2594,6 +2590,10 @@
                     lastSenderId = msg.sender_id;
                 } else if (msg.message_type == "fhr") {
                     const html = fhrMessageView(msg, lastSenderId);
+                    chatBox.innerHTML += html;
+                    lastSenderId = msg.sender_id;
+                }  else if (msg.message_type == "staff") {
+                    const html = staffMessageView(msg, lastSenderId);
                     chatBox.innerHTML += html;
                     lastSenderId = msg.sender_id;
                 } else if (msg.message_type == "occ") {
@@ -3105,6 +3105,87 @@
 
         return html;
     }
+
+    // Staff Message View load From Firebase
+    function staffMessageView(msg, lastSenderId) {
+        let html = '';
+
+        // Format created_at timestamp
+        let date;
+        if (msg.created_at && msg.created_at.seconds) {
+            date = new Date(msg.created_at.seconds * 1000);
+        } else if (msg.created_at) {
+            date = new Date(msg.created_at);
+        } else {
+            date = new Date();
+        }
+
+        const options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+        const formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        // Get sender info
+        const sender = getUserById(msg.sender_id);
+        const initials = sender.name.split(' ').map(w => w.charAt(0).toUpperCase()).join('');
+        const profile = sender.avatar
+            ? `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`
+            : initials;
+
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        // Extract the services array safely
+        const services = msg.message?.servicesData?.services ?? [];
+
+        // Build rows
+        let rows = '';
+        services.forEach(service => {
+            const serviceName = service.service || '';
+            const employees = service.employeeNames || '';
+            rows += `<tr><td>${serviceName}</td><td>${employees}</td></tr>`;
+        });
+
+        const staffTable = `
+        <div class="table-responsive">
+            <table class="table chat-table m-0" style="font-size: 13px;">
+                <thead>
+                    <tr>
+                        <th>Service Name</th>
+                        <th>Employee Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows}
+                </tbody>
+            </table>
+        </div>`;
+
+        // Final chat HTML
+        html = `
+        <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+                ${profile}
+            </div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">STAFF</span>
+                ${nameHtml}
+                ${staffTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+
+        return html;
+    }
+
 
 
     // OCC Message View load From Firebase
@@ -3794,6 +3875,8 @@
 
         });
 
+
+
         function initDateTimePicker() {
             $(".datetimepicker-input").datetimepicker({
                 format: 'Y-m-d H:i',
@@ -3837,6 +3920,8 @@
 
         });
     });
+
+
 
     // Display number Format
     function formatNumber(input) {

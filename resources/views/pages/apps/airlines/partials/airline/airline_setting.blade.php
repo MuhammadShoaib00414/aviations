@@ -673,7 +673,7 @@
                                 </label>
                             </h4>
                         </div>
-                        <div class="col-lg-4 col-sm-6">
+                        <div class="col-lg-4 col-sm-6 mt-4">
                             <h4 class="mb-0">
                                 <label>
                                     <input type="hidden" name="other_Operators" value="0">
@@ -683,7 +683,7 @@
                                 </label>
                             </h4>
                         </div>
-                        <div class="col-lg-4 col-sm-6">
+                        <div class="col-lg-4 col-sm-6 mt-4">
                             <h4 class="mb-0">
                                 <label>
                                     <input type="hidden" name="" value="">

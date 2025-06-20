@@ -1772,7 +1772,7 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::get('/flight-comms/all', [FlightCommController::class, 'all'])->name('flight.all');
     Route::get('/get-flight-number-by-airline', [FlightCommController::class, 'getFlightNumbers']);
     Route::any('/flight-comm/addStaffData', [FlightCommController::class, 'addNewStaffData']);
-    Route::any('/flight-comm/staff_save', [FlightCommController::class, 'staff_save'])->name('staff_save');
+
     Route::any('/flight-comm/staff_remove', [FlightCommController::class, 'staff_remove']);
     Route::any('/flight-comm/get_trc_form', [FlightCommController::class, 'get_upperTrc_form']);
     Route::any('/flight-comm/get_ckin_form', [FlightCommController::class, 'get_upperCKIN_form']);
@@ -1783,6 +1783,7 @@ Route::middleware(['authenticate.both'])->group(function () {
     Route::get('/delete-message/{id}', [FlightCommController::class, 'deleteChatMessage']);
 
     Route::get('/fligh-comm/add-staff_model', [FlightCommController::class, 'addStaffModel']);
+    Route::post('/flight-comm/save-staff', [FlightCommController::class, 'flightCommStaffSave'])->name('flight_comm_staff_save');
 
     Route::get('/update-sequence/{date}', function ($date) {
         // FlightSequence::truncate();
