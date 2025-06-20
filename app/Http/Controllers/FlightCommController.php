@@ -1091,6 +1091,7 @@ class FlightCommController extends Controller
 
     public function trc_save(Request $request, FlightChatNotifier $notifier)
     {
+
         trc_save($request ,$notifier);
 
         return response()->json(['status' => 'success']);
