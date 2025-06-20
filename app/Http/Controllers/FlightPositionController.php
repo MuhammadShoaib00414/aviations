@@ -486,16 +486,16 @@ class FlightPositionController extends Controller
             preg_match('/ETA\s*<span[^>]*>([^<]+)<\/span>/', $data['tooltip_timings'], $matches);
             if (!empty($matches[1])) {
                 $eta_time = trim($matches[1]);
-                $eta_display = '<div class="eta-badge" style="background: rgba(255, 193, 7, 0.9); color: #000; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; margin: 2px 0; text-align: center;">ETA ' . $eta_time . '</div>';
+                $eta_display = '<div class="eta-badge text-danger" style="font-size: 8px; font-weight: bold; margin: 1px 0; text-align: center;">ETA ' . $eta_time . '</div>';
             }
         }
         
         return '<div class="fs-8 pt-1 px-1 last_updated_date_class' . $data['tooltip_cross_class'] . '" style="min-width: 120px;">
-                    <div class="flight-info-section" style="display: flex; align-items: center; margin-bottom: 3px;">
-                        <img src="' . ('/storage/airline_img/airline_tumb.png') . '" class="w-15px me-1" alt="" style="flex-shrink: 0;" />
+                    <div class="flight-info-section">
+                        <img src="' . ('/storage/airline_img/airline_tumb.png') . '" class="w-15px mt-n1" alt="" style="flex-shrink: 0;" />
                         <div style="font-size: 8px; font-weight: 300; line-height: 1.1;">
                             <div class="mb-0">' . $data['flight_info'] . ' | ' . $data['departureAirport'] . '-' . $data['arrivalAirport'] . '</div>
-                            <div class="mb-0" style="font-size: 7px; color: #666;">'. $data['aircraft_regisration'] . '  ' . $data['aircraft_type_icao'] .'</div>
+                            <div class="mb-0">'. $data['aircraft_regisration'] . '  ' . $data['aircraft_type_icao'] .'</div>
                         </div>
                     </div>
                     ' . $eta_display . '
