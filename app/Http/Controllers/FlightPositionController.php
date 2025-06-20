@@ -486,11 +486,11 @@ class FlightPositionController extends Controller
             preg_match('/ETA\s*<span[^>]*>([^<]+)<\/span>/', $data['tooltip_timings'], $matches);
             if (!empty($matches[1])) {
                 $eta_time = trim($matches[1]);
-                $eta_display = '<div class="eta-badge text-danger" style="font-size: 8px; font-weight: bold; margin: 1px 0; text-align: center;">ETA ' . $eta_time . '</div>';
+                $eta_display = '<div class="eta-badge text-danger" style="font-size: 8px; font-weight: bold;">ETA ' . $eta_time . '</div>';
             }
         }
         
-        return '<div class="fs-8 pt-1 px-1 last_updated_date_class' . $data['tooltip_cross_class'] . '" style="min-width: 120px;">
+        return '<div class="fs-8 py-1 px-1 last_updated_date_class' . $data['tooltip_cross_class'] . '">
                     <div class="flight-info-section">
                         <img src="' . ('/storage/airline_img/airline_tumb.png') . '" class="w-15px mt-n1" alt="" style="flex-shrink: 0;" />
                         <div style="font-size: 8px; font-weight: 300; line-height: 1.1;">
