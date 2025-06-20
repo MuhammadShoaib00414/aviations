@@ -314,7 +314,21 @@
 
             function initializeDataTable() {
                 dataTable = $('#OtpReportTable').DataTable({
-                    dom: 'frtip', // Define the layout, but the buttons won't appear automatically
+                    serverSide: false,
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 6,
+                    },
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "Billing-Report",
@@ -356,21 +370,6 @@
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
                             .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
-                    }
-                    serverSide: false,
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    dom: 'lfrtip',
-                    fixedHeader: true,
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 6,
                     },
                     ajax: {
                         url: '/get-OtpReport-Data',
@@ -904,7 +903,7 @@
                         tooltip: {
                             y: {
 
-                                formatter: function (val, opts) {
+                                formatter: function(val, opts) {
                                     const index = opts.dataPointIndex;
                                     const count = data.counts[index];
                                     return `${count} flights`;
@@ -938,7 +937,7 @@
                         '#2196F3', // Blue
                         '#FF9800', // Orange
                         '#9C27B0', // Purple
-                        '#E4E6EF'  // Gray for Others
+                        '#E4E6EF' // Gray for Others
                     ];
 
                     const ctx = document.getElementById('myChart').getContext('2d');
