@@ -16,7 +16,6 @@
                     Export
                 </button>
             @endCan
-            @can('Airline Operator Clipboard')
                 <div id="kt_datatable_export_menu"
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
@@ -33,7 +32,6 @@
                         <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
                     </div>
                 </div>
-            @endCan
         </div>
     </div>
 </div>

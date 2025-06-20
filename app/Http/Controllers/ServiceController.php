@@ -159,12 +159,12 @@ class ServiceController extends Controller
 
                     // Check if the user has permission to edit
 
-                    if (auth()->user()->can('Services Edit')) {
+                    if (auth()->user()->can('Services List Edit')) {
                         $editButton = '<button type="button" class="editBtn rounded-start w-45px" id="editBtn_' . $row->id . '" data-service-id="' . $row->id . '">Edit</button>';
                     }
 
                     // Check if the user has permission to delete
-                    if (auth()->user()->can('Services Delete')) {
+                    if (auth()->user()->can('Services List Delete')) {
                         $deleteButton = '<button type="button" class="deleteBtn rounded-end w-45px" id="Delete_' . $row->id . '" data-service-id="' . $row->id . '">Delete</button>';
                     }
 
@@ -185,7 +185,7 @@ class ServiceController extends Controller
 
     public function getServiceLog()
     {
-        $module = Module::where('name', 'Airline Service')->first();
+        $module = Module::where('name', 'Services List')->first();
 
         if (!$module) {
             return response()->json(['error' => 'Module not found.'], 404);
@@ -405,7 +405,7 @@ class ServiceController extends Controller
                 }
 
                 if (!empty($changedValues)) {
-                    $module = Module::where('name', 'Airline Service')->first();
+                    $module = Module::where('name', 'Services List')->first();
 
 
                     $previousValues = [];
@@ -465,7 +465,7 @@ class ServiceController extends Controller
                     ['key' => 'TURN_RELEASE_TIME', 'value' => $request->input('turnaround_service') ? $request->input('turn_release_time') . ' Minutes ' . $request->input('turn_release_type') : ''],
                 ];
 
-                $module = Module::where('name', 'Airline Service')->first();
+                $module = Module::where('name', 'Services List')->first();
 
 
 
@@ -522,7 +522,7 @@ class ServiceController extends Controller
 
         // Save User Activity Here
 
-        $module = Module::where('name', 'Airline Service')->first();
+        $module = Module::where('name', 'Services List')->first();
 
         SaveUserActivity(
             [

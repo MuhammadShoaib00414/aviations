@@ -762,7 +762,7 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index');
                 Route::resource('department-organisation', OrganizationController::class)->middleware('can:Department Organization');
                 Route::resource('leave-type', LeaveTypeController::class);
-                Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Departments Public Holiday');
+                Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Public Holiday');
                 Route::view('/payroll-hours/report', 'pages.apps.hr-module.payroll.payroll-hours-report')->name('hr.Payroll');
                 Route::resource('department-positions', PositionController::class);
                 Route::resource('leave-hierarchy', LeaveHierarchyController::class);
