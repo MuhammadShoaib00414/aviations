@@ -1094,7 +1094,19 @@ class FlightCommController extends Controller
 
         trc_save($request ,$notifier);
 
-        return response()->json(['status' => 'success']);
+
+        $aircraft_type_icao = optional(AircraftType::find($request->aircraft_type_id))->icao ?? '';
+
+
+        $aircraft_icao = Aircraft::find($request->aircraft_id)?->icao_code ?? '';
+
+
+
+
+        return response()->json([
+            'aircraft_type_icao' => $aircraft_type_icao,
+            'aircraft_icao' => $aircraft_icao,
+        ]);
     }
 
     public function get_flight_departure(Request $request)
