@@ -2085,7 +2085,15 @@
                     { name: 'capacity_s', value: response.capacity_s },
                     { name: 'capacity_w', value: response.capacity_w },
                     { name: 'capacity_m', value: response.capacity_m },
-                    { name: 'capacity_y', value: response.capacity_y }
+                    { name: 'capacity_y', value: response.capacity_y },
+                    { name: 'dep_iata', value: response.dep_iata },
+                    { name: 'arr_iata', value: response.arr_iata },
+                    { name: 'ckin_staff_names', value: response.ckin_staff_names },
+                    { name: 'gate_staff_names', value: response.gate_staff_names },
+                    { name: 'gate_spvr_staff_names', value: response.gate_spvr_staff_names },
+                    { name: 'spvr_names', value: response.spvr_names }
+
+
                 );
 
                 console.log(checkInFieldsArray);
@@ -3209,19 +3217,37 @@
 
         const tablesHtml = group_1 + group_2 + group_3 + group_4 + group_5;
 
-        html = `
-        <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
-            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
-                style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
-                ${profile}
-            </div>
-            <div class="chat-message text text-dark w-100">
-                <span class="messageFromRight">TRC</span>
-                ${nameHtml}
-                ${tablesHtml}
-                <div class="text-end chat-datetime">${formattedTime}</div>
-            </div>
-        </div>`;
+        if (msg.sender_id == userId) {
+            html = `
+                <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
+                    <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                        style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+                        ${profile}
+                    </div>
+                    <div class="chat-message text text-dark w-100">
+                        <span class="messageFromRight">TRC</span>
+                        ${nameHtml}
+                        ${tablesHtml}
+                        <div class="text-end chat-datetime">${formattedTime}</div>
+                    </div>
+                </div>`;
+        } else {
+            html = `
+                <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
+                    <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                        style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+                        ${profile}
+                    </div>
+                    <div class="chat-message text text-dark w-100">
+                        <span class="messageFromRight">TRC</span>
+                        ${nameHtml}
+                        ${tablesHtml}
+                        <div class="text-end chat-datetime">${formattedTime}</div>
+                    </div>
+                </div>`;
+        }
+
+
 
         return html;
     }
@@ -3326,21 +3352,14 @@
         // Group 2: PAX Info
 
         const paxData = {
-            pax_a_booked: messageData.pax_a_booked || '',
-            pax_c_booked: messageData.pax_c_booked || '',
-            pax_w_booked: messageData.pax_w_booked || '',
-            pax_y_booked: messageData.pax_y_booked || '',
-            pax_inf_booked: messageData.pax_inf_booked || '',
-            dep_iata: messageData.departure_iata || '',  // You must ensure this is included in `trcFieldsArray` when pushing
-            arr_iata: messageData.arrival_iata || '',    // Same here
-            capacity_f: messageData.cfg_capacity_a || '',
-            capacity_j: messageData.cfg_capacity_j || '',
-            capacity_c: messageData.cfg_capacity_c || '',
-            capacity_s: messageData.cfg_capacity_s || '',
-            capacity_w: messageData.cfg_capacity_w || '',
-            capacity_m: messageData.cfg_capacity_m || '',
-            capacity_y: messageData.cfg_capacity_y || '',
-            flag_mvt_ldm: messageData.flag_mvt_ldm == '1'
+            pax_a_booked: messageData.pax_a_booked || '', pax_c_booked: messageData.pax_c_booked || '',
+            pax_w_booked: messageData.pax_w_booked || '', pax_y_booked: messageData.pax_y_booked || '',
+            pax_inf_booked: messageData.pax_inf_booked || '', dep_iata: messageData.dep_iata || '',
+            arr_iata: messageData.arr_iata || '', capacity_f: messageData.capacity_f || '',
+            capacity_j: messageData.capacity_j || '', capacity_c: messageData.capacity_c || '',
+            capacity_s: messageData.capacity_s || '', capacity_w: messageData.capacity_w || '',
+            capacity_m: messageData.capacity_m || '', capacity_y: messageData.capacity_y || '',
+
         };
 
         let second_group = '';
@@ -3389,137 +3408,111 @@
             </table>`;
         }
 
+        const actualPaxData = {
+            pax_a_actual: messageData.pax_a_actual || '', pax_c_actual: messageData.pax_c_actual || '',
+            pax_w_actual: messageData.pax_w_actual || '', pax_y_actual: messageData.pax_y_actual || '',
+            pax_inf_actual: messageData.pax_inf_actual || '', pax_jmp_actual: messageData.pax_jmp_actual || '',
+            dep_iata: messageData.dep_iata || '', arr_iata: messageData.arr_iata || '',
+            capacity_f: messageData.capacity_f || '', capacity_j: messageData.capacity_j || '',
+            capacity_c: messageData.capacity_c || '', capacity_s: messageData.capacity_s || '',
+            capacity_w: messageData.capacity_w || '', capacity_m: messageData.capacity_m || '',
+            capacity_y: messageData.capacity_y || '',
+        };
 
+        let group_3 = '';
+        if (
+            actualPaxData.pax_a_actual || actualPaxData.pax_c_actual ||
+            actualPaxData.pax_w_actual || actualPaxData.pax_y_actual ||
+            actualPaxData.pax_inf_actual || actualPaxData.pax_jmp_actual
+        ) {
+            group_3 += `
+                <table class="table chat-table inline-table" style="width:47%">
+                    <thead>
+                        <tr><th colspan="8">Actual Pax</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th></th>`;
 
-        // // Group 3: A/C Data
-        // const group3Data = {
-        //     crew: messageData.crew || '', pantry: messageData.pantry || '',
-        //     captain: messageData.captain || '', dow: messageData.dow || '',
-        //     doi_trc: messageData.doi_trc || '', mtow: messageData.mtow || '',
-        //     rtow: messageData.rtow || ''
-        // };
-        //
-        // let group_3 = '';
-        // if (Object.values(group3Data).some(val => val !== '')) {
-        //     group_3 += `
-        // <table class="table chat-table">
-        //     <thead>
-        //         <tr>
-        //             <th colspan="8">A/C Data</th>
-        //         </tr>
-        //     </thead>
-        //     <tbody>
-        //         <tr>
-        //             <td>CREW</td>
-        //             <td>${group3Data.crew}</td>
-        //             <td>PANTRY</td>
-        //             <td>${group3Data.pantry}</td>
-        //             <td>CAPTAIN</td>
-        //             <td colspan="3">${group3Data.captain}</td>
-        //         </tr>
-        //         <tr>
-        //             <td>DOW</td>
-        //             <td>${group3Data.dow}</td>
-        //             <td>DOI</td>
-        //             <td>${group3Data.doi_trc}</td>
-        //             <td>MTOW</td>
-        //             <td>${group3Data.mtow}</td>
-        //             <td>RTOW</td>
-        //             <td>${group3Data.rtow}</td>
-        //         </tr>
-        //     </tbody>
-        // </table>`;
-        // }
-        //
-        // const group4Data = {
-        //     before_arrival: messageData.before_arrival || '',
-        //     before_departure: messageData.before_departure || '',
-        //     after_departure: messageData.after_departure || ''
-        // };
-        //
-        // let group_4 = '';
-        // if (Object.values(group4Data).some(val => val !== '')) {
-        //     group_4 += `
-        // <table class="table chat-table">
-        //     <thead>
-        //         <tr>
-        //             <th colspan="8">F.O.D.</th>
-        //         </tr>
-        //     </thead>
-        //     <tbody>`;
-        //
-        //     if (group4Data.before_arrival) {
-        //         group_4 += `
-        //     <tr>
-        //         <td>Before Arrival</td>
-        //         <th>${group4Data.before_arrival}</th>
-        //     </tr>`;
-        //     }
-        //
-        //     if (group4Data.before_departure) {
-        //         group_4 += `
-        //     <tr>
-        //         <td>Before Departure</td>
-        //         <th>${group4Data.before_departure}</th>
-        //     </tr>`;
-        //     }
-        //
-        //     if (group4Data.after_departure) {
-        //         group_4 += `
-        //     <tr>
-        //         <td>After Departure</td>
-        //         <th>${group4Data.after_departure}</th>
-        //     </tr>`;
-        //     }
-        //
-        //     group_4 += `</tbody></table>`;
-        // }
+                        if (actualPaxData.capacity_f) group_3 += '<td>F</td>';
+                        if (actualPaxData.capacity_j) group_3 += '<td>J</td>';
+                        else if (actualPaxData.capacity_c) group_3 += '<td>C</td>';
 
-    //     // Group 5: Fuel Data
-    //     const fuelData = {
-    //         taxi: messageData.taxi || '', block: messageData.block || '',
-    //         trip: messageData.trip || '', eet: messageData.eet || '',
-    //         tof_fuel: messageData.tof_fuel || '', uplifted: messageData.uplifted || '',
-    //         altn: messageData.altn || ''
-    //     };
-    //
-    //     let group_5 = '';
-    //     const hasFuelData = Object.values(fuelData).some(val => val !== '');
-    //
-    //     if (hasFuelData) {
-    //         group_5 += `
-    // <table class="table chat-table">
-    //     <thead>
-    //         <tr>
-    //             <th colspan="8">Fuel Data</th>
-    //         </tr>
-    //     </thead>
-    //     <tbody>
-    //         <tr>
-    //             <td>TAXI</td>
-    //             <td>${fuelData.taxi}</td>
-    //             <td>BLOCK FUEL</td>
-    //             <td>${fuelData.block}</td>
-    //             <td>TRIP</td>
-    //             <td>${fuelData.trip}</td>
-    //             <td>E.E.T.</td>
-    //             <td>${fuelData.eet}</td>
-    //         </tr>
-    //         <tr>
-    //             <td>TOF</td>
-    //             <td>${fuelData.tof_fuel}</td>
-    //             <td>UPLIFTED</td>
-    //             <td>${fuelData.uplifted}</td>
-    //             <td>ALTN</td>
-    //             <td>${fuelData.altn}</td>
-    //         </tr>
-    //     </tbody>
-    // </table>`;
-    //     }
+                        if (actualPaxData.capacity_s) group_3 += '<td>S</td>';
+                        else if (actualPaxData.capacity_w) group_3 += '<td>W</td>';
+
+                        if (actualPaxData.capacity_m) group_3 += '<td>M</td>';
+                        else if (actualPaxData.capacity_y || actualPaxData.flag_mvt_ldm) group_3 += '<td>Y</td>';
+
+                        group_3 += '<td>Total</td><td>INF</td><td>JMP</td></tr>';
+
+                        group_3 += `<tr>
+                    <td class="text-nowrap">${actualPaxData.dep_iata}-${actualPaxData.arr_iata}</td>`;
+
+                        if (actualPaxData.capacity_f) group_3 += `<td>${actualPaxData.pax_a_actual}</td>`;
+                        if (actualPaxData.capacity_j || actualPaxData.capacity_c) group_3 += `<td>${actualPaxData.pax_c_actual}</td>`;
+                        if (actualPaxData.capacity_s || actualPaxData.capacity_w) group_3 += `<td>${actualPaxData.pax_w_actual}</td>`;
+                        if (actualPaxData.capacity_m || actualPaxData.capacity_y || actualPaxData.flag_mvt_ldm) group_3 += `<td>${actualPaxData.pax_y_actual}</td>`;
+
+                        const paxTotal =
+                            (parseInt(actualPaxData.pax_a_actual) || 0) +
+                            (parseInt(actualPaxData.pax_c_actual) || 0) +
+                            (parseInt(actualPaxData.pax_w_actual) || 0) +
+                            (parseInt(actualPaxData.pax_y_actual) || 0);
+
+                        group_3 += `<td>${paxTotal}</td><td>${actualPaxData.pax_inf_actual}</td><td>${actualPaxData.pax_jmp_actual}</td>
+                        </tr>
+                    </tbody>
+                </table>`;
+        }
+
+        const group4Data = {
+            ckin_staff_names: messageData.ckin_staff_names || '',
+            gate_staff_names: messageData.gate_staff_names || '',
+            gate_spvr_staff_names: messageData.gate_spvr_staff_names || '',
+            spvr_names: messageData.spvr_names || '',
+            spvr_remarks: messageData.spvr_remarks || '',
+        };
+
+        let group_4 = '';
+        if (
+            group4Data.ckin_staff_names || group4Data.gate_staff_names ||
+            group4Data.gate_spvr_staff_names || group4Data.spvr_names || group4Data.spvr_remarks
+        ) {
+            group_4 += '<table class="table chat-table"><tbody>';
+
+            if (group4Data.ckin_staff_names) {
+                group_4 += `<tr><td>CKIN:</td><td>${group4Data.ckin_staff_names}</td></tr>`;
+            }
+
+            if (group4Data.gate_staff_names) {
+                group_4 += `<tr><td>GATE:</td><td>${group4Data.gate_staff_names}</td></tr>`;
+            }
+
+            if (group4Data.gate_spvr_staff_names) {
+                group_4 += `<tr><td>GATE SPVR:</td><td>${group4Data.gate_spvr_staff_names}</td></tr>`;
+            }
+
+            if (group4Data.spvr_names) {
+                group_4 += `<tr><td>SPVR:</td><td>${group4Data.spvr_names}</td></tr>`;
+            }
+
+            if (group4Data.spvr_remarks) {
+                group_4 += `<tr><td>SPVR Remarks:</td><td>${group4Data.spvr_remarks}</td></tr>`;
+            }
+
+            group_4 += '</tbody></table>';
+        }
 
 
 
-        const tablesHtml = group_first + second_group ;
+
+
+
+
+
+
+        const tablesHtml = group_first + second_group + group_3 + group_4;
 
 
         if (msg.sender_id == userId) {
