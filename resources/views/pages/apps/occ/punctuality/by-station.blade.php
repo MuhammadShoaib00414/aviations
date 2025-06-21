@@ -79,8 +79,8 @@
                         <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                             <label class="mb-0 w-60px ms-2">Type</label>
                             <select class="input rounded h-25px type" name="type">
-                                <option value="All" selected>All</option>
-                                <option value="Departure">Departure</option>
+                                <option value="All">All</option>
+                                <option value="Departure" selected>Departure</option>
                                 <option value="Arrival">Arrival</option>
                             </select>
                         </div>
@@ -578,19 +578,23 @@
                             // updateCharts(response.chart);
 
                             var airportLabels = response.chart.airportLabels;
-                            var totalFlights  =  response.chart.total_flights;
+                            var totalFlights = response.chart.total_flights;
 
                             // Update charts
                             loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green',
                                 response.chart.on_time, airportLabels, totalFlights);
                             loadStationGraph('kt_charts_widget_38chart_1', 'Within 15 min',
-                                '--bs-blue', response.chart.within_15_mins, airportLabels , totalFlights);
+                                '--bs-blue', response.chart.within_15_mins, airportLabels,
+                                totalFlights);
                             loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min',
-                                '--bs-orange', response.chart.within_30_mins, airportLabels, totalFlights);
+                                '--bs-orange', response.chart.within_30_mins, airportLabels,
+                                totalFlights);
                             loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr',
-                                '--bs-pink', response.chart.above_60_mins, airportLabels , totalFlights);
+                                '--bs-pink', response.chart.above_60_mins, airportLabels,
+                                totalFlights);
                             loadStationGraph('kt_charts_widget_38chart_4', 'Within 60 min',
-                                '--bs-red', response.chart.within_60_mins, airportLabels, totalFlights);
+                                '--bs-red', response.chart.within_60_mins, airportLabels,
+                                totalFlights);
                             loadStationGraph('kt_charts_widget_38chart_5', 'Other',
                                 '--bs-grey', response.chart.other, airportLabels, totalFlights);
                         },
@@ -603,7 +607,7 @@
 
             var stationCharts = {};
 
-            function loadStationGraph(id, name, color, data, airportLabels,totalFlights) {
+            function loadStationGraph(id, name, color, data, airportLabels, totalFlights) {
 
                 if (stationCharts[id]) {
                     stationCharts[id].destroy();
@@ -637,7 +641,7 @@
                             columnWidth: ['28%'],
                             borderRadius: 0,
                             dataLabels: {
-                                position: "top"
+                                position: "top" // top, center, bottom
                             },
                             startingShape: 'flat'
                         },
@@ -652,8 +656,14 @@
                             fontSize: '11px',
                             colors: [labelColor]
                         },
-                        formatter: function(val) {
-                            return val;
+                        formatter: function(val, opts) {
+                            const index = opts.dataPointIndex;
+                            const total = totalFlights[index] ?? 0;
+
+                            if (total === 0) return '0%';
+
+                            const percentage = ((val / total) * 100).toFixed(2);
+                            return `${percentage}%`;
                         }
                     },
                     stroke: {
@@ -662,7 +672,7 @@
                         colors: ['transparent']
                     },
                     xaxis: {
-                        categories: airportLabels, // ✅ Dynamically use airport labels here
+                        categories: airportLabels,
                         axisBorder: {
                             show: false,
                         },
@@ -724,14 +734,8 @@
                             fontSize: '12px'
                         },
                         y: {
-                            formatter: function(val, opts) {
-                                const index = opts.dataPointIndex;
-                                const total = totalFlights[index] ?? 0;
-
-                                if (total === 0) return `0 Flights (0%)`;
-
-                                const percentage = ((val / total) * 100).toFixed(2);
-                                return `${percentage}%`;
+                            formatter: function(val) {
+                                return val;
                             }
                         }
                     },

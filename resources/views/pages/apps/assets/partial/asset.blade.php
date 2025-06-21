@@ -41,6 +41,14 @@
         background: #f8f9fa;
         border-top: 1px solid #dee2e6;
     }
+
+    #Assets .select2-container .select2-selection--single {
+        width: 284px !important
+    }
+
+    #EquipmentsMain .select2-container .select2-selection--single {
+        width: 194px !important
+    }
 </style>
 <div class="row">
     @can('Asset List Create')
@@ -1791,7 +1799,8 @@
                             '<div class="airport-option">' +
                             '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
                             '</span> | ' +
-                            '<span class="airport-option-icao">' + (option.element.dataset.position || ' ') +
+                            '<span class="airport-option-position">' + (option.element.dataset.position ||
+                            ' ') +
                             '</span> | ' +
                             '<span class="airport-option-name">' + option.element.dataset.name + '</span>' +
                             '</div>'
@@ -2607,7 +2616,7 @@
 
                 $('#EditassetForm :input').not(
                         '[name="asset_type"], [name="asset_name"], [name="asset"], [name="manually_asset_id"]'
-                        )
+                    )
                     .each(
                         function() {
                             let name = $(this).attr('name');

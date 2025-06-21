@@ -200,6 +200,7 @@ class LibraryController extends Controller
 
                 if ($parent_id == null) {
                     $folder->update($validatedData);
+                    Flasher::addSuccess('Folder updated.');
                 } else {
                     if ($parent_id) {
 
@@ -208,12 +209,13 @@ class LibraryController extends Controller
                             'parent_id' => $parent_id,   // Update the parent ID if necessary
                             'description' => $request->description,
                         ]);
+
+                        Flasher::addSuccess('Sub Folder updated.');
                     } else {
                         $folder->update($validatedData);
+                        Flasher::addSuccess('Folder updated.');
                     }
                 }
-
-                Flasher::addSuccess('Folder updated.');
             } else {
                 $folder = LibraryClosure::create($validatedData);
 
@@ -1241,6 +1243,8 @@ class LibraryController extends Controller
 
         $readAndSign = ReadAndSign::where('library_id', $library_id)->where('employee_id', $employee_id)
             ->first();
+
+            // dd($employee_id);
 
 
         $library = Library::find($library_id);
