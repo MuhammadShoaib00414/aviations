@@ -1510,8 +1510,34 @@ if (!function_exists('MVTHandler')) {
                 }
             })
             ->first();
-
         if ($flight_exist) {
+            
+            $std = $flight_exist->std;
+            // $atd = "2025-06-20 07:10:00";
+            // echo "STD ".$std."<br>";
+            // echo "ATD ".$atd;
+            $std = Carbon::parse($std);
+            $atd = Carbon::parse($atd);
+            
+            $isUpdateAtd = true;
+
+            if ($atd->lessThan($std)) {
+                if ($std->diffInHours($atd) <= 3) {
+                    $isUpdateAtd = true;
+                    // 3 ghanty se zyada chhota nahi hai -> update karo
+                } else {
+                    $isUpdateAtd = false;
+                    // 3 ghanty se zyada chhota hai -> update NA karo
+                }
+            }
+            
+            // if ($isUpdateAtd) {
+            //     dd("Update ho");
+            // } else {
+            //     dd("Update na ho");
+            // }
+            // die();
+
             if ($rtr) {
                 // In-case of RR (Return to Ramp)
                 $duplicate = $flight_exist->replicate([
@@ -1627,6 +1653,9 @@ if (!function_exists('MVTHandler')) {
                 if ($eta) {
                     $duplicate->eta = $eta;
                 }
+                if (!$isUpdateAtd) {
+                    $duplicate->atd = null;
+                }
                 $duplicate->save();
                 $flight = $duplicate;
             } else if ($fr) {
@@ -1741,6 +1770,9 @@ if (!function_exists('MVTHandler')) {
                 $duplicate->departure_airport_id = $destination_airport_id;
                 $duplicate->arrival_airport_id = $destination_airport_id;
                 $duplicate->arrival_date = $arrival_date;
+                if (!$isUpdateAtd) {
+                    $duplicate->atd = null;
+                }
                 $duplicate->save();
                 $flight = $duplicate;
             } else {
@@ -1755,7 +1787,7 @@ if (!function_exists('MVTHandler')) {
                 if ($etd) {
                     $flight_exist->etd = $etd;
                 }
-                if ($atd) {
+                if ($atd && $isUpdateAtd) {
                     $flight_exist->atd = $atd;
                 }
                 if ($abn) {
