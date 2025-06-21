@@ -28,7 +28,7 @@ class AircraftController extends Controller
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
 
-        $airlines = Airline::all();
+        $airlines = Airline::orderBy('name','asc')->get();
         $engines = Engine::paginate(10);
         $other_operators = OtherOperator::all();
 
