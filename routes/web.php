@@ -123,7 +123,6 @@ use App\Http\Controllers\GenderController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\Occ\PaxReportController;
-use App\Http\Controllers\TruncateSeedController;
 
 Route::get('/realtime-chat/{flightId}', function ($flightId) {
     return view('chat.realtime', compact('flightId'));
@@ -407,10 +406,6 @@ Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
 Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
 
 
-// Table Truncate & Seeder Run Route
-
-Route::get('/truncate-tables', [TruncateSeedController::class, 'truncateTable']);
-Route::get('/seeder-run', [TruncateSeedController::class, 'runSeeder']);
 
 
 Route::middleware(['authenticate.both'])->group(function () {
