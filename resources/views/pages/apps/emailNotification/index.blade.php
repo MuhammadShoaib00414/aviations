@@ -92,20 +92,20 @@
                 <div class="modal-body py-2">
 
                     <div class="row">
-                        <div class="col-sm-12 my-5 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                             <label class="mb-0 w-225px">{{ $groupNameLabel }}</label>
                             <div class="input-group">
                                 <input required="" type="text" name="group_name" autocomplete="off"
                                     class="input rounded">
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                             <label class="mb-0 w-225px">Email Addresses</label>
                             <div class="input-group mb-2">
                                 <textarea required="" type="text" name="email_addresses" autocomplete="off" class="input rounded" rows="3"></textarea>
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
 
                             <label class="w-175px text-start mt-1"></label>
                             <label class="w-115px text-start mt-1">Diverted Flights</label>
@@ -125,31 +125,31 @@
                                     id="disabledSwitch">
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                             <label class="mb-0 w-225px">Details</label>
                             <div class="input-group mb-2">
                                 <textarea required="" type="text" name="details" autocomplete="off" class="input rounded" rows="3"></textarea>
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                             <label class="mb-0 w-225px">Email Subject</label>
                             <div class="input-group mb-2">
                                 <input required type="text" name="email_subject" autocomplete="off" class="input rounded" value="Flight {Flight_No} Delayed">
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                             <label class="mb-0 w-225px">CC</label>
                             <div class="input-group mb-2">
                                 <input required="" type="text" name="cc" autocomplete="off" class="input rounded">
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                             <label class="mb-0 w-225px">BC</label>
                             <div class="input-group mb-2">
                                 <input required="" type="text" name="bc" autocomplete="off" class="input rounded">
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                         <label class="mb-0 w-225px">Email Body</label>
                         <div class="input-group mb-2">
                             <textarea required="" type="text" name="email_body" autocomplete="off" class="input rounded ckeditor" rows="3" id="editor1">
@@ -200,14 +200,14 @@
                                     class="input rounded">
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                             <label class="mb-0 w-225px">Email Addresses</label>
                             <div class="input-group">
                                 <textarea required="" type="text" name="editemail_addresses" autocomplete="off" class="input rounded"
                                     rows="3"></textarea>
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                             <label class="w-175px text-start mt-1"></label>
                             <label class="w-115px text-start mt-1">Diverted Flights</label>
                             <div class="form-check ps-0 pe-15">
@@ -226,32 +226,32 @@
                                     id="editdisabledSwitch">
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                             <label class="mb-0 w-225px">Details</label>
                             <div class="input-group">
                                 <textarea required="" type="text" name="editdetails" autocomplete="off" class="input rounded"
                                     rows="3"></textarea>
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                             <label class="mb-0 w-225px">Email Subject</label>
                             <div class="input-group mb-2">
                                 <input required type="text" name="editemail_subject" autocomplete="off" class="input rounded">
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                             <label class="mb-0 w-225px">CC</label>
                             <div class="input-group mb-2">
                                 <input required type="text" name="editcc" autocomplete="off" class="input rounded">
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                             <label class="mb-0 w-225px">BC</label>
                             <div class="input-group mb-2">
                                 <input required type="text" name="editbc" autocomplete="off" class="input rounded">
                             </div>
                         </div>
-                        <div class="col-sm-12 mt-2 d-flex">
+                        <div class="col-sm-12 mt-4 d-flex">
                             <label class="mb-0 w-225px">Email Body</label>
                             <div class="input-group mb-2">
                                 <textarea required type="text" name="editemail_body" autocomplete="off" class="input rounded ckeditor" rows="3" id="editor2">

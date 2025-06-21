@@ -59,7 +59,8 @@
                     <label class="mb-3" for="selectAllFNCheckbox">Select All</label>
                 </div>
                 <div class="ps-1">
-                    <button type="button"  id="DeleteDelayButton" class="deleteBtn rounded fs-7 py-1">Delete selected delay codes</button>
+                    <button type="button" id="DeleteDelayButton" class="deleteBtn rounded fs-7 py-1">Delete selected delay
+                        codes</button>
                 </div>
             </div>
         @endCan
@@ -892,32 +893,35 @@
             }).get();
 
             if (selectedIds.length > 0) {
-                $.ajax({
-                    url: "{{ route('admin.airline.delaycodes.destroy') }}",
-                    type: "DELETE",
-                    data: {
-                        ids: selectedIds,
-                        _token: "{{ csrf_token() }}"
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            delayTable.ajax.reload();
-                            $('#flash-message-container').html(response.flasher);
-                        }
-                    },
+                if (confirm('Are you sure you want to delete the selected items?')) {
+                    $.ajax({
+                        url: "{{ route('admin.airline.delaycodes.destroy') }}",
+                        type: "DELETE",
+                        data: {
+                            ids: selectedIds,
+                            _token: "{{ csrf_token() }}"
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                delayTable.ajax.reload();
+                                $('#flash-message-container').html(response.flasher);
+                            }
+                        },
 
-                    error: function(xhr, status, error) {
-                        console.error(xhr.responseText);
-                        renderFlasher(
-                            'error', // Type (success/error/warning/info)
-                            'Error', // Title
-                            'n error occurred while deleting delay codes. Please check the console for more details' // Message
-                        );
-                        // alert(
-                        //     'An error occurred while deleting delay codes. Please check the console for more details.'
-                        // );
-                    }
-                });
+                        error: function(xhr, status, error) {
+                            console.error(xhr.responseText);
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                'n error occurred while deleting delay codes. Please check the console for more details' // Message
+                            );
+                            // alert(
+                            //     'An error occurred while deleting delay codes. Please check the console for more details.'
+                            // );
+                        }
+                    });
+                }
+
             } else {
                 // alert('Please select items to delete.');
                 renderFlasher(
