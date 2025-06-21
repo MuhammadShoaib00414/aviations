@@ -14,8 +14,8 @@
         <form id="attendance-setting-form" method="post">
             @csrf
             <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
-                <label class="fs-7 mb-0 ms-2 w-175px" for="">Attendance on Proxy</label>
-                <select name="attendance_proxy" id="attendance_proxy" class="input rounded h-25px">
+                <label class="fs-7 mb-0 ms-2 w-225px" for="">Attendance on Proxy</label>
+                <select name="attendance_proxy" id="attendance_proxy" class="input rounded h-25px w-250px">
                     <option value="" selected disabled>Select</option>
                     <option value="allowed" {{ $logo->attendance_proxy == 'allowed' ? 'selected' : '' }}>Allowed
                     </option>
@@ -26,8 +26,8 @@
             </div>
 
             <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
-                <label class="fs-7 mb-0 ms-2 w-175px" for="">Location Required</label>
-                <select name="location_required" id="location_required" class="input rounded h-25px">
+                <label class="fs-7 mb-0 ms-2 w-225px" for="">Location Required</label>
+                <select name="location_required" id="location_required" class="input rounded h-25px w-250px">
                     <option value="" selected disabled>Select</option>
                     <option value="yes" {{ $logo->location_required == 'yes' ? 'selected' : '' }}>Yes</option>
                     <option value="no" {{ $logo->location_required == 'no' ? 'selected' : '' }}>No</option>
@@ -35,8 +35,8 @@
             </div>
 
             <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
-                <label class="fs-7 mb-0 ms-2 w-175px" for="">Ip Require</label>
-                <select name="ip_require" id="ip_require" class="input rounded h-25px">
+                <label class="fs-7 mb-0 ms-2 w-225px" for="">Ip Require</label>
+                <select name="ip_require" id="ip_require" class="input rounded h-25px w-250px">
                     <option value="" selected disabled>Select</option>
                     <option value="yes" {{ $logo->ip_require == 'yes' ? 'selected' : '' }}>Yes</option>
                     <option value="no" {{ $logo->ip_require == 'no' ? 'selected' : '' }}>No</option>

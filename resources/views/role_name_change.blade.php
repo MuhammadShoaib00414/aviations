@@ -41,7 +41,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" aria-current="page">Roles</a></li>
+                <li><a aria-current="page" href="{{url('/roles')}}">Roles</a></li>
                 <li><a href="#" class="w-225px">Roles & Permissions</a></li>
             </ul>
         </div>
