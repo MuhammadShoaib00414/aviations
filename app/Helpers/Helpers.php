@@ -1510,8 +1510,34 @@ if (!function_exists('MVTHandler')) {
                 }
             })
             ->first();
-
         if ($flight_exist) {
+            
+            $std = $flight_exist->std;
+            // $atd = "2025-06-20 07:10:00";
+            // echo "STD ".$std."<br>";
+            // echo "ATD ".$atd;
+            $std = Carbon::parse($std);
+            $atd = Carbon::parse($atd);
+            
+            $isUpdateAtd = true;
+
+            if ($atd->lessThan($std)) {
+                if ($std->diffInHours($atd) <= 3) {
+                    $isUpdateAtd = true;
+                    // 3 ghanty se zyada chhota nahi hai -> update karo
+                } else {
+                    $isUpdateAtd = false;
+                    // 3 ghanty se zyada chhota hai -> update NA karo
+                }
+            }
+            
+            // if ($isUpdateAtd) {
+            //     dd("Update ho");
+            // } else {
+            //     dd("Update na ho");
+            // }
+            // die();
+
             if ($rtr) {
                 // In-case of RR (Return to Ramp)
                 $duplicate = $flight_exist->replicate([
@@ -1627,6 +1653,9 @@ if (!function_exists('MVTHandler')) {
                 if ($eta) {
                     $duplicate->eta = $eta;
                 }
+                if (!$isUpdateAtd) {
+                    $duplicate->atd = null;
+                }
                 $duplicate->save();
                 $flight = $duplicate;
             } else if ($fr) {
@@ -1741,6 +1770,9 @@ if (!function_exists('MVTHandler')) {
                 $duplicate->departure_airport_id = $destination_airport_id;
                 $duplicate->arrival_airport_id = $destination_airport_id;
                 $duplicate->arrival_date = $arrival_date;
+                if (!$isUpdateAtd) {
+                    $duplicate->atd = null;
+                }
                 $duplicate->save();
                 $flight = $duplicate;
             } else {
@@ -1755,7 +1787,7 @@ if (!function_exists('MVTHandler')) {
                 if ($etd) {
                     $flight_exist->etd = $etd;
                 }
-                if ($atd) {
+                if ($atd && $isUpdateAtd) {
                     $flight_exist->atd = $atd;
                 }
                 if ($abn) {
@@ -7928,7 +7960,73 @@ if (!function_exists('updateFlight')) {
                         }
                     }
 
-                    if (!empty($result['aircraft']) && !empty($aircraft)) {
+                    if (!empty($result['aircraft'])) {
+                        $aircraft_type = AircraftType::where('airline_id', $flight->airline_id)
+                            ->where(function ($q) use ($result) {
+                                $q->where('icao', $result['aircraft'])
+                                    ->orWhere('iata_name', $result['aircraft']);
+                            })
+                            ->first();
+                        if ($aircraft_type) {
+                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                            $history_data['aircraft_type_id'] = $aircraft_type->id;
+                            $history_data['old_aircraft_type_id'] = $flight->aircraft_type_id;
+                        } else {
+                            $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($flight_data) {
+                                $q->where('icao', $result['aircraft'])
+                                    ->orWhere('iata', $result['aircraft']);
+                            })->first();
+                            if (!empty($mat)) {
+                                $aircraft_type = AircraftType::create([
+                                    'airline_id' => $flight->airline_id,
+                                    'aircraft_type_master_id' => $mat->id,
+                                    'name' => $mat->name,
+                                    'icao' => $mat->icao,
+                                    'iata_name' => $mat->iata,
+                                ]);
+                                if (!empty($aircraft_type)) {
+                                    $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                    $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                    $history_data['old_aircraft_type_id'] = $flight->aircraft_type_id;
+                                }
+                            } else {
+                                $icao = null;
+                                $iata = null;
+                                if (strlen($result['aircraft']) == 3) {
+                                    $iata = $result['aircraft'];
+                                } else {
+                                    $icao = $result['aircraft'];
+                                }
+                                $mat = \App\Models\Admin\MasterAircraftType::create([
+                                    'icao' => $icao,
+                                    'iata' => $iata,
+                                ]);
+
+                                if (!empty($mat)) {
+                                    $aircraft_type = AircraftType::create([
+                                        'airline_id' => $flight->airline_id,
+                                        'aircraft_type_master_id' => $mat->id,
+                                        'icao' => $mat->icao,
+                                        'iata' => $mat->iata,
+                                    ]);
+                                    if (!empty($aircraft_type)) {
+                                        $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                        $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                        $history_data['old_aircraft_type_id'] = $flight->aircraft_type_id;
+                                    }
+                                }
+                            }
+                        }
+
+                        if (!empty($aircraft_type) && !empty($aircraft) && (empty($aircraft->aircraft_type_id) || is_null($aircraft->aircraft_type_id))) {
+                            $aircraft->update(['aircraft_type_id' => $aircraft_type->id]);
+                        }
+                    }
+
+                    /*if (!empty($result['aircraft']) && !empty($aircraft)) {
                         $aircraft_type = AircraftType::where('airline_id', $aircraft->airline_id)
                             ->where(function ($q) use ($result) {
                                 $q->where('icao', $result['aircraft'])
@@ -8000,8 +8098,7 @@ if (!function_exists('updateFlight')) {
                         if (!empty($aircraft_type) && !empty($aircraft) && (empty($aircraft->aircraft_type_id) || is_null($aircraft->aircraft_type_id))) {
                             $aircraft->update(['aircraft_type_id' => $aircraft_type->id]);
                         }
-                    }
-
+                    }*/
                     if (!empty($flight_id_hex)) {
                         $flightRadarUrl = 'https://data-live.flightradar24.com/clickhandler/?version=1.5&flight=' . $flight_id_hex;
                         $response = Http::get($flightRadarUrl);

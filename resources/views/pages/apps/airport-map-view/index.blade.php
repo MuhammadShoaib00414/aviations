@@ -134,6 +134,82 @@
                 top: 0px;
                 left: 0px;
             }
+            .timeline-desc.mt-1.cancelled.defaultLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 67px;
+                background-color: #ffffff;
+                border: 1px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
+
+            .timeline-desc.mt-1.w-370px.lightGrayLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 48.75px;
+                background-color: #959595;
+                border: 0.2px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
+
+            .timeline-desc.mt-1.cancelled.lightGrayLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 67px;
+                background-color: #959595;
+                border: 1px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
+
+            .timeline-desc.mt-1.w-370px.redLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 48.75px;
+                background-color: #eb2226;
+                border: 0.2px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
+
+            .timeline-desc.mt-1.cancelled.redLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 67px;
+                background-color: #eb2226;
+                border: 1px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
+
+            .timeline-desc.mt-1.w-370px.greenLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 48.75px;
+                background-color: rgb(12, 175, 85) !important;
+                border: 0.2px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
+
+            .timeline-desc.mt-1.cancelled.greenLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 67px;
+                background-color: rgb(12, 175, 85) !important;
+                border: 1px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
 
             .timeline.timeline-5 .timeline-items .timeline-item:last-child {
                 border-bottom: 1px solid lightgray;
@@ -343,12 +419,19 @@
                 width: 62px !important;
             }
 
+            .text-danger.fw-semibold.fs-xxl-8.fs-9.align-items.ms-2 {
+                font-size: 0.75rem !important;
+                margin-right: 0px !important
+            }
+
             .text-danger.fw-semibold.fs-xxl-8.fs-9.align-items {
-                font-size: 0.75rem !important
+                font-size: 0.75rem !important;
+                margin-right: -0.75rem !important
             }
 
             .text-success.fw-semibold.fs-xxl-8.fs-9.align-items {
-                font-size: 0.75rem !important
+                font-size: 0.75rem !important;
+                margin-right: -0.75rem !important
             }
 
             .w-65px.mh-21px {
@@ -448,6 +531,10 @@
                 top: 2px;
                 font-size: 0.75rem !important;
                 margin-top: 1px;
+            }
+
+            .text-red {
+                color: #d80202 !important
             }
         </style>
     @endpush
@@ -1869,9 +1956,10 @@
                     }
 
                     // Create trajectory line if data exists
-                    if (point.flight_trajectory && point.flight_trajectory.first && point.flight_trajectory.latest) {
+                    if (point.flight_trajectory && point.flight_trajectory.first && point.flight_trajectory
+                        .latest) {
                         const trajectory = point.flight_trajectory;
-                        
+
                         // Create line between first and latest positions
                         const trajectoryLine = L.polyline([
                             [trajectory.first.lat, trajectory.first.lon],
@@ -1885,7 +1973,7 @@
                         });
 
                         trajectoryLine.addTo(map);
-                        
+
                         // Store trajectory line reference
                         const flightId = point.flight_position?.flight_id || `flight_${index}`;
                         trajectoryLines[flightId] = trajectoryLine;
@@ -1901,7 +1989,7 @@
                             interactive: false
                         });
                         startMarker.addTo(map);
-                        
+
                         // Optionally add a tooltip to show it's the start position
                         startMarker.bindTooltip('Start Position', {
                             permanent: false,
