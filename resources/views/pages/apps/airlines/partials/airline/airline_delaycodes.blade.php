@@ -59,7 +59,7 @@
                     <label class="mb-3" for="selectAllFNCheckbox">Select All</label>
                 </div>
                 <div class="ps-1">
-                    <button type="button" class="deleteBtn rounded fs-7 py-1">Delete selected delay codes</button>
+                    <button type="button"  id="DeleteDelayButton" class="deleteBtn rounded fs-7 py-1">Delete selected delay codes</button>
                 </div>
             </div>
         @endCan
@@ -687,7 +687,12 @@
 
                 error: function(xhr, status, error) {
                     console.error(xhr.responseText);
-                    toastr.error('An error occurred. Please try again.');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'An error occurred. Please try again.' // Message
+                    );
+                    // toastr.error('An error occurred. Please try again.');
                 }
             });
         });
@@ -732,20 +737,31 @@
                         // Now, open the modal
                         $('#Editnewdelaymodal').modal('show');
                     } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'Failed to load delay code data.',
-                        });
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            'Failed to load delay code data.' // Message
+                        );
+                        // Swal.fire({
+                        //     icon: 'error',
+                        //     title: 'Error',
+                        //     text: 'Failed to load delay code data.',
+                        // });
                     }
                 },
                 error: function(xhr, status, error) {
+
                     console.error(xhr.responseText);
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: 'An error occurred while fetching the data.',
-                    });
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'An error occurred while fetching the data.' // Message
+                    );
+                    // Swal.fire({
+                    //     icon: 'error',
+                    //     title: 'Error',
+                    //     text: 'An error occurred while fetching the data.',
+                    // });
                 }
             });
         });
@@ -791,7 +807,12 @@
                 },
                 error: function(xhr, status, error) {
                     console.error(xhr.responseText);
-                    toastr.error('An error occurred. Please try again.');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'An error occurred. Please try again.' // Message
+                    );
+                    // toastr.error('An error occurred. Please try again.');
                 }
             });
         });
@@ -846,16 +867,26 @@
 
                     error: function(xhr, status, error) {
                         console.error(xhr.responseText);
-                        alert(
-                            'An error occurred while updating delay codes. Please check the console for more details.'
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            'An error occurred while updating delay codes. Please check the console for more details.' // Message
                         );
+                        // alert(
+                        //     'An error occurred while updating delay codes. Please check the console for more details.'
+                        // );
                     }
                 });
             } else {
-                alert('Please select items and an email notification group to apply entries.');
+                renderFlasher(
+                    'error', // Type (success/error/warning/info)
+                    'Error', // Title
+                    'Please select items and an email notification group to apply entries.' // Message
+                );
+                // alert('Please select items and an email notification group to apply entries.');
             }
         });
-        $('.delete-selected-btn').click(function() {
+        $('#DeleteDelayButton').click(function() {
             var selectedIds = $('.select-checkbox:checked').map(function() {
                 return $(this).val();
             }).get();
@@ -877,13 +908,23 @@
 
                     error: function(xhr, status, error) {
                         console.error(xhr.responseText);
-                        alert(
-                            'An error occurred while deleting delay codes. Please check the console for more details.'
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            'n error occurred while deleting delay codes. Please check the console for more details' // Message
                         );
+                        // alert(
+                        //     'An error occurred while deleting delay codes. Please check the console for more details.'
+                        // );
                     }
                 });
             } else {
-                alert('Please select items to delete.');
+                // alert('Please select items to delete.');
+                renderFlasher(
+                    'error', // Type (success/error/warning/info)
+                    'Error', // Title
+                    'Please select items to delete' // Message
+                );
             }
         });
 

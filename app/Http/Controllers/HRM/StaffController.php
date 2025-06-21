@@ -96,6 +96,7 @@ class StaffController extends Controller
             Flasher::addError('Error: Please assign a role to the user.');
             return response()->json(['error' => 'Role not found'], 403);
         }
+        
 
         $roleLevel = $authUser->role->role_level;
         $airportId = $authUser->airport_id;

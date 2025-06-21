@@ -29,8 +29,9 @@
     #tableContainer .dataTables_length {
         padding-right: 1.25rem !important;
     }
-    #airlineFHRTable tbody tr{
-height: 30px !important;
+
+    #airlineFHRTable tbody tr {
+        height: 30px !important;
     }
 </style>
 <div class="add-button px-1 col-12 col-lg-12 text-center text-md-start desk">
@@ -345,7 +346,7 @@ height: 30px !important;
                             @foreach ($airport1 as $codes)
                                 <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
                                     data-iata="{{ $codes->iata_code }}">
-                                    {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                                    {{ $codes->iata_code }} | {{ $codes->icao_code }}
                                 </option>
                             @endforeach
                         </select>
@@ -540,9 +541,9 @@ height: 30px !important;
                 } else {
                     return $(
                         '<div class="airport-option">' +
-                        '<span class="airport-option-icao">' + (option.element.dataset.icao || ' ') +
+                        '<span class="airport-option-icao">' + (option.element.dataset.iata || ' ') +
                         '</span> | ' +
-                        '<span class="airport-option-iata">' + option.element.dataset.iata + '</span>' +
+                        '<span class="airport-option-iata">' + option.element.dataset.icao + '</span>' +
                         '</div>'
                     );
                 }
@@ -556,7 +557,7 @@ height: 30px !important;
                 if (option.text === "Select All") {
                     return "Select All";
                 } else {
-                    return option.element.dataset.icao + ' | ' + option.element.dataset.iata; // Display ICAO | IATA
+                    return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
                 }
             }
 

@@ -23,60 +23,50 @@ class GenericRoleAndPermissionSeeder extends Seeder
             'Admin' => [
                 'Airlines' => [
                     'Airline' => [
-                        'Create',
-                        'View',
-                        'Delete',
-                    ],
+                        'Airline Operator' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete',
+                            'Export',
+                        ],
 
-
-                    'Airline Operator' => [
-                        'Create',
-                        'View',
-                        'Edit',
-                        'Delete',
-                    ],
-                    'Airline Operator Export' => [
-                        'View',
-                    ],
-                    'Airline Operator Fillter' => [
-                        'View',
-                    ],
-                    'Airline Operator clipboard' => [
-                        'View',
-                    ],
-                    'Airline Info' => [
-                        'View',
-                        'Create',
-                    ],
-                    'Airline Service' => [
-                        'View'
-                    ],
-                    'Airline Handling Airport' => [
-                        'View',
-                        'Edit'
+                        'Airline Info' => [
+                            'View',
+                        ],
+                        'Airline Service' => [
+                            'View'
+                        ],
+                        'Airline Handling Airport' => [
+                            'View',
+                            'Edit'
+                        ],
                     ],
                     'Services' => [
-                        'Create',
-                        'View',
-                        'Edit',
-                        'Delete',
-                    ],
-                    'Services List' => [
+                        'Services List' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete',
+                            'Export'
 
-                        'View',
-
-                    ],
-                    'Services Log' => [
-
-                        'View',
-
-                    ],
-                    'Services Export' => [
-                        'View',
+                        ],
+                        'Services Log' => [
+                            'View',
+                        ],
                     ],
                     'Airline Reports' => [
                         'View'
                     ],
+                    'Airline Other Operator' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                        'Export'
+
+                    ],
+
                     'Airline Setting' => [
                         'Create'
                     ],

@@ -1823,6 +1823,116 @@
 
     }
 
+    // Save TRC data
+
+    var trcFieldsArray = [];
+    $(document).ready(function() {
+
+        $(document).on("change",
+            "#aircraft_type_id_trc,#uplifted,#altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
+            function() {
+                const fieldName = $(this).attr('name');
+                const fieldValue = $(this).val();
+
+                const existingFieldIndex = trcFieldsArray.findIndex(field => field.name === fieldName);
+
+                if (existingFieldIndex > -1) {
+                    trcFieldsArray[existingFieldIndex].value = fieldValue;
+                } else {
+                    trcFieldsArray.push({
+                        name: fieldName,
+                        value: fieldValue
+                    });
+                }
+            });
+    });
+
+    function trc_save() {
+
+        trcFieldsArray.push({
+            name: 'flight_id',
+            value: flight_id
+        });
+
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+        $.ajax({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            type: 'POST',
+            url: 'flight-comm/trc_save',
+            data: trcFieldsArray,
+            // data: {
+            //     flight_id: flight_id,  // Separately send flight_id for backend
+            //     trc_fields: trcFieldsArray  // TRC fields for Firebase/other processing
+            // },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
+            success: function(response) {
+
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+
+
+
+                trcFieldsArray.push(
+                    {
+                        name: 'aircraft_type_icao',
+                        value: response.aircraft_type_icao ?? ''
+                    },
+                    {
+                        name: 'aircraft_icao',
+                        value: response.aircraft_icao ?? ''
+                    }
+                );
+
+
+
+
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
+
+                            message: trcFieldsArray,
+                            message_type: 'trc',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
+
+                        toggleTabButton();
+                        trcFieldsArray = [];
+
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+
+                // if (response.status == 'success') {
+                //     if (loadChatsInterval) {
+                //         clearInterval(loadChatsInterval);
+                //     }
+                //     firstLoad = 0;
+                //     get_chat(flight_id);
+                //     playSendMessageBeep();
+                //     toggleTabButton();
+                //     seenMessage(flight_id);
+                //     // get_attach(flight_id);
+                //     loadChatsInterval = setInterval(function() {
+                //         get_chat(flight_id);
+                //     }, 5000);
+                // }
+            },
+            error: function() {
+                alert('Error occurred.');
+            },
+        });
+    }
+
     // Save SSR data
     function ssr_save() {
         var flight_id = document.getElementById('c_flight_id').value;
@@ -2572,6 +2682,10 @@
                     const html = simpleMessageView(msg, lastSenderId);
                     chatBox.innerHTML += html;
                     lastSenderId = msg.sender_id; // 🔄 Update after rendering
+                } else if (msg.message_type == "trc") {
+                    const html = trcMessageView(msg, lastSenderId);
+                    chatBox.innerHTML += html;
+                    lastSenderId = msg.sender_id;
                 } else if (msg.message_type == "ssr") {
                     const html = ssrMessageView(msg, lastSenderId);
                     chatBox.innerHTML += html;
@@ -2665,6 +2779,253 @@
 
         return html;
     }
+
+    // TRC Message View load From Firebase
+
+    function trcMessageView(msg, lastSenderId) {
+        let html = '';
+
+        let date = new Date();
+        if (msg.created_at?.seconds) {
+            date = new Date(msg.created_at.seconds * 1000);
+        } else if (msg.created_at) {
+            date = new Date(msg.created_at);
+        }
+
+        const formattedTime = new Intl.DateTimeFormat('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        }).format(date).replace(',', '');
+
+        const sender = getUserById(msg.sender_id);
+        const initials = sender.name.split(' ').map(w => w.charAt(0).toUpperCase()).join('');
+        const profile = sender.avatar
+            ? `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`
+            : initials;
+
+        const nameHtml = lastSenderId !== msg.sender_id
+            ? `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding:3px 0; font-size: 11px;">${sender.name} - ${sender.airport?.iata_code}</div>`
+            : '';
+
+        const messageArray = Array.isArray(msg.message) ? msg.message : [];
+        let messageData = {};
+        messageArray.forEach(field => {
+            if (field?.name && field.value !== undefined && field.value !== null && field.value !== '') {
+                messageData[field.name.toLowerCase()] = String(field.value).trim();
+            }
+        });
+
+        // Group 1: Aircraft Info
+        const group1Data = {
+            aircraft_type_id: messageData.aircraft_type_icao || '',
+            aircraft_id: messageData.aircraft_icao || '',
+            gate_trc: messageData.gate_trc || '',
+            stand: messageData.stand || '',
+            baggage_belt_trc: messageData.baggage_belt_trc || ''
+        };
+
+        let group_1 = '';
+        if (Object.values(group1Data).some(val => val !== '')) {
+            group_1 += `
+        <table class="table chat-table">
+            <thead>
+                <tr>
+                    <td>AIRCRAFT TYPE</td>
+                    <td>AIRCRAFT REGN</td>
+                    <td>GATE</td>
+                    <td>STAND</td>
+                    <td>BAGGAGE BELT</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>${group1Data.aircraft_type_id}</td>
+                    <td>${group1Data.aircraft_id}</td>
+                    <td>${group1Data.gate_trc}</td>
+                    <td>${group1Data.stand}</td>
+                    <td>${group1Data.baggage_belt_trc}</td>
+                </tr>
+            </tbody>
+        </table>`;
+        }
+
+        // Group 2: Contact Info
+        const group2Data = {
+            name: messageData.name || '', mobile: messageData.mobile || '', remarks: messageData.remarks || ''
+        };
+
+        let group_2 = '';
+        if (Object.values(group2Data).some(val => val !== '')) {
+            group_2 += `
+        <table class="table chat-table">
+            <tbody>
+                <tr>
+                    <td>Name</td>
+                    <td>${group2Data.name}</td>
+                    <td>Mobile</td>
+                    <td>${group2Data.mobile}</td>
+                </tr>
+                <tr>
+                    <td>Remarks</td>
+                    <td colspan="3">${group2Data.remarks}</td>
+                </tr>
+            </tbody>
+        </table>`;
+        }
+
+        // Group 3: A/C Data
+        const group3Data = {
+            crew: messageData.crew || '', pantry: messageData.pantry || '',
+            captain: messageData.captain || '', dow: messageData.dow || '',
+            doi_trc: messageData.doi_trc || '', mtow: messageData.mtow || '',
+            rtow: messageData.rtow || ''
+        };
+
+        let group_3 = '';
+        if (Object.values(group3Data).some(val => val !== '')) {
+            group_3 += `
+        <table class="table chat-table">
+            <thead>
+                <tr>
+                    <th colspan="8">A/C Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>CREW</td>
+                    <td>${group3Data.crew}</td>
+                    <td>PANTRY</td>
+                    <td>${group3Data.pantry}</td>
+                    <td>CAPTAIN</td>
+                    <td colspan="3">${group3Data.captain}</td>
+                </tr>
+                <tr>
+                    <td>DOW</td>
+                    <td>${group3Data.dow}</td>
+                    <td>DOI</td>
+                    <td>${group3Data.doi_trc}</td>
+                    <td>MTOW</td>
+                    <td>${group3Data.mtow}</td>
+                    <td>RTOW</td>
+                    <td>${group3Data.rtow}</td>
+                </tr>
+            </tbody>
+        </table>`;
+        }
+
+        const group4Data = {
+            before_arrival: messageData.before_arrival || '',
+            before_departure: messageData.before_departure || '',
+            after_departure: messageData.after_departure || ''
+        };
+
+        let group_4 = '';
+        if (Object.values(group4Data).some(val => val !== '')) {
+            group_4 += `
+        <table class="table chat-table">
+            <thead>
+                <tr>
+                    <th colspan="8">F.O.D.</th>
+                </tr>
+            </thead>
+            <tbody>`;
+
+            if (group4Data.before_arrival) {
+                group_4 += `
+            <tr>
+                <td>Before Arrival</td>
+                <th>${group4Data.before_arrival}</th>
+            </tr>`;
+            }
+
+            if (group4Data.before_departure) {
+                group_4 += `
+            <tr>
+                <td>Before Departure</td>
+                <th>${group4Data.before_departure}</th>
+            </tr>`;
+            }
+
+            if (group4Data.after_departure) {
+                group_4 += `
+            <tr>
+                <td>After Departure</td>
+                <th>${group4Data.after_departure}</th>
+            </tr>`;
+            }
+
+            group_4 += `</tbody></table>`;
+        }
+
+        // Group 5: Fuel Data
+        const fuelData = {
+            taxi: messageData.taxi || '', block: messageData.block || '',
+            trip: messageData.trip || '', eet: messageData.eet || '',
+            tof_fuel: messageData.tof_fuel || '', uplifted: messageData.uplifted || '',
+            altn: messageData.altn || ''
+        };
+
+        let group_5 = '';
+        const hasFuelData = Object.values(fuelData).some(val => val !== '');
+
+        if (hasFuelData) {
+            group_5 += `
+    <table class="table chat-table">
+        <thead>
+            <tr>
+                <th colspan="8">Fuel Data</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>TAXI</td>
+                <td>${fuelData.taxi}</td>
+                <td>BLOCK FUEL</td>
+                <td>${fuelData.block}</td>
+                <td>TRIP</td>
+                <td>${fuelData.trip}</td>
+                <td>E.E.T.</td>
+                <td>${fuelData.eet}</td>
+            </tr>
+            <tr>
+                <td>TOF</td>
+                <td>${fuelData.tof_fuel}</td>
+                <td>UPLIFTED</td>
+                <td>${fuelData.uplifted}</td>
+                <td>ALTN</td>
+                <td>${fuelData.altn}</td>
+            </tr>
+        </tbody>
+    </table>`;
+        }
+
+
+
+        const tablesHtml = group_1 + group_2 + group_3 + group_4 + group_5;
+
+        html = `
+        <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+                ${profile}
+            </div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">TRC</span>
+                ${nameHtml}
+                ${tablesHtml}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+
+        return html;
+    }
+
+
+
 
     // SSR Message View load From Firebase
     function ssrMessageView(msg, lastSenderId) {
@@ -3560,66 +3921,7 @@
     /*
     FOR TRC
     */
-    var trcFieldsArray = [];
-    $(document).ready(function() {
 
-        $(document).on("change",
-            "#aircraft_type_id_trc,#uplifted,#altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
-            function() {
-                const fieldName = $(this).attr('name');
-                const fieldValue = $(this).val();
-
-                const existingFieldIndex = trcFieldsArray.findIndex(field => field.name === fieldName);
-
-                if (existingFieldIndex > -1) {
-                    trcFieldsArray[existingFieldIndex].value = fieldValue;
-                } else {
-                    trcFieldsArray.push({
-                        name: fieldName,
-                        value: fieldValue
-                    });
-                }
-            });
-    });
-
-    function trc_save() {
-        trcFieldsArray.push({
-            name: 'flight_id',
-            value: flight_id
-        });
-        $.ajax({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            type: 'POST',
-            url: 'flight-comm/trc_save',
-            data: trcFieldsArray,
-            beforeSend: function() {
-                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
-            },
-            success: function(response) {
-                trcFieldsArray = [];
-                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                if (response.status == 'success') {
-                    if (loadChatsInterval) {
-                        clearInterval(loadChatsInterval);
-                    }
-                    firstLoad = 0;
-                    get_chat(flight_id);
-                    playSendMessageBeep();
-                    toggleTabButton();
-                    seenMessage(flight_id);
-                    // get_attach(flight_id);
-                    loadChatsInterval = setInterval(function() {
-                        get_chat(flight_id);
-                    }, 5000);
-                }
-            },
-            error: function() {
-                alert('Error occurred.');
-            },
-        });
-    }
     /*
     FOR TRC
     */
