@@ -1,12 +1,11 @@
-
 <div class="table-responsive">
     <table class="table dataTable no-footer mt-4 tableStandard" id="staffEquipmentTable">
         <thead>
             <tr>
                 <th class="text-center align-middle text-nowrap px-5">No</th>
+                <th class="text-center align-middle text-nowrap px-5">Equipment Name</th>
                 <th class="text-center align-middle text-nowrap px-5">Equipment ID</th>
                 <th class="text-center align-middle text-nowrap px-5">Equipment Type</th>
-                <th class="text-center align-middle text-nowrap px-5">Equipment Name</th>
                 <th class="text-center align-middle text-nowrap px-5">Model</th>
                 <th class="text-center align-middle text-nowrap px-5">Serial Number</th>
                 <th class="text-center align-middle text-nowrap px-5">Registration Number
@@ -58,22 +57,22 @@
                         <div class="col-sm-12 d-flex mt-7">
                             <label class="w-225px">Operating Hours</label>
                             <div class="input-group">
-                                <input type="number" placeholder="Hours" autocomplete="off" class="input rounded" id="eq_operating_hours"
-                                    value="">
+                                <input type="number" placeholder="Hours" autocomplete="off" class="input rounded"
+                                    id="eq_operating_hours" value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-7">
                             <label class="w-225px">Mileage/Usage Count</label>
                             <div class="input-group">
-                                <input type="number" placeholder="KM's" autocomplete="off" class="input rounded" id="eq_mileage"
-                                    value="">
+                                <input type="number" placeholder="KM's" autocomplete="off" class="input rounded"
+                                    id="eq_mileage" value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-7 mb-3">
                             <label class="w-225px"> Fuel Consumption</label>
                             <div class="input-group">
-                                <input type="number" placeholder="Gallons" autocomplete="off" class="input rounded" id="eq_fuel_consumption"
-                                    value="">
+                                <input type="number" placeholder="Gallons" autocomplete="off" class="input rounded"
+                                    id="eq_fuel_consumption" value="">
                             </div>
                         </div>
 
@@ -165,6 +164,10 @@
                         searchable: false
                     },
                     {
+                        data: 'equipment_name',
+                        name: 'equipment_name'
+                    },
+                    {
                         data: 'equipment_id',
                         name: 'equipment_id'
                     },
@@ -172,10 +175,7 @@
                         data: 'equipment_type',
                         name: 'equipment_type'
                     },
-                    {
-                        data: 'equipment_name',
-                        name: 'equipment_name'
-                    },
+
                     {
                         data: 'model',
                         name: 'model'

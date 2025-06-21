@@ -1791,7 +1791,7 @@
                             '<div class="airport-option">' +
                             '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
                             '</span> | ' +
-                            '<span class="airport-option-icao">' + (option.element.dataset.position || ' ') +
+                            '<span class="airport-option-position">' + (option.element.dataset.position || ' ') +
                             '</span> | ' +
                             '<span class="airport-option-name">' + option.element.dataset.name + '</span>' +
                             '</div>'

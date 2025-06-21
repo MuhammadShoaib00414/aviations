@@ -513,45 +513,49 @@
                     return;
                 }
 
-                $.ajax({
-                    url: "{{ route('admin.airline.flight-number.delete_selected') }}",
-                    type: 'DELETE',
-                    data: {
-                        ids: selectedIds,
-                    },
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    success: function(data) {
-                        if (data.status == false) {
+                if (confirm('Are you sure you want to delete the selected items?')) {
+                    $.ajax({
+                        url: "{{ route('admin.airline.flight-number.delete_selected') }}",
+                        type: 'DELETE',
+                        data: {
+                            ids: selectedIds,
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(data) {
+                            if (data.status == false) {
+                                renderFlasher(
+                                    'error', // Type (success/error/warning/info)
+                                    'Error', // Title
+                                    'Failed to remove flight number.' // Message
+                                );
+                                // toastr.error("", "Failed to remove flight number", '');
+                            } else {
+                                renderFlasher(
+                                    'success', // Type (success/error/warning/info)
+                                    'Success', // Title
+                                    'Flight number deleted.' // Message
+                                );
+                                // toastr.success("", data.message, '');
+                                $("#selectAllFNCheckbox").prop('checked', false);
+                                FlightNumberTable.ajax.reload();
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr
+                                .responseJSON.message : "Failed to remove flight number";
                             renderFlasher(
                                 'error', // Type (success/error/warning/info)
                                 'Error', // Title
-                                'Failed to remove flight number.' // Message
+                                errorMessage // Message
                             );
-                            // toastr.error("", "Failed to remove flight number", '');
-                        } else {
-                             renderFlasher(
-                                'success', // Type (success/error/warning/info)
-                                'Success', // Title
-                                'Flight number deleted.' // Message
-                            );
-                            // toastr.success("", data.message, '');
-                            $("#selectAllFNCheckbox").prop('checked', false);
-                            FlightNumberTable.ajax.reload();
+                            // toastr.error("", errorMessage, '');
                         }
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to remove flight number";
-                        renderFlasher(
-                            'error', // Type (success/error/warning/info)
-                            'Error', // Title
-                            errorMessage // Message
-                        );
-                        // toastr.error("", errorMessage, '');
-                    }
-                });
+                    });
+                }
+
             });
 
             $(document).on('click', '.deleteFlightNumber', function() {
