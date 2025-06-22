@@ -40,7 +40,7 @@ class ScrapFlightPositionJob implements ShouldQueue
 
     public function handle()
     {
-        dd($this->name);
+        // dd($this->name);
         $curl = curl_init();
         curl_setopt_array($curl, [
             CURLOPT_URL => "https://flightradar24-com.p.rapidapi.com/v2/flights/search?query={$this->name}",
