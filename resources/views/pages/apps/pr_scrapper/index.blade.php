@@ -203,16 +203,32 @@
                 </div>
             </div>
             <div class="card-footer p-3">
-                <div class="d-flex justify-content-end pe-3">
-                    {{-- <button type="submit"
-                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetSearchForm"
-                        fdprocessedid="fqx5rw">
-                        Reset
-                        <i class="fa-refresh  fa-solid"></i> </button> --}}
-                    <button type="submit"
-                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px" fdprocessedid="69pauh">
-                        Search <i class="fa-search  fa-solid"></i>
-                    </button>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="chk_airline" id="ecRadio" value="EC">
+                                <label class="form-check-label" for="ecRadio">EC</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="chk_airline" id="u2Radio" value="U2">
+                                <label class="form-check-label" for="u2Radio">U2</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex justify-content-end pe-3">
+                            {{-- <button type="submit"
+                                class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetSearchForm"
+                                fdprocessedid="fqx5rw">
+                                Reset
+                                <i class="fa-refresh  fa-solid"></i> </button> --}}
+                            <button type="submit"
+                                class="submitButton h-30px d-flex justify-content-between align-items-center w-95px" fdprocessedid="69pauh">
+                                Search <i class="fa-search  fa-solid"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </form>
@@ -234,6 +250,7 @@
                     <thead>
                         <tr>
                             <th class="text-center align-middle text-nowrap">No</th>
+                            <th class="text-center align-middle text-nowrap">Sel</th>
                             <th class="text-center align-middle text-nowrap">Flight Number</th>
                             <th class="text-center align-middle text-nowrap">DEP Airport</th>
                             <th class="text-center align-middle text-nowrap">PR STD</th>
@@ -284,6 +301,8 @@
             });
 
             $(document).on('click','#saveScrapperDate',function(e){
+                var selectedAirline = $('input[name="chk_airline"]:checked').val();
+
                 e.preventDefault();
                 $.ajaxSetup({
                     headers: {
@@ -293,17 +312,15 @@
                 $.ajax({
                     url: "{{ route('admin.prScrapperSave') }}",
                     method: 'POST',
-                    data: JSON.stringify(tableData),
-                    contentType: "application/json",
+                    data: {"flights":tableData,"chk_airline":selectedAirline},
+                    {{-- contentType: "application/json", --}}
                     beforeSend: function() {
                         $('#loader').show();
                     },
                     success: function(response) {
                         $('#loader').hide();
                         renderFlashMessage();
-                        {{-- setTimeout(function() {
-                            location.reload();
-                        }, 5000); --}}
+                       
                     },
                     error: function(xhr, status, error) {
                         $('#loader').hide();
@@ -333,6 +350,16 @@
                             name: 'index',
                             render: function(data, type, row, meta) {
                                 return meta.row + 1;
+                            }
+                        },
+                        {
+                            data: null,
+                            name: 'checkbox',
+                            orderable: false,
+                            searchable: false,
+                            className: 'text-center',
+                            render: function(data, type, row, meta) {
+                                return `<input type="checkbox" class="row-checkbox" data-index="${meta.row}" ${row.checked ? 'checked' : ''}>`;
                             }
                         },
                         {
@@ -378,6 +405,15 @@
                     ]
                 });
             }
+
+            $(document).on('change', '.row-checkbox', function () {
+                var index = $(this).data('index');
+                var isChecked = $(this).is(':checked');
+
+                if (tableData[index]) {
+                    tableData[index].checked = isChecked;
+                }
+            });
 
         	jQuery('#from_date, #to_date').datetimepicker({
                 format: 'Y-m-d',
