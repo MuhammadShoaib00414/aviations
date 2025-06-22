@@ -164,6 +164,7 @@ class FlightPositionController extends Controller
                     ];
                 }
                 
+                
                 // Calculate aircraft rotation for the last waypoint
                 $aircraftRotation = 0;
                 if (count($waypoints) >= 2) {
