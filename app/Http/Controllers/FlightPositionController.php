@@ -64,7 +64,7 @@ class FlightPositionController extends Controller
                 ->whereNotNull('iata_code')
                 ->select(['id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude', 'city', 'country_id', 'handling_airport'])
                 ->with('country:id,name')
-                ->limit(500) // Move limit before get()
+                // ->limit(500) // Move limit before get()
                 ->get()
                 ->map(function ($airport) {
                     return [
@@ -104,7 +104,21 @@ class FlightPositionController extends Controller
         $startDate = Carbon::parse($request->get('start_date', $startOfDay));
         $endDate = Carbon::parse($request->get('end_date', $endOfDay));
         $airline_id = $request->get('airline');
-        $airport_id = $request->get('airport');
+        $airport_id = $request->get('airport_id');
+
+        // Filter flights by selected airport if airport_id is provided
+        if ($airport_id && $airport_id != 'all') {
+            $flights_id = array_filter($flights_id, function($flightId) use ($airport_id) {
+                $flight = DB::table('flights')
+                    ->where('id', $flightId)
+                    ->where(function ($query) use ($airport_id) {
+                        $query->where('departure_airport_id', $airport_id)
+                              ->orWhere('arrival_airport_id', $airport_id);
+                    })
+                    ->first();
+                return $flight !== null;
+            });
+        }
 
 
 

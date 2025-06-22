@@ -135,6 +135,91 @@
                 left: 0px;
             }
 
+            .timeline-desc.mt-1.w-370px.redLine::before {
+
+                content: "";
+
+                position: absolute;
+
+                width: 7px;
+
+                min-height: 48.75px;
+
+                background-color: #eb2226;
+
+                border: 0.2px solid #ebecee;
+
+                top: 0px;
+
+                left: 0px;
+
+            }
+
+
+
+            .timeline-desc.mt-1.cancelled.redLine::before {
+
+                content: "";
+
+                position: absolute;
+
+                width: 7px;
+
+                min-height: 67px;
+
+                background-color: #eb2226;
+
+                border: 1px solid #ebecee;
+
+                top: 0px;
+
+                left: 0px;
+
+            }
+
+
+
+            .timeline-desc.mt-1.w-370px.greenLine::before {
+
+                content: "";
+
+                position: absolute;
+
+                width: 7px;
+
+                min-height: 48.75px;
+
+                background-color: rgb(12, 175, 85) !important;
+
+                border: 0.2px solid #ebecee;
+
+                top: 0px;
+
+                left: 0px;
+
+            }
+
+
+
+            .timeline-desc.mt-1.cancelled.greenLine::before {
+
+                content: "";
+
+                position: absolute;
+
+                width: 7px;
+
+                min-height: 67px;
+
+                background-color: rgb(12, 175, 85) !important;
+
+                border: 1px solid #ebecee;
+
+                top: 0px;
+
+                left: 0px;
+
+            }
             .timeline.timeline-5 .timeline-items .timeline-item:last-child {
                 border-bottom: 1px solid lightgray;
             }
@@ -1358,9 +1443,16 @@
                 zoom: 6
             };
 
-            // Initialize map with dynamic coordinates
+            // Store initial zoom level and set minimum zoom limit
+            var initialZoom = mapConfig.zoom;
+            var minZoom = Math.max(1, initialZoom - 4); // 4 steps down from initial zoom
+            var maxZoom = 18; // Maximum zoom level
+
+            // Initialize map with dynamic coordinates and zoom restrictions
             var map = L.map('map', {
-                attributionControl: false // We'll add our own attribution control
+                attributionControl: false, // We'll add our own attribution control
+                minZoom: minZoom, // Set minimum zoom for all zoom methods
+                maxZoom: maxZoom  // Set maximum zoom for all zoom methods
             }).setView([mapConfig.lat, mapConfig.lng], mapConfig.zoom);
 
             // Add OSMap branding and attribution
@@ -1389,11 +1481,6 @@
             // Add zoom controls
             // Remove default zoom controls
             map.removeControl(map.zoomControl);
-
-            // Store initial zoom level and set minimum zoom limit
-            var initialZoom = mapConfig.zoom;
-            var minZoom = Math.max(1, initialZoom - 4); // 4 steps down from initial zoom
-            var maxZoom = 18; // Maximum zoom level
 
             // Add custom zoom control
             var customZoomControl = L.control({
@@ -1487,6 +1574,40 @@
             };
 
             customZoomControl.addTo(map);
+
+            // Add zoom event listener to enforce restrictions and provide feedback
+            map.on('zoom', function(e) {
+                var currentZoom = map.getZoom();
+                
+                // Ensure zoom stays within bounds (additional safety check)
+                if (currentZoom < minZoom) {
+                    map.setZoom(minZoom);
+                } else if (currentZoom > maxZoom) {
+                    map.setZoom(maxZoom);
+                }
+            });
+
+            // Add zoomstart event to provide visual feedback when hitting limits
+            map.on('zoomstart', function(e) {
+                var currentZoom = map.getZoom();
+                
+                // Show temporary notification if trying to zoom beyond limits
+                if (currentZoom <= minZoom) {
+                    // Create temporary notification for minimum zoom limit
+                    var notification = L.control({position: 'topleft'});
+                    notification.onAdd = function(map) {
+                        var div = L.DomUtil.create('div', 'zoom-limit-notification');
+                        div.innerHTML = '<div style="background: rgba(235, 34, 38, 0.9); color: white; padding: 8px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">Maximum zoom-out reached</div>';
+                        return div;
+                    };
+                    notification.addTo(map);
+                    
+                    // Remove notification after 2 seconds
+                    setTimeout(function() {
+                        map.removeControl(notification);
+                    }, 2000);
+                }
+            });
 
             // Calculate bearing between two points (for aircraft rotation)
             function calculateBearing(lat1, lng1, lat2, lng2) {
@@ -2770,6 +2891,34 @@ display:none !important
                         }
                     }).addTo(map);
                 });
+
+            // Handle airport link clicks
+            document.querySelectorAll('.airport-link').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const airportId = this.getAttribute('data-airport-id');
+
+                    // Update active state
+                    document.querySelectorAll('.airport-link').forEach(function (l) {
+                        l.classList.remove('fw-bold', 'text-primary');
+                        l.classList.add('text-light');
+                    });
+
+                    this.classList.remove('text-light');
+                    this.classList.add('fw-bold', 'text-primary');
+
+                    // Reload page with airport filter
+                    const url = new URL(window.location);
+                    if (airportId === 'all') {
+                        url.searchParams.delete('airport_id');
+                    } else {
+                        url.searchParams.set('airport_id', airportId);
+                    }
+
+                    window.location.href = url.toString();
+                });
+            });
 
         });
     </script>
