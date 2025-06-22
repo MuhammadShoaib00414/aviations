@@ -190,6 +190,10 @@ class FlightWatchController extends Controller
                 $query->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
                       ->orWhereBetween('scheduled_departure_time', [$startDate, $endDate]);
             })
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
+            })
             ->when($airport_id, function ($query) use ($airport_id) {
                 $query->where(function ($subQuery) use ($airport_id) {
                     $subQuery->whereIn('departure_airport_id', $airport_id)
@@ -355,10 +359,28 @@ class FlightWatchController extends Controller
                 'aircraft_type_icao' => $aircraft_type_icao
             ]);
 
+            if (config("settings.FW_STATION")) {
+                if ($isDepartureHandling) {
+                    $group = "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='" . route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) . "'>
+                            <span class='groupIataCode'>{$schedule->departureAirport->iata_code}</span>
+                            <span class='groupCodeSeparator'>|</span>
+                            <span class='groupIcaoCode'>{$schedule->departureAirport->icao_code}</span>
+                        </a>";
+                } else {
+                    $group = "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='" . route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) . "'>
+                            <span class='groupIataCode'>{$schedule->arrivalAirport->iata_code}</span>
+                            <span class='groupCodeSeparator'>|</span>
+                            <span class='groupIcaoCode'>{$schedule->arrivalAirport->icao_code}</span>
+                        </a>";
+                }
+            } else {
+                $group = "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='".route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit'])."'><img class='flight-watch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>";
+            }
+
             $data[] = [
                 'start_date'    => $start_datetime,
                 'end_date'      => $end_datetime,
-                'group'         => "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='".route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit'])."'><img class='flight-watch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>",
+                'group'         => $group,
                 'className'     => $className,
                 'content'       => $content,
                 'std'           => formatTimestamps($flight->std),

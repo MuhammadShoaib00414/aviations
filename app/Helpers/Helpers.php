@@ -1513,16 +1513,14 @@ if (!function_exists('MVTHandler')) {
         if ($flight_exist) {
             
             $std = $flight_exist->std;
-            // $atd = "2025-06-20 07:10:00";
-            // echo "STD ".$std."<br>";
-            // echo "ATD ".$atd;
-            $std = Carbon::parse($std);
-            $atd = Carbon::parse($atd);
+           
+            $stdParse = Carbon::parse($std);
+            $atdParss = Carbon::parse($atd);
             
             $isUpdateAtd = true;
 
-            if ($atd->lessThan($std)) {
-                if ($std->diffInHours($atd) <= 3) {
+            if ($atdParss->lessThan($stdParse)) {
+                if ($stdParse->diffInHours($atdParss) <= 3) {
                     $isUpdateAtd = true;
                     // 3 ghanty se zyada chhota nahi hai -> update karo
                 } else {
@@ -1531,13 +1529,6 @@ if (!function_exists('MVTHandler')) {
                 }
             }
             
-            // if ($isUpdateAtd) {
-            //     dd("Update ho");
-            // } else {
-            //     dd("Update na ho");
-            // }
-            // die();
-
             if ($rtr) {
                 // In-case of RR (Return to Ramp)
                 $duplicate = $flight_exist->replicate([

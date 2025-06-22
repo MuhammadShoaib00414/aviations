@@ -12,6 +12,15 @@
     <meta name="keywords" content="" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script>
+        //For flight watch left side grouping
+        var fwGroupsWidth = "100px";
+        const FW_STATION = "{{config('settings.FW_STATION')}}";
+        if(FW_STATION){
+            fwGroupsWidth = "117px";
+        }
+        //For flight watch left side grouping
+
+
         var timeline_range = 24;
         var $timelinePeriod = 24;
 
