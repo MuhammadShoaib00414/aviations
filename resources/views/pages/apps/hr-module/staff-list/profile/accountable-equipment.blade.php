@@ -4,9 +4,9 @@
         <thead>
             <tr>
                 <th class="text-center align-middle text-nowrap px-5">No</th>
+                <th class="text-center align-middle text-nowrap px-5">Equipment Name</th>
                 <th class="text-center align-middle text-nowrap px-5">Equipment ID</th>
                 <th class="text-center align-middle text-nowrap px-5">Equipment Type</th>
-                <th class="text-center align-middle text-nowrap px-5">Equipment Name</th>
                 <th class="text-center align-middle text-nowrap px-5">Model</th>
                 <th class="text-center align-middle text-nowrap px-5">Serial Number</th>
                 <th class="text-center align-middle text-nowrap px-5">Registration Number
@@ -169,6 +169,10 @@
                         name: 'DT_RowIndex'
                     },
                     {
+                        data: 'equipment_name',
+                        name: 'equipment_name'
+                    },
+                    {
                         data: 'equipment_id',
                         name: 'equipment_id'
                     },
@@ -176,10 +180,7 @@
                         data: 'equipment_type',
                         name: 'equipment_type'
                     },
-                    {
-                        data: 'equipment_name',
-                        name: 'equipment_name'
-                    },
+                    
                     {
                         data: 'model',
                         name: 'model'

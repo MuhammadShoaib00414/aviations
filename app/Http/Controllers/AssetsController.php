@@ -13,6 +13,7 @@ use App\Models\Admin\Airport;
 use App\Models\AssetAssignment;
 use App\Models\HRM\Employee as HRMEmployee;
 use App\Models\Module;
+use App\Models\User;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -50,7 +51,7 @@ class AssetsController extends Controller
         $assetTypes = AssetType::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $departments = Department::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $positions = Position::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
-        $employees = Employee::where('deleted_at', null)->orderBy('name', 'asc')->with(['airport:id,name,iata_code','position:id,name'])->get();
+        $employees = Employee::where('deleted_at', null)->orderBy('name', 'asc')->with(['airport:id,name,iata_code', 'position:id,name'])->get();
         $handling = airport::select('id', 'iata_code')->where('handling_airport', 1)->get();
         return view('pages.apps.assets.index', compact('assetTypes', 'departments', 'positions', 'employees', 'handling'));
     }
@@ -170,7 +171,7 @@ class AssetsController extends Controller
 
 
         // Save User Activity Here
-        
+
         $oldValues = [
             'Name' => ucwords($assetType->name),
         ];
@@ -1484,7 +1485,8 @@ class AssetsController extends Controller
             ->addColumn('assigned_by', function ($row) {
                 //                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
                 //                return $assignedBy ?? '-';
-                $employee = Employee::find($row->assigned_by);
+                $user = User::find($row->assigned_by);
+                $employee = Employee::where('user_id', $user->id)->first();
                 return $employee ? $employee?->name : '-';
             })
             ->addColumn('assignment_date', function ($row) {
@@ -1542,7 +1544,8 @@ class AssetsController extends Controller
             ->addColumn('assigned_by', function ($row) {
                 //                $assignedBy = Employee::where('id', $row->employee_id)->first()->name;
                 //                return $assignedBy ?? '-';
-                $employee = Employee::find($row->assigned_by);
+                $user = User::find($row->assigned_by);
+                $employee = Employee::where('user_id', $user->id)->first();
                 return $employee ? $employee?->name : '-';
             })
 

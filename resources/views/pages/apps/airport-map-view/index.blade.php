@@ -135,6 +135,83 @@
                 left: 0px;
             }
 
+            .timeline-desc.mt-1.cancelled.defaultLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 67px;
+                background-color: #ffffff;
+                border: 1px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
+
+            .timeline-desc.mt-1.w-370px.lightGrayLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 48.75px;
+                background-color: #959595;
+                border: 0.2px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
+
+            .timeline-desc.mt-1.cancelled.lightGrayLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 67px;
+                background-color: #959595;
+                border: 1px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
+
+            .timeline-desc.mt-1.w-370px.redLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 48.75px;
+                background-color: #eb2226;
+                border: 0.2px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
+
+            .timeline-desc.mt-1.cancelled.redLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 67px;
+                background-color: #eb2226;
+                border: 1px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
+
+            .timeline-desc.mt-1.w-370px.greenLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 48.75px;
+                background-color: rgb(12, 175, 85) !important;
+                border: 0.2px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
+
+            .timeline-desc.mt-1.cancelled.greenLine::before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                min-height: 67px;
+                background-color: rgb(12, 175, 85) !important;
+                border: 1px solid #ebecee;
+                top: 0px;
+                left: 0px;
+            }
+
             .timeline.timeline-5 .timeline-items .timeline-item:last-child {
                 border-bottom: 1px solid lightgray;
             }
@@ -343,12 +420,19 @@
                 width: 62px !important;
             }
 
+            .text-danger.fw-semibold.fs-xxl-8.fs-9.align-items.ms-2 {
+                font-size: 0.75rem !important;
+                margin-right: 0px !important
+            }
+
             .text-danger.fw-semibold.fs-xxl-8.fs-9.align-items {
-                font-size: 0.75rem !important
+                font-size: 0.75rem !important;
+                margin-right: -0.75rem !important
             }
 
             .text-success.fw-semibold.fs-xxl-8.fs-9.align-items {
-                font-size: 0.75rem !important
+                font-size: 0.75rem !important;
+                margin-right: -0.75rem !important
             }
 
             .w-65px.mh-21px {
@@ -448,6 +532,10 @@
                 top: 2px;
                 font-size: 0.75rem !important;
                 margin-top: 1px;
+            }
+
+            .text-red {
+                color: #d80202 !important
             }
         </style>
     @endpush
@@ -1890,115 +1978,59 @@
 
             // Add aircraft markers with labels and trajectory lines to map
             flightData.forEach(function (point, index) {
-                if (point.flight_position?.lat && point.flight_position?.lon) {
-                    let iconColor;
-                    switch (index % 3) {
-                        case 0:
-                            iconColor = 'purple';
-                            break;
-                        case 1:
-                            iconColor = 'blue';
-                            break;
-                        default:
-                            iconColor = 'cyan';
-                    }
+                const markerId = point.flight_position?.flight_id || `marker_${index}`;
+                if (point.flight_position?.lat && point.flight_position?.lon && markers[markerId]) {
+                    const markerGroup = markers[markerId];
+                    const layers = markerGroup.getLayers();
 
-                    // Create flight roadmap if waypoints exist
-                    if (point.flight_trajectory && point.flight_trajectory.waypoints && point.flight_trajectory.waypoints.length >= 1) {
-                        const trajectory = point.flight_trajectory;
-                        const flightId = point.flight_position?.flight_id || `flight_${index}`;
+                    if (layers.length >= 2) {
+                        const label = layers[0]; // Badge label (first in group)
+                        const marker = layers[1]; // Aircraft marker (second in group)
 
-                        // Create flight roadmap connecting all waypoints
-                        if (trajectory.waypoints.length >= 2) {
-                            const waypointCoords = trajectory.waypoints.map(waypoint => [waypoint.lat, waypoint.lon]);
+                        // Get the current rotation from the marker (leaflet-rotatedmarker)
+                        let currentRotation = 0;
 
-                            const trajectoryLine = L.polyline(waypointCoords, {
-                                color: '#0077b6',
-                                weight: 3,
-                                opacity: 0.8,
-                                interactive: false // Don't interfere with map interactions
-                            });
-
-                            trajectoryLine.addTo(map);
-
-                            // Store trajectory line reference
-                            trajectoryLines[flightId] = trajectoryLine;
-                        } else if (trajectory.waypoints.length === 1) {
-                            // For single waypoint, draw a short, light line
-                            const singleWaypoint = trajectory.waypoints[0];
-                            const shortLineDistance = 0.01; // Small distance for the short line
-                            // console.log('rotation new', rotation);
-
-                            // Use a default rotation value since rotation might not be calculated yet
-                            const safeRotation = typeof rotation !== 'undefined' ? rotation : 0;
-
-                            // Create a short line in the direction of aircraft rotation or default direction
-                            const lineEndLat = singleWaypoint.lat + (shortLineDistance * Math.cos(safeRotation * Math.PI / 180));
-                            const lineEndLon = singleWaypoint.lon + (shortLineDistance * Math.sin(safeRotation * Math.PI / 180));
-
-                            const shortLine = L.polyline([
-                                [singleWaypoint.lat, singleWaypoint.lon],
-                                [lineEndLat, lineEndLon]
-                            ], {
-                                color: '#0077b6',
-                                weight: 2,
-                                opacity: 0.4, // Light opacity for single waypoint
-                                interactive: false
-                            });
-
-                            shortLine.addTo(map);
-
-                            // Store trajectory line reference
-                            trajectoryLines[flightId] = shortLine;
+                        // Try to get rotation from leaflet-rotatedmarker
+                        if (marker.options && marker.options.rotationAngle) {
+                            currentRotation = marker.options.rotationAngle;
+                        } else if (marker._rotationAngle !== undefined) {
+                            currentRotation = marker._rotationAngle;
                         }
 
-                        // Add waypoint markers (except the last one where aircraft will be)
-                        trajectory.waypoints.forEach((waypoint, wpIndex) => {
-                            if (wpIndex < trajectory.waypoints.length - 1) { // Skip last waypoint
-                                let markerColor, markerTooltip;
+                        // Recalculate rotation only if destination data exists and rotation is not already set
+                        if (!currentRotation && point.flight_position?.schd_to && point
+                            .airport_coordinates) {
+                            const destAirportCode = point.flight_position.schd_to;
+                            const destAirport = point.airport_coordinates[destAirportCode];
+                            if (destAirport) {
+                                currentRotation = calculateBearing(
+                                    point.flight_position.lat,
+                                    point.flight_position.lon,
+                                    destAirport.lat,
+                                    destAirport.lng
+                                );
 
-                                if (wpIndex === 0) {
-                                    markerColor = '#28a745'; // Green for start
-                                    markerTooltip = 'Start Position';
-                                } else {
-                                    markerColor = '#ffc107'; // Yellow for intermediate waypoints
-                                    markerTooltip = `Waypoint ${wpIndex + 1}`;
-                                }
-
-                                const waypointMarker = L.circleMarker([waypoint.lat, waypoint.lon], {
-                                    radius: 4,
-                                    fillColor: markerColor,
-                                    color: '#ffffff',
-                                    weight: 2,
-                                    opacity: 1,
-                                    fillOpacity: 0.9,
-                                    interactive: false
-                                });
-
-                                waypointMarker.addTo(map);
-
-                                // Add tooltip
-                                waypointMarker.bindTooltip(markerTooltip, {
-                                    permanent: false,
-                                    direction: 'top',
-                                    className: 'trajectory-tooltip'
-                                });
-
-                                // Store waypoint marker
-                                trajectoryLines[flightId + '_waypoint_' + wpIndex] = waypointMarker;
+                                // Update the marker rotation
+                                marker.setRotationAngle(currentRotation);
                             }
+                        }
+
+                        // Calculate priority based on screen position (top-left has highest priority)
+                        const markerPoint = map.latLngToContainerPoint(marker.getLatLng());
+                        const priority = markerPoint.x + markerPoint.y;
+
+                        badgeData.push({
+                            point: point,
+                            index: index,
+                            markerId: markerId,
+                            label: label,
+                            marker: marker,
+                            currentRotation: currentRotation,
+                            priority: priority
                         });
                     }
-
-                    const markerGroup = createMarkerWithLabel(point, iconColor, index);
-                    markerGroup.addTo(map);
-
-                    // Use index as unique identifier since flight_id might not be available
-                    const markerId = point.flight_position?.flight_id || `marker_${index}`;
-                    markers[markerId] = markerGroup;
                 }
             });
-
             // Function to create airport markers
             function createAirportMarker(airport) {
                 const isHandlingAirport = airport.handling_airport == 1;

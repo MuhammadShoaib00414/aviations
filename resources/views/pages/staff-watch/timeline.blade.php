@@ -351,7 +351,6 @@
                     data: payload,
                     success: function (response) {
                         console.log(response);
-                        
                     },
                     error: function (error) {
                         toastr.error("Error", "Service Doesnot Match ", 'Error');

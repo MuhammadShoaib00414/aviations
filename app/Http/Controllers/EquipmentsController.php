@@ -628,14 +628,15 @@ class EquipmentsController extends Controller
 
 
             $equipmentId = $equipment->id;
+            $AccStaff = Employee::find($validated['acc_staff']);
 
             EquipmentAssignment::updateOrCreate(
                 ['equipment_id' =>  $equipmentId], // Search criteria
                 [
                     'accountability' => $validated['accountability'] ?? 'no',
                     'acc_attachment' => $validated['acc_attachment'],
-                    'acc_department' => $validated['acc_department'],
-                    'acc_position' => $validated['acc_position'],
+                    'acc_department' => $AccStaff != null ? $AccStaff->department_id : null,
+                    'acc_position' => $AccStaff != null ? $AccStaff->designation_id : null,
                     'acc_staff' => $validated['acc_staff'],
                     'assign_staff' => $validated['assign_staff'] ?? 'no',
                     'asset_location' => $validated['asset_location'],
@@ -857,13 +858,15 @@ class EquipmentsController extends Controller
             $equipmentId = $equipment->id;
             $SpecificEquipmentAssignment = EquipmentAssignment::where('equipment_id', $equipmentId)->first();
 
+            $AccStaff = Employee::find($validated['acc_staff']);
+
             EquipmentAssignment::updateOrCreate(
                 ['equipment_id' =>  $equipmentId], // Search criteria
                 [
                     'accountability' => $validated['accountability'] ?? 'no',
                     'acc_attachment' => $validated['acc_attachment'] ?? $SpecificEquipmentAssignment?->acc_attachment,
-                    'acc_department' => $validated['acc_department'],
-                    'acc_position' => $validated['acc_position'],
+                    'acc_department' => $AccStaff != null ? $AccStaff->department_id : null,
+                    'acc_position' => $AccStaff != null ? $AccStaff->designation_id : null,
                     'acc_staff' => $validated['acc_staff'],
                     'assign_staff' => $validated['assign_staff'] ?? 'no',
                     'asset_location' => $validated['asset_location'],
@@ -939,6 +942,7 @@ class EquipmentsController extends Controller
 
                     // Show position name
                     $pos = Position::where('id', $EquipmentsAssign->acc_position)->select('name')->first();
+
                     $acc_position = $pos ? $pos->name : 'N/A';
 
                     // Show employee name
@@ -999,6 +1003,7 @@ class EquipmentsController extends Controller
                 ];
             });
 
+        // dd($equipments);
         return datatables()->of($equipments)
             ->rawColumns(['authorised_by', 'order_by', 'receive_by', 'acc_staff', 'employee'])
             ->make(true);
@@ -1479,8 +1484,7 @@ class EquipmentsController extends Controller
                         data-bs-toggle="modal"
                         data-id="' . $row->id . '">Edit</button>
             </div>';
-                }
-                else{
+                } else {
 
                     return '';
                 }

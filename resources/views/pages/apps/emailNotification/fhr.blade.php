@@ -97,14 +97,14 @@
                     <div class="modal-body py-2">
                         <div class="row">
                             <input type="hidden" name="fhr_id" id="fhr_id">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-115px">Name</label>
                                 <div class="input-group">
                                     <input required="" type="text" name="name" id="fhr_name"
                                         autocomplete="off" class="input rounded " value="">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-115px">Airline</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px" name="airline_id"
@@ -122,13 +122,13 @@
                                 </div>
 
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class=" w-90px mb-0">Station</label>
                                 <label class="mb-0">Recipients Email List (Separate Emails With Semicolon
                                     ';')</label>
                             </div>
                             @foreach ($handling_airports as $airport)
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-115px">{{ $airport->iata_code }}</label>
                                     <div class="input-group">
                                         <textarea name="airpot_ids[][{{ $airport->id }}]" id="{{ strtolower($airport->iata_code) }}_emails"
@@ -141,20 +141,20 @@
                             @endforeach
 
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-115px">ATD (+mins)</label>
                                 <div class="input-group">
                                     <input type="number" name="atd_minutes" id="atd_minutes" class="input rounded"
                                         value="0">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class=" w-115px">Notes</label>
                                 <div class="input-group">
                                     <textarea name="notes" id="notes" autocomplete="off" class="input rounded"></textarea>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class=" w-115px">Disabled</label>
                                 <div class="input-group">
                                     <div class="form-check form-switch">

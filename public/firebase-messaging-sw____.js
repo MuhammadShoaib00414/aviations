@@ -11,15 +11,14 @@ importScripts('https://www.gstatic.com/firebasejs/11.6.1/firebase-messaging-comp
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyBUOeOLYT_nbKCfj7yPJA23689_lkTkRGI",
-  authDomain: "gsrm-44069.firebaseapp.com",
-  databaseURL: "https://gsrm-44069-default-rtdb.firebaseio.com",
-  projectId: "gsrm-44069",
-  storageBucket: "gsrm-44069.firebasestorage.app",
-  messagingSenderId: "773569883624",
-  appId: "1:773569883624:web:9450d280d2f7185b21085d",
-  measurementId: "G-9SFBEQ9XC4"
-};
+    apiKey: "AIzaSyBh3p3WItigw_k7ee4KVsHF1ocKO6Afuvw",
+    authDomain: "dhsys-ab9af.firebaseapp.com",
+    databaseURL: "https://dhsys-ab9af-default-rtdb.firebaseio.com",
+    projectId: "dhsys-ab9af",
+    storageBucket: "dhsys-ab9af.firebasestorage.app",
+    messagingSenderId: "564595847008",
+    appId: "1:564595847008:web:3e00cd17bda7fb043c3805"
+  };
 
 
 firebase.initializeApp(firebaseConfig);

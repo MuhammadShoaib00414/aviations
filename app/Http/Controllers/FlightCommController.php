@@ -911,14 +911,120 @@ class FlightCommController extends Controller
         );
     }
 
+    public function trc_save(Request $request, FlightChatNotifier $notifier)
+    {
+
+        trc_save($request ,$notifier);
+
+        $aircraft_type_icao = optional(AircraftType::find($request->aircraft_type_id))->icao ?? '';
+
+        $aircraft_icao = Aircraft::find($request->aircraft_id)?->icao_code ?? '';
+
+
+
+
+        return response()->json([
+            'aircraft_type_icao' => $aircraft_type_icao,
+            'aircraft_icao' => $aircraft_icao,
+        ]);
+    }
+
+
     public function check_in_save(Request $request, FlightChatNotifier $notifier)
     {
 //        return $request->all();
+//        dd($request->all());
         $flight_id = $request->flight_id;
 
         ckin_save($request ,$notifier );
 
-        return response()->json(['flight_id' => $flight_id]);
+        $aircraft_type_icao = optional(AircraftType::find($request->aircraft_type_id))->icao ?? '';
+        $aircraft_icao = Aircraft::find($request->aircraft_id)?->icao_code ?? '';
+
+        $flight = Flight::where('id', $flight_id)->first();
+        $flight_details = \App\Http\Resources\FlightWatchModalResource::make($flight)->toArray($request);
+
+
+        $capacity_f = !empty($flight_details['flight']['capacity_f']) ? 'F' : '';
+        $capacity_j = !empty($flight_details['flight']['capacity_j']) ? 'J' : '';
+        $capacity_c = !empty($flight_details['flight']['capacity_c']) ? 'C' : '';
+        $capacity_s = !empty($flight_details['flight']['capacity_s']) ? 'S' : '';
+        $capacity_w = !empty($flight_details['flight']['capacity_w']) ? 'W' : '';
+        $capacity_m = !empty($flight_details['flight']['capacity_m']) ? 'M' : '';
+        $capacity_y = !empty($flight_details['flight']['capacity_y']) ? 'Y' : '';
+
+        $dep_iata = $flight_details['departure_airport']['iata_code'];
+        $arr_iata = $flight_details['arrival_airport']['iata_code'];
+
+
+        $ckin_staff_names = [];
+        $gate_staff_names = [];
+        $gate_spvr_staff_names = [];
+        $spvr_names = [];
+
+
+        $ckin_staffs = $request->ckin_staff;
+        if (!empty($ckin_staffs)) {
+            $ckin_staffs = json_decode($ckin_staffs, true);
+            foreach ($ckin_staffs as $key => $ckin_staff) {
+                $ckin_staff_names[] = $ckin_staff['name'];
+            }
+        }
+
+        $gate_staffs = $request->gate_staff;
+        if (!empty($gate_staffs)) {
+            $gate_staffs = json_decode($gate_staffs, true);
+            foreach ($gate_staffs as $key => $gate_staff) {
+                $gate_staff_names[] = $gate_staff['name'];
+            }
+        }
+
+        $gate_spvrs = $request->gate_spvr;
+
+        if (!empty($gate_spvrs)) {
+            $gate_spvrs = json_decode($gate_spvrs, true);
+            foreach ($gate_spvrs as $key => $gate_spvr) {
+                $gate_spvr_staff_names[] = $gate_spvr['name'];
+            }
+        }
+
+
+        $spvrs = $request->spvr;
+        if (!empty($spvrs)) {
+            $spvrs = json_decode($spvrs, true);
+            foreach ($spvrs as $key => $spvr) {
+                $spvr_names[] = $spvr['name'];
+            }
+        }
+
+        $ckin_staff_names = implode(', ', $ckin_staff_names);
+        $gate_staff_names = implode(', ', $gate_staff_names);
+        $gate_spvr_staff_names = implode(', ', $gate_spvr_staff_names);
+        $spvr_names = implode(', ', $spvr_names);
+
+
+
+
+
+        return response()->json([
+            'flight_id' => $flight_id,
+            'aircraft_type_icao' => $aircraft_type_icao,
+            'aircraft_icao' => $aircraft_icao,
+            'capacity_f' => $capacity_f,
+            'capacity_j' => $capacity_j,
+            'capacity_c' => $capacity_c,
+            'capacity_s' => $capacity_s,
+            'capacity_w' => $capacity_w,
+            'capacity_m' => $capacity_m,
+            'capacity_y' => $capacity_y,
+            'dep_iata' => $dep_iata,
+            'arr_iata' => $arr_iata,
+            'ckin_staff_names' => $ckin_staff_names,
+            'gate_staff_names' => $gate_staff_names,
+            'gate_spvr_staff_names' => $gate_spvr_staff_names,
+            'spvr_names' => $spvr_names,
+
+        ]);
     }
 
     public function get_chat(Request $request, FlightChatNotifier $notifier)
@@ -1035,8 +1141,6 @@ class FlightCommController extends Controller
 
     public function fhr_save(Request $request, FlightChatNotifier $notifier)
     {
-//        return $request->all();
-
         fhr_save($request ,$notifier);
         return response()->json(['status' => 'success']);
     }
@@ -1044,26 +1148,19 @@ class FlightCommController extends Controller
     public function occ_save(Request $request, FlightChatNotifier $notifier)
     {
         $flight_id = $request->flight_id;
-
         $flight_ids  = occ_save($request,$notifier);
-
 
         return response()->json([
             'status' => true,
             'flight_ids' => $flight_ids,
         ]);
 
-
-//        return response()->json($flight_id);
     }
 
     public function pts_save(Request $request, FlightChatNotifier $notifier)
     {
-
         $flight_id = $request->flight_id;
-
         pts_save($request ,$notifier);
-
         return response()->json($flight_id);
     }
 
@@ -1089,12 +1186,6 @@ class FlightCommController extends Controller
         return $highlighted;
     }
 
-    public function trc_save(Request $request, FlightChatNotifier $notifier)
-    {
-        trc_save($request ,$notifier);
-
-        return response()->json(['status' => 'success']);
-    }
 
     public function get_flight_departure(Request $request)
     {

@@ -177,7 +177,12 @@
                         error: function(xhr, status, error) {
                             // Handle the error response
                             console.error(error);
-                            toastr.error(error);
+                             renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                error // Message
+                            );
+                            // toastr.error(error);
                         }
                     });
                 });

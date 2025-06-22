@@ -1960,15 +1960,16 @@
                     $("#totalFlightsByStation").text('Total : ' + response.flight_count + ' Flights')
                     $("#flightDateRange").text(response.fromDate + ' - ' + response.toDate);
 
-                    var totalFlights  =  response.total_flights;
+                    var totalFlights = response.total_flights;
 
-                    loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.onTimeData , totalFlights);
+                    loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.onTimeData,
+                        totalFlights);
                     loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min', '--bs-orange', response
-                        .within30MinData , totalFlights);
+                        .within30MinData, totalFlights);
                     loadStationGraph('kt_charts_widget_38chart_1', 'Within 15 min', '--bs-blue', response
                         .within15MinData, totalFlights);
                     loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr', '--bs-pink', response
-                        .above60MinData , totalFlights);
+                        .above60MinData, totalFlights);
                     // $("#otpByStation").html(response);
                     // jQuery('#otpByStation').html(response);
                 },
@@ -1993,6 +1994,7 @@
 
 
                     // Load the graph with response data
+                    
                     loadOTPGraph([
                         response.onTimeSum,
                         response.within15MinSum,
@@ -2021,6 +2023,7 @@
             if (!element) {
                 return;
             }
+
 
             var height = parseInt(KTUtil.css(element, 'height'));
             var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
@@ -2060,8 +2063,14 @@
                         fontSize: '11px',
                         colors: [labelColor]
                     },
-                    formatter: function(val) {
-                        return val; // + "H";
+                    formatter: function(val, opts) {
+                        const index = opts.dataPointIndex;
+                        const total = totalFlights[index] ?? 0;
+
+                        if (total === 0) return '0%';
+
+                        const percentage = ((val / total) * 100).toFixed(2);
+                        return `${percentage}%`;
                     }
                 },
                 stroke: {
@@ -2132,14 +2141,8 @@
                         fontSize: '12px'
                     },
                     y: {
-                        formatter: function(val, opts) {
-                            const index = opts.dataPointIndex;
-                            const total = totalFlights[index] ?? 0;
-
-                            if (total === 0) return '0%';
-
-                            const percentage = ((val / total) * 100).toFixed(2);
-                            return `${percentage}%`;
+                        formatter: function(val) {
+                            return val;
                         }
                     }
                 },
@@ -2155,11 +2158,8 @@
                 }
             };
 
-
             stationCharts[id] = new ApexCharts(element, options);
-            // chart.self = new ApexCharts(element, options);
 
-            // Set timeout to properly get the parent elements width
             setTimeout(function() {
                 stationCharts[id].render();
             }, 100);
@@ -2253,6 +2253,7 @@
                         formatter: function(val, opts) {
                             const totalFlights = data[4]; // This is now the sum of all flights
 
+
                             if (!totalFlights || totalFlights === 0) {
                                 return `${val} Flights (0%)`;
                             }
@@ -2270,6 +2271,12 @@
             // Save chart instance for destruction on update
             chartElement.chartInstance = chart;
         }
+
+
+
+
+
+
 
 
         // Otp By Airline

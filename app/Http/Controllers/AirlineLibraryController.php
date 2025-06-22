@@ -220,7 +220,6 @@ class AirlineLibraryController extends Controller
             $library = Library::findOrFail($request->input('id'));
 
             // Save User Activity Here
-
             $oldLocation = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->ToArray();
             $oldairports = Airport::whereIn('id', $oldLocation)->pluck('iata_code')->toArray();
             $oldFolder = $library->folder_id != null ? LibraryClosure::find($library->folder_id) : null;
@@ -253,7 +252,9 @@ class AirlineLibraryController extends Controller
                 'Read & Sign' => $olddepartments ? ucwords($olddepartments->name) : '',
                 'Position' => $oldpositions ? implode(',', $oldpositions) : '',
                 'Employee' => $oldemployees ? implode(',', $oldemployees) : '',
-                'Sign By' => $oldReadAndSign != null && $oldReadAndSign[0]['time_limit'] != null  ? Carbon::parse($oldReadAndSign[0]['time_limit'])->format('Y-m-d') : '',
+                'Sign By' => !empty($oldReadAndSign) ?
+                    ((isset($oldReadAndSign[0]['time_limit']) && $oldReadAndSign[0]['time_limit'] != null) ?
+                        Carbon::parse($oldReadAndSign[0]['time_limit'])->format('Y-m-d') : '') : '',
                 'Edition No' => $library->edition_no ? $library->edition_no : '',
                 'Details/Notes' => $library->details ? ucwords($library->details) : ''
             ];
@@ -381,7 +382,7 @@ class AirlineLibraryController extends Controller
                 'url' => url('/airline-library-index/' . $request->airline_id),
                 'document' => null,
             ]);
-            $employees = HRMEmployee::whereIn('id', $request->employee_id)->get();
+            $employees = !empty($request->employee_id) ? HRMEmployee::whereIn('id', $request->employee_id)->get() : [];
 
             foreach ($employees as $employee) {
                 $Nuser = User::where('id', $employee->user_id)->first();
@@ -419,10 +420,12 @@ class AirlineLibraryController extends Controller
             ]);
         }
 
+
         // Handle Read and Sign assignments based on the conditions
         $library->readAndSign()->delete(); // Clear existing assignments
 
         $employees = collect();
+
 
         if (!empty($validatedData['department_id'])) {
             // Scenario 1: Only Department Selected
@@ -444,6 +447,8 @@ class AirlineLibraryController extends Controller
                     ->whereIn('id', $validatedData['employee_id'])
                     ->get();
             }
+
+
 
 
             if ($request->toggleInputButton == "true") {
@@ -653,53 +658,53 @@ class AirlineLibraryController extends Controller
 
 
 
-//    public function airline_folder_save(Request $request)
-//    {
-//
-//        $validatedData = $request->validate([
-//            'id' => 'nullable',
-//            'airline_id' => 'required|exists:airline,id',
-//            'name' => 'required|string|max:255',
-//            'description' => 'nullable',
-//            'parent_id' => 'nullable|exists:libraries_folders,id',
-//        ]);
-//
-//        try {
-//            if ($request->id !== null) {
-//                // Update the existing folder
-//                $folder = LibraryClosure::findOrFail($request->id);
-//                $oldParentId = $folder->parent_id;
-//                $folder->update($validatedData);
-//
-//                if ($oldParentId !== $validatedData['parent_id']) {
-//                    // Update subfolders if the parent folder is changed
-//                    $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
-//                }
-//
-//                $message = 'Folder updated';
-//            } else {
-//                // Create a new folder
-//                $folder = LibraryClosure::create($validatedData);
-//                $message = $request->filled('parent_id') ? 'Subfoldercreated' : 'Foldercreated';
-//            }
-//
-//            Flasher::addSuccess($message);
-//
-//            return response()->json([
-//                'success' => true,
-//                'message' => $message,
-//                'folder' => $folder,
-//            ], 201);
-//        } catch (\Exception $e) {
-//            Flasher::addError('Error saving folder: ' . $e->getMessage());
-//
-//            return response()->json([
-//                'success' => false,
-//                'message' => 'Error saving folder',
-//                'error' => $e->getMessage(),
-//            ], 500);
-//        }
-//    }
+    //    public function airline_folder_save(Request $request)
+    //    {
+    //
+    //        $validatedData = $request->validate([
+    //            'id' => 'nullable',
+    //            'airline_id' => 'required|exists:airline,id',
+    //            'name' => 'required|string|max:255',
+    //            'description' => 'nullable',
+    //            'parent_id' => 'nullable|exists:libraries_folders,id',
+    //        ]);
+    //
+    //        try {
+    //            if ($request->id !== null) {
+    //                // Update the existing folder
+    //                $folder = LibraryClosure::findOrFail($request->id);
+    //                $oldParentId = $folder->parent_id;
+    //                $folder->update($validatedData);
+    //
+    //                if ($oldParentId !== $validatedData['parent_id']) {
+    //                    // Update subfolders if the parent folder is changed
+    //                    $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
+    //                }
+    //
+    //                $message = 'Folder updated';
+    //            } else {
+    //                // Create a new folder
+    //                $folder = LibraryClosure::create($validatedData);
+    //                $message = $request->filled('parent_id') ? 'Subfoldercreated' : 'Foldercreated';
+    //            }
+    //
+    //            Flasher::addSuccess($message);
+    //
+    //            return response()->json([
+    //                'success' => true,
+    //                'message' => $message,
+    //                'folder' => $folder,
+    //            ], 201);
+    //        } catch (\Exception $e) {
+    //            Flasher::addError('Error saving folder: ' . $e->getMessage());
+    //
+    //            return response()->json([
+    //                'success' => false,
+    //                'message' => 'Error saving folder',
+    //                'error' => $e->getMessage(),
+    //            ], 500);
+    //        }
+    //    }
 
     public function airline_folder_save(Request $request)
     {
@@ -727,7 +732,7 @@ class AirlineLibraryController extends Controller
             } else {
                 // Create a new folder
                 $folder = LibraryClosure::create($validatedData);
-                $message = $request->filled('parent_id') ? 'Subfoldercreated' : 'Foldercreated';
+                $message = $request->filled('parent_id') ? 'Sub folder created' : 'Folder created';
             }
 
             Flasher::addSuccess($message);
