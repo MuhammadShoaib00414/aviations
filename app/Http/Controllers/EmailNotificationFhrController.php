@@ -86,11 +86,11 @@ class EmailNotificationFhrController extends Controller
                         ->where('airline_id', $row->airline_id)
                         ->first()->id;
                     $buttons = '';
-                    if(auth()->user()->can('FHR Edit')){
+                    if (auth()->user()->can('FHR Edit')) {
 
                         $buttons .= '<button type="button" class="editBtn w-45px rounded-start" data-id="' . $firstId . '">Edit</button>';
                     }
-                    if(auth()->user()->can('FHR Delete')){
+                    if (auth()->user()->can('FHR Delete')) {
 
                         $buttons .= '<button type="button" class="deleteBtn w-45px rounded-end" data-id="' . $firstId . '">Delete</button>';
                     }
@@ -101,7 +101,7 @@ class EmailNotificationFhrController extends Controller
         }
 
         $handling_airports = Airport::where('handling_airport', 1)->get();
-        $airlines = Airline::all();
+        $airlines = Airline::orderBy('name', 'asc')->get();
         return view('pages.apps.emailNotification.fhr', compact('airlines', 'handling_airports'));
     }
 

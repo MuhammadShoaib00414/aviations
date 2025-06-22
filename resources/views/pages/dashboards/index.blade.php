@@ -1994,7 +1994,7 @@
 
 
                     // Load the graph with response data
-                    
+
                     loadOTPGraph([
                         response.onTimeSum,
                         response.within15MinSum,
@@ -2202,6 +2202,23 @@
                         }
                     }
                 },
+                dataLabels: {
+                    enabled: true,
+                    formatter: function(val) {
+                        const totalFlights = data[4]; // This is now the sum of all flights
+
+
+                        if (!totalFlights || totalFlights === 0) {
+                            return `${val} Flights (0%)`;
+                        }
+
+                        const percent = ((val / totalFlights) * 100).toFixed(2);
+                        return `${percent}%`;
+                    },
+                    style: {
+                        colors: ['#fff']
+                    }
+                },
                 legend: {
                     show: false
                 },
@@ -2251,15 +2268,9 @@
                     },
                     y: {
                         formatter: function(val, opts) {
-                            const totalFlights = data[4]; // This is now the sum of all flights
 
+                            return val;
 
-                            if (!totalFlights || totalFlights === 0) {
-                                return `${val} Flights (0%)`;
-                            }
-
-                            const percent = ((val / totalFlights) * 100).toFixed(2);
-                            return `${percent}%`;
                         }
                     }
                 }

@@ -15,24 +15,26 @@ class SettingsTemplateController extends Controller
         $templates = SettingsTemplate::with('role')->latest()->get();
         $logo = ClientConfiguration::first();
         return view('pages.apps.settings.index', [
-            'templates' => $templates, 'logo' => $logo,
+            'templates' => $templates,
+            'logo' => $logo,
         ]);
     }
 
     public function create()
     {
-        $roles = ModelsRole::all();
+
         // Get used role IDs
         $usedRoleIds = SettingsTemplate::pluck('role_id')->toArray();
-
-        // Filter roles as before, but keep all roles
-        $filteredRoles = $roles->filter(function ($role) {
-            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
-        })->map(function($role) use ($usedRoleIds) {
+        $filteredRoles = ModelsRole::whereNotNull('role_level')->get()->map(function ($role) use ($usedRoleIds) {
             // Add a property to check if role is used
             $role->has_template = in_array($role->id, $usedRoleIds);
             return $role;
         });
+
+        // Filter roles as before, but keep all roles
+        // $filteredRoles = $roles->filter(function ($role) {
+        //     return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+        // });
 
         $sections = [
             ['title' => 'Safety & Security', 'key' => 'safety_security'],
@@ -49,7 +51,7 @@ class SettingsTemplateController extends Controller
             ['title' => 'Calender', 'key' => 'calender'],
             ['title' => 'My Leaves', 'key' => 'my_leaves'],
             ['title' => 'Upcoming Holidays', 'key' => 'upcoming_holidays'],
-            ['title' => 'On-Time Performance (OTP)', 'key'=>'OTP'],
+            ['title' => 'On-Time Performance (OTP)', 'key' => 'OTP'],
         ];
 
         return view('pages.apps.settings.create', [
@@ -64,8 +66,8 @@ class SettingsTemplateController extends Controller
         $existingTemplate = SettingsTemplate::where('role_id', $request->role_id)->first();
         if ($existingTemplate) {
             return redirect()->back()
-                           ->withInput()
-                           ->with('error', 'A template already exists for this role.');
+                ->withInput()
+                ->with('error', 'A template already exists for this role.');
         }
 
         $validatedData = $request->validate([
@@ -91,24 +93,32 @@ class SettingsTemplateController extends Controller
         ]);
 
         return redirect()->route('admin.settings.index')
-                        ->with('success', 'Template created');
+            ->with('success', 'Template created');
     }
 
     public function edit($id)
     {
         $template = SettingsTemplate::findOrFail($id);
 
-        $roles = ModelsRole::all();
+        // $roles = ModelsRole::all();
+
+
+
         // Get used role IDs
         $usedRoleIds = SettingsTemplate::pluck('role_id')->toArray();
-
-        // Filter roles and mark used ones
-        $filteredRoles = $roles->filter(function ($role) {
-            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
-        })->map(function($role) use ($usedRoleIds) {
+        $filteredRoles = ModelsRole::whereNotNull('role_level')->get()->map(function ($role) use ($usedRoleIds) {
+            // Add a property to check if role is used
             $role->has_template = in_array($role->id, $usedRoleIds);
             return $role;
         });
+
+        // Filter roles and mark used ones
+        // $filteredRoles = $roles->filter(function ($role) {
+        //     return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+        // })->map(function($role) use ($usedRoleIds) {
+        //     $role->has_template = in_array($role->id, $usedRoleIds);
+        //     return $role;
+        // });
 
         $sections = [
             ['title' => 'Safety & Security', 'key' => 'safety_security'],
@@ -125,7 +135,7 @@ class SettingsTemplateController extends Controller
             ['title' => 'Calender', 'key' => 'calender'],
             ['title' => 'My Leaves', 'key' => 'my_leaves'],
             ['title' => 'Upcoming Holidays', 'key' => 'upcoming_holidays'],
-            ['title' => 'On-Time Performance (OTP)', 'key'=>'OTP'],
+            ['title' => 'On-Time Performance (OTP)', 'key' => 'OTP'],
         ];
 
         return view('pages.apps.settings.edit', [
