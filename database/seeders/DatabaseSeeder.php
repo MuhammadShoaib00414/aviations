@@ -21,6 +21,8 @@ class DatabaseSeeder extends Seeder
             AirportSeed::class,
             AirlineSeeder::class,
             AircraftSeeder::class,
+            TruncateTablesSeeder::class,
+
         ]);
 
         //\App\Models\User::factory(10)->create();

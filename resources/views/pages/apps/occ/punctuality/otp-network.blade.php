@@ -85,8 +85,8 @@
                         <div class="col-lg-2 col-sm-6 mt-4 ps-lg-10">
                             <label class="mb-0 w-60px ms-2">Type</label>
                             <select class="input rounded h-25px type" name="type" id="type">
-                                <option value="All" selected>All</option>
-                                <option value="Departure">Departure</option>
+                                <option value="All">All</option>
+                                <option value="Departure" selected>Departure</option>
                                 <option value="Arrival">Arrival</option>
                             </select>
                         </div>
@@ -871,7 +871,16 @@
                                 horizontal: true,
                                 distributed: true,
                                 barHeight: 30,
-
+                                
+                            }
+                        },
+                        dataLabels: {
+                            enabled: true,
+                            formatter: function(val) {
+                                return val + '%';
+                            },
+                            style: {
+                                colors: ['#fff']
                             }
                         },
                         colors: ['#24b29a', '#3279f5', 'rgb(253, 126, 20)', 'rgb(220, 53, 69)', '#ff4181'],
@@ -888,7 +897,6 @@
                         },
                         yaxis: {
                             labels: {
-
                                 style: {
                                     colors: labelColor,
                                     fontSize: '14px',
@@ -902,7 +910,6 @@
                         },
                         tooltip: {
                             y: {
-
                                 formatter: function(val, opts) {
                                     const index = opts.dataPointIndex;
                                     const count = data.counts[index];

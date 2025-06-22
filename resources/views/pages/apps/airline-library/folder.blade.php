@@ -260,7 +260,7 @@
                             <label class="w-175px">Parent Folder</label>
                             <div class="input-group">
                                 <select required name="parent_id" id="create_parent_id" class="input rounded"
-                                    data-control="select2">
+                                    >
                                     <option value="">Select a parent Folder</option>
                                     @foreach ($folders as $folder)
                                         @if ($folder->parent_id === null)
@@ -315,6 +315,13 @@
     <script>
         $(document).ready(function() {
             $('.folder_select').select2({
+                dropdownParent : $('#Create-Folder2'),
+                placeholder: 'Select a parent folder',
+                width: '100%',
+
+            });
+            $('#create_parent_id').select2({
+                dropdownParent : $('#Create-Folder'),
                 placeholder: 'Select a parent folder',
                 width: '100%',
 

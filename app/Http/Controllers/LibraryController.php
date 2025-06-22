@@ -200,6 +200,7 @@ class LibraryController extends Controller
 
                 if ($parent_id == null) {
                     $folder->update($validatedData);
+                    Flasher::addSuccess('Folder updated.');
                 } else {
                     if ($parent_id) {
 
@@ -208,12 +209,13 @@ class LibraryController extends Controller
                             'parent_id' => $parent_id,   // Update the parent ID if necessary
                             'description' => $request->description,
                         ]);
+
+                        Flasher::addSuccess('Sub Folder updated.');
                     } else {
                         $folder->update($validatedData);
+                        Flasher::addSuccess('Folder updated.');
                     }
                 }
-
-                Flasher::addSuccess('Folder updated.');
             } else {
                 $folder = LibraryClosure::create($validatedData);
 
@@ -1113,15 +1115,13 @@ class LibraryController extends Controller
             $readsign = ReadAndSign::where('library_id', $document->id)->where('employee_id', $employee_id)->first();
 
 
-            if ($readsign) {
-                if ($readsign->viewed_at) {
-                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
-                } else {
-                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
-                }
+
+            if ($document->doc_view) {
+                $status = '<span class="badge w-60px d-block badge-success StatusBadge">Viewed</span>';
             } else {
-                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger StatusBadge">Pending</span>';
             }
+
 
 
             return [
@@ -1242,6 +1242,8 @@ class LibraryController extends Controller
         $readAndSign = ReadAndSign::where('library_id', $library_id)->where('employee_id', $employee_id)
             ->first();
 
+        // dd($employee_id);
+
 
         $library = Library::find($library_id);
 
@@ -1251,6 +1253,13 @@ class LibraryController extends Controller
             $library->doc_view = 'view';
 
             $readAndSign->save();
+            $library->save();
+
+            return response()->json([
+                'success' => true,
+            ]);
+        } else if ($library) {
+            $library->doc_view = 'view';
             $library->save();
 
             return response()->json([

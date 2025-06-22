@@ -104,7 +104,7 @@ class AircraftTypeController extends Controller
                 ->make(true);
         }
 
-        $airlines = Airline::select('id', 'name', 'iata', 'icao')->get();
+        $airlines = Airline::select('id', 'name', 'iata', 'icao')->orderBy('name','asc')->get();
         $master_aircraft_types = MasterAircraftType::select('id', 'name', 'iata', 'icao')->get();
         $sub_fleets = SubFleet::select('id', 'name')->get();
         $canEdit = \Auth::user()->can('Aircraft Type Edit');
