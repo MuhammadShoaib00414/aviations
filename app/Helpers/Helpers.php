@@ -1807,7 +1807,13 @@ if (!function_exists('MVTHandler')) {
                 }
                 if ($pax_mvt_total) {
                     $flight_exist->pax_mvt_total = $pax_mvt_total;
+                    //Condition for easyjet
+                    if (!empty($airline) && ($airline->iata == "U2" || $airline->iata == "EC")) {
+                        $flight_exist->capacity_y = "Y".$pax_mvt_total;
+                        $flight_exist->pax_y_actual = $pax_mvt_total;
+                    }
                 }
+
                 if ($pax_mvt_inf) {
                     $flight_exist->pax_mvt_inf = $pax_mvt_inf;
                 }
@@ -1875,6 +1881,14 @@ if (!function_exists('MVTHandler')) {
                 'creation_source' => 'MVT',
                 'created_at' => $flightDate,
             ];
+            if ($pax_mvt_total) {
+                //Condition for easyjet
+                if (!empty($airline) && ($airline->iata == "U2" || $airline->iata == "EC")) {
+                    $flightData['capacity_y']   =   "Y".$pax_mvt_total;
+                    $flightData['pax_y_actual']   =   $pax_mvt_total;
+                }
+            }
+
             $flight = Flight::create($flightData);
             // $r = checkFRFlightExist($flightData);
             // if ($r) {
