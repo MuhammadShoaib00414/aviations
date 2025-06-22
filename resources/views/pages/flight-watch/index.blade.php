@@ -101,6 +101,9 @@
     #flightMessages_wrapper .dt-buttons.btn-group.flex-wrap {
         display: none;
     }
+    .groupIataCode{display:inline-block; width:30px; text-align:left;color:#d93c3c;}
+    .groupIcaoCode{display:inline-block; width:50px; text-align:left;color:#2e8b57;}
+    .groupCodeSeparator{display:inline-block; width:10px; text-align:center;color:#2e8b57;}
 </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">

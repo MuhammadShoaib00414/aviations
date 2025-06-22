@@ -33,14 +33,14 @@ class ApiTestingController extends Controller
         // }
         // die();
 
-        $new_message = \App\Models\Admin\IMAPMsgs::where('id',2560)->first();
-        createFlightSchedule($new_message);
-        die();
+        // $new_message = \App\Models\Admin\IMAPMsgs::where('id',2560)->first();
+        // createFlightSchedule($new_message);
+        // die();
 
         $message_body = "MVT
-        VY1817/20.ECNLX.BCN
-        AA2047/2051
-        SI";
+EI0698/22.EINSC.DUS
+EA1826
+PX180";
         $message_id = 1;
         $message_source = "Test";
         if($message_body) {
@@ -206,7 +206,7 @@ class ApiTestingController extends Controller
             dd("Else");
         }*/
 
-        $airline_ids = Airline::pluck('id')->toArray();
+        /*$airline_ids = Airline::pluck('id')->toArray();
         $flights =  Flight::where(function ($query) use ($airline_ids) {
                 $query->whereNotIn('airline_id', $airline_ids);
             })->get();
@@ -224,7 +224,27 @@ class ApiTestingController extends Controller
                 }
                 $flight->forceDelete(); 
             }
+        }*/
+
+
+        $flights =  Flight::whereIn('id', [124,149,183,230,245,267,309,373,359,394,399,410,412,415,420,424,428,438,442,512,1125,669,1092,678,1132,1151,1457,1466,1521,1522,1526,1080,1041,612,737,1175,1480,1495,1535,1311,1324,1481,1520,1116,1534,1192])->get();
+        if (isset($flights) && count($flights) > 0) {
+            foreach ($flights as $key => $flight) {
+                \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
+                \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
+                \App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->delete();
+                $messages = \App\Models\Admin\Messages::where('flight_id',$flight->id)->get();
+                if (isset($messages) && count($messages) > 0) {
+                    foreach ($messages as $key => $message) {
+                        \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
+                        $message->delete();
+                   }   
+                }
+                $flight->forceDelete(); 
+            }
         }
+
+
     }
 
 }

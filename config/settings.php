@@ -5,6 +5,7 @@ return [
         'limits'    =>  300,
         'FA_KEY'    =>  env('FA_KEY'),
     ],
+    'FW_STATION' => env('FW_STATION'),
     'KT_THEME_BOOTSTRAP' => [
         'default'   => \App\Core\Bootstrap\BootstrapDefault::class,
         'auth'      => \App\Core\Bootstrap\BootstrapAuth::class,
