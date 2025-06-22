@@ -542,8 +542,7 @@
             </div>
             <div class="map position-relative w-100">
                 <div style="position: relative; padding-bottom:75%; height: 0; overflow: hidden;">
-                    <div id="map"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
+                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
                     </div>
                 </div>
             </div>
@@ -628,7 +627,8 @@
     @push('scripts')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
         <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
@@ -665,7 +665,7 @@
                     columnDefs: [{
                         targets: 0,
                         type: 'strip-html',
-                        render: function(data, type, row) {
+                        render: function (data, type, row) {
                             if (type === 'filter') {
                                 // Create a temporary div to parse HTML
                                 let div = document.createElement('div');
@@ -680,7 +680,7 @@
                                 // Get airline codes and flight numbers - expanded selector
                                 let airlineCodes = div.querySelectorAll(
                                     '.fs-8, .fw-bold, img[alt], .text-dark');
-                                airlineCodes.forEach(function(element) {
+                                airlineCodes.forEach(function (element) {
                                     // Get text content
                                     let content = element.textContent || element.innerText || '';
                                     // Also check alt attribute for airline codes
@@ -690,14 +690,14 @@
 
                                 // Get any additional flight data from spans and divs
                                 let additionalInfo = div.querySelectorAll('span, div');
-                                additionalInfo.forEach(function(element) {
+                                additionalInfo.forEach(function (element) {
                                     let content = element.textContent || element.innerText || '';
                                     flightInfo += ' ' + content;
                                 });
 
                                 // Extract airline codes from image filenames
                                 let images = div.querySelectorAll('img');
-                                images.forEach(function(img) {
+                                images.forEach(function (img) {
                                     let src = img.getAttribute('src') || '';
                                     // Extract airline code from src if present
                                     let matches = src.match(/airline[_-]([A-Z]{2})/i);
@@ -726,7 +726,7 @@
                         regex: false,
                         caseInsensitive: true
                     },
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -758,7 +758,7 @@
                     columnDefs: [{
                         targets: 0,
                         type: 'strip-html',
-                        render: function(data, type, row) {
+                        render: function (data, type, row) {
                             if (type === 'filter') {
                                 // Create a temporary div to parse HTML
                                 let div = document.createElement('div');
@@ -773,7 +773,7 @@
                                 // Get airline codes and flight numbers - expanded selector
                                 let airlineCodes = div.querySelectorAll(
                                     '.fs-8, .fw-bold, img[alt], .text-dark');
-                                airlineCodes.forEach(function(element) {
+                                airlineCodes.forEach(function (element) {
                                     // Get text content
                                     let content = element.textContent || element.innerText || '';
                                     // Also check alt attribute for airline codes
@@ -783,14 +783,14 @@
 
                                 // Get any additional flight data from spans and divs
                                 let additionalInfo = div.querySelectorAll('span, div');
-                                additionalInfo.forEach(function(element) {
+                                additionalInfo.forEach(function (element) {
                                     let content = element.textContent || element.innerText || '';
                                     flightInfo += ' ' + content;
                                 });
 
                                 // Extract airline codes from image filenames
                                 let images = div.querySelectorAll('img');
-                                images.forEach(function(img) {
+                                images.forEach(function (img) {
                                     let src = img.getAttribute('src') || '';
                                     // Extract airline code from src if present
                                     let matches = src.match(/airline[_-]([A-Z]{2})/i);
@@ -819,7 +819,7 @@
                         regex: false,
                         caseInsensitive: true
                     },
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -856,7 +856,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -871,7 +871,7 @@
 
                 $('#all-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchAllFlight').on('keyup', function() {
+                $('#searchAllFlight').on('keyup', function () {
                     allFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -897,7 +897,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -912,7 +912,7 @@
 
                 $('#cancelled-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchCancelledFlight').on('keyup', function() {
+                $('#searchCancelledFlight').on('keyup', function () {
                     cancelledFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -941,13 +941,13 @@
                 cancelledFlightsTable.search(searchValue).draw();
             }
 
-            $(document).ready(function() {
+            $(document).ready(function () {
                 const $searchContainer = $('.flightSearchContainer');
                 const $searchIcon = $('.searchFlight');
                 const $searchInput = $('#searchAllFlights');
 
                 // Toggle visibility on icon click
-                $searchIcon.on('click', function(e) {
+                $searchIcon.on('click', function (e) {
                     e.stopPropagation();
 
                     const isVisible = !$searchContainer.hasClass('d-none');
@@ -968,9 +968,9 @@
 
                         // Use setTimeout to let this click finish before listening to outside clicks
                         setTimeout(() => {
-                            $(document).one('click.closeSearch', function(event) {
+                            $(document).one('click.closeSearch', function (event) {
                                 if (!$(event.target).closest(
-                                        '.flightSearchContainer, .searchFlight').length) {
+                                    '.flightSearchContainer, .searchFlight').length) {
                                     $searchContainer.addClass('d-none');
                                     // Clear search when closing
                                     $searchInput.val('');
@@ -987,12 +987,12 @@
                 });
 
                 // Prevent click inside input from closing
-                $searchContainer.on('click', function(e) {
+                $searchContainer.on('click', function (e) {
                     e.stopPropagation();
                 });
 
                 // Handle search input
-                $searchInput.on('keyup', function() {
+                $searchInput.on('keyup', function () {
                     const searchValue = $(this).val();
 
                     // Apply search to all tables
@@ -1003,7 +1003,7 @@
                 });
 
                 // ESC closes search
-                $(document).on('keydown', function(e) {
+                $(document).on('keydown', function (e) {
                     if (e.key === 'Escape') {
                         $searchContainer.addClass('d-none');
                         // Clear search when closing
@@ -1022,7 +1022,7 @@
 
 
                 // Modify the airport link click handler
-                $(document).on('click', '.airport-link', function(e) {
+                $(document).on('click', '.airport-link', function (e) {
                     e.preventDefault();
 
                     let airportId = $(this).data('airport-id');
@@ -1055,7 +1055,7 @@
                         loadFlights();
                     }
 
-                    loadFlightsInterval = setInterval(function() {
+                    loadFlightsInterval = setInterval(function () {
                         loadFlights(true);
                     }, 5000000);
                 });
@@ -1117,7 +1117,7 @@
                 } else {
                     loadFlights();
                 }
-                loadFlightsInterval = setInterval(function() {
+                loadFlightsInterval = setInterval(function () {
                     loadFlights(true);
                 }, 5000000);
             }
@@ -1141,7 +1141,7 @@
                         flight_id: flight_id,
                         airport_id: airport_id
                     },
-                    success: function(data) {
+                    success: function (data) {
                         if (updateOnly && depFlightsTable) {
                             updateDataTable(data);
                         } else {
@@ -1234,7 +1234,7 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function(response) {
+                    success: function (response) {
                         $('.flightcommdetailget').empty();
                         $('.flightcommdetailget').html(response);
 
@@ -1246,12 +1246,12 @@
                         get_chat(flight_id);
                         seenMessage(flight_id);
                         // get_attach(flight_id);
-                        loadChatsInterval = setInterval(function() {
+                        loadChatsInterval = setInterval(function () {
                             get_chat(flight_id);
                         }, 5000000);
 
                     },
-                    error: function() {
+                    error: function () {
                         alert('An error occurred while fetching flight details.');
                     },
                 });
@@ -1259,7 +1259,7 @@
         </script>
     @endpush
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
 
             var countryName = "{{ $country_name }}";
             // var countryName = "Frankfurt";
@@ -1375,7 +1375,7 @@
             var osMapTitle = L.control({
                 position: 'topright'
             });
-            osMapTitle.onAdd = function(map) {
+            osMapTitle.onAdd = function (map) {
                 var div = L.DomUtil.create('div', 'osmap-title');
                 div.innerHTML = '<span style="font-size: 18px; font-weight: 500; color: #0077b6;">osMap</span>';
                 return div;
@@ -1400,7 +1400,7 @@
                 position: 'bottomright'
             });
 
-            customZoomControl.onAdd = function(map) {
+            customZoomControl.onAdd = function (map) {
                 var div = L.DomUtil.create('div', 'custom-zoom-control');
                 div.innerHTML = `
                     <div class="zoom-button" title="Zoom In">
@@ -1452,12 +1452,12 @@
                 }
 
                 // Add click handlers
-                setTimeout(function() {
+                setTimeout(function () {
                     var zoomInBtn = document.getElementById('zoom-in-btn');
                     var zoomOutBtn = document.getElementById('zoom-out-btn');
 
                     if (zoomInBtn) {
-                        zoomInBtn.addEventListener('click', function(e) {
+                        zoomInBtn.addEventListener('click', function (e) {
                             e.preventDefault();
                             e.stopPropagation();
                             if (!this.disabled && map.getZoom() < maxZoom) {
@@ -1467,7 +1467,7 @@
                     }
 
                     if (zoomOutBtn) {
-                        zoomOutBtn.addEventListener('click', function(e) {
+                        zoomOutBtn.addEventListener('click', function (e) {
                             e.preventDefault();
                             e.stopPropagation();
                             if (!this.disabled && map.getZoom() > minZoom) {
@@ -1673,7 +1673,7 @@
             function createAircraftIcon(rotation = 0) {
                 return L.icon({
                     iconUrl: '/aircraft.png',
-                    iconSize: [28, 28],
+                    iconSize: [20, 20],
                     iconAnchor: [14, 14],
                     className: 'aircraft-icon'
                 });
@@ -1713,58 +1713,92 @@
             var existingBadges = []; // Track badge positions for collision detection
 
             function createMarkerWithLabel(point, iconColor, index) {
+                console.log('point createMarkerWithLabel', point);
                 console.log('point createMarkerWithLabel', point.tooltip_html_2);
 
-                // Calculate aircraft rotation towards destination using schd_to
-                let rotation = 0;
+                // Determine aircraft position and rotation
+                let aircraftLat, aircraftLon, rotation = 0;
                 let rotationSource = 'none';
 
-                if (point.flight_position?.schd_to && point.airport_coordinates) {
-                    const destAirportCode = point.flight_position.schd_to;
-                    const destAirport = point.airport_coordinates[destAirportCode];
+                // If flight trajectory exists, use the last waypoint for aircraft position
+                if (point.flight_trajectory && point.flight_trajectory.aircraft_position) {
+                    aircraftLat = point.flight_trajectory.aircraft_position.lat;
+                    aircraftLon = point.flight_trajectory.aircraft_position.lon;
 
-                    console.log('point.flight_position.lat', point.flight_position.lat);
-                    console.log('point.flight_position.lon', point.flight_position.lon);
-                    console.log('destAirport.lat', destAirport.lat);
-                    console.log('destAirport.lng', destAirport.lng);
-                    if (destAirport) {
-                        rotation = calculateBearing(
-                            point.flight_position.lat,
-                            point.flight_position.lon,
-                            destAirport.lat,
-                            destAirport.lng
-                        );
-                        rotationSource = `destination ${destAirportCode}`;
-                        console.log(
-                            `Aircraft ${point.flight_position.flight_id || index} rotating towards ${destAirportCode}: ${rotation}°`
-                        );
+                    // For single waypoint flights, use default direction logic
+                    console.log('point.flight_trajectory.aircraft_rotation', point.flight_trajectory.aircraft_rotation);
+                    if (point.flight_trajectory.waypoints && point.flight_trajectory.waypoints.aircraft_rotation === 234) {
+                        rotation = 0; // Will be calculated using default logic below
+                        rotationSource = 'single waypoint - default logic';
                     } else {
-                        console.log(
-                            `Destination airport ${destAirportCode} not found in coordinates for flight ${point.flight_position.flight_id || index}`
-                        );
+                        rotation = point.flight_trajectory.aircraft_rotation || 0;
+                        rotationSource = 'waypoint bearing';
                     }
+                    console.log(`Using aircraft position from last waypoint: ${aircraftLat}, ${aircraftLon}, rotation: ${rotation}°`);
                 } else {
-                    console.log(
-                        `Missing schd_to or airport_coordinates data for flight ${point.flight_position.flight_id || index}`
-                    );
+                    // Fallback to flight position
+                    aircraftLat = point.flight_position.lat;
+                    aircraftLon = point.flight_position.lon;
+
+                    // Calculate rotation towards destination using schd_to
+                    if (point.flight_position?.schd_to && point.airport_coordinates) {
+                        const destAirportCode = point.flight_position.schd_to;
+                        const destAirport = point.airport_coordinates[destAirportCode];
+
+                        if (destAirport) {
+                            rotation = calculateBearing(
+                                aircraftLat,
+                                aircraftLon,
+                                destAirport.lat,
+                                destAirport.lng
+                            );
+                            rotationSource = `destination ${destAirportCode}`;
+                            console.log(`Aircraft ${point.flight_position.flight_id || index} rotating towards ${destAirportCode}: ${rotation}°`);
+                        }
+                    }
+
+                    // Fallback: use flight heading if available
+                    if (rotation === 0 && point.flight_position?.heading) {
+                        rotation = parseFloat(point.flight_position.heading);
+                        rotationSource = 'flight heading';
+                    }
+
+                    // Another fallback: use track if available
+                    if (rotation === 0 && point.flight_position?.track) {
+                        rotation = parseFloat(point.flight_position.track);
+                        rotationSource = 'flight track';
+                    }
                 }
 
-                // Fallback: use flight heading if available
-                if (rotation === 0 && point.flight_position?.heading) {
-                    rotation = parseFloat(point.flight_position.heading);
-                    rotationSource = 'flight heading';
-                    console.log(
-                        `Using flight heading for aircraft ${point.flight_position.flight_id || index}: ${rotation}°`
-                    );
-                }
+                // Apply default direction logic for single waypoint flights if rotation is still 0
+                if (rotation === 0 && point.flight_trajectory && point.flight_trajectory.waypoints && point.flight_trajectory.waypoints.length === 1) {
+                    // Calculate rotation towards destination using schd_to
+                    if (point.flight_position?.schd_to && point.airport_coordinates) {
+                        const destAirportCode = point.flight_position.schd_to;
+                        const destAirport = point.airport_coordinates[destAirportCode];
 
-                // Another fallback: use track if available
-                if (rotation === 0 && point.flight_position?.track) {
-                    rotation = parseFloat(point.flight_position.track);
-                    rotationSource = 'flight track';
-                    console.log(
-                        `Using flight track for aircraft ${point.flight_position.flight_id || index}: ${rotation}°`
-                    );
+                        if (destAirport) {
+                            rotation = calculateBearing(
+                                aircraftLat,
+                                aircraftLon,
+                                destAirport.lat,
+                                destAirport.lng
+                            );
+                            rotationSource = `single waypoint - destination ${destAirportCode}`;
+                        }
+                    }
+
+                    // Fallback: use flight heading if available
+                    if (rotation === 0 && point.flight_position?.heading) {
+                        rotation = parseFloat(point.flight_position.heading);
+                        rotationSource = 'single waypoint - flight heading';
+                    }
+
+                    // Another fallback: use track if available
+                    if (rotation === 0 && point.flight_position?.track) {
+                        rotation = parseFloat(point.flight_position.track);
+                        rotationSource = 'single waypoint - flight track';
+                    }
                 }
 
                 // Store rotation source for debugging
@@ -1774,7 +1808,7 @@
 
                 // Create marker with calculated rotation using leaflet-rotatedmarker
                 const aircraftIcon = createAircraftIcon();
-                const marker = L.marker([point.flight_position.lat, point.flight_position.lon], {
+                const marker = L.marker([aircraftLat, aircraftLon], {
                     icon: aircraftIcon,
                     rotationAngle: rotation, // Use leaflet-rotatedmarker rotation
                     rotationOrigin: 'center center',
@@ -1785,7 +1819,7 @@
                 const badgePosition = findBestBadgePosition(marker, existingBadges, map, rotation);
 
                 // Create label using L.divIcon with calculated position and lower z-index
-                const label = L.marker([point.flight_position.lat, point.flight_position.lon], {
+                const label = L.marker([aircraftLat, aircraftLon], {
                     icon: L.divIcon({
                         className: `flight-label ${badgePosition.className}`,
                         html: point.tooltip_html_2,
@@ -1795,6 +1829,7 @@
                     zIndexOffset: 100 // Much lower z-index than aircraft
                 });
 
+                console.log('rotation update', rotation);
                 // Set rotation using leaflet-rotatedmarker and apply z-index
                 marker.setRotationAngle(rotation);
 
@@ -1834,7 +1869,7 @@
                     className: 'custom-popup'
                 });
 
-                marker.on('mouseover', function(e) {
+                marker.on('mouseover', function (e) {
                     this.openPopup();
                     // Ensure aircraft stays on top during hover
                     if (this.getElement()) {
@@ -1842,7 +1877,7 @@
                     }
                 });
 
-                marker.on('mouseout', function(e) {
+                marker.on('mouseout', function (e) {
                     this.closePopup();
                     // Restore normal z-index
                     if (this.getElement()) {
@@ -1854,7 +1889,7 @@
             }
 
             // Add aircraft markers with labels and trajectory lines to map
-            flightData.forEach(function(point, index) {
+            flightData.forEach(function (point, index) {
                 if (point.flight_position?.lat && point.flight_position?.lon) {
                     let iconColor;
                     switch (index % 3) {
@@ -1868,49 +1903,91 @@
                             iconColor = 'cyan';
                     }
 
-                    // Create trajectory line if data exists
-                    if (point.flight_trajectory && point.flight_trajectory.first && point.flight_trajectory.latest) {
+                    // Create flight roadmap if waypoints exist
+                    if (point.flight_trajectory && point.flight_trajectory.waypoints && point.flight_trajectory.waypoints.length >= 1) {
                         const trajectory = point.flight_trajectory;
-                        
-                        // Create line between first and latest positions
-                        const trajectoryLine = L.polyline([
-                            [trajectory.first.lat, trajectory.first.lon],
-                            [trajectory.latest.lat, trajectory.latest.lon]
-                        ], {
-                            color: '#0077b6',
-                            weight: 2,
-                            opacity: 0.7,
-                            dashArray: '5, 5', // Dashed line
-                            interactive: false // Don't interfere with map interactions
-                        });
-
-                        trajectoryLine.addTo(map);
-                        
-                        // Store trajectory line reference
                         const flightId = point.flight_position?.flight_id || `flight_${index}`;
-                        trajectoryLines[flightId] = trajectoryLine;
 
-                        // Add start point marker (smaller circle)
-                        const startMarker = L.circleMarker([trajectory.first.lat, trajectory.first.lon], {
-                            radius: 3,
-                            fillColor: '#28a745',
-                            color: '#ffffff',
-                            weight: 1,
-                            opacity: 1,
-                            fillOpacity: 0.8,
-                            interactive: false
-                        });
-                        startMarker.addTo(map);
-                        
-                        // Optionally add a tooltip to show it's the start position
-                        startMarker.bindTooltip('Start Position', {
-                            permanent: false,
-                            direction: 'top',
-                            className: 'trajectory-tooltip'
-                        });
+                        // Create flight roadmap connecting all waypoints
+                        if (trajectory.waypoints.length >= 2) {
+                            const waypointCoords = trajectory.waypoints.map(waypoint => [waypoint.lat, waypoint.lon]);
 
-                        // Store start marker with trajectory
-                        trajectoryLines[flightId + '_start'] = startMarker;
+                            const trajectoryLine = L.polyline(waypointCoords, {
+                                color: '#0077b6',
+                                weight: 3,
+                                opacity: 0.8,
+                                interactive: false // Don't interfere with map interactions
+                            });
+
+                            trajectoryLine.addTo(map);
+
+                            // Store trajectory line reference
+                            trajectoryLines[flightId] = trajectoryLine;
+                        } else if (trajectory.waypoints.length === 1) {
+                            // For single waypoint, draw a short, light line
+                            const singleWaypoint = trajectory.waypoints[0];
+                            const shortLineDistance = 0.01; // Small distance for the short line
+                            // console.log('rotation new', rotation);
+
+                            // Use a default rotation value since rotation might not be calculated yet
+                            const safeRotation = typeof rotation !== 'undefined' ? rotation : 0;
+
+                            // Create a short line in the direction of aircraft rotation or default direction
+                            const lineEndLat = singleWaypoint.lat + (shortLineDistance * Math.cos(safeRotation * Math.PI / 180));
+                            const lineEndLon = singleWaypoint.lon + (shortLineDistance * Math.sin(safeRotation * Math.PI / 180));
+
+                            const shortLine = L.polyline([
+                                [singleWaypoint.lat, singleWaypoint.lon],
+                                [lineEndLat, lineEndLon]
+                            ], {
+                                color: '#0077b6',
+                                weight: 2,
+                                opacity: 0.4, // Light opacity for single waypoint
+                                interactive: false
+                            });
+
+                            shortLine.addTo(map);
+
+                            // Store trajectory line reference
+                            trajectoryLines[flightId] = shortLine;
+                        }
+
+                        // Add waypoint markers (except the last one where aircraft will be)
+                        trajectory.waypoints.forEach((waypoint, wpIndex) => {
+                            if (wpIndex < trajectory.waypoints.length - 1) { // Skip last waypoint
+                                let markerColor, markerTooltip;
+
+                                if (wpIndex === 0) {
+                                    markerColor = '#28a745'; // Green for start
+                                    markerTooltip = 'Start Position';
+                                } else {
+                                    markerColor = '#ffc107'; // Yellow for intermediate waypoints
+                                    markerTooltip = `Waypoint ${wpIndex + 1}`;
+                                }
+
+                                const waypointMarker = L.circleMarker([waypoint.lat, waypoint.lon], {
+                                    radius: 4,
+                                    fillColor: markerColor,
+                                    color: '#ffffff',
+                                    weight: 2,
+                                    opacity: 1,
+                                    fillOpacity: 0.9,
+                                    interactive: false
+                                });
+
+                                waypointMarker.addTo(map);
+
+                                // Add tooltip
+                                waypointMarker.bindTooltip(markerTooltip, {
+                                    permanent: false,
+                                    direction: 'top',
+                                    className: 'trajectory-tooltip'
+                                });
+
+                                // Store waypoint marker
+                                trajectoryLines[flightId + '_waypoint_' + wpIndex] = waypointMarker;
+                            }
+                        });
                     }
 
                     const markerGroup = createMarkerWithLabel(point, iconColor, index);
@@ -1952,18 +2029,18 @@
                 });
 
                 // Show popup on hover for better UX
-                marker.on('mouseover', function() {
+                marker.on('mouseover', function () {
                     this.openPopup();
                 });
 
-                marker.on('mouseout', function() {
+                marker.on('mouseout', function () {
                     setTimeout(() => {
                         this.closePopup();
                     }, 2000); // Keep popup open for 2 seconds
                 });
 
                 // Open modal with OpenAirportMap iframe on click
-                marker.on('click', function() {
+                marker.on('click', function () {
                     const icaoCode = airport.icao_code;
                     if (icaoCode) {
                         // Update modal title
@@ -2042,7 +2119,7 @@
                                     let iframeErrorOccurred = false;
 
                                     // Handle iframe load event
-                                    iframe.onload = function() {
+                                    iframe.onload = function () {
                                         console.log('Iframe loaded successfully');
                                         iframeLoaded = true;
 
@@ -2052,7 +2129,7 @@
                                                 // Try to access iframe content (will fail due to CORS but that's expected)
                                                 const iframeDoc = iframe
                                                     .contentDocument || iframe
-                                                    .contentWindow.document;
+                                                        .contentWindow.document;
                                                 console.log(
                                                     'Iframe content accessible');
                                             } catch (e) {
@@ -2070,7 +2147,7 @@
                                     };
 
                                     // Handle iframe error event
-                                    iframe.onerror = function() {
+                                    iframe.onerror = function () {
                                         console.error('Iframe failed to load');
                                         iframeErrorOccurred = true;
                                         showIframeError(loadingDiv, mapUrlWithCoords,
@@ -2220,7 +2297,7 @@
             };
 
             // Add airports to respective layers
-            allAirportsData.forEach(function(airport) {
+            allAirportsData.forEach(function (airport) {
                 const marker = createAirportMarker(airport);
                 const isHandlingAirport = airport.handling_airport == 1;
 
@@ -2246,10 +2323,18 @@
                 // "Regular Airports": airportLayers.regular
             };
 
+
             L.control.layers(null, overlayMaps, {
                 position: 'topright',
                 collapsed: false
             }).addTo(map);
+
+            map.on('overlayadd', function (e) {
+                if (e.name === "All Airports") {
+                    map.setView([51.1657, 10.4515], 6);
+                }
+            });
+
 
             // Debounce function to prevent too many rapid updates
             let repositionTimeout;
@@ -2265,7 +2350,7 @@
             map.on('zoomend moveend', debouncedReposition);
 
             // Also reposition on zoom start to provide immediate feedback
-            map.on('zoomstart', function() {
+            map.on('zoomstart', function () {
                 clearTimeout(repositionTimeout);
                 setTimeout(() => {
                     repositionAllBadges();
@@ -2278,7 +2363,7 @@
                 const badgeData = []; // Store data for sorting by priority
 
                 // First pass: collect all badge data
-                flightData.forEach(function(point, index) {
+                flightData.forEach(function (point, index) {
                     const markerId = point.flight_position?.flight_id || `marker_${index}`;
                     if (point.flight_position?.lat && point.flight_position?.lon && markers[markerId]) {
                         const markerGroup = markers[markerId];
@@ -2337,7 +2422,7 @@
                 badgeData.sort((a, b) => a.priority - b.priority);
 
                 // Second pass: position badges in priority order
-                badgeData.forEach(function(data) {
+                badgeData.forEach(function (data) {
                     // Find new position for this badge
                     const badgePosition = findBestBadgePosition(data.marker, existingBadges, map, data
                         .currentRotation);
@@ -2650,7 +2735,7 @@ display:none !important
             document.head.appendChild(style);
 
             // Handle modal cleanup when closed
-            document.getElementById('airportMapModal').addEventListener('hidden.bs.modal', function() {
+            document.getElementById('airportMapModal').addEventListener('hidden.bs.modal', function () {
                 const iframe = document.getElementById('airportMapFrame');
                 const loadingDiv = document.getElementById('airportMapLoading');
 
@@ -2672,6 +2757,19 @@ display:none !important
                     </div>
                 `;
             });
+
+            fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries/DEU.geo.json')
+                .then(response => response.json())
+                .then(geojson => {
+                    L.geoJSON(geojson, {
+                        style: {
+                            color: "#0077b6",  //blue
+                            weight: 2,
+                            opacity: 0.8,
+                            fill: false
+                        }
+                    }).addTo(map);
+                });
 
         });
     </script>
