@@ -851,7 +851,7 @@
                                         @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
                                             <td class="y-row text-start ps-2 pax-ldm-capacity-w">Y</td>
                                         @else
-                                            <td class="y-row text-start ps-2 pax-ldm-capacity-w"></td>
+                                            <td class="y-row text-start ps-2 pax-ldm-capacity-w">{{$flight_details['flight']['capacity_y']}}</td>
                                         @endif
                                         @php
                                             $total_value = 0;

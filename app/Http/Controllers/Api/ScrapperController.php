@@ -1195,7 +1195,8 @@ class ScrapperController extends Controller
 
     public function prScrapperSave(Request $request)
     {
-        $flights = $request->all(); // Get all request data
+        $flights = $request->flights; // Get all request data
+        $chk_airline = $request->chk_airline;
 
         if (is_string($flights)) {
             $flights = json_decode($flights, true);
@@ -1203,8 +1204,13 @@ class ScrapperController extends Controller
         $insertCount = 0;
         $updateCount = 0;
         foreach ($flights as $flight) {
+            $flight_info = $flight['flight_info'];
+            if (!empty($chk_airline) && isset($flight['checked'])) {
+                $e_flight_info = explode(" ", $flight_info);
+                $flight_info = $chk_airline.' '.$e_flight_info[1];
+            }
             $flight_exist = Flight::where([
-                'flight_info'           =>  $flight['flight_info'],
+                'flight_info'           =>  $flight_info,
                 'departure_airport_id'  =>  $flight['departure_airport_id'],
                 'arrival_airport_id'    =>  $flight['arrival_airport_id'],
                 'airline_id'            =>  $flight['airline_id'],
@@ -1215,7 +1221,7 @@ class ScrapperController extends Controller
             if (empty($flight_exist)) {
                 $flight_record = [
                     'master_id'             =>  $flight['master_id'],
-                    'flight_info'           =>  $flight['flight_info'],
+                    'flight_info'           =>  $flight_info,
                     'departure_airport_id'  =>  $flight['departure_airport_id'],
                     'arrival_airport_id'    =>  $flight['arrival_airport_id'],
                     'airline_id'            =>  $flight['airline_id'],
@@ -1249,7 +1255,7 @@ class ScrapperController extends Controller
             } else {
                 $flight_record = [
                     'master_id'                 =>  $flight['master_id'],
-                    'flight_info'               =>  $flight['flight_info'],
+                    'flight_info'               =>  $flight_info,
                     'departure_airport_id'      =>  $flight['departure_airport_id'],
                     'arrival_airport_id'        =>  $flight['arrival_airport_id'],
                     'airline_id'                =>  $flight['airline_id'],
