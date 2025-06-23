@@ -4810,7 +4810,6 @@ class AirlineController extends Controller
                         </a>
                     </div>
                 </td>';
-                
                 })
 
                 ->editColumn('icao', function ($row) {
@@ -4939,8 +4938,6 @@ class AirlineController extends Controller
         if (!$airline) {
             return redirect()->back()->with('error', 'Airline not found');
         }
-        $airline->delete();
-        
         // Save User Activity Here
 
         $module = Module::where('name', 'Airline')->first();
@@ -4949,9 +4946,14 @@ class AirlineController extends Controller
             [
                 'moduleId' =>  $module->id,
                 'action' =>  'Deleted',
-               'name' =>  $airline->icao . ' - ' . $airline->iata,
+                'name' =>  $airline->icao . ' - ' . $airline->iata,
+                'airlineId' => $airline->id,
             ]
         );
+
+        $airline->delete();
+
+        
         return redirect()->back()->with('success', 'Airline deleted.');
     }
 

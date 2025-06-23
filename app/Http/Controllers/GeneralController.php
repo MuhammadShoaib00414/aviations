@@ -42,7 +42,7 @@ class GeneralController extends Controller
                 $airline = Airline::find($id);
 
                 // Save User Activity Here
-                
+
                 $oldCountry = $airline->country_id ? Country::find($airline->country_id) : null;
 
                 $oldValues = [
@@ -67,7 +67,7 @@ class GeneralController extends Controller
                 ];
 
 
-                $newCountry = $airline->country_id ? Country::find($request->country_id) : null;
+                $newCountry = $request->country_id ? Country::find($request->country_id) : null;
 
                 $newValues = [
                     'Airline' => $request->group_name ? ucwords($request->group_name) : 'N/A',
@@ -129,6 +129,7 @@ class GeneralController extends Controller
                             'createdValue' =>  $previousValues,
                             'updatedValue' =>   $updatedValues,
                             'name' => $request->group_name ? ucwords($request->group_name) : ($request->icao && $request->iata ? strtoupper($request->icao) . ' (' . strtoupper($request->iata) . ')' : 'N/A'),
+                            'airlineId' => $airline->id,
                         ]
                     );
                 }

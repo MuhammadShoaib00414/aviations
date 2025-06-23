@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
+use App\Models\Module;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
@@ -178,6 +179,37 @@ class FlightNumberController extends Controller
                     // 'duration'              =>  $request->duration,
                     'distance'              =>  $request->distance,
                 ]);
+
+                // Save User Activity Here
+
+                $depAirport = Airport::find($request->departure_airport_id);
+                $arrAirport = Airport::find($request->arrival_airport_id);
+                $flightType = Flighttype::find($flight_type_id);
+
+                $CreatedValue = [
+                    ['key' => 'Airline', 'value' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A'],
+                    ['key' => 'Flight Number', 'value' =>  $flight_info ? $flight_info : 'N/A'],
+                    ['key' => 'Direction', 'value' =>  $request->bound ? $request->bound : 'N/A'],
+                    ['key' => 'Departure Airport', 'value' =>  $depAirport ? ($depAirport->name != null ? ucwords($depAirport->name) : strtoupper($depAirport->iata_code) . ' (' . strtoupper($depAirport->icao_code) . ')') : 'N/A'],
+                    ['key' => 'Arrival Airport', 'value' =>  $arrAirport ? ($arrAirport->name != null ? ucwords($arrAirport->name) : strtoupper($arrAirport->iata_code) . ' (' . strtoupper($arrAirport->icao_code) . ')') : 'N/A'],
+                    ['key' => 'Distance', 'value' =>  $request->distance ? $request->distance . ' Km' : 'N/A'],
+                    ['key' => 'Flight type', 'value' =>  $flightType ? $flightType->code : 'N/A'],
+                ];
+
+                $module = Module::where('name', 'Airline Detail Flight Numbers')->first();
+
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Created',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  $flight_info ? $flight_info : 'N/A',
+                        'airlineId' => $airline->id,
+                    ]
+                );
+
                 if (!empty($flight_number)) {
                     $reply  =   1;
                     Flasher::addSuccess('Flight number added.');
@@ -324,6 +356,86 @@ class FlightNumberController extends Controller
                 // ])->first();
 
                 // if (empty($flight_number)) {
+
+
+                // Save User Activity Here
+
+                $oldFlightNumber = FlightNumber::where('id', $id)->first();
+                $olddepAirport = Airport::find($oldFlightNumber->departure_airport_id);
+                $oldarrAirport = Airport::find($oldFlightNumber->arrival_airport_id);
+                $oldflightType = Flighttype::find($oldFlightNumber->flight_type_id);
+
+                $oldValues = [
+                    'Airline' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A',
+                    'Flight Number' => $oldFlightNumber->flight_info ? $oldFlightNumber->flight_info : 'N/A',
+                    'Direction' => $oldFlightNumber->bound ? $oldFlightNumber->bound : 'N/A',
+                    'Departure Airport' => $olddepAirport ? ($olddepAirport->name != null ? ucwords($olddepAirport->name) : strtoupper($olddepAirport->iata_code) . ' (' . strtoupper($olddepAirport->icao_code) . ')') : 'N/A',
+                    'Arrival Airport' => $oldarrAirport ? ($oldarrAirport->name != null ? ucwords($oldarrAirport->name) : strtoupper($oldarrAirport->iata_code) . ' (' . strtoupper($oldarrAirport->icao_code) . ')') : 'N/A',
+                    'Distance' => $oldFlightNumber->distance ? $oldFlightNumber->distance : 'N/A',
+                    'Flight type' => $oldflightType ? $oldflightType->code : 'N/A',
+
+                ];
+
+                $newdepAirport = Airport::find($request->departure_airport_id);
+                $newarrAirport = Airport::find($request->arrival_airport_id);
+                $newflightType = Flighttype::find($flight_type_id);
+
+
+
+                $newValues = [
+                    'Airline' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A',
+                    'Flight Number' => $flight_info ? $flight_info : 'N/A',
+                    'Direction' => $request->bound ? $request->bound : 'N/A',
+                    'Departure Airport' => $newdepAirport ? ($newdepAirport->name != null ? ucwords($newdepAirport->name) : strtoupper($newdepAirport->iata_code) . ' (' . strtoupper($newdepAirport->icao_code) . ')') : 'N/A',
+                    'Arrival Airport' => $newarrAirport ? ($newarrAirport->name != null ? ucwords($newarrAirport->name) : strtoupper($newarrAirport->iata_code) . ' (' . strtoupper($newarrAirport->icao_code) . ')') : 'N/A',
+                    'Distance' => $request->distance ? $request->distance : 'N/A',
+                    'Flight type' => $newflightType ? $newflightType->code : 'N/A',
+                ];
+
+
+                $changedValues = [];
+                foreach ($newValues as $key => $newValue) {
+                    if ($oldValues[$key] != $newValue) {
+                        $changedValues[] = [
+                            'key' => $key,
+                            'old_value' => $oldValues[$key],
+                            'new_value' => $newValue
+                        ];
+                    }
+                }
+
+
+                if (!empty($changedValues)) {
+                    $module = Module::where('name', 'Airline Detail Flight Numbers')->first();
+
+
+                    $previousValues = [];
+                    $updatedValues = [];
+
+                    foreach ($changedValues as $change) {
+                        $previousValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['old_value']
+                        ];
+
+                        $updatedValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['new_value']
+                        ];
+                    }
+
+                    SaveUserActivity(
+                        [
+                            'moduleId' =>  $module->id,
+                            'action' =>  'Updated',
+                            'createdValue' =>  $previousValues,
+                            'updatedValue' =>   $updatedValues,
+                            'name' => $flight_info ? $flight_info : 'N/A',
+                            'airlineId' => $airline->id,
+                        ]
+                    );
+                }
+
                 $flight_number     =   FlightNumber::where('id', $id)->update([
                     'flight_type_id'        =>  $flight_type_id,
                     'flight_number'         =>  $fn,
@@ -376,6 +488,24 @@ class FlightNumberController extends Controller
         try {
             $FlightNumber = FlightNumber::where('id', $id)->first();
             if (!empty($FlightNumber)) {
+
+
+
+                // Save User Activity Here
+
+
+
+                $module = Module::where('name', 'Airline Detail Flight Numbers')->first();
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Deleted',
+                        'name' =>  $FlightNumber->flight_info,
+                        'airlineId' => $FlightNumber->airline_id,
+                    ]
+                );
+
                 $FlightNumber->delete();
                 $reply = 1;
                 Flasher::addSuccess('Flight number deleted');
@@ -441,6 +571,19 @@ class FlightNumberController extends Controller
         DB::beginTransaction();
         try {
             $ids = $request->input('ids');
+            // Save User Activity Here
+
+            $FlightNumbers =  FlightNumber::whereIn('id', $ids)->pluck('flight_info')->toArray();
+            $module = Module::where('name', 'Airline Detail Flight Numbers')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Deleted',
+                    'name' =>  implode(', ', $FlightNumbers),
+                    'airlineId' => $request->airlineId,
+                ]
+            );
             FlightNumber::whereIn('id', $ids)->delete();
             $reply = 1;
             Flasher::addSuccess('Flight number deleted');

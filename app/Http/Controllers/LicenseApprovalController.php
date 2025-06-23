@@ -748,7 +748,8 @@ class LicenseApprovalController extends Controller
                 'moduleId' =>  $module->id,
                 'action' =>  'Created',
                 'createdValue' =>  $CreatedValue,
-                'name' => $airline && $airline->name ? ucwords($airline->name) : ($airline->icao && $airline->iata ? strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')' : 'N/A'),
+                'name' =>   $service && $service->abbr ? ucwords($service->abbr) : 'N/A',
+                'airlineId' => $request->airline_id,
             ]
         );
 

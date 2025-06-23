@@ -899,6 +899,7 @@
                         type: "DELETE",
                         data: {
                             ids: selectedIds,
+                            airlineId: airlineId,
                             _token: "{{ csrf_token() }}"
                         },
                         success: function(response) {
@@ -942,6 +943,7 @@
                 type: "DELETE",
                 data: {
                     ids: [selectedId],
+                    airlineId: airlineId,
                     _token: "{{ csrf_token() }}"
                 },
                 success: function(response) {

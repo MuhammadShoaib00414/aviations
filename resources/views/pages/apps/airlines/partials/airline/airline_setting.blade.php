@@ -518,32 +518,32 @@
                     <label class="fs-7 mb-0 ms-2 w-125px" for="weight">Weight</label>
                     <select name="weight" id="weight" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="mg" {{ $airlineSetting->weight != null && $airlineSetting->weight == 'mg' ? 'selected' : '' }}>mg</option>
-                        <option value="g" {{ $airlineSetting->weight != null && $airlineSetting->weight == 'g' ? 'selected' : '' }}>g</option>
-                        <option value="kg" {{ $airlineSetting->weight != null && $airlineSetting->weight == 'kg' ? 'selected' : '' }}>kg</option>
-                        <option value="t" {{ $airlineSetting->weight != null && $airlineSetting->weight == 't' ? 'selected' : '' }}>t</option>
+                        <option value="mg" {{ $airlineSetting?->weight != null && $airlineSetting?->weight == 'mg' ? 'selected' : '' }}>mg</option>
+                        <option value="g" {{ $airlineSetting?->weight != null && $airlineSetting?->weight == 'g' ? 'selected' : '' }}>g</option>
+                        <option value="kg" {{ $airlineSetting?->weight != null && $airlineSetting?->weight == 'kg' ? 'selected' : '' }}>kg</option>
+                        <option value="t" {{ $airlineSetting?->weight != null && $airlineSetting?->weight == 't' ? 'selected' : '' }}>t</option>
                     </select>
                 </div>
                 <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="distance">Distance</label>
                     <select name="distance" id="distance" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="mm" {{ $airlineSetting->distance != null && $airlineSetting->distance == 'mm' ? 'selected' : '' }}>mm</option>
-                        <option value="cm" {{ $airlineSetting->distance != null && $airlineSetting->distance == 'cm' ? 'selected' : '' }}>cm</option>
-                        <option value="dm" {{ $airlineSetting->distance != null && $airlineSetting->distance == 'dm' ? 'selected' : '' }}>dm</option>
-                        <option value="m" {{ $airlineSetting->distance != null && $airlineSetting->distance == 'm' ? 'selected' : '' }}>m</option>
-                        <option value="km" {{ $airlineSetting->distance != null && $airlineSetting->distance == 'km' ? 'selected' : '' }}>km</option>
+                        <option value="mm" {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'mm' ? 'selected' : '' }}>mm</option>
+                        <option value="cm" {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'cm' ? 'selected' : '' }}>cm</option>
+                        <option value="dm" {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'dm' ? 'selected' : '' }}>dm</option>
+                        <option value="m" {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'm' ? 'selected' : '' }}>m</option>
+                        <option value="km" {{ $airlineSetting?->distance != null && $airlineSetting?->distance == 'km' ? 'selected' : '' }}>km</option>
                     </select>
                 </div>
                 <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="pressure">Pressure</label>
                     <select name="pressure" id="pressure" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="Pa" {{ $airlineSetting->pressure != null && $airlineSetting->pressure == 'Pa' ? 'selected' : '' }}>Pa</option>
-                        <option value="kPa" {{ $airlineSetting->pressure != null && $airlineSetting->pressure == 'kPa' ? 'selected' : '' }}>kPa</option>
-                        <option value="MPa" {{ $airlineSetting->pressure != null && $airlineSetting->pressure == 'MPa' ? 'selected' : '' }}>MPa</option>
-                        <option value="bar" {{ $airlineSetting->pressure != null && $airlineSetting->pressure == 'bar' ? 'selected' : '' }}>bar</option>
-                        <option value="mbar" {{ $airlineSetting->pressure != null && $airlineSetting->pressure == 'mbar' ? 'selected' : '' }}>mbar</option>
+                        <option value="Pa" {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'Pa' ? 'selected' : '' }}>Pa</option>
+                        <option value="kPa" {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'kPa' ? 'selected' : '' }}>kPa</option>
+                        <option value="MPa" {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'MPa' ? 'selected' : '' }}>MPa</option>
+                        <option value="bar" {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'bar' ? 'selected' : '' }}>bar</option>
+                        <option value="mbar" {{ $airlineSetting?->pressure != null && $airlineSetting?->pressure == 'mbar' ? 'selected' : '' }}>mbar</option>
 
                     </select>
                 </div>
@@ -551,41 +551,41 @@
                     <label class="fs-7 mb-0 ms-2 w-125px" for="capacity">Capacity</label>
                     <select name="capacity" id="capacity" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="ml" {{ $airlineSetting->capacity != null && $airlineSetting->capacity == 'ml' ? 'selected' : '' }}>ml</option>
-                        <option value="cl" {{ $airlineSetting->capacity != null && $airlineSetting->capacity == 'cl' ? 'selected' : '' }}>cl</option>
-                        <option value="dl" {{ $airlineSetting->capacity != null && $airlineSetting->capacity == 'dl' ? 'selected' : '' }}>dl</option>
-                        <option value="l" {{ $airlineSetting->capacity != null && $airlineSetting->capacity == 'l' ? 'selected' : '' }}>l</option>
-                        <option value="kl" {{ $airlineSetting->capacity != null && $airlineSetting->capacity == 'kl' ? 'selected' : '' }}>kl</option>
+                        <option value="ml" {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'ml' ? 'selected' : '' }}>ml</option>
+                        <option value="cl" {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'cl' ? 'selected' : '' }}>cl</option>
+                        <option value="dl" {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'dl' ? 'selected' : '' }}>dl</option>
+                        <option value="l" {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'l' ? 'selected' : '' }}>l</option>
+                        <option value="kl" {{ $airlineSetting?->capacity != null && $airlineSetting?->capacity == 'kl' ? 'selected' : '' }}>kl</option>
                     </select>
                 </div>
                 <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="mass">Mass</label>
                     <select name="mass" id="mass" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="mg" {{ $airlineSetting->mass != null && $airlineSetting->mass == 'mg' ? 'selected' : '' }}>mg</option>
-                        <option value="g" {{ $airlineSetting->mass != null && $airlineSetting->mass == 'g' ? 'selected' : '' }}>g</option>
-                        <option value="kg" {{ $airlineSetting->mass != null && $airlineSetting->mass == 'kg' ? 'selected' : '' }}>kg</option>
-                        <option value="t" {{ $airlineSetting->mass != null && $airlineSetting->mass == 't' ? 'selected' : '' }}>t</option>
+                        <option value="mg" {{ $airlineSetting?->mass != null && $airlineSetting?->mass == 'mg' ? 'selected' : '' }}>mg</option>
+                        <option value="g" {{ $airlineSetting?->mass != null && $airlineSetting?->mass == 'g' ? 'selected' : '' }}>g</option>
+                        <option value="kg" {{ $airlineSetting?->mass != null && $airlineSetting?->mass == 'kg' ? 'selected' : '' }}>kg</option>
+                        <option value="t" {{ $airlineSetting?->mass != null && $airlineSetting?->mass == 't' ? 'selected' : '' }}>t</option>
                     </select>
                 </div>
                 <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="length">Length</label>
                     <select name="length" id="length" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="mm" {{ $airlineSetting->length != null && $airlineSetting->length == 'mm' ? 'selected' : '' }}>mm</option>
-                        <option value="cm" {{ $airlineSetting->length != null && $airlineSetting->length == 'cm' ? 'selected' : '' }}>cm</option>
-                        <option value="m" {{ $airlineSetting->length != null && $airlineSetting->length == 'm' ? 'selected' : '' }}>m</option>
-                        <option value="km" {{ $airlineSetting->length != null && $airlineSetting->length == 'km' ? 'selected' : '' }}>km</option>
+                        <option value="mm" {{ $airlineSetting?->length != null && $airlineSetting?->length == 'mm' ? 'selected' : '' }}>mm</option>
+                        <option value="cm" {{ $airlineSetting?->length != null && $airlineSetting?->length == 'cm' ? 'selected' : '' }}>cm</option>
+                        <option value="m" {{ $airlineSetting?->length != null && $airlineSetting?->length == 'm' ? 'selected' : '' }}>m</option>
+                        <option value="km" {{ $airlineSetting?->length != null && $airlineSetting?->length == 'km' ? 'selected' : '' }}>km</option>
                     </select>
                 </div>
                 <div class="col-lg-3 col-sm-6 mt-6">
                     <label class="fs-7 mb-0 ms-2 w-125px" for="time">Time</label>
                     <select name="time" id="time" class="input rounded h-25px">
                         <option value="" selected disabled>Select</option>
-                        <option value="s" {{ $airlineSetting->time != null && $airlineSetting->time == 's' ? 'selected' : '' }}>s</option>
-                        <option value="min" {{ $airlineSetting->time != null && $airlineSetting->time == 'min' ? 'selected' : '' }}>min</option>
-                        <option value="hr" {{ $airlineSetting->time != null && $airlineSetting->time == 'hr' ? 'selected' : '' }}>hr</option>
-                        <option value="d" {{ $airlineSetting->time != null && $airlineSetting->time == 'd' ? 'selected' : '' }}>d</option>
+                        <option value="s" {{ $airlineSetting?->time != null && $airlineSetting?->time == 's' ? 'selected' : '' }}>s</option>
+                        <option value="min" {{ $airlineSetting?->time != null && $airlineSetting?->time == 'min' ? 'selected' : '' }}>min</option>
+                        <option value="hr" {{ $airlineSetting?->time != null && $airlineSetting?->time == 'hr' ? 'selected' : '' }}>hr</option>
+                        <option value="d" {{ $airlineSetting?->time != null && $airlineSetting?->time == 'd' ? 'selected' : '' }}>d</option>
 
                     </select>
                 </div>
