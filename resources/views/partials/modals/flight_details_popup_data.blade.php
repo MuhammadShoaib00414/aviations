@@ -150,13 +150,13 @@
                     </div>
                 </div>
                 <div class="col-md-1 pe-2 ps-1 w-60px">
-                    <div class="d-flex flex-column ps-1">
+                    <div class="d-flex flex-column ps-1 text-end">
                         <h3 id="m_arrv_airport" style="float: right;font-weight: revert;" class="my-0">
                             {{ $flight_details['arrival_airport']['iata_code'] }}</h3>
                         <p class="text-danger mb-0 fw-bold mt-n1">
                             {{ $flight_details['arrival_airport']['icao_code'] }}
                         </p>
-                          <p class="text-dark mt-n1 mb-0" style="font-size: 8px"><I>{{ $flight_details['flight']['sta_offset']}}</I></p>
+                          <p class="text-dark mt-n1 mb-0" style="font-size: 8px;padding-right:0.15rem"><I>{{ $flight_details['flight']['sta_offset']}}</I></p>
                     </div>
                 </div>
             </div>

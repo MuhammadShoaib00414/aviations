@@ -2885,8 +2885,8 @@ display:none !important
                     L.geoJSON(geojson, {
                         style: {
                             color: "#0077b6",  //blue
-                            weight: 2,
-                            opacity: 0.8,
+                            weight: 1.5,
+                            opacity: 0.4,
                             fill: false
                         }
                     }).addTo(map);
