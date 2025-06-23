@@ -203,6 +203,7 @@
                     {
                         data: 'no',
                         name: 'no',
+                        class:'text-center',
                         orderable: false,
                         searchable: false
                     },
