@@ -45,6 +45,10 @@
     #addNewAsset .select2-container .select2-selection--single {
         width: 284px !important
     }
+
+    #UnassignStaff .select2-container .select2-selection--single {
+        width: 293px !important
+    }
     #EditAsset .select2-container .select2-selection--single {
         width: 284px !important
     }
