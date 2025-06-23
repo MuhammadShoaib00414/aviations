@@ -42,11 +42,29 @@
         border-top: 1px solid #dee2e6;
     }
 
-    #Assets .select2-container .select2-selection--single {
+    #addNewAsset .select2-container .select2-selection--single {
         width: 284px !important
     }
+    #EditAsset .select2-container .select2-selection--single {
+        width: 284px !important
+    }
+    #EditallocateStaff .select2-container .select2-selection--single {
+        width: 293px !important
+    }
+    #AddallocateStaff .select2-container .select2-selection--single {
+        width: 293px !important
+    }
+    #AddAllocateEquipmentStaff .select2-container .select2-selection--single {
+        width: 293px !important
+    }
+    #EditAllocateEquipmentStaff .select2-container .select2-selection--single {
+        width: 293px !important
+    }
 
-    #EquipmentsMain .select2-container .select2-selection--single {
+    #addNewEquipment .select2-container .select2-selection--single {
+        width: 194px !important
+    }
+    #ditEquipment .select2-container .select2-selection--single {
         width: 194px !important
     }
 </style>
