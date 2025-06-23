@@ -1369,7 +1369,7 @@ class AssetsController extends Controller
         $validated = $request->validate([
             'asset_id' => 'required|exists:assets,id',
             'asset_name' => 'required|exists:assets,asset_name',
-            'returned_from' => 'required|string',
+            'returned_from' => 'required',
             'return_attachment' => 'nullable|file',
             'employee_id' => 'required|exists:hrm_employees,id',
         ]);
@@ -1393,7 +1393,7 @@ class AssetsController extends Controller
         AssetReturn::create([
             'asset_id' => $validated['asset_id'],
             'asset_name' => $validated['asset_name'],
-            'returned_from' => $validated['returned_from'],
+            'returned_from' => json_encode($validated['returned_from']),
             'attachment' => $validated['return_attachment'] ?? null,
             'department_return_to' => $Employee->department_id,
             'position_return_to' => $Employee->designation_id,

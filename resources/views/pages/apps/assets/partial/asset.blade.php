@@ -49,18 +49,23 @@
     #UnassignStaff .select2-container .select2-selection--single {
         width: 293px !important
     }
+
     #EditAsset .select2-container .select2-selection--single {
         width: 284px !important
     }
+
     #EditallocateStaff .select2-container .select2-selection--single {
         width: 293px !important
     }
+
     #AddallocateStaff .select2-container .select2-selection--single {
         width: 293px !important
     }
+
     #AddAllocateEquipmentStaff .select2-container .select2-selection--single {
         width: 293px !important
     }
+
     #EditAllocateEquipmentStaff .select2-container .select2-selection--single {
         width: 293px !important
     }
@@ -68,6 +73,7 @@
     #addNewEquipment .select2-container .select2-selection--single {
         width: 194px !important
     }
+
     #ditEquipment .select2-container .select2-selection--single {
         width: 194px !important
     }
@@ -1175,8 +1181,20 @@
                         <div class="col-sm-12 d-flex mt-7">
                             <label class="w-250px">Returned From</label>
                             <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="" name="returned_from" readonly="">
+                                <select autocomplete="off" class="input rounded h-25px" id="ReturnedForm"
+                                    name="returned_from[]" multiple="multiple">
+                                    @foreach ($employees as $item)
+                                        <option   value="{{ $item->id }}"
+                                            data-department="{{ $item->department_id }}"
+                                            data-position="{{ $item->position?->name ?? '' }}"
+                                            data-iata="{{ $item->airport->iata_code ?? '' }}"
+                                            data-name="{{ $item->name }}">
+                                            {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                {{-- <input required="" type="text" autocomplete="off" class="input rounded"
+                                    value="" name="returned_from" readonly=""> --}}
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-7">
@@ -1822,7 +1840,7 @@
                             '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
                             '</span> | ' +
                             '<span class="airport-option-position">' + (option.element.dataset.position ||
-                            ' ') +
+                                ' ') +
                             '</span> | ' +
                             '<span class="airport-option-name">' + option.element.dataset.name + '</span>' +
                             '</div>'
@@ -1890,6 +1908,7 @@
             AssetInitializeMultiSelect('#AssetAssigEmployeeId', '#AddallocateStaff');
             AssetInitializeMultiSelect('#EditAssetAssigEmployeeId', '#EditallocateStaff');
             AssetInitializeMultiSelect('#SpecificAssetAssigEmployeeId', '#SpecificallocateStaff')
+            AssetInitializeMultiSelect('#ReturnedForm', '#UnassignStaff')
 
             // Grab Horizontally Scroll Function Here
             function enableHorizontalScrollOnDrag($wrapper) {
@@ -2886,7 +2905,8 @@
 
 
                 $('#UnassignStaff').find('input[name="asset_name"]').val(rowData.asset_name);
-                $('#UnassignStaff').find('input[name="returned_from"]').val(rowData.employee);
+                $('#UnassignStaff').find('#ReturnedForm').val(rowData.employee_id)
+                    .trigger('change');
                 $('#UnassignStaff').find('input[name="asset_id"]').val(rowData.id);
 
             });
