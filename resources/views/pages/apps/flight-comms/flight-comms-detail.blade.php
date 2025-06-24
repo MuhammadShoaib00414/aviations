@@ -2859,104 +2859,258 @@
     }
 
 
-    function get_chat(flight_id = "") {
-        if (flight_id == "") {
+    // function get_chat(flight_id = "") {
+    //     if (flight_id == "") {
+    //         flight_id = $('#c_flight_id').val();
+    //     }
+    //     const db = window.db;
+    //     const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+    //
+    //     const q = query(chatRef, orderBy('created_at'));
+    //     var chatBox = document.getElementById("chat-body");
+    //
+    //     onSnapshot(q, (snapshot) => {
+    //         chatBox.innerHTML = '';
+    //         let lastSenderId = null; // 🔑 Track last sender here
+    //
+    //         snapshot.forEach(doc => {
+    //
+    //             const msg = doc.data();
+    //             const msg_id = doc.id;
+    //
+    //             if (msg.message_type == "simple") {
+    //                 const html = simpleMessageView(msg, lastSenderId, msg_id);
+    //                 chatBox.innerHTML += html;
+    //                 lastSenderId = msg.sender_id; // 🔄 Update after rendering
+    //             } else if (msg.message_type == "attachment") {
+    //                 const html = attachmentMessageView(msg, lastSenderId);
+    //                 chatBox.innerHTML += html;
+    //                 lastSenderId = msg.sender_id;
+    //             } else if (msg.message_type == "trc") {
+    //                 const html = trcMessageView(msg, lastSenderId);
+    //                 chatBox.innerHTML += html;
+    //                 lastSenderId = msg.sender_id;
+    //             } else if (msg.message_type == "ckin") {
+    //                 const html = ckinMessageView(msg, lastSenderId);
+    //                 chatBox.innerHTML += html;
+    //                 lastSenderId = msg.sender_id;
+    //             }
+    //             else if (msg.message_type == "ssr") {
+    //                 const html = ssrMessageView(msg, lastSenderId);
+    //                 chatBox.innerHTML += html;
+    //                 lastSenderId = msg.sender_id;
+    //             } else if (msg.message_type == "arr") {
+    //                 const html = arrMessageView(msg, lastSenderId);
+    //                 chatBox.innerHTML += html;
+    //                 lastSenderId = msg.sender_id;
+    //             } else if (msg.message_type == "pts") {
+    //                 const html = ptsMessageView(msg, lastSenderId);
+    //                 chatBox.innerHTML += html;
+    //                 lastSenderId = msg.sender_id;
+    //             } else if (msg.message_type == "dsr") {
+    //                 const html = dsrMessageView(msg, lastSenderId);
+    //                 chatBox.innerHTML += html;
+    //                 lastSenderId = msg.sender_id;
+    //             } else if (msg.message_type == "fhr") {
+    //                 const html = fhrMessageView(msg, lastSenderId);
+    //                 chatBox.innerHTML += html;
+    //                 lastSenderId = msg.sender_id;
+    //             }  else if (msg.message_type == "staff") {
+    //                 const html = staffMessageView(msg, lastSenderId);
+    //                 chatBox.innerHTML += html;
+    //                 lastSenderId = msg.sender_id;
+    //             } else if (msg.message_type == "occ") {
+    //                 const html = occMessageView(msg, lastSenderId);
+    //                 chatBox.innerHTML += html;
+    //                 lastSenderId = msg.sender_id;
+    //             }
+    //         });
+    //
+    //         scrollToBottom();
+    //     });
+    //
+    //     markMessagesAsRead(String(flight_id), userId);
+    // }
+
+    // async function markMessagesAsRead(flight_id, user_id) {
+    //     const db = window.db;
+    //     const chatRef = collection(db, 'chats', flight_id, 'messages');
+    //
+    //     // Pull only last 20 messages (optimize reads)
+    //     const q = query(chatRef, orderBy("created_at", "desc"), limit(20));
+    //     const snapshot = await getDocs(q);
+    //
+    //     const batch = writeBatch(db); // Batch all updates
+    //     snapshot.forEach((docSnap) => {
+    //         const data = docSnap.data();
+    //         const msgRef = doc(db, 'chats', flight_id, 'messages', docSnap.id);
+    //
+    //         if (
+    //             data.sender_id !== user_id &&
+    //             (!data.read_by || !data.read_by.includes(user_id))
+    //         ) {
+    //             batch.update(msgRef, {
+    //                 read_by: arrayUnion(user_id)
+    //             });
+    //             $(".msg-count-" + flight_id).html("");
+    //         }
+    //     });
+    //
+    //     await batch.commit();
+    // }
+
+    // let markedChats = new Set();
+    //
+    // async function markMessagesAsRead(flight_id, user_id) {
+    //     if (markedChats.has(flight_id)) return;
+    //     markedChats.add(flight_id);
+    //
+    //     const db = window.db;
+    //     const chatRef = collection(db, 'chats', flight_id, 'messages');
+    //     const q = query(chatRef, orderBy("created_at", "desc"), limit(20));
+    //     const snapshot = await getDocs(q);
+    //     const batch = writeBatch(db);
+    //
+    //     let updates = 0;
+    //
+    //     snapshot.forEach((docSnap) => {
+    //         const data = docSnap.data();
+    //         const msgRef = doc(db, 'chats', flight_id, 'messages', docSnap.id);
+    //
+    //         if (
+    //             data.sender_id !== user_id &&
+    //             Array.isArray(data.read_by) &&
+    //             !data.read_by.includes(user_id)
+    //         ) {
+    //             batch.update(msgRef, {
+    //                 read_by: arrayUnion(user_id)
+    //             });
+    //             updates++;
+    //         }
+    //     });
+    //
+    //     if (updates > 0) {
+    //         await batch.commit();
+    //     }
+    //
+    //     $(".msg-count-" + flight_id).html("");
+    // }
+
+
+    let markedChats = new Set();
+    let readThrottleTimeout = null;
+
+    async function get_chat(flight_id = "") {
+        if (flight_id === "") {
             flight_id = $('#c_flight_id').val();
         }
+
         const db = window.db;
         const chatRef = collection(db, 'chats', String(flight_id), 'messages');
         const q = query(chatRef, orderBy('created_at'));
-        var chatBox = document.getElementById("chat-body");
+        const chatBox = document.getElementById("chat-body");
 
         onSnapshot(q, (snapshot) => {
             chatBox.innerHTML = '';
-            let lastSenderId = null; // 🔑 Track last sender here
+            let lastSenderId = null;
 
             snapshot.forEach(doc => {
                 const msg = doc.data();
-                if (msg.message_type == "simple") {
-                    const html = simpleMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id; // 🔄 Update after rendering
-                } else if (msg.message_type == "attachment") {
-                    const html = attachmentMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id;
-                } else if (msg.message_type == "trc") {
-                    const html = trcMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id;
-                } else if (msg.message_type == "ckin") {
-                    const html = ckinMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id;
+                const msg_id = doc.id;
+
+                let html = '';
+                switch (msg.message_type) {
+                    case "simple":
+                        html = simpleMessageView(msg, lastSenderId, msg_id);
+                        break;
+                    case "attachment":
+                        html = attachmentMessageView(msg, lastSenderId);
+                        break;
+                    case "trc":
+                        html = trcMessageView(msg, lastSenderId);
+                        break;
+                    case "ckin":
+                        html = ckinMessageView(msg, lastSenderId);
+                        break;
+                    case "ssr":
+                        html = ssrMessageView(msg, lastSenderId);
+                        break;
+                    case "arr":
+                        html = arrMessageView(msg, lastSenderId);
+                        break;
+                    case "pts":
+                        html = ptsMessageView(msg, lastSenderId);
+                        break;
+                    case "dsr":
+                        html = dsrMessageView(msg, lastSenderId);
+                        break;
+                    case "fhr":
+                        html = fhrMessageView(msg, lastSenderId);
+                        break;
+                    case "staff":
+                        html = staffMessageView(msg, lastSenderId);
+                        break;
+                    case "occ":
+                        html = occMessageView(msg, lastSenderId);
+                        break;
                 }
-                else if (msg.message_type == "ssr") {
-                    const html = ssrMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id;
-                } else if (msg.message_type == "arr") {
-                    const html = arrMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id;
-                } else if (msg.message_type == "pts") {
-                    const html = ptsMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id;
-                } else if (msg.message_type == "dsr") {
-                    const html = dsrMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id;
-                } else if (msg.message_type == "fhr") {
-                    const html = fhrMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id;
-                }  else if (msg.message_type == "staff") {
-                    const html = staffMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id;
-                } else if (msg.message_type == "occ") {
-                    const html = occMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id;
-                }
+
+                chatBox.innerHTML += html;
+                lastSenderId = msg.sender_id;
             });
 
             scrollToBottom();
-        });
 
-        markMessagesAsRead(String(flight_id), userId);
+            // ✅ Debounce the read marking to avoid spam writes
+            clearTimeout(readThrottleTimeout);
+            readThrottleTimeout = setTimeout(() => {
+                markMessagesAsRead(String(flight_id), userId);
+            }, 1200);
+        });
     }
 
     async function markMessagesAsRead(flight_id, user_id) {
+        if (markedChats.has(flight_id)) return;
+        markedChats.add(flight_id);
+
         const db = window.db;
         const chatRef = collection(db, 'chats', flight_id, 'messages');
-
-        // Pull only last 20 messages (optimize reads)
         const q = query(chatRef, orderBy("created_at", "desc"), limit(20));
         const snapshot = await getDocs(q);
+        const batch = writeBatch(db);
 
-        const batch = writeBatch(db); // Batch all updates
+        let updates = 0;
+
         snapshot.forEach((docSnap) => {
             const data = docSnap.data();
             const msgRef = doc(db, 'chats', flight_id, 'messages', docSnap.id);
 
             if (
                 data.sender_id !== user_id &&
-                (!data.read_by || !data.read_by.includes(user_id))
+                Array.isArray(data.read_by) &&
+                !data.read_by.includes(user_id)
             ) {
                 batch.update(msgRef, {
                     read_by: arrayUnion(user_id)
                 });
-                $(".msg-count-" + flight_id).html("");
+                updates++;
             }
         });
 
-        await batch.commit();
+        if (updates > 0) {
+            await batch.commit();
+            console.log(`[Firestore] ✅ ${updates} messages marked as read.`);
+        } else {
+            console.log(`[Firestore] 💤 No unread messages found. Skipping write.`);
+        }
+
+        $(".msg-count-" + flight_id).html("");
     }
 
+
     // Simple Message view load From Firebase
-    function simpleMessageView(msg, lastSenderId) {
+    function simpleMessageView(msg, lastSenderId , msg_id) {
+
         var html = "";
 
         var date = new Date(msg.created_at.seconds * 1000);
@@ -2989,9 +3143,21 @@
             nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
         }
 
-        if (msg.sender_id == userId) {
+        let deleteBtn = '';
+
+        if (msg.sender_id == userId && msg_id) {
+
+            deleteBtn = `<button class="btn btn-danger btn-sm delete-chat-btn position-absolute"
+                             data-id="${msg_id}" data-flight="${msg.flight_id}"
+                             style="bottom: 5px; left: 5px; z-index: 10; padding: 3px 5px; font-size: 10px; border-radius: 50%; width: 20px; height: 20px;"
+                             title="Delete Message">
+                             <i class="fas fa-trash" style="font-size: 8px;"></i>
+                        </button>`;
+
             html = `<div class="answer right float-end">
-                <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
+                <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}
+                 ${deleteBtn}
+                 </div>
                 <div class="chat-message text text-dark">
                     ${nameHtml}
                     <div class="message-text p-1 rounded">${msg.message}</div>
@@ -4726,33 +4892,6 @@
     }
 
 
-    function seenMessage(flight_id) {
-        if (flight_id == "") {
-            flight_id = $('#c_flight_id').val();
-        }
-
-        var msgCount = $("#msg-count-" + flight_id).text();
-        if (msgCount && !isNaN(parseInt(msgCount)) && parseInt(msgCount) > 0) {
-            $("#msg-count-" + flight_id).html("");
-            // Mark chat as seen in the background
-            $.ajax({
-                type: 'POST',
-                url: "{{ route('flight.comms.mark_chat_seen') }}",
-                data: {
-                    flight_id: flight_id
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function(response) {
-                    console.log('Chat marked as seen');
-                },
-                error: function() {
-                    console.log("error in marking chat as seen");
-                },
-            });
-        }
-    }
 
     $(".kt_datepicker_8").flatpickr({
         enableTime: true,
