@@ -1144,6 +1144,10 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::post('/admin/airports/aircraft/store', [AirportController::class, 'store'])->name('airport-aircraft.store');
             Route::post('/admin/airports/{status}/{airport}', [AirportController::class, 'update_airport_status'])->name('airport.update_airport_status');
+            
+            // Airport Map Route
+            Route::get('/airport/map/{code}', [AirportController::class, 'showMap'])->name('airport.map');
+            
             Route::resource('admin/staff-location', StaffLocationController::class);
             Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
             Route::post('/staff-location/store', [StaffLocationController::class, 'store'])->name('admin.staff-location.store');

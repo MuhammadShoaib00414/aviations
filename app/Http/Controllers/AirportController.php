@@ -1443,4 +1443,22 @@ class AirportController extends Controller
             return response()->json(null);
         }
     }
+
+    /**
+     * Display airport map in a new tab
+     */
+    public function showMap($code)
+    {
+        // Find airport by ICAO or IATA code
+        $airport = Airport::where('icao_code', strtoupper($code))
+            ->orWhere('iata_code', strtoupper($code))
+            ->first();
+
+        if (!$airport) {
+            abort(404, 'Airport not found');
+        }
+
+        // Return the airport map view
+        return view('pages.apps.airport.map', compact('airport'));
+    }
 }
