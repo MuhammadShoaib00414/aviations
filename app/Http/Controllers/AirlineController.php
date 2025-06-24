@@ -4953,7 +4953,7 @@ class AirlineController extends Controller
 
         $airline->delete();
 
-        
+
         return redirect()->back()->with('success', 'Airline deleted.');
     }
 
@@ -6053,6 +6053,85 @@ class AirlineController extends Controller
             'airline_id' => 'required|exists:airline,id',
         ]);
 
+        // Save User Activity Here
+
+        $airline = Airline::find($request->airline_id);
+        $oldAirlineContactName = AirlineContact::where('airline_id', $airline->id)->pluck('name_department')->toArray();
+        $oldAirlineContactDepartment = AirlineContact::where('airline_id', $airline->id)->pluck('department')->toArray();
+        $oldAirlineContactPhone = AirlineContact::where('airline_id', $airline->id)->pluck('phone_no')->toArray();
+        $oldAirlineContactEmail = AirlineContact::where('airline_id', $airline->id)->pluck('email')->toArray();
+        $oldAirlineContactAirportIds = AirlineContact::where('airline_id', $airline->id)->pluck('airport_id')->toArray();
+        $oldAirlineContactSita = AirlineContact::where('airline_id', $airline->id)->pluck('sita')->toArray();
+        $oldAirlineContactAirport = Airport::whereIn('id', $oldAirlineContactAirportIds)->pluck('iata_code')->toArray();
+
+        $oldValues = [
+            'Airline' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A',
+            'Name' => !empty($oldAirlineContactName) && isset($oldAirlineContactName) ? implode(' | ', $oldAirlineContactName) : 'N/A',
+            'Department' => !empty($oldAirlineContactDepartment) && isset($oldAirlineContactDepartment) ? implode(' | ', $oldAirlineContactDepartment) : 'N/A',
+            'Number' => !empty($oldAirlineContactPhone) && isset($oldAirlineContactPhone) ? implode(' | ', $oldAirlineContactPhone) : 'N/A',
+            'Email' => !empty($oldAirlineContactEmail) && isset($oldAirlineContactEmail) ? implode(' | ', $oldAirlineContactEmail) : 'N/A',
+            'Airport' => !empty($oldAirlineContactAirport) && isset($oldAirlineContactAirport) ? implode(' | ', $oldAirlineContactAirport) : 'N/A',
+            'STA' => !empty($oldAirlineContactSita) && isset($oldAirlineContactSita) ? implode(' | ', $oldAirlineContactSita) : 'N/A',
+        ];
+
+        $newAirlineContactAirport = Airport::whereIn('id', $request->airport)->pluck('iata_code')->toArray();
+
+
+
+        $newValues = [
+            'Airline' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A',
+            'Name' => !empty($request->name_department) && isset($request->name_department) ? implode(' | ', $request->name_department) : 'N/A',
+            'Department' => !empty($request->department) && isset($request->department) ? implode(' | ', $request->department) : 'N/A',
+            'Number' => !empty($request->phone_no) && isset($request->phone_no) ? implode(' | ', $request->phone_no) : 'N/A',
+            'Email' => !empty($request->email) && isset($request->email) ? implode(' | ', $request->email) : 'N/A',
+            'Airport' => !empty($newAirlineContactAirport) && isset($newAirlineContactAirport) ? implode(' | ', $newAirlineContactAirport) : 'N/A',
+            'STA' => !empty($request->sita) && isset($request->sita) ? implode(' | ', $request->sita) : 'N/A',
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Airline Detail Contact')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => !empty($request->name_department) && isset($request->name_department) ? implode(' | ', $request->name_department) : 'N/A',
+                    'airlineId' => $airline->id,
+                ]
+            );
+        }
+
 
         foreach ($request->name_department as $index => $name) {
             AirlineContact::updateOrCreate(
@@ -6068,6 +6147,9 @@ class AirlineController extends Controller
                 ]
             );
         }
+
+
+
         Flasher::addSuccess('Contacts saved');
         return response()->json([
             'success' => true,
@@ -6088,6 +6170,19 @@ class AirlineController extends Controller
         $contact = AirlineContact::find($request->contact_id);
 
         if ($contact) {
+
+            // Save User Activity Here
+            $module = Module::where('name', 'Airline Detail Contact')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Deleted',
+                    'name' =>  $contact->name_department ? $contact->name_department : 'N/A',
+                    'airlineId' => $contact->airline_id,
+                ]
+            );
+
             $contact->delete();
             // return response()->json(['success' => true]);
             Flasher::addSuccess('Contact deleted');

@@ -1203,12 +1203,12 @@ class StaffController extends Controller
         $company_settings = Utility::settings();
         $documents = Document::where('created_by', \Auth::user()->id)->get();
         $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-        $departments = Department::get()->pluck('name', 'id');
+        $departments = Department::orderBy('name','asc')->get()->pluck('name', 'id');
         $genders = Gender::where('deleted_at', null)->get();
 
         $shift = Shift::get();
         // $designations     = Designation::get()->pluck('name', 'id');
-        $designations = Position::get()->pluck('name', 'id');
+        $designations = Position::orderBy('name','asc')->get()->pluck('name', 'id');
 
         $employees = User::where('created_by', \Auth::user()->id)->get();
         $employeesId = \Auth::user()->employeeIdFormat($this->employeeNumber());
@@ -2745,7 +2745,7 @@ class StaffController extends Controller
     {
 
         // $selectedPosition = Position::where('department_id', $request->department_id)->get();
-        $selectedPosition = Position::with('role')
+        $selectedPosition = Position::orderBy('name','asc')->with('role')
             ->where('department_id', $request->department_id)
             ->get();
         return response()->json($selectedPosition);

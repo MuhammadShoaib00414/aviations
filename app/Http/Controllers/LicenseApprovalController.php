@@ -748,7 +748,7 @@ class LicenseApprovalController extends Controller
                 'moduleId' =>  $module->id,
                 'action' =>  'Created',
                 'createdValue' =>  $CreatedValue,
-                'name' =>   $service && $service->abbr ? ucwords($service->abbr) : 'N/A',
+                'name' =>   $service && $service->abbr ? ucwords($service->abbr) : '',
                 'airlineId' => $request->airline_id,
             ]
         );
@@ -767,6 +767,21 @@ class LicenseApprovalController extends Controller
         try {
             $airlineLicense = AirlineLicense::where('service_id', $id)->first();
             if ($airlineLicense) {
+
+                // Save User Activity Here
+
+                $service = Service::find($airlineLicense->service_id);
+                $module = Module::where('name', 'Airline Detail Licence Approval')->first();
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Deleted',
+                        'name' =>  $service && $service->abbr ? ucwords($service->abbr) : '',
+                        'airlineId' => $airlineLicense->airline_id,
+                    ]
+                );
+
                 $airlineLicense->delete();
             }
 

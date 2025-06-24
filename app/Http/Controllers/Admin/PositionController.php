@@ -20,17 +20,18 @@ class PositionController extends Controller
     public function index()
     {
 
-        $positions = Position::with('department' , 'role')->orderBy('name')->get();
-        $departments = Department::all(); // Assuming you need to pass departments for the dropdown
-        $roles = ModelsRole::all();
-//         $roles = DB::table('hrm_roles')->select('id', 'name')->get();
+        $positions = Position::with('department', 'role')->orderBy('name')->get();
+        $departments = Department::orderBy('name')->get(); // Assuming you need to pass departments for the dropdown
+        $roles = ModelsRole::whereNotNull('role_level')->get();
+        //         $roles = DB::table('hrm_roles')->select('id', 'name')->get();
 
 
 
         $roles = $roles->filter(function ($role) {
-            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+            return strtolower($role->name) !== 'super admin';
         });
-        return view('pages.apps.Department.inner-position', compact('positions', 'departments' , 'roles'));
+
+        return view('pages.apps.Department.inner-position', compact('positions', 'departments', 'roles'));
     }
 
     public function SepratePositions(Request $request, $id)
@@ -41,10 +42,16 @@ class PositionController extends Controller
         // Retrieve all departments, assuming you need this for the dropdown
         $departments = Department::all();
 
-//        $roles = DB::table('hrm_roles')->select('id', 'name')->get();
-        $roles = ModelsRole::all();
+        //        $roles = DB::table('hrm_roles')->select('id', 'name')->get();
+        $roles = ModelsRole::whereNotNull('role_level')->get();
+
+
+
+        $roles = $roles->filter(function ($role) {
+            return strtolower($role->name) !== 'super admin';
+        });
         // Pass the filtered positions and departments to the view
-        return view('pages.apps.Department.inner-position', compact('positions', 'departments','roles'));
+        return view('pages.apps.Department.inner-position', compact('positions', 'departments', 'roles'));
     }
 
 
@@ -58,11 +65,11 @@ class PositionController extends Controller
                 return $row->name ?? '-';
             })
             ->addColumn('report_to', function ($row) use ($data) {
-                $html = '<div class="text-start text-nowrap report-to-cell" data-id="'.$row->id.'" style="cursor:pointer;">';
+                $html = '<div class="text-start text-nowrap report-to-cell" data-id="' . $row->id . '" style="cursor:pointer;">';
 
                 // Yeh visible span jo user ko dikhai dega
                 $reportToName = optional($data->firstWhere('id', $row->report_to))->name ?? 'N/A';
-                $html .= '<span class="report-to-text">'.$reportToName.'</span>';
+                $html .= '<span class="report-to-text">' . $reportToName . '</span>';
 
                 // Dropdown with all positions
                 $html .= '<select class="form-control report-to-dropdown d-none">';
@@ -70,7 +77,7 @@ class PositionController extends Controller
 
                 foreach ($data as $pos) {
                     $selected = ($pos->id == $row->report_to) ? 'selected' : '';
-                    $html .= '<option value="'.$pos->id.'" '.$selected.'>'.$pos->name.'</option>';
+                    $html .= '<option value="' . $pos->id . '" ' . $selected . '>' . $pos->name . '</option>';
                 }
 
                 $html .= '</select></div>';
@@ -106,17 +113,15 @@ class PositionController extends Controller
             ->addColumn('action', function ($row) {
                 $btns = '';
                 if (auth()->user()->can('Department Position Edit')) {
-                    $btns .= '<button class="editBtn btn btn-sm btn-primary" data-id="'.$row->id.'">Edit</button> ';
+                    $btns .= '<button class="editBtn btn btn-sm btn-primary" data-id="' . $row->id . '">Edit</button> ';
                 }
                 if (auth()->user()->can('Department Position Delete')) {
-                    $btns .= '<button class="deleteBtn btn btn-sm btn-danger" data-id="'.$row->id.'">Delete</button>';
+                    $btns .= '<button class="deleteBtn btn btn-sm btn-danger" data-id="' . $row->id . '">Delete</button>';
                 }
                 return $btns;
             })
             ->rawColumns(['report_to', 'is_head', 'action'])
             ->make(true);
-
-
     }
 
 
@@ -145,16 +150,16 @@ class PositionController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Request $request,Position $position ,$id)
+    public function show(Request $request, Position $position, $id)
     {
 
         $position =  Position::find($id);
-//        dd($position);
+        //        dd($position);
 
         return response()->json($position);
     }
 
-    public function update(Request $request, Position $position,$id)
+    public function update(Request $request, Position $position, $id)
     {
 
         $position =  Position::find($id);
@@ -167,7 +172,7 @@ class PositionController extends Controller
         ]);
 
         // Set default value of 'is_head' to 0 if not present in request
-        $data = $request->only('name', 'department_id', 'type' , 'role_id');
+        $data = $request->only('name', 'department_id', 'type', 'role_id');
         $data['is_head'] = $request->input('is_head', 0);
 
         $position->update($data);
@@ -175,7 +180,7 @@ class PositionController extends Controller
         return redirect()->back()->with('success', 'Position updated');
     }
 
-    public function destroy(Position $position,$id)
+    public function destroy(Position $position, $id)
     {
         // $position->delete();
         $department = Position::findOrFail($id);
@@ -213,6 +218,4 @@ class PositionController extends Controller
 
         return redirect()->back()->with('success', 'Report to updated')->with('reload', true);
     }
-
-
 }
