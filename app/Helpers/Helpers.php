@@ -12692,6 +12692,7 @@ function SaveUserActivity(array $params)
         'updatedValue' => null,
         'name' => null,
         'staffId' => null,
+        'airlineId' => null,
     ];
 
     
@@ -12706,6 +12707,7 @@ function SaveUserActivity(array $params)
         'time' => now(),
         'name' => $mergedParams['name'],
         'staff_id' => $mergedParams['staffId'],
+        'airline_id' => $mergedParams['airlineId'],
     ]);
 }
 

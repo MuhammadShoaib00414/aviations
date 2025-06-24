@@ -24,8 +24,31 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\StaffAttendance;
 use Spatie\Permission\Models\Role as ModelsRole;
 
+use Kreait\Firebase\Factory;
+
 class DashboardController extends Controller
 {
+    public function firebaseToken(Request $request)
+    {
+        $user = auth()->user();
+
+        if (!$user) {
+            return response()->json(['error' => 'Unauthenticated'], 401);
+        }
+
+        $uid = $user->id;
+        $name = $user->name;
+
+        $factory = (new Factory)->withServiceAccount(storage_path(config('firebase.fireabse_credentials')));
+        $auth = $factory->createAuth();
+
+        $customToken = $auth->createCustomToken($uid, ['name' => $name]);
+
+        return response()->json([
+            'firebase_token' => $customToken->toString()
+        ]);
+    }
+
     public function index(Request $request)
     {
 

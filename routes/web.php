@@ -409,6 +409,8 @@ Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
 
 
 Route::middleware(['authenticate.both'])->group(function () {
+    Route::post('firebase-token',[DashboardController::class,'firebaseToken']);
+
     Route::get('/home', function () {
         return view('home');  // Protected page after both authentications
     });
@@ -1328,13 +1330,13 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('library/upload_document', [LibraryController::class, 'uploadDocument'])->name('upload_document');
             Route::post('library/library_save', [LibraryController::class, 'storeLibrary'])->name('store_library')->middleware('can:Add Library Create');
             Route::get('/add-library', [LibraryController::class, 'show_library'])->name('show_library')->middleware('can:Add Library Create');
-            Route::post('library/folder_save', [LibraryController::class, 'folder_save'])->name('folder_save')->middleware('can:Folder Structure Create');
-            Route::post('fold-structure/folder_save', [LibraryController::class, 'folder_save'])->name('fold_save')->middleware('can:Folder Structure Create');
+            Route::post('library/folder_save', [LibraryController::class, 'folder_save'])->name('folder_save');
+            Route::post('fold-structure/folder_save', [LibraryController::class, 'folder_save'])->name('fold_save');
             Route::get('/edit-library/{id}', [LibraryController::class, 'editLibrary'])->name('editLibrary');
             Route::get('/get-subfolders', [LibraryController::class, 'getSubfolders'])->name('subfolders.get');
             Route::delete('/delete-library/{id}', [LibraryController::class, 'delete_library'])->name('delete_library');
             Route::get('/edit-folder', [LibraryController::class, 'editFolder'])->name('editFolder');
-            Route::delete('fold-structure/delete-folder', [LibraryController::class, 'deleteFolder'])->name('deleteFolder')->middleware('can:Folder Structure Delete');
+            Route::delete('fold-structure/delete-folder', [LibraryController::class, 'deleteFolder'])->name('deleteFolder');
             Route::get('/documents/{documentPath}', [LibraryController::class, 'show_document'])->name('documents.show');
             Route::get('/documents/{libraryId}', [LibraryController::class, 'download_document'])->name('documents.download');
             Route::delete('/documents/{libraryId}', [LibraryController::class, 'destroy_document'])->name('documents.destroy');

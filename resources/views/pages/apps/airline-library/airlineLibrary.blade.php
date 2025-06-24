@@ -724,6 +724,7 @@
                     $('.no-document-msg').hide();
                     $('.read-no-document-msg').hide();
                     $('#pdfContainer').show();
+                    let button = $(this);
 
                     var id = $(this).data('id');
 
@@ -743,7 +744,7 @@
                             },
                             success: function(response) {
 
-                                $(document).find('.StatusBadge').removeClass('badge-danger')
+                                $(button).closest('tr').find('.StatusBadge').removeClass('badge-danger')
                                     .addClass('badge-success').text('Viewed')
 
                             },

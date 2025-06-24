@@ -1081,6 +1081,7 @@ class FlightCommController extends Controller
     public function attach_send(Request $request, FlightChatNotifier $notifier)
     {
 
+
         if ($request->hasFile('file')) {
             $file = $request->file('file');
             $type = $request->type;
@@ -1094,6 +1095,8 @@ class FlightCommController extends Controller
             $destinationPath = 'storage/attachment/';
             $file->move($destinationPath, $file_name);
 
+
+
             $chat = new Chat;
             $chat->flight_id = $request->flight_id;
             $chat->sender_id = Auth::user()->id;
@@ -1103,7 +1106,16 @@ class FlightCommController extends Controller
             $chat->message = $request->message_attach;
             $chat->save();
 
-            $notifier->notify($chat);
+            return response()->json([
+                'type' => $type,
+                'file_path' => asset($destinationPath . $file_name),
+                'file_extension' => $file_extension,
+                'message_attach' => $request->message_attach,
+            ]);
+
+
+
+//            $notifier->notify($chat);
         }
         return response()->json(['message' => 'Chat sent',]);
     }
