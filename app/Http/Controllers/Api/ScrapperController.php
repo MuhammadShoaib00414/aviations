@@ -1201,14 +1201,16 @@ class ScrapperController extends Controller
         if (is_string($flights)) {
             $flights = json_decode($flights, true);
         }
+
         $insertCount = 0;
         $updateCount = 0;
         foreach ($flights as $flight) {
             $flight_info = $flight['flight_info'];
-            if (!empty($chk_airline) && isset($flight['checked'])) {
+            if (!empty($chk_airline) && (isset($flight['checked']) && $flight['checked'] == true) ) {
                 $e_flight_info = explode(" ", $flight_info);
                 $flight_info = $chk_airline.' '.$e_flight_info[1];
             }
+          
             $flight_exist = Flight::where([
                 'flight_info'           =>  $flight_info,
                 'departure_airport_id'  =>  $flight['departure_airport_id'],
