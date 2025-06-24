@@ -673,41 +673,7 @@
         </div>
     </div>
 
-    <!-- Airport Map Modal -->
-    <div class="modal fade" id="airportMapModal" tabindex="-1" aria-labelledby="airportMapModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-xl">
-            <div class="modal-content">
-                <div class="modal-header py-3">
-                    <h5 class="modal-title" id="airportMapModalLabel">Airport Map</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-0" style="height: 90vh;">
-                    <!-- Loading indicator -->
-                    <div id="airportMapLoading" class="d-flex justify-content-center align-items-center"
-                        style="height: 100%; background-color: #f8f9fa;">
-                        <div class="text-center">
-                            <div class="spinner-border text-primary mb-3" role="status"
-                                style="width: 3rem; height: 3rem;">
-                                <span class="visually-hidden">Loading...</span>
-                            </div>
-                            <div class="h5 text-muted">Loading Airport Map...</div>
-                            <div class="text-muted">Please wait while we load the airport layout</div>
-                        </div>
-                    </div>
-                    <!-- Iframe (initially hidden) -->
-                    <iframe id="airportMapFrame" class="d-none w-100 h-100" style="border: none; height: 100%;"
-                        sandbox="allow-scripts allow-same-origin allow-popups allow-forms" allow="fullscreen"
-                        referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
-                </div>
-                <div class="modal-footer d-none">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <a id="openInNewTab" href="#" target="_blank" class="btn btn-primary">Open in New Tab</a>
-                </div>
-            </div>
-        </div>
-    </div>
+
 
     @push('scripts')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
@@ -1590,6 +1556,12 @@
             // Add zoomstart event to provide visual feedback when hitting limits
             map.on('zoomstart', function(e) {
                 var currentZoom = map.getZoom();
+                console.log('Zoom start event, current zoom:', currentZoom); // Debug log
+                
+                // Force aircraft position update at zoom start
+                setTimeout(() => {
+                    updateAircraftPositions();
+                }, 25);
                 
                 // Show temporary notification if trying to zoom beyond limits
                 if (currentZoom <= minZoom) {
@@ -1655,8 +1627,8 @@
 
                 // Calculate minimum distance based on zoom level to prevent overlap
                 const currentZoom = map.getZoom();
-                const zoomFactor = Math.max(1, currentZoom / 10); // Scale with zoom
-                const MIN_DISTANCE = Math.max(50, 35 * zoomFactor); // Minimum distance from aircraft center
+                const zoomFactor = Math.max(0.5, Math.min(3, currentZoom / 8)); // Better zoom scaling
+                const MIN_DISTANCE = Math.max(30, 40 * zoomFactor); // Dynamic minimum distance from aircraft center
 
                 // Calculate exact tail position based on aircraft rotation
                 const tailAngle = ((aircraftRotation + 180) % 360) * (Math.PI / 180);
@@ -2160,252 +2132,19 @@
                     }, 2000); // Keep popup open for 2 seconds
                 });
 
-                // Open modal with OpenAirportMap iframe on click
+                // Open airport map in new tab on click
                 marker.on('click', function () {
                     const icaoCode = airport.icao_code;
                     if (icaoCode) {
-                        // Update modal title
-                        document.getElementById('airportMapModalLabel').textContent =
-                            `${airport.name} (${icaoCode}) - Airport Map`;
-
-                        // Show loading indicator and hide iframe
-                        const loadingDiv = document.getElementById('airportMapLoading');
-                        const iframe = document.getElementById('airportMapFrame');
-                        const openInNewTabBtn = document.getElementById('openInNewTab');
-
-                        // Reset modal state
-                        loadingDiv.classList.remove('d-none');
-                        iframe.classList.add('d-none');
-                        iframe.src = ''; // Clear previous src
-
-                        // URLs for API and map
-
-                        const apiUrl = `https://openairportmap.org/api/airport/${icaoCode}`;
-                        const mapUrl = `https://openairportmap.org/${icaoCode}`;
-                        const mapUrlWithCoords =
-                            `https://openairportmap.org/${icaoCode}#map=16.75/-3.583198/143.669081`;
-                        openInNewTabBtn.href = mapUrlWithCoords;
-
-                        // Show the modal using Bootstrap's modal API
-                        const modal = new bootstrap.Modal(document.getElementById('airportMapModal'));
-                        modal.show();
-
-                        // First, call the API to validate airport data exists
-                        fetch(apiUrl)
-                            .then(response => {
-                                if (!response.ok) {
-                                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-                                }
-                                return response.json();
-                            })
-                            .then(data => {
-                                // Check if airport data exists (has elements)
-                                if (!data.elements || data.elements.length === 0) {
-                                    throw new Error('No airport data found');
-                                }
-
-                                console.log(
-                                    `Airport ${icaoCode} validated - found ${data.elements.length} elements`
-                                );
-
-                                // Update loading message to show API validation success
-                                loadingDiv.innerHTML = `
-                                    <div class="text-center">
-                                        <div class="spinner-border text-success mb-3" role="status" style="width: 3rem; height: 3rem;">
-                                            <span class="visually-hidden">Loading...</span>
-                                        </div>
-                                        <div class="h5 text-success">Airport Data Found!</div>
-                                        <div class="text-muted">Loading airport map with ${data.elements.length} elements...</div>
-                                    </div>
-                                `;
-
-                                // Load iframe after API validation
-                                setTimeout(() => {
-                                    // Update loading message
-                                    loadingDiv.innerHTML = `
-                                    <div class="text-center">
-                                        <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
-                                            <span class="visually-hidden">Loading...</span>
-                                        </div>
-                                        <div class="h5 text-primary">Loading Interactive Map...</div>
-                                        <div class="text-muted">Embedding OpenAirportMap for ${icaoCode}</div>
-                                    </div>
-                                `;
-
-                                    // Try to load iframe
-                                    iframe.src = mapUrl;
-
-                                    // Track if iframe loaded successfully
-                                    let iframeLoaded = false;
-                                    let iframeErrorOccurred = false;
-
-                                    // Handle iframe load event
-                                    iframe.onload = function () {
-                                        console.log('Iframe loaded successfully');
-                                        iframeLoaded = true;
-
-                                        // Additional check to see if content actually loaded
-                                        setTimeout(() => {
-                                            try {
-                                                // Try to access iframe content (will fail due to CORS but that's expected)
-                                                const iframeDoc = iframe
-                                                    .contentDocument || iframe
-                                                        .contentWindow.document;
-                                                console.log(
-                                                    'Iframe content accessible');
-                                            } catch (e) {
-                                                // This is expected due to CORS, but iframe should still show content
-                                                console.log(
-                                                    'Iframe CORS restriction (normal):',
-                                                    e.message);
-                                            }
-
-                                            if (!iframeErrorOccurred) {
-                                                loadingDiv.classList.add('d-none');
-                                                iframe.classList.remove('d-none');
-                                            }
-                                        }, 2000);
-                                    };
-
-                                    // Handle iframe error event
-                                    iframe.onerror = function () {
-                                        console.error('Iframe failed to load');
-                                        iframeErrorOccurred = true;
-                                        showIframeError(loadingDiv, mapUrlWithCoords,
-                                            icaoCode);
-                                    };
-
-                                    // Comprehensive fallback timeout
-                                    setTimeout(() => {
-                                        if (!iframeLoaded && !iframeErrorOccurred) {
-                                            console.warn(
-                                                'Iframe load timeout - likely blocked by X-Frame-Options'
-                                            );
-                                            showIframeError(loadingDiv,
-                                                mapUrlWithCoords, icaoCode,
-                                                'timeout');
-                                        } else if (iframeLoaded && iframe.classList
-                                            .contains('d-none')) {
-                                            // Force show iframe if it loaded but didn't become visible
-                                            loadingDiv.classList.add('d-none');
-                                            iframe.classList.remove('d-none');
-                                        }
-                                    }, 8000); // 8 second timeout
-
-                                }, 1000); // 1 second delay to show success message
-                            })
-                            .catch(error => {
-                                console.error(`API call failed for ${icaoCode}:`, error);
-
-                                // Determine error type and show appropriate message
-                                let errorMessage = 'Unknown error occurred';
-                                let errorDetails = '';
-
-                                if (error.message.includes('HTTP 404')) {
-                                    errorMessage = 'Airport Not Found';
-                                    errorDetails =
-                                        `Airport ${icaoCode} is not available in OpenAirportMap database`;
-                                } else if (error.message.includes('No airport data found')) {
-                                    errorMessage = 'No Airport Data';
-                                    errorDetails =
-                                        `Airport ${icaoCode} exists but has no map data available`;
-                                } else if (error.message.includes('NetworkError') || error.message
-                                    .includes('fetch')) {
-                                    errorMessage = 'Connection Error';
-                                    errorDetails =
-                                        'Unable to connect to OpenAirportMap. Please check your internet connection.';
-                                } else {
-                                    errorMessage = 'API Error';
-                                    errorDetails = error.message;
-                                }
-
-                                showMapError(loadingDiv, mapUrl, 'api_error', errorMessage,
-                                    errorDetails);
-                            });
-
+                        // Open the airport map route in a new tab
+                        const mapUrl = `{{ url('airport/map', '') }}/${icaoCode}`;
+                        window.open(mapUrl, '_blank');
                     } else {
                         console.warn('No ICAO code available for airport:', airport.name);
                     }
                 });
 
-                // Helper function to show API error messages
-                function showMapError(loadingDiv, mapUrl, errorType, title = 'Failed to Load Airport Map', details =
-                    'Unable to load the airport layout') {
-                    loadingDiv.innerHTML = `
-                        <div class="text-center">
-                            <div class="text-danger mb-3">
-                                <i class="fas fa-exclamation-triangle fa-3x"></i>
-                            </div>
-                            <div class="h5 text-danger">${title}</div>
-                            <div class="text-muted mb-3">${details}</div>
-                            <div class="d-flex gap-2 justify-content-center">
-                                <a href="${mapUrl}" target="_blank" class="btn btn-primary">
-                                    <i class="fas fa-external-link-alt me-1"></i>Open in New Tab
-                                </a>
-                                <button type="button" class="btn btn-secondary" onclick="location.reload()">
-                                    <i class="fas fa-refresh me-1"></i>Retry
-                                </button>
-                            </div>
-                            <div class="mt-2">
-                                <small class="text-muted">Error Type: ${errorType}</small>
-                            </div>
-                        </div>
-                    `;
-                }
 
-                // Helper function specifically for iframe embedding issues
-                function showIframeError(loadingDiv, mapUrl, icaoCode, errorType = 'embedding') {
-                    const errorMessages = {
-                        'timeout': {
-                            title: 'Map Embedding Blocked',
-                            details: 'OpenAirportMap prevents embedding in iframes for security reasons.',
-                            icon: 'fas fa-shield-alt fa-3x text-warning'
-                        },
-                        'embedding': {
-                            title: 'Cannot Embed Map',
-                            details: 'This airport map cannot be displayed within this page due to security restrictions.',
-                            icon: 'fas fa-external-link-alt fa-3x text-info'
-                        },
-                        'iframe_error': {
-                            title: 'Map Loading Failed',
-                            details: 'Failed to load the embedded airport map.',
-                            icon: 'fas fa-exclamation-triangle fa-3x text-danger'
-                        }
-                    };
-
-                    const error = errorMessages[errorType] || errorMessages['embedding'];
-
-                    loadingDiv.innerHTML = `
-                        <div class="text-center">
-                            <div class="mb-4">
-                                <i class="${error.icon}"></i>
-                            </div>
-                            <div class="h4 mb-3">${error.title}</div>
-                            <div class="text-muted mb-4">${error.details}</div>
-                            
-                            <div class="alert alert-info mb-4" role="alert">
-                                <i class="fas fa-info-circle me-2"></i>
-                                <strong>Why this happens:</strong> Many mapping services block iframe embedding 
-                                to prevent clickjacking attacks and ensure optimal performance.
-                            </div>
-                            
-                            <div class="d-flex gap-2 justify-content-center flex-wrap">
-                                <a href="${mapUrl}" target="_blank" class="btn btn-primary btn-lg">
-                                    <i class="fas fa-external-link-alt me-2"></i>View ${icaoCode} Airport Map
-                                </a>
-                                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
-                                    <i class="fas fa-times me-1"></i>Close
-                                </button>
-                            </div>
-                            
-                            <div class="mt-3">
-                                <small class="text-muted">
-                                    The map will open in a new tab with full functionality
-                                </small>
-                            </div>
-                        </div>
-                    `;
-                }
 
                 return marker;
             }
@@ -2437,6 +2176,11 @@
             // Add only handling airports by default
             airportLayers.handling.addTo(map);
 
+            // Initial position update after map is fully loaded
+            setTimeout(() => {
+                updateAircraftAndBadges();
+            }, 500);
+
             // Add layer control for airports
             const overlayMaps = {
                 "Handling Airports": airportLayers.handling,
@@ -2459,24 +2203,179 @@
 
             // Debounce function to prevent too many rapid updates
             let repositionTimeout;
+            let lastZoomLevel = map.getZoom();
 
             function debouncedReposition() {
                 clearTimeout(repositionTimeout);
                 repositionTimeout = setTimeout(() => {
-                    repositionAllBadges();
+                    const currentZoom = map.getZoom();
+                    console.log(`Debounced reposition: zoom changed from ${lastZoomLevel} to ${currentZoom}`); // Debug log
+                    
+                    // Force complete update if zoom level changed significantly
+                    if (Math.abs(currentZoom - lastZoomLevel) > 0.5) {
+                        console.log('Significant zoom change detected, forcing complete redraw'); // Debug log
+                        forceMarkerRedraw();
+                    }
+                    
+                    updateAircraftAndBadges();
+                    lastZoomLevel = currentZoom;
                 }, 150);
             }
 
-            // Update badge positions when map is zoomed or panned
+            // Update aircraft and badge positions when map is zoomed or panned
             map.on('zoomend moveend', debouncedReposition);
 
             // Also reposition on zoom start to provide immediate feedback
             map.on('zoomstart', function () {
                 clearTimeout(repositionTimeout);
                 setTimeout(() => {
-                    repositionAllBadges();
+                    updateAircraftAndBadges();
                 }, 50);
             });
+
+            // Additional zoom handling for extreme zoom changes
+            map.on('zoom', function() {
+                // Immediate position update during zoom to prevent visual glitches
+                clearTimeout(repositionTimeout);
+                console.log('Zoom event triggered, current zoom:', map.getZoom()); // Debug log
+                updateAircraftPositions();
+                
+                // Force map invalidation to ensure all elements are redrawn
+                setTimeout(() => {
+                    map.invalidateSize();
+                }, 50);
+            });
+
+            // Handle view reset to ensure positions are correct after major map changes
+            map.on('viewreset', function() {
+                console.log('View reset triggered'); // Debug log
+                setTimeout(() => {
+                    updateAircraftAndBadges();
+                    forceMarkerRedraw();
+                }, 100);
+            });
+
+            // Force complete marker redraw function
+            function forceMarkerRedraw() {
+                console.log('Forcing marker redraw...'); // Debug log
+                
+                Object.keys(markers).forEach(function(markerId) {
+                    const markerGroup = markers[markerId];
+                    if (markerGroup) {
+                        const layers = markerGroup.getLayers();
+                        
+                        if (layers.length >= 2) {
+                            const label = layers[0];
+                            const marker = layers[1];
+                            
+                            // Force remove and re-add to map to trigger complete redraw
+                            map.removeLayer(markerGroup);
+                            setTimeout(() => {
+                                map.addLayer(markerGroup);
+                                
+                                // Ensure proper styling after re-add
+                                setTimeout(() => {
+                                    const iconElement = marker.getElement();
+                                    if (iconElement) {
+                                        iconElement.style.zIndex = '2001';
+                                        iconElement.style.position = 'relative';
+                                    }
+
+                                    const labelElement = label.getElement();
+                                    if (labelElement) {
+                                        labelElement.style.zIndex = '100';
+                                        labelElement.style.position = 'relative';
+                                    }
+                                }, 50);
+                            }, 10);
+                        }
+                    }
+                });
+            }
+
+            // Function to update both aircraft positions and badges on zoom/pan
+            function updateAircraftAndBadges() {
+                updateAircraftPositions();
+                repositionAllBadges();
+            }
+
+            // Function to update aircraft marker positions and ensure they're correctly positioned
+            function updateAircraftPositions() {
+                console.log('Updating aircraft positions...'); // Debug log
+                
+                flightData.forEach(function (point, index) {
+                    const markerId = point.flight_position?.flight_id || `marker_${index}`;
+                    if (point.flight_position?.lat && point.flight_position?.lon && markers[markerId]) {
+                        const markerGroup = markers[markerId];
+                        const layers = markerGroup.getLayers();
+
+                        if (layers.length >= 2) {
+                            const label = layers[0]; // Badge label
+                            const marker = layers[1]; // Aircraft marker
+
+                            // Determine current aircraft position
+                            let aircraftLat, aircraftLon;
+                            
+                            if (point.flight_trajectory && point.flight_trajectory.aircraft_position) {
+                                aircraftLat = point.flight_trajectory.aircraft_position.lat;
+                                aircraftLon = point.flight_trajectory.aircraft_position.lon;
+                            } else {
+                                aircraftLat = point.flight_position.lat;
+                                aircraftLon = point.flight_position.lon;
+                            }
+
+                            console.log(`Updating aircraft ${markerId} to position: ${aircraftLat}, ${aircraftLon}`); // Debug log
+
+                            // Force update marker position - ensure it's actually moving
+                            const currentLatLng = marker.getLatLng();
+                            const newLatLng = L.latLng(aircraftLat, aircraftLon);
+                            
+                            // Only update if position actually changed or force update on zoom
+                            if (!currentLatLng || 
+                                Math.abs(currentLatLng.lat - newLatLng.lat) > 0.000001 || 
+                                Math.abs(currentLatLng.lng - newLatLng.lng) > 0.000001) {
+                                
+                                console.log(`Moving aircraft ${markerId} from ${currentLatLng ? currentLatLng.lat + ',' + currentLatLng.lng : 'null'} to ${newLatLng.lat},${newLatLng.lng}`);
+                                
+                                marker.setLatLng(newLatLng);
+                                label.setLatLng(newLatLng);
+                                
+                                // Force redraw
+                                marker.update();
+                                label.update();
+                            }
+
+                            // Ensure rotation is maintained
+                            let currentRotation = 0;
+                            if (marker.options && marker.options.rotationAngle) {
+                                currentRotation = marker.options.rotationAngle;
+                            } else if (marker._rotationAngle !== undefined) {
+                                currentRotation = marker._rotationAngle;
+                            }
+
+                            if (currentRotation) {
+                                marker.setRotationAngle(currentRotation);
+                            }
+
+                            // Ensure proper z-index and visibility after position update
+                            setTimeout(() => {
+                                const iconElement = marker.getElement();
+                                if (iconElement) {
+                                    iconElement.style.zIndex = '2001';
+                                    iconElement.style.position = 'relative';
+                                    iconElement.style.transform = iconElement.style.transform; // Force repaint
+                                }
+
+                                const labelElement = label.getElement();
+                                if (labelElement) {
+                                    labelElement.style.zIndex = '100';
+                                    labelElement.style.position = 'relative';
+                                }
+                            }, 10);
+                        }
+                    }
+                });
+            }
 
             // Function to reposition all badges without overlaps
             function repositionAllBadges() {
@@ -2855,29 +2754,7 @@ display:none !important
             `;
             document.head.appendChild(style);
 
-            // Handle modal cleanup when closed
-            document.getElementById('airportMapModal').addEventListener('hidden.bs.modal', function () {
-                const iframe = document.getElementById('airportMapFrame');
-                const loadingDiv = document.getElementById('airportMapLoading');
 
-                // Clear iframe src to stop loading
-                iframe.src = '';
-
-                // Reset modal state for next use
-                iframe.classList.add('d-none');
-                loadingDiv.classList.remove('d-none');
-
-                // Reset loading content in case it was changed due to error
-                loadingDiv.innerHTML = `
-                    <div class="text-center">
-                        <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
-                        <div class="h5 text-muted">Loading Airport Map...</div>
-                        <div class="text-muted">Please wait while we load the airport layout</div>
-                    </div>
-                `;
-            });
 
             fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries/DEU.geo.json')
                 .then(response => response.json())
