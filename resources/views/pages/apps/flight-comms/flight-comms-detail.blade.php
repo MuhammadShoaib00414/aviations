@@ -2784,159 +2784,80 @@
         });
     }
 
-    // function attach_send() {
-    //     var flight_id = document.getElementById('attach_flight_id').value;
-    //     var type = document.getElementById('type').value;
-    //     var message_attach = document.getElementById('message_attach').value;
-    //     var file_data = $('#file').prop('files')[0];
-    //     var form_data = new FormData();
-    //     form_data.append('file', file_data);
-    //     form_data.append('type', type);
-    //     form_data.append('message_attach', message_attach);
-    //     form_data.append('flight_id', flight_id);
-    //
-    //     $.ajax({
-    //         type: 'POST',
-    //         url: 'flight-comm/attach_send',
-    //         contentType: 'multipart/form-data',
-    //         data: form_data,
-    //         contentType: false,
-    //         cache: false,
-    //         processData: false,
-    //         headers: {
-    //             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-    //         },
-    //         beforeSend: function() {
-    //             $('.attachSendBtn').prop('disabled', true).text('Wait...');
-    //         },
-    //         success: function(response) {
-    //             $('#attchmentModal').modal('hide');
-    //
-    //             $('.attachSendBtn').prop('disabled', false).text('Attach');
-    //             if (loadChatsInterval) {
-    //                 clearInterval(loadChatsInterval);
-    //             }
-    //             firstLoad = 0;
-    //             get_chat(flight_id);
-    //             playSendMessageBeep();
-    //             // toggleTabButton();
-    //             seenMessage(flight_id);
-    //             loadChatsInterval = setInterval(function() {
-    //                 get_chat(flight_id);
-    //             }, 5000);
-    //         },
-    //         error: function() {
-    //             alert('An error occurred while sending chat.');
-    //         },
-    //     });
-    // }
+    function attach_send() {
+        var flight_id = document.getElementById('attach_flight_id').value;
+        var type = document.getElementById('type').value;
+        var message_attach = document.getElementById('message_attach').value;
+        var file_data = $('#file').prop('files')[0];
+        var form_data = new FormData();
+        form_data.append('file', file_data);
+        form_data.append('type', type);
+        form_data.append('message_attach', message_attach);
+        form_data.append('flight_id', flight_id);
 
-    async function attach_send() {
-        try {
-            // Form data get karna (same as your original function)
-            var flight_id = document.getElementById('attach_flight_id').value;
-            var type = document.getElementById('type').value;
-            var message_attach = document.getElementById('message_attach').value;
-            var file_data = $('#file').prop('files')[0];
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
 
-            // Validation
-            if (!type || type === 'select type') {
-                alert('Please select attachment type');
-                return;
-            }
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/attach_send',
+            contentType: 'multipart/form-data',
+            data: form_data,
+            contentType: false,
+            cache: false,
+            processData: false,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            beforeSend: function() {
+                $('.attachSendBtn').prop('disabled', true).text('Wait...');
+            },
+            success: function(response) {
+                $('#attchmentModal').modal('hide');
 
-            if (!file_data) {
-                alert('Please select a file');
-                return;
-            }
+                $('.attachSendBtn').prop('disabled', false).text('Attach');
 
-            // File size validation (optional - 10MB limit)
-            if (file_data.size > 10 * 1024 * 1024) {
-                alert('File size should be less than 10MB');
-                return;
-            }
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
 
-            // Button state (same as your original)
-            $('.attachSendBtn').prop('disabled', true).text('Wait...');
+                            message: {
+                                type : response.type,
+                                file_path: response.file_path,
+                                file_extension: response.file_extension,
+                                message_attach: response.message_attach
+                            },
+                            message_type: 'attachment',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
 
-            // Firebase Storage mein file upload karna
-            const timestamp = new Date().getTime();
-            const fileName = `attachments/${flight_id}/${timestamp}_${file_data.name}`;
-            const storageRef = ref(storage, fileName);
-
-            // File upload
-            const uploadResult = await uploadBytes(storageRef, file_data);
-
-
-            // Download URL get karna
-            const downloadURL = await getDownloadURL(uploadResult.ref);
-
-
-            const db = window.db;
-            const chatRef = collection(db, 'chats', String(flight_id), 'messages');
-
-            await addDoc(chatRef, {
-                flight_id: flight_id,
-                attachment_type: type,
-                message: message_attach || '',
-                message_type: 'attachment',
-                sender_id: userId, // Make sure userId available hai
-                file_info: {
-                    name: file_data.name,
-                    size: file_data.size,
-                    type: file_data.type,
-                    url: downloadURL,
-                    storage_path: fileName
-                },
-                created_at: new Date(),
-                read_by: [userId]
-            });
-
-            console.log('Attachment saved successfully to Firestore');
-
-            // Success response (same as your original function)
-            $('#attchmentModal').modal('hide');
-            $('.attachSendBtn').prop('disabled', false).text('Attach');
-
-            // Clear interval and reload chat (same as original)
-            if (loadChatsInterval) {
-                clearInterval(loadChatsInterval);
-            }
-            firstLoad = 0;
-            get_chat(flight_id);
-            playSendMessageBeep();
-            seenMessage(flight_id);
-
-            // Restart chat loading interval
-            loadChatsInterval = setInterval(function() {
-                get_chat(flight_id);
-            }, 5000);
-
-            // Form reset karna
-            document.getElementById('type').selectedIndex = 0;
-            document.getElementById('file').value = '';
-            document.getElementById('message_attach').value = '';
-
-        } catch (error) {
-            console.error("Firebase Upload Error:", error);
-
-            // Error handling
-            let errorMessage = 'Upload failed. Please try again.';
-
-            if (error.code === 'storage/unauthorized') {
-                errorMessage = 'Upload permission denied. Please check your authentication.';
-            } else if (error.code === 'storage/canceled') {
-                errorMessage = 'Upload was canceled.';
-            } else if (error.code === 'storage/unknown') {
-                errorMessage = 'Unknown error occurred during upload.';
-            }
-
-            alert(errorMessage);
-
-            // Button reset karna (same as original error handling)
-            $('.attachSendBtn').prop('disabled', false).text('Attach');
-        }
+                        toggleTabButton();
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+                // if (loadChatsInterval) {
+                //     clearInterval(loadChatsInterval);
+                // }
+                // firstLoad = 0;
+                // get_chat(flight_id);
+                // playSendMessageBeep();
+                // // toggleTabButton();
+                // seenMessage(flight_id);
+                // loadChatsInterval = setInterval(function() {
+                //     get_chat(flight_id);
+                // }, 5000);
+            },
+            error: function() {
+                alert('An error occurred while sending chat.');
+            },
+        });
     }
+
 
     function get_chat(flight_id = "") {
         if (flight_id == "") {
@@ -2957,6 +2878,10 @@
                     const html = simpleMessageView(msg, lastSenderId);
                     chatBox.innerHTML += html;
                     lastSenderId = msg.sender_id; // 🔄 Update after rendering
+                } else if (msg.message_type == "attachment") {
+                    const html = attachmentMessageView(msg, lastSenderId);
+                    chatBox.innerHTML += html;
+                    lastSenderId = msg.sender_id;
                 } else if (msg.message_type == "trc") {
                     const html = trcMessageView(msg, lastSenderId);
                     chatBox.innerHTML += html;
@@ -3086,6 +3011,148 @@
 
         return html;
     }
+
+    // Attahment View
+
+    function attachmentMessageView(msg, lastSenderId) {
+        var html = "";
+
+        var date = new Date(msg.created_at.seconds * 1000);
+        var options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+
+        var initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        // ✅ Only show name/airport if different from last message sender
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        // Get file extension
+        const fileExtension = msg.message.file_extension.toLowerCase();
+        let attachmentHtml = '';
+
+        // Create image-box HTML based on file extension
+        if (['jpg', 'jpeg', 'png'].includes(fileExtension)) {
+            // Image files - show actual image
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="javascript:void(0);" file-path="${msg.message.file_path}" class="viewAttachmentBtn">
+                    <img src="${msg.message.file_path}" alt="${msg.message.type}" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        }
+        else if (fileExtension === 'pdf') {
+            // PDF files
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="javascript:void(0);" file-path="${msg.message.file_path}" class="viewAttachmentBtn">
+                    <img src="/assets/media/logo/icon/pdf.png" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        }
+        else if (fileExtension === 'csv') {
+            // CSV files - direct link
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="${msg.message.file_path}" target="_blank">
+                    <img src="/assets/media/logo/icon/csv.png" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        }
+        else if (fileExtension === 'xlsx') {
+            // Excel files
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="javascript:void(0);" file-path="${msg.message.file_path}" class="viewAttachmentBtn">
+                    <img src="/assets/media/logo/icon/excel.png" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        }
+        else if (['doc', 'docx'].includes(fileExtension)) {
+            // Word documents
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="javascript:void(0);" file-path="${msg.message.file_path}" class="viewAttachmentBtn">
+                    <img src="/assets/media/logo/icon/doc.png" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        }
+        else if (fileExtension === 'txt') {
+            // Text files
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="javascript:void(0);" file-path="${msg.message.file_path}" class="viewAttachmentBtn">
+                    <img src="/assets/media/logo/icon/text.png" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        }
+        else {
+            // Default for other file types
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="${msg.message.file_path}" target="_blank">
+                    <img src="/assets/media/logo/icon/file.png" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        }
+
+        if (msg.sender_id == userId) {
+            html = `<div class="answer right float-end">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark">
+                ${nameHtml}
+                <div class="message-text p-1 rounded">
+                    ${attachmentHtml}
+                     ${msg.message.message_attach ? `<div class="attachment-caption">${msg.message.message_attach}</div>` : ''}
+                </div>
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        } else {
+            html = `<div class="answer left text-start float-start">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark">
+                ${nameHtml}
+                <div class="message-text p-1 rounded">
+                    ${attachmentHtml}
+                    ${msg.message.message_attach ? `<div class="attachment-caption">${msg.message.message_attach}</div>` : ''}
+                </div>
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        }
+
+        return html;
+    }
+
+
 
     // TRC Message View load From Firebase
 
@@ -4139,7 +4206,6 @@
         return html;
     }
 
-
     // Arr Message View load From Firebase
     function arrMessageView(msg, lastSenderId) {
         var html = "";
@@ -4579,7 +4645,6 @@
     }
 
 
-
     // OCC Message View load From Firebase
 
     function occMessageView(msg, lastSenderId) {
@@ -4661,41 +4726,6 @@
     }
 
 
-
-
-
-
-    {{-- function get_chat(flight_id = "") {
-        if (flight_id == "") {
-            flight_id = $('#c_flight_id').val();
-        }
-
-        $.ajax({
-            type: 'GET',
-            url: 'flight-comm/get_chat',
-            data: {
-                flight_id: flight_id
-            },
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            success: function(response) {
-                $('.chat-body').html(response);
-                if (firstLoad == 0) {
-                    setTimeout(function() {
-                        scrollToBottom();
-                    }, 50);
-                    firstLoad = 1;
-                }
-            },
-            error: function() {
-                console.log("error in getting chat");
-            },
-        });
-
-        return "get_chat";
-    } --}}
-
     function seenMessage(flight_id) {
         if (flight_id == "") {
             flight_id = $('#c_flight_id').val();
@@ -4723,51 +4753,6 @@
             });
         }
     }
-
-
-
-
-
-
-    // Remove Staff
-    function staff_remove(button) {
-        const employeeId = $(button).data('id');
-
-        // Confirm before removal
-        if (!confirm("Are you sure you want to remove this employee from the roster?")) {
-            return;
-        }
-
-        $.ajax({
-            url: 'flight-comm/staff_remove',
-            type: 'POST',
-            data: {
-                _token: '{{ csrf_token() }}',
-                id: employeeId
-            },
-            success: function(response) {
-                $("#addNewStaffModalMain").modal('hide');
-                if (loadChatsInterval) {
-                    clearInterval(loadChatsInterval);
-                }
-                firstLoad = 0;
-                get_chat(flight_id);
-                playSendMessageBeep();
-                toggleTabButton();
-                seenMessage(flight_id);
-                // get_attach(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
-            },
-            error: function(xhr) {
-                alert('An error occurred. Please try again.');
-
-            }
-        });
-
-    }
-
 
     $(".kt_datepicker_8").flatpickr({
         enableTime: true,
@@ -5065,7 +5050,6 @@
 
         });
     });
-
 
 
     // Display number Format
