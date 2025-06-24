@@ -93,6 +93,9 @@
             span.airport-option-icao {
                 width: 35px;
             }
+            .hide{
+                display:none;
+            }
         </style>
     @endpush
     <div id="loader">
@@ -205,7 +208,7 @@
             <div class="card-footer p-3">
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="form-group">
+                        <div class="form-group hide" id="easyJetOptions" >
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" name="chk_airline" id="ecRadio" value="EC">
                                 <label class="form-check-label" for="ecRadio">EC</label>
@@ -272,6 +275,15 @@
         <script>
             var tableData;
 
+            $(document).on("change","#airline_id",function(){
+                let id = $(this).val();
+                if(id == 98 || id == 99){
+                    $("#easyJetOptions").removeClass("hide");
+                } else {
+                    $("#easyJetOptions").addClass("hide");
+                }
+            });
+
         	$(document).on('submit','#scrapperForm',function(e){
             	e.preventDefault();
             	var fields = $(this).serializeArray();
@@ -312,8 +324,8 @@
                 $.ajax({
                     url: "{{ route('admin.prScrapperSave') }}",
                     method: 'POST',
-                    data: {"flights":tableData,"chk_airline":selectedAirline},
-                    {{-- contentType: "application/json", --}}
+                    data: JSON.stringify({ flights: tableData, chk_airline: selectedAirline }),
+                    contentType: "application/json",
                     beforeSend: function() {
                         $('#loader').show();
                     },
@@ -402,18 +414,41 @@
                             name: 'ac_type',
                             class: 'text-center'
                         },
+                    ],
+                     columnDefs: [
+                        {
+                            targets: 1, // checkbox column index
+                            title: `All <input type="checkbox" id="checkAll">`,
+                        }
                     ]
                 });
             }
 
-            $(document).on('change', '.row-checkbox', function () {
-                var index = $(this).data('index');
+            $(document).on('change', '#checkAll', function () {
                 var isChecked = $(this).is(':checked');
 
-                if (tableData[index]) {
-                    tableData[index].checked = isChecked;
-                }
-            });
+                $('.row-checkbox').each(function () {
+                    $(this).prop('checked', isChecked);
+
+                    var index = $(this).data('index');
+                    if (tableData[index]) {
+                        tableData[index].checked = isChecked;
+                    }
+                });
+            }); 
+
+            $(document).on('change', '.row-checkbox', function () {
+    var index = $(this).data('index');
+    var isChecked = $(this).is(':checked');
+
+    if (tableData[index]) {
+        tableData[index].checked = isChecked;
+    }
+
+    // Sync checkAll status
+    const allChecked = $('.row-checkbox').length === $('.row-checkbox:checked').length;
+    $('#checkAll').prop('checked', allChecked);
+});
 
         	jQuery('#from_date, #to_date').datetimepicker({
                 format: 'Y-m-d',
