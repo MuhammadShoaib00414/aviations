@@ -2997,7 +2997,8 @@
     // }
 
 
-    let markedChats = new Set();
+    // let markedChats = new Set();
+    window.markedChats = window.markedChats || new Set();
     let readThrottleTimeout = null;
 
     async function get_chat(flight_id = "") {
