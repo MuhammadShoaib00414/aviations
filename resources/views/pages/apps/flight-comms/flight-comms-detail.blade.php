@@ -2600,11 +2600,6 @@
 
             },
             success: function(response) {
-
-                // Handle success
-                // $('#loader').hide();
-
-
                 toggleTabButton();
                 saveStaffDataToFirebase(response, flight_id);
 
@@ -2659,7 +2654,6 @@
             }
         })();
     }
-
 
     // Save OCC Data
 
@@ -2944,87 +2938,6 @@
         }
     }
 
-    {{--async function markMessagesAsRead(flight_id, user_id) {--}}
-    {{--    const chatRef = collection(db, 'chats', flight_id, 'messages');--}}
-
-    {{--    onSnapshot(chatRef, (snapshot) => {--}}
-    {{--        snapshot.forEach(async (docSnap) => {--}}
-    {{--            const data = docSnap.data();--}}
-    {{--            if (!data.read_by?.includes(user_id)) {--}}
-    {{--                const msgRef = doc(db, 'chats', flight_id, 'messages', docSnap.id);--}}
-    {{--                await updateDoc(msgRef, {--}}
-    {{--                    read_by: arrayUnion(user_id)--}}
-    {{--                });--}}
-    {{--            }--}}
-    {{--        });--}}
-    {{--    });--}}
-
-    {{--    $(".msg-count-" + flight_id).html("");--}}
-
-    {{--    --}}{{-- let count = await getUnreadCount(flight_id);--}}
-    {{--    if (count > 0) {--}}
-    {{--        let counter_html = `--}}
-    {{--            <div class="badge badge-success" style="font-size: 0.75rem; padding: 3px 6px; border-radius: 12px;">--}}
-    {{--                ${count}--}}
-    {{--            </div>`;--}}
-    {{--        $(".msg-count-" + flight_id).html(counter_html);--}}
-    {{--    } else {--}}
-    {{--        $(".msg-count-" + flight_id).html("");--}}
-    {{--    } --}}
-    {{--}--}}
-
-    // async function markMessagesAsReadOnce(flight_id, user_id) {
-    //     const chatRef = collection(db, 'chats', flight_id, 'messages');
-    //     const snapshot = await getDocs(chatRef);
-    //
-    //     snapshot.forEach(async (docSnap) => {
-    //         const data = docSnap.data();
-    //         if (!data.read_by?.includes(user_id)) {
-    //             const msgRef = doc(db, 'chats', flight_id, 'messages', docSnap.id);
-    //             await updateDoc(msgRef, {
-    //                 read_by: arrayUnion(user_id)
-    //             });
-    //         }
-    //     });
-    //
-    //         $(".msg-count-" + flight_id).html("");
-    // }
-
-
-    async function markMessagesAsRead(flight_id, user_id) {
-        const db = window.db;
-        const chatRef = collection(db, 'chats', flight_id, 'messages');
-
-        // Pull only last 20 messages (optimize reads)
-        const q = query(chatRef, orderBy("created_at", "desc"), limit(20));
-        const snapshot = await getDocs(q);
-
-        const batch = writeBatch(db); // Batch all updates
-
-        snapshot.forEach((docSnap) => {
-            const data = docSnap.data();
-            const msgRef = doc(db, 'chats', flight_id, 'messages', docSnap.id);
-
-            // Skip if already read by user or sender == user
-            if (
-                data.sender_id !== user_id &&
-                (!data.read_by || !data.read_by.includes(user_id))
-            ) {
-                batch.update(msgRef, {
-                    read_by: arrayUnion(user_id)
-                });
-            }
-        });
-
-        // Commit all at once
-        await batch.commit();
-        console.log("Unread messages marked as read.");
-    }
-
-
-
-
-
     function get_chat(flight_id = "") {
         if (flight_id == "") {
             flight_id = $('#c_flight_id').val();
@@ -3088,6 +3001,33 @@
         });
 
         markMessagesAsRead(String(flight_id), userId);
+    }
+
+    async function markMessagesAsRead(flight_id, user_id) {
+        const db = window.db;
+        const chatRef = collection(db, 'chats', flight_id, 'messages');
+
+        // Pull only last 20 messages (optimize reads)
+        const q = query(chatRef, orderBy("created_at", "desc"), limit(20));
+        const snapshot = await getDocs(q);
+
+        const batch = writeBatch(db); // Batch all updates
+        snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            const msgRef = doc(db, 'chats', flight_id, 'messages', docSnap.id);
+
+            if (
+                data.sender_id !== user_id &&
+                (!data.read_by || !data.read_by.includes(user_id))
+            ) {
+                batch.update(msgRef, {
+                    read_by: arrayUnion(user_id)
+                });
+                $(".msg-count-" + flight_id).html("");
+            }
+        });
+
+        await batch.commit();
     }
 
     // Simple Message view load From Firebase

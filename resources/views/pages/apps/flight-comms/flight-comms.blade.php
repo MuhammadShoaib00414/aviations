@@ -1610,6 +1610,12 @@
             import {
                 initializeApp
             } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+            import {
+                getAuth,
+                signInWithCustomToken
+            } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
             import {
                 getFirestore,
                 collectionGroup,
@@ -1623,6 +1629,7 @@
                 arrayUnion,
                 getDocs,
                 doc,
+                writeBatch,
                 where
             } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -1634,12 +1641,14 @@
                 messagingSenderId: "{{ config('firebase.messaging_sender_id') }}",
                 appId: "{{ config('firebase.app_id') }}"
             };
-            console.log(firebaseConfig);
             const app = initializeApp(firebaseConfig);
             const db = getFirestore(app);
+            const auth = getAuth(app);
 
             // ✅ Expose everything globally
+            window.getFirestore = getFirestore;
             window.db = db;
+            window.auth = auth;
             window.collection = collection;
             window.query = query;
             window.orderBy = orderBy;
@@ -1651,7 +1660,31 @@
             window.limit = limit;
             window.collectionGroup = collectionGroup;
             window.getDocs = getDocs;
+            window.writeBatch = writeBatch;
             window.where = where;
+            window.signInWithCustomToken = signInWithCustomToken;
+
+            fetch("/firebase-token", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify({})
+            })
+            .then(res => res.json())
+            .then(data => {
+                return signInWithCustomToken(auth, data.firebase_token); // ✅ Modular SDK style
+            })
+            .then(() => {
+                console.log("Signed in with Firebase");
+               
+            })
+            .catch(error => {
+                console.error("Firebase sign-in failed", error);
+            });
+
+
             let initialLoadDone = false;
             const db1 = getFirestore();
             // Listen to ALL `messages` subcollections across flights, just the latest one
@@ -1660,11 +1693,10 @@
                 orderBy("created_at", "desc"),
                 limit(1)
             );
-
             // This will trigger ONLY when the newest message changes
             onSnapshot(q, (snapshot) => {
+                console.log(q)
                 if (!initialLoadDone) {
-                    // Ignore initial snapshot
                     initialLoadDone = true;
                     return;
                 }
@@ -1690,6 +1722,8 @@
                     $(".msg-count-" + flightId).html(counter_html);
                 }
             }
+
+            
         </script>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
@@ -1699,6 +1733,7 @@
 
 
         <script>
+
             const userId = "{{ auth()->id() }}";
             const userName = "{{ auth()->user()->name }}";
 
@@ -2050,6 +2085,7 @@
                     }
                 });
 
+                
             });
 
             function playSendMessageBeep() {
@@ -2129,6 +2165,8 @@
                             initializeCencelledDataTable(data.cancelled_flights);
                         }
 
+                        
+
                         const flightIds = data.all_flights.map(f => String(f.flight_id));
                         const unreadMap = await fetchUnreadCounts(userId, flightIds);
 
@@ -2197,7 +2235,7 @@
                         } --}}
 
             async function getUnreadCount(flight_id) {
-                const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+                const chatRef = window.collection(db, 'chats', String(flight_id), 'messages');
                 const q = query(chatRef); // Optional: Add filters if needed
 
                 const snapshot = await getDocs(q);
@@ -2297,8 +2335,11 @@
                             clearInterval(loadChatsInterval);
                         }
 
+                 
                         firstLoad = 0;
                         get_chat(flight_id);
+
+
                         {{-- seenMessage(flight_id); --}}
                         // get_attach(flight_id);
                         {{-- loadChatsInterval = setInterval(function() {
