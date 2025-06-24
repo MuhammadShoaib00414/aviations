@@ -184,6 +184,12 @@
 
                 <a class="mx-1 popupHbtn" href="javascript:void(0)" style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;position: absolute;" id="backFlightModal">Back</a>
 
+                <div >
+                    <a href="javascript:void(0);" class="flightAwareJob popupHbtn" data-id="" style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;">AF</a>
+
+                    <a href="javascript:void(0);" class="flightRJob popupHbtn" data-id="" style="color:#fff;padding:5px;border-radius:3px;background-color: #67d716;font-size: 0.8rem;">RF</a>
+                </div>
+
                 <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal" aria-label="Close"><span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -2042,6 +2048,8 @@
                 }).then(htmlContent => {
                     $("#kt_modal_scrollable_2").modal("hide");
                     $("#backFlightModal").attr("flight-id",flightId);
+                    $(".flightAwareJob").attr("data-id",flightId);
+                    $(".flightRJob").attr("data-id",flightId);
                     jQuery("#flightDataApiResponsesModalContent").html(htmlContent);
                     $("#flightDataApiResponsesModal").modal("show");
                 }).catch(error => {

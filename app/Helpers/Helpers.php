@@ -10906,6 +10906,61 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                                 if (array_key_exists($nextFlight->id, $records)) {
                                     continue;
                                 }
+
+                                $pairing_date = Carbon::parse($p->scheduled_departure_time)->format('Y-m-d');
+                                $fdp = \App\Models\Admin\FlightDayPairing::where('flight_id',$p->id)->whereDate('pairing_date',$pairing_date)->orderBy('id','DESC')->first();
+                                if (!empty($fdp)) {
+                                    if ($fdp->type == "Pair") {
+                                        $p->paired_id = null;
+                                        $records[$p->id]  =   $p;
+                                        $pairing_flight = Flight::select(
+                                            'id',
+                                            'airline_id',
+                                            'master_id',
+                                            'flight_day',
+                                            'flight_datetime',
+                                            'flight_info',
+                                            'scheduled_departure_time',
+                                            'scheduled_arrival_time',
+                                            'departure_airport_id',
+                                            'arrival_airport_id',
+                                            'aircraft_id',
+                                            'aircraft_type_id',
+                                            'created_at'
+                                        )->where('id',$fdp->pairing_flight_id)->first();
+                                        $pairing_flight->row   =   $row;
+                                        ++$col;
+                                        $pairing_flight->col   =   $col;
+                                        $pairing_flight->paired_id   =   $p->id;
+                                        $records[$pairing_flight->id]  =   $pairing_flight;
+                                        $p = $pairing_flight;
+                                    } elseif ($fdp->type == "Unpair") {
+                                        $p->paired_id = null;
+                                        $records[$p->id]  =   $p;
+                                        $pairing_flight = Flight::select(
+                                            'id',
+                                            'airline_id',
+                                            'master_id',
+                                            'flight_day',
+                                            'flight_datetime',
+                                            'flight_info',
+                                            'scheduled_departure_time',
+                                            'scheduled_arrival_time',
+                                            'departure_airport_id',
+                                            'arrival_airport_id',
+                                            'aircraft_id',
+                                            'aircraft_type_id',
+                                            'created_at'
+                                        )->where('id',$fdp->pairing_flight_id)->first();
+                                        $pairing_flight->row   =   $row;
+                                        ++$col;
+                                        $pairing_flight->col   =   $col;
+                                        $pairing_flight->paired_id   =   null;
+                                        $records[$pairing_flight->id]  =   $pairing_flight;
+                                        $p = $pairing_flight;
+                                    }
+                                }
+
                                 if (
                                     ($nextFlight->scheduled_departure_time > $p->scheduled_arrival_time)
                                     && ($nextFlight->aircraft_id > 0)
