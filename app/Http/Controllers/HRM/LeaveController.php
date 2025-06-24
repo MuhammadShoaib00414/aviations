@@ -228,6 +228,26 @@ class LeaveController extends Controller
             $messages = $validator->getMessageBag();
             return redirect()->back()->with('error', $messages->first());
         }
+
+        $conflictingLeave = LocalLeave::where('employee_id', $request->employee_id)
+            ->where(function ($query) use ($request) {
+                $query->whereBetween('start_date', [$request->start_dates, $request->end_dates])
+                    ->orWhereBetween('end_date', [$request->start_dates, $request->end_dates])
+                    ->orWhere(function ($q) use ($request) {
+                        $q->where('start_date', '<=', $request->start_dates)
+                            ->where('end_date', '>=', $request->end_dates);
+                    });
+            })
+            ->first();
+
+        if ($conflictingLeave) {
+            $message = 'You have already taken leave from ' .
+                Carbon::parse($conflictingLeave->start_date)->format('d M Y') . ' to ' .
+                Carbon::parse($conflictingLeave->end_date)->format('d M Y');
+            return redirect()->back()->with('error', $message);
+        }
+
+
         // $employee = Employee::where('created_by', '=', \Auth::user()->id)->first();
         $leave_type = LeaveType::find($request->leave_type_id);
 
@@ -840,8 +860,8 @@ class LeaveController extends Controller
                 }
 
                 $leave->save();
-               // dd($leaveApproval);
-                    $employees = collect([
+                // dd($leaveApproval);
+                $employees = collect([
                     HRMEmployee::where('user_id', $leaveApproval->leave_approved_by)->first(),
                     // HRMEmployee::where('designation_id', $final_approver->id)->first(),
                     HRMEmployee::where('user_id', $leaveApproval->leave_override)->first(),
@@ -1694,7 +1714,7 @@ class LeaveController extends Controller
                         'document' => null,
                     ]);
 
-                    $fn_employee_detail = HRMEmployee::where('id', $final_approver->final_approver)->first();
+                    $fn_employee_detail = HRMEmployee::where('user_id', $currentApproval->final_approver)->first();
                     $fn_end_employee_details = User::where('id', $fn_employee_detail->user_id)->first();
                     $fn_end_employee_fcm_token = $fn_end_employee_details->fcm_token;
 
