@@ -198,6 +198,75 @@ class LibraryController extends Controller
 
                 $folder = LibraryClosure::findOrFail($request->id);
 
+                // Save User Activity Here
+
+                $oldParentFolder = $folder->parent_id ? LibraryClosure::find($folder->parent_id) : null;
+
+                $oldValues = [
+                    'Parent Folder' => $oldParentFolder ? $oldParentFolder->name : 'N/A',
+                    'Name' => $folder->name ? $folder->name : 'N/A',
+                    'Description' => $folder->description ? $folder->description : 'N/A',
+                ];
+
+                $newParentFolder = $request->parent_id ? LibraryClosure::find($request->parent_id) : null;
+
+                $newValues = [
+                    'Parent Folder' => $newParentFolder ? $newParentFolder->name : 'N/A',
+                    'Name' => $request->name ? $request->name : 'N/A',
+                    'Description' => $request->description ? $request->description : 'N/A',
+                ];
+
+
+                $changedValues = [];
+                foreach ($newValues as $key => $newValue) {
+                    if ($oldValues[$key] != $newValue) {
+                        $changedValues[] = [
+                            'key' => $key,
+                            'old_value' => $oldValues[$key],
+                            'new_value' => $newValue
+                        ];
+                    }
+                }
+
+
+                if (!empty($changedValues)) {
+
+                    $module = null;
+                    if ($folder->airline_id != null) {
+
+                        $module = Module::where('name', 'Airline Detail Library Folder')->first();
+                    } else {
+                        $module = Module::where('name', 'Folder Structure')->first();
+                    }
+
+
+                    $previousValues = [];
+                    $updatedValues = [];
+
+                    foreach ($changedValues as $change) {
+                        $previousValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['old_value']
+                        ];
+
+                        $updatedValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['new_value']
+                        ];
+                    }
+
+                    SaveUserActivity(
+                        [
+                            'moduleId' =>  $module->id,
+                            'action' =>  'Updated',
+                            'createdValue' =>  $previousValues,
+                            'updatedValue' =>   $updatedValues,
+                            'name' => $folder->name ? $folder->name : 'N/A',
+                            'airlineId' => $folder->airline_id != null ? $folder->airline_id : null,
+                        ]
+                    );
+                }
+
                 if ($parent_id == null) {
                     $folder->update($validatedData);
                     Flasher::addSuccess('Folder updated.');
@@ -479,7 +548,9 @@ class LibraryController extends Controller
                 'Read & Sign' => $olddepartments ? ucwords($olddepartments->name) : '',
                 'Position' => $oldpositions ? implode(',', $oldpositions) : '',
                 'Employee' => $oldemployees ? implode(',', $oldemployees) : '',
-                'Sign By' => $oldReadAndSign != null && $oldReadAndSign[0]['time_limit'] != null  ? Carbon::parse($oldReadAndSign[0]['time_limit'])->format('Y-m-d') : '',
+                'Sign By' => !empty($oldReadAndSign) ?
+                    ((isset($oldReadAndSign[0]['time_limit']) && $oldReadAndSign[0]['time_limit'] != null) ?
+                        Carbon::parse($oldReadAndSign[0]['time_limit'])->format('Y-m-d') : '') : '',
                 'Edition No' => $library->edition_no ? $library->edition_no : '',
                 'Details/Notes' => $library->details ? ucwords($library->details) : ''
             ];
@@ -710,13 +781,21 @@ class LibraryController extends Controller
             $folder = LibraryClosure::findOrFail($request->id);
 
             // Save User Activity Here
-            $module = Module::where('name', 'Folder Structure')->first();
+            $module = null;
+            if ($folder->airline_id != null) {
+                $module = Module::where('name', 'Airline Detail Library Folder')->first();
+            } else {
+
+                $module = Module::where('name', 'Folder Structure')->first();
+            }
 
             SaveUserActivity(
                 [
                     'moduleId' =>  $module->id,
                     'action' =>  'Deleted',
-                    'name' => ucwords($folder->name)
+                    'name' => ucwords($folder->name),
+                    'airlineId' => $folder->airline_id != null ? $folder->airline_id : null,
+
                 ]
             );
 

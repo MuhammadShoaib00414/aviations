@@ -518,6 +518,7 @@
                         type: 'DELETE',
                         data: {
                             ids: selectedIds,
+                            airlineId:airlineId
                         },
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

@@ -17,6 +17,12 @@
             background-color: orange !important
         }
 
+        .month-button.active {
+            background-color: #0056b3;
+            border: 2px solid #fff;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        }
+
         .dataTables_scrollBody {
             overflow-x: auto;
             overflow-y: hidden;
@@ -816,6 +822,11 @@
                 $(document).on('click', '.month-button', function() {
                     const month = $(this).data('month');
                     const year = $(this).data('year');
+
+                    $('.month-button').removeClass('active');
+                    $(this).addClass('active');
+
+
 
                     let data = {
                         department: $("#department").val(),

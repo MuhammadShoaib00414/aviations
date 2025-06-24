@@ -512,7 +512,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Staff List' => [
                     'Add Staff' => [
                         'Create',
-                        'upload',
+                    ],
+                    'Upload Staff' => [
+                        'Create',
                     ],
                     'All Current Staff' => [
                         'View',

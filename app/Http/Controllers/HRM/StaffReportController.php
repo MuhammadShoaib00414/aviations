@@ -45,7 +45,7 @@ class StaffReportController extends Controller
         $airports = Airport::where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 
         // Show Airlines
-        $airlines = Airline::all();
+        $airlines = Airline::orderBy('name','asc')->get();
 
         // Show Sla Service
         $sla_services = AirlineSlaService::all();
