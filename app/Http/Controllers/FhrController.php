@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use File;
 use Carbon\Carbon;
 use App\Models\Fhr;
@@ -19,12 +20,13 @@ use App\Models\Admin\AirlinePtsField;
 use App\Models\HRM\RosterServiceClient;
 use App\Models\Admin\AirlineStaffOption;
 use App\Http\Resources\FlightCommModalResource;
+use App\Models\Module;
 
 class FhrController extends Controller
 {
     public function fhrSettings($id)
     {
-        $records = AirlineFhrField::where('airline_id',$id)->get();
+        $records = AirlineFhrField::where('airline_id', $id)->get();
         $pts_records = AirlinePtsField::where('airline_id', $id)->pluck('field_name')->toArray();
         $staff = AirlineStaffOption::where('airline_id', $id)->first();
         $staff_option = $staff ? $staff->field_name : '';
@@ -56,8 +58,8 @@ class FhrController extends Controller
             'last_pax_on_board' => 'LAST PAX ON BOARD',
             'first_bag_loaded' => '1ST BAG LOADED',
             'last_bag_loaded' => 'LAST BAG LOADED',
-            'first_bag_offloaded'=>'1ST BAG OFFLOADED',
-            'last_bag_offloaded'=>'LAST BAG OFFLOADED',
+            'first_bag_offloaded' => '1ST BAG OFFLOADED',
+            'last_bag_offloaded' => 'LAST BAG OFFLOADED',
             'bag_search_started' => 'BAG SEARCH STARTED',
             'bag_search_finished' => 'BAG SEARCH FINISHED',
             'loadsheet_on_board' => 'LOADSHEET ON BOARD',
@@ -73,23 +75,29 @@ class FhrController extends Controller
             'all_doors_and_panels_are_closed' => 'ALL DOORS AND PANELS ARE CLOSED',
             'ckin_open' => 'CKIN OPEN',
             'ckin_closed' => 'CKIN CLOSED',
-            'catering_start'=>'CATERING LOADING STARTED',
-            'catering_end' =>'CATERING LOADING COMPLETED',
+            'catering_start' => 'CATERING LOADING STARTED',
+            'catering_end' => 'CATERING LOADING COMPLETED',
             'accepted_pax' => 'ACCEPTED PAX',
             'boarding_start_time' => 'BOARDING START TIME',
             'pre_boarding_started' => 'PRE-BOARDING STARTED',
             'first_pax_boarded_gate' => '1ST PAX BOARDED AT GATE',
             'last_pax_boarded_gate' => 'LAST PAX BOARDED AT GATE',
             'gate_bags_collected_by_loading_team' => 'GATE BAGS COLLECT BY LOADING TEAM',
-            'first_bag_baggage_belt'=>'1ST BAG ON BAGGAGE BELT',
-            'last_bag_baggage_belt'=>'LAST BAG ON BAGGAGE BELT',
-            'mhb_ahl'=>'MHB AHL',
-            'mhb_ohd'=>'MHB AHD',
-            'mhb_dhr'=>'MHB DHR',
+            'first_bag_baggage_belt' => '1ST BAG ON BAGGAGE BELT',
+            'last_bag_baggage_belt' => 'LAST BAG ON BAGGAGE BELT',
+            'mhb_ahl' => 'MHB AHL',
+            'mhb_ohd' => 'MHB AHD',
+            'mhb_dhr' => 'MHB DHR',
         ];
 
-        return view('pages.apps.airlines.partials.airline.airline_fhr_setting',['airline_id'=>$id,'fhr_fields'=>$fhr_fields, 'records'=>$records ,'pts_options'=> $pts_options,
-            'pts_records'=>$pts_records, 'staff_option'=>$staff_option]);
+        return view('pages.apps.airlines.partials.airline.airline_fhr_setting', [
+            'airline_id' => $id,
+            'fhr_fields' => $fhr_fields,
+            'records' => $records,
+            'pts_options' => $pts_options,
+            'pts_records' => $pts_records,
+            'staff_option' => $staff_option
+        ]);
     }
 
     public function saveFhrSettings(Request $request)
@@ -97,7 +105,73 @@ class FhrController extends Controller
 
         $airline_id     =   $request->airline_id;
 
-        AirlineFhrField::where('airline_id',$airline_id)->delete();
+        $oldAirlineFHRField = AirlineFhrField::where('airline_id', $airline_id)->pluck('field_name')->toArray();
+        $oldAirlinePTSField = AirlinePtsField::where('airline_id', $airline_id)->pluck('field_name')->toArray();
+        $oldAirlineStaffOption = AirlineStaffOption::where('airline_id', $airline_id)->pluck('field_name')->toArray();
+
+
+        $oldValues = [
+            'FHR Fields' => !empty($oldAirlineFHRField) ? implode(', ', $oldAirlineFHRField) : 'N/A',
+            'Select PTS option' => !empty($oldAirlinePTSField) ? implode(', ', $oldAirlinePTSField) : 'N/A',
+            'Show off Option' => !empty($oldAirlineStaffOption) ? implode(', ', $oldAirlineStaffOption) : 'N/A',
+        ];
+
+
+        $newAirlineFHRField = array_values($request->fhr_fields);
+        $newAirlinePTSField = array_values($request->pts_option);
+        $newAirlineStaffOption = $request->staff_option;
+
+
+        $newValues = [
+            'FHR Fields' => !empty($newAirlineFHRField) ? implode(', ', $newAirlineFHRField) : 'N/A',
+            'Select PTS option' => !empty($newAirlinePTSField) ? implode(', ', $newAirlinePTSField) : 'N/A',
+            'Show off Option' => isset($newAirlineStaffOption) ? $newAirlineStaffOption : 'N/A',
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Airline Detail FHR')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'airlineId' => $airline_id,
+                ]
+            );
+        }
+
+        AirlineFhrField::where('airline_id', $airline_id)->delete();
         if (isset($request->fhr_fields) && count($request->fhr_fields) > 0) {
             foreach ($request->fhr_fields as $key => $fhr_field) {
                 AirlineFhrField::create([
@@ -107,7 +181,7 @@ class FhrController extends Controller
             }
         }
 
-        AirlinePtsField::where('airline_id',$airline_id)->delete();
+        AirlinePtsField::where('airline_id', $airline_id)->delete();
         if (isset($request->pts_option) && count($request->pts_option) > 0) {
             foreach ($request->pts_option as $key => $pts_field) {
                 AirlinePtsField::create([
@@ -117,13 +191,12 @@ class FhrController extends Controller
             }
         }
 
-        AirlineStaffOption::where('airline_id',$airline_id)->delete();
+        AirlineStaffOption::where('airline_id', $airline_id)->delete();
         if (isset($request->staff_option)) {
-                AirlineStaffOption::create([
-                    'airline_id'    =>  $airline_id,
-                    'field_name'    =>  $request->staff_option,
-                ]);
-
+            AirlineStaffOption::create([
+                'airline_id'    =>  $airline_id,
+                'field_name'    =>  $request->staff_option,
+            ]);
         }
 
 
@@ -131,14 +204,18 @@ class FhrController extends Controller
         return redirect()->back()->with('success', 'FHR setting update.');
     }
 
-    public function fhrReport($id, Request $request){
+    public function fhrReport($id, Request $request)
+    {
 
         $flight =  Flight::with(
             'airline:id,name,iata,icao,callsign,picture',
             'departureAirport:id,country_id,name,city,icao_code,iata_code',
             'arrivalAirport',
             'departureAirport.country:id,name',
-            'arrivalAirport.country:id,name','aircraftType','aircraft')
+            'arrivalAirport.country:id,name',
+            'aircraftType',
+            'aircraft'
+        )
             ->where('id', $id)
             ->first();
 
@@ -149,7 +226,7 @@ class FhrController extends Controller
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
 
-        $handling_airport= "";
+        $handling_airport = "";
         $inbound_pairing_flight = "";
         $outbound_pairing_flight = "";
         $sequence_flight = \App\Models\Admin\FlightSequences::where('flight_id', $id)->first();
@@ -176,8 +253,7 @@ class FhrController extends Controller
                     ->whereNotNull('airline_id')
                     ->orderBy('scheduled_arrival_time', 'DESC')
                     ->first();
-            }
-            elseif (in_array($arrival_airport_id, $h_airports)) {
+            } elseif (in_array($arrival_airport_id, $h_airports)) {
                 $startDateTime = Carbon::create($sequence_flight->scheduled_arrival_time);
                 $endDateTime = $startDateTime->copy()->addHours(24);
                 $handling_airport = $arrival_airport_id;
@@ -196,7 +272,6 @@ class FhrController extends Controller
                     ->orderBy('scheduled_departure_time', 'DESC')
                     ->first();
             }
-
         }
 
 
@@ -243,7 +318,7 @@ class FhrController extends Controller
         $loading_start = strtotime($pts->first_bag_loaded ?? '00:00:00');
         $loading_end   = strtotime($pts->last_bag_loaded ?? '00:00:00');
         $totalLoadingMinute = $loading_end > $loading_start ? ($loading_end - $loading_start) / 60 : 0;
-        $totalLoadingTime =gmdate('H:i', max(0, $loading_end - $loading_start));
+        $totalLoadingTime = gmdate('H:i', max(0, $loading_end - $loading_start));
 
         //Calculate Cargo and Baggage Unloading Time
         $unloading_start = strtotime($pts->first_bag_offloaded ?? '00:00:00');
@@ -258,27 +333,53 @@ class FhrController extends Controller
         $totalCateringTime = gmdate('H:i', max(0, $catering_end - $catering_start));
 
 
-        return view('pages.apps.airlines.partials.airline.fhr-detail-report',
-            compact('flight', 'fhr','pts','totalCleaningTime','totalCateringMinute',
-                'totalBoardingTime','inbound_pairing_flight','outbound_pairing_flight'
-            ,'totalTimeOnLand','totalFuelingTime','totalLoadingTime','totalUnloadingTime',
-            'totalCateringTime','totalLandMinute','totalCleaningMinute','totalBoardingMinute',
-            'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs',
-             'flight_details','staff_option','airline_operation_type'));
+        return view(
+            'pages.apps.airlines.partials.airline.fhr-detail-report',
+            compact(
+                'flight',
+                'fhr',
+                'pts',
+                'totalCleaningTime',
+                'totalCateringMinute',
+                'totalBoardingTime',
+                'inbound_pairing_flight',
+                'outbound_pairing_flight',
+                'totalTimeOnLand',
+                'totalFuelingTime',
+                'totalLoadingTime',
+                'totalUnloadingTime',
+                'totalCateringTime',
+                'totalLandMinute',
+                'totalCleaningMinute',
+                'totalBoardingMinute',
+                'totalFuelingMinute',
+                'totalLoadingMinute',
+                'totalUnloadingMinute',
+                'trc',
+                'staffs',
+                'flight_details',
+                'staff_option',
+                'airline_operation_type'
+            )
+        );
     }
 
-    public function fhrReportExport($id, Request $request){
-    // Validate the request
-    // $request->all();
-    $request->validate([
-        'graphImage' => 'required|image|mimes:png,jpg,jpeg|max:2048',
-    ]);
+    public function fhrReportExport($id, Request $request)
+    {
+        // Validate the request
+        // $request->all();
+        $request->validate([
+            'graphImage' => 'required|image|mimes:png,jpg,jpeg|max:2048',
+        ]);
         $flight =  Flight::with(
             'airline:id,name,iata,icao,callsign,picture',
             'departureAirport:id,country_id,name,city,icao_code,iata_code',
             'arrivalAirport',
             'departureAirport.country:id,name',
-            'arrivalAirport.country:id,name','aircraftType','aircraft')
+            'arrivalAirport.country:id,name',
+            'aircraftType',
+            'aircraft'
+        )
             ->where('id', $id)
             ->first();
 
@@ -289,7 +390,7 @@ class FhrController extends Controller
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
 
-        $handling_airport= "";
+        $handling_airport = "";
         $inbound_pairing_flight = "";
         $outbound_pairing_flight = "";
         $sequence_flight = \App\Models\Admin\FlightSequences::where('flight_id', $id)->first();
@@ -316,8 +417,7 @@ class FhrController extends Controller
                     ->whereNotNull('airline_id')
                     ->orderBy('scheduled_arrival_time', 'DESC')
                     ->first();
-            }
-            elseif (in_array($arrival_airport_id, $h_airports)) {
+            } elseif (in_array($arrival_airport_id, $h_airports)) {
                 $startDateTime = Carbon::create($sequence_flight->scheduled_arrival_time);
                 $endDateTime = $startDateTime->copy()->addHours(24);
                 $handling_airport = $arrival_airport_id;
@@ -336,7 +436,6 @@ class FhrController extends Controller
                     ->orderBy('scheduled_departure_time', 'DESC')
                     ->first();
             }
-
         }
 
 
@@ -383,7 +482,7 @@ class FhrController extends Controller
         $loading_start = strtotime($pts->first_bag_loaded ?? '00:00:00');
         $loading_end   = strtotime($pts->last_bag_loaded ?? '00:00:00');
         $totalLoadingMinute = $loading_end > $loading_start ? ($loading_end - $loading_start) / 60 : 0;
-        $totalLoadingTime =gmdate('H:i', max(0, $loading_end - $loading_start));
+        $totalLoadingTime = gmdate('H:i', max(0, $loading_end - $loading_start));
 
         //Calculate Cargo and Baggage Unloading Time
         $unloading_start = strtotime($pts->first_bag_offloaded ?? '00:00:00');
@@ -406,28 +505,48 @@ class FhrController extends Controller
         if ($companyLogoPath && $companyLogoPath->logo_path) {
             $companyLogoPath = public_path($companyLogoPath->logo_path); // Use the path directly from the database
         }
-        
+
         $data = compact(
-            'flight', 'fhr','pts','totalCleaningTime','totalCateringMinute',
-                'totalBoardingTime','inbound_pairing_flight','outbound_pairing_flight'
-            ,'totalTimeOnLand','totalFuelingTime','totalLoadingTime','totalUnloadingTime',
-            'totalCateringTime','totalLandMinute','totalCleaningMinute','totalBoardingMinute',
-            'totalFuelingMinute','totalLoadingMinute','totalUnloadingMinute','trc','staffs',
-             'flight_details','staff_option','airline_operation_type', 'airlineLogoPath', 'companyLogoPath'
+            'flight',
+            'fhr',
+            'pts',
+            'totalCleaningTime',
+            'totalCateringMinute',
+            'totalBoardingTime',
+            'inbound_pairing_flight',
+            'outbound_pairing_flight',
+            'totalTimeOnLand',
+            'totalFuelingTime',
+            'totalLoadingTime',
+            'totalUnloadingTime',
+            'totalCateringTime',
+            'totalLandMinute',
+            'totalCleaningMinute',
+            'totalBoardingMinute',
+            'totalFuelingMinute',
+            'totalLoadingMinute',
+            'totalUnloadingMinute',
+            'trc',
+            'staffs',
+            'flight_details',
+            'staff_option',
+            'airline_operation_type',
+            'airlineLogoPath',
+            'companyLogoPath'
         );
         if (!file_exists(public_path('images'))) {
             mkdir(public_path('images'), 0777, true);
         }
         $data['graphImage'] = $request->input('graphImage');
-    // Save graph image
-    if ($request->hasFile('graphImage')) {
-        $file = $request->file('graphImage');
-        $filename = 'graph_' . time() . '.' . $file->getClientOriginalExtension();
-        $file->move(public_path('images'), $filename);
-        $data['graphImage'] = public_path('images/' . $filename);
-    }
+        // Save graph image
+        if ($request->hasFile('graphImage')) {
+            $file = $request->file('graphImage');
+            $filename = 'graph_' . time() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('images'), $filename);
+            $data['graphImage'] = public_path('images/' . $filename);
+        }
         // dd($data);
-        return Excel::download(new FlightReportExport($data), 'FlightReport_'. Str::random(6) . '.xlsx');
+        return Excel::download(new FlightReportExport($data), 'FlightReport_' . Str::random(6) . '.xlsx');
 
         // return view('pages.apps.airlines.partials.airline.fhr-detail-report',
         //     compact('flight', 'fhr','pts','totalCleaningTime','totalCateringMinute',

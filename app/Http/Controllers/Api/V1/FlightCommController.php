@@ -3516,90 +3516,90 @@ class FlightCommController extends Controller
          }
 
 
-         $chat  = $this->sendChat($request);
+//         $chat  = $this->sendChat($request);
 
 
          return RESTAPIHelper::response('Staff data sent successfully!', true, 'staff_data_sent');
      }
 
 
-    public function sendChat($request)
-    {
-        if (!empty($request->services)) {
-            $group = '';
-            $staff_data = [];
-
-            $group .= '<table class="table chat-table">
-            <thead>
-                <tr>
-                    <th>Service Name</th>
-                    <th>Employee Name</th>
-                </tr>
-            </thead>
-            <tbody>';
-
-            $grouped = collect($request->services)->groupBy('service_id');
-
-            foreach ($grouped as $service_id => $serviceGroup) {
-                $service = AirlineSlaService::find($service_id);
-                $serviceName = $service ? $service->abbr : 'Unknown';
-
-                $isFirstRow = true;
-                $employees = [];
-
-                foreach ($serviceGroup as $entry) {
-                    $employee = Employee::find($entry['employee_id']);
-                    $employeeName = $employee ? $employee->first_name . ' ' . $employee->last_name : 'Unknown';
-                    $employees[] = $employeeName;
-
-                    $group .= '<tr>';
-                    $group .= $isFirstRow ? '<td>' . $serviceName . '</td>' : '<td></td>';
-                    $group .= '<td>' . $employeeName . '</td>';
-                    $group .= '</tr>';
-
-                    $isFirstRow = false;
-                }
-
-                $staff_data[] = [
-                    'Service Name' => $serviceName,
-                    'Employee Name' =>$employees,
-                ];
-            }
-
-            $group .= '</tbody></table>';
-
-            $group = trim(preg_replace('/\s+/', ' ', $group));
-
-            $data = [
-                'flight_id' => $request->flight_id,
-                'sender_id' => \Illuminate\Support\Facades\Auth::user()->id,
-                'other' => "<div class='rounded'>{$group}</div>",
-                'message_from' => 'STAFF',
-                'json_chat'  => json_encode($staff_data),
-            ];
-
-            $chat = Chat::create($data);
-
-            if (!empty($chat)) {
-                $users = User::where('id', '!=', Auth::user()->id)->pluck('id');
-
-                $recipients = $users->map(function ($user_id) use ($chat) {
-                    return [
-                        'chat_id' => $chat->id,
-                        'recipient_id' => $user_id,
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ];
-                });
-
-                ChatRecipient::insert($recipients->toArray());
-            }
-
-            return $chat;
-        }
-
-        return null;
-    }
+//    public function sendChat($request)
+//    {
+//        if (!empty($request->services)) {
+//            $group = '';
+//            $staff_data = [];
+//
+//            $group .= '<table class="table chat-table">
+//            <thead>
+//                <tr>
+//                    <th>Service Name</th>
+//                    <th>Employee Name</th>
+//                </tr>
+//            </thead>
+//            <tbody>';
+//
+//            $grouped = collect($request->services)->groupBy('service_id');
+//
+//            foreach ($grouped as $service_id => $serviceGroup) {
+//                $service = AirlineSlaService::find($service_id);
+//                $serviceName = $service ? $service->abbr : 'Unknown';
+//
+//                $isFirstRow = true;
+//                $employees = [];
+//
+//                foreach ($serviceGroup as $entry) {
+//                    $employee = Employee::find($entry['employee_id']);
+//                    $employeeName = $employee ? $employee->first_name . ' ' . $employee->last_name : 'Unknown';
+//                    $employees[] = $employeeName;
+//
+//                    $group .= '<tr>';
+//                    $group .= $isFirstRow ? '<td>' . $serviceName . '</td>' : '<td></td>';
+//                    $group .= '<td>' . $employeeName . '</td>';
+//                    $group .= '</tr>';
+//
+//                    $isFirstRow = false;
+//                }
+//
+//                $staff_data[] = [
+//                    'Service Name' => $serviceName,
+//                    'Employee Name' =>$employees,
+//                ];
+//            }
+//
+//            $group .= '</tbody></table>';
+//
+//            $group = trim(preg_replace('/\s+/', ' ', $group));
+//
+//            $data = [
+//                'flight_id' => $request->flight_id,
+//                'sender_id' => \Illuminate\Support\Facades\Auth::user()->id,
+//                'other' => "<div class='rounded'>{$group}</div>",
+//                'message_from' => 'STAFF',
+//                'json_chat'  => json_encode($staff_data),
+//            ];
+//
+//            $chat = Chat::create($data);
+//
+//            if (!empty($chat)) {
+//                $users = User::where('id', '!=', Auth::user()->id)->pluck('id');
+//
+//                $recipients = $users->map(function ($user_id) use ($chat) {
+//                    return [
+//                        'chat_id' => $chat->id,
+//                        'recipient_id' => $user_id,
+//                        'created_at' => now(),
+//                        'updated_at' => now(),
+//                    ];
+//                });
+//
+//                ChatRecipient::insert($recipients->toArray());
+//            }
+//
+//            return $chat;
+//        }
+//
+//        return null;
+//    }
 
     // End Staff
 
