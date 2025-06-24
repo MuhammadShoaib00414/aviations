@@ -1094,16 +1094,16 @@ class FlightCommController extends Controller
             $destinationPath = 'storage/attachment/';
             $file->move($destinationPath, $file_name);
 
-            $chat = new Chat;
-            $chat->flight_id = $request->flight_id;
-            $chat->sender_id = Auth::user()->id;
-            $chat->attachment = $destinationPath . $file_name;
-            $chat->file_name = $file->getClientOriginalName();
-            $chat->type = $request->type;
-            $chat->message = $request->message_attach;
-            $chat->save();
-
-            $notifier->notify($chat);
+//            $chat = new Chat;
+//            $chat->flight_id = $request->flight_id;
+//            $chat->sender_id = Auth::user()->id;
+//            $chat->attachment = $destinationPath . $file_name;
+//            $chat->file_name = $file->getClientOriginalName();
+//            $chat->type = $request->type;
+//            $chat->message = $request->message_attach;
+//            $chat->save();
+//
+//            $notifier->notify($chat);
         }
         return response()->json(['message' => 'Chat sent',]);
     }
