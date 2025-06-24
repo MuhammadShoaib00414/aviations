@@ -409,6 +409,8 @@ Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
 
 
 Route::middleware(['authenticate.both'])->group(function () {
+    Route::post('firebase-token',[DashboardController::class,'firebaseToken']);
+
     Route::get('/home', function () {
         return view('home');  // Protected page after both authentications
     });
