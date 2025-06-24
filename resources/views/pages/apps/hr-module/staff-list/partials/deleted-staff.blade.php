@@ -143,6 +143,7 @@
                     columns: [{
                             data: 'DT_RowIndex',
                             name: 'DT_RowIndex',
+                              class:'text-center',
                             orderable: false,
                             searchable: false
                         },
