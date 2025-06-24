@@ -139,7 +139,7 @@ class FlightPositionController extends Controller
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
-            //  ->limit(2)
+            //  ->limit(5)
             ->get();
      
         // Get all waypoints for each flight to draw complete roadmap
