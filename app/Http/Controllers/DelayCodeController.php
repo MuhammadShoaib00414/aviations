@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use App\Jobs\SendDelayNotificationJob;
+use App\Models\Module;
 
 class DelayCodeController extends Controller
 {
@@ -26,25 +27,25 @@ class DelayCodeController extends Controller
         set_time_limit(120);
 
         if ($request->ajax()) {
-//            $flight_id = Flight::where('airline_id',$request->airline_id)->pluck('id')->toArray();
-//
-//            $flightsDelays = FlightDelays::whereIn('flight_id', $flight_id)->get();
-//
-//            $dataFlight = $flightsDelays->unique('delay_code')->map(function ($item) {
-//                return [
-//                    'delay_code' => $item->delay_code,
-//                    'delay_type' => $item->delay_type,
-//                ];
-//            });
-//
-//            foreach ($dataFlight as $record) {
-//                DelayCode::updateOrCreate(
-//                    [
-//                        'numeric_code' => $record['delay_type'] . $record['delay_code'],
-//                        'airline' => $request->airline_id,
-//                    ]
-//                );
-//            }
+            //            $flight_id = Flight::where('airline_id',$request->airline_id)->pluck('id')->toArray();
+            //
+            //            $flightsDelays = FlightDelays::whereIn('flight_id', $flight_id)->get();
+            //
+            //            $dataFlight = $flightsDelays->unique('delay_code')->map(function ($item) {
+            //                return [
+            //                    'delay_code' => $item->delay_code,
+            //                    'delay_type' => $item->delay_type,
+            //                ];
+            //            });
+            //
+            //            foreach ($dataFlight as $record) {
+            //                DelayCode::updateOrCreate(
+            //                    [
+            //                        'numeric_code' => $record['delay_type'] . $record['delay_code'],
+            //                        'airline' => $request->airline_id,
+            //                    ]
+            //                );
+            //            }
 
 
             /*$flightDelays = FlightDelays::whereIn(
@@ -150,15 +151,43 @@ class DelayCodeController extends Controller
                 $delayCode->delay_code_group_id     = $validatedData['delay_code_group_id'] ?? null;
                 $delayCode->save();
 
+                // Save User Activity Here
+
+                $airline = Airline::find($airlineId);
+                $DelayCodeGroup = $validatedData['delay_code_group_id'] ? DelayCodeGroup::find($validatedData['delay_code_group_id']) : null;
+                $EmailNotificationGroup = $validatedData['email_notification_group_id'] ? EmailNotificationGroup::find($validatedData['email_notification_group_id']) : null;
+                $CreatedValue = [
+                    ['key' => 'Airline', 'value' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A'],
+                    ['key' => 'Code (Numeric)', 'value' =>  $validatedData['numeric_code'] ? $validatedData['numeric_code'] : 'N/A'],
+                    ['key' => 'Code (Alpha)', 'value' =>  $validatedData['alpha_code'] ? $validatedData['alpha_code'] : 'N/A'],
+                    ['key' => 'Description', 'value' =>  $validatedData['description'] ? $validatedData['description'] : 'N/A'],
+                    ['key' => 'Description (Local)', 'value' =>  $validatedData['description_local'] ? $validatedData['description_local'] : 'N/A'],
+                    ['key' => 'Explanation', 'value' =>  $validatedData['explanation'] ? $validatedData['explanation'] : ''],
+                    ['key' => 'Explanation (Local)', 'value' =>  $validatedData['explanation_local'] ? $validatedData['explanation_local'] : 'N/A'],
+                    ['key' => 'Delay code', 'value' =>  $DelayCodeGroup ? $DelayCodeGroup->group_name : 'N/A'],
+                    ['key' => 'Email Notification', 'value' =>  $EmailNotificationGroup ? $EmailNotificationGroup->group_name : 'N/A'],
+                ];
+
+                $module = Module::where('name', 'Airline Detail Delay Codes')->first();
+
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Created',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  $validatedData['alpha_code'] ? $validatedData['alpha_code'] : '',
+                        'airlineId' => $airline->id,
+                    ]
+                );
+
                 Flasher::addSuccess('Delay code added');
                 $data = [
                     'flasher' => Flasher::render(),
                     'success' => true,
                 ];
                 return response()->json($data);
-
-
-
             } catch (\Exception $e) {
 
                 DB::rollBack();
@@ -190,7 +219,6 @@ class DelayCodeController extends Controller
                     'group' => $newGroup,
                 ];
                 return response()->json($response);
-
             } else {
                 Flasher::addError('Group already exists');
                 $response = [
@@ -198,11 +226,10 @@ class DelayCodeController extends Controller
                     'error' => true,
                 ];
                 return response()->json($response, 400);
-//                return response()->json([
-//                    'error' => 'Group already exists',
-//                ], 400);
+                //                return response()->json([
+                //                    'error' => 'Group already exists',
+                //                ], 400);
             }
-
         } catch (\Exception $e) {
             // Handle general exception with an error message
             Flasher::addError('Failed to add group due to an unexpected error.');
@@ -256,6 +283,88 @@ class DelayCodeController extends Controller
             return response()->json(['error' => 'Delay code not found'], 404);
         }
 
+        // Save User Activity Here
+
+        $airline = Airline::find($delayCode->airline);
+
+
+        $oldDelayCodeGroup = $delayCode->delay_code_group_id ?  DelayCodeGroup::find($delayCode->delay_code_group_id) : null;
+        $oldEmailNotificationGroup = $delayCode->email_notification_group ? EmailNotificationGroup::find($delayCode->email_notification_group) : null;
+
+        $oldValues = [
+            'Airline' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A',
+            'Code (Numeric)' => $delayCode->numeric_code ? $delayCode->numeric_code : 'N/A',
+            'Code (Alpha)' => $delayCode->alpha_code ? $delayCode->alpha_code : 'N/A',
+            'Description' => $delayCode->description ? $delayCode->description : 'N/A',
+            'Description (Local)' => $delayCode->description_local ? $delayCode->description_local : 'N/A',
+            'Explanation' => $delayCode->explanation ? $delayCode->explanation : 'N/A',
+            'Explanation (Local)' => $delayCode->explanation_local ? $delayCode->explanation_local : 'N/A',
+            'Delay code' => $oldDelayCodeGroup ? $oldDelayCodeGroup->group_name : 'N/A',
+            'Email Notification' => $oldEmailNotificationGroup ? $oldEmailNotificationGroup->group_name : 'N/A',
+
+        ];
+
+
+        $newDelayCodeGroup = $existingGroup ?  DelayCodeGroup::find($existingGroup->id) : null;
+        $newEmailNotificationGroup = $request->input('editemail_notification_group_id') ? EmailNotificationGroup::find($request->input('editemail_notification_group_id')) : null;
+
+        $newValues = [
+            'Airline' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A',
+            'Code (Numeric)' => $request->input('editnumeric_code') ? $request->input('editnumeric_code') : 'N/A',
+            'Code (Alpha)' => $request->input('editalpha_code') ? $request->input('editalpha_code') : 'N/A',
+            'Description' => $request->input('editdescription') ? $request->input('editdescription') : 'N/A',
+            'Description (Local)' => $request->input('editdescription_local') ? $request->input('editdescription_local') : 'N/A',
+            'Explanation' => $request->input('editexplanation') ? $request->input('editexplanation') : 'N/A',
+            'Explanation (Local)' => $request->input('editexplanation_local') ? $request->input('editexplanation_local') : 'N/A',
+            'Delay code' => $newDelayCodeGroup ? $newDelayCodeGroup->group_name : 'N/A',
+            'Email Notification' => $newEmailNotificationGroup ? $newEmailNotificationGroup->group_name : 'N/A',
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Airline Detail Delay Codes')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $request->input('editalpha_code') ? $request->input('editalpha_code') : '',
+                    'airlineId' => $airline->id,
+                ]
+            );
+        }
+
+
         // Update the delay code with validated data
         $delayCode->update([
             'numeric_code' => $request->input('editnumeric_code'),
@@ -276,7 +385,6 @@ class DelayCodeController extends Controller
             'delay_code_group_id' => $existingGroup ? $existingGroup->id : null,
         ];
         return response()->json($response);
-
     }
 
 
@@ -285,7 +393,25 @@ class DelayCodeController extends Controller
     {
         $ids = $request->input('ids');
         if (!empty($ids)) {
+            // Save User Activity Here
+
+            $DeleyCode = DelayCode::whereIn('id', $ids)->get()->pluck('alpha_code')->toArray();
+
+
+            $module = Module::where('name', 'Airline Detail Delay Codes')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Deleted',
+                    'name' =>  implode(', ', $DeleyCode),
+                    'airlineId' => $request->airlineId,
+                ]
+            );
+
+
             DelayCode::whereIn('id', $ids)->delete();
+
 
             Flasher::addSuccess('Delay codes deleted');
             $response = [
@@ -293,8 +419,6 @@ class DelayCodeController extends Controller
                 'success' => true,
             ];
             return response()->json($response);
-
-
         } else {
             return response()->json([
                 'message' => 'No delay codes selected for deletion',
@@ -325,15 +449,15 @@ class DelayCodeController extends Controller
             ->update(['email_notification_group' => $request->input('email_notification_group')]);
 
 
-            Flasher::addSuccess('Notification group updated');
-            $response = [
-                'flasher' => Flasher::render(),
-                'success' => true,
-            ];
-            return response()->json($response);
+        Flasher::addSuccess('Notification group updated');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
 
 
-//         return response()->json(['message' => 'Notification group updated']);
+        //         return response()->json(['message' => 'Notification group updated']);
     }
 
     // Import Delay Code from Excel
@@ -349,56 +473,55 @@ class DelayCodeController extends Controller
             return response()->json(['error' => 'No file uploaded'], 400);
         }
 
-            $spreadsheet = IOFactory::load($file->getPathname());
-            $sheetData = $spreadsheet->getActiveSheet()->toArray(null, true, true, true);
+        $spreadsheet = IOFactory::load($file->getPathname());
+        $sheetData = $spreadsheet->getActiveSheet()->toArray(null, true, true, true);
 
-            $delayCodes = [];
-            foreach ($sheetData as $key => $row) {
-                if ($key == 1) {
-                    continue;  // Skip the header row
-                }
-
-                // Airline
-                $airline = Airline::where('iata', $row['A'])->first();
-                $airline_id = $airline ? $airline->id : null;
-
-                // Group
-                $group = DelayCodeGroup::where('group_name', $row['D'])->first();
-                $group_id = $group ? $group->id : null;
-
-                 DelayCode::create([
-                    'delay_code_group_id' => $group_id,
-                    'airline' => $airline_id,
-                    'numeric_code' => $row['B'],
-                    'alpha_code' => $row['C'],
-                    'description' => $row['E'],
-                    'explanation' => $row['F'],
-                    'group_local' => $row['G'],
-                    'description_local' => $row['H'],
-                    'explanation_local' => $row['I'],
-                ]);
-
-
-                $delayCodes[] = [
-                    'airline' => $row['A'] ?? '',
-                    'numeric_alpha' => $row['B'] ?? '',
-                    'alpha' => $row['C'] ?? '',
-                    'group' => $row['D'] ?? '',
-                    'description' => $row['E'] ?? '',
-                    'explanation' => $row['F'] ?? '',
-                    'group_local' => $row['G'] ?? '',
-                    'description_local' => $row['H'] ?? '',
-                    'explanation_local' => $row['I'] ?? ''
-                ];
+        $delayCodes = [];
+        foreach ($sheetData as $key => $row) {
+            if ($key == 1) {
+                continue;  // Skip the header row
             }
 
-            return response()->json(['data' => $delayCodes]);
+            // Airline
+            $airline = Airline::where('iata', $row['A'])->first();
+            $airline_id = $airline ? $airline->id : null;
+
+            // Group
+            $group = DelayCodeGroup::where('group_name', $row['D'])->first();
+            $group_id = $group ? $group->id : null;
+
+            DelayCode::create([
+                'delay_code_group_id' => $group_id,
+                'airline' => $airline_id,
+                'numeric_code' => $row['B'],
+                'alpha_code' => $row['C'],
+                'description' => $row['E'],
+                'explanation' => $row['F'],
+                'group_local' => $row['G'],
+                'description_local' => $row['H'],
+                'explanation_local' => $row['I'],
+            ]);
 
 
+            $delayCodes[] = [
+                'airline' => $row['A'] ?? '',
+                'numeric_alpha' => $row['B'] ?? '',
+                'alpha' => $row['C'] ?? '',
+                'group' => $row['D'] ?? '',
+                'description' => $row['E'] ?? '',
+                'explanation' => $row['F'] ?? '',
+                'group_local' => $row['G'] ?? '',
+                'description_local' => $row['H'] ?? '',
+                'explanation_local' => $row['I'] ?? ''
+            ];
+        }
+
+        return response()->json(['data' => $delayCodes]);
     }
 
 
-    public function detectAndNotifyDelayCode($airline_id, $delay_code){
+    public function detectAndNotifyDelayCode($airline_id, $delay_code)
+    {
         dd('reach');
         $delayCode = DelayCode::where('airline', $airline_id)
             ->where('numeric_code', $delay_code)
@@ -433,5 +556,4 @@ class DelayCodeController extends Controller
 
         return response()->json(['message' => 'No valid email addresses found for this group.'], 404);
     }
-
 }

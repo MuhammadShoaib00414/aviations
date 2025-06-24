@@ -56,6 +56,7 @@ class AirlineLibraryController extends Controller
 
         if ($request->ajax()) {
             $libraries = DB::table('library')
+                ->latest()
                 ->leftJoin('read_and_sign', 'library.id', '=', 'read_and_sign.library_id')
                 ->select(
                     'library.id',
@@ -320,7 +321,8 @@ class AirlineLibraryController extends Controller
                         'action' =>  'Updated',
                         'createdValue' =>  $previousValues,
                         'updatedValue' =>   $updatedValues,
-                        'name' => ucwords($request->name)
+                        'name' => ucwords($request->name),
+                        'airlineId' => $request->input('airline_id'),
                     ]
                 );
             }
@@ -366,7 +368,8 @@ class AirlineLibraryController extends Controller
                     'moduleId' =>  $module->id,
                     'action' =>  'Created',
                     'createdValue' =>  $CreatedValue,
-                    'name' => ucwords($request->name)
+                    'name' => ucwords($request->name),
+                    'airlineId' => $request->input('airline_id'),
                 ]
             );
 
@@ -716,6 +719,7 @@ class AirlineLibraryController extends Controller
             'parent_id' => 'nullable|exists:libraries_folders,id',
         ]);
 
+        $airline = Airline::find($request->airline_id);
         try {
             if ($request->id !== null) {
                 // Update the existing folder
@@ -725,13 +729,102 @@ class AirlineLibraryController extends Controller
 
                 if ($oldParentId !== $validatedData['parent_id']) {
                     // Update subfolders if the parent folder is changed
+
+                    // Save User Activity Here
+
+                    $oldParentFolder = $oldParentId ? LibraryClosure::find($oldParentId) : null;
+
+                    $oldValues = [
+                        'Parent Folder' => $oldParentFolder ? $oldParentFolder->name : 'N/A',
+                        'Name' => $folder->name ? $folder->name : 'N/A',
+                        'Description' => $folder->description ? $folder->description : 'N/A',
+                    ];
+
+                    $newParentFolder = $request->parent_id ? LibraryClosure::find($request->parent_id) : null;
+
+                    $newValues = [
+                        'Parent Folder' => $newParentFolder ? $newParentFolder->name : 'N/A',
+                        'Name' => $request->name ? $request->name : 'N/A',
+                        'Description' => $request->description ? $request->description : 'N/A',
+                    ];
+
+
+                    $changedValues = [];
+                    foreach ($newValues as $key => $newValue) {
+                        if ($oldValues[$key] != $newValue) {
+                            $changedValues[] = [
+                                'key' => $key,
+                                'old_value' => $oldValues[$key],
+                                'new_value' => $newValue
+                            ];
+                        }
+                    }
+
+
+                    if (!empty($changedValues)) {
+                        $module = Module::where('name', 'Airline Detail Library Folder')->first();
+
+
+                        $previousValues = [];
+                        $updatedValues = [];
+
+                        foreach ($changedValues as $change) {
+                            $previousValues[] = [
+                                'key' => $change['key'],
+                                'value' => $change['old_value']
+                            ];
+
+                            $updatedValues[] = [
+                                'key' => $change['key'],
+                                'value' => $change['new_value']
+                            ];
+                        }
+
+                        SaveUserActivity(
+                            [
+                                'moduleId' =>  $module->id,
+                                'action' =>  'Updated',
+                                'createdValue' =>  $previousValues,
+                                'updatedValue' =>   $updatedValues,
+                                'name' => $folder->name ? $folder->name : 'N/A',
+                                'airlineId' => $airline->id,
+                            ]
+                        );
+                    }
                     $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
                 }
 
-                $message = 'Folder updated';
+                $message = $request->filled('parent_id') ? 'Sub folder updated' : 'Folder updated';
             } else {
                 // Create a new folder
                 $folder = LibraryClosure::create($validatedData);
+
+                // Save User Activity Here
+
+
+                $ParentFolder = $request->filled('parent_id') ? LibraryClosure::find($request->parent_id) : null;
+
+                $CreatedValue = [
+                    ['key' => 'Parent Folder', 'value' =>  $ParentFolder ? $ParentFolder->name : 'N/A'],
+                    ['key' => 'Folder Name', 'value' =>  $request->name ? $request->name : 'N/A'],
+                    ['key' => 'Description', 'value' =>  $request->description ? $request->description : 'N/A'],
+                ];
+
+                $module = Module::where('name', 'Airline Detail Library Folder')->first();
+
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Created',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  $request->name ? $request->name : '',
+                        'airlineId' => $airline->id,
+                    ]
+                );
+
+
                 $message = $request->filled('parent_id') ? 'Sub folder created' : 'Folder created';
             }
 

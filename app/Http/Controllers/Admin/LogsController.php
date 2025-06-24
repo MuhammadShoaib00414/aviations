@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin\Airline;
 use App\Models\HRM\Employee;
 use App\Models\Module;
 use App\Models\User;
@@ -178,11 +179,15 @@ class LogsController extends Controller
 
             $name = $log->name ? ucwords($log->name) : '-';
             $staffName = $log->staff_id ? ucwords(Employee::find($log->staff_id)?->name) : '';
+            $airlineName = $log->airline_id ? ucwords(Airline::find($log->airline_id)?->name) : '';
 
 
             $detail = $name;
             if ($staffName && $staffName != '-') {
                 $detail .= ', ' . $staffName;
+            }
+            if ($airlineName && $airlineName != '-') {
+                $detail .= ', ' . $airlineName;
             }
 
             return [

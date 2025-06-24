@@ -110,36 +110,33 @@
                         class="submitButton mt-2 submitButton-green d-flex justify-content-between align-items-center me-0 w-75px h-25px d-none">Save
                         <i class="fa-save fa-solid"></i></button>
                     <div class="d-flex justify-content-end exportBtns ms-2">
-                        @can('Airline Operator Export')
-                            <button type="button" class="btn btn-primary btn-sm w-75px h-25px pt-1"
-                                data-kt-menu-trigger="click" style="background-color: #00bec1 !important;"
-                                data-kt-menu-placement="bottom-end">
-                                {{-- <i class="ki-duotone ki-exit-up fs-2">
+                        <button type="button" class="btn btn-primary btn-sm w-75px h-25px pt-1"
+                            data-kt-menu-trigger="click" style="background-color: #00bec1 !important;"
+                            data-kt-menu-placement="bottom-end">
+                            {{-- <i class="ki-duotone ki-exit-up fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i> --}}
-                                Export
-                            </button>
-                        @endCan
-                        @can('Airline Operator Clipboard')
-                            <div id="kt_datatable_export_menu"
-                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                data-kt-menu="true">
-                                <div class="menu-item px-3">
-                                    <button class="menu-link px-3 tableExportBtns copyToClipboardStaff">Copy to
-                                        Clipboard</button>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <button class="menu-link px-3 tableExportBtns exportExcelStaff">Export to Excel</button>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <button class="menu-link px-3 tableExportBtns exportCsvStaff">Export to CSV</button>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <button class="menu-link px-3 tableExportBtns exportPdfStaff">Export to PDF</button>
-                                </div>
+                            Export
+                        </button>
+                        <div id="kt_datatable_export_menu"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns copyToClipboardStaff">Copy to
+                                    Clipboard</button>
                             </div>
-                        @endCan
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportExcelStaff">Export to Excel</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportCsvStaff">Export to CSV</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportPdfStaff">Export to PDF</button>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>

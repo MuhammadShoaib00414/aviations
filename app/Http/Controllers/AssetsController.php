@@ -1102,6 +1102,7 @@ class AssetsController extends Controller
                     'position_acc' => $assignment->position->name ?? null,
                     'staff_id_uni' => $assignment?->staff->id ?? null,
                     'staff_id' => $assignment?->staff ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($assignment->staff->id)]) . '" target="_blank">' . $assignment->staff->name . '</a>' : '',
+                    'staff_name' => $assignment?->staff ? $assignment->staff->name : '',
                     'documentD' => $assignment->attachmentD ?? null,
                     'department' => $assignment->empdepdartment->name ?? null,
                     'position' => $assignment->emppostion->name ?? null,
@@ -1369,7 +1370,7 @@ class AssetsController extends Controller
         $validated = $request->validate([
             'asset_id' => 'required|exists:assets,id',
             'asset_name' => 'required|exists:assets,asset_name',
-            'returned_from' => 'required|string',
+            'returned_from' => 'required',
             'return_attachment' => 'nullable|file',
             'employee_id' => 'required|exists:hrm_employees,id',
         ]);
@@ -1378,14 +1379,14 @@ class AssetsController extends Controller
             $file = $request->file('attachmentE');
             $filename = time() . '_' . $file->getClientOriginalName();
             $file->move(public_path('attachments'), $filename);
-            $validated['attachmentE'] = 'attachments/' . $filename;
+            $validated['attachmentE'] = $filename;
         }
 
         if ($request->hasFile('return_attachment')) {
             $file = $request->File('return_attachment');
             $filename = time() . '_' . $file->getClientOriginalName();
             $file->move(public_path('attachments'), $filename);
-            $validated['return_attachment'] = 'attachments/' . $filename;
+            $validated['return_attachment'] = $filename;
         }
 
         $Employee = Employee::where('id', $validated['employee_id'])->first();
@@ -1393,7 +1394,7 @@ class AssetsController extends Controller
         AssetReturn::create([
             'asset_id' => $validated['asset_id'],
             'asset_name' => $validated['asset_name'],
-            'returned_from' => $validated['returned_from'],
+            'returned_from' => json_encode($validated['returned_from']),
             'attachment' => $validated['return_attachment'] ?? null,
             'department_return_to' => $Employee->department_id,
             'position_return_to' => $Employee->designation_id,
@@ -1404,6 +1405,10 @@ class AssetsController extends Controller
 
         $Assignment = AssetAssignment::where('asset_id', $validated['asset_id'])->firstOrFail();
         $Assignment->update([
+            'attachmentD' => null,
+            'department_id' => null,
+            'position_id' => null,
+            'staff_id' => null,
             'attachmentE' => null,
             'employee_id' => null,
             'assigning_date' => null,
