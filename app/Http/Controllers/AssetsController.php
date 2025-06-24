@@ -1102,6 +1102,7 @@ class AssetsController extends Controller
                     'position_acc' => $assignment->position->name ?? null,
                     'staff_id_uni' => $assignment?->staff->id ?? null,
                     'staff_id' => $assignment?->staff ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($assignment->staff->id)]) . '" target="_blank">' . $assignment->staff->name . '</a>' : '',
+                    'staff_name' => $assignment?->staff ? $assignment->staff->name : '',
                     'documentD' => $assignment->attachmentD ?? null,
                     'department' => $assignment->empdepdartment->name ?? null,
                     'position' => $assignment->emppostion->name ?? null,
@@ -1378,14 +1379,14 @@ class AssetsController extends Controller
             $file = $request->file('attachmentE');
             $filename = time() . '_' . $file->getClientOriginalName();
             $file->move(public_path('attachments'), $filename);
-            $validated['attachmentE'] = 'attachments/' . $filename;
+            $validated['attachmentE'] = $filename;
         }
 
         if ($request->hasFile('return_attachment')) {
             $file = $request->File('return_attachment');
             $filename = time() . '_' . $file->getClientOriginalName();
             $file->move(public_path('attachments'), $filename);
-            $validated['return_attachment'] = 'attachments/' . $filename;
+            $validated['return_attachment'] = $filename;
         }
 
         $Employee = Employee::where('id', $validated['employee_id'])->first();
@@ -1404,6 +1405,10 @@ class AssetsController extends Controller
 
         $Assignment = AssetAssignment::where('asset_id', $validated['asset_id'])->firstOrFail();
         $Assignment->update([
+            'attachmentD' => null,
+            'department_id' => null,
+            'position_id' => null,
+            'staff_id' => null,
             'attachmentE' => null,
             'employee_id' => null,
             'assigning_date' => null,

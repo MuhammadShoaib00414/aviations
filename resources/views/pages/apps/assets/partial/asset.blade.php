@@ -1181,20 +1181,9 @@
                         <div class="col-sm-12 d-flex mt-7">
                             <label class="w-250px">Returned From</label>
                             <div class="input-group">
-                                <select autocomplete="off" class="input rounded h-25px" id="ReturnedForm"
-                                    name="returned_from[]" multiple="multiple">
-                                    @foreach ($employees as $item)
-                                        <option   value="{{ $item->id }}"
-                                            data-department="{{ $item->department_id }}"
-                                            data-position="{{ $item->position?->name ?? '' }}"
-                                            data-iata="{{ $item->airport->iata_code ?? '' }}"
-                                            data-name="{{ $item->name }}">
-                                            {{ ($item->airport?->iata_code ?? '') . ' | ' . ($item->position?->name ?? '') . ' | ' . $item->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                {{-- <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="" name="returned_from" readonly=""> --}}
+                                
+                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                    value="" name="returned_from" readonly="" id="ReturnedForm">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-7">
@@ -1908,7 +1897,7 @@
             AssetInitializeMultiSelect('#AssetAssigEmployeeId', '#AddallocateStaff');
             AssetInitializeMultiSelect('#EditAssetAssigEmployeeId', '#EditallocateStaff');
             AssetInitializeMultiSelect('#SpecificAssetAssigEmployeeId', '#SpecificallocateStaff')
-            AssetInitializeMultiSelect('#ReturnedForm', '#UnassignStaff')
+            
 
             // Grab Horizontally Scroll Function Here
             function enableHorizontalScrollOnDrag($wrapper) {
@@ -2905,7 +2894,7 @@
 
 
                 $('#UnassignStaff').find('input[name="asset_name"]').val(rowData.asset_name);
-                $('#UnassignStaff').find('#ReturnedForm').val(rowData.employee_id)
+                $('#UnassignStaff').find('#ReturnedForm').val(rowData.staff_name)
                     .trigger('change');
                 $('#UnassignStaff').find('input[name="asset_id"]').val(rowData.id);
 
