@@ -4533,7 +4533,7 @@ if (!function_exists('check_msg_available')) {
 if (!function_exists('registerAircraft')) {
     function registerAircraft($aircraftRegistration, $airline_id)
     {
-        if (!preg_match('/^[a-zA-Z]/', $aircraftRegistration) || strlen($aircraftRegistration) > 6 || strlen($aircraftRegistration) < 5) {
+        if (!preg_match('/^[a-zA-Z0-9]/', $aircraftRegistration) || strlen($aircraftRegistration) > 6 || strlen($aircraftRegistration) < 5) {
             return "";
         }
         # aircraft insertion
