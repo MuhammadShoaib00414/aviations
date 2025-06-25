@@ -52,7 +52,7 @@
         @endcan
         @can('Departments Organization View')
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 {{ Request::is('organisation-hierarchy') ? 'active' : '' }}"
                     href="{{ url('organisation-hierarchy') }}">
                     Organization
                 </a>
@@ -60,7 +60,7 @@
         @endcan
         @can('Positions View')
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 {{ Request::is('department-positions') ? 'active' : '' }}"
                     href="{{ url('department-positions') }}">
                     Positions
                 </a>
@@ -68,7 +68,7 @@
         @endcan
         @can('Leave Hierarchy View')
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 {{ Request::is('leave-hierarchy') ? 'active' : '' }}"
                     href="{{ url('leave-hierarchy') }}">
                     Leave Hierarchy
                 </a>
@@ -76,7 +76,7 @@
         @endcan
         @can('Leave Type View')
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 {{ Request::is('leave-type') ? 'active' : '' }}"
                     href="{{ url('leave-type') }}">
                     Leave Type
                 </a>
@@ -84,7 +84,7 @@
         @endcan
         @can('Public Holiday View')
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 {{ Request::is('public-holiday') ? 'active' : '' }}"
                     href="{{ url('public-holiday') }}">
                     Public Holiday
                 </a>
@@ -92,7 +92,7 @@
         @endcan
         @can('Shifts View')
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 {{ Request::is('Shifts') ? 'active' : '' }}"
                     href="{{ url('Shifts') }}">
                     Shifts
                 </a>
