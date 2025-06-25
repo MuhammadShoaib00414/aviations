@@ -4907,17 +4907,13 @@ class AirlineController extends Controller
                 'icao' => $request->icao,
                 'iata' => $request->iata,
             ]);
-
             // Save User Activity Here
-
             $CreatedValue = [
                 ['key' => 'ICAO Code', 'value' => $request->icao],
                 ['key' => 'IATA Code', 'value' =>  $request->iata],
             ];
 
             $module = Module::where('name', 'Airline')->first();
-
-
 
             SaveUserActivity(
                 [
