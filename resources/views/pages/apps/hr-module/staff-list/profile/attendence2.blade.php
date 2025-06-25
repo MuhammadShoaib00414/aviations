@@ -134,6 +134,7 @@
                 <div class="modal-body py-2">
                     <div class="row">
 
+                        <input type="hidden" name="employee_id" id="EmployeeID">
                         <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Station</label>
                             <div class="input-group">
@@ -579,7 +580,9 @@
 
                     // Populate modal fields
                     $('#attendance_id').val(response.id);
+
                     $('#att_station_id').val(response.station_id).trigger('change');
+                    $('#EmployeeID').val(response.employee_id)
                     $('#date').val(response.date);
                     $('#clock_in').val(response.clock_in);
                     $('#clock_out').val(response.clock_out);
@@ -597,6 +600,7 @@
 
         $(document).on('click', '.updateAttendance', function() {
             var id = $('#attendance_id').val();
+            var employee_id = $('#EmployeeID').val();
             var station_id = $('#att_station_id').val();
             var date = $('#date').val();
             var clock_in = $('#clock_in').val();
@@ -610,6 +614,7 @@
                 data: {
                     _token: '{{ csrf_token() }}',
                     id: id,
+                    employee_id: employee_id,
                     station_id: station_id,
                     date: date,
                     clock_in: clock_in,
