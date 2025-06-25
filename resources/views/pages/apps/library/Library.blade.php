@@ -61,7 +61,7 @@
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active">
-                    {{ $logo->company_name }}
+                    {{ $logo->company_abbr }}
                 </a>
             </li>
         @endcan
