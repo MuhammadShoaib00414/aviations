@@ -68,12 +68,12 @@ class Kernel extends ConsoleKernel
         if (config("app.CLIENT_ID") == 3) {
             $schedule->command('app:flight-aware-s-d-t15-min')->everyMinute();
             $schedule->command('app:flight-aware-s-a-t15-min')->everyTwoMinutes();
-        } else {
+        } 
 
 
-            $schedule->command('app:update-missing-data-12am')->dailyAt('00:01');
-            $schedule->command('app:update-missing-data-easyjet')->everyFiveMinutes();
-        }
+        $schedule->command('app:update-missing-data-12am')->dailyAt('00:01');
+        $schedule->command('app:update-missing-data-easyjet')->everyFiveMinutes();
+        
 
         $schedule->command('app:update-missing-data')->everyMinute();
         $schedule->command('app:update-flight-s-t-d15-min-data')->everyMinute();
