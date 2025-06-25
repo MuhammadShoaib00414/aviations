@@ -1737,6 +1737,9 @@
             const userId = "{{ auth()->id() }}";
             const userName = "{{ auth()->user()->name }}";
 
+
+
+
             @php
                 $allUsers = \Illuminate\Support\Facades\Cache::remember('allUsers', 3600, function () {
                     return \App\Models\User::with('airport:id,iata_code,icao_code')->select('id', 'name', 'avatar', 'airport_id')->get();
@@ -2056,7 +2059,6 @@
 
                 $(document).on('click', '.lightwatchTab', function () {
                     var clickTab = $(this).attr('href');
-                    console.log("Clicked Tab:", clickTab);
                     switch (clickTab) {
                         case '#chkin':
                             $('#chatSaveChangesTop').attr('onclick', 'check_in_save()');

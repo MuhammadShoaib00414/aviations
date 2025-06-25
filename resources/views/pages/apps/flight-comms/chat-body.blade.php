@@ -227,35 +227,35 @@
 @endforeach
 
 
-<script>
-    $(document).ready(function () {
-        $('.delete-chat-btn').on('click', function () {
+{{--<script>--}}
+{{--    $(document).ready(function () {--}}
+{{--        $('.delete-chat-btn').on('click', function () {--}}
 
-            let chatId = $(this).data('id');
-            let $chatBox = $(this).closest('.chat-wrapper');
+{{--            let chatId = $(this).data('id');--}}
+{{--            let $chatBox = $(this).closest('.chat-wrapper');--}}
 
-            if (confirm("Are you sure you want to delete this message?")) {
-                $.ajax({
-                    url: '/delete-message/' + chatId,
-                    type: 'GET',
-                    headers: {
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                    },
-                    success: function (response) {
-                        if (response.success) {
-                            $chatBox.remove(); // Remove the chat message from DOM
-                        } else {
-                            alert('Delete failed. Try again.');
-                        }
-                    },
-                    error: function (xhr) {
-                        alert('Something went wrong. Check console.');
-                        console.error(xhr.responseText);
-                    }
-                });
-            }
-        });
-    });
-</script>
+{{--            if (confirm("Are you sure you want to delete this message?")) {--}}
+{{--                $.ajax({--}}
+{{--                    url: '/delete-message/' + chatId,--}}
+{{--                    type: 'GET',--}}
+{{--                    headers: {--}}
+{{--                        'X-CSRF-TOKEN': '{{ csrf_token() }}'--}}
+{{--                    },--}}
+{{--                    success: function (response) {--}}
+{{--                        if (response.success) {--}}
+{{--                            $chatBox.remove(); // Remove the chat message from DOM--}}
+{{--                        } else {--}}
+{{--                            alert('Delete failed. Try again.');--}}
+{{--                        }--}}
+{{--                    },--}}
+{{--                    error: function (xhr) {--}}
+{{--                        alert('Something went wrong. Check console.');--}}
+{{--                        console.error(xhr.responseText);--}}
+{{--                    }--}}
+{{--                });--}}
+{{--            }--}}
+{{--        });--}}
+{{--    });--}}
+{{--</script>--}}
 
 
