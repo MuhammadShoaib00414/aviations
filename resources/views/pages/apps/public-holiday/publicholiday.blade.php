@@ -212,7 +212,7 @@
                                                 <label class="w-175px">Abbr</label>
                                                 <div class="input-group">
                                                     <input required type="text" name="abbr" autocomplete="off"
-                                                        class="input rounded" value="{{ old('abbr', $data->abbr) }}">
+                                                        class="input rounded PublicABBR" value="{{ old('abbr', $data->abbr) }}">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-7">
@@ -308,7 +308,7 @@
                                 <label class="w-175px">Abbr</label>
                                 <div class="input-group">
                                     <input required type="text" name="abbr" autocomplete="off"
-                                        class="input rounded" value="{{ old('abbr') }}">
+                                        class="input rounded PublicABBR" value="{{ old('abbr') }}">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-7">
@@ -362,6 +362,10 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             $(document).ready(function() {
+                $('.PublicABBR').on('input', function() {
+                    $(this).val($(this).val().toUpperCase());
+                });
+
                 $('.select2-holiday').select2({
                     placeholder: 'Select Airport',
                     allowClear: true,

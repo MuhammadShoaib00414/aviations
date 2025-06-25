@@ -48,11 +48,13 @@
                     </div>
                     <div class="col-lg-2 col-sm-6 mt-4  ">
                         <label class="mb-0 ms-2">Station</label>
-                        <select class="input  rounded h-25px" name="airport_id" id="airport_id" data-control="select2">
+                        <select class="input  rounded h-25px" name="airport_id" id="FilterAirportId"
+                            data-control="select2">
                             <option value="" selected>Select Airport</option>
                             @foreach ($airports as $airport)
-                                <option value="{{ $airport->id }}">{{ $airport->icao_code }} |
-                                    {{ $airport->iata_code }}</option>
+                                <option value="{{ $airport->id }}" data-iata="{{ $airport->iata_code }}"
+                                    data-icao="{{ $airport->icao_code }}">{{ $airport->iata_code }} |
+                                    {{ $airport->icao_code }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -482,6 +484,41 @@
     @push('scripts')
         <script>
             $(document).ready(function() {
+
+                $('#FilterAirportId').select2({
+                    minimumResultsForSearch: Infinity, // Hides the search box
+                    maximumSelectionLength: 2,
+                    placeholder: 'Select Airport',
+
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption, // Customize option appearance
+                    templateSelection: formatSelection // Customize selected item
+                });
+                // Format options with minimized spacing
+                function formatOption(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 30px 5px 30px 5px 2fr; gap: 4px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+
+                </div>`
+                    );
+                }
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+
+
+                    return `${iata} | ${icao}`;
+                }
 
                 $('#manualEntry').on('shown.bs.modal', function() {
                     $('#employee_id').select2({
