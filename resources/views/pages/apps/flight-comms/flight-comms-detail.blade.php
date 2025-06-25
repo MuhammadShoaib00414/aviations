@@ -1682,6 +1682,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
 
 <script>
+
+
+
     var flight_id;
     $(document).ready(function() {
         flight_id = document.getElementById('c_flight_id').value;
@@ -1721,8 +1724,6 @@
 
 
     });
-
-
 
 
     $(document).on('click', '.viewAttachmentBtn', function() {
@@ -1888,8 +1889,6 @@
                         value: response.aircraft_icao ?? ''
                     }
                 );
-
-
 
 
                 (async () => {
@@ -2120,17 +2119,6 @@
                     }
                 })();
 
-                // if (loadChatsInterval) {
-                //     clearInterval(loadChatsInterval);
-                // }
-                // firstLoad = 0;
-                // get_chat(flight_id);
-                // playSendMessageBeep();
-                // toggleTabButton();
-                // seenMessage(flight_id);
-                // loadChatsInterval = setInterval(function() {
-                //     get_chat(flight_id);
-                // }, 5000);
             },
             error: function() {
                 alert('error occured .');
@@ -2329,8 +2317,6 @@
             }
         });
 
-
-
         $.ajax({
             type: 'POST',
             url: 'flight-comm/pts_save',
@@ -2365,17 +2351,6 @@
                     }
                 })();
 
-                // if (loadChatsInterval) {
-                //     clearInterval(loadChatsInterval);
-                // }
-                // firstLoad = 0;
-                // get_chat(flight_id);
-                // playSendMessageBeep();
-                // toggleTabButton();
-                // seenMessage(flight_id);
-                // loadChatsInterval = setInterval(function() {
-                //     get_chat(flight_id);
-                // }, 5000);
             },
             error: function() {
                 alert('Error occurred.');
@@ -2860,143 +2835,6 @@
     }
 
 
-    // function get_chat(flight_id = "") {
-    //     if (flight_id == "") {
-    //         flight_id = $('#c_flight_id').val();
-    //     }
-    //     const db = window.db;
-    //     const chatRef = collection(db, 'chats', String(flight_id), 'messages');
-    //
-    //     const q = query(chatRef, orderBy('created_at'));
-    //     var chatBox = document.getElementById("chat-body");
-    //
-    //     onSnapshot(q, (snapshot) => {
-    //         chatBox.innerHTML = '';
-    //         let lastSenderId = null; // 🔑 Track last sender here
-    //
-    //         snapshot.forEach(doc => {
-    //
-    //             const msg = doc.data();
-    //             const msg_id = doc.id;
-    //
-    //             if (msg.message_type == "simple") {
-    //                 const html = simpleMessageView(msg, lastSenderId, msg_id);
-    //                 chatBox.innerHTML += html;
-    //                 lastSenderId = msg.sender_id; // 🔄 Update after rendering
-    //             } else if (msg.message_type == "attachment") {
-    //                 const html = attachmentMessageView(msg, lastSenderId);
-    //                 chatBox.innerHTML += html;
-    //                 lastSenderId = msg.sender_id;
-    //             } else if (msg.message_type == "trc") {
-    //                 const html = trcMessageView(msg, lastSenderId);
-    //                 chatBox.innerHTML += html;
-    //                 lastSenderId = msg.sender_id;
-    //             } else if (msg.message_type == "ckin") {
-    //                 const html = ckinMessageView(msg, lastSenderId);
-    //                 chatBox.innerHTML += html;
-    //                 lastSenderId = msg.sender_id;
-    //             }
-    //             else if (msg.message_type == "ssr") {
-    //                 const html = ssrMessageView(msg, lastSenderId);
-    //                 chatBox.innerHTML += html;
-    //                 lastSenderId = msg.sender_id;
-    //             } else if (msg.message_type == "arr") {
-    //                 const html = arrMessageView(msg, lastSenderId);
-    //                 chatBox.innerHTML += html;
-    //                 lastSenderId = msg.sender_id;
-    //             } else if (msg.message_type == "pts") {
-    //                 const html = ptsMessageView(msg, lastSenderId);
-    //                 chatBox.innerHTML += html;
-    //                 lastSenderId = msg.sender_id;
-    //             } else if (msg.message_type == "dsr") {
-    //                 const html = dsrMessageView(msg, lastSenderId);
-    //                 chatBox.innerHTML += html;
-    //                 lastSenderId = msg.sender_id;
-    //             } else if (msg.message_type == "fhr") {
-    //                 const html = fhrMessageView(msg, lastSenderId);
-    //                 chatBox.innerHTML += html;
-    //                 lastSenderId = msg.sender_id;
-    //             }  else if (msg.message_type == "staff") {
-    //                 const html = staffMessageView(msg, lastSenderId);
-    //                 chatBox.innerHTML += html;
-    //                 lastSenderId = msg.sender_id;
-    //             } else if (msg.message_type == "occ") {
-    //                 const html = occMessageView(msg, lastSenderId);
-    //                 chatBox.innerHTML += html;
-    //                 lastSenderId = msg.sender_id;
-    //             }
-    //         });
-    //
-    //         scrollToBottom();
-    //     });
-    //
-    //     markMessagesAsRead(String(flight_id), userId);
-    // }
-
-    // async function markMessagesAsRead(flight_id, user_id) {
-    //     const db = window.db;
-    //     const chatRef = collection(db, 'chats', flight_id, 'messages');
-    //
-    //     // Pull only last 20 messages (optimize reads)
-    //     const q = query(chatRef, orderBy("created_at", "desc"), limit(20));
-    //     const snapshot = await getDocs(q);
-    //
-    //     const batch = writeBatch(db); // Batch all updates
-    //     snapshot.forEach((docSnap) => {
-    //         const data = docSnap.data();
-    //         const msgRef = doc(db, 'chats', flight_id, 'messages', docSnap.id);
-    //
-    //         if (
-    //             data.sender_id !== user_id &&
-    //             (!data.read_by || !data.read_by.includes(user_id))
-    //         ) {
-    //             batch.update(msgRef, {
-    //                 read_by: arrayUnion(user_id)
-    //             });
-    //             $(".msg-count-" + flight_id).html("");
-    //         }
-    //     });
-    //
-    //     await batch.commit();
-    // }
-
-    // let markedChats = new Set();
-    //
-    // async function markMessagesAsRead(flight_id, user_id) {
-    //     if (markedChats.has(flight_id)) return;
-    //     markedChats.add(flight_id);
-    //
-    //     const db = window.db;
-    //     const chatRef = collection(db, 'chats', flight_id, 'messages');
-    //     const q = query(chatRef, orderBy("created_at", "desc"), limit(20));
-    //     const snapshot = await getDocs(q);
-    //     const batch = writeBatch(db);
-    //
-    //     let updates = 0;
-    //
-    //     snapshot.forEach((docSnap) => {
-    //         const data = docSnap.data();
-    //         const msgRef = doc(db, 'chats', flight_id, 'messages', docSnap.id);
-    //
-    //         if (
-    //             data.sender_id !== user_id &&
-    //             Array.isArray(data.read_by) &&
-    //             !data.read_by.includes(user_id)
-    //         ) {
-    //             batch.update(msgRef, {
-    //                 read_by: arrayUnion(user_id)
-    //             });
-    //             updates++;
-    //         }
-    //     });
-    //
-    //     if (updates > 0) {
-    //         await batch.commit();
-    //     }
-    //
-    //     $(".msg-count-" + flight_id).html("");
-    // }
-
 
     // let markedChats = new Set();
     window.markedChats = window.markedChats || new Set();
@@ -3023,13 +2861,13 @@
                 let html = '';
                 switch (msg.message_type) {
                     case "simple":
-                        html = simpleMessageView(msg, lastSenderId, msg_id);
+                        html = simpleMessageView(msg, lastSenderId, msg_id, flight_id);
                         break;
                     case "attachment":
                         html = attachmentMessageView(msg, lastSenderId);
                         break;
                     case "trc":
-                        html = trcMessageView(msg, lastSenderId);
+                        html = trcMessageView(msg, lastSenderId,msg_id, flight_id);
                         break;
                     case "ckin":
                         html = ckinMessageView(msg, lastSenderId);
@@ -3111,7 +2949,7 @@
 
 
     // Simple Message view load From Firebase
-    function simpleMessageView(msg, lastSenderId , msg_id) {
+    function simpleMessageView(msg, lastSenderId , msg_id, flight_id) {
 
         var html = "";
 
@@ -3126,6 +2964,8 @@
         };
 
         const sender = getUserById(msg.sender_id);
+
+
 
         var initials = sender.name
             .split(' ')
@@ -3146,39 +2986,98 @@
         }
 
         let deleteBtn = '';
+        const userType = "{{ auth()->user()->type }}";
+
 
         if (msg.sender_id == userId && msg_id) {
+            // 🔁 Deleted message check
+            const isDeleted = msg.is_deleted;
+            const deletedByMe = msg.deleted_by === userId;
 
-            deleteBtn = `<button class="btn btn-danger btn-sm delete-chat-btn position-absolute"
-                             data-id="${msg_id}" data-flight="${msg.flight_id}"
+            let messageContent = '';
+            if (isDeleted) {
+                messageContent = '<em>You deleted this message</em>';
+            } else {
+                messageContent = msg.message; // Show actual content
+            }
+
+            deleteBtn = !isDeleted ? `<button class="btn btn-danger btn-sm delete-chat-btn position-absolute"
+                             data-id="${msg_id}" data-flight="${flight_id}"
                              style="bottom: 5px; left: 5px; z-index: 10; padding: 3px 5px; font-size: 10px; border-radius: 50%; width: 20px; height: 20px;"
                              title="Delete Message">
                              <i class="fas fa-trash" style="font-size: 8px;"></i>
-                        </button>`;
+                        </button>` : '';
 
             html = `<div class="answer right float-end">
-                <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}
-                 ${deleteBtn}
-                 </div>
-                <div class="chat-message text text-dark">
-                    ${nameHtml}
-                    <div class="message-text p-1 rounded">${msg.message}</div>
-                    <div class="text-end chat-datetime">${formattedTime}</div>
-                </div>
-            </div>`;
+                        <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                             style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">
+                             ${profile} ${deleteBtn}
+                        </div>
+                        <div class="chat-message text text-dark">
+                            ${nameHtml}
+                            <div class="message-text p-1 rounded">${messageContent}</div>
+                            <div class="text-end chat-datetime">${formattedTime}</div>
+                        </div>
+                    </div>`;
+
         } else {
+            // 🛡️ Super admin sees all deleted messages
+            let messageContent = '';
+
+            if (msg.is_deleted) {
+                if (userType === "super admin") {
+                    messageContent = `<em>(Deleted)</em> ${msg.message}`;
+                } else {
+                    messageContent = '<em>This message was deleted</em>';
+                }
+            } else {
+                messageContent = msg.message;
+            }
+
             html = `<div class="answer left text-start float-start">
-                <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
-                <div class="chat-message text text-dark">
-                    ${nameHtml}
-                    <div class="message-text p-1 rounded">${msg.message}</div>
-                    <div class="text-end chat-datetime">${formattedTime}</div>
-                </div>
-            </div>`;
+                        <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                             style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">
+                             ${profile}
+                        </div>
+                        <div class="chat-message text text-dark">
+                            ${nameHtml}
+                            <div class="message-text p-1 rounded">${messageContent}</div>
+                            <div class="text-end chat-datetime">${formattedTime}</div>
+                        </div>
+                    </div>`;
         }
 
         return html;
     }
+
+
+    $(document).on('click', '.delete-chat-btn', async function () {
+        const messageId = $(this).data('id');
+        const flightId = $(this).data('flight');
+
+
+        const confirmDelete = confirm('Are you sure you want to delete this message?');
+        if (!confirmDelete) return;
+
+        try {
+            const db = window.db;
+            const messageRef = doc(db, 'chats', String(flightId), 'messages', String(messageId));
+
+            await updateDoc(messageRef, {
+                is_deleted: true,
+                deleted_by: userId, // Make sure this is globally available
+                deleted_at: new Date()
+            });
+
+            // Refresh chat
+            if (typeof get_chat === 'function') {
+                get_chat(flightId);
+            }
+
+        } catch (err) {
+            alert('Failed to delete message');
+        }
+    });
 
     // Attahment View
 
@@ -3324,7 +3223,7 @@
 
     // TRC Message View load From Firebase
 
-    function trcMessageView(msg, lastSenderId) {
+    function trcMessageView(msg, lastSenderId, msg_id, flight_id ) {
         let html = '';
 
         let date = new Date();
@@ -3373,26 +3272,26 @@
         let group_1 = '';
         if (Object.values(group1Data).some(val => val !== '')) {
             group_1 += `
-        <table class="table chat-table">
-            <thead>
-                <tr>
-                    <td>AIRCRAFT TYPE</td>
-                    <td>AIRCRAFT REGN</td>
-                    <td>GATE</td>
-                    <td>STAND</td>
-                    <td>BAGGAGE BELT</td>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>${group1Data.aircraft_type_id}</td>
-                    <td>${group1Data.aircraft_id}</td>
-                    <td>${group1Data.gate_trc}</td>
-                    <td>${group1Data.stand}</td>
-                    <td>${group1Data.baggage_belt_trc}</td>
-                </tr>
-            </tbody>
-        </table>`;
+                <table class="table chat-table">
+                    <thead>
+                        <tr>
+                            <td>AIRCRAFT TYPE</td>
+                            <td>AIRCRAFT REGN</td>
+                            <td>GATE</td>
+                            <td>STAND</td>
+                            <td>BAGGAGE BELT</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>${group1Data.aircraft_type_id}</td>
+                            <td>${group1Data.aircraft_id}</td>
+                            <td>${group1Data.gate_trc}</td>
+                            <td>${group1Data.stand}</td>
+                            <td>${group1Data.baggage_belt_trc}</td>
+                        </tr>
+                    </tbody>
+                </table>`;
         }
 
         // Group 2: Contact Info
@@ -3516,68 +3415,131 @@
 
         if (hasFuelData) {
             group_5 += `
-    <table class="table chat-table">
-        <thead>
-            <tr>
-                <th colspan="8">Fuel Data</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>TAXI</td>
-                <td>${fuelData.taxi}</td>
-                <td>BLOCK FUEL</td>
-                <td>${fuelData.block}</td>
-                <td>TRIP</td>
-                <td>${fuelData.trip}</td>
-                <td>E.E.T.</td>
-                <td>${fuelData.eet}</td>
-            </tr>
-            <tr>
-                <td>TOF</td>
-                <td>${fuelData.tof_fuel}</td>
-                <td>UPLIFTED</td>
-                <td>${fuelData.uplifted}</td>
-                <td>ALTN</td>
-                <td>${fuelData.altn}</td>
-            </tr>
-        </tbody>
-    </table>`;
+            <table class="table chat-table">
+                <thead>
+                    <tr>
+                        <th colspan="8">Fuel Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TAXI</td>
+                        <td>${fuelData.taxi}</td>
+                        <td>BLOCK FUEL</td>
+                        <td>${fuelData.block}</td>
+                        <td>TRIP</td>
+                        <td>${fuelData.trip}</td>
+                        <td>E.E.T.</td>
+                        <td>${fuelData.eet}</td>
+                    </tr>
+                    <tr>
+                        <td>TOF</td>
+                        <td>${fuelData.tof_fuel}</td>
+                        <td>UPLIFTED</td>
+                        <td>${fuelData.uplifted}</td>
+                        <td>ALTN</td>
+                        <td>${fuelData.altn}</td>
+                    </tr>
+                </tbody>
+            </table>`;
         }
 
 
 
         const tablesHtml = group_1 + group_2 + group_3 + group_4 + group_5;
 
-        if (msg.sender_id == userId) {
-            html = `
-                <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
-                    <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
-                        style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
-                        ${profile}
-                    </div>
-                    <div class="chat-message text text-dark w-100">
-                        <span class="messageFromRight">TRC</span>
-                        ${nameHtml}
-                        ${tablesHtml}
-                        <div class="text-end chat-datetime">${formattedTime}</div>
-                    </div>
-                </div>`;
+        // if (msg.sender_id == userId) {
+        //     html = `
+        //         <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
+        //             <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+        //                 style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+        //                 ${profile}
+        //             </div>
+        //             <div class="chat-message text text-dark w-100">
+        //                 <span class="messageFromRight">TRC</span>
+        //                 ${nameHtml}
+        //                 ${tablesHtml}
+        //                 <div class="text-end chat-datetime">${formattedTime}</div>
+        //             </div>
+        //         </div>`;
+        // } else {
+        //     html = `
+        //         <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
+        //             <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+        //                 style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+        //                 ${profile}
+        //             </div>
+        //             <div class="chat-message text text-dark w-100">
+        //                 <span class="messageFromRight">TRC</span>
+        //                 ${nameHtml}
+        //                 ${tablesHtml}
+        //                 <div class="text-end chat-datetime">${formattedTime}</div>
+        //             </div>
+        //         </div>`;
+        // }
+
+        let deleteBtn = '';
+        const userType = "{{ auth()->user()->type }}";
+
+
+        if (msg.sender_id == userId && msg_id) {
+            // 🔁 Deleted message check
+            const isDeleted = msg.is_deleted;
+            const deletedByMe = msg.deleted_by === userId;
+
+            let messageContent = '';
+            if (isDeleted) {
+                messageContent = '<em>You deleted this message</em>';
+            } else {
+                messageContent = tablesHtml; // Show actual content
+            }
+
+            deleteBtn = !isDeleted ? `<button class="btn btn-danger btn-sm delete-chat-btn position-absolute"
+                             data-id="${msg_id}" data-flight="${flight_id}"
+                             style="bottom: 5px; left: 5px; z-index: 10; padding: 3px 5px; font-size: 10px; border-radius: 50%; width: 20px; height: 20px;"
+                             title="Delete Message">
+                             <i class="fas fa-trash" style="font-size: 8px;"></i>
+                        </button>` : '';
+
+            html = `<div class="answer right float-end">
+                        <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                             style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">
+                             ${profile} ${deleteBtn}
+                        </div>
+                        <div class="chat-message text text-dark">
+                            ${nameHtml}
+                            <div class="message-text p-1 rounded">${messageContent}</div>
+                            <div class="text-end chat-datetime">${formattedTime}</div>
+                        </div>
+                    </div>`;
+
         } else {
-            html = `
-                <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
-                    <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
-                        style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
-                        ${profile}
-                    </div>
-                    <div class="chat-message text text-dark w-100">
-                        <span class="messageFromRight">TRC</span>
-                        ${nameHtml}
-                        ${tablesHtml}
-                        <div class="text-end chat-datetime">${formattedTime}</div>
-                    </div>
-                </div>`;
+            // 🛡️ Super admin sees all deleted messages
+            let messageContent = '';
+
+            if (msg.is_deleted) {
+                if (userType === "super admin") {
+                    messageContent = `<em>(Deleted)</em> ${msg.message}`;
+                } else {
+                    messageContent = '<em>This message was deleted</em>';
+                }
+            } else {
+                messageContent = tablesHtml;
+            }
+
+            html = `<div class="answer left text-start float-start">
+                        <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                             style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">
+                             ${profile}
+                        </div>
+                        <div class="chat-message text text-dark">
+                            ${nameHtml}
+                            <div class="message-text p-1 rounded">${messageContent}</div>
+                            <div class="text-end chat-datetime">${formattedTime}</div>
+                        </div>
+                    </div>`;
         }
+
 
 
 
