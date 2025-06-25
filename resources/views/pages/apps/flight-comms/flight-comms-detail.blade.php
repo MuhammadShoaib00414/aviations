@@ -497,9 +497,10 @@
                     </div>
                     <div class="col-lg-2 col-sm-6 pe-0">
                         <div class="d-flex  float-end">
-                            <button id="chatSaveChangesTop" onclick="trc_save()"
-                                class="submitButton saveChangesBtn saveChangesBtn submitButton-green w-100px">Save
-                                Changes</button>
+                            <button id="chatSaveChangesTop"
+                                    class="submitButton saveChangesBtn submitButton-green w-100px">Save Change
+                            </button>
+
                         </div>
                     </div>
                 </div>
