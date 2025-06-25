@@ -56,10 +56,13 @@ class AirlineSettingController extends Controller
         $otpSetting = AirlineOtpSetting::where('airline_id', $id)->get();
 
         $airlineId = $airline->id;
-        $handling_airports = Airport::whereHas('clientMappings', function ($query) use ($airlineId) {
-            $query->where('airline_id', $airlineId);
-        })
-            ->get();
+//        $handling_airports = Airport::whereHas('clientMappings', function ($query) use ($airlineId) {
+//            $query->where('airline_id', $airlineId);
+//        })
+//            ->get();
+        $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code')->where('handling_airport', 1)->get();
+
+
 
         // dd($otpSetting);
 
@@ -215,7 +218,7 @@ class AirlineSettingController extends Controller
             $selectedAirports = [$request->airport_id];
         }
 
-        // Save Arline Setting User Activity 
+        // Save Arline Setting User Activity
 
 
         $UserActivitiesAirlineSetting = AirlineSetting::where('airline_id', $request->airline_id)->first();
@@ -318,10 +321,10 @@ class AirlineSettingController extends Controller
 
             $allKeys = array_unique(array_merge(array_keys($oldValues), array_keys($newValues)));
             $changedValues = [];
-            
+
             foreach ($allKeys as $key) {
-                $oldValue = $oldValues[$key] ?? 'N/A'; 
-                $newValue = $newValues[$key] ?? 'N/A'; 
+                $oldValue = $oldValues[$key] ?? 'N/A';
+                $newValue = $newValues[$key] ?? 'N/A';
 
                 // Compare values
                 if ($oldValue != $newValue) {
