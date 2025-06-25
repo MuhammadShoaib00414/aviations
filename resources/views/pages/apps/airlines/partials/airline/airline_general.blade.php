@@ -4,7 +4,7 @@
     <div class="container-fluid pe-0">
         @if ($mode === 'edit')
             @can('Airline Detail General Edit')
-                <button type="submit" create="" id="btnGeneral"
+                <button type="submit" disabled id="btnGeneral"
                     class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end me-1 mt-3">Save
                     Changes <i class="fa-save fa-solid"></i></button>
             @endcan
@@ -114,13 +114,14 @@
         <input type="hidden" name="callsign" id="callsign_save_data" value="">
         <input type="hidden" name="iata_form" id="iata_form_save_data" value="">
 
-
-
     </div>
 </form>
 
 @push('scripts')
     <script>
+        $(window).on('load', function () {
+            $('#btnGeneral').prop('disabled', false);
+        });
         $(document).ready(function() {
             $('#updateGeneralForm').on('submit', function(e) {
                 e.preventDefault();

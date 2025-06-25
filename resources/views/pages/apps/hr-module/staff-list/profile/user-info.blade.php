@@ -374,7 +374,7 @@
                 </div>
                 <div class="col-7">
                     <div class="form-icon-user">
-                        <select name="company_id" id="company_id" class="input rounded h-30px " required>
+                        <select name="company_id" id="company_id" class="input rounded h-30px ">
                             @foreach ($companies as $company)
                                 <option value="{{ $company->id }}"
                                     {{ $userDetail->company_id == $company->id ? 'selected' : '' }}>
