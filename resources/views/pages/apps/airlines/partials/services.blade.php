@@ -36,7 +36,7 @@
             <div class="row mt-2">
                 @can('Services List Create')
                     <div class="add-button px-1 ms-2 col-lg-2 text-center text-md-start">
-                        <a href="{{ route('admin.services.create') }}">
+                        <a href="{{ route('admin.services.create') }}" target="_blank">
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                                 Add Service
