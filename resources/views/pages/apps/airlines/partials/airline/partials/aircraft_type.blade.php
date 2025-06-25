@@ -101,7 +101,7 @@
             <div class="modal-body">
                 <form id="aircraftTypeForm">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mb-4">
+                        <div class="col-sm-12 d-flex">
                             <label class="w-200px" for="airline_id">Airline</label>
                             <input type="hidden" id="sel_airline_id" value="{{ $id }}">
                             <div class="input-group">
@@ -118,7 +118,7 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mb-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px" for="aircraft_type_master_id">Master Aircraft Type</label>
                             <div class="input-group">
                                 <select class="input rounded h-25px" data-control="select2"
@@ -146,7 +146,7 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mb-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px" for="sub_fleet_id">Sub Fleet</label>
                             <div class="input-group" style="width: 415px;">
                                 <select class="input rounded  h-25px" data-control="select2"
@@ -170,7 +170,7 @@
                         </div>
 
                         <div id="subFleetForm" style="display: none;">
-                            <div class="col-sm-12 d-flex mb-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-200px" for="sub_fleet_name">Sub Fleet Name</label>
                                 <div class="input-group" style="width: 415px;">
                                     <input type="text" class="rounded input" id="sub_fleet_name"
@@ -185,21 +185,21 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-0">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px" for="nameInput">Name</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="nameInput">
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px" for="iataInput">IATA</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="iataInput" maxlength="3"
                                     pattern="[A-Za-z0-9]{3}" title="IATA code must be 3 alphanumeric characters">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px" for="icaoInput">ICAO</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="icaoInput" maxlength="4"
@@ -207,7 +207,7 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-150px"><b>Default Configuration</b></label>
                         </div>
                         <div class="col-sm-12 d-flex mt-4 justify-content-between">
@@ -225,7 +225,7 @@
                             @endforelse
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">FCM Requirements</label>
                             <div class="input-group d-flex">
                                 <input type="number" class="rounded w-150px input" id="fcmMinInput"
@@ -235,7 +235,7 @@
                             </div>
                         </div>
                         <input type="hidden" id="editAircraftTypeId">
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">CCM Requirements</label>
                             <div class="input-group d-flex">
                                 <input type="number" class="rounded w-150px input" id="ccmMinInput"
@@ -244,55 +244,55 @@
                                     placeholder="policy">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-150px"><b>Configuration</b></label>
                         </div>
-                        <div class="col-sm-6 d-flex mt-4">
+                        <div class="col-sm-6 d-flex mt-7">
                             <label class="w-200px" for=" ">Crew</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="crew" maxlength="4"
                                     pattern=" ">
                             </div>
                         </div>
-                        <div class="col-sm-6 d-flex mt-4">
+                        <div class="col-sm-6 d-flex mt-7">
                             <label class="w-200px" for=" ">Passengers</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="passenger" maxlength="4"
                                     pattern="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-150px"><b>Specialization</b></label>
                         </div>
-                        <div class="col-sm-6 d-flex mt-4">
+                        <div class="col-sm-6 d-flex mt-7">
                             <label class="w-200px" for=" ">Speed</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="speed" maxlength="4"
                                     pattern=" ">
                             </div>
                         </div>
-                        <div class="col-sm-6 d-flex mt-4">
+                        <div class="col-sm-6 d-flex mt-7">
                             <label class="w-200px" for=" ">Ceiling</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="ceiling" maxlength="4"
                                     pattern="">
                             </div>
                         </div>
-                        <div class="col-sm-6 d-flex mt-4">
+                        <div class="col-sm-6 d-flex mt-7">
                             <label class="w-200px" for=" ">Range</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="range" maxlength="4"
                                     pattern="">
                             </div>
                         </div>
-                        <div class="col-sm-6 d-flex mt-4">
+                        <div class="col-sm-6 d-flex mt-7">
                             <label class="w-200px" for=" ">MTOW</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="mtow" maxlength="4"
                                     pattern="">
                             </div>
                         </div>
-                        <div class="col-sm-6 d-flex mt-4">
+                        <div class="col-sm-6 d-flex mt-7">
                             <label class="w-200px" for=" ">Landing Weight</label>
                             <div class="input-group">
                                 <input type="text" class="rounded input" id="landing_weight" maxlength="4"
@@ -302,7 +302,7 @@
                     </div>
                 </form>
             </div>
-            <div class="modal-footer pt-0">
+            <div class="modal-footer py-4">
                 <div class="d-flex">
                     <button
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"

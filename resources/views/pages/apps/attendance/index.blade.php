@@ -48,11 +48,13 @@
                     </div>
                     <div class="col-lg-2 col-sm-6 mt-4  ">
                         <label class="mb-0 ms-2">Station</label>
-                        <select class="input  rounded h-25px" name="airport_id" id="airport_id" data-control="select2">
+                        <select class="input  rounded h-25px" name="airport_id" id="FilterAirportId"
+                            data-control="select2">
                             <option value="" selected>Select Airport</option>
                             @foreach ($airports as $airport)
-                                <option value="{{ $airport->id }}">{{ $airport->icao_code }} |
-                                    {{ $airport->iata_code }}</option>
+                                <option value="{{ $airport->id }}" data-iata="{{ $airport->iata_code }}"
+                                    data-icao="{{ $airport->icao_code }}">{{ $airport->iata_code }} |
+                                    {{ $airport->icao_code }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -186,39 +188,39 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Station</label>
                                 <div class="input-group">
                                     <input type="hidden" name="airport_id">
                                     <input class="input rounded h-25px" name="iata" readonly>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Date</label>
                                 <div class="input-group">
                                     <input class="datepicker input rounded h-25px" name="date">
                                 </div>
                             </div>
-                            <div class="col-sm-6 d-flex mt-4">
+                            <div class="col-sm-6 d-flex mt-7">
                                 <label class="w-125px">Clock In</label>
                                 <div class="input-group w-80px">
                                     <input class="input  rounded h-25px input-field date_time w-80px" name="clock_in">
                                 </div>
                             </div>
-                            <div class="col-sm-6 d-flex mt-4">
+                            <div class="col-sm-6 d-flex mt-7">
                                 <label class="w-150px text-end pe-10">Clock Out</label>
                                 <div class="input-group w-80px">
                                     <input class="input  rounded h-25px input-field date_time w-80px"
                                         name="clock_out">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Reason</label>
                                 <div class="input-group">
                                     <input class=" input  rounded h-25px" name="reason">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Remarks</label>
                                 <div class="input-group">
                                     <textarea class=" input  rounded " name="remarks"></textarea>
@@ -227,7 +229,7 @@
                         </div>
 
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <button type="submit"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
                                 class="fa-save fa-solid"></i></button>
@@ -272,39 +274,39 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Station</label>
                                 <div class="input-group">
                                     <input type="hidden" name="airport_id" id="airport_id">
                                     <input class="input rounded h-25px" name="iata" readonly>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Date</label>
                                 <div class="input-group">
                                     <input class="datetimepicker-input bg-transparent w-100 rounded h-25px"
                                         id="date">
                                 </div>
                             </div>
-                            <div class="col-sm-6 d-flex mt-4">
+                            <div class="col-sm-6 d-flex mt-7">
                                 <label class="w-125px">Clock In</label>
                                 <div class="input-group w-80px">
                                     <input class="input date_time  rounded h-25px input-field w-80px" id="clock_in">
                                 </div>
                             </div>
-                            <div class="col-sm-6 d-flex mt-4">
+                            <div class="col-sm-6 d-flex mt-7">
                                 <label class="w-150px text-end pe-10">Clock Out</label>
                                 <div class="input-group w-80px">
                                     <input class="input  rounded h-25px input-field date_time w-80px" id="clock_out">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Reason</label>
                                 <div class="input-group">
                                     <input class=" input  rounded h-25px" id="reason">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Remarks</label>
                                 <div class="input-group">
                                     <textarea class=" input  rounded " id="remarks"></textarea>
@@ -312,7 +314,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <button type="button"
                             class="submitButton h-30px updateAttendance submitButton-green d-flex justify-content-between align-items-center">Save<i
                                 class="fa-save fa-solid"></i></button>
@@ -482,6 +484,41 @@
     @push('scripts')
         <script>
             $(document).ready(function() {
+
+                $('#FilterAirportId').select2({
+                    minimumResultsForSearch: Infinity, // Hides the search box
+                    maximumSelectionLength: 2,
+                    placeholder: 'Select Airport',
+
+                    dropdownAutoWidth: true,
+                    templateResult: formatOption, // Customize option appearance
+                    templateSelection: formatSelection // Customize selected item
+                });
+                // Format options with minimized spacing
+                function formatOption(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+
+
+                    return $(
+                        `<div style="display: grid; grid-template-columns: 30px 5px 30px 5px 2fr; gap: 4px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+
+                </div>`
+                    );
+                }
+                // Format the selected option
+                function formatSelection(option) {
+                    if (!option.id) return option.text; // For placeholder
+                    const iata = $(option.element).data('iata');
+                    const icao = $(option.element).data('icao');
+
+
+                    return `${iata} | ${icao}`;
+                }
 
                 $('#manualEntry').on('shown.bs.modal', function() {
                     $('#employee_id').select2({

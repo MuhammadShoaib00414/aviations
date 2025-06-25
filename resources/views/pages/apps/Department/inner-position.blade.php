@@ -177,7 +177,7 @@
                                             class="input rounded" value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Department</label>
                                     <div class="input-group w-75">
                                         <select name="department_id" class="input rounded">
@@ -189,7 +189,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Type</label>
                                     <div class="input-group w-75">
                                         <select name="type" class="input rounded">
@@ -198,7 +198,7 @@
                                     </div>
                                 </div>
 
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Roles</label>
                                     <div class="input-group w-75">
                                         <select class="input rounded h-25px" name="role_id">
@@ -212,7 +212,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-3">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Head of Department</label>
                                     <div class="input-group w-75 form-check">
                                         <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
@@ -220,7 +220,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="modal-footer pt-0 pe-0">
+                            <div class="modal-footer py-4 pe-0">
                                 <button type="submit"
                                     class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
                                     Changes<i class="fa-save fa-solid"></i></button>
@@ -257,7 +257,7 @@
                                             class="input rounded" value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Department</label>
                                     <div class="input-group w-75">
                                         <select name="department" class="input rounded">
@@ -270,7 +270,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Type</label>
                                     <div class="input-group w-75">
                                         <select name="type" class="input rounded">
@@ -281,7 +281,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Roles</label>
                                     <div class="input-group w-75">
                                         <select class="input rounded h-25px" name="role_id">
@@ -292,7 +292,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-3">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Head of Department</label>
                                     <div class="input-group w-75 form-check">
                                         <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
@@ -302,7 +302,7 @@
 
 
                             </div>
-                            <div class="modal-footer py-2 pe-0">
+                            <div class="modal-footer py-4 pe-0">
                                 <button type="submit"
                                     class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                                     <i class="fa-save fa-solid"></i></button>

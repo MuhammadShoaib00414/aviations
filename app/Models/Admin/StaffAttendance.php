@@ -33,6 +33,8 @@ class StaffAttendance extends Model
         'used_proxy',
         'created_by',
         'updated_by',
+        'created_by_time',
+        'updated_by_time',
     ];
 
     public function employee()

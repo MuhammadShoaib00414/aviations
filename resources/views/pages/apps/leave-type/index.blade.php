@@ -110,7 +110,7 @@
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>
                                 </div>
-                                <div class="modal-body py-2">
+                                <div class="modal-body">
                                     <form action="{{ route('hr.leaveType-update', $leavetype->id) }}" method="POST">
                                         @csrf
 
@@ -123,7 +123,7 @@
                                                         placeholder="Enter Leave Type Name" required>
                                                 </div>
                                             </div>
-                                            <div class="col-sm-12 d-flex mt-4">
+                                            <div class="col-sm-12 d-flex mt-7">
                                                 <label class="w-175px">Days Per Year</label>
                                                 <div class="input-group w-75">
                                                     <input type="number" name="days" class="input rounded"
@@ -131,7 +131,7 @@
                                                         min="0" required>
                                                 </div>
                                             </div>
-                                            <div class="col-sm-12 d-flex mt-4">
+                                            <div class="col-sm-12 d-flex mt-7">
                                                 <label class="w-175px">Color</label>
                                                 <div class="input-group w-75">
                                                     <input type="color" name="color" id="color"
@@ -164,7 +164,7 @@
                     <div class="modal-header darkbluebg text-white px-2 py-0">
                         <h5 class="modal-title fs-6 text-white fw-light">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                            Create Leave Types
+                            Create Leave Type
                         </h5>
                         <button type="button"
                             class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -173,7 +173,7 @@
                         </button>
                     </div>
 
-                    <div class="modal-body py-2">
+                    <div class="modal-body">
                         <div class="row">
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Name</label>
@@ -182,14 +182,14 @@
 
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Days Per Year</label>
                                 <div class="input-group w-75">
                                     {{ Form::number('days', null, ['class' => 'input rounded', 'required' => 'required', 'placeholder' => __('Enter Days / Year'), 'min' => '0']) }}
 
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Color</label>
                                 <div class="input-group w-75">
                                     <input type="color" name="color" id="color">
@@ -201,8 +201,7 @@
 
                     <div class="modal-footer pt-2">
                         <button type="submit"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
-                            Changes<i class="fa-save fa-solid"></i></button>
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1">Save<i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
             </div>

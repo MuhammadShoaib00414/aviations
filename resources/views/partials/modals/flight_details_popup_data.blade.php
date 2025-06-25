@@ -150,7 +150,7 @@
                     </div>
                 </div>
                 <div class="col-md-1 pe-2 ps-1 w-60px">
-                    <div class="d-flex flex-column ps-1 text-end">
+                    <div class="d-flex flex-column pe-2 text-end">
                         <h3 id="m_arrv_airport" style="float: right;font-weight: revert;" class="my-0">
                             {{ $flight_details['arrival_airport']['iata_code'] }}</h3>
                         <p class="text-danger mb-0 fw-bold mt-n1">

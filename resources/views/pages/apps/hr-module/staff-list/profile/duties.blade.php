@@ -1173,7 +1173,7 @@
                     <button
                         class="submitButton storeRosterBtn h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">
                         Save
-                        Change<i class="fa-save fa-solid"></i></button>
+                        Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </form>
         </div>

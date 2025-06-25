@@ -179,44 +179,6 @@
                         </td>
 
                     </tr>
-
-
-                    {{-- <!-- Delete confirmation modal -->
-                    <div class="modal fade" id="confirmDelete{{ $data->id }}" tabindex="-1" role="dialog"
-                        aria-labelledby="confirmDeleteLabel{{ $data->id }}" aria-hidden="true">
-                        <div class="modal-dialog" role="document">
-                            <div class="modal-content bg-light">
-                                <div class="modal-header darkbluebg text-white px-2 py-0">
-                                    <h5 class="modal-title fs-6 text-white fw-light"
-                                        id="confirmDeleteLabel{{ $data->id }}">
-                                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                            height="35px">
-                                        Confirm Delete
-                                    </h5>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                                        data-bs-dismiss="modal" aria-label="Close">
-                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                    </button>
-                                </div>
-                                <div class="modal-body py-2 p-10"
-                                    style="font-size: 18px;font-weight: 500;margin-bottom: 40px;margin-top: 16px;">
-                                    Are you sure you want to delete public holiday "{{ $data->name }}"?
-                                </div>
-                                <div class="modal-footer pt-0">
-                                    <!-- Cancel button -->
-                                    <button type="button" class="submitButton" data-bs-dismiss="modal"
-                                        aria-label="Close">Cancel</button>
-                                    <!-- Delete button -->
-                                    <form action="{{ route('hr.public-holiday.destroy', $data->id) }}" method="POST">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="submitButton submitButton-red">Delete</button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div> --}}
-
                     <!-- Edit leave type modal -->
                     <div class="modal fade" id="editpublicholiday{{ $data->id }}" onclick="openEditHolidayModal"
                         tabindex="-1" role="dialog" aria-hidden="true">
@@ -228,12 +190,13 @@
                                             height="35px">
                                         Edit Holiday
                                     </h5>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                                    <button type="button"
+                                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                         data-bs-dismiss="modal" aria-label="Close">
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>
                                 </div>
-                                <div class="modal-body py-2">
+                                <div class="modal-body">
                                     <form action="{{ route('hr.public-holiday.update', $data->id) }}" method="POST">
                                         @csrf
                                         @method('PUT')
@@ -245,14 +208,14 @@
                                                         class="input rounded" value="{{ old('name', $data->name) }}">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-12 d-flex mt-4">
+                                            <div class="col-sm-12 d-flex mt-7">
                                                 <label class="w-175px">Abbr</label>
                                                 <div class="input-group">
                                                     <input required type="text" name="abbr" autocomplete="off"
-                                                        class="input rounded" value="{{ old('abbr', $data->abbr) }}">
+                                                        class="input rounded PublicABBR" value="{{ old('abbr', $data->abbr) }}">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-12 d-flex mt-4">
+                                            <div class="col-sm-12 d-flex mt-7">
                                                 <label class="w-175px">Station</label>
                                                 <div class="input-group">
                                                     <select class="input rounded h-25px select2-holiday"
@@ -284,7 +247,7 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-sm-12 d-flex mt-4">
+                                            <div class="col-sm-12 d-flex mt-7">
                                                 <label class="w-175px">Date</label>
                                                 <div class="input-group">
                                                     <input required type="text" name="date" autocomplete="off"
@@ -292,7 +255,7 @@
                                                         value="{{ old('date', $data->date) }}">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-12 d-flex mt-4">
+                                            <div class="col-sm-12 d-flex mt-7">
                                                 <label class="w-175px">Notes</label>
                                                 <div class="input-group">
                                                     <textarea name="notes" autocomplete="off" class="input rounded">{{ old('notes', $data->notes) }}</textarea>
@@ -326,38 +289,32 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add Holiday
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
-                    <div class="modal-body py-2">
+                    <div class="modal-body">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Name</label>
                                 <div class="input-group">
                                     <input required type="text" name="name" autocomplete="off"
                                         class="input rounded" value="{{ old('name') }}">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Abbr</label>
                                 <div class="input-group">
                                     <input required type="text" name="abbr" autocomplete="off"
-                                        class="input rounded" value="{{ old('abbr') }}">
+                                        class="input rounded PublicABBR" value="{{ old('abbr') }}">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Station</label>
 
                                 <div class="input-group">
-                                    {{-- <select class="multiselect" name="airline_ids[]" multiple="multiple">
-                                        @foreach ($airports as $airport)
-                                            <option value="{{ $airport->id }}">
-                                                {{ $airport->iata_code }} | {{ $airport->icao_code }}
-                                            </option>
-                                        @endforeach
-                                    </select> --}}
                                     <select class="input rounded h-25px" id="airport" name="airline_ids[]"
                                         data-close-on-select="false" data-placeholder="Select Airport"
                                         data-allow-clear="true" multiple="multiple">
@@ -373,14 +330,14 @@
                             </div>
 
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Date</label>
                                 <div class="input-group">
                                     <input required type="text" name="date" autocomplete="off"
                                         class="input rounded  current_date datepicker" value="{{ old('date') }}">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Notes</label>
                                 <div class="input-group">
                                     <textarea name="notes" autocomplete="off" class="input rounded">{{ old('notes') }}</textarea>
@@ -388,7 +345,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <button type="submit"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                             <i class="fa-save fa-solid"></i></button>
@@ -405,6 +362,10 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             $(document).ready(function() {
+                $('.PublicABBR').on('input', function() {
+                    $(this).val($(this).val().toUpperCase());
+                });
+
                 $('.select2-holiday').select2({
                     placeholder: 'Select Airport',
                     allowClear: true,
@@ -413,68 +374,68 @@
             });
 
 
-                $('.select2-holiday').select2({
-                    dropdownAutoWidth: true,
-                    templateResult: formatAirportOption,
-                    templateSelection: formatAirportSelection,
-                    closeOnSelect: false
-                });
+            $('.select2-holiday').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatAirportOption,
+                templateSelection: formatAirportSelection,
+                closeOnSelect: false
+            });
 
 
-                function formatAirportOption(option) {
-                    if (!option.id) {
-                        return option.text;
-                    }
-                    if (option.text === "Select All") {
-                        return $('<div class="airport-option">Select All</div>');
-                    } else {
-                        return $(
-                            '<div class="airport-option">' +
-                            '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
-                            '</span> | ' +
-                            '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
-                            '</div>'
-                        );
-                    }
+            function formatAirportOption(option) {
+                if (!option.id) {
+                    return option.text;
                 }
-
-
-                function formatAirportSelection(option) {
-                    if (!option.id) {
-                        return option.text;
-                    }
-                    if (option.text === "Select All") {
-                        return "Select All";
-                    } else {
-                        return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
-                    }
+                if (option.text === "Select All") {
+                    return $('<div class="airport-option">Select All</div>');
+                } else {
+                    return $(
+                        '<div class="airport-option">' +
+                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                        '</span> | ' +
+                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                        '</div>'
+                    );
                 }
+            }
 
-                $('.select2-holiday').on('select2:select', function(e) {
-                    const selectedValue = e.params.data.id;
-                    const $select = $(this);
-                    if (selectedValue === "select-all") {
 
-                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
-                            true);
-                        $select.trigger('change');
-                        $select.select2("close");
-                    }
-                });
-
-                function updateSelect2Summary($select) {
-                    const selectedData = $select.select2('data');
-                    const numSelected = selectedData.length;
-                    const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-
-                    $select.find('option[value="select-all"]').prop('selected', allSelected);
-
-                    if (numSelected > 0) {
-                        $select.next('span.select2').find('ul').html(function() {
-                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-                        });
-                    }
+            function formatAirportSelection(option) {
+                if (!option.id) {
+                    return option.text;
                 }
+                if (option.text === "Select All") {
+                    return "Select All";
+                } else {
+                    return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
+                }
+            }
+
+            $('.select2-holiday').on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
+            function updateSelect2Summary($select) {
+                const selectedData = $select.select2('data');
+                const numSelected = selectedData.length;
+                const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
+
+                $select.find('option[value="select-all"]').prop('selected', allSelected);
+
+                if (numSelected > 0) {
+                    $select.next('span.select2').find('ul').html(function() {
+                        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            }
 
             // Attach listener
             $(document).on('change', '.select2-holiday', function() {
