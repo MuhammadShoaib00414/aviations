@@ -228,7 +228,8 @@
                                             height="35px">
                                         Edit Holiday
                                     </h5>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                                    <button type="button"
+                                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                         data-bs-dismiss="modal" aria-label="Close">
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>
@@ -249,7 +250,7 @@
                                                 <label class="w-175px">Abbr</label>
                                                 <div class="input-group">
                                                     <input required type="text" name="abbr" autocomplete="off"
-                                                        class="input rounded" value="{{ old('abbr', $data->abbr) }}">
+                                                        class="input rounded PublicABBR" value="{{ old('abbr', $data->abbr) }}">
                                                 </div>
                                             </div>
                                             <div class="col-sm-12 d-flex mt-4">
@@ -326,8 +327,9 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add Holiday
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -344,7 +346,7 @@
                                 <label class="w-175px">Abbr</label>
                                 <div class="input-group">
                                     <input required type="text" name="abbr" autocomplete="off"
-                                        class="input rounded" value="{{ old('abbr') }}">
+                                        class="input rounded PublicABBR" value="{{ old('abbr') }}">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -405,6 +407,10 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             $(document).ready(function() {
+                $('.PublicABBR').on('input', function() {
+                    $(this).val($(this).val().toUpperCase());
+                });
+
                 $('.select2-holiday').select2({
                     placeholder: 'Select Airport',
                     allowClear: true,
@@ -413,68 +419,68 @@
             });
 
 
-                $('.select2-holiday').select2({
-                    dropdownAutoWidth: true,
-                    templateResult: formatAirportOption,
-                    templateSelection: formatAirportSelection,
-                    closeOnSelect: false
-                });
+            $('.select2-holiday').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatAirportOption,
+                templateSelection: formatAirportSelection,
+                closeOnSelect: false
+            });
 
 
-                function formatAirportOption(option) {
-                    if (!option.id) {
-                        return option.text;
-                    }
-                    if (option.text === "Select All") {
-                        return $('<div class="airport-option">Select All</div>');
-                    } else {
-                        return $(
-                            '<div class="airport-option">' +
-                            '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
-                            '</span> | ' +
-                            '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
-                            '</div>'
-                        );
-                    }
+            function formatAirportOption(option) {
+                if (!option.id) {
+                    return option.text;
                 }
-
-
-                function formatAirportSelection(option) {
-                    if (!option.id) {
-                        return option.text;
-                    }
-                    if (option.text === "Select All") {
-                        return "Select All";
-                    } else {
-                        return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
-                    }
+                if (option.text === "Select All") {
+                    return $('<div class="airport-option">Select All</div>');
+                } else {
+                    return $(
+                        '<div class="airport-option">' +
+                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
+                        '</span> | ' +
+                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                        '</div>'
+                    );
                 }
+            }
 
-                $('.select2-holiday').on('select2:select', function(e) {
-                    const selectedValue = e.params.data.id;
-                    const $select = $(this);
-                    if (selectedValue === "select-all") {
 
-                        $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
-                            true);
-                        $select.trigger('change');
-                        $select.select2("close");
-                    }
-                });
-
-                function updateSelect2Summary($select) {
-                    const selectedData = $select.select2('data');
-                    const numSelected = selectedData.length;
-                    const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
-
-                    $select.find('option[value="select-all"]').prop('selected', allSelected);
-
-                    if (numSelected > 0) {
-                        $select.next('span.select2').find('ul').html(function() {
-                            return `<li class="select2-selection__choice">${numSelected} selected</li>`;
-                        });
-                    }
+            function formatAirportSelection(option) {
+                if (!option.id) {
+                    return option.text;
                 }
+                if (option.text === "Select All") {
+                    return "Select All";
+                } else {
+                    return option.element.dataset.iata + ' | ' + option.element.dataset.icao; // Display ICAO | IATA
+                }
+            }
+
+            $('.select2-holiday').on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
+            function updateSelect2Summary($select) {
+                const selectedData = $select.select2('data');
+                const numSelected = selectedData.length;
+                const allSelected = $select.find('option').not('[value="select-all"]').length === numSelected - 1;
+
+                $select.find('option[value="select-all"]').prop('selected', allSelected);
+
+                if (numSelected > 0) {
+                    $select.next('span.select2').find('ul').html(function() {
+                        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            }
 
             // Attach listener
             $(document).on('change', '.select2-holiday', function() {
