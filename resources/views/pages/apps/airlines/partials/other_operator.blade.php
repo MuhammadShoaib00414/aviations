@@ -76,21 +76,21 @@
                 <div class="modal-body py-2">
                     <div class="row">
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Enter Name</label>
+                            <label class="w-175px">Name</label>
                             <div class="input-group">
                                 <input required="" type="text" name="name" autocomplete="off"
                                     class="input rounded" value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-7">
-                            <label class="w-175px">Enter ICAO Code</label>
+                            <label class="w-175px">ICAO Code</label>
                             <div class="input-group">
                                 <input required="" type="text" name="icao" autocomplete="off"
                                     class="input rounded" value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-7 mb-3">
-                            <label class="w-175px">Enter IATA Code</label>
+                            <label class="w-175px">IATA Code</label>
                             <div class="input-group">
                                 <input required="" type="text" name="iata" autocomplete="off"
                                     class="input rounded" value="">
