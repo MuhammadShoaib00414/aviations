@@ -164,7 +164,7 @@
                         data-bs-toggle="tab" href="#gsrm-libraryTab" aria-selected="true" role="tab" tabindex="-1"
                         id="gsrm-library"
                         class="pt-4 pb-2 d-flex align-items-center text-decoration-none justify-content-center text-white getAllGsrmDocument">
-                        <span class="ms-1 text-nowrap">{{ $logo->company_name }} Library</span></a>
+                        <span class="ms-1 text-nowrap">{{ $logo->company_abbr }} Library</span></a>
                 </li>
             </ul>
 

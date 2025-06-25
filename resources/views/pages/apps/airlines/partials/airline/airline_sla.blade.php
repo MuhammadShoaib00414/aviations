@@ -187,7 +187,7 @@
                                     <option value="select-all">Select All</option>
                                     @foreach ($airport1 as $codes)
                                         <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
-                                            data-iata="{{ $codes->iata_code }}">
+                                            data-iata="{{ $codes->iata_code }}"  {{ $codes->iata_code == 'GND' ? 'selected' : '' }}>
                                             {{ $codes->icao_code }} | {{ $codes->iata_code }}
                                         </option>
                                     @endforeach
