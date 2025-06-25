@@ -1678,7 +1678,7 @@
             })
             .then(() => {
                 console.log("Signed in with Firebase");
-               
+
             })
             .catch(error => {
                 console.error("Firebase sign-in failed", error);
@@ -1723,7 +1723,7 @@
                 }
             }
 
-            
+
         </script>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
@@ -2052,8 +2052,11 @@
                     }
                 });
 
-                $(document).on('click', '.flightwatchTab', function() {
+
+
+                $(document).on('click', '.lightwatchTab', function () {
                     var clickTab = $(this).attr('href');
+                    console.log("Clicked Tab:", clickTab);
                     switch (clickTab) {
                         case '#chkin':
                             $('#chatSaveChangesTop').attr('onclick', 'check_in_save()');
@@ -2074,7 +2077,7 @@
                             $('#chatSaveChangesTop').attr('onclick', 'fhr_save()');
                             break;
                         case '#staff':
-                            $('#chatSaveChangesTop').attr('onclick', '#');
+                            $('#chatSaveChangesTop').attr('onclick', 'staff_save()');
                             break;
                         case '#occ':
                             $('#chatSaveChangesTop').attr('onclick', 'occ_save()');
@@ -2085,7 +2088,8 @@
                     }
                 });
 
-                
+
+
             });
 
             function playSendMessageBeep() {
@@ -2165,7 +2169,7 @@
                             initializeCencelledDataTable(data.cancelled_flights);
                         }
 
-                        
+
 
                         const flightIds = data.all_flights.map(f => String(f.flight_id));
                         const unreadMap = await fetchUnreadCounts(userId, flightIds);
@@ -2335,7 +2339,7 @@
                             clearInterval(loadChatsInterval);
                         }
 
-                 
+
                         firstLoad = 0;
                         get_chat(flight_id);
 
