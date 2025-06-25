@@ -94,10 +94,12 @@
             <div class="modal-content bg-light">
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroupLabel">
-                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                            Add Aircraft Registration
+                            <div class="d-flex align-items-center">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <h5 class="modal-title fs-6 text-white fw-bold" id="editEmailGroupLabel">
+                        Add Aircraft Registration
                         </h5>
+                    </div>
                         <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
@@ -1752,6 +1754,7 @@
                     contentType: 'application/json',
                     success: function(response) {
                         if (response.success) {
+                         $("#editEmailGroupLabel").text("Add Aircraft Registration")
                             $("#aircraftRegForm")[0].reset();
                             $('#airline_id').val(null).trigger('change');
                             $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>')
