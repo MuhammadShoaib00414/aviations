@@ -77,8 +77,9 @@ PX180";
 
     public function flightAware($flightId)
     {
-        updateFlightData12AM();
-        die();
+        
+        // updateFlightData12AM();
+        // die();
         updateFlightByFlightAwareJob($flightId);
     }
 
