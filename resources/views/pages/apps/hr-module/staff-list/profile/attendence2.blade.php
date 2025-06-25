@@ -151,7 +151,7 @@
                         <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Date</label>
                             <div class="input-group">
-                                <input class="datetimepicker-input  rounded h-25px" id="date">
+                                <input class="datetimepicker-input w-100 rounded h-25px" id="date">
                             </div>
                         </div>
                         <div class="col-sm-6 d-flex mt-4">
@@ -191,7 +191,7 @@
 </div>
 <div class="modal fade" id="deviceInfo" tabindex="-1" role="dialog" aria-labelledby="deviceInfoLabel"
     aria-hidden="true">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-bold">
