@@ -690,10 +690,6 @@
     });
 </script>
 <style scoped>
-    .flatpickr-calendar.hasTime.noCalendar.animate.open.arrowTop.arrowLeft {
-        width: 13% !important;
-    }
-
     .iti.iti--allow-dropdown.iti--separate-dial-code {
         width: 100% !important;
     }

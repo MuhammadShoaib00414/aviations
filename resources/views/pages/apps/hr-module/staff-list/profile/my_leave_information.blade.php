@@ -106,7 +106,7 @@
                             </div>
 
                         </div>
-                        <div class="col-lg-1 pt-5">
+                        <div class="col-lg-1 pt-14">
                             <div id="attachment-section" class="form-group"></div>
                         </div>
                     </div>
@@ -143,8 +143,6 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="submitButton submitButton-red"
-                        data-bs-dismiss="modal">{{ __('Close') }}</button>
                     <input type="submit" value="{{ __('Update') }}" class="submitButton" id="updateBtn">
                 </div>
             </div>
@@ -553,7 +551,13 @@
                         </a>
                     `);
                     } else {
-                        $('#attachment-section').html('');
+                        $('#attachment-section').html(`
+                        <a>
+                            <i class="fa fa-download">
+                                <img alt="">
+                            </i>
+                        </a>
+                    `);
                     }
 
                     $('#editPositionModal').modal('show');

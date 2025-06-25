@@ -186,39 +186,39 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Station</label>
                                 <div class="input-group">
                                     <input type="hidden" name="airport_id">
                                     <input class="input rounded h-25px" name="iata" readonly>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Date</label>
                                 <div class="input-group">
                                     <input class="datepicker input rounded h-25px" name="date">
                                 </div>
                             </div>
-                            <div class="col-sm-6 d-flex mt-4">
+                            <div class="col-sm-6 d-flex mt-7">
                                 <label class="w-125px">Clock In</label>
                                 <div class="input-group w-80px">
                                     <input class="input  rounded h-25px input-field date_time w-80px" name="clock_in">
                                 </div>
                             </div>
-                            <div class="col-sm-6 d-flex mt-4">
+                            <div class="col-sm-6 d-flex mt-7">
                                 <label class="w-150px text-end pe-10">Clock Out</label>
                                 <div class="input-group w-80px">
                                     <input class="input  rounded h-25px input-field date_time w-80px"
                                         name="clock_out">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Reason</label>
                                 <div class="input-group">
                                     <input class=" input  rounded h-25px" name="reason">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Remarks</label>
                                 <div class="input-group">
                                     <textarea class=" input  rounded " name="remarks"></textarea>
@@ -227,7 +227,7 @@
                         </div>
 
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <button type="submit"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
                                 class="fa-save fa-solid"></i></button>
@@ -272,39 +272,39 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Station</label>
                                 <div class="input-group">
                                     <input type="hidden" name="airport_id" id="airport_id">
                                     <input class="input rounded h-25px" name="iata" readonly>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Date</label>
                                 <div class="input-group">
                                     <input class="datetimepicker-input bg-transparent w-100 rounded h-25px"
                                         id="date">
                                 </div>
                             </div>
-                            <div class="col-sm-6 d-flex mt-4">
+                            <div class="col-sm-6 d-flex mt-7">
                                 <label class="w-125px">Clock In</label>
                                 <div class="input-group w-80px">
                                     <input class="input date_time  rounded h-25px input-field w-80px" id="clock_in">
                                 </div>
                             </div>
-                            <div class="col-sm-6 d-flex mt-4">
+                            <div class="col-sm-6 d-flex mt-7">
                                 <label class="w-150px text-end pe-10">Clock Out</label>
                                 <div class="input-group w-80px">
                                     <input class="input  rounded h-25px input-field date_time w-80px" id="clock_out">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Reason</label>
                                 <div class="input-group">
                                     <input class=" input  rounded h-25px" id="reason">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Remarks</label>
                                 <div class="input-group">
                                     <textarea class=" input  rounded " id="remarks"></textarea>
@@ -312,7 +312,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <button type="button"
                             class="submitButton h-30px updateAttendance submitButton-green d-flex justify-content-between align-items-center">Save<i
                                 class="fa-save fa-solid"></i></button>

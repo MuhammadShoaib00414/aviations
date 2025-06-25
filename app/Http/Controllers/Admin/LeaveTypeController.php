@@ -313,7 +313,7 @@ class LeaveTypeController extends Controller
                 if ($row->status === 'review-required') {
                     return '<a data-bs-toggle="modal" data-bs-target="#pendingInfoLeavesDetails"
                                 data-leave-id="' . $row->id . '"
-                                class="bg-info text-light text-center px-2 rounded text-nowrap"
+                                class="bg-info text-light text-center px-2 rounded text-nowrap cursor-pointer"
                                 style="padding-top: 0.05rem; padding-bottom:0.05rem">
                                 Review Required
                     </a>';
@@ -347,7 +347,7 @@ class LeaveTypeController extends Controller
                     <a href="' . $fileUrl . '" download title="Download">
                         <i class="fa fa-download" style="margin-right: 5px;"></i>
                     </a>
-                    <button class="viewDocumentBtn" data-name="' . $row->employees?->name . '" data-url="' . $row->leave_attachment . '"  title="View">
+                    <button class="viewDocumentBtn border-0 bg-transparent" data-name="' . $row->employees?->name . '" data-url="' . $row->leave_attachment . '"  title="View">
                         <i class="fa fa-eye"></i>
                     </button>';
                 }

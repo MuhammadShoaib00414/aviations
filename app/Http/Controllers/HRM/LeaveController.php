@@ -2236,7 +2236,7 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="javascript:void(0)" class="viewDocumentBtn" data-name="' . $employee . '" data-url="' . $leave->leave_attachment . '"  style="margin-right:10px;" title="View">
+                    ? '<a href="javascript:void(0)" class="viewDocumentBtn border-0 bg-transparent" data-name="' . $employee . '" data-url="' . $leave->leave_attachment . '"  style="margin-right:10px;" title="View">
                             <i class="fa fa-eye"></i>
                        </a>
                        <a href="' . $leave->leave_attachment . '" download title="Download">
@@ -2342,7 +2342,7 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="javascript:void(0)" class="viewDocumentBtn" data-name="' . $employee . '" data-url="' . $leave->leave_attachment . '"  style="margin-right:10px;" title="View">
+                    ? '<a href="javascript:void(0)" class="viewDocumentBtn border-0 bg-transparent" data-name="' . $employee . '" data-url="' . $leave->leave_attachment . '"  style="margin-right:10px;" title="View">
                             <i class="fa fa-eye"></i>
                        </a>
                        <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
@@ -2446,7 +2446,7 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="javascript:void(0)" class="viewDocumentBtn" data-name="' . $employee . '" data-url="' . $leave->leave_attachment . '"  style="margin-right:10px;" title="View">
+                    ? '<a href="javascript:void(0)" class="viewDocumentBtn border-0 bg-transparent" data-name="' . $employee . '" data-url="' . $leave->leave_attachment . '"  style="margin-right:10px;" title="View">
                             <i class="fa fa-eye"></i>
                        </a>
                        <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
@@ -2709,7 +2709,7 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="javascript:void(0)" class="viewDocumentBtn" data-name="' . $employee . '" data-url="' . $leave->leave_attachment . '"  style="margin-right:10px;" title="View">
+                    ? '<a href="javascript:void(0)" class="viewDocumentBtn border-0 bg-transparent" data-name="' . $employee . '" data-url="' . $leave->leave_attachment . '"  style="margin-right:10px;" title="View">
                             <i class="fa fa-eye"></i>
                        </a>
                        <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
@@ -2801,7 +2801,7 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="javascript:void(0)" class="viewDocumentBtn" data-name="' . $employee . '" data-url="' . $leave->leave_attachment . '"  style="margin-right:10px;" title="View">
+                    ? '<a href="javascript:void(0)" class="viewDocumentBtn border-0 bg-transparent" data-name="' . $employee . '" data-url="' . $leave->leave_attachment . '"  style="margin-right:10px;" title="View">
                             <i class="fa fa-eye"></i>
                        </a>
                        <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">
@@ -2894,7 +2894,7 @@ class LeaveController extends Controller
                     'Declined' => '<div class="deleteBtn text-light text-center rounded w-75px h-15px pb-5 cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
                     'Cancelled' => '<div class="bg-danger text-center text-light rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
                     'Pending' => '<div class="editBtn h-15px pb-5 text-light text-center rounded w-75px cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">' . $status . '</div>',
-                    'review-required' => '<div class="bg-info text-center text-light px-2 rounded text-nowrap" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">Review Required</div>',
+                    'review-required' => '<div class="bg-info text-center text-light px-2 rounded text-nowrap cursor-pointer" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">Review Required</div>',
                     default => '<div class="bg-secondary text-light text-center rounded w-75px cursor-pointer">Unknown</div>',
                 };
             }
@@ -2943,7 +2943,7 @@ class LeaveController extends Controller
                 'employee' => '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) . '" target="_blank">' . $employee . '</a>',
                 'station' => $station ?? '',
                 'document' => $leave->leave_attachment
-                    ? '<a href="javascript:void(0)" class="viewDocumentBtn" data-name="' . $employee . '" data-url="' . $leave->leave_attachment . '"  style="margin-right:10px;" title="View">
+                    ? '<a href="javascript:void(0)" class="viewDocumentBtn border-0 bg-transparent" data-name="' . $employee . '" data-url="' . $leave->leave_attachment . '"  style="margin-right:10px;" title="View">
                             <i class="fa fa-eye"></i>
                        </a>
                        <a href="/uploads/leave-attachment/' . $leave->leave_attachment . '" download title="Download">

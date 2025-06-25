@@ -429,11 +429,21 @@
             }
 
             .text-danger.fw-semibold.fs-xxl-8.fs-9.align-items {
-                font-size: 0.75rem !important
+                font-size: 0.75rem !important;
+                margin-right: -0.75rem !important
             }
 
             .text-success.fw-semibold.fs-xxl-8.fs-9.align-items {
-                font-size: 0.75rem !important
+                font-size: 0.75rem !important;
+                margin-right: -0.75rem !important
+            }
+              .text-danger.fw-semibold.fs-xxl-8.fs-9.align-items.ms-2 {
+                font-size: 0.75rem !important;
+                margin-right: 0px !important
+            }
+              .text-success.fw-semibold.fs-xxl-8.fs-9.align-items.ms-2 {
+                font-size: 0.75rem !important;
+                margin-right: 0px !important
             }
 
             .w-65px.mh-21px {
@@ -533,6 +543,9 @@
                 top: 2px;
                 font-size: 0.75rem !important;
                 margin-top: 1px;
+            }
+               .text-red {
+                color: #d80202 !important
             }
         </style>
     @endpush
@@ -2092,13 +2105,11 @@
                 // Create popup content
                 const popupContent = `
                     <div class="airport-popup">
-                        <h6 class="mb-2">${airport.name}</h6>
+                        <h6 class="mb-2 fs-8">${airport.name}</h6>
                         <div class="airport-details">
-                            <div><strong>IATA:</strong> ${airport.iata_code || 'N/A'}</div>
-                            <div><strong>ICAO:</strong> ${airport.icao_code || 'N/A'}</div>
-                            <div><strong>City:</strong> ${airport.city || 'N/A'}</div>
-                            <div><strong>Country:</strong> ${airport.country || 'N/A'}</div>
-                            ${isHandlingAirport ? '<div class="handling-badge">Handling Airport</div>' : ''}
+                            <div class="mt-n2 fs-9"><p class="d-inline-block w-80px my-0">${airport.iata_code || 'N/A'} </p> | <p class="d-inline-block w-80px my-0">${airport.icao_code || 'N/A'}</p></div>
+                            <div class="mt-n1 fs-9"><p class="d-inline-block w-80px my-0">${airport.city || 'N/A'} </p> |  <p class="d-inline-block w-80px my-0">${airport.country || 'N/A'}</p></div>
+                            ${isHandlingAirport ? '<div class="handling-badge mt-0 fs-9">Handling Airport</div>' : ''}
                         </div>
                     </div>
                 `;
@@ -2646,7 +2657,7 @@ display:none !important
                     }
 
                 .airport-popup {
-                    padding: 12px;
+                    padding:5px 12px;
                     min-width: 200px;
                 }
 
