@@ -102,6 +102,17 @@
                 @php
                 }
                 @endphp
+                <div class="menu-item  pt-1">
+
+                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.flight-position') ? 'active' : '' }}"
+                        href="{{ url('flight-position') }}" target="_blank">
+                        <span class="menu-bullet  ms-8">
+                            <span class="bullet bullet-dot"></span>
+                        </span>
+                        <span class="menu-title">Flight Position</span>
+                    </a>
+
+                </div>
             @php
                 $module = \App\Models\Module::where('name','Aircraft Type')->with(['childModules.permission'])->first();
                 $user = auth()->user();

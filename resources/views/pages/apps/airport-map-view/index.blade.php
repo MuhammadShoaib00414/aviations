@@ -1,5 +1,7 @@
 <x-fullscreen-layout>
-
+    @php
+    $country = App\Models\ClientConfiguration::first()->value('country_code');
+    @endphp
     @section('title')
         Map View -
     @endsection
@@ -595,12 +597,24 @@
             <div
                 class="mainHead darkbluebgs text-center p-3 text-light h-100px d-flex justify-content-center flex-column align-items-center">
                 <div class="text-center mb-2 fs-3">
-                    <a href="javascript:void(0)"
-                        class="airport-link text-light {{ !request()->has('airport_id') ? 'fw-bold text-primary' : '' }}"
-                        data-airport-id="all">ALL</a>
-                    @if (count($airports) > 0)
-                        |
+                    @php
+                        $airports = collect($airports);
+                        $currentUrl = config('app.url');
+                        
+                        if ($currentUrl === 'https://asg.avsysdev.com') {
+                            $airports = $airports->where('iata_code', 'GND');
+                        }
+                    @endphp
+
+                    @if ($currentUrl !== 'https://asg.avsysdev.com')
+                        <a href="javascript:void(0)"
+                            class="airport-link text-light {{ !request()->has('airport_id') ? 'fw-bold text-primary' : '' }}"
+                            data-airport-id="all">ALL</a>
+                        @if (count($airports) > 0)
+                            |
+                        @endif
                     @endif
+                    
                     @foreach ($airports as $airport)
                         <a href="javascript:void(0)"
                             class="airport-link text-light {{ request()->airport_id == $airport->id ? 'fw-bold text-primary' : '' }}"
@@ -609,6 +623,14 @@
                             |
                         @endif
                     @endforeach
+
+                    @if ($currentUrl === 'https://asg.avsysdev.com')
+                    <a href="javascript:void(0)"
+                        class="airport-link text-light {{ request()->airport_id == 'TGPY' ? 'fw-bold text-primary' : '' }}"
+                        data-airport-id="TGPY">| TGPY</a>
+                   
+                @endif
+
                 </div>
                 <p class="mb-1">Last updated {{ $lastUpdatedTime }} </p>
                 <div
@@ -1325,11 +1347,12 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
 
-            var countryName = "{{ $country_name }}";
+            var latlong = @json($latlong);
             // var countryName = "Frankfurt";
 
             // console.log(countryName);
             // Country and city coordinates mapping
+            
             var locationCoordinates = {
                 // Cities
                 'Frankfurt': {
@@ -1416,7 +1439,7 @@
             };
 
             // Get coordinates for the selected location, default to Germany if not found
-            var mapConfig = locationCoordinates[countryName] || {
+            var mapConfig = latlong || {
                 lat: 51.1657,
                 lng: 10.4515,
                 zoom: 6
@@ -1604,7 +1627,7 @@
                 // Calculate minimum distance based on zoom level to prevent overlap
                 const currentZoom = map.getZoom();
                 const zoomFactor = Math.max(0.5, Math.min(3, currentZoom / 8)); // Better zoom scaling
-                const MIN_DISTANCE = Math.max(30, 40 * zoomFactor); // Dynamic minimum distance from aircraft center
+                const MIN_DISTANCE = Math.max(0, 0 * zoomFactor); // Dynamic minimum distance from aircraft center
 
                 // Calculate exact tail position based on aircraft rotation
                 const tailAngle = ((aircraftRotation + 180) % 360) * (Math.PI / 180);
@@ -2246,7 +2269,7 @@
 
             map.on('overlayadd', function (e) {
                 if (e.name === "All Airports") {
-                    map.setView([51.1657, 10.4515], 6);
+                    map.setView([mapConfig.lat, mapConfig.lng], 6);
                 }
             });
 
@@ -2461,7 +2484,6 @@
             style.textContent = `
                 /* Aircraft positioning */
               
-
                 /* Badge styling */
                 .flight-label {
                     background: transparent;
@@ -2474,54 +2496,49 @@
                     align-items: flex-start;
                     gap: 6px;
                 }
-.flight-label .fs-8,
-.flight-label .last_updated_date_class {
-    background: rgba(0, 0, 0, 0.35) !important;
-    color: #003593 !important;
-    border-radius: 4px;
-    font-size: 11px;
-    white-space: nowrap;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
-    text-align: center;
-    pointer-events: none;
-    min-width: 80px;
-    position: relative;
-    font-weight: bolder;
-    line-height: 1.2;
-    z-index: 100 !important;
-    display: inline-block;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(1px);
-    margin-left: 13px;
-    top: 36px;
-    overflow: visible;
-}
+                .flight-label .fs-8,
+                .flight-label .last_updated_date_class {
+                    background: rgba(0, 0, 0, 0.35) !important;
+                    color: #003593 !important;
+                    border-radius: 4px;
+                    font-size: 11px;
+                    white-space: nowrap;
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+                    text-align: center;
+                    pointer-events: none;
+                    min-width: 80px;
+                    position: relative;
+                    font-weight: bolder;
+                    line-height: 1.2;
+                    z-index: 100 !important;
+                    display: inline-block;
+                    transition: all 0.3s ease;
+                    backdrop-filter: blur(1px);
+                    // margin-left: 13px;
+                    // top: 36px;
+                    overflow: visible;
+                }
 
-/* Tail from top-left, with simulated solid color matching rgba(0,0,0,0.35) */
-.flight-label .fs-8::before,
-.flight-label .last_updated_date_class::before {
-    content: '';
-    position: absolute;
-    top: -7px;
-    left: -3px;
-    width: 0;
-    height: 0;
-    border-left: 11px solid transparent;
-    border-bottom: 9px solid #939393; /* Approx. solid version of rgba(0,0,0,0.35) */
-    transform: rotate(61deg);
-    z-index: 99;
-    pointer-events: none;
-}
+                /* Tail from top-left, with simulated solid color matching rgba(0,0,0,0.35) */
+                .flight-label .fs-8::before,
+                .flight-label .last_updated_date_class::before {
+                    content: '';
+                    position: absolute;
+                    top: -7px;
+                    left: -3px;
+                    width: 0;
+                    height: 0;
+                    border-left: 11px solid transparent;
+                    border-bottom: 9px solid #939393; /* Approx. solid version of rgba(0,0,0,0.35) */
+                    transform: rotate(61deg);
+                    z-index: 99;
+                    pointer-events: none;
+                }
 
-
-
-
-
-
-    .leaflet-top .leaflet-control {
-    margin-top: 35px !important;
-}
+                    .leaflet-top .leaflet-control {
+                    margin-top: 35px !important;
+                }
                 /* Sequential badge spacing */
                 .flight-label > div:not(:first-child) {
                     margin-top: 4px;
@@ -2560,6 +2577,7 @@
                     transform-style: preserve-3d;
                     image-rendering: -webkit-optimize-contrast;
                     image-rendering: crisp-edges;
+
                 }
 .leaflet-container a.leaflet-popup-close-button{
 display:none !important

@@ -2,21 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin\Aircraft;
-use App\Models\Admin\AircraftType;
+use Carbon\Carbon;
+use App\Models\Admin\Flight;
+use Illuminate\Http\Request;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Country;
-use App\Models\Admin\Flight;
-use App\Models\ClientConfiguration;
+use App\Models\Admin\Aircraft;
 use App\Models\FlightPosition;
-use Carbon\Carbon;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use App\Jobs\SyncFlightPositionDataJob;
-use App\Jobs\SyncAircraftDataJob;
 use App\Jobs\SyncFlightDataJob;
-use Illuminate\Support\Facades\Cache;
+use App\Jobs\SyncAircraftDataJob;
+use App\Models\Admin\AircraftType;
+use Illuminate\Support\Facades\DB;
+use App\Models\ClientConfiguration;
+use Illuminate\Support\Facades\Http;
 use App\Models\Admin\FlightSequences;
+use Illuminate\Support\Facades\Cache;
+use App\Jobs\SyncFlightPositionDataJob;
 
 class FlightPositionController extends Controller
 {
@@ -83,10 +84,34 @@ class FlightPositionController extends Controller
 
         $lastItem = end($loginLocations);
         $lastUpdatedTime = $lastItem['flight_position']['last_updated_date'] ?? null;
-        $lastUpdatedTime = Carbon::parse($lastUpdatedTime)->format('d-M-Y h:i A');
+        $lastUpdatedTime = Carbon::parse($lastUpdatedTime)->setTimezone('UTC')->format('d-M-Y H:i:s \U\T\C'); 
+        $latlong = $this->getCountryCoordinates();
 
         // dd($loginLocations);
-        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports', 'country_name', 'lastUpdatedTime', 'allAirports'));
+        return view('pages.apps.airport-map-view.index', compact('latlong','loginLocations', 'today', 'airports', 'country_name', 'lastUpdatedTime', 'allAirports'));
+    }
+
+    public function getCountryCoordinates()
+    {
+       
+        $code = ClientConfiguration::first()->value('country_code') ?? 'DE';
+
+        $response = Http::get("https://restcountries.com/v3.1/alpha/{$code}");
+
+        if ($response->successful() && isset($response[0]['latlng'])) {
+            $latlng = $response[0]['latlng'];
+            return [
+                'lat' => $latlng[0],
+                'lng' => $latlng[1],
+                'zoom' => 6 
+            ];
+        }
+
+        return [
+            'lat' => 51.1657,
+            'lng' => 10.4515,
+            'zoom' => 6
+        ];
     }
 
     public function getTimelineData(Request $request, $flights_id)
