@@ -285,57 +285,6 @@
 
                                             </div>
                                         </td>
-
-
-                                        {{-- <!-- Delete confirmation modal -->
-
-                                        <div class="modal fade" id="confirmDelete{{ $department->id }}" tabindex="-1"
-                                            role="dialog" aria-labelledby="confirmDeleteLabel{{ $department->id }}"
-                                            aria-hidden="true">
-                                            <div class="modal-dialog" role="document">
-                                                <div class="modal-content bg-light">
-                                                    <div class="modal-header darkbluebg text-white px-2 py-0">
-                                                        <h5 class="modal-title fs-6 text-white fw-light"
-                                                            id="confirmDeleteLabel{{ $department->id }}">
-                                                            <img class="py-2 px-1"
-                                                                src="{{ asset('assets/media/modal-icon.png') }}"
-                                                                height="35px">
-                                                            Confirm Delete
-                                                        </h5>
-                                                        <button type="button"
-                                                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                                                            data-bs-dismiss="modal" aria-label="Close">
-                                                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                                        </button>
-                                                    </div>
-                                                    <div class="modal-body py-2 p-10"
-                                                        style="font-size: 18px;font-weight: 500;margin-bottom: 40px;margin-top: 16px;">
-
-                                                        Are you sure you want to delete department
-                                                        "{{ $department->name }}"?
-
-                                                    </div>
-
-                                                    <div class="modal-footer pt-0">
-                                                        <!-- Delete button -->
-                                                        <form
-                                                            action="{{ route('admin.departments.destroy', $department->id) }}"
-                                                            method="POST">
-                                                            @csrf
-                                                            @method('DELETE')
-                                                            <button type="submit"
-                                                                class="btn btn-danger  btn-sm">Delete</button>
-                                                        </form>
-                                                        <!-- Cancel button -->
-                                                        <button type="button" class="btn btn-secondary  btn-sm"
-                                                            data-dismiss="modal" data-bs-dismiss="modal"
-                                                            aria-label="Close">Cancel</button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div> --}}
-
-                                        {{-- sub department add --}}
                                         <form
                                             action="{{ route('admin.departments.sub_departments-store', ['departmentId' => $department->id]) }}"
                                             method="POST">
@@ -359,7 +308,7 @@
                                                         </div>
                                                         <div class="modal-body py-2">
                                                             <div class="row">
-                                                                <div class="col-sm-12 d-flex mt-4">
+                                                                <div class="col-sm-12 d-flex mt-7">
                                                                     <label class="w-175px">Name</label>
                                                                     <div class="input-group w-75">
                                                                         <input required="" type="text"
@@ -368,7 +317,7 @@
                                                                             required>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-sm-12 d-flex mt-4">
+                                                                <div class="col-sm-12 d-flex mt-7">
                                                                     <label class="w-175px">Position</label>
                                                                     <div class="input-group w-75">
                                                                         <input required="" type="text"
@@ -379,7 +328,7 @@
 
                                                             </div>
                                                         </div>
-                                                        <div class="modal-footer pt-0">
+                                                        <div class="modal-footer py-4">
                                                             <button type="button"
                                                                 class="submitButton submitButton-info d-flex justify-content-between align-items-center"
                                                                 data-bs-toggle="modal" data-bs-target="#subDepartment"
@@ -417,7 +366,7 @@
                                                             @method('PUT')
                                                             <input type="hidden" name="subdepartment_id" value="">
                                                             <div class="row">
-                                                                <div class="col-sm-12 d-flex mt-4">
+                                                                <div class="col-sm-12 d-flex mt-7">
                                                                     <label class="w-175px">Name</label>
                                                                     <div class="input-group w-75">
                                                                         <input required="" type="text"
@@ -425,7 +374,7 @@
                                                                             class="input rounded " value="">
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-sm-12 d-flex mt-4">
+                                                                <div class="col-sm-12 d-flex mt-7">
                                                                     <label class="w-175px">Position</label>
                                                                     <div class="input-group w-75">
                                                                         <input required="" type="text"
@@ -434,7 +383,7 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="modal-footer pt-0">
+                                                            <div class="modal-footer py-4">
                                                                 <button type="button"
                                                                     class="submitButton submitButton-red"
                                                                     data-bs-dismiss="modal">Back</button>
@@ -1433,7 +1382,7 @@
                     </div>
                     <div class="modal-body py-2">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Name</label>
                                 <div class="input-group w-75">
 
@@ -1441,14 +1390,14 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">abbr</label>
                                 <div class="input-group w-75">
 
                                     <input type="text" class="input rounded" id="abbr" name="abbr">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-150px">Library</label>
                                 <div class="input-group w-25px ps-2">
                                     <input class="input rounded h-20px w-20px" type="checkbox" id="library"
@@ -1458,7 +1407,7 @@
 
 
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
 
                                 <label class="w-150px" for="sub_department">Sub
                                     Department</label>
@@ -1470,7 +1419,7 @@
                             </div>
                             <div id="toggleInput" class="subDep_field" style="display: none;">
                                 <div class="row">
-                                    <div class="col-sm-12 d-flex mt-4">
+                                    <div class="col-sm-12 d-flex mt-7">
                                         <label class="w-175px" for="sub_department_name">Sub Department
                                             Name</label>
                                         <div class="input-group w-75">
@@ -1482,7 +1431,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <button type="button"
                             class="submitButton updateDepBtn h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
                             Changes<i class="fa-save fa-solid"></i></button>
@@ -1527,7 +1476,7 @@
                         </table>
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     {{-- <button class="submitButton">Save</button> --}}
                 </div>
             </div>
@@ -1549,14 +1498,14 @@
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Name</label>
                             <div class="input-group w-75">
                                 <input required="" type="text" name="text" autocomplete="off"
                                     class="input rounded " value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Department</label>
                             <div class="input-group w-75">
                                 <select class=" input rounded">
@@ -1566,7 +1515,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Type</label>
                             <div class="input-group w-75">
                                 <select class=" input rounded">
@@ -1583,7 +1532,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button class="submitButton">Add</button>
                 </div>
             </div>
@@ -1607,7 +1556,7 @@
                     </div>
                     <div class="modal-body py-2">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Name</label>
                                 <div class="input-group w-75">
                                     <input required type="text" name="name" autocomplete="off"
@@ -1615,21 +1564,21 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">abbr</label>
                                 <div class="input-group w-75">
                                     <input required type="text" name="abbr" autocomplete="off"
                                         class="input rounded" value="">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-150px">Library</label>
                                 <div class="input-group w-25px ps-2">
                                     <input type="checkbox" name="library" autocomplete="off"
                                         class="input rounded h-20px w-20px" value="1">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-150px">Sub department</label>
                                 <div class="input-group w-25px ps-2">
                                     <input type="checkbox" id="toggleInputButton" name="sub_department"
@@ -1639,7 +1588,7 @@
                             </div>
                             <div id="toggleInput" class="subDep_field" style="display: none;">
                                 <div class="row">
-                                    <div class="col-sm-12 d-flex mt-4">
+                                    <div class="col-sm-12 d-flex mt-7">
                                         <label class="w-175px">Name</label>
                                         <div class="input-group w-75">
                                             <input type="text" name="sub_department_name" autocomplete="off"
@@ -1650,7 +1599,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <button type="submit"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                             <i class="fa-save fa-solid"></i></button>
