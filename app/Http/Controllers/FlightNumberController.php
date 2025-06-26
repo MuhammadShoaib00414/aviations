@@ -275,9 +275,10 @@ class FlightNumberController extends Controller
     public function edit($id)
     {
         $flight_number = FlightNumber::where('id', $id)->first();
+//        dd($flight_number);
         $flighttypes = Flighttype::all();
         $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
-        $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->whereNull('handling_airport')->get();
+        $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
         $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
 
         return view('pages.apps.airlines.partials.airline.edit_flight_number', [
@@ -297,8 +298,8 @@ class FlightNumberController extends Controller
             'id'                =>  ['required'],
             'airline_id'        =>  ['required'],
             'flight_number'        =>  ['required'],
-            'arrival_airport_id'        =>  ['required'],
-            'arrival_airport_id'        =>  ['required'],
+//            'arrival_airport_id'        =>  ['required'],
+//            'arrival_airport_id'        =>  ['required'],
         ]);
 
         if ($validator->fails()) {

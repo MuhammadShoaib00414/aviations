@@ -187,7 +187,7 @@
                                     <option value="select-all">Select All</option>
                                     @foreach ($airport1 as $codes)
                                         <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
-                                            data-iata="{{ $codes->iata_code }}"  {{ $codes->iata_code == 'GND' ? 'selected' : '' }}>
+                                            data-iata="{{ $codes->iata_code }}"  {{ count($airport1) === 1 ? 'selected' : '' }}>
                                             {{ $codes->icao_code }} | {{ $codes->iata_code }}
                                         </option>
                                     @endforeach
@@ -3337,7 +3337,7 @@
             function formatSelection(option, type) {
                 if (!option.id) return option.text;
                 return option.text === "Select All" ? "Select All" :
-                    `${option.element.dataset.icao ? option.element.dataset.icao + ' | ' : ''}${option.element.dataset.iata || option.text}`;
+                    `${option.element.dataset.iata ? option.element.dataset.iata + ' | ' : ''}${option.element.dataset.icao || option.text}`;
             }
 
             function handleSelectAll(selector) {
