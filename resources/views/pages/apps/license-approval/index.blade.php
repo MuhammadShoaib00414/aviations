@@ -46,7 +46,7 @@
                     <button
                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
                         data-bs-toggle="tab" href="#tabgsrm" aria-selected="false" role="tab" tabindex="-1">
-                        {{ $logo->company_name }}</button>
+                        {{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}</button>
                 </li>
             @endcan
 
@@ -466,7 +466,9 @@
                                             <option value="airport">Airport</option>
                                         @endcan
                                         @can('License GSRM Create')
-                                            <option value="{{ $logo->company_name }}">{{ $logo->company_name }}</option>
+                                            <option value="{{ $logo->company_name }}">
+                                                {{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}
+                                            </option>
                                         @endcan
                                         @can('License Others Create')
                                             <option value="others">Others</option>
@@ -575,10 +577,20 @@
                                     <select class="input rounded" data-control="select2" id="edit_type"
                                         name="type">
                                         <option value="" selected disabled>Select</option>
-                                        <option value="airline">Airline</option>
-                                        <option value="airport">Airport</option>
-                                        <option value="{{ $logo->company_name }}">{{ $logo->company_name }}</option>
-                                        <option value="others">Others</option>
+                                        @can('License Airline Create')
+                                            <option value="airline">Airline</option>
+                                        @endcan
+                                        @can('License Airport Create')
+                                            <option value="airport">Airport</option>
+                                        @endcan
+                                        @can('License GSRM Create')
+                                            <option value="{{ $logo->company_name }}">
+                                                {{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}
+                                            </option>
+                                        @endcan
+                                        @can('License Others Create')
+                                            <option value="others">Others</option>
+                                        @endcan
                                     </select>
                                 </div>
                             </div>
