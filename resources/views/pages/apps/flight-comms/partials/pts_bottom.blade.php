@@ -1570,8 +1570,8 @@
 
 @endif
 @can('PTS Edit')
-    <div class="d-flex">
-        <button class="submitButton saveChangesBtn submitButton-green w-100px ms-5" onclick="pts_save()">Save
+    <div class="d-flex justify-content-end">
+        <button class="submitButton saveChangesBtn submitButton-green me-0 w-100px ms-5 float-end" onclick="pts_save()">Save
             Changes
         </button>
     </div>

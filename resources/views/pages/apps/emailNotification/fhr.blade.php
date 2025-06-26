@@ -133,10 +133,10 @@
                                     <div class="input-group">
                                         <textarea name="airpot_ids[][{{ $airport->id }}]" id="{{ strtolower($airport->iata_code) }}_emails"
                                             autocomplete="off" class="input rounded email-validation" rows="1"></textarea>
+                                            <span class="text-danger error-message"
+                                                style="display: none; font-size: 14px;">Invalid email
+                                                format!</span>
                                     </div>
-                                    <span class="text-danger error-message"
-                                        style="display: none; font-size: 14px; margin-left: 10px;">Invalid email
-                                        format!</span>
                                 </div>
                             @endforeach
 
