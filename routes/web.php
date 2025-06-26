@@ -1144,10 +1144,10 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::post('/admin/airports/aircraft/store', [AirportController::class, 'store'])->name('airport-aircraft.store');
             Route::post('/admin/airports/{status}/{airport}', [AirportController::class, 'update_airport_status'])->name('airport.update_airport_status');
-            
+
             // Airport Map Route
             Route::get('/airport/map/{code}', [AirportController::class, 'showMap'])->name('airport.map');
-            
+
             Route::resource('admin/staff-location', StaffLocationController::class);
             Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
             Route::post('/staff-location/store', [StaffLocationController::class, 'store'])->name('admin.staff-location.store');
@@ -1246,23 +1246,13 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('/fhr-report/{id}', [FhrController::class, 'fhrReport'])->name('fhr-report');
 
-            /*Route::get('/fhr_setting', function () {
-                return view('pages.apps.airlines.partials.airline.airline_fhr_setting');
-            });*/
 
-            // Route::view('/License-approval', 'pages.apps.emailNotification.license-approval');
-            // Route::view('FHR', 'pages.apps.emailNotification.fhr');
-            // Route::get('/License-approval', [LicenseApprovalEmailNotifiController ::class, 'index'])->name('license-approvals.index');
-            // Route::post('/license-approvals', [LicenseApprovalEmailNotifiController::class, 'store'])->name('license-approvals.store');
-            // Route::get('/license-approvals/{id}/edit', [LicenseApprovalEmailNotifiController::class, 'edit'])->name('license-approvals.edit');
-            // Route::put('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'update'])->name('license-approvals.update');
-            // Route::delete('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'destroy'])->name('license-approvals.destroy');
 
             Route::get('/license-approval', [LicenseApprovalEmailNotifiController::class, 'index'])->name('license-approvals.index');
             Route::post('/license-approvals', [LicenseApprovalEmailNotifiController::class, 'store'])->name('license-approvals.store');
             Route::get('/license-approvals/{id}/edit', [LicenseApprovalEmailNotifiController::class, 'edit'])->name('license-approvals.edit');
             Route::put('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'update'])->name('license-approvals.update');
-            Route::delete('/license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'destroy'])->name('license-approvals.destroy');
+            Route::get('/del-license-approvals/{id}', [LicenseApprovalEmailNotifiController::class, 'destroy'])->name('license-approvals.destroy');
 
 
 
