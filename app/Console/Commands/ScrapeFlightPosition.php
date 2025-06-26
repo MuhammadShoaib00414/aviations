@@ -43,7 +43,7 @@ class ScrapeFlightPosition extends Command
         $allowedInstances = [
             'https://asg.avsysdev.com',
             'https://global.avsysdev.com',
-            'https://dh.avsysdev.com'
+            'https://dhs.avsysdev.com'
         ];
 
         $currentUrl = config('app.url');
