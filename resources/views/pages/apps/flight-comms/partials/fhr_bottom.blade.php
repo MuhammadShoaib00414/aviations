@@ -72,8 +72,8 @@
 
 @endif
 @can('Flight Comms FHR Edit')
-    <div class="d-flex">
-        <button class="submitButton saveChangesBtn submitButton-green w-100px" onclick="fhr_save()">Save
+    <div class="d-flex justify-content-end">
+        <button class="submitButton saveChangesBtn submitButton-green me-0 w-100px float-end" onclick="fhr_save()">Save
             Changes</button>
     </div>
 @endcan

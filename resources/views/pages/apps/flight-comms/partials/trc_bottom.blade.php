@@ -609,13 +609,10 @@
         </div>
     </div>
 
-    <div class="d-flex flex-stack">
         @can('TRC Edit')
-            <div class="d-flex">
-                <button class="submitButton saveChangesBtn submitButton-green w-100px ms-3" onclick="trc_save()">Save
+            <div class="d-flex justify-content-end">
+                <button class="submitButton saveChangesBtn submitButton-green w-100px me-0 float-end" onclick="trc_save()">Save
                     Changes</button>
             </div>
         @endcan
-
-    </div>
 </div>
