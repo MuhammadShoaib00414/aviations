@@ -26,8 +26,8 @@
     </div>
 
     @can('SSR Edit')
-        <div class="d-flex">
-            <button class="submitButton submitButton-green saveChangesBtn w-100px ms-0 mt-4" onclick="ssr_save()">Save
+        <div class="d-flex justify-content-end">
+            <button class="submitButton submitButton-green saveChangesBtn w-100px me-0 mt-4 float-end" onclick="ssr_save()">Save
                 Changes</button>
         </div>
     @endcan

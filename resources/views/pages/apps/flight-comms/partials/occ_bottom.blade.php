@@ -90,8 +90,8 @@
     </div>
     <div class="row">
         @can('Flight Comms OCC Edit')
-            <div class="d-flex  float-end">
-                <button class="submitButton saveChangesBtn submitButton-green w-100px" onclick="occ_save()">Save
+            <div class="d-flex justify-content-end">
+                <button class="submitButton saveChangesBtn submitButton-green me-0 me-0 w-100px float-end" onclick="occ_save()">Save
                     Changes</button>
             </div>
         @endcan

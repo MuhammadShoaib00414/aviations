@@ -120,8 +120,8 @@
                                         data-bs-target="#editlicense" data-id="{{ $license->id }}">Edit</button>
                                 @endcan
                                 @can('Licenses & Approvals Delete')
-                                    <button type="button" class="deleteBtn w-45px rounded-end" data-bs-toggle="modal"
-                                        data-bs-target="#deletelicense" data-id="{{ $license->id }}">Delete</button>
+                                    <button type="button" class="deleteBtn delLicenseBtn w-45px rounded-end"
+                                       data-id="{{ $license->id }}">Delete</button>
                                 @endcan
                             </div>
                         </td>
@@ -382,37 +382,6 @@
         </div>
     </div>
 
-    <!-- Delete License Modal -->
-    <div class="modal fade" id="deletelicense" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Delete Licenses & Approvals
-                    </h5>
-                    <button type="button"
-                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <form id="deleteForm" method="POST">
-                    @csrf
-                    @method('DELETE')
-                    <div class="modal-body py-2">
-                        <p>Are you sure you want to delete this Licenses & Approvals? This action cannot be undone.</p>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="submit"
-                            class="submitButton h-30px submitButton-red d-flex justify-content-between align-items-center">Delete<i
-                                class="fa-trash fa-solid"></i></button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
 
     <script src="https://cdn.ckeditor.com/ckeditor5/39.0.0/classic/ckeditor.js"></script>
     <script>
@@ -472,15 +441,6 @@
                 });
             });
 
-            // Handle delete button clicks
-            const deleteButtons = document.querySelectorAll('.deleteBtn[data-bs-target="#deletelicense"]');
-            deleteButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const id = this.getAttribute('data-id');
-                    const deleteForm = document.getElementById('deleteForm');
-                    deleteForm.action = 'license-approvals/' + id;
-                });
-            });
 
 
             $(document).ready(function() {
@@ -578,4 +538,32 @@
 
         });
     </script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(document).on('click', '.delLicenseBtn', function () {
+            const id = $(this).data('id');
+
+
+            if (confirm("Are you sure you want to delete this license?")) {
+                $.ajax({
+                    url: `/del-license-approvals/${id}`,
+                    type: 'GET',
+                    data: {
+                        _token: "{{ csrf_token() }}"
+                    },
+                    success: function (res) {
+                       location.reload();
+
+                    },
+                    error: function (err) {
+                        console.error(err);
+                        alert("Something went wrong!");
+                    }
+                });
+            }
+        });
+    </script>
+
 </x-default-layout>

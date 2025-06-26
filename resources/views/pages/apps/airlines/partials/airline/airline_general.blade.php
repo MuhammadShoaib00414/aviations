@@ -119,10 +119,11 @@
 
 @push('scripts')
     <script>
-        $(window).on('load', function () {
+        $(window).on('load', function() {
             $('#btnGeneral').prop('disabled', false);
         });
         $(document).ready(function() {
+
             $('#updateGeneralForm').on('submit', function(e) {
                 e.preventDefault();
                 var icao_data = $('#icao_data').val();

@@ -9,23 +9,23 @@
     <div class="col-sm-12 d-flex mt-6">
         <label class="w-200px" for="iata_code">IATA</label>
         <div class="input-group">
-            <input type="text" name="iata_code" id="iata_code" autocomplete="off" class="input rounded"
-                value="">
+            <input type="text" name="iata_code" id="iata_code" oninput="IATAData(this)" autocomplete="off"
+                class="input rounded" value="">
         </div>
     </div>
 
     <div class="col-sm-12 d-flex mt-6">
         <label class="w-200px" for="icao_code">ICAO</label>
         <div class="input-group">
-            <input type="text" name="icao_code" id="icao_code" autocomplete="off" class="input rounded"
-                value="">
+            <input type="text" name="icao_code" id="icao_code" oninput="ICAOData(this)" autocomplete="off"
+                class="input rounded" value="">
         </div>
     </div>
 
     <div class="col-sm-12 d-flex mt-6">
         <label class="w-200px" for="local_code">LID</label>
         <div class="input-group">
-            <input type="text" name="local_code" id="local_code" autocomplete="off" class="input rounded"
+            <input type="text" name="local_code" id="local_code" oninput="LIDData(this)" autocomplete="off" class="input rounded"
                 value="">
         </div>
     </div>
@@ -96,8 +96,8 @@
                     value="">
             </div>
             <div class="d-flex mt-1">
-                <a href="javascript:void(0)" class="button ms-1 border-0 bg-transparent addMoreTerminal " style="margin-top: -2px;"
-                    fdprocessedid="r7bcqs">
+                <a href="javascript:void(0)" class="button ms-1 border-0 bg-transparent addMoreTerminal "
+                    style="margin-top: -2px;" fdprocessedid="r7bcqs">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                         <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
                             stroke-width="1.5"></path>
@@ -112,7 +112,7 @@
                     </svg>
                 </button>
             </div>
-            </div>
+        </div>
     </div>
 
 
@@ -127,8 +127,8 @@
     <div class="col-sm-12 d-flex mt-6">
         <label class="w-175px" for="operated">Operated</label>
         <div class="input-group ps-5">
-            <input type="checkbox" name="operated" id="operated" autocomplete="off" class="input rounded w-15px h-20px"
-                value="1">
+            <input type="checkbox" name="operated" id="operated" autocomplete="off"
+                class="input rounded w-15px h-20px" value="1">
         </div>
     </div>
 
@@ -136,24 +136,49 @@
     <div class="col-sm-12 d-flex mt-6">
         <label class="w-175px" for="flight_watch">Flight Watch</label>
         <div class="input-group ps-5">
-            <input type="checkbox" name="flight_watch" id="flight_watch" autocomplete="off" class="input rounded w-15px h-20px"
-                value="1">
+            <input type="checkbox" name="flight_watch" id="flight_watch" autocomplete="off"
+                class="input rounded w-15px h-20px" value="1">
         </div>
     </div>
 
     <div class="col-sm-12 d-flex mt-6">
         <label class="w-175px" for="email_hub">Email Hub</label>
         <div class="input-group ps-5">
-            <input type="checkbox" name="email_hub" id="email_hub" autocomplete="off" class="input rounded w-15px h-20px"
-                value="1">
+            <input type="checkbox" name="email_hub" id="email_hub" autocomplete="off"
+                class="input rounded w-15px h-20px" value="1">
         </div>
     </div>
 
     <div class="col-sm-12 d-flex mt-6">
         <label class="w-175px" for="stop_emails">Stop Email Forwarding</label>
         <div class="input-group ps-5">
-            <input type="checkbox" name="stop_emails" id="stop_emails" autocomplete="off" class="input rounded w-15px h-20px"
-                value="1">
+            <input type="checkbox" name="stop_emails" id="stop_emails" autocomplete="off"
+                class="input rounded w-15px h-20px" value="1">
         </div>
     </div>
 </div>
+
+<script>
+    function ICAOData(inputElement) {
+        let cleanVal = inputElement.value
+            .replace(/[^A-Za-z]/g, '')
+            .toUpperCase()
+            .substring(0, 4);
+        inputElement.value = cleanVal;
+    }
+
+    function IATAData(inputElement) {
+        let cleanVal = inputElement.value
+            .replace(/[^A-Za-z]/g, '')
+            .toUpperCase()
+            .substring(0, 3);
+        inputElement.value = cleanVal;
+    }
+    function LIDData(inputElement) {
+        let cleanVal = inputElement.value
+            .replace(/[^A-Za-z0-9]/g, '')
+            .toUpperCase()
+            .substring(0, 4);
+        inputElement.value = cleanVal;
+    }
+</script>

@@ -354,7 +354,7 @@
                                     </div>
 
                                 </div>
-                                <div class="row w-100 mt-2">
+                                <div class="row w-100 mt-7">
                                     <div class="col d-flex pe-0">
                                         <label class="w-100px">Start Time</label>
 
@@ -389,12 +389,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row mt-3">
+                        <div class="row mt-5">
                             {{-- <div class="w-150px">
                                 <label class="serviceHeading"></label>
                             </div> --}}
                             <div class="col-sm-12">
-                                <div class="row w-100 mt-2">
+                                <div class="row w-100 mt-5">
                                     <div class="col d-flex pe-0">
                                         <label class="w-100px">Release Time</label>
                                         <div class="input-group w-125px">
@@ -425,12 +425,12 @@
 
                             </div>
                         </div>
-                        <div class="row mt-3">
+                        <div class="row mt-5">
                             <div class="w-150px">
                                 <label class="serviceHeading">Break Time</label>
                             </div>
                             <div class="col-sm-12">
-                                <div class="row w-100 mt-2">
+                                <div class="row w-100 mt-5">
                                     <div class="col d-flex pe-0">
                                         <label class="w-100px">From</label>
                                         <div class="input-group w-125px">
@@ -451,7 +451,7 @@
 
                             </div>
                         </div>
-                        <div class="row mt-5">
+                        <div class="row mt-7">
                             <div class="col-sm-12 d-flex">
                                 <label class="w-95px">Remarks</label>
                                 <div class="input-group w-300px ps-2">
@@ -461,7 +461,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <button class="submitButton submitButton-green storeRosterBtn w-100px">Save Changes</button>
                     </div>
                 </form>

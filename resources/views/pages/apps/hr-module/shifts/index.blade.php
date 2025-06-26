@@ -106,10 +106,13 @@
                     @csrf
                     <input type="hidden" name="shift_id" id="shift_id">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-bold">
+                        <div class="d-flex align-items-center">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                            Add New Shift
-                        </h5>
+                            <h5 class="modal-title fs-6 text-white fw-bold" id="shiftModalLabel">
+                                Add New Shift
+                            </h5>
+                        </div>
+
                         <button type="button"
                             class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                             data-bs-dismiss="modal" aria-label="Close">
@@ -118,14 +121,14 @@
                     </div>
                     <div class="modal-body py-2">
                         <div class="row">
-                            <div class="col-sm-12 d-flex my-5">
+                            <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Name</label>
                                 <div class="input-group">
                                     <input required="" name="shift_name" id="shift_name" type="text"
                                         autocomplete="off" class="input rounded" value="">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Shift Type</label>
                                 <div class="input-group">
                                     <select autocomplete="off" name="shift_type" id="shift_type"
@@ -135,7 +138,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex my-5">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">From</label>
                                 <div class="input-group">
                                     <input required="" name="start_time" id="start_time" type="text"
@@ -144,7 +147,7 @@
                                         value="">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex">
+                            <div class="col-sm-12 d-flex mt-7 mb-4">
                                 <label class="w-175px">To</label>
                                 <div class="input-group">
                                     <input required="" name="end_time" id="end_time" type="text"
@@ -155,7 +158,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <button type="button" id="submitShift"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                             <i class="fa-save fa-solid"></i></button>
@@ -222,6 +225,7 @@
 
                 // When clicking the "Edit" button
                 $('.editBtn').on('click', function() {
+                    $('#shiftModalLabel').text('Edit Shift'); // Set modal title
                     let id = $(this).data('id');
                     let name = $(this).data('name');
                     let type = $(this).data('type');

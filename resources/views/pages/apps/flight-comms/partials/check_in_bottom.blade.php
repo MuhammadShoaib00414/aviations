@@ -3836,8 +3836,8 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
     </div>
     <input type="hidden" value="{{ $flight_details['flight_id'] }}" id="flight_id">
     @can('CHECK IN Edit')
-        <div class="d-flex mt-4">
-            <button class="submitButton saveChangesBtn submitButton-green w-100px ms-1" onclick="check_in_save()">Save
+        <div class="d-flex mt-4 justify-content-end">
+            <button class="submitButton saveChangesBtn submitButton-green me-0 w-100px ms-1 float-end" onclick="check_in_save()">Save
                 Changes
             </button>
         </div>
