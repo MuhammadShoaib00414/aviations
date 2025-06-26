@@ -51,6 +51,7 @@
     </div>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // $('#department-select').select2()
             document.querySelectorAll('.toggle-subordinates').forEach(button => {
                 button.addEventListener('click', function() {
                     const container = this.closest('.employee-container');

@@ -94,8 +94,7 @@ class GeneralController extends Controller
                     foreach ($validator->errors()->all() as $error) {
                         Flasher::addError($error);
                     }
-                return response()->json(['success' => true]);
-
+                    return response()->json(['success' => true]);
                 }
 
                 // Save User Activity Here

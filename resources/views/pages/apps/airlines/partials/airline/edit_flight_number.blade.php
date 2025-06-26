@@ -171,7 +171,7 @@
     $(document).ready(function() {
         $('#e_departure_airport').select2({
             dropdownAutoWidth: true,
-            dropdownAutoWidth: true,
+            dropdownParent: $('#editFlightNumberModal'),
             templateResult: formatOption, // Customize option appearance
             templateSelection: formatSelection // Customize selected item
         });
@@ -210,6 +210,8 @@
         $('#e_arrival_airport').select2({
             dropdownAutoWidth: true,
             dropdownAutoWidth: true,
+            dropdownParent: $('#editFlightNumberModal'),
+
             templateResult: formatOption, // Customize option appearance
             templateSelection: formatSelection // Customize selected item
         });

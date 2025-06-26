@@ -18,7 +18,7 @@ class hierarchyController extends Controller
         $positions = Position::all()
             ->sortBy('name')
             ->keyBy('id');
-        $departments = Department::where('deleted_at', null)->get()->keyBy('id');
+        $departments = Department::orderBy('name', 'asc')->where('deleted_at', null)->get()->keyBy('id');
 
         if ($dep_id == 'all') {
             $employeesByPosition = Employee::with(

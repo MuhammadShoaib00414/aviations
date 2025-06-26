@@ -40,7 +40,7 @@ class PositionController extends Controller
         $positions = Position::with('department')->where('department_id', $id)->get();
 
         // Retrieve all departments, assuming you need this for the dropdown
-        $departments = Department::all();
+        $departments = Department::orderBy('name', 'asc')->get();
 
         //        $roles = DB::table('hrm_roles')->select('id', 'name')->get();
         $roles = ModelsRole::whereNotNull('role_level')->get();

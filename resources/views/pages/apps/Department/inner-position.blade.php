@@ -180,7 +180,7 @@
                                 <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Department</label>
                                     <div class="input-group w-75">
-                                        <select name="department_id" class="input rounded">
+                                        <select name="department_id" id="EditDepartmentDrop" class="input rounded">
                                             <option value="">Select</option>
                                             @foreach ($departments as $department)
                                                 <option value="{{ $department->id }}">{{ $department->name }}
@@ -260,7 +260,7 @@
                                 <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Department</label>
                                     <div class="input-group w-75">
-                                        <select name="department" class="input rounded">
+                                        <select name="department" id ="AddDepartmentDrop" class="input rounded">
                                             <option value="">Select</option>
                                             <!-- Assuming you have a departments collection passed to the view -->
                                             @foreach ($departments as $department)
@@ -346,6 +346,15 @@
 </x-default-layout>
 <script>
     $(document).ready(function() {
+
+        $('#EditDepartmentDrop').select2({
+            dropdownParent: $('#editPositionModal'),
+        })
+
+        $('#AddDepartmentDrop').select2({
+            dropdownParent: $('#addNewPosition'),
+        })
+
 
         var example2 = $('#example').DataTable({
             processing: true,
@@ -523,7 +532,7 @@
                 $('#editPositionForm').attr('action', '/department-positions/' + positionId);
                 $('#editPositionForm input[name="id"]').val(positionId);
                 $('#editPositionForm input[name="name"]').val(data.name);
-                $('#editPositionForm select[name="department_id"]').val(data.department_id);
+                $('#editPositionForm select[name="department_id"]').val(data.department_id).trigger('change');
                 $('#editPositionForm select[name="type"]').val(data.type);
                 $('#editIsHead').prop('checked', data.is_head);
                 $('#editPositionModal').modal('show');
