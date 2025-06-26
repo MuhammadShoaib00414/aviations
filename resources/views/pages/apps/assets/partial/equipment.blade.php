@@ -1503,7 +1503,7 @@
                         data: 'asset_type',
                         name: 'asset_type'
                     },
-                    
+
                     {
                         data: 'brand',
                         name: 'brand'
@@ -1718,17 +1718,19 @@
 
 
             $('#addNewEquipment').on('shown.bs.modal', function() {
-                ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm select[name="authorised_by"]',
+                ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm .AddAuthSelect',
                     "#addNewEquipment", "Select Staff");
-                ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm select[name="order_by"]',
+                ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm .AddOrderSelect',
                     "#addNewEquipment", "Select Staff");
-                ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm select[name="receive_by"]',
+                ApplyEmployeeSelect2WithAirportCode('#AddEquipmentsForm .AuthReceiveSelect',
                     "#addNewEquipment", "Select Staff");
                 $('.AddAssetLifeSpan').select2({
                     dropdownParent: $('#addNewEquipment'),
 
                 });
             });
+
+
 
             $('#AddAllocateEquipmentStaff').on('show.bs.modal', function() {
                 $('.AddEquipAssignLocation').select2({
@@ -1740,9 +1742,6 @@
 
             // Edit Equipment Form Select 2
 
-            ApplyEmployeeSelect2WithAirportCode('.EditAuthSelect', "#EditEquipment", "Select Staff");
-            ApplyEmployeeSelect2WithAirportCode('.EditOrderSelect', "#EditEquipment", "Select Staff");
-            ApplyEmployeeSelect2WithAirportCode('.EditReceiveSelect', "#EditEquipment", "Select Staff");
 
 
             $("#flexRadioDefault4").on("change", function() {
@@ -1765,10 +1764,18 @@
 
 
 
-            $('.EditAssetLifeSpan').select2({
-                dropdownParent: $('#EditEquipment'),
 
-            });
+
+            $('#EditEquipment').on('show.bs.modal', function() {
+
+                ApplyEmployeeSelect2WithAirportCode('.EditAuthSelect', "#EditEquipment", "Select Staff");
+                ApplyEmployeeSelect2WithAirportCode('.EditOrderSelect', "#EditEquipment", "Select Staff");
+                ApplyEmployeeSelect2WithAirportCode('.EditReceiveSelect', "#EditEquipment", "Select Staff");
+                $('.EditAssetLifeSpan').select2({
+                    dropdownParent: $('#EditEquipment'),
+
+                });
+            })
 
 
             $('.EditEquipAssignLocation').select2({
@@ -2066,7 +2073,9 @@
 
                 let formData = {};
                 let isValid = true;
-                let requiredFields = ['equipment_type', 'Equipment_name', 'equipment', 'Company_name','manual_equipment_id'];
+                let requiredFields = ['equipment_type', 'Equipment_name', 'equipment', 'Company_name',
+                    'manual_equipment_id'
+                ];
                 let errorMessages = {
                     'equipment_type': 'Equipment type is required',
                     'Equipment_name': 'Equipment name is required',
@@ -2164,7 +2173,8 @@
                         let equipData = JSON.parse(savedData);
                         $('#AddEquipmentsForm select[name="equipment_type"]').val(equipData.equipment_type);
                         $('#AddEquipmentsForm input[name="equipment"]').val(equipData.equipment);
-                        $('#AddEquipmentsForm input[name="manual_equipment_id"]').val(equipData.manual_equipment_id);
+                        $('#AddEquipmentsForm input[name="manual_equipment_id"]').val(equipData
+                            .manual_equipment_id);
                         $('#AddEquipmentsForm input[name="Equipment_name"]').val(equipData.Equipment_name);
                         $('#AddEquipmentsForm input[name="Company_name"]').val(equipData.Company_name);
                         $('#AddEquipmentsForm input[name="Model"]').val(equipData.Model);
@@ -2452,7 +2462,8 @@
                 $('#EditEquipmentsForm select[name="equipment_type"]').val(data
                     .equipment_type);
                 $('#EditEquipmentsForm input[name="equipment"]').val(data.equipment_id);
-                $('#EditEquipmentsForm input[name="manual_equipment_id"]').val(data.manual_equipment_id);
+                $('#EditEquipmentsForm input[name="manual_equipment_id"]').val(data
+                    .manual_equipment_id);
                 $('#EditEquipmentsForm input[name="Equipment_name"]').val(data
                     .equipment_name);
                 $('#EditEquipmentsForm input[name="Company_name"]').val(data.company_name);
@@ -2514,7 +2525,9 @@
 
             let formData = {};
             let isValid = true;
-            let requiredFields = ['equipment_type', 'Equipment_name', 'equipment', 'Company_name', 'manual_equipment_id'];
+            let requiredFields = ['equipment_type', 'Equipment_name', 'equipment', 'Company_name',
+                'manual_equipment_id'
+            ];
             let errorMessages = {
                 'equipment_type': 'Equipment type is required',
                 'Equipment_name': 'Equipment name is required',
@@ -2670,7 +2683,8 @@
                     $('#EditEquipmentsForm select[name="equipment_type"]').val(equipData
                         .equipment_type);
                     $('#EditEquipmentsForm input[name="equipment"]').val(equipData.equipment);
-                    $('#EditEquipmentsForm input[name="manual_equipment_id"]').val(equipData.manual_equipment_id);
+                    $('#EditEquipmentsForm input[name="manual_equipment_id"]').val(equipData
+                        .manual_equipment_id);
                     $('#EditEquipmentsForm input[name="Equipment_name"]').val(equipData.Equipment_name);
                     $('#EditEquipmentsForm input[name="Company_name"]').val(equipData.Company_name);
                     $('#EditEquipmentsForm input[name="Model"]').val(equipData.Model);
@@ -3050,8 +3064,8 @@
 
         if (ext == "pdf") {
             html = `<object class="pdfViewer" data="" type="application/pdf"
-                                         style="width: 100%; height: 550px;">
-                                      </object>`;
+                                                 style="width: 100%; height: 550px;">
+                                              </object>`;
             $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
             $('.pdfViewer').attr('data', fileUrl);
 
@@ -3080,17 +3094,17 @@
         } else if (ext == "doc" || ext == "docx" || ext == "xls" || ext == "xlsx" || ext == "ppt" ||
             ext == "pptx") {
             html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}"
-                                        style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
+                                                style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
             $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
 
         } else if (ext == "csv") {
             html = `<div class="csv-preview-container" style="max-height: 550px; overflow: auto;">
-                                      <table class="table table-striped table-hover table-bordered" id="csvTable">
-                                          <thead class="thead-dark"></thead>
-                                          <tbody></tbody>
-                                      </table>
-                                      <div class="csv-info mt-2 text-muted small"></div>
-                                    </div>`;
+                                              <table class="table table-striped table-hover table-bordered" id="csvTable">
+                                                  <thead class="thead-dark"></thead>
+                                                  <tbody></tbody>
+                                              </table>
+                                              <div class="csv-info mt-2 text-muted small"></div>
+                                            </div>`;
             $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
 
             $.ajax({
@@ -3147,8 +3161,8 @@
             });
         } else {
             html = `<div class="alert alert-warning" style="width: 100%; height: 550px; display: flex; align-items: center; justify-content: center;">
-                                          <h4>Preview not available for .${ext} files</h4>
-                                        </div>`;
+                                                  <h4>Preview not available for .${ext} files</h4>
+                                                </div>`;
             $("#EquipmentviewDocument #EquipViewerModalBody").html(html);
         }
 
@@ -3278,15 +3292,15 @@
                         console.log("dd", row.employee)
                         if (row.employee && data && data !== 'N/A') {
                             return `
-                                                              <div class="btn-group btn-group-sm" role="group">
-                                                                  <button class="blueBtn EquipviewDocumentBtn w-70px viewDocument rounded-start" data-name="${row.equipment_name}" data-url="${data}">View</button>
-                                                                  <button class="editBtn w-70px EditEQAccuploadDocumentBtn " data-id="${row.id}">Edit</button>
-                                                                  <button class="deleteBtn w-70px DeleteEQAccuploadDocumentBtn rounded-end" data-id="${row.id}">Delete</button>
-                                                              </div>`;
+                                                                      <div class="btn-group btn-group-sm" role="group">
+                                                                          <button class="blueBtn EquipviewDocumentBtn w-70px viewDocument rounded-start" data-name="${row.equipment_name}" data-url="${data}">View</button>
+                                                                          <button class="editBtn w-70px EditEQAccuploadDocumentBtn " data-id="${row.id}">Edit</button>
+                                                                          <button class="deleteBtn w-70px DeleteEQAccuploadDocumentBtn rounded-end" data-id="${row.id}">Delete</button>
+                                                                      </div>`;
                         } else if (row.employee && row.hasAssignment) {
                             return `<button class="uploadBtn rounded EQAccuploadDocumentBtn" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-                        </svg>Upload</button>`;
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                                </svg>Upload</button>`;
                         } else {
                             return ''; // Return empty string if employee data is null
                         }
@@ -3311,15 +3325,15 @@
                     render: function(data, type, row) {
                         if (row.employee && data && data !== 'N/A') {
                             return `
-                                                  <div class="btn-group btn-group-sm" role="group">
-                                                      <button class="blueBtn w-70px EquipviewDocumentBtn viewDocument rounded-start" data-name="${row.equipment_name}" data-url="${data}">View</button>
-                                                      <button class="editBtn w-70px editDocumentEq" data-id="${row.id}">Edit</button>
-                                                      <button class="deleteBtn w-70px deleteDocumentEQ rounded-end" data-id="${row.id}">Delete</button>
-                                                  </div>`;
+                                                          <div class="btn-group btn-group-sm" role="group">
+                                                              <button class="blueBtn w-70px EquipviewDocumentBtn viewDocument rounded-start" data-name="${row.equipment_name}" data-url="${data}">View</button>
+                                                              <button class="editBtn w-70px editDocumentEq" data-id="${row.id}">Edit</button>
+                                                              <button class="deleteBtn w-70px deleteDocumentEQ rounded-end" data-id="${row.id}">Delete</button>
+                                                          </div>`;
                         } else if (row.employee && row.hasAssignment) {
                             return `<button class="uploadBtn rounded EQuploadDocument" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-                        </svg>Upload</button>`;
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                                </svg>Upload</button>`;
                         } else {
                             return '';
                         }
@@ -3373,28 +3387,28 @@
                         // Check if the asset is assigned
                         if (row.employee) {
                             return `
-                                        <div class="btn-group btn-group-sm" role="group">
-                                            @can('Equipment List Edit')
-                                                
-                                            <button class="editBtn editequipment rounded-start w-45px" data-id="${row.id}">Edit</button>
-                                            @endcan
-                                            @can('Equipment List Delete')
-                                                
-                                            <button class="deleteBtn deleteEquipnment rounded-end w-45px" data-id="${row.id}">Delete</button>
-                                            @endcan
-                                        </div>`;
+                                                <div class="btn-group btn-group-sm" role="group">
+                                                    @can('Equipment List Edit')
+                                                        
+                                                    <button class="editBtn editequipment rounded-start w-45px" data-id="${row.id}">Edit</button>
+                                                    @endcan
+                                                    @can('Equipment List Delete')
+                                                        
+                                                    <button class="deleteBtn deleteEquipnment rounded-end w-45px" data-id="${row.id}">Delete</button>
+                                                    @endcan
+                                                </div>`;
                         } else {
                             return `
-                                        <div class="btn-group btn-group-sm" role="group">
-                                            @can('Equipment List Edit')
-                                                
-                                            <button class="editBtn editequipment rounded-start w-45px" data-id="${row.id}">Edit</button>
-                                            @endcan
-                                            @can('Equipment List Delete')
-                                                
-                                            <button class="deleteBtn deleteEquipnment rounded-end w-45px" data-id="${row.id}">Delete</button>
-                                            @endcan
-                                        </div>`;
+                                                <div class="btn-group btn-group-sm" role="group">
+                                                    @can('Equipment List Edit')
+                                                        
+                                                    <button class="editBtn editequipment rounded-start w-45px" data-id="${row.id}">Edit</button>
+                                                    @endcan
+                                                    @can('Equipment List Delete')
+                                                        
+                                                    <button class="deleteBtn deleteEquipnment rounded-end w-45px" data-id="${row.id}">Delete</button>
+                                                    @endcan
+                                                </div>`;
                         }
                     },
                     defaultContent: ''
@@ -3443,7 +3457,8 @@
                         '<div class="airport-option">' +
                         '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
                         '</span> | ' +
-                        '<span class="airport-option-position">' + (option.element.dataset.position || ' ') +
+                        '<span class="airport-option-position">' + (option.element.dataset.position ||
+                            ' ') +
                         '</span> | ' +
                         '<span class="airport-option-name">' + option.element.dataset.name + '</span>' +
                         '</div>'

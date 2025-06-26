@@ -280,6 +280,7 @@ class FlightNumberController extends Controller
         $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
         $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
         $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
+        // dd(Airport::whereNull('handling_airport')->pluck('name')->toArray());
 
         return view('pages.apps.airlines.partials.airline.edit_flight_number', [
             'flighttypes'   =>  $flighttypes,

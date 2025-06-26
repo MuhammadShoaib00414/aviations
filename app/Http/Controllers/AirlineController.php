@@ -4891,10 +4891,47 @@ class AirlineController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'icao' => 'required|string|max:4',
-            'iata' => 'required|string|max:3',
+        $validator = Validator::make($request->all(), [
+            'icao' => [
+                'required',
+                'string',
+                'size:3',
+                'regex:/^[A-Z]+$/',
+                'uppercase',
+            ],
+            'iata' => [
+                'nullable',
+                'string',
+                'max:2',
+                'uppercase',
+                function ($attribute, $value, $fail) {
+                    if ($value && !preg_match('/^[A-Z0-9]+$/', $value)) {
+                        $fail('IATA  must be alphanumeric and uppercase.');
+                    }
+                    if ($value && ctype_digit($value)) {
+                        $fail('IATA  cannot be entirely numeric.');
+                    }
+                },
+            ],
+        ], [
+            'icao.required' => 'ICAO  is mandatory.',
+            'icao.size' => 'ICAO  must be exactly 3 letters.',
+            'icao.regex' => 'ICAO  must contain only uppercase letters (A-Z).',
+            'icao.uppercase' => ' code must be in uppercase.',
+            'iata.max' => 'IATA  cannot exceed 2 characters.',
+            'iata.uppercase' => 'IATA  must be in uppercase.',
         ]);
+
+        if ($validator->fails()) {
+            foreach ($validator->errors()->all() as $error) {
+                Flasher::addError($error);
+            }
+            return redirect()->back()->withInput();
+        }
+
+
+
+
 
         $airline = Airline::withTrashed()
             ->where('icao', $request->icao)
