@@ -489,6 +489,16 @@
         <script src="{{ asset('assets/js/custom/moment/moment-timezone-with-data.min.js') }}"></script>
         <script>
             $(document).ready(function() {
+                $('#icao_data').on('input', function() {
+                    let cleanVal = $(this).val().replace(/[^A-Za-z]/g, '').toUpperCase();
+                    $(this).val(cleanVal.substring(0, 3));
+                });
+
+                $('#iata_data').on('input', function() {
+                    let cleanVal = $(this).val().replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+                    $(this).val(cleanVal.substring(0, 2));
+                });
+                
                 $(document).on('click', '#delImage', function(e) {
                     e.preventDefault(); // Prevent default form submission or behavior
 

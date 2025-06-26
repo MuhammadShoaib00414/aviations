@@ -236,7 +236,7 @@ class AirportController extends Controller
 
                     return $handling_airports;
                 })
-                ->rawColumns(['name', 'h_airports','picture'])
+                ->rawColumns(['name', 'h_airports', 'picture'])
                 ->make(true);
         }
     }
@@ -389,14 +389,57 @@ class AirportController extends Controller
 
     public function updateAirportData(Request $request)
     {
+
         $validator = Validator::make($request->all(), [
             'id' => ['required', 'integer'],
             'name' => ['required'],
+            'iata_code' => [
+                'nullable',
+                'string',
+                'size:3',
+                'regex:/^[A-Z]+$/',
+                'uppercase',
+            ],
+            'icao_code' => [
+                'required',
+                'string',
+                'size:4',
+                'regex:/^[A-Z]+$/',
+                'uppercase',
+            ],
+            'local_code' => [
+                'nullable',
+                'string',
+                'size:4',
+                'uppercase',
+                function ($attribute, $value, $fail) {
+                    if ($value && !preg_match('/^[A-Z0-9]+$/', $value)) {
+                        $fail('LID must be alphanumeric and uppercase.');
+                    }
+                    if ($value && ctype_digit($value)) {
+                        $fail('LID cannot be entirely numeric.');
+                    }
+                },
+            ],
+
+        ], [
+            'iata_code.size' => 'IATA  must be exactly 3 letters.',
+            'iata_code.regex' => 'IATA  must contain only uppercase letters (A-Z).',
+            'iata_code.uppercase' => 'IATA  must be in uppercase.',
+            'icao_code.required' => 'ICAO  is mandatory.',
+            'icao_code.size' => 'ICAO  must be exactly 4 letters.',
+            'icao_code.regex' => 'ICAO  must contain only uppercase letters (A-Z).',
+            'icao_code.uppercase' => 'ICAO  must be in uppercase.',
+            'local_code.size' => 'LID must be exactly 4 letters.',
+            'local_code.uppercase' => 'LID must be in uppercase.',
         ]);
+
         if ($validator->fails()) {
             $errors = $validator->errors()->toArray();
             foreach ($errors as $error) {
-                return ajax_form_response($error[0], false, 'error_exception');
+                Flasher::addError($error[0]);
+                return redirect()->back()->withInput();
+                // return ajax_form_response($error[0], false, 'error_exception');
             }
         }
 
@@ -540,10 +583,51 @@ class AirportController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'name' => ['required'],
+            'iata_code' => [
+                'nullable',
+                'string',
+                'size:3',
+                'regex:/^[A-Z]+$/',
+                'uppercase',
+            ],
+            'icao_code' => [
+                'required',
+                'string',
+                'size:4',
+                'regex:/^[A-Z]+$/',
+                'uppercase',
+            ],
+            'local_code' => [
+                'nullable',
+                'string',
+                'size:4',
+                'uppercase',
+                function ($attribute, $value, $fail) {
+                    if ($value && !preg_match('/^[A-Z0-9]+$/', $value)) {
+                        $fail('LID must be alphanumeric and uppercase.');
+                    }
+                    if ($value && ctype_digit($value)) {
+                        $fail('LID cannot be entirely numeric.');
+                    }
+                },
+            ],
+
+        ], [
+            'iata_code.size' => 'IATA  must be exactly 3 letters.',
+            'iata_code.regex' => 'IATA  must contain only uppercase letters (A-Z).',
+            'iata_code.uppercase' => 'IATA  must be in uppercase.',
+            'icao_code.required' => 'ICAO  is mandatory.',
+            'icao_code.size' => 'ICAO  must be exactly 4 letters.',
+            'icao_code.regex' => 'ICAO  must contain only uppercase letters (A-Z).',
+            'icao_code.uppercase' => 'ICAO  must be in uppercase.',
+            'local_code.size' => 'LID must be exactly 4 letters.',
+            'local_code.uppercase' => 'LID  must be in uppercase.',
         ]);
+
         if ($validator->fails()) {
             $errors = $validator->errors()->toArray();
             foreach ($errors as $error) {
+                Flasher::addError($error[0]);
                 return ajax_form_response($error[0], false, 'error_exception');
             }
         }
