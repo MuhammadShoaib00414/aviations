@@ -133,6 +133,7 @@
                     <div class="row mb-1">
                         <div class="col-10 p-0">
                             <div class="input-group align-items-style">
+                                <button class="rounded deleteBtn removeRow mb-1 me-2 h-20px fs-9">X</button>
                                 <input type="hidden" name="employee_id[]" value="{{ $rosterService->employee_id }}"
                                        data-department_id="{{ $rosterService->department_id ?? 0 }}"
                                        data-arrival_service="{{ $flights[0]->arrival_service }}"
@@ -141,7 +142,6 @@
                                        data-service_id="{{ $rosterService->service->service_id }}">
                                 <label>{{ $rosterService->get_employee->first_name ?? '' }}
                                     {{ $rosterService->get_employee->last_name ?? '' }}</label>&nbsp;
-                                <button class="rounded deleteBtn removeRow mb-1 mt-1 h-15 fs-9">X</button>
                             </div>
                         </div>
                     </div>

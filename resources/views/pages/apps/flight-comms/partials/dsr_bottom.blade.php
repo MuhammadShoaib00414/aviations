@@ -110,16 +110,12 @@
         </div>
 
     </div>
-
-    <div class="d-flex flex-stack">
         @can('DSR Edit')
-            <div class="d-flex mt-4">
-                <button class="submitButton submitButton-green saveChangesBtn w-100px" onclick="dsr_save()">Save
+            <div class="d-flex mt-4 justify-content-end">
+                <button class="submitButton submitButton-green saveChangesBtn me-0 w-100px float-end" onclick="dsr_save()">Save
                     Changes</button>
             </div>
         @endcan
-
-    </div>
 </div>
 
 <script>

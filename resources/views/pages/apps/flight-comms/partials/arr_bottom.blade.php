@@ -81,14 +81,11 @@
         </div>
     </div>
     <div class="row">
-        <div class="d-flex flex-stack">
             @can('ARR Edit')
-                <div class="d-flex">
-                    <button class="submitButton saveChangesBtn submitButton-green w-100px ms-0" onclick="arr_save()">Save
+                <div class="d-flex justify-content-end">
+                    <button class="submitButton saveChangesBtn submitButton-green me-0 w-100px ms-0 float-end" onclick="arr_save()">Save
                         Changes</button>
                 </div>
             @endcan
-
-        </div>
     </div>
 </div>
