@@ -1399,9 +1399,6 @@
                     var recordId = $(this).data('id');
                     var newValue = currentValue === 1 ? 0 : 1;
 
-                    if (!confirm('Are you sure you want to change Flexi Config?')) {
-                        return;
-                    }
 
                     $.ajax({
                         url: "{{ route('admin.update-flexi-config') }}",
@@ -1435,10 +1432,7 @@
                     var recordId = $(this).data('id');
                     var newValue = currentValue === 1 ? 0 : 1;
 
-                    if (!confirm('Are you sure you want to change Status?')) {
-                        return; // Cancel kar diya to kuch nahi hoga
-                    }
-
+                  
                     $.ajax({
                         url: "{{ route('admin.update-aircraftReg-status') }}",
                         type: 'POST',
