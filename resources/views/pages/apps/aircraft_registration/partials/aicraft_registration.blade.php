@@ -1,5 +1,5 @@
 @can('Aircraft Registration Create')
-    <div class="add-button px-0 col-sm-6 ms-0 col-lg-4 text-md-start">
+    <div class="add-button px-0 col-sm-6 ms-0 my-2 col-lg-4 text-md-start">
         <!-- <a href="{{ url('/add-aircraft_reg') }}"> -->
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
             data-bs-target="#addNewaircraftreg">

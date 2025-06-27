@@ -498,7 +498,7 @@
                     <div class="col-lg-2 col-sm-6 pe-0">
                         <div class="d-flex  float-end">
                             <button id="chatSaveChangesTop"
-                                    class="submitButton saveChangesBtn submitButton-green w-100px lightwatchTab">Save Changes
+                                    class="submitButton saveChangesBtn submitButton-green w-100px saveFlightCommsButton">Save Changes
                             </button>
 
                         </div>
@@ -932,13 +932,13 @@
                         <option value="Mics">MICS</option>
                         <option value="Ramp">RAMP</option>
                     </select>
-                    <input id="file" name="file" type="file" class="input rounded mt-4" />
-                    <div class="input-group mt-4">
+                    <input id="file" name="file" type="file" class="input rounded mt-7" />
+                    <div class="input-group mt-7">
                         <textarea class="input rounded " id="message_attach"> </textarea>
                         <label class="user-label">Message</label>
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button class="submitButton  w-80px submitButton-green attachSendBtn"
                         onclick="attach_send()">Attach</button>
                 </div>

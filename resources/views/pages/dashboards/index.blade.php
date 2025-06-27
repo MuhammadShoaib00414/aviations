@@ -20,6 +20,10 @@
             margin-top: -35px;
         }
 
+        .page-title {
+            margin-left: 0.75rem !important
+        }
+
         /* === FIXED BACKGROUND BLOCKS === */
         .title,
         .announcement {
@@ -271,7 +275,7 @@
             <!--begin::Table widget 14-->
             <div class="card h-md-100">
                 <!--begin::Header-->
-                <div class="card-header border-0 pt-0 px-5">
+                <div class="card-header border-0 pt-0 px-5 min-h-40px">
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Safety & Security</span>
                     </h3>
@@ -318,7 +322,7 @@
         <!--begin::Card widget 17-->
         <div class="card card-flush  h-md-100">
             <!--begin::Header-->
-            <div class="card-header pt-7 px-5">
+            <div class="card-header pt-2 px-5">
                 <!--begin::Title-->
                 <h3 class="d-flex align-items-center justify-content-between w-100">
                     <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Read & Sign</span>
@@ -343,7 +347,7 @@
         <!--begin::Chart widget 24-->
         <div class="card card-flush h-md-100">
             <!--begin::Header-->
-            <div class="card-header pb-0 pt-0 px-5">
+            <div class="card-header pb-0 pt-0 px-5 min-h-40px">
                 <!--begin::Title-->
                 <h3 class="card-title align-items-start flex-column">
                     <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">Licenses & Approvals</span>
@@ -356,9 +360,9 @@
                 <!--begin::Header-->
                 <div class="d-flex justify-content-between align-item-center">
                     <!--begin::Section-->
-                    <a class="text-center text-dark fw-bold fs-6 me-2 w-200px">Title</a>
-                    {{-- <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DOI</a> --}}
-                    <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DEX</a>
+                    <a class="text-center text-dark fw-bold fs-7 me-2 w-200px">Title</a>
+                    {{-- <a class="text-center text-dark fw-bold fs-7 me-2 w-100px">DOI</a> --}}
+                    <a class="text-center text-dark fw-bold fs-7 me-2 w-100px">DEX</a>
                     <!--end::Section-->
                 </div>
                 <!--end::Header-->
@@ -425,7 +429,7 @@
         <!--begin::Card widget 17-->
         <div class="card card-flush h-md-100 mb-5 mb-xl-10">
             <!--begin::Header-->
-            <div class="card-header px-5 pt-7">
+            <div class="card-header px-5 pt-3">
                 <h3 class="d-flex align-items-center justify-content-between my-0 w-100">
                     <p class="card-label fw-bold text-gray-900">Total Flights</p>
                     <p class="text-gray-500 mt-1 fw-semibold fs-6">01 Mar 2025 - 31 Mar 2025</p>
@@ -591,7 +595,7 @@
             <!--begin::Chart Widget 35-->
             <div class="card card-flush  h-md-100 ">
                 <!--begin::Header-->
-                <div class="card-header px-6 pt-0">
+                <div class="card-header px-6 pt-0 min-h-40px">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Current Affairs</span>
@@ -620,7 +624,7 @@
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="today_announcement">
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
-                <div class="card-header flex-nowrap pt-0 px-5">
+                <div class="card-header flex-nowrap pt-0 px-5 min-h-40px">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold fs-4 text-gray-800">Today's
@@ -688,7 +692,7 @@
         <!--begin::Chart Widget 35-->
         <div class="card card-flush  h-md-100 ">
             <!--begin::Header-->
-            <div class="card-header px-5 pt-0">
+            <div class="card-header px-5 pt-0 min-h-40px">
                 <!--begin::Title-->
                 <h3 class="card-title align-items-start flex-column mt-1">
                     <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Quick Links</span>
@@ -762,7 +766,7 @@
             <!--begin::Card widget 17-->
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
-                <div class="card-header px-5 pt-0">
+                <div class="card-header px-5 pt-0 min-h-40px">
                     <!--begin::Title-->
                     <div class="card-title d-flex flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Today Tasks</span>
@@ -873,10 +877,10 @@
             <!--begin::List widget 26-->
             <div class="card card-flush  h-lg-100">
                 <!--begin::Header-->
-                <div class="card-header px-5 align-items-center">
+                <div class="card-header px-5 align-items-center min-h-40px">
                     <!--begin::Title-->
                     <h3 class="card-title text-gray-800 fw-bold">My Leaves</h3>
-                    <button data-url="" data-title="{{ __('Apply for Leave') }}" class="submitButton"
+                    <button data-url="" data-title="{{ __('Apply for Leave') }}" class="submitButton my-2"
                         data-size="lg" data-bs-toggle="modal" data-bs-target="#applyLeave" data-bs-toggle="tooltip"
                         data-bs-original-title="{{ __('Apply for Leave') }}" style="width: 10rem">
                         Apply For Leave
@@ -944,7 +948,7 @@
             <!--begin::Table widget 14-->
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
-                <div class="card-header border-0 pt-0 px-5">
+                <div class="card-header border-0 pt-0 px-5 min-h-40px">
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Calender</span>
 
@@ -1654,7 +1658,7 @@
             <!--begin::Chart widget 24-->
             <div class="card card-flush h-lg-100">
                 <!--begin::Header-->
-                <div class="card-header px-5 pb-0 pt-0">
+                <div class="card-header px-5 pb-0 pt-0 min-h-40px">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">Upcoming Holidays</span>
@@ -2577,7 +2581,7 @@
 </script>
 <style>
     .max-height-scrool {
-        height: 325px !important;
+        height: 275px !important;
         overflow: auto;
     }
 </style>
