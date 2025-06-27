@@ -70,6 +70,7 @@ class GeneralController extends Controller
                     // 'frequent_flyer' => ['nullable'],
                     'fleet_size' => ['nullable'],
                     'destinations' => ['nullable'],
+                    'alliance' => ['nullable'],
                     'slogans' => ['nullable'],
                     'parent_company' => ['nullable'],
                     'key_people' => ['nullable'],
@@ -113,6 +114,7 @@ class GeneralController extends Controller
                     'Fleet Size' => $airline->fleet_size ? $airline->fleet_size : 'N/A',
                     'Destinations' => $airline->destinations ? $airline->destinations : 'N/A',
                     'Key People' => $airline->key_people ? $airline->key_people : 'N/A',
+                    'Alliance' => $airline->alliance ? $airline->alliance : 'N/A',
                     'Headquarters' => $airline->headquarters ? $airline->headquarters : 'N/A',
                     'Employees' => $airline->employees ? $airline->employees : 'N/A',
                     'Hubs' => $airline->hubs ? $airline->hubs : 'N/A',
@@ -137,6 +139,7 @@ class GeneralController extends Controller
                     'Fleet Size' => $request->fleet_size ? $request->fleet_size : 'N/A',
                     'Destinations' => $request->destinations ? $request->destinations : 'N/A',
                     'Key People' => $request->key_people ? $request->key_people : 'N/A',
+                    'Alliance' => $request->alliance ? $request->alliance : 'N/A',
                     'Headquarters' => $request->headquarters ? $request->headquarters : 'N/A',
                     'Employees' => $request->employees ? $request->employees : 'N/A',
                     'Hubs' => $request->hubs ? $request->hubs : 'N/A',
@@ -210,6 +213,7 @@ class GeneralController extends Controller
                 $airline->slogan = $request->input('slogans');
                 $airline->parent_company = $request->input('parent_company');
                 $airline->key_people = $request->input('key_people');
+                $airline->alliance = $request->input('alliance');
                 $airline->headquarters = $request->input('headquarters');
                 $airline->employees = $request->input('employees');
                 $airline->website = $request->input('websites');
