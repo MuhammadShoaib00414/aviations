@@ -498,7 +498,7 @@
                     <div class="col-lg-2 col-sm-6 pe-0">
                         <div class="d-flex  float-end">
                             <button id="chatSaveChangesTop"
-                                    class="submitButton saveChangesBtn submitButton-green w-100px">Save Change
+                                    class="submitButton saveChangesBtn submitButton-green w-100px lightwatchTab">Save Changes
                             </button>
 
                         </div>
