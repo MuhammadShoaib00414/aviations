@@ -1203,12 +1203,12 @@ class StaffController extends Controller
         $company_settings = Utility::settings();
         $documents = Document::where('created_by', \Auth::user()->id)->get();
         $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-        $departments = Department::orderBy('name','asc')->get()->pluck('name', 'id');
+        $departments = Department::orderBy('name', 'asc')->get()->pluck('name', 'id');
         $genders = Gender::where('deleted_at', null)->get();
 
         $shift = Shift::get();
         // $designations     = Designation::get()->pluck('name', 'id');
-        $designations = Position::orderBy('name','asc')->get()->pluck('name', 'id');
+        $designations = Position::orderBy('name', 'asc')->get()->pluck('name', 'id');
 
         $employees = User::where('created_by', \Auth::user()->id)->get();
         $employeesId = \Auth::user()->employeeIdFormat($this->employeeNumber());
@@ -2745,7 +2745,7 @@ class StaffController extends Controller
     {
 
         // $selectedPosition = Position::where('department_id', $request->department_id)->get();
-        $selectedPosition = Position::orderBy('name','asc')->with('role')
+        $selectedPosition = Position::orderBy('name', 'asc')->with('role')
             ->where('department_id', $request->department_id)
             ->get();
         return response()->json($selectedPosition);
@@ -3193,7 +3193,7 @@ class StaffController extends Controller
         $role = Role::where('name', $employee->user->type)->select('id', 'name')->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
-        $airlines = Airline::where('deleted_at', null)->select('id', 'name', 'iata', 'icao')->get();
+        $airlines = Airline::where('deleted_at', null)->orderBy('name', 'asc')->select('id', 'name', 'iata', 'icao')->get();
 
         // Get Attach License IDs against current Employee
 
@@ -3840,8 +3840,18 @@ class StaffController extends Controller
             }
 
             $airline = $first->airline;
-            $airlineName =  $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
-            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . e($airlineName) . '</a>';
+            $airlineName = '
+                    <div class="airline-option" style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;">
+                        <span class="airline-option-iata">' . $airline->iata . '</span>
+                        <span>|</span>
+                        <span class="airline-option-icao">' . $airline->icao . '</span>
+                        <span>|</span>
+                        <span>' . $airline->name . '</span>
+                    </div>';
+
+            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airlineName . '</a>';
+            // $airlineName =  $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
+            // $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . e($airlineName) . '</a>';
 
             $airports = $group->map(function ($item) {
                 return $item->airport ? $item->airport->iata_code : null;

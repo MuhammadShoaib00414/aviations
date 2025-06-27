@@ -60,7 +60,7 @@
                 </div>
                 <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Alliance </label>
-                    <input type="text" autocomplete="off"
+                    <input type="text" autocomplete="off" name="alliance" value="{{ $airline->alliance }}"
                         class="input rounded h-25px">
                 </div>
             </div>
