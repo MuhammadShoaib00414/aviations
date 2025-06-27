@@ -346,35 +346,35 @@
                                 <label class="serviceHeading">Clock-In Details</label>
                             </div>
                             <div class="d-flex flex-column gap-2">
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Device</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                         <span id="modal-device"></span>
                                     </span>
                                 </div>
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Latitude</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                         <span id="modal-lat"></span>
                                     </span>
                                 </div>
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Longitude</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                         <span id="modal-long"></span>
                                     </span>
                                 </div>
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Address</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                         <span id="modal-city"></span>
                                     </span>
                                 </div>
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">IP</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
@@ -383,7 +383,7 @@
                                 </div>
 
                                 <!-- Proxy Used -->
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Proxy Used</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px"
@@ -391,7 +391,7 @@
                                 </div>
 
                                 <!-- Remarks -->
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Remarks</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
@@ -399,7 +399,7 @@
                                 </div>
 
                                 <!-- Reason -->
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Reason</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
@@ -414,7 +414,7 @@
                             </div>
                             <div class="d-flex flex-column gap-2">
                                 <!-- Device -->
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Device</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
@@ -422,28 +422,28 @@
                                     </span>
                                 </div>
 
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Latitude</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                         <span id="time-out-lat"></span>
                                     </span>
                                 </div>
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Longitude</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                         <span id="time-out-long"></span>
                                     </span>
                                 </div>
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Address</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
                                         <span id="time-out-city"></span>
                                     </span>
                                 </div>
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">IP</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px">
@@ -451,14 +451,14 @@
                                     </span>
                                 </div>
 
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Proxy Used</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 h-25px lh-lg w-250px"
                                         id="time-out-proxy"></span>
                                 </div>
                                 <!-- Remarks -->
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Remarks</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"
@@ -466,7 +466,7 @@
                                 </div>
 
                                 <!-- Reason -->
-                                <div class="d-flex border-bottom pb-1">
+                                <div class="d-flex border-bottom pb-3 pt-2">
                                     <p class="fw-semibold w-125px my-2">Reason</p>
                                     <span
                                         class="rounded border border-dark my-1 border-opacity-25 ps-2 min-h-25px lh-lg w-250px"

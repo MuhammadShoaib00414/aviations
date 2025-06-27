@@ -60,7 +60,7 @@ class TrainingsAndOfficeController extends Controller
             ->orderBy('iata_code')
             ->get();
 
-        return view('pages.apps.hr-module.trainings-and-office-duties.index', compact('handling_airlines', 'flights', 'employees', 'shifts', 'conditions', 'airlines', 'sla'));
+        return view('pages.apps.hr-module.trainings-and-other-duties.index', compact('handling_airlines', 'flights', 'employees', 'shifts', 'conditions', 'airlines', 'sla'));
     }
     public function getSlaDetails(Request $request)
     {

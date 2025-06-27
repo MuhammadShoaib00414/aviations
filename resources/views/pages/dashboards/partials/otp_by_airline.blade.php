@@ -1,6 +1,6 @@
 <div class=" h-md-100" id="otp_by_airline">
     <div class="card card-flush h-md-100 mb-5 mb-xl-10 ">
-        <div class="card-header px-5 pt-5">
+        <div class="card-header px-5 pt-2">
             <div class="d-flex justify-content-between w-100 align-items-center">
                 <h3 class="card-title card-label fw-bold text-dark fs-xxl-4 fs-lg-6">OTP By Airline</h3>
                 <p class="text-muted fw-semibold mb-0 fs-7">
@@ -41,7 +41,7 @@
                             <div class="d-flex flex-column align-items-center me-0">
                                 <img class="ops-airline-logo w-80px"
                                     src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
-                                <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
+                                <span class="text-gray-600 fw-semibold w-80px mt-2 text-center fs-8">
                                     {{ $data['total_flights'] }} Flights
                                 </span>
                             </div>
@@ -100,7 +100,7 @@
                             <div class="d-flex flex-column align-items-center me-0">
                                 <img class="ops-airline-logo w-80px"
                                     src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
-                                <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
+                                <span class="text-gray-600 fw-semibold w-80px mt-2 text-center fs-8">
                                     {{ $data['total_flights'] }} Flights
                                 </span>
                             </div>

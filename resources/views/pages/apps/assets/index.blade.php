@@ -332,17 +332,16 @@
                     const iata = $(option.element).data('iata');
                     const name = $(option.element).data('name');
                     const position = $(option.element).data('position');
-
-
                     return $(
-                        `<div style="display: grid; grid-template-columns: 30px 5px 280px 5px 2fr; gap: 3px;">
-                    <span>${iata}</span>
-                    <span>|</span>
-                    <span>${position}</span>
-                    <span>|</span>
-                    <span>${name}</span>
 
-                </div>`
+                        '<div class="airport-option">' +
+                        '<span class="airport-option-iata">' + (iata || ' ') +
+                        '</span> | ' +
+                        '<span class="airport-option-position">' + (position ||
+                            ' ') +
+                        '</span> | ' +
+                        '<span class="airport-option-name">' + name + '</span>' +
+                        '</div>'
                     );
                 }
                 // Format the selected option

@@ -924,7 +924,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/conditions', [HRMDepartmentController::class, 'condition_store'])->name('condition.store');
             // In web.php
             Route::get('/conditions-data', [HRMDepartmentController::class, 'getConditionsData'])->name('conditions.data');
-            Route::get('/trainings-and-office-duties-log-data', [TrainingsAndOfficeController::class, 'TrainingsAndOfficeDutiesLogs'])->name('TrainingsAndOfficeDutiesLogs');
+            Route::get('/trainings-and-other-duties-log-data', [TrainingsAndOfficeController::class, 'TrainingsAndOfficeDutiesLogs'])->name('TrainingsAndOfficeDutiesLogs');
 
             Route::put('/conditions/update/{id}', [HRMDepartmentController::class, 'condition_update'])->name('condition.update');
             Route::delete('/conditions-delete/{id}', [HRMDepartmentController::class, 'Conditiondestroy'])->name('delete.condition');
@@ -1519,7 +1519,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('flight-position', [FlightPositionController::class, 'index']);
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
-            Route::view('/Inner-Log', 'pages.apps.hr-module.trainings-and-office-duties.innerLog');
+            Route::view('/Inner-Log', 'pages.apps.hr-module.trainings-and-other-duties.innerLog');
 
 
 
@@ -1551,7 +1551,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             //leave
 
             Route::resource('staff-roster', RosterController::class);
-            Route::get('trainings-and-office-duties', [TrainingsAndOfficeController::class, 'index']);
+            Route::get('trainings-and-other-duties', [TrainingsAndOfficeController::class, 'index']);
             Route::get('/get-sla-details', [TrainingsAndOfficeController::class, 'getSlaDetails']);
             Route::get('/check-sla-assignment', [TrainingsAndOfficeController::class, 'checkSlaAssignment']);
 
