@@ -155,13 +155,13 @@
                                 <input class="datetimepicker-input w-100 rounded h-25px" id="date">
                             </div>
                         </div>
-                        <div class="col-sm-6 d-flex mt-4">
+                        <div class="col-sm-6 d-flex mt-7">
                             <label class="w-125px">Clock In</label>
                             <div class="input-group w-80px">
                                 <input class="input date_time  rounded h-25px input-field w-80px" id="clock_in">
                             </div>
                         </div>
-                        <div class="col-sm-6 d-flex mt-4">
+                        <div class="col-sm-6 d-flex mt-7">
                             <label class="w-150px text-end pe-10">Clock Out</label>
                             <div class="input-group w-80px">
                                 <input class="input  rounded h-25px input-field date_time w-80px" id="clock_out">

@@ -1,6 +1,6 @@
 <div class="card card-flush">
     <!--begin::Header-->
-    <div class="card-header pt-7 px-5">
+    <div class="card-header pt-3 px-5">
         <!--begin::Title-->
         <h3 class="d-flex align-items-start justify-content-between w-100">
             <div>

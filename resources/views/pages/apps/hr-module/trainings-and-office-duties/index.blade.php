@@ -113,7 +113,7 @@
 
                     {{-- <button type="button" class="addOfficeDuties btn btn-sm btn-primary"
                         style="float: right;">Create</button> --}}
-                    @include('pages.apps.hr-module.trainings-and-office-duties.add-office-duties')
+                    @include('pages.apps.hr-module.trainings-and-other-duties.add-office-duties')
                     <div class="data-table table-responsive align-middle">
                         <table class="table align-middle tableStandard" id="rosterTable">
                             <thead class="text-center">
@@ -148,7 +148,7 @@
             @endcan
             @can('Query')
                 <div class="tab-pane fade" id="Query">
-                    @include('pages.apps.hr-module.trainings-and-office-duties.query')
+                    @include('pages.apps.hr-module.trainings-and-other-duties.query')
                 </div>
             @endcan
             @can('Condition')
@@ -239,14 +239,14 @@
 
                                     <div class="modal-body py-2">
                                         <div class="row">
-                                            <div class="col-sm-12 d-flex mt-5">
+                                            <div class="col-sm-12 d-flex mt-7">
                                                 <label class="w-175px">Name</label>
                                                 <div class="input-group">
                                                     <input required="" name="condition_name" id="condition_name"
                                                         type="text" autocomplete="off" class="input rounded">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-12 d-flex mt-5">
+                                            <div class="col-sm-12 d-flex mt-7">
                                                 <label class="w-175px">Abbr</label>
                                                 <div class="input-group">
                                                     <input required="" name="condition_abbr" id="condition_abbr"
@@ -271,7 +271,7 @@
             @endcan
             @can('Trainigs And Office Duties Log View')
                 <div class="tab-pane fade" id="logTab">
-                    @include('pages.apps.hr-module.trainings-and-office-duties.log')
+                    @include('pages.apps.hr-module.trainings-and-other-duties.log')
                 </div>
             @endcan
 

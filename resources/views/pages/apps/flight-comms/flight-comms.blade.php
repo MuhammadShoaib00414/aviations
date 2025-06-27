@@ -2057,7 +2057,7 @@
 
 
 
-                $(document).on('click', '.lightwatchTab', function () {
+                $(document).on('click', '.saveFlightCommsButton', function () {
                     var clickTab = $(this).attr('href');
                     switch (clickTab) {
                         case '#chkin':
