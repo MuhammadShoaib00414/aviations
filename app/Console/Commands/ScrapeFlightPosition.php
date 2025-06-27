@@ -73,6 +73,22 @@ class ScrapeFlightPosition extends Command
         $date = $now->toDateString(); // e.g., '2025-05-15'
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
+
+        $airlineCodesByInstance = [
+            'https://global.avsysdev.com' => ['BA', 'AI'], // British Airways and Air India
+            'https://dhs.avsysdev.com'    => ['X3'],       // TUIfly
+            'https://asg.avsysdev.com'    => 'ALL',        // All airlines
+        ];
+
+        $airlineCodes = $airlineCodesByInstance[$currentUrl] ?? [];
+
+        if ($airlineCodes === 'ALL') {
+            $airlineIds = Airline::pluck('id')->toArray();
+        } elseif (!empty($airlineCodes)) {
+            $airlineIds = Airline::whereIn('iata', $airlineCodes)->pluck('id')->toArray();
+        } else {
+            $airlineIds = []; // fallback
+        }
         $flights = DB::table('flights')
             ->whereDate('scheduled_departure_time', $date)
             ->whereDate('scheduled_arrival_time', $date)
@@ -84,6 +100,9 @@ class ScrapeFlightPosition extends Command
             ->where(function ($query) use ($h_airports) {
                 $query->whereIn('departure_airport_id', $h_airports)
                     ->orWhereIn('arrival_airport_id', $h_airports);
+            })
+            ->when(!empty($airlineIds), function ($query) use ($airlineIds) {
+                $query->whereIn('airline_id', $airlineIds);
             })
 
             ->get()->toArray();
