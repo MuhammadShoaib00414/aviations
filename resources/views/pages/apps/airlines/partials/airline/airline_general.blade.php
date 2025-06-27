@@ -12,12 +12,12 @@
         <br>
         <div class="row mt-3 justify-content-between px-10 w-100">
             <div class="col-lg-6 col-sm-6 pe-0">
-                <div class="d-flex content-center mt-4">
+                <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Airline</label>
-                    <input type="text" name="group_name" autocomplete="off" class="input rounded"
+                    <input type="text" name="group_name" autocomplete="off" class="input rounded h-25px"
                         value="{{ $airline->name }}">
                 </div>
-                <div class="d-flex content-center mt-4">
+                <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Country</label>
                     <select class="input rounded w-100 h-25px" name="country_id">
                         <option value="" selected>Select Country</option>
@@ -29,81 +29,86 @@
                     </select>
                 </div>
 
-                <div class="d-flex content-center mt-4">
+                <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Founded</label>
                     <input type="number" name="founded" value="{{ $airline->founded }}" id="founded"
                         class="input rounded w-100 h-25px">
                     {{--
                     <input name="founded" id="founded"
-                        value="{{ !empty($airline->founded) ? date('Y-m-d\TH:i', strtotime($airline->founded)) : '' }}" class="input rounded">
+                        value="{{ !empty($airline->founded) ? date('Y-m-d\TH:i', strtotime($airline->founded)) : '' }}" class="input rounded h-25px">
                     --}}
                 </div>
-                <div class="d-flex content-center mt-4">
+                <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Frequent Flyer</label>
                     <input type="text" name="frequent_flyer" value="{{ $airline->frequent_flyer }}"
-                        autocomplete="off" class="input rounded">
+                        autocomplete="off" class="input rounded h-25px">
                 </div>
-                <div class="d-flex content-center mt-4">
+                <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Fleet Size</label>
                     <input type="number" name="fleet_size" value="{{ $airline->fleet_size }}" autocomplete="off"
-                        class="input rounded">
+                        class="input rounded h-25px">
                 </div>
-                <div class="d-flex content-center mt-4  ">
+                <div class="d-flex align-items-center mt-8  ">
                     <label class="w-175px">Destinations</label>
                     <input type="number" name="destinations" value="{{ $airline->destinations }}" autocomplete="off"
-                        class="input rounded">
+                        class="input rounded h-25px">
                 </div>
-                <div class="d-flex content-center mt-4">
+                <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Key People</label>
                     <input type="text" name="key_people" value="{{ $airline->key_people }}" autocomplete="off"
-                        class="input rounded">
+                        class="input rounded h-25px">
+                </div>
+                <div class="d-flex align-items-center mt-8">
+                    <label class="w-175px">Alliance </label>
+                    <input type="text" autocomplete="off"
+                        class="input rounded h-25px">
                 </div>
             </div>
             <div class="col-lg-6 col-sm-6 ps-10">
-                <div class="d-flex content-center mt-4">
+                <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Headquarters</label>
                     <input type="text" name="headquarters" value="{{ $airline->headquarters }}" autocomplete="off"
-                        class="input rounded">
+                        class="input rounded h-25px">
                 </div>
-                <div class="d-flex content-center mt-4">
+                <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Employees</label>
                     <input type="number" name="employees" value="{{ $airline->employees }}" autocomplete="off"
-                        class="input rounded">
+                        class="input rounded h-25px">
                 </div>
 
-                <div class="d-flex content-center mt-4">
+                <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Commenced</label>
                     <input type="number" name="commenced" id="commenced" value="{{ $airline->commenced }}"
-                        autocomplete="off" class="input rounded">
+                        autocomplete="off" class="input rounded h-25px">
                     {{--
                     <input name="commenced" id="commenced"
-                        value="{{ !empty($airline->commenced) ? date('Y-m-d\TH:i', strtotime($airline->commenced)) : '' }}" class="input rounded">
+                        value="{{ !empty($airline->commenced) ? date('Y-m-d\TH:i', strtotime($airline->commenced)) : '' }}" class="input rounded h-25px">
                     --}}
                 </div>
-                <div class="d-flex content-center mt-4">
+                <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Hubs</label>
                     <input type="text" name="hubs" value="{{ $airline->hubs }}" autocomplete="off"
-                        class="input rounded">
+                        class="input rounded h-25px">
                 </div>
-                <div class="d-flex content-center mt-4">
+                <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Parent Company</label>
                     <input type="text" name="parent_company" value="{{ $airline->parent_company }}"
-                        autocomplete="off" class="input rounded">
+                        autocomplete="off" class="input rounded h-25px">
                 </div>
-                <div class="d-flex content-center mt-4">
+                <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Websites</label>
                     <input type="text" name="websites" value="{{ $airline->website }}" autocomplete="off"
-                        class="input rounded">
+                        class="input rounded h-25px">
                 </div>
-                <div class="d-flex content-center mt-4">
+                <div class="d-flex align-items-center mt-8">
                     <label class="w-175px">Slogans</label>
                     <input type="text" name="slogans" value="{{ $airline->slogan }}" autocomplete="off"
-                        class="input rounded">
+                        class="input rounded h-25px">
                 </div>
-                <div class="d-flex content-center mt-4">
-                    <label class="w-175px">Operation Bases</label>
+                <div class="d-flex align-items-center mt-8">
+                    <label class="w-175px">Operating Bases</label>
                     <input type="text" name="operation_base" value="{{ $airline->operating_bases }}"
-                        autocomplete="off" class="input rounded">
+                        autocomplete="off" class="input rounded h-25px">
                 </div>
             </div>
 

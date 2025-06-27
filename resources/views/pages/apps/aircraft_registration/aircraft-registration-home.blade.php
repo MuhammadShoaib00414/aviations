@@ -283,7 +283,7 @@
                                         </div>
                                     </div>
                                     <div class="col-sm-11 d-flex mt-6">
-                                        <label class=" w-175px">Hourly Feul Consumption
+                                        <label class=" w-175px">Hourly Fuel Consumption
                                         </label>
                                         <div class="input-group w-200px ">
                                             <input type="text" id="hourly_fuel_consumption" name="text"
