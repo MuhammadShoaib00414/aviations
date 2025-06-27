@@ -39,6 +39,20 @@ class ScrapeFlightPosition extends Command
 
     public function handle()
     {
+        // Check if this command should run on the current instance
+        $allowedInstances = [
+            'https://asg.avsysdev.com',
+            'https://global.avsysdev.com',
+            'https://dhs.avsysdev.com'
+        ];
+
+        $currentUrl = config('app.url');
+        
+        if (!in_array($currentUrl, $allowedInstances)) {
+            $this->warn("This command is not allowed to run on this instance: {$currentUrl}");
+            $this->warn("Allowed instances: " . implode(', ', $allowedInstances));
+            return Command::FAILURE;
+        }
 
         // SELECT `id` AS `flight_id`, `aircraft_id`, `flight_info`
         // FROM `flights`
@@ -48,7 +62,6 @@ class ScrapeFlightPosition extends Command
         // AND TIME(`scheduled_arrival_time`) >= '20:43:29'
         // AND `aircraft_id` IS NOT NULL
         // AND `aircraft_id` != '';
-
         set_time_limit(0);
         // $this->emptyScreenshotFolder();
 
@@ -65,7 +78,7 @@ class ScrapeFlightPosition extends Command
             ->whereDate('scheduled_arrival_time', $date)
             ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
             ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString())
-            ->where('airline_id', '=', 49)
+            // ->where('airline_id', '=', 49)
             ->select('id as flight_id', 'flight_info')
             // ->limit(1)
             ->where(function ($query) use ($h_airports) {
