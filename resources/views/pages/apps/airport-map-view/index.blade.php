@@ -1597,15 +1597,7 @@
                 return (bearing + 360) % 360; // Normalize to 0-360 degrees
             }
 
-            // Check if two rectangles overlap
-            function rectanglesOverlap(rect1, rect2) {
-                return !(rect1.right < rect2.left ||
-                    rect2.right < rect1.left ||
-                    rect1.bottom < rect2.top ||
-                    rect2.bottom < rect1.top);
-            }
-
-            // Calculate position near aircraft tail based on rotation
+            // Helper function for rotation calculations
             function calculateTailPosition(rotation, distance = 60) {
                 // Convert rotation to radians and adjust for tail position (180 degrees from nose)
                 const tailAngle = ((rotation + 180) % 360) * (Math.PI / 180);
@@ -1617,148 +1609,25 @@
                 };
             }
 
-            // Find best position for badge to avoid collisions
-            function findBestBadgePosition(marker, existingBadges, map, aircraftRotation = 0) {
-                const markerPoint = map.latLngToContainerPoint(marker.getLatLng());
-                const BADGE_WIDTH = 120;
-                const BADGE_HEIGHT = 25;
-                const MIN_SPACING = 15;
-
-                // Calculate minimum distance based on zoom level to prevent overlap
-                const currentZoom = map.getZoom();
-                const zoomFactor = Math.max(0.5, Math.min(3, currentZoom / 8)); // Better zoom scaling
-                const MIN_DISTANCE = Math.max(0, 0 * zoomFactor); // Dynamic minimum distance from aircraft center
-
-                // Calculate exact tail position based on aircraft rotation
-                const tailAngle = ((aircraftRotation + 180) % 360) * (Math.PI / 180);
-                const tailDistance = MIN_DISTANCE;
-
-                // Primary tail position (directly behind aircraft)
-                const primaryTailOffset = {
-                    x: Math.cos(tailAngle) * tailDistance,
-                    y: Math.sin(tailAngle) * tailDistance
-                };
-
-                const primaryTailPoint = {
-                    x: markerPoint.x + primaryTailOffset.x,
-                    y: markerPoint.y + primaryTailOffset.y
-                };
-
-                const primaryTailRect = {
-                    left: primaryTailPoint.x - BADGE_WIDTH / 2 - MIN_SPACING,
-                    top: primaryTailPoint.y - BADGE_HEIGHT / 2 - MIN_SPACING,
-                    right: primaryTailPoint.x + BADGE_WIDTH / 2 + MIN_SPACING,
-                    bottom: primaryTailPoint.y + BADGE_HEIGHT / 2 + MIN_SPACING
-                };
-
-                // Check if primary tail position is within map bounds
-                const mapSize = map.getSize();
-                const isWithinBounds = primaryTailRect.left >= 0 && primaryTailRect.top >= 0 &&
-                    primaryTailRect.right <= mapSize.x && primaryTailRect.bottom <= mapSize.y;
-
-                // Check for collisions with existing badges at primary position
-                let primaryCollides = false;
-                if (isWithinBounds) {
-                    for (let existingBadge of existingBadges) {
-                        if (rectanglesOverlap(primaryTailRect, existingBadge.rect)) {
-                            primaryCollides = true;
-                            break;
-                        }
-                    }
-                }
-
-                // If primary position is clear, use it
-                if (isWithinBounds && !primaryCollides) {
-                    return {
-                        anchor: [60 - primaryTailOffset.x, 15 - primaryTailOffset.y],
-                        className: 'badge-tail',
-                        rect: primaryTailRect,
-                        strategy: 'primary-tail'
-                    };
-                }
-
-                // Generate alternative tail positions with slight offsets
-                const alternativePositions = [];
-
-                for (let angleOffset = -45; angleOffset <= 45; angleOffset += 15) {
-                    for (let distanceMultiplier = 1.2; distanceMultiplier <= 2.0; distanceMultiplier += 0.3) {
-                        const adjustedAngle = tailAngle + (angleOffset * Math.PI / 180);
-                        const adjustedDistance = tailDistance * distanceMultiplier;
-
-                        const offset = {
-                            x: Math.cos(adjustedAngle) * adjustedDistance,
-                            y: Math.sin(adjustedAngle) * adjustedDistance
-                        };
-
-                        const testPoint = {
-                            x: markerPoint.x + offset.x,
-                            y: markerPoint.y + offset.y
-                        };
-
-                        const testRect = {
-                            left: testPoint.x - BADGE_WIDTH / 2 - MIN_SPACING,
-                            top: testPoint.y - BADGE_HEIGHT / 2 - MIN_SPACING,
-                            right: testPoint.x + BADGE_WIDTH / 2 + MIN_SPACING,
-                            bottom: testPoint.y + BADGE_HEIGHT / 2 + MIN_SPACING
-                        };
-
-                        alternativePositions.push({
-                            anchor: [60 - offset.x, 15 - offset.y],
-                            offset: offset,
-                            rect: testRect,
-                            distance: adjustedDistance,
-                            angleOffset: angleOffset
-                        });
-                    }
-                }
-
-                // Test alternative positions
-                for (let position of alternativePositions) {
-                    // Check bounds
-                    if (position.rect.left < 0 || position.rect.top < 0 ||
-                        position.rect.right > mapSize.x || position.rect.bottom > mapSize.y) {
-                        continue;
-                    }
-
-                    // Check collisions
-                    let collides = false;
-                    for (let existingBadge of existingBadges) {
-                        if (rectanglesOverlap(position.rect, existingBadge.rect)) {
-                            collides = true;
-                            break;
-                        }
-                    }
-
-                    if (!collides) {
-                        return {
-                            anchor: position.anchor,
-                            className: 'badge-tail',
-                            rect: position.rect,
-                            strategy: 'alternative-tail'
-                        };
-                    }
-                }
-
-                // Final fallback - force position at tail with increased distance
-                const fallbackDistance = MIN_DISTANCE * 2.5 + (existingBadges.length * 20);
-                const fallbackOffset = {
-                    x: Math.cos(tailAngle) * fallbackDistance,
-                    y: Math.sin(tailAngle) * fallbackDistance
-                };
-
-                const fallbackRect = {
-                    left: markerPoint.x + fallbackOffset.x - BADGE_WIDTH / 2 - MIN_SPACING,
-                    top: markerPoint.y + fallbackOffset.y - BADGE_HEIGHT / 2 - MIN_SPACING,
-                    right: markerPoint.x + fallbackOffset.x + BADGE_WIDTH / 2 + MIN_SPACING,
-                    bottom: markerPoint.y + fallbackOffset.y + BADGE_HEIGHT / 2 + MIN_SPACING
-                };
-
-                return {
-                    anchor: [60 - fallbackOffset.x, 15 - fallbackOffset.y],
-                    className: 'badge-tail',
-                    rect: fallbackRect,
-                    strategy: 'fallback-tail'
-                };
+            // Simple badge positioning to avoid overlaps
+            function calculateBadgePosition(aircraftRotation, index) {
+                // Calculate angle offset based on aircraft rotation and index to avoid overlaps
+                const baseAngle = aircraftRotation + 180; // Position behind aircraft
+                const angleSpread = 30; // Degrees of spread for multiple aircraft
+                const offsetAngle = baseAngle + (index % 5 - 2) * angleSpread; // Spread badges around
+                
+                // Distance from aircraft (in pixels)
+                const distance = 35 + (index % 3) * 10; // Varying distances to prevent overlap
+                
+                // Convert to radians
+                const angleRad = (offsetAngle * Math.PI) / 180;
+                
+                // Calculate offset in pixels
+                const offsetX = Math.cos(angleRad) * distance;
+                const offsetY = Math.sin(angleRad) * distance;
+                
+                // Return anchor point for the div icon
+                return [60 - offsetX, 15 - offsetY];
             }
 
             // Create aircraft icon function
@@ -1802,7 +1671,6 @@
             var markers = {};
             var airportMarkers = {};
             var trajectoryLines = {}; // Track trajectory lines for each flight
-            var existingBadges = []; // Track badge positions for collision detection
 
             function createMarkerWithLabel(point, iconColor, index) {
                 console.log('point createMarkerWithLabel', point);
@@ -1898,86 +1766,43 @@
                     point.flight_position.rotationSource = rotationSource;
                 }
 
-                // CRITICAL: Create aircraft marker with IMMUTABLE position
+                // Create aircraft marker with stable positioning
                 const aircraftIcon = createAircraftIcon();
-                const FIXED_POSITION = L.latLng(aircraftLat, aircraftLon);
+                const aircraftPosition = L.latLng(aircraftLat, aircraftLon);
                 
-                const marker = L.marker(FIXED_POSITION, {
+                const marker = L.marker(aircraftPosition, {
                     icon: aircraftIcon,
                     rotationAngle: rotation,
                     rotationOrigin: 'center center',
                     zIndexOffset: 2000,
-                    // PREVENT any position modifications during zoom
                     draggable: false,
                     keyboard: false,
-                    title: '' // Remove title to prevent tooltip issues
+                    title: ''
                 });
 
-                // Override setLatLng to prevent accidental position changes during zoom
-                const originalSetLatLng = marker.setLatLng.bind(marker);
-                marker._originalPosition = FIXED_POSITION;
-                marker.setLatLng = function(latlng) {
-                    // Only allow position changes if it's intentional (from updateAircraftPositions)
-                    if (arguments.callee.caller && arguments.callee.caller.name === 'updateAircraftPositions') {
-                        return originalSetLatLng(latlng);
-                    }
-                    console.warn('Prevented unauthorized aircraft position change during zoom operation');
-                    return this;
-                };
-
-                // Create badge label with SEPARATE positioning logic
-                const label = L.marker(FIXED_POSITION, {
-                    icon: L.divIcon({
-                        className: 'flight-label badge-tail',
-                        html: point.tooltip_html_2,
-                        iconSize: [120, 25],
-                        iconAnchor: [60, 15] // Default anchor, will be updated later
-                    }),
-                    zIndexOffset: 100,
-                    interactive: false // Badges should not be interactive
-                });
-
-                // Override label setLatLng to always follow aircraft
-                const originalLabelSetLatLng = label.setLatLng.bind(label);
-                label.setLatLng = function(latlng) {
-                    // Label should always use aircraft position
-                    const aircraftPos = marker.getLatLng();
-                    return originalLabelSetLatLng(aircraftPos);
-                };
-
-                console.log('rotation update', rotation);
                 // Set rotation using leaflet-rotatedmarker
                 marker.setRotationAngle(rotation);
 
-                // Ensure proper styling after creation
-                setTimeout(() => {
-                    const iconElement = marker.getElement();
-                    if (iconElement) {
-                        iconElement.style.zIndex = '2001';
-                        iconElement.style.position = 'relative';
-                        // Prevent any transforms that could affect positioning
-                        iconElement.style.willChange = 'transform';
-                        console.log(`Applied rotation ${rotation}° to aircraft`);
-                    }
-
-                    const labelElement = label.getElement();
-                    if (labelElement) {
-                        labelElement.style.zIndex = '100';
-                        labelElement.style.position = 'relative';
-                        labelElement.style.pointerEvents = 'none';
-                    }
-                }, 100);
-
-                // Store initial badge position (will be updated later)
-                existingBadges.push({
-                    rect: { left: 0, top: 0, right: 120, bottom: 25 }, // Placeholder
-                    marker: marker,
-                    label: label,
-                    rotation: rotation
+                // Create badge label positioned relative to aircraft
+                const label = L.marker(aircraftPosition, {
+                    icon: L.divIcon({
+                        className: 'flight-label',
+                        html: point.tooltip_html_2,
+                        iconSize: [120, 25],
+                        iconAnchor: [60, 15] // Will be adjusted for better positioning
+                    }),
+                    zIndexOffset: 100,
+                    interactive: false
                 });
 
-                // Create layer group - aircraft first to ensure it renders on top
+                // Create layer group
                 const group = L.layerGroup([marker, label]);
+
+                // Store marker data for badge positioning
+                group._aircraftMarker = marker;
+                group._badgeLabel = label;
+                group._rotation = rotation;
+                group._index = index;
 
                 // Add popup to marker only
                 const tooltipContent = $(point.content).attr('title');
@@ -2031,26 +1856,20 @@
                             const trajectoryLine = L.polyline(waypointCoords, {
                                 color: 'gray',
                                 weight: 1,
-                                // opacity: 0.8,
-                                interactive: false // Don't interfere with map interactions
+                                interactive: false
                             });
 
                             trajectoryLine.addTo(map);
-
-                            // Store trajectory line reference
                             trajectoryLines[flightId] = trajectoryLine;
                         } else if (trajectory.waypoints.length === 1) {
                             // For single waypoint, draw a short, light line
                             const singleWaypoint = trajectory.waypoints[0];
-                            const shortLineDistance = 0.01; // Small distance for the short line
-                            // console.log('rotation new', rotation);
+                            const shortLineDistance = 0.01;
 
-                            // Use a default rotation value since rotation might not be calculated yet
-                            const safeRotation = typeof rotation !== 'undefined' ? rotation : 0;
-
-                            // Create a short line in the direction of aircraft rotation or default direction
-                            const lineEndLat = singleWaypoint.lat + (shortLineDistance * Math.cos(safeRotation * Math.PI / 180));
-                            const lineEndLon = singleWaypoint.lon + (shortLineDistance * Math.sin(safeRotation * Math.PI / 180));
+                            // Get rotation for line direction
+                            const aircraftRotation = point.flight_trajectory?.aircraft_rotation || 0;
+                            const lineEndLat = singleWaypoint.lat + (shortLineDistance * Math.cos(aircraftRotation * Math.PI / 180));
+                            const lineEndLon = singleWaypoint.lon + (shortLineDistance * Math.sin(aircraftRotation * Math.PI / 180));
 
                             const shortLine = L.polyline([
                                 [singleWaypoint.lat, singleWaypoint.lon],
@@ -2058,26 +1877,24 @@
                             ], {
                                 color: '#0077b6',
                                 weight: 1,
-                                opacity: 0.4, // Light opacity for single waypoint
+                                opacity: 0.4,
                                 interactive: false
                             });
 
                             shortLine.addTo(map);
-
-                            // Store trajectory line reference
                             trajectoryLines[flightId] = shortLine;
                         }
 
                         // Add waypoint markers (except the last one where aircraft will be)
                         trajectory.waypoints.forEach((waypoint, wpIndex) => {
-                            if (wpIndex < trajectory.waypoints.length - 1) { // Skip last waypoint
+                            if (wpIndex < trajectory.waypoints.length - 1) {
                                 let markerColor, markerTooltip;
 
                                 if (wpIndex === 0) {
-                                    markerColor = '#28a745'; // Green for start
+                                    markerColor = '#28a745';
                                     markerTooltip = 'Start Position';
                                 } else {
-                                    markerColor = '#ffc107'; // Yellow for intermediate waypoints
+                                    markerColor = '#ffc107';
                                     markerTooltip = `Waypoint ${wpIndex + 1}`;
                                 }
 
@@ -2092,24 +1909,32 @@
                                 });
 
                                 waypointMarker.addTo(map);
-
-                                // Add tooltip
                                 waypointMarker.bindTooltip(markerTooltip, {
                                     permanent: false,
                                     direction: 'top',
                                     className: 'trajectory-tooltip'
                                 });
 
-                                // Store waypoint marker
                                 trajectoryLines[flightId + '_waypoint_' + wpIndex] = waypointMarker;
                             }
                         });
                     }
 
                     const markerGroup = createMarkerWithLabel(point, iconColor, index);
+                    
+                    // Apply proper badge positioning
+                    if (markerGroup._badgeLabel && markerGroup._rotation !== undefined) {
+                        const badgeAnchor = calculateBadgePosition(markerGroup._rotation, index);
+                        markerGroup._badgeLabel.setIcon(L.divIcon({
+                            className: 'flight-label',
+                            html: point.tooltip_html_2,
+                            iconSize: [120, 25],
+                            iconAnchor: badgeAnchor
+                        }));
+                    }
+
                     markerGroup.addTo(map);
 
-                    // Use index as unique identifier since flight_id might not be available
                     const markerId = point.flight_position?.flight_id || `marker_${index}`;
                     markers[markerId] = markerGroup;
                 }
@@ -2197,61 +2022,9 @@
             // Add only handling airports by default
             airportLayers.handling.addTo(map);
 
-            // Store original aircraft positions to prevent drift during zoom operations
-            const originalAircraftPositions = {};
-            
-            // Record original positions for drift protection
-            flightData.forEach(function (point, index) {
-                const markerId = point.flight_position?.flight_id || `marker_${index}`;
-                if (point.flight_position?.lat && point.flight_position?.lon) {
-                    originalAircraftPositions[markerId] = {
-                        lat: point.flight_trajectory?.aircraft_position?.lat || point.flight_position.lat,
-                        lng: point.flight_trajectory?.aircraft_position?.lon || point.flight_position.lon
-                    };
-                }
-            });
-
-            // Function to protect aircraft positions from drift
-            function protectAircraftPositions() {
-                Object.keys(originalAircraftPositions).forEach(markerId => {
-                    if (markers[markerId]) {
-                        const markerGroup = markers[markerId];
-                        const layers = markerGroup.getLayers();
-                        if (layers.length >= 2) {
-                            const marker = layers[0]; // Aircraft marker (first in group)
-                            const label = layers[1]; // Badge label (second in group)
-                            const expectedPosition = originalAircraftPositions[markerId];
-                            const currentPosition = marker.getLatLng();
-                            
-                            // Check for position drift and correct it
-                            if (Math.abs(currentPosition.lat - expectedPosition.lat) > 0.000001 || 
-                                Math.abs(currentPosition.lng - expectedPosition.lng) > 0.000001) {
-                                console.log(`Protecting aircraft ${markerId} from position drift - resetting to original position`);
-                                
-                                // Force reset to original position using direct Leaflet method
-                                const originalSetLatLng = L.Marker.prototype.setLatLng.bind(marker);
-                                const correctPosition = L.latLng(expectedPosition.lat, expectedPosition.lng);
-                                originalSetLatLng(correctPosition);
-                                
-                                // Update stored position
-                                if (marker._originalPosition) {
-                                    marker._originalPosition = correctPosition;
-                                }
-                                
-                                // Label will follow automatically due to override
-                                label.setLatLng(correctPosition);
-                            }
-                        }
-                    }
-                });
-            }
-
-            // Initial badge positioning after map is fully loaded - aircraft positions are already set correctly
+            // Simple initialization - no complex position protection needed
             setTimeout(() => {
-                repositionAllBadges();
-                
-                // Set up periodic position protection (every 2 seconds)
-                setInterval(protectAircraftPositions, 2000);
+                console.log('Map initialized with aircraft markers');
             }, 500);
 
             // Add layer control for airports
@@ -2274,23 +2047,9 @@
             });
 
 
-            // Debounce function to prevent too many rapid updates - ONLY for badge repositioning
-            let repositionTimeout;
-
-            function debouncedBadgeReposition() {
-                clearTimeout(repositionTimeout);
-                repositionTimeout = setTimeout(() => {
-                    // Only reposition badges after zoom/pan is completely finished
-                    repositionAllBadges();
-                }, 200); // Increased delay to ensure zoom operations are complete
-            }
-
-            // Only reposition badges AFTER zoom/pan operations are complete - aircraft stay fixed
-            map.on('zoomend moveend', debouncedBadgeReposition);
-
-            // Function to update aircraft positions - ONLY called when new flight data arrives
+            // Simplified update function for aircraft positions when new data arrives
             function updateAircraftPositions() {
-                console.log('Updating aircraft positions with new flight data...'); // Debug log
+                console.log('Updating aircraft positions with new flight data...');
                 
                 flightData.forEach(function (point, index) {
                     const markerId = point.flight_position?.flight_id || `marker_${index}`;
@@ -2299,12 +2058,11 @@
                         const layers = markerGroup.getLayers();
 
                         if (layers.length >= 2) {
-                            const marker = layers[0]; // Aircraft marker (now first in group)
-                            const label = layers[1]; // Badge label (now second in group)
+                            const marker = layers[0]; // Aircraft marker
+                            const label = layers[1]; // Badge label
 
-                            // Determine current aircraft position from data (not recalculated)
+                            // Determine new aircraft position
                             let aircraftLat, aircraftLon;
-                            
                             if (point.flight_trajectory && point.flight_trajectory.aircraft_position) {
                                 aircraftLat = point.flight_trajectory.aircraft_position.lat;
                                 aircraftLon = point.flight_trajectory.aircraft_position.lon;
@@ -2313,170 +2071,27 @@
                                 aircraftLon = point.flight_position.lon;
                             }
 
-                            // Get current marker position
-                            const currentLatLng = marker.getLatLng();
+                            // Update positions normally
                             const newLatLng = L.latLng(aircraftLat, aircraftLon);
-                            
-                            // Only update if position actually changed based on new data
-                            if (!currentLatLng || 
-                                Math.abs(currentLatLng.lat - newLatLng.lat) > 0.000001 || 
-                                Math.abs(currentLatLng.lng - newLatLng.lng) > 0.000001) {
-                                
-                                console.log(`Moving aircraft ${markerId} from ${currentLatLng ? currentLatLng.lat + ',' + currentLatLng.lng : 'null'} to ${newLatLng.lat},${newLatLng.lng}`);
-                                
-                                // Use the original setLatLng method to bypass protection
-                                if (marker._originalPosition) {
-                                    marker._originalPosition = newLatLng;
-                                }
-                                
-                                // Update aircraft position (bypasses protection)
-                                const originalSetLatLng = L.Marker.prototype.setLatLng.bind(marker);
-                                originalSetLatLng(newLatLng);
-                                
-                                // Update label position (will follow aircraft automatically)
-                                label.setLatLng(newLatLng);
-                                
-                                // Update stored position for drift protection
-                                if (originalAircraftPositions[markerId]) {
-                                    originalAircraftPositions[markerId] = {
-                                        lat: aircraftLat,
-                                        lng: aircraftLon
-                                    };
-                                }
-                            }
+                            marker.setLatLng(newLatLng);
+                            label.setLatLng(newLatLng);
 
-                            // Maintain rotation without changing position
-                            let currentRotation = 0;
-                            if (marker.options && marker.options.rotationAngle) {
-                                currentRotation = marker.options.rotationAngle;
-                            } else if (marker._rotationAngle !== undefined) {
-                                currentRotation = marker._rotationAngle;
-                            }
-
+                            // Maintain rotation
+                            const currentRotation = marker.options?.rotationAngle || marker._rotationAngle || 0;
                             if (currentRotation) {
                                 marker.setRotationAngle(currentRotation);
                             }
+
+                            // Update badge positioning to prevent overlaps
+                            const badgeAnchor = calculateBadgePosition(currentRotation, index);
+                            label.setIcon(L.divIcon({
+                                className: 'flight-label',
+                                html: point.tooltip_html_2,
+                                iconSize: [120, 25],
+                                iconAnchor: badgeAnchor
+                            }));
                         }
                     }
-                });
-            }
-
-            // Function to reposition all badges without overlaps - NEVER moves aircraft
-            function repositionAllBadges() {
-                // Skip badge repositioning if map is currently zooming or in unstable state
-                if (map._zoom !== map.getZoom()) {
-                    console.log('Skipping badge reposition - map is in transition');
-                    return;
-                }
-
-                existingBadges = []; // Clear existing positions
-                const badgeData = []; // Store data for sorting by priority
-
-                // First pass: collect all badge data
-                flightData.forEach(function (point, index) {
-                    const markerId = point.flight_position?.flight_id || `marker_${index}`;
-                    if (point.flight_position?.lat && point.flight_position?.lon && markers[markerId]) {
-                        const markerGroup = markers[markerId];
-                        const layers = markerGroup.getLayers();
-
-                        if (layers.length >= 2) {
-                            const marker = layers[0]; // Aircraft marker (first in group)
-                            const label = layers[1]; // Badge label (second in group)
-
-                            // CRITICAL: Verify aircraft is at correct coordinates before badge positioning
-                            const expectedLatLng = L.latLng(
-                                point.flight_trajectory?.aircraft_position?.lat || point.flight_position.lat,
-                                point.flight_trajectory?.aircraft_position?.lon || point.flight_position.lon
-                            );
-                            
-                            const currentLatLng = marker.getLatLng();
-                            
-                            // If aircraft position has drifted, fix it immediately using protection bypass
-                            if (Math.abs(currentLatLng.lat - expectedLatLng.lat) > 0.000001 || 
-                                Math.abs(currentLatLng.lng - expectedLatLng.lng) > 0.000001) {
-                                console.log(`Correcting aircraft ${markerId} position drift: ${currentLatLng.lat},${currentLatLng.lng} -> ${expectedLatLng.lat},${expectedLatLng.lng}`);
-                                
-                                // Bypass protection for drift correction
-                                const originalSetLatLng = L.Marker.prototype.setLatLng.bind(marker);
-                                originalSetLatLng(expectedLatLng);
-                                
-                                // Update stored position
-                                if (marker._originalPosition) {
-                                    marker._originalPosition = expectedLatLng;
-                                }
-                                
-                                // Label will follow automatically due to override
-                                label.setLatLng(expectedLatLng);
-                            }
-
-                            // Get the current rotation from the marker (leaflet-rotatedmarker)
-                            let currentRotation = 0;
-
-                            // Try to get rotation from leaflet-rotatedmarker
-                            if (marker.options && marker.options.rotationAngle) {
-                                currentRotation = marker.options.rotationAngle;
-                            } else if (marker._rotationAngle !== undefined) {
-                                currentRotation = marker._rotationAngle;
-                            }
-
-                            // Calculate priority based on screen position (top-left has highest priority)
-                            const markerPoint = map.latLngToContainerPoint(marker.getLatLng());
-                            const priority = markerPoint.x + markerPoint.y;
-
-                            badgeData.push({
-                                point: point,
-                                index: index,
-                                markerId: markerId,
-                                label: label,
-                                marker: marker,
-                                currentRotation: currentRotation,
-                                priority: priority
-                            });
-                        }
-                    }
-                });
-
-                // Sort by priority (top-left gets positioned first)
-                badgeData.sort((a, b) => a.priority - b.priority);
-
-                // Second pass: position badges in priority order - ONLY update badge anchor positions
-                badgeData.forEach(function (data) {
-                    // Find new position for this badge relative to current aircraft position
-                    const badgePosition = findBestBadgePosition(data.marker, existingBadges, map, data.currentRotation);
-
-                    // CRITICAL: NEVER call setLatLng on label - only update the icon anchor
-                    data.label.setIcon(L.divIcon({
-                        className: `flight-label ${badgePosition.className}`,
-                        html: data.point.tooltip_html_2,
-                        iconSize: [120, 25],
-                        iconAnchor: badgePosition.anchor
-                    }));
-
-                    // Track this badge position immediately
-                    existingBadges.push({
-                        rect: badgePosition.rect,
-                        marker: data.marker,
-                        label: data.label,
-                        rotation: data.currentRotation,
-                        strategy: badgePosition.strategy
-                    });
-
-                    // Maintain styling without moving positions
-                    setTimeout(() => {
-                        const iconElement = data.marker.getElement();
-                        if (iconElement) {
-                            iconElement.style.zIndex = '2001';
-                            iconElement.style.position = 'relative';
-                            iconElement.style.willChange = 'transform';
-                        }
-
-                        const labelElement = data.label.getElement();
-                        if (labelElement) {
-                            labelElement.style.zIndex = '100';
-                            labelElement.style.position = 'relative';
-                            labelElement.style.pointerEvents = 'none';
-                        }
-                    }, 10);
                 });
             }
 
@@ -2559,25 +2174,20 @@
                     user-select: none;
                 }
 
-                /* Aircraft icon styling - CRITICAL for zoom stability */
+                /* Aircraft icon styling - stable positioning during zoom */
                 .aircraft-icon {
                     pointer-events: auto !important;
                     cursor: pointer;
                     transform-origin: center center !important;
-                    transition: none !important; /* Remove transitions that can cause position drift */
+                    transition: none !important;
                     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
-                    position: absolute !important; /* Ensure absolute positioning */
-                    will-change: auto !important; /* Prevent GPU acceleration issues */
                 }
 
-                /* Prevent aircraft position shifts during zoom */
+                /* Ensure stable positioning during zoom operations */
                 .leaflet-marker-pane .aircraft-icon,
                 .leaflet-marker-pane .leaflet-marker-icon {
                     backface-visibility: hidden;
                     transform-style: preserve-3d;
-                    image-rendering: -webkit-optimize-contrast;
-                    image-rendering: crisp-edges;
-
                 }
 .leaflet-container a.leaflet-popup-close-button{
 display:none !important
