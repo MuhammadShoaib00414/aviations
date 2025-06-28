@@ -128,6 +128,11 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
     return view('chat.realtime', compact('flightId'));
 })->middleware('auth');
 
+
+Route::get('/testing', function () {
+    dd(1);
+});
+
 //     use Webklex\IMAP\Facades\Client;
 //     use App\Models\Admin\IMAPMsgs;
 //     use App\libraries\MVTMessageParser;
