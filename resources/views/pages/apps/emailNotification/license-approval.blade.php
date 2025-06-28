@@ -109,10 +109,10 @@
                         <td>{{ $license->notes }}</td>
                         <td class="text-nowrap">{{ $license->updated_by ?? '-' }}</td>
                         <td class="text-nowrap">
-                            {{ $license->updated_at ? $license->updated_at->format('d M y H:i') : '-' }}</td>
+                            {{ $license->updated_by_time ? \Carbon\Carbon::parse($license->updated_by_time)->format('d M y H:i') : '-' }}</td>
                         <td class="text-nowrap">{{ $license->created_by ?? '-' }}</td>
                         <td class="text-nowrap">
-                            {{ $license->created_at ? $license->created_at->format('d M y H:i') : '-' }}</td>
+                            {{ $license->created_by_time ? \Carbon\Carbon::parse($license->created_by_time)->format('d M y H:i') : '-' }}</td>
                         <td>
                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                 @can('Licenses & Approvals Edit')

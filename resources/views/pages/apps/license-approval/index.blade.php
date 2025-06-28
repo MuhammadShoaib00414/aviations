@@ -466,7 +466,7 @@
                                             <option value="airport">Airport</option>
                                         @endcan
                                         @can('License GSRM Create')
-                                            <option value="{{ $logo->company_name }}">
+                                            <option value="{{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}">
                                                 {{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}
                                             </option>
                                         @endcan
@@ -584,7 +584,7 @@
                                             <option value="airport">Airport</option>
                                         @endcan
                                         @can('License GSRM Create')
-                                            <option value="{{ $logo->company_name }}">
+                                            <option value="{{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}">
                                                 {{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}
                                             </option>
                                         @endcan
