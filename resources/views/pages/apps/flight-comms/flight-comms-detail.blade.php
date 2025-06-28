@@ -122,11 +122,11 @@
     }
 @endphp
 <div class="card" id="kt_chat_messenger">
-       @php
-            $flight = \App\Models\Admin\Flight::where('id', $flight_details['flight']['id'])->select('status')->first();
-            $status = $flight->status ?? '';
+    @php
+        $flight = \App\Models\Admin\Flight::where('id', $flight_details['flight']['id'])->select('status')->first();
+        $status = $flight->status ?? '';
 
-       @endphp
+    @endphp
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row w-100 inline-flex">
             <input type="hidden" id="flight_airport_id" value="{{ $flight_airport }}">
@@ -135,37 +135,36 @@
 
 
 
-            <div class="col-lg-9 ps-5">
-                <div>
+            <div class="col-lg-9 ps-5 d-flex">
+                <div class="w-100">
                     @php
-                        $gate = $flight_details['flight']['gate'] ?? null;
-                        $pos = $flight_details['flight']['pos'] ?? null;
-                    @endphp
-                    <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
-                        href="#">{{ $flight_details['flight']['flight_info'] }} |
-                        {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
-                    <a class="gatePost ps-3">
-                        @if($gate)
-                            GATE: {{ $gate }}
-                        @endif
-
-                        @if($gate && $pos)
-                            &nbsp;|&nbsp;
-                        @endif
-
-                        @if($pos)
-                            POS: {{ $pos }}
-                        @endif
-                    </a>
+                            $gate = $flight_details['flight']['gate'] ?? null;
+                            $pos = $flight_details['flight']['pos'] ?? null;
+                        @endphp
+                        <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
+                            href="#">{{ $flight_details['flight']['flight_info'] }} |
+                            {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
+                        <a class="gatePost ps-3">
+                            @if ($gate)
+                                GATE: {{ $gate }}
+                            @endif
+    
+                            @if ($gate && $pos)
+                                &nbsp;|&nbsp;
+                            @endif
+    
+                            @if ($pos)
+                                POS: {{ $pos }}
+                            @endif
+                        </a>
+                    </div>
+                    <div class="d-flex w-100">
+                    @if ($status == 'Cancelled')
+                        <span class="badge badge-danger fs-6 mb-2">FLIGHT CANCELLED</span>
+                    @endif
                 </div>
-
-                 @if($status == 'Cancelled')
-                    <span class="badge badge-danger fs-6 mt-2">CANCELLED</span>
-                 @endif
             </div>
-
-
-            <div class="col-lg-3">
+            <div class="col">
                 <div class="d-flex justify-content-end mt-2">
                     @if (!empty($inbound_pairing_flight))
                         <a href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $inbound_pairing_flight->flight_id . '&tab=arrival') }}"
@@ -438,7 +437,8 @@
                     <div class="col-lg-2 col-sm-6 pe-0">
                         <div class="d-flex  float-end">
                             <button id="chatSaveChangesTop"
-                                    class="submitButton saveChangesBtn submitButton-green w-100px saveFlightCommsButton">Save Changes
+                                class="submitButton saveChangesBtn submitButton-green w-100px saveFlightCommsButton">Save
+                                Changes
                             </button>
 
                         </div>
@@ -1572,7 +1572,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
 
 <script>
-
     var flight_id;
     $(document).ready(function() {
         flight_id = document.getElementById('c_flight_id').value;
@@ -1767,16 +1766,13 @@
 
 
 
-                trcFieldsArray.push(
-                    {
-                        name: 'aircraft_type_icao',
-                        value: response.aircraft_type_icao ?? ''
-                    },
-                    {
-                        name: 'aircraft_icao',
-                        value: response.aircraft_icao ?? ''
-                    }
-                );
+                trcFieldsArray.push({
+                    name: 'aircraft_type_icao',
+                    value: response.aircraft_type_icao ?? ''
+                }, {
+                    name: 'aircraft_icao',
+                    value: response.aircraft_icao ?? ''
+                });
 
 
                 (async () => {
@@ -1935,16 +1931,13 @@
         //
         // });
 
-        checkInFieldsArray.push(
-            {
-                name: 'flight_id',
-                value: flight_id,
-            },
-            {
-                name: 'ckin_web',
-                value: ckin_web,
-            }
-        );
+        checkInFieldsArray.push({
+            name: 'flight_id',
+            value: flight_id,
+        }, {
+            name: 'ckin_web',
+            value: ckin_web,
+        });
 
         const db = window.db;
         const chatRef = collection(db, 'chats', String(flight_id), 'messages');
@@ -1964,22 +1957,52 @@
 
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
 
-                checkInFieldsArray.push(
-                    { name: 'aircraft_type_icao', value: response.aircraft_type_icao ?? '' },
-                    { name: 'aircraft_icao', value: response.aircraft_icao ?? ''},
-                    { name: 'capacity_f', value: response.capacity_f },
-                    { name: 'capacity_j', value: response.capacity_j },
-                    { name: 'capacity_c', value: response.capacity_c },
-                    { name: 'capacity_s', value: response.capacity_s },
-                    { name: 'capacity_w', value: response.capacity_w },
-                    { name: 'capacity_m', value: response.capacity_m },
-                    { name: 'capacity_y', value: response.capacity_y },
-                    { name: 'dep_iata', value: response.dep_iata },
-                    { name: 'arr_iata', value: response.arr_iata },
-                    { name: 'ckin_staff_names', value: response.ckin_staff_names },
-                    { name: 'gate_staff_names', value: response.gate_staff_names },
-                    { name: 'gate_spvr_staff_names', value: response.gate_spvr_staff_names },
-                    { name: 'spvr_names', value: response.spvr_names }
+                checkInFieldsArray.push({
+                        name: 'aircraft_type_icao',
+                        value: response.aircraft_type_icao ?? ''
+                    }, {
+                        name: 'aircraft_icao',
+                        value: response.aircraft_icao ?? ''
+                    }, {
+                        name: 'capacity_f',
+                        value: response.capacity_f
+                    }, {
+                        name: 'capacity_j',
+                        value: response.capacity_j
+                    }, {
+                        name: 'capacity_c',
+                        value: response.capacity_c
+                    }, {
+                        name: 'capacity_s',
+                        value: response.capacity_s
+                    }, {
+                        name: 'capacity_w',
+                        value: response.capacity_w
+                    }, {
+                        name: 'capacity_m',
+                        value: response.capacity_m
+                    }, {
+                        name: 'capacity_y',
+                        value: response.capacity_y
+                    }, {
+                        name: 'dep_iata',
+                        value: response.dep_iata
+                    }, {
+                        name: 'arr_iata',
+                        value: response.arr_iata
+                    }, {
+                        name: 'ckin_staff_names',
+                        value: response.ckin_staff_names
+                    }, {
+                        name: 'gate_staff_names',
+                        value: response.gate_staff_names
+                    }, {
+                        name: 'gate_spvr_staff_names',
+                        value: response.gate_spvr_staff_names
+                    }, {
+                        name: 'spvr_names',
+                        value: response.spvr_names
+                    }
 
 
                 );
@@ -2493,7 +2516,7 @@
         });
     });
 
-    function saveStaffDataToFirebase(servicesData , flight_id) {
+    function saveStaffDataToFirebase(servicesData, flight_id) {
         const db = window.db;
         const chatRef = collection(db, 'chats', String(flight_id), 'messages');
 
@@ -2524,7 +2547,7 @@
     function occ_save() {
 
         var flight_id = document.getElementById('c_flight_id').value;
-        var occ_web  = document.getElementById('occ_web').value;
+        var occ_web = document.getElementById('occ_web').value;
         var from = document.getElementById('occ_from').value;
         var to = document.getElementById('occ_to').value;
         var airline_id = document.getElementById('occ_airline_id').value;
@@ -2559,7 +2582,7 @@
                 type: type_departure_arrival,
                 flight_no: selectedflightNo,
                 broadcast_message: broadcast_message,
-                web : occ_web
+                web: occ_web
             },
 
 
@@ -2686,7 +2709,7 @@
                         await addDoc(chatRef, {
 
                             message: {
-                                type : response.type,
+                                type: response.type,
                                 file_path: response.file_path,
                                 file_extension: response.file_extension,
                                 message_attach: response.message_attach
@@ -2755,7 +2778,7 @@
                         html = attachmentMessageView(msg, lastSenderId);
                         break;
                     case "trc":
-                        html = trcMessageView(msg, lastSenderId,msg_id, flight_id);
+                        html = trcMessageView(msg, lastSenderId, msg_id, flight_id);
                         break;
                     case "ckin":
                         html = ckinMessageView(msg, lastSenderId);
@@ -2837,7 +2860,7 @@
 
 
     // Simple Message view load From Firebase
-    function simpleMessageView(msg, lastSenderId , msg_id, flight_id) {
+    function simpleMessageView(msg, lastSenderId, msg_id, flight_id) {
 
         var html = "";
 
@@ -2870,7 +2893,8 @@
         // ✅ Only show name/airport if different from last message sender
         let nameHtml = '';
         if (lastSenderId !== msg.sender_id) {
-            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
         }
 
         let deleteBtn = '';
@@ -2939,7 +2963,7 @@
     }
 
 
-    $(document).on('click', '.delete-chat-btn', async function () {
+    $(document).on('click', '.delete-chat-btn', async function() {
         const messageId = $(this).data('id');
         const flightId = $(this).data('flight');
 
@@ -2999,7 +3023,8 @@
         // ✅ Only show name/airport if different from last message sender
         let nameHtml = '';
         if (lastSenderId !== msg.sender_id) {
-            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
         }
 
         // Get file extension
@@ -3016,8 +3041,7 @@
                 </a>
                 <div class="image-caption">${msg.message.type}</div>
             </div>`;
-        }
-        else if (fileExtension === 'pdf') {
+        } else if (fileExtension === 'pdf') {
             // PDF files
             attachmentHtml = `
             <div class="image-box">
@@ -3026,8 +3050,7 @@
                 </a>
                 <div class="image-caption">${msg.message.type}</div>
             </div>`;
-        }
-        else if (fileExtension === 'csv') {
+        } else if (fileExtension === 'csv') {
             // CSV files - direct link
             attachmentHtml = `
             <div class="image-box">
@@ -3036,8 +3059,7 @@
                 </a>
                 <div class="image-caption">${msg.message.type}</div>
             </div>`;
-        }
-        else if (fileExtension === 'xlsx') {
+        } else if (fileExtension === 'xlsx') {
             // Excel files
             attachmentHtml = `
             <div class="image-box">
@@ -3046,8 +3068,7 @@
                 </a>
                 <div class="image-caption">${msg.message.type}</div>
             </div>`;
-        }
-        else if (['doc', 'docx'].includes(fileExtension)) {
+        } else if (['doc', 'docx'].includes(fileExtension)) {
             // Word documents
             attachmentHtml = `
             <div class="image-box">
@@ -3056,8 +3077,7 @@
                 </a>
                 <div class="image-caption">${msg.message.type}</div>
             </div>`;
-        }
-        else if (fileExtension === 'txt') {
+        } else if (fileExtension === 'txt') {
             // Text files
             attachmentHtml = `
             <div class="image-box">
@@ -3066,8 +3086,7 @@
                 </a>
                 <div class="image-caption">${msg.message.type}</div>
             </div>`;
-        }
-        else {
+        } else {
             // Default for other file types
             attachmentHtml = `
             <div class="image-box">
@@ -3111,7 +3130,7 @@
 
     // TRC Message View load From Firebase
 
-    function trcMessageView(msg, lastSenderId, msg_id, flight_id ) {
+    function trcMessageView(msg, lastSenderId, msg_id, flight_id) {
         let html = '';
 
         let date = new Date();
@@ -3132,13 +3151,13 @@
 
         const sender = getUserById(msg.sender_id);
         const initials = sender.name.split(' ').map(w => w.charAt(0).toUpperCase()).join('');
-        const profile = sender.avatar
-            ? `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`
-            : initials;
+        const profile = sender.avatar ?
+            `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">` :
+            initials;
 
-        const nameHtml = lastSenderId !== msg.sender_id
-            ? `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding:3px 0; font-size: 11px;">${sender.name} - ${sender.airport?.iata_code}</div>`
-            : '';
+        const nameHtml = lastSenderId !== msg.sender_id ?
+            `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding:3px 0; font-size: 11px;">${sender.name} - ${sender.airport?.iata_code}</div>` :
+            '';
 
         const messageArray = Array.isArray(msg.message) ? msg.message : [];
         let messageData = {};
@@ -3184,7 +3203,9 @@
 
         // Group 2: Contact Info
         const group2Data = {
-            name: messageData.name || '', mobile: messageData.mobile || '', remarks: messageData.remarks || ''
+            name: messageData.name || '',
+            mobile: messageData.mobile || '',
+            remarks: messageData.remarks || ''
         };
 
         let group_2 = '';
@@ -3208,9 +3229,12 @@
 
         // Group 3: A/C Data
         const group3Data = {
-            crew: messageData.crew || '', pantry: messageData.pantry || '',
-            captain: messageData.captain || '', dow: messageData.dow || '',
-            doi_trc: messageData.doi_trc || '', mtow: messageData.mtow || '',
+            crew: messageData.crew || '',
+            pantry: messageData.pantry || '',
+            captain: messageData.captain || '',
+            dow: messageData.dow || '',
+            doi_trc: messageData.doi_trc || '',
+            mtow: messageData.mtow || '',
             rtow: messageData.rtow || ''
         };
 
@@ -3292,9 +3316,12 @@
 
         // Group 5: Fuel Data
         const fuelData = {
-            taxi: messageData.taxi || '', block: messageData.block || '',
-            trip: messageData.trip || '', eet: messageData.eet || '',
-            tof_fuel: messageData.tof_fuel || '', uplifted: messageData.uplifted || '',
+            taxi: messageData.taxi || '',
+            block: messageData.block || '',
+            trip: messageData.trip || '',
+            eet: messageData.eet || '',
+            tof_fuel: messageData.tof_fuel || '',
+            uplifted: messageData.uplifted || '',
             altn: messageData.altn || ''
         };
 
@@ -3457,13 +3484,13 @@
 
         const sender = getUserById(msg.sender_id);
         const initials = sender.name.split(' ').map(w => w.charAt(0).toUpperCase()).join('');
-        const profile = sender.avatar
-            ? `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`
-            : initials;
+        const profile = sender.avatar ?
+            `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">` :
+            initials;
 
-        const nameHtml = lastSenderId !== msg.sender_id
-            ? `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding:3px 0; font-size: 11px;">${sender.name} - ${sender.airport?.iata_code}</div>`
-            : '';
+        const nameHtml = lastSenderId !== msg.sender_id ?
+            `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding:3px 0; font-size: 11px;">${sender.name} - ${sender.airport?.iata_code}</div>` :
+            '';
 
         const messageArray = Array.isArray(msg.message) ? msg.message : [];
         let messageData = {};
@@ -3476,12 +3503,16 @@
         // Group 1: Aircraft Info
         const groupFirstData = {
             aircraft_type_icao: messageData.aircraft_type_icao || '',
-            gate_trc: messageData.gate || '', stand: messageData.stand_ci || '',
+            gate_trc: messageData.gate || '',
+            stand: messageData.stand_ci || '',
             baggage_belt_trc: messageData.baggage_belt_ci || '',
             aircraft_icao: messageData.aircraft_icao || '',
-            capacity_f: messageData.cfg_capacity_a || '', capacity_j: messageData.cfg_capacity_j || '',
-            capacity_c: messageData.cfg_capacity_c || '', capacity_s: messageData.cfg_capacity_s || '',
-            capacity_w: messageData.cfg_capacity_w || '', capacity_y: messageData.cfg_capacity_y || '',
+            capacity_f: messageData.cfg_capacity_a || '',
+            capacity_j: messageData.cfg_capacity_j || '',
+            capacity_c: messageData.cfg_capacity_c || '',
+            capacity_s: messageData.cfg_capacity_s || '',
+            capacity_w: messageData.cfg_capacity_w || '',
+            capacity_y: messageData.cfg_capacity_y || '',
             capacity_m: messageData.cfg_capacity_m || ''
         };
 
@@ -3534,20 +3565,26 @@
         // Group 2: PAX Info
 
         const paxData = {
-            pax_a_booked: messageData.pax_a_booked || '', pax_c_booked: messageData.pax_c_booked || '',
-            pax_w_booked: messageData.pax_w_booked || '', pax_y_booked: messageData.pax_y_booked || '',
-            pax_inf_booked: messageData.pax_inf_booked || '', dep_iata: messageData.dep_iata || '',
-            arr_iata: messageData.arr_iata || '', capacity_f: messageData.capacity_f || '',
-            capacity_j: messageData.capacity_j || '', capacity_c: messageData.capacity_c || '',
-            capacity_s: messageData.capacity_s || '', capacity_w: messageData.capacity_w || '',
-            capacity_m: messageData.capacity_m || '', capacity_y: messageData.capacity_y || '',
+            pax_a_booked: messageData.pax_a_booked || '',
+            pax_c_booked: messageData.pax_c_booked || '',
+            pax_w_booked: messageData.pax_w_booked || '',
+            pax_y_booked: messageData.pax_y_booked || '',
+            pax_inf_booked: messageData.pax_inf_booked || '',
+            dep_iata: messageData.dep_iata || '',
+            arr_iata: messageData.arr_iata || '',
+            capacity_f: messageData.capacity_f || '',
+            capacity_j: messageData.capacity_j || '',
+            capacity_c: messageData.capacity_c || '',
+            capacity_s: messageData.capacity_s || '',
+            capacity_w: messageData.capacity_w || '',
+            capacity_m: messageData.capacity_m || '',
+            capacity_y: messageData.capacity_y || '',
 
         };
 
         let second_group = '';
-        if ( paxData.pax_a_booked || paxData.pax_c_booked || paxData.pax_w_booked ||
-            paxData.pax_y_booked || paxData.pax_inf_booked)
-        {
+        if (paxData.pax_a_booked || paxData.pax_c_booked || paxData.pax_w_booked ||
+            paxData.pax_y_booked || paxData.pax_inf_booked) {
             second_group += `
             <table class="table chat-table inline-table me-4" style="width:47%">
                 <thead>
@@ -3559,45 +3596,53 @@
                     <tr>
                         <th></th>`;
 
-                if (paxData.capacity_f) second_group += '<td>F</td>';
-                if (paxData.capacity_j) second_group += '<td>J</td>';
-                else if (paxData.capacity_c) second_group += '<td>C</td>';
+            if (paxData.capacity_f) second_group += '<td>F</td>';
+            if (paxData.capacity_j) second_group += '<td>J</td>';
+            else if (paxData.capacity_c) second_group += '<td>C</td>';
 
-                if (paxData.capacity_s) second_group += '<td>S</td>';
-                else if (paxData.capacity_w) second_group += '<td>W</td>';
+            if (paxData.capacity_s) second_group += '<td>S</td>';
+            else if (paxData.capacity_w) second_group += '<td>W</td>';
 
-                if (paxData.capacity_m) second_group += '<td>M</td>';
-                else if (paxData.capacity_y || paxData.flag_mvt_ldm) second_group += '<td>Y</td>';
+            if (paxData.capacity_m) second_group += '<td>M</td>';
+            else if (paxData.capacity_y || paxData.flag_mvt_ldm) second_group += '<td>Y</td>';
 
-                second_group += '<td>Total</td><td>INF</td></tr>';
+            second_group += '<td>Total</td><td>INF</td></tr>';
 
-                second_group += `<tr>
+            second_group += `<tr>
                 <td class="text-nowrap">${paxData.dep_iata}-${paxData.arr_iata}</td>`;
 
-                if (paxData.capacity_f) second_group += `<td>${paxData.pax_a_booked}</td>`;
-                if (paxData.capacity_j || paxData.capacity_c) second_group += `<td>${paxData.pax_c_booked}</td>`;
-                if (paxData.capacity_s || paxData.capacity_w) second_group += `<td>${paxData.pax_w_booked}</td>`;
-                if (paxData.capacity_m || paxData.capacity_y || paxData.flag_mvt_ldm) second_group += `<td>${paxData.pax_y_booked}</td>`;
+            if (paxData.capacity_f) second_group += `<td>${paxData.pax_a_booked}</td>`;
+            if (paxData.capacity_j || paxData.capacity_c) second_group += `<td>${paxData.pax_c_booked}</td>`;
+            if (paxData.capacity_s || paxData.capacity_w) second_group += `<td>${paxData.pax_w_booked}</td>`;
+            if (paxData.capacity_m || paxData.capacity_y || paxData.flag_mvt_ldm) second_group +=
+                `<td>${paxData.pax_y_booked}</td>`;
 
-                const total =
-                    (parseInt(paxData.pax_a_booked) || 0) +
-                    (parseInt(paxData.pax_c_booked) || 0) +
-                    (parseInt(paxData.pax_w_booked) || 0) +
-                    (parseInt(paxData.pax_y_booked) || 0);
+            const total =
+                (parseInt(paxData.pax_a_booked) || 0) +
+                (parseInt(paxData.pax_c_booked) || 0) +
+                (parseInt(paxData.pax_w_booked) || 0) +
+                (parseInt(paxData.pax_y_booked) || 0);
 
-                second_group += `<td>${total}</td><td>${paxData.pax_inf_booked}</td></tr>
+            second_group += `<td>${total}</td><td>${paxData.pax_inf_booked}</td></tr>
                 </tbody>
             </table>`;
         }
 
         const actualPaxData = {
-            pax_a_actual: messageData.pax_a_actual || '', pax_c_actual: messageData.pax_c_actual || '',
-            pax_w_actual: messageData.pax_w_actual || '', pax_y_actual: messageData.pax_y_actual || '',
-            pax_inf_actual: messageData.pax_inf_actual || '', pax_jmp_actual: messageData.pax_jmp_actual || '',
-            dep_iata: messageData.dep_iata || '', arr_iata: messageData.arr_iata || '',
-            capacity_f: messageData.capacity_f || '', capacity_j: messageData.capacity_j || '',
-            capacity_c: messageData.capacity_c || '', capacity_s: messageData.capacity_s || '',
-            capacity_w: messageData.capacity_w || '', capacity_m: messageData.capacity_m || '',
+            pax_a_actual: messageData.pax_a_actual || '',
+            pax_c_actual: messageData.pax_c_actual || '',
+            pax_w_actual: messageData.pax_w_actual || '',
+            pax_y_actual: messageData.pax_y_actual || '',
+            pax_inf_actual: messageData.pax_inf_actual || '',
+            pax_jmp_actual: messageData.pax_jmp_actual || '',
+            dep_iata: messageData.dep_iata || '',
+            arr_iata: messageData.arr_iata || '',
+            capacity_f: messageData.capacity_f || '',
+            capacity_j: messageData.capacity_j || '',
+            capacity_c: messageData.capacity_c || '',
+            capacity_s: messageData.capacity_s || '',
+            capacity_w: messageData.capacity_w || '',
+            capacity_m: messageData.capacity_m || '',
             capacity_y: messageData.capacity_y || '',
         };
 
@@ -3616,33 +3661,36 @@
                         <tr>
                             <th></th>`;
 
-                        if (actualPaxData.capacity_f) group_3 += '<td>F</td>';
-                        if (actualPaxData.capacity_j) group_3 += '<td>J</td>';
-                        else if (actualPaxData.capacity_c) group_3 += '<td>C</td>';
+            if (actualPaxData.capacity_f) group_3 += '<td>F</td>';
+            if (actualPaxData.capacity_j) group_3 += '<td>J</td>';
+            else if (actualPaxData.capacity_c) group_3 += '<td>C</td>';
 
-                        if (actualPaxData.capacity_s) group_3 += '<td>S</td>';
-                        else if (actualPaxData.capacity_w) group_3 += '<td>W</td>';
+            if (actualPaxData.capacity_s) group_3 += '<td>S</td>';
+            else if (actualPaxData.capacity_w) group_3 += '<td>W</td>';
 
-                        if (actualPaxData.capacity_m) group_3 += '<td>M</td>';
-                        else if (actualPaxData.capacity_y || actualPaxData.flag_mvt_ldm) group_3 += '<td>Y</td>';
+            if (actualPaxData.capacity_m) group_3 += '<td>M</td>';
+            else if (actualPaxData.capacity_y || actualPaxData.flag_mvt_ldm) group_3 += '<td>Y</td>';
 
-                        group_3 += '<td>Total</td><td>INF</td><td>JMP</td></tr>';
+            group_3 += '<td>Total</td><td>INF</td><td>JMP</td></tr>';
 
-                        group_3 += `<tr>
+            group_3 += `<tr>
                     <td class="text-nowrap">${actualPaxData.dep_iata}-${actualPaxData.arr_iata}</td>`;
 
-                        if (actualPaxData.capacity_f) group_3 += `<td>${actualPaxData.pax_a_actual}</td>`;
-                        if (actualPaxData.capacity_j || actualPaxData.capacity_c) group_3 += `<td>${actualPaxData.pax_c_actual}</td>`;
-                        if (actualPaxData.capacity_s || actualPaxData.capacity_w) group_3 += `<td>${actualPaxData.pax_w_actual}</td>`;
-                        if (actualPaxData.capacity_m || actualPaxData.capacity_y || actualPaxData.flag_mvt_ldm) group_3 += `<td>${actualPaxData.pax_y_actual}</td>`;
+            if (actualPaxData.capacity_f) group_3 += `<td>${actualPaxData.pax_a_actual}</td>`;
+            if (actualPaxData.capacity_j || actualPaxData.capacity_c) group_3 +=
+                `<td>${actualPaxData.pax_c_actual}</td>`;
+            if (actualPaxData.capacity_s || actualPaxData.capacity_w) group_3 +=
+                `<td>${actualPaxData.pax_w_actual}</td>`;
+            if (actualPaxData.capacity_m || actualPaxData.capacity_y || actualPaxData.flag_mvt_ldm) group_3 +=
+                `<td>${actualPaxData.pax_y_actual}</td>`;
 
-                        const paxTotal =
-                            (parseInt(actualPaxData.pax_a_actual) || 0) +
-                            (parseInt(actualPaxData.pax_c_actual) || 0) +
-                            (parseInt(actualPaxData.pax_w_actual) || 0) +
-                            (parseInt(actualPaxData.pax_y_actual) || 0);
+            const paxTotal =
+                (parseInt(actualPaxData.pax_a_actual) || 0) +
+                (parseInt(actualPaxData.pax_c_actual) || 0) +
+                (parseInt(actualPaxData.pax_w_actual) || 0) +
+                (parseInt(actualPaxData.pax_y_actual) || 0);
 
-                        group_3 += `<td>${paxTotal}</td><td>${actualPaxData.pax_inf_actual}</td><td>${actualPaxData.pax_jmp_actual}</td>
+            group_3 += `<td>${paxTotal}</td><td>${actualPaxData.pax_inf_actual}</td><td>${actualPaxData.pax_jmp_actual}</td>
                         </tr>
                     </tbody>
                 </table>`;
@@ -3708,16 +3756,26 @@
         ) {
             group_5 += `<table class="table chat-table"><tbody>`;
 
-            group_5 += `<tr><td class="fs-9 w-200px">ALL MATERIAL SECURED AT CKIN:</td><td class="fs-9">${group5Data.ckin_secured}</td></tr>`;
-            group_5 += `<tr><td class="fs-9 w-200px">CKIN DESKS NO:</td><td class="fs-9">${group5Data.ckin_desk_no}</td></tr>`;
-            group_5 += `<tr><td class="fs-9 w-200px">CKIN OPENED:</td><td class="fs-9">${group5Data.ckin_opened}</td></tr>`;
-            group_5 += `<tr><td class="fs-9 w-200px">CKIN CLOSED:</td><td class="fs-9">${group5Data.ckin_closed}</td></tr>`;
-            group_5 += `<tr><td class="fs-9 w-200px">BDG GATE OPENED:</td><td class="fs-9">${group5Data.bdg_gate_opened}</td></tr>`;
-            group_5 += `<tr><td class="fs-9 w-200px">ALL MATERIAL SECURED AT GATE:</td><td class="fs-9">${group5Data.secured_gate}</td></tr>`;
-            group_5 += `<tr><td class="fs-9 w-200px">NO OF CKIN DESKS USED:</td><td class="fs-9">${group5Data.ckin_desk_used}</td></tr>`;
-            group_5 += `<tr><td class="fs-9 w-200px">BDG STARTED:</td><td class="fs-9">${group5Data.bdg_gate_started}</td></tr>`;
-            group_5 += `<tr><td class="fs-9 w-200px">BDG COMPLETED:</td><td class="fs-9">${group5Data.bdg_gate_completed}</td></tr>`;
-            group_5 += `<tr><td class="fs-9 w-200px">BDG GATE CLOSED:</td><td class="fs-9">${group5Data.bdg_gate_closed}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">ALL MATERIAL SECURED AT CKIN:</td><td class="fs-9">${group5Data.ckin_secured}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">CKIN DESKS NO:</td><td class="fs-9">${group5Data.ckin_desk_no}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">CKIN OPENED:</td><td class="fs-9">${group5Data.ckin_opened}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">CKIN CLOSED:</td><td class="fs-9">${group5Data.ckin_closed}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">BDG GATE OPENED:</td><td class="fs-9">${group5Data.bdg_gate_opened}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">ALL MATERIAL SECURED AT GATE:</td><td class="fs-9">${group5Data.secured_gate}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">NO OF CKIN DESKS USED:</td><td class="fs-9">${group5Data.ckin_desk_used}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">BDG STARTED:</td><td class="fs-9">${group5Data.bdg_gate_started}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">BDG COMPLETED:</td><td class="fs-9">${group5Data.bdg_gate_completed}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">BDG GATE CLOSED:</td><td class="fs-9">${group5Data.bdg_gate_closed}</td></tr>`;
 
             group_5 += `</tbody></table>`;
         }
@@ -4039,8 +4097,10 @@
 
         let group_11 = '';
 
-        const hasStd = group11Data.std_meal_c || group11Data.std_meal_f || group11Data.std_meal_w || group11Data.std_meal_y || group11Data.std_meal_inf;
-        const hasSpcl = group11Data.spcl_meal_c || group11Data.spcl_meal_f || group11Data.spcl_meal_w || group11Data.spcl_meal_y || group11Data.spcl_meal_inf;
+        const hasStd = group11Data.std_meal_c || group11Data.std_meal_f || group11Data.std_meal_w || group11Data
+            .std_meal_y || group11Data.std_meal_inf;
+        const hasSpcl = group11Data.spcl_meal_c || group11Data.spcl_meal_f || group11Data.spcl_meal_w || group11Data
+            .spcl_meal_y || group11Data.spcl_meal_inf;
 
         if (hasStd || hasSpcl) {
             group_11 += `<table class="table chat-table">
@@ -4054,7 +4114,8 @@
             group_11 += `<td>${group11Data.capacity_f ? 'F' : ''}</td>`;
             group_11 += `<td>${group11Data.capacity_j ? 'J' : (group11Data.capacity_c ? 'C' : '')}</td>`;
             group_11 += `<td>${group11Data.capacity_s ? 'S' : (group11Data.capacity_w ? 'W' : '')}</td>`;
-            group_11 += `<td>${group11Data.capacity_m || group11Data.capacity_y || group11Data.flag_mvt_ldm == 1 ? 'Y' : ''}</td>`;
+            group_11 +=
+                `<td>${group11Data.capacity_m || group11Data.capacity_y || group11Data.flag_mvt_ldm == 1 ? 'Y' : ''}</td>`;
             group_11 += `<td>Total</td>`;
             group_11 += `<td>INF</td>
             </tr>`;
@@ -4103,7 +4164,8 @@
 
 
 
-        const tablesHtml = group_first + second_group + group_3 + group_4 + group_5 + group_6 + group_7 + group_8 + group_9 + group_10 + group_11;
+        const tablesHtml = group_first + second_group + group_3 + group_4 + group_5 + group_6 + group_7 + group_8 +
+            group_9 + group_10 + group_11;
 
 
         if (msg.sender_id == userId) {
@@ -4173,7 +4235,8 @@
 
         let nameHtml = '';
         if (lastSenderId !== msg.sender_id) {
-            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
         }
 
         const m = msg.message;
@@ -4181,7 +4244,8 @@
         // SSR Table Format: Name / Value
         let tableRows = '';
         for (let key in m) {
-            tableRows += `<tr><td style="text-transform: capitalize;">${key.replace(/_/g, ' ')}</td><td>${m[key]}</td></tr>`;
+            tableRows +=
+                `<tr><td style="text-transform: capitalize;">${key.replace(/_/g, ' ')}</td><td>${m[key]}</td></tr>`;
         }
 
         const ssrTable = `
@@ -4254,7 +4318,8 @@
 
         let nameHtml = '';
         if (lastSenderId !== msg.sender_id) {
-            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
         }
 
         const m = msg.message;
@@ -4348,10 +4413,11 @@
 
         let nameHtml = '';
         if (lastSenderId !== msg.sender_id) {
-            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
         }
 
-        const m = msg.message || {};  // Just the request-saved data
+        const m = msg.message || {}; // Just the request-saved data
 
         // ✅ Just render whatever is saved
         let rows = '';
@@ -4426,7 +4492,8 @@
 
         let nameHtml = '';
         if (lastSenderId !== msg.sender_id) {
-            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
         }
 
         const dsr = msg.message;
@@ -4528,7 +4595,8 @@
 
         let nameHtml = '';
         if (lastSenderId !== msg.sender_id) {
-            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
         }
 
         const m = msg.message || {};
@@ -4609,13 +4677,14 @@
         // Get sender info
         const sender = getUserById(msg.sender_id);
         const initials = sender.name.split(' ').map(w => w.charAt(0).toUpperCase()).join('');
-        const profile = sender.avatar
-            ? `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`
-            : initials;
+        const profile = sender.avatar ?
+            `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">` :
+            initials;
 
         let nameHtml = '';
         if (lastSenderId !== msg.sender_id) {
-            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
         }
 
         // Extract the services array safely
@@ -4702,7 +4771,8 @@
 
         let nameHtml = '';
         if (lastSenderId !== msg.sender_id) {
-            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
         }
 
         const broadcastMessage = msg.message ?? '';

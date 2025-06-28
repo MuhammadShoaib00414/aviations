@@ -142,22 +142,22 @@
                         <td>{{ $data->date }}</td>
                         <td>{{ $airportNames }}</td>
 
-                        @php
-                            $createdAt = $data->created_at;
-                            $updatedAt = $data->updated_at;
+                        {{-- @php
+                            $createdAt = $data->created_by_time;
+                            $updatedAt = $data->updated_by_time;
                             // Ensure $createdAt and $updatedAt are instances of DateTime
-                            $createdAtObject = new DateTime($createdAt);
-                            $updatedAtObject = new DateTime($updatedAt);
+                            $createdAtObject = $createdAt != null ? new DateTime($createdAt) : null;
+                            $updatedAtObject = $updatedAt != null ? new DateTime($updatedAt) : null;
                             // Modify the dates
                             $createdAtObject->modify('+2 days');
                             $updatedAtObject->modify('+2 days');
                             // Format the dates
                             $newCreatedAt = $createdAtObject->format('Y-m-d');
                             $newUpdatedAt = $updatedAtObject->format('Y-m-d');
-                        @endphp
+                        @endphp --}}
 
-                        <td>{{ $newCreatedAt }}</td>
-                        <td>{{ $newUpdatedAt }}</td>
+                        <td>{{ $data->created_by_time ? \Carbon\Carbon::parse($data->created_by_time)->format('Y-m-d') : '' }}</td>
+                        <td>{{ $data->updated_by_time ? \Carbon\Carbon::parse($data->updated_by_time)->format('Y-m-d') : '' }}</td>
 
                         <td class="text-center">
                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
