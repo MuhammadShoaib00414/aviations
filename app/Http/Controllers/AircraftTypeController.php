@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Admin\Aircraft;
+use App\Models\Admin\Engine;
+use App\Models\Admin\OtherOperator;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\MasterAircraftType;
@@ -166,31 +168,7 @@ class AircraftTypeController extends Controller
         return $response;
     }
 
-//    public function subFleetSave(Request $request)
-//    {
-//        $sf = SubFleet::create([
-//            'airline_id' => $request->airline_id,
-//            'name' => $request->sub_fleet_name,
-//            'created_by' => auth()->user()->id ?? 0,
-//        ]);
-//
-//        $sub_fleets = SubFleet::where('airline_id', $request->airline_id)->get();
-//        $response = "<option selected disabled value=''>Select Sub Fleet</option>";
-//        if (isset($sub_fleets) && count($sub_fleets) > 0) {
-//            foreach ($sub_fleets as $key => $sub_fleet) {
-//                $sltd = "";
-//                if ($sf->id == $sub_fleet->id) {
-//                    $sltd = "selected";
-//                }
-//                $response .= "<option $sltd  value='" . $sub_fleet->id . "'>" . $sub_fleet->name . "</option>";
-//            }
-//        }
-//
-//        Flasher::addSuccess('Sub Fleet created');
-//
-//
-//        return $response;
-//    }
+
 
     public function subFleetSave(Request $request)
     {
@@ -209,7 +187,7 @@ class AircraftTypeController extends Controller
         }
         Flasher::addSuccess('Sub Fleet created successfully.');
 
-        
+
         return response()->json([
             'flasher' => Flasher::render(),
             'success' => true,
@@ -464,4 +442,112 @@ class AircraftTypeController extends Controller
             return redirect()->back()->with('error', 'Aircraft Type not found');
         }
     }
+
+    // Controller method for aircraft by type
+    public function showAircraftByType(Request $request, $type_id)
+    {
+        $airlines = Airline::orderBy('name','asc')->get();
+        $other_operators = OtherOperator::all();
+
+        $aircraftType = AircraftType::findOrFail($type_id);
+        return view('pages.apps.aircraft_registration.byType_aircraft_reg',
+             compact('aircraftType','airlines','other_operators'));
+    }
+
+    public function showAircraftReg($id)
+    {
+            $data = Aircraft::with([
+                'airline:id,name,iata,icao',
+                'aircraft_type.sub_fleet',
+                'engine:id,name'
+            ])
+                ->select('id', 'name', 'airline_id', 'aircraft_type_id', 'engine_id', 'mvt_name',
+                    'hex_code', 'delivery_date', 'line_number',  'first_flight', 'msn',
+                    'config_a','config_c','config_w','config_y','flexi_config','airframe_status',
+                    'body_type', 'email_recipients', 'stop_emails')
+                ->where('aircraft_type_id', $id)
+                ->whereNull('type')
+                ->orderBy('id', 'desc')
+                ->get();
+
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->addColumn('id', function ($row) {
+                    return $row->id;
+                })
+
+                ->addColumn('aircraft_name', function ($row) {
+                    return $row->aircraft_type->name ?? '-';
+                })
+
+                ->editColumn('iata', function ($row){
+                    if ($row->aircraft_type) {
+                        return $row->aircraft_type->iata_name;
+                    } else {
+                        return '-';
+                    }
+                })
+
+                ->editColumn('icao', function ($row) {
+                    $icao = optional($row->aircraft_type)->icao;
+
+                    if (!$icao) {
+                        return '-';
+                    }
+
+                    $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
+                    $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
+
+                    return '<p class="w-35px mb-0 d-inline-flex"> '.$icao .'</p>
+                    <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
+                        <i class="fas fa-plane-departure text-success"></i>
+                    </a>
+                    <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
+                        <i class="fas fa-tachometer-alt text-primary"></i>
+                    </a>
+                ';
+                })
+
+
+                ->addColumn('airline_name', function ($row) {
+                    $airline_name =  "-";
+                    if ($row->airline) {
+                        $airline_name = $row->airline->name;
+                        $link = route('admin.airline-list.index', ['id' => $row->airline->id]);
+
+                    }
+                    return $airline_name;
+                })
+                ->addColumn('airline_iata', function ($row) {
+                    return $row->airline ? $row->airline->iata : '';
+                })
+                ->addColumn('airline_icao', function ($row) {
+                    return $row->airline ? $row->airline->icao : '';
+                })
+                ->addColumn('type_iata_code', function ($row) {
+                    return $row->aircraft_type ? $row->aircraft_type->iata_name : '';
+                })
+                ->addColumn('type_icao_code', function ($row) {
+                    return $row->aircraft_type ? $row->aircraft_type->icao : '';
+                })
+
+                ->addColumn('type_subfleet', function ($row) {
+                    return $row->aircraft_type && $row->aircraft_type->sub_fleet
+                        ? $row->aircraft_type->sub_fleet->name
+                        : '';
+                })
+
+
+
+                ->addColumn('engine_name', function ($row) {
+                    return $row->engine ? $row->engine->name : '';
+                })
+                ->addColumn('body_type', function ($row) {
+                    return $row->body_type ? $row->body_type : '';
+                })
+                ->rawColumns(['icao','aircraft_name'])
+                ->make(true);
+    }
+
+
 }
