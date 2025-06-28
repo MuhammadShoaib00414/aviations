@@ -16,7 +16,7 @@
         var fwGroupsWidth = "100px";
         const FW_STATION = "{{config('settings.FW_STATION')}}";
         if(FW_STATION){
-            fwGroupsWidth = "100px";
+            fwGroupsWidth = "110px";
         }
         //For flight watch left side grouping
 
