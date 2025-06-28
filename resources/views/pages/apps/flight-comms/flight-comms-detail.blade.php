@@ -122,11 +122,17 @@
     }
 @endphp
 <div class="card" id="kt_chat_messenger">
+       @php
+            $flight = \App\Models\Admin\Flight::where('id', $flight_details['flight']['id'])->select('status')->first();
+            $status = $flight->status ?? '';
+
+       @endphp
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row w-100 inline-flex">
             <input type="hidden" id="flight_airport_id" value="{{ $flight_airport }}">
             <input type="hidden" id="airportIataIcao" value="{{ $airportIataIcao }}">
             <input type="hidden" id="flight_airline_id" value="{{ $flight_airline_id }}">
+
 
 
             <div class="col-lg-9 ps-5">
@@ -152,7 +158,12 @@
                         @endif
                     </a>
                 </div>
+
+                 @if($status == 'Cancelled')
+                    <span class="badge badge-danger fs-6 mt-2">CANCELLED</span>
+                 @endif
             </div>
+
 
             <div class="col-lg-3">
                 <div class="d-flex justify-content-end mt-2">
@@ -310,7 +321,7 @@
 
 
                                         </div>
-                                  
+
                                     </div>
 
                                 </div>
@@ -594,7 +605,7 @@
                                 </div>
                             @empty
                             @endforelse
-                            
+
                         </div>
                     </div>
                 </div>
@@ -635,7 +646,7 @@
                 @empty
                     <div class="popupYellowBody ldm-body p-3 mb-2">No LDM data available</div>
                 @endforelse
-             
+
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_7">
@@ -752,7 +763,7 @@
                 @empty
                     <div class="popupYellowBody psm-body p-3 mb-2">No PSM data available</div>
                 @endforelse
-                
+
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_13">
@@ -769,7 +780,7 @@
                 @empty
                     <div class="popupYellowBody ptm-body p-3 mb-2">No PTM data available</div>
                 @endforelse
-               
+
             </div>
         </div>
         <div class="upperLdm tab-pane" id="kt_tab_pane_14">

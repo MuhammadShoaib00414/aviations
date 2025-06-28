@@ -447,11 +447,12 @@ class AircraftTypeController extends Controller
     public function showAircraftByType(Request $request, $type_id)
     {
         $airlines = Airline::orderBy('name','asc')->get();
+        $engines = Engine::paginate(10);
         $other_operators = OtherOperator::all();
 
         $aircraftType = AircraftType::findOrFail($type_id);
         return view('pages.apps.aircraft_registration.byType_aircraft_reg',
-             compact('aircraftType','airlines','other_operators'));
+             compact('aircraftType','airlines','other_operators','engines'));
     }
 
     public function showAircraftReg($id)
@@ -548,6 +549,24 @@ class AircraftTypeController extends Controller
                 ->rawColumns(['icao','aircraft_name'])
                 ->make(true);
     }
+
+    public function updateConfig(Request $request)
+    {
+
+        $aircraft = Aircraft::find($request->id);
+        $aircraft->{$request->key} = $request->value;
+        $aircraft->save();
+
+        Flasher::addSuccess('Configuration updated');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
+
+
+    }
+
 
 
 }
