@@ -101,8 +101,8 @@
     #flightMessages_wrapper .dt-buttons.btn-group.flex-wrap {
         display: none;
     }
-    .groupIataCode{display:inline-block; width:28px; text-align:left;color:#d93c3c;}
-    .groupIcaoCode{display:inline-block; width:35px; text-align:left;color:#2e8b57;}
+    .groupIataCode{display:inline-block; width:30px; text-align:left;color:#d93c3c;}
+    .groupIcaoCode{display:inline-block; width:42px; text-align:left;color:#2e8b57;}
     .groupCodeSeparator{display:inline-block; width:5px; text-align:center;color:#2e8b57;}
 </style>
     @endpush
