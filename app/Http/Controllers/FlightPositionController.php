@@ -40,7 +40,7 @@ class FlightPositionController extends Controller
             ->whereDate('scheduled_arrival_time', $date)
             ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
             ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString())
-            ->where('airline_id', '=', 49)
+            // ->where('airline_id', '=', 49)
             ->select('id as flight_id', 'flight_info')
             // ->limit(1)
             ->where(function ($query) use ($h_airports) {
@@ -95,22 +95,20 @@ class FlightPositionController extends Controller
     {
        
         $code = ClientConfiguration::first()->value('country_code') ?? 'DE';
-
         $response = Http::get("https://restcountries.com/v3.1/alpha/{$code}");
-
         if ($response->successful() && isset($response[0]['latlng'])) {
             $latlng = $response[0]['latlng'];
             return [
                 'lat' => $latlng[0],
-                'lng' => $latlng[1],
-                'zoom' => 6 
+                'lng' => $latlng[1] - -5,
+                'zoom' => 5
             ];
         }
 
         return [
             'lat' => 51.1657,
-            'lng' => 10.4515,
-            'zoom' => 6
+            'lng' => 10.4515 - -5,
+            'zoom' => 5
         ];
     }
 
@@ -164,7 +162,7 @@ class FlightPositionController extends Controller
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
-            //  ->limit(5)
+            //  ->limit(2)
             ->get();
      
         // Get all waypoints for each flight to draw complete roadmap
