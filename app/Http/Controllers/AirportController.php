@@ -1006,31 +1006,63 @@ class AirportController extends Controller
 
             $dataTables = DataTables::of($instance)
                 ->addIndexColumn()
+//                ->editColumn('name', function ($row) {
+//                    return $row->name ?: '-';
+//                })
                 ->editColumn('name', function ($row) {
-                    return $row->name ?: '-';
+                    return '<a href="' . route('admin.aircraft.registrations.byType', $row->id) . '" class="aircraft-detail-link" target="_blank">' . ($row->name ?: '-') . '</a>';
                 })
                 ->editColumn('iata', function ($row) {
-                    return $row->iata_name ?: '-';
+                    return '<a href="' . route('admin.aircraft.registrations.byType', $row->id) . '" class="aircraft-detail-link" target="_blank">' . ($row->iata_name ?: '-') . '</a>';
                 })
+//                ->editColumn('iata', function ($row) {
+//                    return $row->iata_name ?: '-';
+//                })
+//                ->editColumn('icao', function ($row) {
+//                    $icao = $row->icao;
+//
+//                    if (!$icao) {
+//                        return '-';
+//                    }
+//
+//                    $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
+//                    $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
+//
+//                    return '<p class="w-35px mb-0 d-inline-flex"> ' . $icao . '</p>
+//                    <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
+//                        <i class="fas fa-plane-departure text-success"></i>
+//                    </a>
+//                    <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
+//                        <i class="fas fa-tachometer-alt text-primary"></i>
+//                    </a>
+//                ';
+//                })
                 ->editColumn('icao', function ($row) {
-                    $icao = $row->icao;
+                    $icao = $row->icao ?: '-';
 
-                    if (!$icao) {
-                        return '-';
+                    if ($icao === '-') {
+                        return $icao;
                     }
 
+                    $url = route('admin.aircraft.registrations.byType', $row->id);
                     $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
                     $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
 
-                    return '<p class="w-35px mb-0 d-inline-flex"> ' . $icao . '</p>
-                    <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
-                        <i class="fas fa-plane-departure text-success"></i>
-                    </a>
-                    <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
-                        <i class="fas fa-tachometer-alt text-primary"></i>
-                    </a>
-                ';
+                    return '
+                        <div class="d-flex align-items-center">
+                            <a href="' . $url . '" class="aircraft-detail-link fw-bold" style="text-decoration: underline;" target="_blank">
+                                ' . $icao . '
+                            </a>
+                            <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" class="ms-2">
+                                <i class="fas fa-plane-departure text-success"></i>
+                            </a>
+                            <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol" class="ms-2">
+                                <i class="fas fa-tachometer-alt text-primary"></i>
+                            </a>
+                        </div>
+                       ';
                 })
+
                 ->addColumn('sub_fleet', function ($row) {
                     $sub_fleet = "-";
                     if (!empty($row->sub_fleet)) {
@@ -1038,10 +1070,20 @@ class AirportController extends Controller
                     }
                     return $sub_fleet;
                 })
+//                ->addColumn('count', function ($row) {
+//                    $count = Aircraft::where('aircraft_type_id', $row->id)->where('airline_id', $row->airline_id)->count();
+//                    return $count;
+//                })
                 ->addColumn('count', function ($row) {
-                    $count = Aircraft::where('aircraft_type_id', $row->id)->where('airline_id', $row->airline_id)->count();
-                    return $count;
+                    $count = Aircraft::where('aircraft_type_id', $row->id)
+                        ->where('airline_id', $row->airline_id)
+                        ->count();
+
+                    $url = route('admin.aircraft_reg_data', $row->id); // pass $row->id (aircraft_type_id)
+
+                    return '<a href="' . $url . '" target="_blank">' . $count . '</a>';
                 })
+
                 ->editColumn('airline_name', function ($row) {
                     return $row->airline->name ?: '-';
                 })
@@ -1094,7 +1136,7 @@ class AirportController extends Controller
 
 
             return $dataTables
-                ->rawColumns(['icao', 'body_type', 'action'])
+                ->rawColumns(['name','iata','icao','count', 'body_type', 'action'])
                 ->make(true);
         }
     }
