@@ -45,9 +45,9 @@
 
 @php
     $leftLine = 'defaultLine';
-    if ($item->chats_count > 0) {
+    /*if ($item->chats_count > 0) {
         $leftLine = 'lightGrayLine';
-    }
+    }*/
 
     $outbound = '';
     $outbound_html = '';
@@ -263,8 +263,7 @@
     {!! Flasher::render() !!}
 </div>
 <a href="javascript:void(0);" onClick="hit_me({{ $item->id }})" id="{{ $item->id }}">
-    <div
-        class="timeline-item d-flex flex-column {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{ $flight_id == $item->id ? 'leftPanelItemActive' : '' }} {{ $item->status == 'Cancelled' ? 'min-h-65px cancelled-cross' : 'min-h-45px' }} pb-1">
+    <div  class="timeline-item d-flex flex-column min-h-45px timeline-item{{$item->id}} {{ $flight_id == $item->id ? 'leftPanelItemActive' : '' }} {{ $item->status == 'Cancelled' ? 'cross-background' : '' }} pb-1">
         @if ($item->status == 'Cancelled')
             <!-- <div class="cancel-badge  redBtn2 ms-12 ps-2 mt-1">
                 FLIGHT CANCELLED
@@ -315,9 +314,8 @@
 
                 </div>
             </div>
-
-
         </div>
+    </div>
 </a>
 
 <script>
