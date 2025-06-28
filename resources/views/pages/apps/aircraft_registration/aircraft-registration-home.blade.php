@@ -1212,28 +1212,28 @@
                             "data": "config_a",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return data ? data : "-";
+                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_a">' + (data ? data : '-') + '</span>';
                             }
                         },
                         {
                             "data": "config_c",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return data ? data : "-";
+                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_c">' + (data ? data : '-') + '</span>';
                             }
                         },
                         {
                             "data": "config_w",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return data ? data : "-";
+                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_w">' + (data ? data : '-') + '</span>';
                             }
                         },
                         {
                             "data": "config_y",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return data ? data : "-";
+                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_y">' + (data ? data : '-') + '</span>';
                             }
                         },
 
@@ -1392,6 +1392,7 @@
                 });
 
 
+
                 // Flex Config Change
 
                 $(document).on('click', '.flexiConfigEdit', function() {
@@ -1399,9 +1400,6 @@
                     var recordId = $(this).data('id');
                     var newValue = currentValue === 1 ? 0 : 1;
 
-                    if (!confirm('Are you sure you want to change Flexi Config?')) {
-                        return;
-                    }
 
                     $.ajax({
                         url: "{{ route('admin.update-flexi-config') }}",
@@ -1435,9 +1433,6 @@
                     var recordId = $(this).data('id');
                     var newValue = currentValue === 1 ? 0 : 1;
 
-                    if (!confirm('Are you sure you want to change Status?')) {
-                        return; // Cancel kar diya to kuch nahi hoga
-                    }
 
                     $.ajax({
                         url: "{{ route('admin.update-aircraftReg-status') }}",
@@ -2490,6 +2485,40 @@
                     alert('No rows selected for deletion.');
                 }
 
+            });
+
+            // Cofiguration Change
+            $('#kt_table_aircraft_registration').on('blur', '.editable-config', function () {
+                let $this = $(this);
+                let newValue = $this.text().trim();
+                let aircraftId = $this.data('id');
+                let fieldKey = $this.data('key');
+
+                if (newValue === "") {
+                    alert("Field cannot be empty.");
+                    return;
+                }
+
+                $.ajax({
+                    url: `/admin/aircraft_registration/update-config`,
+                    type: "POST",
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        id: aircraftId,
+                        key: fieldKey,
+                        value: newValue
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            $('#flash-message-container').html(response.flasher);
+                        } else {
+                            alert("Failed to delete records.");
+                        }
+                    },
+                    error: function () {
+                        toastr.error("Server error");
+                    }
+                });
             });
 
         </script>

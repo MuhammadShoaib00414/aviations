@@ -1,9 +1,9 @@
 <div class="card card-flush h-lg-100 h-100">
     <!--begin::Header-->
-    <div class="card-header px-5 align-items-center min-h-45px">
+    <div class="card-header px-5 align-items-center min-h-35px">
         <!--begin::Title-->
-        <h3 class="card-title text-gray-800 fw-bold fs-xxl-4 fs-lg-6 mt-0">Attendence</h3>
-        <p class="text-muted fw-semibold mt-2 fs-7">
+        <h3 class="card-title text-gray-800 fw-bold fs-xxl-4 fs-lg-6 my-0">Attendence</h3>
+        <p class="text-muted fw-semibold mt-2 mb-0 fs-7">
             {{ $startDate->format('d M Y') }} - {{ $endDate->format('d M Y') }}
         </p>
 
@@ -12,17 +12,17 @@
     <!--begin::Body-->
     <div class="card-body pt-0 px-5 max-height-scrool">
         <table class="table p-2 border-0">
-            <thead>
-            <th class="fw-bold text-center px-2 pt-0">
+            <thead class="h-25px">
+            <th class="fw-bold text-center align-middle px-2 pt-0">
                 Date
             </th>
-            <th class="fw-bold text-center px-2 pt-0">
+            <th class="fw-bold text-center align-middle px-2 pt-0">
                 IN
             </th>
-            <th class="fw-bold text-center px-2 pt-0">
+            <th class="fw-bold text-center align-middle px-2 pt-0">
                 OUT
             </th>
-            <th class="fw-bold text-center px-2 pt-0">
+            <th class="fw-bold text-center align-middle px-2 pt-0">
                 Total
             </th>
             </thead>
