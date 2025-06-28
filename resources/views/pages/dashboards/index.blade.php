@@ -322,13 +322,13 @@
         <!--begin::Card widget 17-->
         <div class="card card-flush  h-md-100">
             <!--begin::Header-->
-            <div class="card-header pt-2 px-5">
+            <div class="card-header px-5">
                 <!--begin::Title-->
-                <h3 class="d-flex align-items-center justify-content-between w-100">
+                <h3 class="d-flex align-items-center justify-content-between w-100 mb-0">
                     <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Read & Sign</span>
                     <span class="text-gray-400 fw-semibold fs-7" id="readAndSignDateRange"> </span>
                 </h3>
-                <span class="text-gray-400 mt-1 fw-semibold fs-7" id="readAndSignCount"> </span>
+                <span class="text-gray-400 mt-n2 fw-semibold fs-7" id="readAndSignCount"> </span>
 
             </div>
             <!--end::Header-->
@@ -347,9 +347,9 @@
         <!--begin::Chart widget 24-->
         <div class="card card-flush h-md-100">
             <!--begin::Header-->
-            <div class="card-header pb-0 pt-0 px-5 min-h-40px">
+            <div class="card-header pb-0 pt-0 px-5 min-h-30px">
                 <!--begin::Title-->
-                <h3 class="card-title align-items-start flex-column">
+                <h3 class="card-title align-items-start flex-column mb-0">
                     <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">Licenses & Approvals</span>
                 </h3>
                 <!--end::Title-->
@@ -429,9 +429,9 @@
         <!--begin::Card widget 17-->
         <div class="card card-flush h-md-100 mb-5 mb-xl-10">
             <!--begin::Header-->
-            <div class="card-header px-5 pt-3">
+            <div class="card-header px-5 pt-1">
                 <h3 class="d-flex align-items-center justify-content-between my-0 w-100">
-                    <p class="card-label fw-bold text-gray-900">Total Flights</p>
+                    <p class="card-label fw-bold text-gray-900 mb-0">Total Flights</p>
                     <p class="text-gray-500 mt-1 fw-semibold fs-6">01 Mar 2025 - 31 Mar 2025</p>
                 </h3>
                 <div
@@ -595,9 +595,9 @@
             <!--begin::Chart Widget 35-->
             <div class="card card-flush  h-md-100 ">
                 <!--begin::Header-->
-                <div class="card-header px-6 pt-0 min-h-40px">
+                <div class="card-header px-6 pt-0 min-h-25px">
                     <!--begin::Title-->
-                    <h3 class="card-title align-items-start flex-column">
+                    <h3 class="card-title align-items-start mb-0 flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Current Affairs</span>
                         {{-- <span class="text-gray-400 mt-1 fw-semibold fs-7">Total : 2756 Flights</span> --}}
                     </h3>
@@ -692,9 +692,9 @@
         <!--begin::Chart Widget 35-->
         <div class="card card-flush  h-md-100 ">
             <!--begin::Header-->
-            <div class="card-header px-5 pt-0 min-h-40px">
+            <div class="card-header px-5 pt-0 min-h-25px">
                 <!--begin::Title-->
-                <h3 class="card-title align-items-start flex-column mt-1">
+                <h3 class="card-title align-items-start flex-column mt-1 mb-0">
                     <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Quick Links</span>
                     {{-- <span class="text-gray-400 mt-1 fw-semibold fs-7">Total : 2756 Flights</span> --}}
                 </h3>
@@ -766,9 +766,9 @@
             <!--begin::Card widget 17-->
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
-                <div class="card-header px-5 pt-0 min-h-40px">
+                <div class="card-header px-5 pt-0 min-h-25px">
                     <!--begin::Title-->
-                    <div class="card-title d-flex flex-column">
+                    <div class="card-title d-flex flex-column mb-0 mt-1">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Today Tasks</span>
                     </div>
                     <!--end::Title-->
