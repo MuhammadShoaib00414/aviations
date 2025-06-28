@@ -1139,6 +1139,9 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/admin/airports/remove-handling', [AirportController::class, 'remove_handling'])->name('airport.remove_handling');
 
             Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');
+            Route::get('/aircraft-registrations/{type_id}', [AircraftTypeController::class, 'showAircraftByType'])->name('aircraft.registrations.byType');
+            Route::get('/show-aircraft/{type_id}', [AircraftTypeController::class, 'showAircraftReg'])->name('aircraft_reg_data');
+
             Route::get('/admin/airport/subfleet/{id}', [AirportController::class, 'subFleet'])->name('airport-subfleet.index');
             Route::get('/admin/airport/aircraft_registration/{id}', [AirportController::class, 'aircraftRegistration'])->name('airport-aircraft_registration.index');
             Route::get('/admin/airport/aircraft_operator/{id}', [AirportController::class, 'aircraftOtherOperator'])->name('airport-aircraft_operator.index');
@@ -1398,10 +1401,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::view('/add-aircraft', 'pages.apps.aircraft.add-aircraft');
             Route::view('/add-fleet', 'pages.apps.aircraft.add-fleet');
             Route::view('/add-sub-fleet', 'pages.apps.aircraft.add-sub-fleet');
-            // Route::view('/Admin-setting', 'pages.apps.settings.index');
-            // Route::view('/create-setting', 'pages.apps.settings.create');
-            // Route::get('/create-setting', [SettingsTemplateController::class, 'index'])->name('settings.template');
-            // Route::post('/settings/template', [SettingsTemplateController::class, 'store'])->name('settings.template.store');
+
             Route::prefix('settings')->name('settings.')->group(function () {
                 Route::get('/', [SettingsTemplateController::class, 'index'])->name('index');
                 Route::get('/create', [SettingsTemplateController::class, 'create'])->name('create');
