@@ -2701,7 +2701,7 @@ private function calculateFlightInfo($schedule)
                         $message_type = Str::before($message_body, "\n");
                     }
                     if (IMAPMsgs::where(['message' => $message_body])->whereDate('received_datetime', $my_time->format('Y-m-d'))->count() == 0) {
-                        $new_message    = IMAPMsgs::create([
+                        $data = [
                             'message_type'      => trim($message_type),
                             'message_no'        => $message_id,
                             'message'           => $message_body,
@@ -2710,13 +2710,16 @@ private function calculateFlightInfo($schedule)
                             'attachment'        => "",
                             'received_datetime' => $message_received,
                             'created_at'        => Carbon::now('UTC')->toDateTimeString(),
-                        ]);
+                        ];
+                        $new_message    = IMAPMsgs::create($data);
                         /*
                          * ==========================================
                          * Creating Flight Schedule for new Message
                          * ==========================================
                          * */
                         createFlightSchedule($new_message);
+                    } else {
+                        return response->message("Message already exist");
                     }
                 }
             }
