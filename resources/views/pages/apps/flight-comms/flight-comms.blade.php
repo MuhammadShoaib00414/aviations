@@ -1317,6 +1317,7 @@
                 position: relative;
                 margin-bottom: 10px;
             }
+            .cross-background::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background-image:url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');pointer-events:none}
         </style>
     @endpush
     <audio id="sendMessageBeepSound" src=""></audio>
@@ -1613,6 +1614,7 @@
 
             import {
                 getAuth,
+                onAuthStateChanged,
                 signInWithCustomToken
             } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -1663,50 +1665,50 @@
             window.writeBatch = writeBatch;
             window.where = where;
             window.signInWithCustomToken = signInWithCustomToken;
+            window.onAuthStateChanged = onAuthStateChanged;
 
-            fetch("/firebase-token", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
-                },
-                body: JSON.stringify({})
-            })
-            .then(res => res.json())
-            .then(data => {
-                return signInWithCustomToken(auth, data.firebase_token); // ✅ Modular SDK style
-            })
-            .then(() => {
-                console.log("Signed in with Firebase");
+            onAuthStateChanged(auth, async (user) => {
+                if (!user) {
+                    try {
+                        const res = await fetch("/firebase-token", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+                            },
+                            body: JSON.stringify({})
+                        });
 
-            })
-            .catch(error => {
-                console.error("Firebase sign-in failed", error);
+                        const data = await res.json();
+
+                        await signInWithCustomToken(auth, data.firebase_token);
+                        console.log("Signed in with Firebase");
+                    } catch (error) {
+                        console.error("Firebase sign-in failed", error);
+                    }
+                } else {
+                    console.log("Already signed in to Firebase");
+                }
             });
 
-
+            //when new message begin
             let initialLoadDone = false;
             const db1 = getFirestore();
-            // Listen to ALL `messages` subcollections across flights, just the latest one
             const q = query(
                 collectionGroup(db1, "messages"),
                 orderBy("created_at", "desc"),
                 limit(1)
             );
-            // This will trigger ONLY when the newest message changes
             onSnapshot(q, (snapshot) => {
-                console.log(q)
                 if (!initialLoadDone) {
                     initialLoadDone = true;
                     return;
                 }
                 snapshot.docChanges().forEach(change => {
-
                     if (change.type === "added") {
                         const newMessage = change.doc.data();
                         const path = change.doc.ref.path; // e.g., chats/1234/messages/msgid
                         const flightId = path.split("/")[1];
-                        // 🎯 Trigger your handler here
                         onNewMessageReceived(newMessage, flightId);
                     }
                 });
@@ -1723,6 +1725,24 @@
                 }
             }
 
+            async function getUnreadCount(flight_id) {
+                const chatRef = window.collection(db, 'chats', String(flight_id), 'messages');
+                const q = query(chatRef); // Optional: Add filters if needed
+
+                const snapshot = await getDocs(q);
+                let unreadCount = 0;
+
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    if (!data.read_by?.includes(userId)) {
+                        unreadCount++;
+                    }
+                });
+
+                return unreadCount;
+            }
+            //when new message end
+
 
         </script>
 
@@ -1736,9 +1756,6 @@
 
             const userId = "{{ auth()->id() }}";
             const userName = "{{ auth()->user()->name }}";
-
-
-
 
             @php
                 $allUsers = \Illuminate\Support\Facades\Cache::remember('allUsers', 3600, function () {
@@ -2057,7 +2074,7 @@
 
 
 
-                $(document).on('click', '.lightwatchTab', function () {
+                $(document).on('click', '.saveFlightCommsButton', function () {
                     var clickTab = $(this).attr('href');
                     switch (clickTab) {
                         case '#chkin':
@@ -2171,15 +2188,15 @@
                             initializeCencelledDataTable(data.cancelled_flights);
                         }
 
-
-
                         const flightIds = data.all_flights.map(f => String(f.flight_id));
-                        const unreadMap = await fetchUnreadCounts(userId, flightIds);
-
+                        const unreadMap = await fetchUnreadCountsOptimized2(userId, flightIds);
                         data.all_flights.forEach(flight => {
                             const flightId = String(flight.flight_id);
                             const count = unreadMap[flightId] || 0;
-
+                            const totalCount = unreadMap[flight.flight_id+"_total"] || 0;
+                            if(totalCount > 0){
+                                $(".timeline-item"+flight.flight_id).addClass("leftPanelItem");
+                            }
                             if (count > 0) {
                                 const counter_html = `
                               <div class="badge badge-success" style="font-size: 0.65rem; padding: 2px 4px; border-radius: 12px;">
@@ -2190,11 +2207,89 @@
                                 $(".msg-count-" + flightId).html("");
                             }
                         });
+
                     }
                 });
             }
 
-            async function fetchUnreadCounts(userId, flightIds = []) {
+            // ✅ ALTERNATIVE: More optimized approach using array-contains
+            async function fetchUnreadCountsOptimized2(userId, flightIds = []) {
+                const db = window.db;
+                const unreadCountMap = {};
+                
+                const promises = flightIds.map(async (flightId) => {
+                    const messagesRef = window.collection(db, "chats", String(flightId), "messages");
+                    
+                    try {
+                        // ✅ First get messages that user has NOT read (more efficient)
+                        const unreadQuery = window.query(
+                            messagesRef,
+                            window.where("read_by", "not-in", [[userId]]), // Proper syntax for not-in
+                            window.orderBy("created_at", "desc"),
+                            window.limit(30)
+                        );
+                        
+                        const unreadSnapshot = await window.getDocs(unreadQuery);
+                        let unreadCount = 0;
+                        
+                        // Additional client-side filtering for safety
+                        unreadSnapshot.forEach(docSnap => {
+                            const data = docSnap.data();
+                            const read_by = data.read_by || [];
+                            
+                            // Only count if user is sender AND not in read_by
+                            if (data.sender_id !== userId && !read_by.includes(userId)) {
+                                unreadCount++;
+                            }
+                        });
+                        
+                        if (unreadCount > 0) {
+                            unreadCountMap[flightId] = unreadCount;
+                        }
+                        
+                        // Check if any messages exist
+                        const anyMessageQuery = window.query(
+                            messagesRef,
+                            window.limit(1)
+                        );
+                        const anySnapshot = await window.getDocs(anyMessageQuery);
+                        unreadCountMap[flightId + "_total"] = anySnapshot.empty ? 0 : 1;
+                        
+                    } catch (error) {
+                        console.log(`Error fetching unread for ${flightId}:`, error);
+                        
+                        // Fallback to client-side filtering
+                        const allQuery = window.query(
+                            messagesRef,
+                            window.orderBy("created_at", "desc"),
+                            window.limit(30)
+                        );
+                        
+                        const allSnapshot = await window.getDocs(allQuery);
+                        let unreadCount = 0;
+                        let hasMessages = false;
+                        
+                        allSnapshot.forEach(docSnap => {
+                            const data = docSnap.data();
+                            hasMessages = true;
+                            const read_by = data.read_by || [];
+                            
+                            if (data.sender_id !== userId && !read_by.includes(userId)) {
+                                unreadCount++;
+                            }
+                        });
+                        
+                        if (unreadCount > 0) {
+                            unreadCountMap[flightId] = unreadCount;
+                        }
+                        unreadCountMap[flightId + "_total"] = hasMessages ? 1 : 0;
+                    }
+                });
+                
+                await Promise.all(promises);
+                return unreadCountMap;
+            }
+            {{-- async function fetchUnreadCounts(userId, flightIds = []) {
                 const db = window.db;
 
                 const unreadCountMap = {};
@@ -2207,15 +2302,18 @@
                     const snapshot = await window.getDocs(q);
 
                     let unreadCount = 0;
+                    let totalCount = 0;
 
                     snapshot.forEach(docSnap => {
                         const data = docSnap.data();
+                        totalCount++;
                         const read_by = data.read_by || [];
                         if (!read_by.includes(userId)) {
                             unreadCount++;
                         }
                     });
 
+                    unreadCountMap[flightId+"_total"] = totalCount;
                     if (unreadCount > 0) {
                         unreadCountMap[flightId] = unreadCount;
                     }
@@ -2223,39 +2321,10 @@
 
                 await Promise.all(promises);
                 return unreadCountMap;
-            }
-            {{-- for (const flight of data.all_flights) {
-                            let count = await getUnreadCount(flight.flight_id);
-                            if (count > 0) {
-                                let counter_html = `
-                                    <div class="badge badge-success" style="font-size: 0.65rem; padding: 2px 4px; border-radius: 12px;">
-                                        ${count}
-                                    </div>`;
-                                $(".msg-count-" + flight.flight_id).html(counter_html);
-                            }
-                        }
+            } --}}
+            
 
-                        if (data.newMessageAlert > 0) {
-                            var beepRec = new Audio("{{ asset('assets/media/receive_message.mp3') }}");
-                            beepRec.play();
-                        } --}}
-
-            async function getUnreadCount(flight_id) {
-                const chatRef = window.collection(db, 'chats', String(flight_id), 'messages');
-                const q = query(chatRef); // Optional: Add filters if needed
-
-                const snapshot = await getDocs(q);
-                let unreadCount = 0;
-
-                snapshot.forEach(docSnap => {
-                    const data = docSnap.data();
-                    if (!data.read_by?.includes(userId)) {
-                        unreadCount++;
-                    }
-                });
-
-                return unreadCount;
-            }
+            
 
             function removeFlightFromUrl() {
                 let currentUrl = window.location.href;
@@ -2317,7 +2386,7 @@
 
             function hit_me(flight_id) {
                 $(".timeline-item").removeClass("leftPanelItemActive");
-                $("#" + flight_id).find('.timeline-item').addClass("leftPanelItemActive");
+                $(".timeline-item" + flight_id).addClass("leftPanelItemActive");
 
                 let currentUrl = window.location.href;
                 let url = new URL(currentUrl);
@@ -2341,16 +2410,8 @@
                             clearInterval(loadChatsInterval);
                         }
 
-
                         firstLoad = 0;
                         get_chat(flight_id);
-
-
-                        {{-- seenMessage(flight_id); --}}
-                        // get_attach(flight_id);
-                        {{-- loadChatsInterval = setInterval(function() {
-                            get_chat(flight_id);
-                        }, 10000); --}}
 
                     },
                     error: function() {

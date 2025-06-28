@@ -180,24 +180,6 @@
                     <span style="margin-left: 10px;"> {{ $date_time }}</span>
                     <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span>
 
-                    {{-- &nbsp;|&nbsp;<span>{{$flight_details['aircraft']['name']}}</span>
-
-                    @if ($flight_details['flight']['capacity_j'] == null)
-                        &nbsp;|&nbsp;<span>C{{ $flight_details['flight']['capacity_c'] }}</span>
-                    @else
-                        &nbsp;|&nbsp;<span>C{{ $flight_details['flight']['capacity_j'] }}</span>
-                    @endif
-
-                    @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
-                        &nbsp;|&nbsp;<span>Y{{ $flight_details['flight']['capacity_y'] }}</span>
-                    @else
-                        @if ($flight_details['flight']['capacity_m'] == null)
-                            &nbsp;|&nbsp;<span>Y{{ $flight_details['flight']['capacity_y'] }}</span>
-                        @else
-                            &nbsp;|&nbsp;<span>Y{{ $flight_details['flight']['capacity_m'] }}</span>
-                        @endif
-                    @endif
-                    --}}
                 </div>
             </div>
         </div>
@@ -326,62 +308,9 @@
                                     <div class=" decor-default">
                                         <div class="chat-body" id="chat-body">
 
-                                            {{-- @foreach ($chat_flight as $sub)
-                                            @if ($sub->sender_id == '1')
-
-                                            <div class="answer right float-end">
-                                                <div class="avatar h-40px w-40px">
-                                                    <img src="https://bootdey.com/img/Content/avatar/avatar2.png"
-                                                        class="rounded-circle" alt="User name">
-                                                    <div class="status offline"></div>
-                                                </div>
-                                                <div class="text text-dark ">
-                                                    <div class="name text-end">Alexander Herthic - FRA
-                                                    </div>
-                                                    {{$sub->message}}
-                                                    <div class="time text-end">07 NOV, 2023 22:00</div>
-                                                </div>
-                                            </div>
-                                            @else
-                                            <div>
-                                                <div class="answer left text-start float-start">
-                                                    <div class="avatar h-40px w-40px">
-                                                        <img src="https://bootdey.com/img/Content/avatar/avatar1.png"
-                                                            class="rounded-circle" alt="User name">
-                                                        <div class="status online"></div>
-                                                    </div>
-                                                    <div class="text text-dark">
-                                                        <div class="name">Alexander Herthic - HAM</div>
-                                                        {{$sub->message}}
-                                                        <div class="time">07 NOV, 2023 22:00</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            @endif
-                                            @endforeach --}}
-
-
-
 
                                         </div>
-
-                                        {{-- <div class="appendme ">
-                                            <div id="appendTemplate" style="display: none">
-                                                <div class="answer right float-end ">
-                                                    <div class="avatar h-40px w-40px">
-                                                        <img src="https://bootdey.com/img/Content/avatar/avatar2.png"
-                                                            class="rounded-circle" alt="User name">
-                                                        <div class="status offline"></div>
-                                                    </div>
-                                                    <div class="text text-dark check">
-                                                        <div class="name text-end">Alexander Herthic - FRA
-                                                        </div>
-                                                        <div id="chat_message_show"></div>
-                                                        <div class="time text-end">07 NOV, 2023 22:00</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div> --}}
+                                  
                                     </div>
 
                                 </div>
@@ -498,7 +427,7 @@
                     <div class="col-lg-2 col-sm-6 pe-0">
                         <div class="d-flex  float-end">
                             <button id="chatSaveChangesTop"
-                                    class="submitButton saveChangesBtn submitButton-green w-100px lightwatchTab">Save Changes
+                                    class="submitButton saveChangesBtn submitButton-green w-100px saveFlightCommsButton">Save Changes
                             </button>
 
                         </div>
@@ -665,15 +594,7 @@
                                 </div>
                             @empty
                             @endforelse
-                            {{-- MVT<br>
-                            AY1482/09.OHLZL.MUC<br>
-                            AD8932/8945 EA1151 HEL<br>
-                            DL81/8882<br>
-                            <br>
-                            <br>
-                            --b1_a61d13d5c12304c1488982eeebdcc3d7--<br>
-                            Source: MUC Operations /MUC.Operations@swissportlosch.com/<br>
-                            Received: 09-Nov-23 10:21:04 --}}
+                            
                         </div>
                     </div>
                 </div>
@@ -694,12 +615,6 @@
                             @empty
                             @endforelse
 
-                            {{-- MVT<br>
-                            AY1482/09.OHLZL.MUC<br>
-                            AD8932/8945 EA1151 HEL<br>
-                            <br>
-                            Source: MUC Operations /MUC.Operations@swissportlosch.com/<br>
-                            Received: 09-Nov-23 10:21:04 --}}
                         </div>
                     </div>
                 </div>
@@ -720,19 +635,7 @@
                 @empty
                     <div class="popupYellowBody ldm-body p-3 mb-2">No LDM data available</div>
                 @endforelse
-                {{-- [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171 --}}
+             
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_7">
@@ -849,19 +752,7 @@
                 @empty
                     <div class="popupYellowBody psm-body p-3 mb-2">No PSM data available</div>
                 @endforelse
-                {{-- [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171 --}}
+                
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_13">
@@ -878,19 +769,7 @@
                 @empty
                     <div class="popupYellowBody ptm-body p-3 mb-2">No PTM data available</div>
                 @endforelse
-                {{-- [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171 --}}
+               
             </div>
         </div>
         <div class="upperLdm tab-pane" id="kt_tab_pane_14">
@@ -932,13 +811,13 @@
                         <option value="Mics">MICS</option>
                         <option value="Ramp">RAMP</option>
                     </select>
-                    <input id="file" name="file" type="file" class="input rounded mt-4" />
-                    <div class="input-group mt-4">
+                    <input id="file" name="file" type="file" class="input rounded mt-7" />
+                    <div class="input-group mt-7">
                         <textarea class="input rounded " id="message_attach"> </textarea>
                         <label class="user-label">Message</label>
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button class="submitButton  w-80px submitButton-green attachSendBtn"
                         onclick="attach_send()">Attach</button>
                 </div>
@@ -1682,8 +1561,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
 
 <script>
-
-
 
     var flight_id;
     $(document).ready(function() {
@@ -2838,7 +2715,7 @@
 
     // let markedChats = new Set();
     window.markedChats = window.markedChats || new Set();
-    let readThrottleTimeout = null;
+    var readThrottleTimeout = null;
 
     async function get_chat(flight_id = "") {
         if (flight_id === "") {

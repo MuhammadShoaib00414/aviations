@@ -159,14 +159,7 @@ class FlightCommController extends Controller
             'messages'
         ])
             ->withCount('messages')
-            ->withCount([
-                'chats',
-                'chats as unseen_chats_count' => function ($query) {
-                    $query->join('chat_recipients', 'chats.id', '=', 'chat_recipients.chat_id')
-                        ->where('chat_recipients.recipient_id', auth()->user()->id ?? 0)
-                        ->where('chat_recipients.is_seen', 0);
-                }
-            ])
+            
             ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
             ->where('status', '<>', 'Removed')
             ->where(function ($query) use ($startDate, $endDate) {
@@ -779,7 +772,6 @@ class FlightCommController extends Controller
 
         $flight_messages = collect($flight_messages->toArray());
 
-        $chat_flight = Chat::with('user')->where('flight_id', $flight_id)->orderBy('created_at')->get();
 
         $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id')
             ->orderBy('name', 'asc')
@@ -799,8 +791,6 @@ class FlightCommController extends Controller
         $airports = Airport::where('handling_airport', 1)->get();
 
 
-
-
         //Show Last TRC Data
         $lastTrc = TRC::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
 
@@ -818,9 +808,6 @@ class FlightCommController extends Controller
         $airport_name = Airport::where('id', $flightSchedules->departure_airport_id)->select('icao_code', 'iata_code')->first();
         $airportIataIcao = $airport_name->iata_code . "|" . $airport_name->icao_code;
         $flight_airline_id = $flightSchedules->airline_id;
-
-
-
 
 
         $handling_airport = "";
@@ -876,7 +863,6 @@ class FlightCommController extends Controller
         })->get();
 
 
-
         // Get SSR Airline Setting
         $ssrSetting = AirlineSSRSetting::where('airline_id', $flight_details['airline_id'])->first();
         $ssr = $ssrSetting ? json_decode($ssrSetting->ssr_value, true) : [];
@@ -888,7 +874,6 @@ class FlightCommController extends Controller
             compact(
                 'flight_details',
                 'flight_messages',
-                'chat_flight',
                 'aircraftTypes',
                 'aircrafts',
                 'flight_numbers',
