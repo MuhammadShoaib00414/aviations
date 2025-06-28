@@ -1141,6 +1141,8 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');
             Route::get('/aircraft-registrations/{type_id}', [AircraftTypeController::class, 'showAircraftByType'])->name('aircraft.registrations.byType');
             Route::get('/show-aircraft/{type_id}', [AircraftTypeController::class, 'showAircraftReg'])->name('aircraft_reg_data');
+            Route::post('/admin/aircraft_registration/update-config', [AircraftTypeController::class, 'updateConfig']);
+
 
             Route::get('/admin/airport/subfleet/{id}', [AirportController::class, 'subFleet'])->name('airport-subfleet.index');
             Route::get('/admin/airport/aircraft_registration/{id}', [AirportController::class, 'aircraftRegistration'])->name('airport-aircraft_registration.index');
