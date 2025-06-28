@@ -95,13 +95,18 @@ class FlightPositionController extends Controller
     {
        
         $code = ClientConfiguration::first()->value('country_code') ?? 'DE';
+        if ($code == "GD") {
+            $zoom = 6;
+        } else {
+            $zoom = 5;
+        }
         $response = Http::get("https://restcountries.com/v3.1/alpha/{$code}");
         if ($response->successful() && isset($response[0]['latlng'])) {
             $latlng = $response[0]['latlng'];
             return [
                 'lat' => $latlng[0],
                 'lng' => $latlng[1] - -5,
-                'zoom' => 5
+                'zoom' => $zoom
             ];
         }
 
@@ -158,11 +163,11 @@ class FlightPositionController extends Controller
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
-            ->whereIn('flight_id', $flights_id)
+             ->whereIn('flight_id', $flights_id)
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
-            //  ->limit(2)
+            //  ->limit(5)
             ->get();
      
         // Get all waypoints for each flight to draw complete roadmap
@@ -292,6 +297,7 @@ class FlightPositionController extends Controller
                 continue;
 
             $airline_picture = $airline->picture ?? '';
+            $airline_lata = $airline->iata ?? '';
             $airline_name = $airline->name ?? '';
 
             // Parse times once
@@ -397,7 +403,8 @@ class FlightPositionController extends Controller
                 'tooltip_timings' => $tooltip_timings,
                 'delays_html' => $delays_html,
                 'pax_tooltip' => $pax_tooltip,
-                'total_bags' => $total_bags
+                'total_bags' => $total_bags,
+                'airline_lata' => $airline_lata
             ]);
 
 
@@ -564,9 +571,14 @@ class FlightPositionController extends Controller
                 $eta_display = ' <span class="eta-badge text-red" style="font-size: 8px;">EA ' . $eta_time . '</span>';
             }
         }
-        
+        $imageHtml = '';
+        if ($data['airline_lata'] == "BA") {
+            $imageHtml = '<img src="/storage/airline_img/airline_tumb.png" class="w-15px mt-n1 me-3 ms-n3" alt="" style="flex-shrink: 0;" />';
+        }
         return '<div class="fs-8 py-1 px-1 last_updated_date_class' . $data['tooltip_cross_class'] . '">
-                    <div class="flight-info-section"><img src="' . ('/storage/airline_img/airline_tumb.png') . '" class="w-15px mt-n1 me-3 ms-n3" alt="" style="flex-shrink: 0;" /><span class="fs-9 ms-n2">'  . $data['flight_info'] .'</span>
+                    <div class="flight-info-section">
+                    ' . $imageHtml . '
+                    <span class="fs-9 ms-n2">'  . $data['flight_info'] .'</span>
                         <div style="font-size: 8px; font-weight: 300; line-height: 1.1;">
                         <div class="mb-0">'. $data['aircraft_regisration'] . '  ' . $data['aircraft_type_icao'] .'</div>
                             <div class="mb-0 text-start">' . $data['departureAirport'] . '-' . $data['arrivalAirport']  . $eta_display .  '</div>
