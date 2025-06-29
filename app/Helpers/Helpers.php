@@ -6899,18 +6899,26 @@ if (!function_exists('flightAware15Min')) {
                         $history_data['old_call_sign'] = $flight_q->call_sign;
                     }
 
-                    if (empty($flight_q->gate) && !empty($flight_data['gate_destination'])) {
-                        $update_data['gate'] = $flight_data['gate_destination'];
+                    if (empty($flight_q->gate_dep) && !empty($flight_data['gate_destination'])) {
+                        $update_data['gate_dep'] = $flight_data['gate_destination'];
+
+                        $history_data['gate_dep'] = $flight_data['gate_destination'];
+                        $history_data['old_gate_dep'] = $flight_q->gate_dep;
+                        /*$update_data['gate'] = $flight_data['gate_destination'];
 
                         $history_data['gate'] = $flight_data['gate_destination'];
-                        $history_data['old_gate'] = $flight_q->gate;
+                        $history_data['old_gate'] = $flight_q->gate;*/
                     }
 
-                    if (empty($flight_q->gate_dep) && !empty($flight_data['gate_origin'])) {
-                        $update_data['gate_dep'] = $flight_data['gate_origin'];
+                    if (empty($flight_q->gate) && !empty($flight_data['gate_origin'])) {
+                        $update_data['gate'] = $flight_data['gate_origin'];
+
+                        $history_data['gate'] = $flight_data['gate_origin'];
+                        $history_data['old_gate'] = $flight_q->gate;
+                        /*$update_data['gate_dep'] = $flight_data['gate_origin'];
 
                         $history_data['gate_dep'] = $flight_data['gate_origin'];
-                        $history_data['old_gate_dep'] = $flight_q->gate_dep;
+                        $history_data['old_gate_dep'] = $flight_q->gate_dep;*/
                     }
 
                     Log::info('Flight Update function flightAware15Min ' . $fr_status . ' ' . $flight_q->flight_info . ' ' . $flight_q->id . ' datetime ' . $flight_q->flight_datetime . ' record: ' . json_encode($flight_data));
@@ -7538,18 +7546,26 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                         $history_data['old_call_sign'] = $flight_q->call_sign;
                     }
 
-                    if (empty($flight_q->gate) && !empty($flight_data['gate_destination'])) {
-                        $update_data['gate'] = $flight_data['gate_destination'];
+                    if (empty($flight_q->gate_dep) && !empty($flight_data['gate_destination'])) {
+                        $update_data['gate_dep'] = $flight_data['gate_destination'];
+
+                        $history_data['gate_dep'] = $flight_data['gate_destination'];
+                        $history_data['old_gate_dep'] = $flight_q->gate;
+                        /*$update_data['gate'] = $flight_data['gate_destination'];
 
                         $history_data['gate'] = $flight_data['gate_destination'];
-                        $history_data['old_gate'] = $flight_q->gate;
+                        $history_data['old_gate'] = $flight_q->gate;*/
                     }
 
-                    if (empty($flight_q->gate_dep) && !empty($flight_data['gate_origin'])) {
-                        $update_data['gate_dep'] = $flight_data['gate_origin'];
+                    if (empty($flight_q->gate) && !empty($flight_data['gate_origin'])) {
+                        $update_data['gate'] = $flight_data['gate_origin'];
+
+                        $history_data['gate'] = $flight_data['gate_origin'];
+                        $history_data['old_gate'] = $flight_q->gate_dep;
+                        /*$update_data['gate_dep'] = $flight_data['gate_origin'];
 
                         $history_data['gate_dep'] = $flight_data['gate_origin'];
-                        $history_data['old_gate_dep'] = $flight_q->gate_dep;
+                        $history_data['old_gate_dep'] = $flight_q->gate_dep;*/
                     }
 
                     Log::info('Flight Update updateFlightByFlightAwareJob ID:' . $flight_q->id . ' FN:' . $flight_q->flight_info . ' record: ' . json_encode($update_data));
