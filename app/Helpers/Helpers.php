@@ -12782,4 +12782,121 @@ function SaveUserActivity(array $params)
     ]);
 }
 
+
+if (!function_exists('syncAircraft')) {
+    function syncAircraft()
+    {
+        $ac = Aircraft::whereNotNull('iata_code')->where('is_update',0)->first();
+        if (!empty($ac)) {
+            if (!empty($ac->iata_code)) {
+                $response = Http::withHeaders([
+                    'x-rapidapi-host' => 'flightradar24-com.p.rapidapi.com',
+                    'x-rapidapi-key' => '550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488',
+                ])->get('https://flightradar24-com.p.rapidapi.com/v2/flights/search', [
+                    'query' => $ac->iata_code,
+                ]);
+
+                if ($response->successful()) {
+                    $data = $response->json();
+                    if (!empty($data['results'][0]['detail'])) {
+                        $aircraftData = ($data['results'][0]['detail']) ?? null;
+                        if ($aircraftData) {
+                            $hex_code = $aircraftData['hex'] ?? null;
+                            $ac_type = $aircraftData['equip'] ?? null;
+                            if (!empty($ac_type)) {
+                                $aricraft_type = AircraftType::where("icao",$ac_type)->first();
+                                if (!empty($aricraft_type)) {
+                                    $r = $ac->update([
+                                        'aircraft_type_id'  =>  $aricraft_type->id,
+                                        'hex_code'  =>  $hex_code
+                                    ]);
+                                    if ($r) {
+                                        $ac->update(['is_update' => 1]);
+                                    } else {
+                                        $ac->update(['is_update' => 7]);
+                                    }
+                                } else {
+                                    $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($ac_type) {
+                                        $q->where('icao', $ac_type)
+                                            ->orWhere('iata', $ac_type);
+                                    })->first();
+                                    if (!empty($mat)) {
+                                        $aricraft_type = AircraftType::create([
+                                            'airline_id' => $ac->airline_id,
+                                            'aircraft_type_master_id' => $mat->id,
+                                            'name' => $mat->name,
+                                            'icao' => $mat->icao,
+                                            'iata_name' => $mat->iata,
+                                        ]);
+                                        if (!empty($aricraft_type)) {
+                                            $r = $ac->update([
+                                                'aircraft_type_id'  =>  $aricraft_type->id,
+                                                'hex_code'  =>  $hex_code
+                                            ]);
+                                            if ($r) {
+                                                $ac->update(['is_update' => 1]);
+                                            } else {
+                                                $ac->update(['is_update' => 7]);
+                                            }
+                                        } else {
+                                            $ac->update(['is_update' => 9]);
+                                        }
+                                    } else {
+                                        $icao = null;
+                                        $iata = null;
+                                        if (strlen($ac_type) == 3) {
+                                            $iata = $ac_type;
+                                        } else {
+                                            $icao = $ac_type;
+                                        }
+                                        $mat = \App\Models\Admin\MasterAircraftType::create([
+                                            'icao' => $icao,
+                                            'iata' => $iata,
+                                        ]);
+
+                                        if (!empty($mat)) {
+                                            $aricraft_type = AircraftType::create([
+                                                'airline_id' => $ac->airline_id,
+                                                'aircraft_type_master_id' => $mat->id,
+                                                'icao' => $mat->icao,
+                                                'iata' => $mat->iata,
+                                            ]);
+                                            if (!empty($aricraft_type)) {
+                                                $r = $ac->update([
+                                                    'aircraft_type_id'  =>  $aricraft_type->id,
+                                                    'hex_code'  =>  $hex_code
+                                                ]);
+                                                if ($r) {
+                                                    $ac->update(['is_update' => 1]);
+                                                } else {
+                                                    $ac->update(['is_update' => 7]);
+                                                }
+                                            } else {
+                                                $ac->update(['is_update' => 11]);
+                                            }
+                                        } else {
+                                            $ac->update(['is_update' => 10]);
+                                        }
+                                    }
+                                }
+                            } else {
+                                $ac->update(['is_update' => 5]);
+                            }
+                        } else {    
+                            $ac->update(['is_update' => 4]);
+                        }
+                    } else {
+                        $ac->update(['is_update' => 3]);
+                    }
+                } else {
+                    $ac->update(['is_update' => 2]);
+                }
+            } else {
+                $ac->update(['is_update' => 8]);
+            }
+        }
+        
+    }
+}
+
 // Example usage:

@@ -105,7 +105,7 @@ class Kernel extends ConsoleKernel
 
         // $schedule->command('send:delay-notifications')->everyMinute();
 
-
+        $schedule->command('sync-aircraft-fr')->everyMinute();
     }
 
     /**
