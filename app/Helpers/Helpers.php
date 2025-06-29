@@ -12799,7 +12799,12 @@ if (!function_exists('syncAircraft')) {
                 if ($response->successful()) {
                     $data = $response->json();
                     if (!empty($data['results'][0]['detail'])) {
-                        $aircraftData = ($data['results'][0]['detail']) ?? null;
+                        $aircraftData  = "";
+                        if (count($data['results']) == 2) {
+                            $aircraftData = ($data['results'][1]['detail']) ?? null;
+                        } else {
+                            $aircraftData = ($data['results'][0]['detail']) ?? null;
+                        }
                         if ($aircraftData) {
                             $hex_code = $aircraftData['hex'] ?? null;
                             $ac_type = $aircraftData['equip'] ?? null;
@@ -12895,7 +12900,6 @@ if (!function_exists('syncAircraft')) {
                 $ac->update(['is_update' => 8]);
             }
         }
-        
     }
 }
 

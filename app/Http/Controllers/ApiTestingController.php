@@ -157,7 +157,8 @@ PX180";
 
     public function deleteRawFlights()
     {
-        /*syncAircraft();
+        syncAircraft();
+        /*
         die();
         $acts = \App\Models\Admin\AircraftType::whereNull('icao')->get();
         foreach ($acts as $key => $act) {
