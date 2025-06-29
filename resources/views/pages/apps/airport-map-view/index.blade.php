@@ -1671,6 +1671,7 @@
             var markers = {};
             var airportMarkers = {};
             var trajectoryLines = {}; // Track trajectory lines for each flight
+            var trajectoryVisibility = {}; // Track visibility state of trajectory lines for each flight
 
             function createMarkerWithLabel(point, iconColor, index) {
                 console.log('point createMarkerWithLabel', point);
@@ -1826,6 +1827,44 @@
                     }
                 });
 
+                // Add click handler to toggle trajectory visibility
+                marker.on('click', function (e) {
+                    // Determine flight ID for this marker
+                    let flightId = point.flight_position?.flight_id || `flight_${index}`;
+                    
+                    // Toggle trajectory visibility
+                    if (trajectoryVisibility[flightId] !== undefined) {
+                        if (trajectoryVisibility[flightId]) {
+                            // Hide trajectory and waypoints
+                            if (trajectoryLines[flightId]) {
+                                map.removeLayer(trajectoryLines[flightId]);
+                            }
+                            // Hide all waypoint markers for this flight
+                            Object.keys(trajectoryLines).forEach(key => {
+                                if (key.startsWith(flightId + '_waypoint_')) {
+                                    map.removeLayer(trajectoryLines[key]);
+                                }
+                            });
+                            trajectoryVisibility[flightId] = false;
+                        } else {
+                            // Show trajectory and waypoints
+                            if (trajectoryLines[flightId]) {
+                                map.addLayer(trajectoryLines[flightId]);
+                            }
+                            // Show all waypoint markers for this flight
+                            Object.keys(trajectoryLines).forEach(key => {
+                                if (key.startsWith(flightId + '_waypoint_')) {
+                                    map.addLayer(trajectoryLines[key]);
+                                }
+                            });
+                            trajectoryVisibility[flightId] = true;
+                        }
+                    }
+                    
+                    // Prevent event bubbling
+                    e.originalEvent.stopPropagation();
+                });
+
                 return group;
             }
 
@@ -1859,8 +1898,11 @@
                                 interactive: false
                             });
 
+                            // Initially hide the trajectory line
                             trajectoryLine.addTo(map);
+                            map.removeLayer(trajectoryLine);
                             trajectoryLines[flightId] = trajectoryLine;
+                            trajectoryVisibility[flightId] = false;
                         } else if (trajectory.waypoints.length === 1) {
                             // For single waypoint, draw a short, light line
                             const singleWaypoint = trajectory.waypoints[0];
@@ -1881,38 +1923,55 @@
                                 interactive: false
                             });
 
+                            // Initially hide the trajectory line
                             shortLine.addTo(map);
+                            map.removeLayer(shortLine);
                             trajectoryLines[flightId] = shortLine;
+                            trajectoryVisibility[flightId] = false;
                         }
 
                         // Add waypoint markers (except the last one where aircraft will be)
                         trajectory.waypoints.forEach((waypoint, wpIndex) => {
                             if (wpIndex < trajectory.waypoints.length - 1) {
-                                let markerColor, markerTooltip;
+                                let markerColor, markerTooltip, markerWeight;
 
                                 if (wpIndex === 0) {
                                     markerColor = '#28a745';
-                                    markerTooltip = 'Start Position';
+                                    markerWeight = 2;
+                                    markerTooltip = `Start Position<br/>
+                                        Lat: ${waypoint.lat ? waypoint.lat.toFixed(6) : 'N/A'}<br/>
+                                        Lng: ${waypoint.lon ? waypoint.lon.toFixed(6) : 'N/A'}
+                                        ${waypoint.time ? '<br/>Time: ' + waypoint.time : ''}
+                                        ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
+                                        ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}`;
                                 } else {
                                     markerColor = '#ffc107';
-                                    markerTooltip = `Waypoint ${wpIndex + 1}`;
+                                    markerWeight = 1; // Make yellow circles thinner
+                                    markerTooltip = `Waypoint ${wpIndex + 1}<br/>
+                                        Lat: ${waypoint.lat ? waypoint.lat.toFixed(6) : 'N/A'}<br/>
+                                        Lng: ${waypoint.lon ? waypoint.lon.toFixed(6) : 'N/A'}
+                                        ${waypoint.time ? '<br/>Time: ' + waypoint.time : ''}
+                                        ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
+                                        ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}`;
                                 }
 
                                 const waypointMarker = L.circleMarker([waypoint.lat, waypoint.lon], {
                                     radius: 4,
                                     fillColor: markerColor,
                                     color: '#ffffff',
-                                    weight: 2,
+                                    weight: markerWeight,
                                     opacity: 1,
                                     fillOpacity: 0.9,
-                                    interactive: false
+                                    interactive: true // Make interactive for hover tooltips
                                 });
 
+                                // Initially hide the waypoint marker
                                 waypointMarker.addTo(map);
+                                map.removeLayer(waypointMarker);
                                 waypointMarker.bindTooltip(markerTooltip, {
                                     permanent: false,
                                     direction: 'top',
-                                    className: 'trajectory-tooltip'
+                                    className: wpIndex === 0 ? 'trajectory-tooltip start-position-tooltip' : 'trajectory-tooltip waypoint-tooltip'
                                 });
 
                                 trajectoryLines[flightId + '_waypoint_' + wpIndex] = waypointMarker;
@@ -2343,18 +2402,36 @@ display:none !important
 
                 /* Trajectory line styling */
                 .trajectory-tooltip {
-                    background: rgba(40, 167, 69, 0.9) !important;
+                    background: rgba(40, 167, 69, 0.95) !important;
                     color: white !important;
                     border: none !important;
-                    border-radius: 4px !important;
+                    border-radius: 6px !important;
                     font-size: 11px !important;
                     font-weight: 500 !important;
-                    padding: 4px 8px !important;
-                    box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
+                    padding: 8px 10px !important;
+                    box-shadow: 0 3px 8px rgba(0,0,0,0.3) !important;
+                    min-width: 160px !important;
+                    line-height: 1.4 !important;
                 }
 
                 .trajectory-tooltip::before {
-                    border-top-color: rgba(40, 167, 69, 0.9) !important;
+                    border-top-color: rgba(40, 167, 69, 0.95) !important;
+                }
+
+                /* Waypoint tooltip content styling */
+                .leaflet-tooltip-content {
+                    white-space: nowrap !important;
+                }
+
+                /* Yellow waypoint specific styling */
+                .leaflet-tooltip.trajectory-tooltip {
+                    background: rgba(255, 193, 7, 0.95) !important;
+                    color: #333 !important;
+                    font-weight: 600 !important;
+                }
+
+                .leaflet-tooltip.trajectory-tooltip::before {
+                    border-top-color: rgba(255, 193, 7, 0.95) !important;
                 }
 
                 /* Trajectory line z-index (below aircraft but above map) */
