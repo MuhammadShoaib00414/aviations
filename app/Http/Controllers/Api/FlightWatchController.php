@@ -730,6 +730,14 @@ class FlightWatchController extends Controller
             $arr_time = $this->calculateArrivalTime($schedule);
 
             $flt_info = $this->calculateFlightInfo($schedule);
+            
+
+            $gate = "";
+            if (in_array($schedule->departure_airport_id, $h_airports)) {
+                $gate = $schedule->flight?->gate_dep;
+            } elseif (in_array($schedule->arrival_airport_id, $h_airports)) {
+                $gate = $schedule->flight?->gate;
+            }
 
             $data = [
                 'flight_id' => $schedule->id,
@@ -742,7 +750,8 @@ class FlightWatchController extends Controller
                 'departure_date' => formatTimestamps($departureTime),
                 'arrival_date' => formatTimestamps($arrivalTime),
                 'pos' => ' ',
-                'gate' => $schedule->flight?->gate,
+                'gate' => $gate,
+                // 'gate' => $schedule->flight?->gate,
                 'ckin' => $schedule->flight?->ckin_num ? $schedule->flight?->ckin_num : ' ',
                 'pax_string' => $pax_string,
                 'pax_total' => $pax_total,
