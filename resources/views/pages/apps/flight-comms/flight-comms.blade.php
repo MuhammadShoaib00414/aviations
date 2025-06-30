@@ -2076,33 +2076,35 @@
 
                 $(document).on('click', '.saveFlightCommsButton', function () {
                     var clickTab = $(this).attr('href');
+                    console.log(clickTab);
+
                     switch (clickTab) {
                         case '#chkin':
-                            $('#chatSaveChangesTop').attr('onclick', 'check_in_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'check_in_save()');
                             break;
                         case '#ssr':
-                            $('#chatSaveChangesTop').attr('onclick', 'ssr_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'ssr_save()');
                             break;
                         case '#arr':
-                            $('#chatSaveChangesTop').attr('onclick', 'arr_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'arr_save()');
                             break;
                         case '#pts':
-                            $('#chatSaveChangesTop').attr('onclick', 'pts_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'pts_save()');
                             break;
                         case '#dsr':
-                            $('#chatSaveChangesTop').attr('onclick', 'dsr_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'dsr_save()');
                             break;
                         case '#fhr':
-                            $('#chatSaveChangesTop').attr('onclick', 'fhr_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'fhr_save()');
                             break;
                         case '#staff':
-                            $('#chatSaveChangesTop').attr('onclick', 'staff_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'staff_save()');
                             break;
                         case '#occ':
-                            $('#chatSaveChangesTop').attr('onclick', 'occ_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'occ_save()');
                             break;
                         default:
-                            $('#chatSaveChangesTop').attr('onclick', 'trc_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'trc_save()');
                             break;
                     }
                 });
@@ -2216,10 +2218,10 @@
             async function fetchUnreadCountsOptimized2(userId, flightIds = []) {
                 const db = window.db;
                 const unreadCountMap = {};
-                
+
                 const promises = flightIds.map(async (flightId) => {
                     const messagesRef = window.collection(db, "chats", String(flightId), "messages");
-                    
+
                     try {
                         // ✅ First get messages that user has NOT read (more efficient)
                         const unreadQuery = window.query(
@@ -2228,25 +2230,25 @@
                             window.orderBy("created_at", "desc"),
                             window.limit(30)
                         );
-                        
+
                         const unreadSnapshot = await window.getDocs(unreadQuery);
                         let unreadCount = 0;
-                        
+
                         // Additional client-side filtering for safety
                         unreadSnapshot.forEach(docSnap => {
                             const data = docSnap.data();
                             const read_by = data.read_by || [];
-                            
+
                             // Only count if user is sender AND not in read_by
                             if (data.sender_id !== userId && !read_by.includes(userId)) {
                                 unreadCount++;
                             }
                         });
-                        
+
                         if (unreadCount > 0) {
                             unreadCountMap[flightId] = unreadCount;
                         }
-                        
+
                         // Check if any messages exist
                         const anyMessageQuery = window.query(
                             messagesRef,
@@ -2254,38 +2256,38 @@
                         );
                         const anySnapshot = await window.getDocs(anyMessageQuery);
                         unreadCountMap[flightId + "_total"] = anySnapshot.empty ? 0 : 1;
-                        
+
                     } catch (error) {
                         console.log(`Error fetching unread for ${flightId}:`, error);
-                        
+
                         // Fallback to client-side filtering
                         const allQuery = window.query(
                             messagesRef,
                             window.orderBy("created_at", "desc"),
                             window.limit(30)
                         );
-                        
+
                         const allSnapshot = await window.getDocs(allQuery);
                         let unreadCount = 0;
                         let hasMessages = false;
-                        
+
                         allSnapshot.forEach(docSnap => {
                             const data = docSnap.data();
                             hasMessages = true;
                             const read_by = data.read_by || [];
-                            
+
                             if (data.sender_id !== userId && !read_by.includes(userId)) {
                                 unreadCount++;
                             }
                         });
-                        
+
                         if (unreadCount > 0) {
                             unreadCountMap[flightId] = unreadCount;
                         }
                         unreadCountMap[flightId + "_total"] = hasMessages ? 1 : 0;
                     }
                 });
-                
+
                 await Promise.all(promises);
                 return unreadCountMap;
             }
@@ -2322,9 +2324,9 @@
                 await Promise.all(promises);
                 return unreadCountMap;
             } --}}
-            
 
-            
+
+
 
             function removeFlightFromUrl() {
                 let currentUrl = window.location.href;
