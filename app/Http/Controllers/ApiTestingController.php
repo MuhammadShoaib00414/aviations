@@ -157,6 +157,20 @@ PX180";
 
     public function deleteRawFlights()
     {
+        syncAircraft();
+        /*
+        die();
+        $acts = \App\Models\Admin\AircraftType::whereNull('icao')->get();
+        foreach ($acts as $key => $act) {
+            $mat = \App\Models\Admin\MasterAircraftType::where('id',$act->aircraft_type_master_id)->first();
+            if (!empty($mat)) {
+                $act->update([
+                    'iata_name' =>  $mat->iata,  
+                    'icao'      =>  $mat->icao,
+                ]);
+            }
+        }
+        die("Done");*/
         /*$h_airports = Cache::remember('h_airports', 3600, function() {
             return Airport::where('handling_airport', 1)->pluck('id')->toArray();
         });
@@ -228,7 +242,7 @@ PX180";
         }*/
 
 
-        $flights =  Flight::whereIn('id', [124,149,183,230,245,267,309,373,359,394,399,410,412,415,420,424,428,438,442,512,1125,669,1092,678,1132,1151,1457,1466,1521,1522,1526,1080,1041,612,737,1175,1480,1495,1535,1311,1324,1481,1520,1116,1534,1192])->get();
+        /*$flights =  Flight::whereIn('id', [124,149,183,230,245,267,309,373,359,394,399,410,412,415,420,424,428,438,442,512,1125,669,1092,678,1132,1151,1457,1466,1521,1522,1526,1080,1041,612,737,1175,1480,1495,1535,1311,1324,1481,1520,1116,1534,1192])->get();
         if (isset($flights) && count($flights) > 0) {
             foreach ($flights as $key => $flight) {
                 \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
@@ -243,7 +257,7 @@ PX180";
                 }
                 $flight->forceDelete(); 
             }
-        }
+        }*/
 
 
     }

@@ -76,8 +76,8 @@ class ScrapeFlightPosition extends Command
 
         $airlineCodesByInstance = [
             'https://global.avsysdev.com' => ['BA', 'AI'], // British Airways and Air India
-            'https://dhs.avsysdev.com'    => ['X3'],       // TUIfly
-            'https://asg.avsysdev.com'    => 'ALL',        // All airlines
+            'https://dhs.avsysdev.com'    => ['X3','PC'],       // TUIfly
+            'https://asg.avsysdev.com'    => ['ALL'],        // All airlines
         ];
 
         $airlineCodes = $airlineCodesByInstance[$currentUrl] ?? [];

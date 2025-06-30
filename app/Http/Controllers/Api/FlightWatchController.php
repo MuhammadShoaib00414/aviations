@@ -730,6 +730,14 @@ class FlightWatchController extends Controller
             $arr_time = $this->calculateArrivalTime($schedule);
 
             $flt_info = $this->calculateFlightInfo($schedule);
+            
+
+            $gate = "";
+            if (in_array($schedule->departure_airport_id, $h_airports)) {
+                $gate = $schedule->flight?->gate_dep;
+            } elseif (in_array($schedule->arrival_airport_id, $h_airports)) {
+                $gate = $schedule->flight?->gate;
+            }
 
             $data = [
                 'flight_id' => $schedule->id,
@@ -742,7 +750,8 @@ class FlightWatchController extends Controller
                 'departure_date' => formatTimestamps($departureTime),
                 'arrival_date' => formatTimestamps($arrivalTime),
                 'pos' => ' ',
-                'gate' => $schedule->flight?->gate,
+                'gate' => $gate,
+                // 'gate' => $schedule->flight?->gate,
                 'ckin' => $schedule->flight?->ckin_num ? $schedule->flight?->ckin_num : ' ',
                 'pax_string' => $pax_string,
                 'pax_total' => $pax_total,
@@ -2701,7 +2710,7 @@ private function calculateFlightInfo($schedule)
                         $message_type = Str::before($message_body, "\n");
                     }
                     if (IMAPMsgs::where(['message' => $message_body])->whereDate('received_datetime', $my_time->format('Y-m-d'))->count() == 0) {
-                        $new_message    = IMAPMsgs::create([
+                        $data = [
                             'message_type'      => trim($message_type),
                             'message_no'        => $message_id,
                             'message'           => $message_body,
@@ -2710,13 +2719,16 @@ private function calculateFlightInfo($schedule)
                             'attachment'        => "",
                             'received_datetime' => $message_received,
                             'created_at'        => Carbon::now('UTC')->toDateTimeString(),
-                        ]);
+                        ];
+                        $new_message    = IMAPMsgs::create($data);
                         /*
                          * ==========================================
                          * Creating Flight Schedule for new Message
                          * ==========================================
                          * */
                         createFlightSchedule($new_message);
+                    } else {
+                        return response->message("Message already exist");
                     }
                 }
             }
