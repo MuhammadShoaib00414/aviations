@@ -1,71 +1,72 @@
 <style>
-.timeline-groups-text {
-  -webkit-touch-callout: none;
-    -webkit-user-select: none;
-     -khtml-user-select: none;
-       -moz-user-select: none;
+    .timeline-groups-text {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -khtml-user-select: none;
+        -moz-user-select: none;
         -ms-user-select: none;
-            user-select: none;
-        }
- 
- .timeline-groups-text {
-    display: inline-block;
-    width: 100%;
-    padding: 2px 8px;
-}
+        user-select: none;
+    }
 
-.timeline-groups-text .item-employee,
-.timeline-groups-text .color-green {
-    display: inline-block;
-    width: 100%;
-}
+    .timeline-groups-text {
+        display: inline-block;
+        width: 100%;
+        padding: 2px 8px;
+    }
 
-.isclone .timeline-axis-grid.timeline-axis-grid-minor {
-  height: 27px !important;
-}
+    .timeline-groups-text .item-employee,
+    .timeline-groups-text .color-green {
+        display: inline-block;
+        width: 100%;
+    }
+
+    .isclone .timeline-axis-grid.timeline-axis-grid-minor {
+        height: 27px !important;
+    }
 
 
-.tooltip-wrapper {
-  display: flex;
-  position: relative;
-  height: 32px;
-  align-items: center;
-}
+    .tooltip-wrapper {
+        display: flex;
+        position: relative;
+        height: 32px;
+        align-items: center;
+    }
 
-.tooltip-trigger {
-  cursor: pointer;
-  outline: none;
-  margin-left: 10px;
-  min-width: 20px;
-  border-radius: 20px;
-  border: 1px solid #ddd;
-  width: 20px;
-  height: 20px;
-  line-height: 10px;
-  transform: scale(0.7);
-}
+    .tooltip-trigger {
+        cursor: pointer;
+        outline: none;
+        margin-left: 10px;
+        min-width: 20px;
+        border-radius: 20px;
+        border: 1px solid #ddd;
+        width: 20px;
+        height: 20px;
+        line-height: 10px;
+        transform: scale(0.7);
+    }
 
-.show-tooltip .tooltip-content {
-    display: inline-block;
-}
-.tooltip-content {
-  /* visibility: hidden; */
-  /* opacity: 0; */
-  display: none;
-  position: absolute;
-  padding: 8px 12px;
-  background: #333;
-  color: #fff;
-  border-radius: 6px;
-  transition: opacity 0.3s ease;
-  white-space: normal;
-  font-size: 10px;
-  z-index: 1;
-  pointer-events: none;
-  min-width: 100%;
-}
+    .show-tooltip .tooltip-content {
+        display: inline-block;
+    }
 
-/* 👉 IMPORTANT: hover to show tooltip 
+    .tooltip-content {
+        /* visibility: hidden; */
+        /* opacity: 0; */
+        display: none;
+        position: absolute;
+        padding: 8px 12px;
+        background: #333;
+        color: #fff;
+        border-radius: 6px;
+        transition: opacity 0.3s ease;
+        white-space: normal;
+        font-size: 10px;
+        z-index: 1;
+        pointer-events: none;
+        min-width: 100%;
+    }
+
+    /* 👉 IMPORTANT: hover to show tooltip
 
 .tooltip-wrapper .tooltip-trigger:hover + .tooltip-content {
   visibility: visible;
@@ -73,41 +74,41 @@
   pointer-events: auto;
 } */
 
-/* Tooltip positioning */
-.tooltip-top {
-  bottom: 125%;
-  left: 50%;
-  transform: translateX(-50%);
-}
+    /* Tooltip positioning */
+    .tooltip-top {
+        bottom: 125%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
 
-/* Arrow */
-.tooltip-content::after {
-  content: "";
-  position: absolute;
-  border-width: 5px;
-  border-style: solid;
-}
+    /* Arrow */
+    .tooltip-content::after {
+        content: "";
+        position: absolute;
+        border-width: 5px;
+        border-style: solid;
+    }
 
-.tooltip-top::after {
-  top: 100%;
-  left: 94%;
-  transform: translateX(-50%);
-  border-color: #333 transparent transparent transparent;
-}
+    .tooltip-top::after {
+        top: 100%;
+        left: 94%;
+        transform: translateX(-50%);
+        border-color: #333 transparent transparent transparent;
+    }
+    
 </style>
 
 <script>
-
-function handleTooltip() {
+    function handleTooltip() {
         document.querySelectorAll('.tooltip-trigger').forEach(button => {
-            button.addEventListener('mouseup', function (e) {
+            button.addEventListener('mouseup', function(e) {
                 e.stopPropagation(); // prevent drag conflict
-                
+
                 const wrapper = this.closest('.tooltip-wrapper');
-                    wrapper.classList.toggle('show-tooltip');
+                wrapper.classList.toggle('show-tooltip');
             });
-        }); 
-};
+        });
+    };
 </script>
 
 <div class="flight_watch_container">
@@ -140,8 +141,8 @@ function handleTooltip() {
                                     {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
                                 </button>
                             </span>
-                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit" style="background: #016064d6 !important"
-                                value="submit">Submit</button>
+                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit"
+                                style="background: #016064d6 !important" value="submit">Submit</button>
                         </div>
                     </form>
 
@@ -153,7 +154,8 @@ function handleTooltip() {
                         @foreach ($dates as $date)
                             <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2' : '' }}"
                                 style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6;">
-                                <a href="#" class="custom_date_selector" id="{{ $date }}" style="color:#016064d6">
+                                <a href="#" class="custom_date_selector" id="{{ $date }}"
+                                    style="color:#016064d6">
                                     <p class="m-0 p-0 fw-bold">{{ $date }}</p>
                                 </a>
                             </div>
@@ -172,11 +174,40 @@ function handleTooltip() {
                 </div> 
             </div> --}}
             <div class=" col-lg-3 col-xl-3 px-0 my-2 col-sm-6">
-           
-            <button id="resetDraff" type="submit" class="submitButton h-30px submitButton-red d-flex justify-content-between  align-items-center  float-end ">Reset<i class="fa-save fa-solid"></i></button>
-                <button id="saveDraff" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Save<i class="fa-save fa-solid"></i></button>
-                <button id="publishData" type="submit" class="submitButton h-30px submitButton-blue d-flex justify-content-between  align-items-center  float-end ">Publish<i class="fa-save fa-solid"></i></button>
-                <button id="autoAssign" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Assign<i class="fa-save fa-solid"></i></button>
+
+                {{-- <button id="resetDraff" type="submit"
+                    class="submitButton h-30px submitButton-red d-flex justify-content-between  align-items-center  float-end ">Reset<i
+                        class="fa-save fa-solid"></i></button>
+                <button id="saveDraff" type="submit"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Save<i
+                        class="fa-save fa-solid"></i></button>
+                <button id="publishData" type="submit"
+                    class="submitButton h-30px submitButton-blue d-flex justify-content-between  align-items-center  float-end ">Publish<i
+                        class="fa-save fa-solid"></i></button>
+                <button id="autoAssign" type="submit"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Assign<i
+                        class="fa-save fa-solid"></i></button> --}}
+                {{-- <button id="autoEmployee" type="submit"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Allocate
+                    Employee<i class="fa-save fa-solid"></i></button>
+                <button id="autoGenerate" type="submit"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Generate<i
+                        class="fa-save fa-solid"></i></button> --}}
+                <!-- Allocate Employee Button -->
+                <!-- Allocate Employee Button -->
+                <button id="autoEmployee" type="submit"
+                    class="submitButton h-35px submitButton-blue d-flex justify-content-center align-items-center float-end"
+                    style="width: 180px;">
+                    <i class="fa-solid fa-user-check me-2"></i> Allocate Employee
+                </button>
+
+                <!-- Generate Button -->
+                <button id="autoGenerate" type="submit"
+                    class="submitButton h-35px submitButton-green d-flex justify-content-center align-items-center float-end"
+                    style="width: 100px;">
+                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Generate
+                </button>
+
                 {{-- <div class="input-group">
                     <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
@@ -208,14 +239,14 @@ function handleTooltip() {
 
     </div>
     <div class="row align-items-center align-self-center">
-    
-    <div class="d-flex justify-content-between align-items-center w-100">
 
-        <!-- <button id="resetCopy" type="submit" class="submitButton h-30px submitButton-red d-flex align-items-center">
+        <div class="d-flex justify-content-between align-items-center w-100">
+
+            <!-- <button id="resetCopy" type="submit" class="submitButton h-30px submitButton-red d-flex align-items-center">
     Reset <i class="fa-solid fa-copy ms-2"></i>
   </button>    -->
             <div></div>
-            
+
             <select id="timeline_range" name="timeline_range"
                 class="form-control shadow-none w-115px px-2 py-1 border-0 border-top-0">
                 <option value="12">12 Hours View</option>
@@ -228,31 +259,52 @@ function handleTooltip() {
     </div>
     {{-- <div id="fleetwatch_message_block" style="clear: both"></div> --}}
     <div id="timeline-container">
-        
+
         <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
     </div>
     <div class="col-sm-12 d-flex justify-content-center">
-        <span class="color_item flight_color w-50px ADMN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ADMN</span>
-        <span class="color_item flight_color w-50px CKIN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CKIN</span>
-        <span class="color_item flight_color w-50px GATE h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GATE</span>
-        <span class="color_item flight_color w-50px TRC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TRC</span>
-        <span class="color_item flight_color w-50px LOFO h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">LOFO</span>
-        <span class="color_item flight_color w-50px SPVR h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SPVR</span>
-        <span class="color_item flight_color w-50px SECS h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SECS</span>
-        <span class="color_item flight_color w-50px TKTG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TKTG</span>
-        <span class="color_item flight_color w-50px TURN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TURN</span>
-        <span class="color_item flight_color w-50px LDCL h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">LDCL</span>
-        <span class="color_item flight_color w-50px DOCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">DOCC</span>
-        <span class="color_item flight_color w-50px AUX h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">AUX</span>
-        <span class="color_item flight_color w-50px MAAS h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">MAAS</span>
-        <span class="color_item flight_color w-50px SECG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SECG</span>
-        <span class="color_item flight_color w-50px CSD h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CSD</span>
-        <span class="color_item flight_color w-50px FDOC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">FDOC</span>
-        <span class="color_item flight_color w-50px OCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">OCC</span>
+        <span
+            class="color_item flight_color w-50px ADMN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ADMN</span>
+        <span
+            class="color_item flight_color w-50px CKIN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CKIN</span>
+        <span
+            class="color_item flight_color w-50px GATE h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GATE</span>
+        <span
+            class="color_item flight_color w-50px TRC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TRC</span>
+        <span
+            class="color_item flight_color w-50px LOFO h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">LOFO</span>
+        <span
+            class="color_item flight_color w-50px SPVR h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SPVR</span>
+        <span
+            class="color_item flight_color w-50px SECS h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SECS</span>
+        <span
+            class="color_item flight_color w-50px TKTG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TKTG</span>
+        <span
+            class="color_item flight_color w-50px TURN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TURN</span>
+        <span
+            class="color_item flight_color w-50px LDCL h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">LDCL</span>
+        <span
+            class="color_item flight_color w-50px DOCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">DOCC</span>
+        <span
+            class="color_item flight_color w-50px AUX h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">AUX</span>
+        <span
+            class="color_item flight_color w-50px MAAS h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">MAAS</span>
+        <span
+            class="color_item flight_color w-50px SECG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SECG</span>
+        <span
+            class="color_item flight_color w-50px CSD h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CSD</span>
+        <span
+            class="color_item flight_color w-50px FDOC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">FDOC</span>
+        <span
+            class="color_item flight_color w-50px OCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">OCC</span>
         {{-- <span class="color_item flight_color w-50px GHBG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GHBG</span> --}}
-        <span class="color_item flight_color w-50px ASVC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ASVC</span>
-        <span class="color_item flight_color w-50px WOUT h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">WOUT</span>
-        <span class="color_item flight_color w-50px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center" style="background-color: #3558be">OTHER</span>
+        <span
+            class="color_item flight_color w-50px ASVC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ASVC</span>
+        <span
+            class="color_item flight_color w-50px WOUT h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">WOUT</span>
+        <span
+            class="color_item flight_color w-50px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center"
+            style="background-color: #3558be">OTHER</span>
     </div>
     <div class="clearfix"></div>
     <hr class="my-3">
@@ -306,7 +358,7 @@ function handleTooltip() {
                 templateResult: formatAirlineOption,
                 templateSelection: formatAirlineOption
             });
-            
+
             $('#group_id').select2({
                 dropdownAutoWidth: true,
                 templateResult: formatGroupOption,
@@ -325,17 +377,17 @@ function handleTooltip() {
                     return option.text;
                 }
                 var $option = $(
-                    '<div class="airline-option">' +option.text +'</div>'
+                    '<div class="airline-option">' + option.text + '</div>'
                 );
                 return $option;
             }
-            
+
             function formatGroupOption(option) {
                 if (!option.id) {
                     return option.text;
                 }
                 var $option = $(
-                    '<div class="group-option">' +option.text +'</div>'
+                    '<div class="group-option">' + option.text + '</div>'
                 );
                 return $option;
             }
@@ -362,25 +414,26 @@ function handleTooltip() {
                     });
                 }
             });
-            
+
             jQuery('#saveDraff').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val();
-                if(airport_id){
+                if (airport_id) {
                     $('#loader').show()
                     $.ajax({
-                        url: "{{url('api/staff-sequence-draff')}}",
+                        url: "{{ url('api/staff-sequence-draff') }}",
                         method: 'post',
                         data: {
                             'airport_id': airport_id,
                             'date': date,
                         },
-                        success: function (data) {
+                        success: function(data) {
                             $('#loader').hide();
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             $('#loader').hide();
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add draff ";
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr.responseJSON.message : "Failed to add draff ";
                             toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
@@ -390,7 +443,7 @@ function handleTooltip() {
             jQuery('#publishData').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val();
-                if(airport_id){
+                if (airport_id) {
                     $('#loader').show()
                     $.ajax({
                         url: '{{ route('admin.staffSequencePublishData') }}',
@@ -399,41 +452,101 @@ function handleTooltip() {
                             'airport_id': airport_id,
                             'date': date,
                         },
-                        success: function (data) {
+                        success: function(data) {
                             $('#loader').hide();
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             $('#loader').hide();
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add draff ";
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr.responseJSON.message : "Failed to add draff ";
                             toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
                 }
             });
-            
+
             jQuery('#autoAssign').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val();
-                if(airport_id){
+                if (airport_id) {
                     $('#loader').show()
                     $.ajax({
-                        url: "{{url('api/staff-sequence-auto-assign')}}",
+                        url: "{{ url('api/staff-sequence-auto-assign') }}",
                         method: 'post',
                         data: {
                             'airport_id': airport_id,
                             'date': date,
                         },
-                        success: function (data) {
+                        success: function(data) {
                             var inputDate = $(".dateFilter").val();
-                                var airlines    = '';
-                                var airport     = jQuery('#airport').val();
-                                customMethod(inputDate, airlines, airport);
-                                toastr.success("Success", response.message, 'Success');
+                            var airlines = '';
+                            var airport = jQuery('#airport').val();
+                            customMethod(inputDate, airlines, airport);
+                            toastr.success("Success", response.message, 'Success');
                             $('#loader').hide();
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             $('#loader').hide();
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add draff ";
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr.responseJSON.message : "Failed to add draff ";
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
+                    });
+                }
+            });
+            jQuery('#autoGenerate').on('click', function() {
+                let airport_id = $('#airport').find(":selected").val();
+                let date = $('.dateFilter').val();
+                if (airport_id) {
+                    $('#loader').show()
+                    $.ajax({
+                        url: "{{ url('api/staff-sequence-auto-generate') }}",
+                        method: 'post',
+                        data: {
+                            'airport_id': airport_id,
+                            'date': date,
+                        },
+                        success: function(data) {
+                            var inputDate = $(".dateFilter").val();
+                            var airlines = '';
+                            var airport = jQuery('#airport').val();
+                            customMethod(inputDate, airlines, airport);
+                            toastr.success("Success", response.message, 'Success');
+                            $('#loader').hide();
+                        },
+                        error: function(xhr, status, error) {
+                            $('#loader').hide();
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr.responseJSON.message : "Failed to add draff ";
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
+                    });
+                }
+            });
+            jQuery('#autoEmployee').on('click', function() {
+                let airport_id = $('#airport').find(":selected").val();
+                let date = $('.dateFilter').val();
+                if (airport_id) {
+                    $('#loader').show()
+                    $.ajax({
+                        url: "{{ url('api/staff-sequence-auto-employee') }}",
+                        method: 'post',
+                        data: {
+                            'airport_id': airport_id,
+                            'date': date,
+                        },
+                        success: function(data) {
+                            var inputDate = $(".dateFilter").val();
+                            var airlines = '';
+                            var airport = jQuery('#airport').val();
+                            customMethod(inputDate, airlines, airport);
+                            toastr.success("Success", response.message, 'Success');
+                            $('#loader').hide();
+                        },
+                        error: function(xhr, status, error) {
+                            $('#loader').hide();
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr.responseJSON.message : "Failed to add draff ";
                             toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
@@ -444,35 +557,36 @@ function handleTooltip() {
             //     selectedIds = [];
             //     console.log("selectedIds", selectedIds)
             // })    
-            
+
             jQuery('#resetDraff').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val();
-                if(airport_id){
+                if (airport_id) {
                     $('#loader').show()
                     $.ajax({
-                        url: "{{url('api/staff-sequence/create-staff-sequence')}}",
+                        url: "{{ url('api/staff-sequence/create-staff-sequence') }}",
                         method: 'get',
                         data: {
                             'airport_id': airport_id,
                             'start_date': date,
                         },
-                        success: function (data) {
+                        success: function(data) {
                             var inputDate = $(".dateFilter").val();
-                            var airlines    = '';
-                            var airport     = jQuery('#airport').val();
+                            var airlines = '';
+                            var airport = jQuery('#airport').val();
                             customMethod(inputDate, airlines, airport);
                             $('#loader').hide();
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             $('#loader').hide();
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add draff ";
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr.responseJSON.message : "Failed to add draff ";
                             toastr.error("Error", errorMessage, MESSAGE_ERROR);
                         }
                     });
                 }
             });
-            
+
             jQuery('#group_id').on('change', function() {
                 const $select = $(this);
                 const numSelected = $select.select2('data').length;
@@ -496,7 +610,7 @@ function handleTooltip() {
                 var airport = jQuery(this).val();
                 var airlines = jQuery('#airline').val();
                 var group_id = jQuery('#group_id').val();
-                customMethod(inputDate, airlines, airport,group_id);
+                customMethod(inputDate, airlines, airport, group_id);
                 document.cookie = "staff_timelineAirport=" + airport + ";path=/";
             });
 
@@ -506,7 +620,7 @@ function handleTooltip() {
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
-                customMethod(inputDate, airlines, airport,group_id);
+                customMethod(inputDate, airlines, airport, group_id);
             });
 
             jQuery('.custom_date_selector').on('click', function(e) {
@@ -518,7 +632,7 @@ function handleTooltip() {
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
-                customMethod(formatedDate, airlines, airport,group_id);
+                customMethod(formatedDate, airlines, airport, group_id);
             })
 
             $('#btn_next_date').on('click', function() {
@@ -530,7 +644,7 @@ function handleTooltip() {
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
-                customMethod(formatedDate, airlines, airport,group_id);
+                customMethod(formatedDate, airlines, airport, group_id);
             })
 
             $('#btn_prev_date').on('click', function() {
@@ -541,7 +655,7 @@ function handleTooltip() {
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
                 var group_id = jQuery('#group_id').val();
-                customMethod(formatedDate, airlines, airport,group_id);
+                customMethod(formatedDate, airlines, airport, group_id);
             });
         });
 
@@ -619,10 +733,18 @@ function handleTooltip() {
                 handleDragAndDropSequenceBar(".timeline-event");
                 handleDragAndDropSidebar(".timeline-groups-text");
                 handleTooltip();
-                
+
                 setTimeout(() => {
-                    toggleClassOnScrollDirection({ selector: '.crName2', className: '_', threshold: 220 });
-                    toggleClassOnScrollDirection({ selector: '.s1', className: '_', threshold: 220 });
+                    toggleClassOnScrollDirection({
+                        selector: '.crName2',
+                        className: '_',
+                        threshold: 220
+                    });
+                    toggleClassOnScrollDirection({
+                        selector: '.s1',
+                        className: '_',
+                        threshold: 220
+                    });
                 }, 2000);
             });
             request.fail(function(jqXHR, textStatus) {
@@ -644,7 +766,7 @@ function handleTooltip() {
 
         function openModal(element) {
             let prefix = $(element).attr('data-employee');
-            if(prefix==0){
+            if (prefix == 0) {
                 $("#viewModal").modal('show');
                 $('#loader').show()
                 let staff_sequences_id = $(element).attr('data-staff_sequences');
@@ -655,7 +777,7 @@ function handleTooltip() {
                 let airport_id = $('#airport').find(":selected").val();
                 let airport_name = $('#airport').find(":selected").text();
                 $.ajax({
-                    url: "{{url('api/staff-sequence/change-row')}}",
+                    url: "{{ url('api/staff-sequence/change-row') }}",
                     method: 'GET',
                     data: {
                         'staff_sequences_id': staff_sequences_id,
@@ -665,10 +787,10 @@ function handleTooltip() {
                         'airport_id': airport_id,
                         'add_line': add_line,
                     },
-                    success: function (data) {
+                    success: function(data) {
                         $("#viewModal").addClass('Width60');
                         $("#viewModalBody").html(data);
-                        $('select[data-control="select2"]').each(function () {
+                        $('select[data-control="select2"]').each(function() {
                             $(this).select2({
                                 dropdownParent: $('.viewModal'),
                                 closeOnSelect: $(this).data('close-on-select') === true,
@@ -679,13 +801,14 @@ function handleTooltip() {
                         $("#viewModal").modal('show');
                         $('#loader').hide();
                     },
-                    error: function (xhr, status, error) {
+                    error: function(xhr, status, error) {
                         $('#loader').hide();
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON
+                            .message : "Failed to add Flight No ";
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
-            }else if(prefix == 1) {
+            } else if (prefix == 1) {
                 $('#loader').show()
                 let department_id = $(element).attr('data-department_id');
                 let name = $(element).attr('data-name');
@@ -695,7 +818,7 @@ function handleTooltip() {
                 let employee_name = name;
                 let employee_id = $(element).attr('data-employee_id');
                 $.ajax({
-                    url: "{{url('api/staff-watch/view-flight-staff-details')}}",
+                    url: "{{ url('api/staff-watch/view-flight-staff-details') }}",
                     method: 'GET',
                     data: {
                         'employee_id': employee_id,
@@ -705,11 +828,11 @@ function handleTooltip() {
                         'airport_id': airport_id,
                         'airport_name': airport_name
                     },
-                    success: function (data) {
+                    success: function(data) {
                         $("#viewStaffModalMain").addClass('Width900');
                         $("#viewStaffModalMain").removeClass('Width60');
                         $("#viewStafffFormBody").html(data);
-                        $('select[data-control="select2"]').each(function () {
+                        $('select[data-control="select2"]').each(function() {
                             $(this).select2({
                                 dropdownParent: $('.viewStaffModalMain'),
                                 closeOnSelect: $(this).data('close-on-select') === true,
@@ -720,9 +843,10 @@ function handleTooltip() {
                         $("#viewStaffModalMain").modal('show');
                         $('#loader').hide();
                     },
-                    error: function (xhr, status, error) {
+                    error: function(xhr, status, error) {
                         $('#loader').hide();
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON
+                            .message : "Failed to add Flight No ";
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
@@ -793,595 +917,614 @@ function handleTooltip() {
 
 
 
-var isLineServiceBox = null;
-var isServiceBoxLineToLineDragAndDrop = null;
-var isSidebarItem = null;
-var isLineItem = null;
+        var isLineServiceBox = null;
+        var isServiceBoxLineToLineDragAndDrop = null;
+        var isSidebarItem = null;
+        var isLineItem = null;
 
 
-function extractSidebarData(htmlStringOrElement) {
+        function extractSidebarData(htmlStringOrElement) {
 
-    let doc;
-    
-    if (typeof htmlStringOrElement === 'string') {
-        const parser = new DOMParser();
-        doc = parser.parseFromString(htmlStringOrElement, 'text/html');
-    } else if (htmlStringOrElement instanceof HTMLElement) {
-        doc = document.implementation.createHTMLDocument();
-        doc.body.appendChild(htmlStringOrElement.cloneNode(true));
-    } else {
-        console.warn("Invalid input provided.");
-        return null;
-    }
+            let doc;
 
-    // Fix: Search only '.color-green' (no .timeline-groups-text)
-    const targetItem = doc.querySelector('.color-green');
-    
-    if (!targetItem) {
-        console.warn("No element with class '.color-green' found.");
-        return null;
-    }
+            if (typeof htmlStringOrElement === 'string') {
+                const parser = new DOMParser();
+                doc = parser.parseFromString(htmlStringOrElement, 'text/html');
+            } else if (htmlStringOrElement instanceof HTMLElement) {
+                doc = document.implementation.createHTMLDocument();
+                doc.body.appendChild(htmlStringOrElement.cloneNode(true));
+            } else {
+                console.warn("Invalid input provided.");
+                return null;
+            }
 
-    isLineItem = targetItem.classList.contains('item-line');
+            // Fix: Search only '.color-green' (no .timeline-groups-text)
+            const targetItem = doc.querySelector('.color-green');
 
-    let payload = {};
-    if (isLineItem) {
-        payload = { "line_id": targetItem.getAttribute("data-id") || null };
-    } else {
-        payload = { "employee_id": targetItem.getAttribute("data-id") || null };
-    }
+            if (!targetItem) {
+                console.warn("No element with class '.color-green' found.");
+                return null;
+            }
 
-    console.log("targetItem", doc, targetItem, payload, htmlStringOrElement);
+            isLineItem = targetItem.classList.contains('item-line');
 
-    return {
-        "airport_id": jQuery('#airport').val(),
-        ...payload
-    };
-}
+            let payload = {};
+            if (isLineItem) {
+                payload = {
+                    "line_id": targetItem.getAttribute("data-id") || null
+                };
+            } else {
+                payload = {
+                    "employee_id": targetItem.getAttribute("data-id") || null
+                };
+            }
 
+            console.log("targetItem", doc, targetItem, payload, htmlStringOrElement);
 
-
-
-function extractFlightDataSequence(htmlString) {
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
-    const flightItem = doc.querySelector('.fw-flight-item');
-    if (!flightItem) {
-        console.warn("No element with class '.fw-flight-item' found.");
-        return null;
-    }
-
-    return {
-        "employee_id": flightItem.getAttribute("data-employee_id") || null,
-        "staff_sequences": flightItem.getAttribute("data-staff_sequences") || null,
-    };
-};
+            return {
+                "airport_id": jQuery('#airport').val(),
+                ...payload
+            };
+        }
 
 
 
 
-function checkYAxisMatchSequence(draggedElement, dropOnItemType) {
-    let timelineTexts = document.querySelectorAll(".timeline-groups-axis .timeline-groups-text .color-green");
-    let draggedRect = draggedElement.getBoundingClientRect();
+        function extractFlightDataSequence(htmlString) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
+            const flightItem = doc.querySelector('.fw-flight-item');
+            if (!flightItem) {
+                console.warn("No element with class '.fw-flight-item' found.");
+                return null;
+            }
 
-    let matched = false;
-    let response = null;
-    let itemType = null;
-    
-    // console.log(timelineTexts, draggedRect)
+            return {
+                "employee_id": flightItem.getAttribute("data-employee_id") || null,
+                "staff_sequences": flightItem.getAttribute("data-staff_sequences") || null,
+            };
+        };
 
-    timelineTexts.forEach(textElement => {
-        let textRect = textElement.getBoundingClientRect();
-        
-        // console.log("textElement", draggedRect, textElement)
 
-        if (
-            (draggedRect.top) < textRect.bottom &&
-            (draggedRect.bottom) > textRect.top
-        ) {
-            matched = true;
-            // textElement.style.backgroundColor = "green"; // Testing ke liye
-            let dataId = textElement.getAttribute("data-id"); 
-            itemType = textElement.classList.contains("item-line");
-            console.log("Y-axis match found with:", textElement, dataId);
-            response = dataId
+
+
+        function checkYAxisMatchSequence(draggedElement, dropOnItemType) {
+            let timelineTexts = document.querySelectorAll(".timeline-groups-axis .timeline-groups-text .color-green");
+            let draggedRect = draggedElement.getBoundingClientRect();
+
+            let matched = false;
+            let response = null;
+            let itemType = null;
+
+            // console.log(timelineTexts, draggedRect)
+
+            timelineTexts.forEach(textElement => {
+                let textRect = textElement.getBoundingClientRect();
+
+                // console.log("textElement", draggedRect, textElement)
+
+                if (
+                    (draggedRect.top) < textRect.bottom &&
+                    (draggedRect.bottom) > textRect.top
+                ) {
+                    matched = true;
+                    // textElement.style.backgroundColor = "green"; // Testing ke liye
+                    let dataId = textElement.getAttribute("data-id");
+                    itemType = textElement.classList.contains("item-line");
+                    console.log("Y-axis match found with:", textElement, dataId);
+                    response = dataId
+                    return response
+                } else {
+                    console.log("not matched")
+                }
+            });
+
+            if (matched) {
+                console.log("Dragged element's Y-axis matches with .timeline-groups-text!");
+            } else {
+                console.log("No Y-axis match detected.");
+            }
+
+            if (dropOnItemType) return [response, itemType]
+
             return response
-        } else {
-            console.log("not matched")
-        }
-    });
-
-    if (matched) {
-        console.log("Dragged element's Y-axis matches with .timeline-groups-text!");
-    } else {
-        console.log("No Y-axis match detected.");
-    }
-
-    if(dropOnItemType) return [response, itemType]
-
-    return response
-}
-
-
-function isRightClicked(element) {
-
-    if (!element) return;
-  
-    console.log("ele", element)
-
-    let isRightClick = null
-
-    if (event.button === 2) { // 2 = right-click
-      isRightClick = true;
-    } else {
-      isRightClick = false
-    }
-  
-  return isRightClick
-}
-
-
-
-function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = () => { console.log("API Call") }) {
-
-    let isDragging = false;
-    let activeElement = null;
-    let offsetY = 0;
-    let lastTopValue = 0;
-    let scrollSpeed = 10;
-    let scrollInterval = null;
-    let MOVED_CAN_CALL_API_MAINBAR = false;
-
-    let initialTop = null;
-    let lastClientY = 0; // 🔧 NEW: track live mouse Y
-
-    function updateElementPosition(clientY) {
-        if (activeElement) {
-            activeElement.style.top = (clientY + window.scrollY - offsetY) + "px";
-        }
-    }
-
-    function startScrolling(speed) {
-        if (scrollInterval) return;
-
-        scrollInterval = setInterval(() => {
-            window.scrollBy(0, speed);
-            updateElementPosition(lastClientY); // 🔧 UPDATED: use last known Y
-        }, 10);
-    }
-
-    function stopScrolling() {
-        if (scrollInterval) {
-            clearInterval(scrollInterval);
-            scrollInterval = null;
-        }
-    }
-
-    document.querySelectorAll(selector).forEach(element => {
-        element.addEventListener("mousedown", (e) => {
-            let rightClick = isRightClicked(selector);
-            if (rightClick) return;
-
-            isDragging = true;
-            activeElement = element;
-
-            offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
-            activeElement.style.cursor = "grabbing";
-
-            initialTop = activeElement.offsetTop;
-        });
-    });
-
-    document.addEventListener("mousemove", (e) => {
-        if (!isDragging || !activeElement) return;
-
-        lastClientY = e.clientY; // 🔧 NEW: update current Y
-
-        activeElement.style.opacity = 0.5;
-        updateElementPosition(e.clientY);
-
-        if (!MOVED_CAN_CALL_API_MAINBAR) {
-            MOVED_CAN_CALL_API_MAINBAR = true;
-            console.log("🚨 Called API!");
         }
 
-        // 🔧 Auto-scroll at top/bottom
-        const distanceToEdge = 50;
-        const mouseY = e.clientY;
 
-        if (mouseY <= distanceToEdge) {
-            startScrolling(-scrollSpeed);
-        } else if (mouseY >= window.innerHeight - distanceToEdge) {
-            startScrolling(scrollSpeed);
-        } else {
-            stopScrolling();
+        function isRightClicked(element) {
+
+            if (!element) return;
+
+            console.log("ele", element)
+
+            let isRightClick = null
+
+            if (event.button === 2) { // 2 = right-click
+                isRightClick = true;
+            } else {
+                isRightClick = false
+            }
+
+            return isRightClick
         }
-    });
 
-    document.addEventListener("mouseup", () => {
-        if (isDragging && activeElement) {
-            stopScrolling(); // 🔧 Ensure scroll stops
 
-            activeElement.style.cursor = "grab";
-            lastTopValue = activeElement.offsetTop;
-            let elementToUpdate = activeElement;
 
-            elementToUpdate.style.opacity = 0.2;
-            setTimeout(() => {
-                if (!elementToUpdate) return;
+        function handleDragAndDropSequenceBar(selector = ".timeline-event", callBack = () => {
+            console.log("API Call")
+        }) {
 
-                elementToUpdate.style.top = `${lastTopValue}px`;
-                elementToUpdate.style.opacity = 1;
-                elementToUpdate.style.color = `white`;
+            let isDragging = false;
+            let activeElement = null;
+            let offsetY = 0;
+            let lastTopValue = 0;
+            let scrollSpeed = 10;
+            let scrollInterval = null;
+            let MOVED_CAN_CALL_API_MAINBAR = false;
 
-                let [employee_id, dropOnItemType] = checkYAxisMatchSequence(elementToUpdate, true);
-                let isLineItemDrag = !!elementToUpdate?.querySelector('.timeline-event [associate="item-line"]');
+            let initialTop = null;
+            let lastClientY = 0; // 🔧 NEW: track live mouse Y
 
-                if (!employee_id) {
-                    console.warn("No matching employee found, skipping API request.");
+            function updateElementPosition(clientY) {
+                if (activeElement) {
+                    activeElement.style.top = (clientY + window.scrollY - offsetY) + "px";
+                }
+            }
+
+            function startScrolling(speed) {
+                if (scrollInterval) return;
+
+                scrollInterval = setInterval(() => {
+                    window.scrollBy(0, speed);
+                    updateElementPosition(lastClientY); // 🔧 UPDATED: use last known Y
+                }, 10);
+            }
+
+            function stopScrolling() {
+                if (scrollInterval) {
+                    clearInterval(scrollInterval);
+                    scrollInterval = null;
+                }
+            }
+
+            document.querySelectorAll(selector).forEach(element => {
+                element.addEventListener("mousedown", (e) => {
+                    let rightClick = isRightClicked(selector);
+                    if (rightClick) return;
+
+                    isDragging = true;
+                    activeElement = element;
+
+                    offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+                    activeElement.style.cursor = "grabbing";
+
+                    initialTop = activeElement.offsetTop;
+                });
+            });
+
+            document.addEventListener("mousemove", (e) => {
+                if (!isDragging || !activeElement) return;
+
+                lastClientY = e.clientY; // 🔧 NEW: update current Y
+
+                activeElement.style.opacity = 0.5;
+                updateElementPosition(e.clientY);
+
+                if (!MOVED_CAN_CALL_API_MAINBAR) {
+                    MOVED_CAN_CALL_API_MAINBAR = true;
+                    console.log("🚨 Called API!");
+                }
+
+                // 🔧 Auto-scroll at top/bottom
+                const distanceToEdge = 50;
+                const mouseY = e.clientY;
+
+                if (mouseY <= distanceToEdge) {
+                    startScrolling(-scrollSpeed);
+                } else if (mouseY >= window.innerHeight - distanceToEdge) {
+                    startScrolling(scrollSpeed);
+                } else {
+                    stopScrolling();
+                }
+            });
+
+            document.addEventListener("mouseup", () => {
+                if (isDragging && activeElement) {
+                    stopScrolling(); // 🔧 Ensure scroll stops
+
+                    activeElement.style.cursor = "grab";
+                    lastTopValue = activeElement.offsetTop;
+                    let elementToUpdate = activeElement;
+
+                    elementToUpdate.style.opacity = 0.2;
+                    setTimeout(() => {
+                        if (!elementToUpdate) return;
+
+                        elementToUpdate.style.top = `${lastTopValue}px`;
+                        elementToUpdate.style.opacity = 1;
+                        elementToUpdate.style.color = `white`;
+
+                        let [employee_id, dropOnItemType] = checkYAxisMatchSequence(elementToUpdate, true);
+                        let isLineItemDrag = !!elementToUpdate?.querySelector(
+                            '.timeline-event [associate="item-line"]');
+
+                        if (!employee_id) {
+                            console.warn("No matching employee found, skipping API request.");
+                            return;
+                        }
+
+                        let isLineItem = false;
+                        let isSidebarItem = false;
+                        let isServiceBoxLineToLineDragAndDrop = dropOnItemType && isLineItemDrag;
+
+                        let fromItemPayLoad = {
+                            isLineItem,
+                            isSidebarItem,
+                            isLineServiceBox: isLineItem,
+                            isServiceBoxLineToLineDragAndDrop
+                        };
+
+                        let commonPayload = {
+                            airport_id: $("#select2-data-airport").val(),
+                            department_id: $("#group_id").val(),
+                            date: $(".dateFilter").val(),
+                            ...extractFlightDataSequence(elementToUpdate),
+                            employee_id,
+                            ...fromItemPayLoad
+                        };
+
+                        const url = isServiceBoxLineToLineDragAndDrop ?
+                            "{{ url('api/assign-sequenceServiceDrag-line') }}" :
+                            "{{ url('api/assign-sequenceServiceDrag') }}";
+
+                        commonPayload.test = isServiceBoxLineToLineDragAndDrop ?
+                            "drag-and-drop-sequence (line to line)" :
+                            "drag-and-drop-sequence (any to any)";
+
+                        $('#loader').hide();
+                        if (MOVED_CAN_CALL_API_MAINBAR) {
+                            $.ajax({
+                                type: "POST",
+                                url,
+                                data: commonPayload,
+                                success: function(response) {
+                                    if (response.success) {
+                                        const inputDate = $(".dateFilter").val();
+                                        const airlines = $('#airline').val();
+                                        const airport = $('#airport').val();
+                                        customMethod(inputDate, airlines, airport);
+                                        toastr.success("Success", `${response.message}`,
+                                            'Success');
+                                    } else {
+                                        toastr.error(`${response.message}`);
+                                    }
+                                    $('#loader').hide();
+                                },
+                                error: function() {
+                                    toastr.error("Error", "Service Doesnot Match", 'Error');
+                                    $('#loader').hide();
+                                    $("#btn_go_to_date").click();
+                                }
+                            });
+                        }
+                    }, 300);
+                }
+
+                activeElement = null;
+                isDragging = false;
+            });
+        }
+
+
+
+        var payloadFromDnD = {};
+
+        function handleDragAndDropSidebar(selector, callBack = () => {
+            console.log("API Call")
+        }) {
+
+            let isDraggingSidebar = false;
+            let activeElementSidebar = null;
+            let offsetYSidebar = 0;
+            let lastTopValueSidebar = 0;
+            let scrollSpeedSidebar = 10;
+            let scrollIntervalSidebar = null;
+            let MOVED_CAN_CALL_API_SIDEBAR = false;
+
+            let initialTopSidebar = null;
+            let positionUpdateIntervalSidebar = null;
+
+
+            function updateElementPositionSidebar(clientY) {
+                if (activeElementSidebar) {
+                    activeElementSidebar.style.top = (clientY + window.scrollY - offsetYSidebar) + "px";
+                }
+            }
+
+            function startScrollingSidebar(speed) {
+                if (scrollIntervalSidebar) return;
+
+                scrollIntervalSidebar = setInterval(() => {
+                    window.scrollBy(0, speed);
+                }, 20);
+
+                if (!positionUpdateIntervalSidebar) {
+                    positionUpdateIntervalSidebar = setInterval(() => {
+                        if (activeElementSidebar) {
+                            updateElementPositionSidebar(activeElementSidebar.getBoundingClientRect().top);
+                        }
+                    }, 10);
+                }
+            }
+
+            function stopScrollingSidebar() {
+                if (scrollIntervalSidebar) {
+                    clearInterval(scrollIntervalSidebar);
+                    scrollIntervalSidebar = null;
+                }
+                if (positionUpdateIntervalSidebar) {
+                    clearInterval(positionUpdateIntervalSidebar);
+                    positionUpdateIntervalSidebar = null;
+                }
+            }
+
+            // ⚡ mousemove for sidebar only
+            function sidebarMouseMove(e) {
+
+                if (e.target.closest('.tooltip-trigger')) {
+                    isDraggingSidebar = false
                     return;
                 }
 
-                let isLineItem = false;
-                let isSidebarItem = false;
-                let isServiceBoxLineToLineDragAndDrop = dropOnItemType && isLineItemDrag;
+                if (!isDraggingSidebar || !activeElementSidebar) return;
+                console.log('e.target', e.target)
 
-                let fromItemPayLoad = {
-                    isLineItem,
-                    isSidebarItem,
-                    isLineServiceBox: isLineItem,
-                    isServiceBoxLineToLineDragAndDrop
+                activeElementSidebar.style.opacity = 0.5;
+                updateElementPositionSidebar(e.clientY);
+
+                let DistanceBeforeScrolling = 50;
+                let mouseY = e.clientY;
+
+                if (mouseY <= DistanceBeforeScrolling) {
+                    startScrollingSidebar(-scrollSpeedSidebar);
+                } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
+                    startScrollingSidebar(scrollSpeedSidebar);
+                } else {
+                    stopScrollingSidebar();
+                }
+            }
+
+
+            // ⚡ mouseup for sidebar only
+            function sidebarMouseUp(e) {
+
+                // 💡 Ignore mouseup from tooltip-trigger
+                if (e.target.closest('.tooltip-trigger')) {
+                    isDraggingSidebar = false
+                    return
                 };
 
-                let commonPayload = {
-                    airport_id: $("#select2-data-airport").val(),
-                    department_id: $("#group_id").val(),
-                    date: $(".dateFilter").val(),
-                    ...extractFlightDataSequence(elementToUpdate),
-                    employee_id,
-                    ...fromItemPayLoad
-                };
+                if (!isDraggingSidebar || !activeElementSidebar) return;
 
-                const url = isServiceBoxLineToLineDragAndDrop
-                    ? "{{url('api/assign-sequenceServiceDrag-line')}}"
-                    : "{{url('api/assign-sequenceServiceDrag')}}";
+                stopScrollingSidebar();
+                isDraggingSidebar = false;
+                activeElementSidebar.style.cursor = "grab";
+                lastTopValueSidebar = activeElementSidebar.offsetTop;
+                let elementToUpdate = activeElementSidebar;
+                let droppedElementId = null;
 
-                commonPayload.test = isServiceBoxLineToLineDragAndDrop
-                    ? "drag-and-drop-sequence (line to line)"
-                    : "drag-and-drop-sequence (any to any)";
+                elementToUpdate.style.opacity = 0.2;
+                elementToUpdate.style.zIndex = "-1";
 
-                $('#loader').hide();
-                if (MOVED_CAN_CALL_API_MAINBAR) {
+                let employee_id = null;
+                let hasChild = null;
+                let droppedOnElement = document.elementFromPoint(e.clientX, e.clientY);
+
+                if (droppedOnElement) {
+                    let hasId = droppedOnElement.getAttribute("data-id");
+
+                    if (droppedOnElement.classList.contains("item-line") && elementToUpdate.querySelector('.item-line')) {
+                        isLineServiceBox = true
+                    } else {
+                        isLineServiceBox = false
+                    }
+                    console.log("droped element isLineServiceBox:", isLineServiceBox, elementToUpdate?.querySelector(
+                        '.item-line'))
+
+                    if (hasId) {
+                        employee_id = hasId;
+                        payloadFromDnD = {
+                            line_id: hasId
+                        }
+                    } else {
+                        hasChild = droppedOnElement.querySelector(".item-employee");
+                        console.log("hasChild", hasChild)
+                        if (hasChild) {
+                            employee_id = hasChild.getAttribute("data-id");
+                            payloadFromDnD = {
+                                employee_id: employee_id
+                            }
+                        } else {
+                            let line_id = hasChild.getAttribute("data-id");
+                            payloadFromDnD = {
+                                line_id: line_id
+                            }
+                        }
+                    }
+                }
+
+                setTimeout(() => {
+                    if (!elementToUpdate) return;
+
+                    elementToUpdate.style.top = `${lastTopValueSidebar}px`;
+                    elementToUpdate.style.opacity = 1;
+                    elementToUpdate.style.zIndex = "1";
+                    elementToUpdate.style.cssText = elementToUpdate.getAttribute("data-original-style");
+
+                    if (!employee_id) {
+                        console.warn("No matching employee found, skipping API request.");
+                        activeElementSidebar = null;
+                        return;
+                    }
+
+                    console.log("payloadFrom", payloadFromDnD)
+
+                    // let fromItemPayLoad = {
+                    //     isLineItem: 'isLineItem',
+                    //     employee_id: 'dataId',
+                    //     line_id: selectedIds[(selectedIds?.length - 1)],
+                    // }
+
+                    if (MOVED_CAN_CALL_API_SIDEBAR) return; // lock system
+                    MOVED_CAN_CALL_API_SIDEBAR = true;
+
+                    // if(isLineServiceBox) {
+                    //         let payload = {
+                    //             airport_id: $("#airport").val(),
+                    //             department_id: $("#group_id").val(),
+                    //             date: $(".dateFilter").val(),
+                    //             line_id_assign_to: employee_id,
+                    //             ...payloadFromDnD,
+                    //             ...extractSidebarData(elementToUpdate),
+                    //             isLineServiceBox: isLineServiceBox,
+                    //             test: "line-to-line-drag-and-drop"
+                    //         };
+
+                    //         $('#loader').hide();
+                    //         $.ajax({
+                    //             type: "POST",
+                    //             url: "{{ url('api/assign-employeeLineDrag-line') }}",
+                    //             data: payload,
+                    //             success: function (response) {
+                    //                 if (response.success) {
+                    //                     console.log("done");
+                    //                     let inputDate = $(".dateFilter").val();
+                    //                     let airlines = $("#airline").val();
+                    //                     let airport = $("#airport").val();
+                    //                     customMethod(inputDate, airlines, airport);
+                    //                     toastr.success("Success", `${response.message}`, 'Success');
+                    //                     $('#loader').hide();
+                    //                 }
+                    //                 activeElementSidebar = null;
+                    //                 MOVED_CAN_CALL_API_SIDEBAR = false;
+                    //             },
+                    //             error: function (error) {
+                    //                 console.error("Error:", error);
+                    //                 activeElementSidebar = null;
+                    //                 MOVED_CAN_CALL_API_SIDEBAR = false;
+                    //                 $('#loader').hide();
+                    //             }
+                    //         });
+
+
+                    // } else {
+                    let payload = {
+                        airport_id: $("#airport").val(),
+                        department_id: $("#group_id").val(),
+                        date: $(".dateFilter").val(),
+                        employee_id: employee_id,
+                        ...payloadFromDnD,
+                        ...extractSidebarData(elementToUpdate),
+                        isLineServiceBox: isLineServiceBox,
+                        test: "drag-and-drop-sidebar"
+                    };
+
+                    $('#loader').hide();
                     $.ajax({
                         type: "POST",
-                        url,
-                        data: commonPayload,
-                        success: function (response) {
+                        url: "{{ url('api/assign-employeeLineDrag') }}",
+                        data: payload,
+                        success: function(response) {
                             if (response.success) {
-                                const inputDate = $(".dateFilter").val();
-                                const airlines = $('#airline').val();
-                                const airport = $('#airport').val();
+                                console.log("done");
+                                let inputDate = $(".dateFilter").val();
+                                let airlines = $("#airline").val();
+                                let airport = $("#airport").val();
                                 customMethod(inputDate, airlines, airport);
                                 toastr.success("Success", `${response.message}`, 'Success');
-                            } else {
-                                toastr.error(`${response.message}`);
+                                $('#loader').hide();
                             }
-                            $('#loader').hide();
+                            activeElementSidebar = null;
+                            MOVED_CAN_CALL_API_SIDEBAR = false;
                         },
-                        error: function () {
-                            toastr.error("Error", "Service Doesnot Match", 'Error');
+                        error: function(error) {
+                            console.error("Error:", error);
+                            activeElementSidebar = null;
+                            MOVED_CAN_CALL_API_SIDEBAR = false;
                             $('#loader').hide();
-                            $("#btn_go_to_date").click();
                         }
                     });
-                }
-            }, 300);
-        }
 
-        activeElement = null;
-        isDragging = false;
-    });
-}
+                    // }
 
 
-
-var payloadFromDnD = {};
-function handleDragAndDropSidebar(selector, callBack = () => { console.log("API Call") }) {
-
-let isDraggingSidebar = false;
-let activeElementSidebar = null;
-let offsetYSidebar = 0;
-let lastTopValueSidebar = 0;
-let scrollSpeedSidebar = 10;
-let scrollIntervalSidebar = null;
-let MOVED_CAN_CALL_API_SIDEBAR = false;
-
-let initialTopSidebar = null;
-let positionUpdateIntervalSidebar = null;
-
-
-function updateElementPositionSidebar(clientY) {
-    if (activeElementSidebar) {
-        activeElementSidebar.style.top = (clientY + window.scrollY - offsetYSidebar) + "px";
-    }
-}
-
-function startScrollingSidebar(speed) {
-    if (scrollIntervalSidebar) return;
-
-    scrollIntervalSidebar = setInterval(() => {
-        window.scrollBy(0, speed);
-    }, 20);
-
-    if (!positionUpdateIntervalSidebar) {
-        positionUpdateIntervalSidebar = setInterval(() => {
-            if (activeElementSidebar) {
-                updateElementPositionSidebar(activeElementSidebar.getBoundingClientRect().top);
+                }, 300);
             }
-        }, 10);
-    }
-}
 
-function stopScrollingSidebar() {
-    if (scrollIntervalSidebar) {
-        clearInterval(scrollIntervalSidebar);
-        scrollIntervalSidebar = null;
-    }
-    if (positionUpdateIntervalSidebar) {
-        clearInterval(positionUpdateIntervalSidebar);
-        positionUpdateIntervalSidebar = null;
-    }
-}
-
-// ⚡ mousemove for sidebar only
-function sidebarMouseMove(e) {
-
-    if (e.target.closest('.tooltip-trigger')) {
-        isDraggingSidebar = false
-        return;
-    } 
-
-    if (!isDraggingSidebar || !activeElementSidebar) return;
-    console.log('e.target', e.target)
-
-    activeElementSidebar.style.opacity = 0.5;
-    updateElementPositionSidebar(e.clientY);
-
-    let DistanceBeforeScrolling = 50;
-    let mouseY = e.clientY;
-
-    if (mouseY <= DistanceBeforeScrolling) {
-        startScrollingSidebar(-scrollSpeedSidebar);
-    } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
-        startScrollingSidebar(scrollSpeedSidebar);
-    } else {
-        stopScrollingSidebar();
-    }
-}
-
-
-// ⚡ mouseup for sidebar only
-function sidebarMouseUp(e) {
-
-    // 💡 Ignore mouseup from tooltip-trigger
-    if (e.target.closest('.tooltip-trigger')) {
-        isDraggingSidebar = false
-        return
-    };
-
-    if (!isDraggingSidebar || !activeElementSidebar) return;
-
-    stopScrollingSidebar();
-    isDraggingSidebar = false;
-    activeElementSidebar.style.cursor = "grab";
-    lastTopValueSidebar = activeElementSidebar.offsetTop;
-    let elementToUpdate = activeElementSidebar;
-    let droppedElementId = null;
-    
-    elementToUpdate.style.opacity = 0.2;
-    elementToUpdate.style.zIndex = "-1";
-
-    let employee_id = null;
-    let hasChild = null;
-    let droppedOnElement = document.elementFromPoint(e.clientX, e.clientY);
-
-    if (droppedOnElement) {
-        let hasId = droppedOnElement.getAttribute("data-id");
-        
-            if (droppedOnElement.classList.contains("item-line") && elementToUpdate.querySelector('.item-line')) {
-                isLineServiceBox = true
-            } else {
-                isLineServiceBox = false
+            // ✅ only 1 time attach specific handlers for sidebar
+            if (!window._sidebar_drag_listener_attached) {
+                window._sidebar_drag_listener_attached = true;
+                document.addEventListener("mousemove", sidebarMouseMove);
+                document.addEventListener("mouseup", sidebarMouseUp);
             }
-            console.log("droped element isLineServiceBox:", isLineServiceBox, elementToUpdate?.querySelector('.item-line'))
 
-        if (hasId) {
-            employee_id = hasId;
-            payloadFromDnD = { line_id: hasId }
-        } else {
-            hasChild = droppedOnElement.querySelector(".item-employee");
-            console.log("hasChild", hasChild)
-            if (hasChild) {
-                employee_id = hasChild.getAttribute("data-id");
-                payloadFromDnD = { employee_id: employee_id }
-            } else {
-                let line_id = hasChild.getAttribute("data-id");
-                payloadFromDnD = { line_id: line_id }
-            }
-        }
-    }
+            document.querySelectorAll(selector).forEach(element => {
+                if (element.querySelector(".color-green")) {
+                    element.setAttribute("data-old_style", element.getAttribute("style") || "");
 
-    setTimeout(() => {
-        if (!elementToUpdate) return;
+                    element.addEventListener("mousedown", function(e) {
+                        if (e.button !== 0) return;
+                        if (isDraggingSidebar) return;
 
-        elementToUpdate.style.top = `${lastTopValueSidebar}px`;
-        elementToUpdate.style.opacity = 1;
-        elementToUpdate.style.zIndex = "1";
-        elementToUpdate.style.cssText = elementToUpdate.getAttribute("data-original-style");
+                        // 🔧 NEW: prevent drag start if inside tooltip-trigger
+                        if (e.target.closest('.tooltip-trigger')) {
+                            return;
+                        }
 
-        if (!employee_id) {
-            console.warn("No matching employee found, skipping API request.");
-            activeElementSidebar = null;
-            return;
-        }
 
-        console.log("payloadFrom", payloadFromDnD)
+                        isDraggingSidebar = true;
+                        activeElementSidebar = element;
+                        offsetYSidebar = e.clientY + window.scrollY - activeElementSidebar.offsetTop;
+                        activeElementSidebar.style.cursor = "grabbing";
+                        initialTopSidebar = activeElementSidebar.offsetTop;
 
-        // let fromItemPayLoad = {
-        //     isLineItem: 'isLineItem',
-        //     employee_id: 'dataId',
-        //     line_id: selectedIds[(selectedIds?.length - 1)],
-        // }
+                        MOVED_CAN_CALL_API_SIDEBAR = false;
+                        element.setAttribute("data-original-style", element.style.cssText);
+                    });
 
-        if (MOVED_CAN_CALL_API_SIDEBAR) return; // lock system
-        MOVED_CAN_CALL_API_SIDEBAR = true;
-
-        // if(isLineServiceBox) {
-        //         let payload = {
-        //             airport_id: $("#airport").val(),
-        //             department_id: $("#group_id").val(),
-        //             date: $(".dateFilter").val(),
-        //             line_id_assign_to: employee_id,
-        //             ...payloadFromDnD,
-        //             ...extractSidebarData(elementToUpdate),
-        //             isLineServiceBox: isLineServiceBox,
-        //             test: "line-to-line-drag-and-drop"
-        //         };
-
-        //         $('#loader').hide();
-        //         $.ajax({
-        //             type: "POST",
-        //             url: "{{url('api/assign-employeeLineDrag-line')}}",
-        //             data: payload,
-        //             success: function (response) {
-        //                 if (response.success) {
-        //                     console.log("done");
-        //                     let inputDate = $(".dateFilter").val();
-        //                     let airlines = $("#airline").val();
-        //                     let airport = $("#airport").val();
-        //                     customMethod(inputDate, airlines, airport);
-        //                     toastr.success("Success", `${response.message}`, 'Success');
-        //                     $('#loader').hide();
-        //                 }
-        //                 activeElementSidebar = null;
-        //                 MOVED_CAN_CALL_API_SIDEBAR = false;
-        //             },
-        //             error: function (error) {
-        //                 console.error("Error:", error);
-        //                 activeElementSidebar = null;
-        //                 MOVED_CAN_CALL_API_SIDEBAR = false;
-        //                 $('#loader').hide();
-        //             }
-        //         });
-
-            
-        // } else {
-            let payload = {
-                airport_id: $("#airport").val(),
-                department_id: $("#group_id").val(),
-                date: $(".dateFilter").val(),
-                employee_id: employee_id,
-                ...payloadFromDnD,
-                ...extractSidebarData(elementToUpdate),
-                isLineServiceBox: isLineServiceBox,
-                test: "drag-and-drop-sidebar"
-            };
-
-            $('#loader').hide();
-            $.ajax({
-                type: "POST",
-                url: "{{url('api/assign-employeeLineDrag')}}",
-                data: payload,
-                success: function (response) {
-                    if (response.success) {
-                        console.log("done");
-                        let inputDate = $(".dateFilter").val();
-                        let airlines = $("#airline").val();
-                        let airport = $("#airport").val();
-                        customMethod(inputDate, airlines, airport);
-                        toastr.success("Success", `${response.message}`, 'Success');
-                        $('#loader').hide();
-                    }
-                    activeElementSidebar = null;
-                    MOVED_CAN_CALL_API_SIDEBAR = false;
-                },
-                error: function (error) {
-                    console.error("Error:", error);
-                    activeElementSidebar = null;
-                    MOVED_CAN_CALL_API_SIDEBAR = false;
-                    $('#loader').hide();
+                } else {
+                    console.log("drag not allowed");
                 }
             });
-            
-        // }
+        }
 
 
-    }, 300);
-}
 
-// ✅ only 1 time attach specific handlers for sidebar
-if (!window._sidebar_drag_listener_attached) {
-    window._sidebar_drag_listener_attached = true;
-    document.addEventListener("mousemove", sidebarMouseMove);
-    document.addEventListener("mouseup", sidebarMouseUp);
-}
 
-document.querySelectorAll(selector).forEach(element => {
-    if (element.querySelector(".color-green")) {
-        element.setAttribute("data-old_style", element.getAttribute("style") || "");
 
-        element.addEventListener("mousedown", function (e) {
-            if (e.button !== 0) return;
-            if (isDraggingSidebar) return;
 
-            // 🔧 NEW: prevent drag start if inside tooltip-trigger
-            if (e.target.closest('.tooltip-trigger')) {
-                return;
+
+        var selectedIds = []
+        var selectedPayload = []
+
+        function resetSequenceClipboard(reload = true) {
+            selectedIds = [];
+
+            if (reload) {
+                // window.location.reload();
+                $("#btn_go_to_date").click();
             }
 
-
-            isDraggingSidebar = true;
-            activeElementSidebar = element;
-            offsetYSidebar = e.clientY + window.scrollY - activeElementSidebar.offsetTop;
-            activeElementSidebar.style.cursor = "grabbing";
-            initialTopSidebar = activeElementSidebar.offsetTop;
-
-            MOVED_CAN_CALL_API_SIDEBAR = false;
-            element.setAttribute("data-original-style", element.style.cssText);
-        });
-
-    } else {
-        console.log("drag not allowed");
-    }
-});
-}
+            console.log('%ccleared selectedIds', 'color: green; font-size: 20px');
+        }
 
 
-
-
-
-
-
-var selectedIds = []
-var selectedPayload = []
-function resetSequenceClipboard (reload = true) {
-    selectedIds = [];
-    
-    if (reload) {
-        // window.location.reload();
-        $("#btn_go_to_date").click();
-    }
-
-    console.log('%ccleared selectedIds', 'color: green; font-size: 20px');
-}
-
-
-$(document).ready(function() {
+        $(document).ready(function() {
 
             $.contextMenu({
                 selector: '.color-green',
                 callback: function(key, options) {
-                    
+
                     console.log("clicked key", key);
 
                     let dataEleme = options.$trigger
@@ -1393,7 +1536,7 @@ $(document).ready(function() {
                         selectedIds.push(dataId);
                         $(".color-green").removeClass("copied");
                         $(dataEleme).addClass("copied");
-                        
+
                         selectedPayload = extractSidebarData(dataEleme[0]);
                         console.log("Cut: element ID:", dataId, selectedIds, selectedPayload);
                     }
@@ -1409,7 +1552,7 @@ $(document).ready(function() {
                         $('#loader').hide();
                         console.log("Paste action ids", selectedIds, 'isLineItem', isLineItem);
 
-                        if(isSidebarItem === true) {
+                        if (isSidebarItem === true) {
 
                             let fromItemPayLoad = {
                                 isLineItem: isLineItem,
@@ -1429,13 +1572,14 @@ $(document).ready(function() {
                             };
 
                             $.ajax({
-                                url: "{{url('api/assign-employeeLineDrag')}}",
+                                url: "{{ url('api/assign-employeeLineDrag') }}",
                                 method: 'POST',
                                 data: pastePayload,
                                 success: function(response) {
                                     if (response.success) {
                                         console.log("done");
-                                        toastr.success("Success", `${response.message}`, 'Success');
+                                        toastr.success("Success", `${response.message}`,
+                                            'Success');
                                     } else {
                                         toastr.error(`${response.message}`);
                                     }
@@ -1453,7 +1597,7 @@ $(document).ready(function() {
                             });
 
                         } else {
-                        let fromItemPayLoad = {
+                            let fromItemPayLoad = {
                                 isLineItem: isLineItem,
                                 isSidebarItem: isSidebarItem,
                                 isLineServiceBox: isLineServiceBox,
@@ -1470,12 +1614,13 @@ $(document).ready(function() {
                             };
 
                             $.ajax({
-                                url: "{{url('api/assign-employeeLineDrag')}}",
+                                url: "{{ url('api/assign-employeeLineDrag') }}",
                                 method: 'POST',
                                 data: pastePayload,
                                 success: function(response) {
                                     if (response.success) {
-                                        toastr.success("Success", `${response.message}`, 'Success');
+                                        toastr.success("Success", `${response.message}`,
+                                            'Success');
                                     } else {
                                         toastr.error(`${response.message}`);
                                     }
@@ -1498,9 +1643,18 @@ $(document).ready(function() {
 
                 },
                 items: {
-                    "cut": { name: "Cut", icon: "copy" },
-                    "clear": { name: "Clear", icon: "copy" },
-                    "paste": { name: "Paste", icon: "paste" }
+                    "cut": {
+                        name: "Cut",
+                        icon: "copy"
+                    },
+                    "clear": {
+                        name: "Clear",
+                        icon: "copy"
+                    },
+                    "paste": {
+                        name: "Paste",
+                        icon: "paste"
+                    }
                 }
             });
 
@@ -1511,103 +1665,114 @@ $(document).ready(function() {
         });
 
 
-        
-
-
-function getElementProps(selector) {
-  const element = document.querySelector(selector);
-  if (!element) {
-    console.warn(`Element not found for selector: ${selector}`);
-    return null;
-  }
-
-  const { left, width, top, height } = element.getBoundingClientRect();
-  return { left, width, top, height };
-}
 
 
 
+        function getElementProps(selector) {
+            const element = document.querySelector(selector);
+            if (!element) {
+                console.warn(`Element not found for selector: ${selector}`);
+                return null;
+            }
 
-
-
-
-function toggleClassOnScrollDirection({ selector, className = 'active', threshold = 0, repeatClone = true }) {
-  const original = document.querySelector(selector);
-  if (!original) {
-    console.warn(`Element not found for selector: ${selector}`);
-    return;
-  }
-
-  let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
-  let clone = null;
-  let cloneInterval = null;
-
-  const rect = original.getBoundingClientRect();
-  const leftPos = rect.left + window.scrollX;
-  const widthPos = rect.width;
-
-  const createClone = () => {
-    const newClone = original.cloneNode(true); // deep clone
-    newClone.classList.add(className);
-    newClone.classList.add('isclone');
-    newClone.style.position = 'fixed';
-    newClone.style.top = '0';
-    newClone.style.left = `${leftPos}px`;
-    newClone.style.width = `${widthPos}px`;
-    newClone.style.zIndex = '100';
-    newClone.style.color = 'red';
-    newClone.style.overflow = 'hidden';
-    newClone.style.pointerEvents = 'none';
-    document.body.appendChild(newClone);
-  };
-
-  const removeAllClones = () => {
-    document.querySelectorAll('.isclone').forEach(el => el.remove());
-    clone = null;
-  };
-
-  window.addEventListener('scroll', () => {
-    const currentScroll = window.scrollY || document.documentElement.scrollTop;
-
-    if (currentScroll > lastScrollTop && currentScroll > threshold) {
-      // Scrolling down - create a clone if it doesn't exist
-      if (!clone) {
-        clone = original.cloneNode(true);
-        clone.classList.add(className);
-        clone.classList.add('isclone');
-        clone.style.position = 'fixed';
-        clone.style.top = '0';
-        clone.style.left = `${leftPos}px`;
-        clone.style.width = `${widthPos}px`;
-        clone.style.zIndex = '100';
-        clone.style.color = 'red';
-        clone.style.overflow = 'hidden';
-        clone.style.pointerEvents = 'none';
-        document.body.appendChild(clone);
-
-        // Start interval cloning if enabled
-        if (repeatClone && !cloneInterval) {
-          cloneInterval = setInterval(() => {
-            createClone();
-          }, 100);
+            const {
+                left,
+                width,
+                top,
+                height
+            } = element.getBoundingClientRect();
+            return {
+                left,
+                width,
+                top,
+                height
+            };
         }
-      }
-    } else if (currentScroll <= threshold) {
-      // Scrolling up or back to threshold - remove all clones
-      removeAllClones();
-
-      if (cloneInterval) {
-        clearInterval(cloneInterval);
-        cloneInterval = null;
-      }
-    }
-
-    lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-  });
-}
 
 
-</script>
 
 
+
+
+
+        function toggleClassOnScrollDirection({
+            selector,
+            className = 'active',
+            threshold = 0,
+            repeatClone = true
+        }) {
+            const original = document.querySelector(selector);
+            if (!original) {
+                console.warn(`Element not found for selector: ${selector}`);
+                return;
+            }
+
+            let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
+            let clone = null;
+            let cloneInterval = null;
+
+            const rect = original.getBoundingClientRect();
+            const leftPos = rect.left + window.scrollX;
+            const widthPos = rect.width;
+
+            const createClone = () => {
+                const newClone = original.cloneNode(true); // deep clone
+                newClone.classList.add(className);
+                newClone.classList.add('isclone');
+                newClone.style.position = 'fixed';
+                newClone.style.top = '0';
+                newClone.style.left = `${leftPos}px`;
+                newClone.style.width = `${widthPos}px`;
+                newClone.style.zIndex = '100';
+                newClone.style.color = 'red';
+                newClone.style.overflow = 'hidden';
+                newClone.style.pointerEvents = 'none';
+                document.body.appendChild(newClone);
+            };
+
+            const removeAllClones = () => {
+                document.querySelectorAll('.isclone').forEach(el => el.remove());
+                clone = null;
+            };
+
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.scrollY || document.documentElement.scrollTop;
+
+                if (currentScroll > lastScrollTop && currentScroll > threshold) {
+                    // Scrolling down - create a clone if it doesn't exist
+                    if (!clone) {
+                        clone = original.cloneNode(true);
+                        clone.classList.add(className);
+                        clone.classList.add('isclone');
+                        clone.style.position = 'fixed';
+                        clone.style.top = '0';
+                        clone.style.left = `${leftPos}px`;
+                        clone.style.width = `${widthPos}px`;
+                        clone.style.zIndex = '100';
+                        clone.style.color = 'red';
+                        clone.style.overflow = 'hidden';
+                        clone.style.pointerEvents = 'none';
+                        document.body.appendChild(clone);
+
+                        // Start interval cloning if enabled
+                        if (repeatClone && !cloneInterval) {
+                            cloneInterval = setInterval(() => {
+                                createClone();
+                            }, 100);
+                        }
+                    }
+                } else if (currentScroll <= threshold) {
+                    // Scrolling up or back to threshold - remove all clones
+                    removeAllClones();
+
+                    if (cloneInterval) {
+                        clearInterval(cloneInterval);
+                        cloneInterval = null;
+                    }
+                }
+
+                lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+            });
+        }
+    </script>
 @endpush
