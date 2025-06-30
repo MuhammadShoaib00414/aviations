@@ -125,16 +125,6 @@
     <div class="tab-content mb-2">
         <div class="tab-pane fade show active" id="tabactype2" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row">
-                {{-- <div class="col ms-0 searchCol">
-                        <div class="d-flex align-items-center position-relative my-1">
-                            <i>
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            <input type="text" data-kt-filter="search" name="datatables-search"
-                                class="form-control form-control-solid w-250px ps-15" placeholder="Search ">
-                        </div>
-                    </div> --}}
                 <div class="col mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
                         @can('Airline Detail A/C Registrations Delete')
@@ -163,20 +153,20 @@
                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                    clipboard</a>
+                                <button class="menu-link px-3 tableExportBtns copyToClipboardAircraftReg">Copy to
+                                    Clipboard</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                    Excel</a>
+                                <button class="menu-link px-3 tableExportBtns exportExcelAircraftReg">Export to
+                                    Excel</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                    CSV</a>
+                                <button class="menu-link px-3 tableExportBtns exportCsvAircraftReg">Export to
+                                    CSV</button>
                             </div>
                             <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                    PDF</a>
+                                <button class="menu-link px-3 tableExportBtns exportPdfAircraftReg">Export to
+                                    PDF</button>
                             </div>
                         </div>
                     </div>
@@ -933,7 +923,42 @@
                     fixedColumns: {
                         leftColumns: 4
                     },
-
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Aircraft-Registration",
+                            filename: 'Aircraft-Registration_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Aircraft-Registration"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Aircraft-Registration",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        }
+                    ],
                     ajax: "{{ route('admin.airport-aircraft_registration.index', ['id' => $id]) }}",
                     columns: [{
                             "data": null,
@@ -1155,7 +1180,25 @@
                 });
 
                 aircraftRegTable.fixedHeader.adjust();
+            // Export to CSV
+            $('.exportCsvAircraftReg').on('click', function() {
+                aircraftRegTable.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
 
+            // Export to Excel
+            $('.exportExcelAircraftReg').on('click', function() {
+                aircraftRegTable.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdfAircraftReg').on('click', function() {
+                aircraftRegTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboardAircraftReg').on('click', function() {
+                aircraftRegTable.button('.buttons-copy').trigger();
+            });
                 $(document).on("click", "#other_operator", function() {
                     loadOtherOperators();
                 });

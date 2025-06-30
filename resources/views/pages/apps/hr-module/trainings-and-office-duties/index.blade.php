@@ -113,7 +113,7 @@
 
                     {{-- <button type="button" class="addOfficeDuties btn btn-sm btn-primary"
                         style="float: right;">Create</button> --}}
-                    @include('pages.apps.hr-module.trainings-and-other-duties.add-office-duties')
+                    @include('pages.apps.hr-module.trainings-and-office-duties.add-office-duties')
                     <div class="data-table table-responsive align-middle">
                         <table class="table align-middle tableStandard" id="rosterTable">
                             <thead class="text-center">
@@ -148,7 +148,7 @@
             @endcan
             @can('Query')
                 <div class="tab-pane fade" id="Query">
-                    @include('pages.apps.hr-module.trainings-and-other-duties.query')
+                    @include('pages.apps.hr-module.trainings-and-office-duties.query')
                 </div>
             @endcan
             @can('Condition')
@@ -271,7 +271,7 @@
             @endcan
             @can('Trainigs And Office Duties Log View')
                 <div class="tab-pane fade" id="logTab">
-                    @include('pages.apps.hr-module.trainings-and-other-duties.log')
+                    @include('pages.apps.hr-module.trainings-and-office-duties.log')
                 </div>
             @endcan
 

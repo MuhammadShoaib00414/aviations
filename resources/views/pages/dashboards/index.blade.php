@@ -187,6 +187,17 @@
                 transform: rotateX(-360deg);
             }
         }
+            .textWrap {
+            white-space: nowrap;
+            width: 95%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .textWrap2 {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
     </style>
     <script>
         const sections = @json($sections);
