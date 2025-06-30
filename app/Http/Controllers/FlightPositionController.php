@@ -86,9 +86,10 @@ class FlightPositionController extends Controller
         $lastUpdatedTime = $lastItem['flight_position']['last_updated_date'] ?? null;
         $lastUpdatedTime = Carbon::parse($lastUpdatedTime)->setTimezone('UTC')->format('d-M-Y H:i:s \U\T\C'); 
         $latlong = $this->getCountryCoordinates();
+        $code = ClientConfiguration::first()->value('country_code');
 
         // dd($loginLocations);
-        return view('pages.apps.airport-map-view.index', compact('latlong','loginLocations', 'today', 'airports', 'country_name', 'lastUpdatedTime', 'allAirports'));
+        return view('pages.apps.airport-map-view.index', compact('latlong','loginLocations', 'today', 'airports', 'country_name', 'lastUpdatedTime', 'allAirports','code'));
     }
 
     public function getCountryCoordinates()
@@ -100,19 +101,30 @@ class FlightPositionController extends Controller
         } else {
             $zoom = 5;
         }
+
+        // Special case for ASG instance
+        $currentUrl = config('app.url');
+        if ($currentUrl === 'https://asg.avsysdev.com') {
+            return [
+                'lat' => 25.0687, // Shift south to put New Orleans at top
+                'lng' => -82.9288, // Shift east to put New Orleans on left
+                'zoom' => 6 // Keep same zoom level
+            ];
+        }
+
         $response = Http::get("https://restcountries.com/v3.1/alpha/{$code}");
         if ($response->successful() && isset($response[0]['latlng'])) {
             $latlng = $response[0]['latlng'];
             return [
                 'lat' => $latlng[0],
-                'lng' => $latlng[1] - -5,
+                'lng' => $latlng[1],
                 'zoom' => $zoom
             ];
         }
 
         return [
             'lat' => 51.1657,
-            'lng' => 10.4515 - -5,
+            'lng' => 10.4515,
             'zoom' => 5
         ];
     }
@@ -155,7 +167,7 @@ class FlightPositionController extends Controller
             'flight.flightdelays',
             'departureAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
             'arrivalAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
-            'airline:id,name,iata,icao,picture',
+            'airline:id,name,iata,icao,picture,mobile_logo',
             'aircraft:id,name,iata_code,icao_code,airline_id',
             'aircraft.aircraftType:id,icao',
             'flightPosition:id,flight_id,lat,lon,fr24_id,label,ac_type,route,reg,callsign,flight,operator,schd_from,schd_to,last_updated_date'
@@ -164,6 +176,7 @@ class FlightPositionController extends Controller
             ->whereHas('airline')
             ->whereHas('flightPosition')
              ->whereIn('flight_id', $flights_id)
+            // ->whereIn('flight_id', [867])
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
@@ -178,7 +191,7 @@ class FlightPositionController extends Controller
                 ->whereNotNull('lat')
                 ->whereNotNull('lon')
                 ->orderBy('created_at')
-                ->get(['lat', 'lon', 'created_at','schd_to']);
+                ->get(['lat', 'lon', 'created_at','schd_to','flight']);
           
 
             if ($positions->count() >= 1) {
@@ -188,7 +201,8 @@ class FlightPositionController extends Controller
                     $waypoints[] = [
                         'lat' => (float) $position->lat,
                         'lon' => (float) $position->lon,
-                        'created_at' => $position->created_at
+                        'flight' => $position->flight,
+                        'created_at' => Carbon::parse($position->created_at)->setTimezone('UTC')->format('d-M-Y H:i:s \U\T\C')
                     ];
                 }
                 
@@ -291,7 +305,6 @@ class FlightPositionController extends Controller
         foreach ($flightSchedules as $schedule) {
             $airline = $schedule->airline;
             $flight = $schedule->flight;
-
             // Early null checks
             if (!$airline || !$flight)
                 continue;
@@ -299,6 +312,7 @@ class FlightPositionController extends Controller
             $airline_picture = $airline->picture ?? '';
             $airline_lata = $airline->iata ?? '';
             $airline_name = $airline->name ?? '';
+            $mobile_logo = $airline->mobile_logo ?? '';
 
             // Parse times once
             $departureTime = Carbon::parse($schedule->scheduled_departure_time);
@@ -390,7 +404,6 @@ class FlightPositionController extends Controller
                 'total_bags' => $total_bags
             ]);
 
-
             $tooltip_html_2 = $this->buildTooltipHtml2([
                 'tooltip_cross_class' => $tooltip_cross_class,
                 'airline_picture' => $airline_picture,
@@ -404,7 +417,8 @@ class FlightPositionController extends Controller
                 'delays_html' => $delays_html,
                 'pax_tooltip' => $pax_tooltip,
                 'total_bags' => $total_bags,
-                'airline_lata' => $airline_lata
+                'airline_lata' => $airline_lata,
+                'mobile_logo' => $mobile_logo
             ]);
 
 
@@ -571,20 +585,25 @@ class FlightPositionController extends Controller
                 $eta_display = ' <span class="eta-badge text-red" style="font-size: 8px;">EA ' . $eta_time . '</span>';
             }
         }
-        $imageHtml = '';
-        if ($data['airline_lata'] == "BA") {
-            $imageHtml = '<img src="/storage/airline_img/airline_tumb.png" class="w-15px mt-n1 me-3 ms-n3" alt="" style="flex-shrink: 0;" />';
-        }
-        return '<div class="fs-8 py-1 px-1 last_updated_date_class' . $data['tooltip_cross_class'] . '">
+        $imageHtml = "<img src=\"{$data['mobile_logo']}\" class=\"w-15px mt-n1 me-3 ms-n3\" alt=\"\" style=\"flex-shrink: 0;\" onerror=\"this.onerror=null; this.src='/storage/airline_img/airline_tumb.png'\" />";
+        
+        // Main flight info HTML
+        $flightInfoHtml = '<div class="fs-8 py-1 px-1 last_updated_date_class' . $data['tooltip_cross_class'] . '">
                     <div class="flight-info-section">
                     ' . $imageHtml . '
                     <span class="fs-9 ms-n2">'  . $data['flight_info'] .'</span>
                         <div style="font-size: 8px; font-weight: 300; line-height: 1.1;">
-                        <div class="mb-0">'. $data['aircraft_regisration'] . '  ' . $data['aircraft_type_icao'] .'</div>
-                            <div class="mb-0 text-start">' . $data['departureAirport'] . '-' . $data['arrivalAirport']  . $eta_display .  '</div>
+                            <div class="mb-0 text-center">' . $data['departureAirport'] . '-' . $data['arrivalAirport']  . $eta_display .  '</div>
                         </div>
                     </div>
                 </div>';
+        
+        // Add baggage info as separate element if available
+        if (!empty($bags_info)) {
+            $flightInfoHtml .= ' ' . $bags_info;
+        }
+        
+        return $flightInfoHtml;
     }
 
 

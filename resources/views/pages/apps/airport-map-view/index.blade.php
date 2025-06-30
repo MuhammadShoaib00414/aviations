@@ -549,6 +549,47 @@
                .text-red {
                 color: #d80202 !important
             }
+
+            /* Existing styles... */
+
+            /* Fullscreen styles */
+            .map.fullscreen {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                z-index: 9999 !important;
+                background: white;
+            }
+
+            .map.fullscreen #map {
+                height: 100vh !important;
+            }
+
+            .fullscreen-icon,
+            .exit-fullscreen-icon {
+                transition: transform 0.2s ease;
+            }
+
+            .zoom-button:hover .fullscreen-icon,
+            .zoom-button:hover .exit-fullscreen-icon {
+                transform: scale(1.1);
+            }
+
+            /* Ensure the map container adjusts in fullscreen */
+            .map.fullscreen > div {
+                padding-bottom: 0 !important;
+                height: 100vh !important;
+            }
+
+            /* Adjust controls in fullscreen mode */
+            .map.fullscreen .custom-zoom-control {
+                bottom: 40px;
+                right: 20px;
+            }
+
+            /* Existing styles... */
         </style>
     @endpush
 
@@ -1348,6 +1389,7 @@
         document.addEventListener('DOMContentLoaded', function () {
 
             var latlong = @json($latlong);
+            var code = @json($code);
             // var countryName = "Frankfurt";
 
             // console.log(countryName);
@@ -1438,15 +1480,47 @@
                 }
             };
 
-            // Get coordinates for the selected location, default to Germany if not found
-            var mapConfig = latlong || {
-                lat: 51.1657,
-                lng: 10.4515,
-                zoom: 6
-            };
+            // Use the server-provided latlong as the default configuration
+            var defaultMapConfig = latlong;
+
+            // Check for saved map state in localStorage
+            function getSavedMapState() {
+                try {
+                    const savedState = localStorage.getItem('mapViewState');
+                    if (savedState) {
+                        const parsedState = JSON.parse(savedState);
+                        // Validate the saved state
+                        if (parsedState.lat && parsedState.lng && parsedState.zoom) {
+                            return parsedState;
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Error loading saved map state:', e);
+                }
+                return null;
+            }
+
+            // Save current map state to localStorage
+            function saveMapState(lat, lng, zoom) {
+                try {
+                    const mapState = {
+                        lat: lat,
+                        lng: lng,
+                        zoom: zoom,
+                        timestamp: Date.now()
+                    };
+                    localStorage.setItem('mapViewState', JSON.stringify(mapState));
+                } catch (e) {
+                    console.warn('Error saving map state:', e);
+                }
+            }
+
+            // Use saved state if available, otherwise use default config
+            var savedState = getSavedMapState();
+            var mapConfig = savedState || defaultMapConfig;
 
             // Store initial zoom level and set minimum zoom limit
-            var initialZoom = mapConfig.zoom;
+            var initialZoom = defaultMapConfig.zoom; // Use default for zoom limits, not saved state
             var minZoom = Math.max(1, initialZoom - 4); // 4 steps down from initial zoom
             var maxZoom = 18; // Maximum zoom level
 
@@ -1455,7 +1529,25 @@
                 attributionControl: false, // We'll add our own attribution control
                 minZoom: minZoom, // Set minimum zoom for all zoom methods
                 maxZoom: maxZoom  // Set maximum zoom for all zoom methods
-            }).setView([mapConfig.lat, mapConfig.lng], mapConfig.zoom);
+            });
+
+            map.setView([mapConfig.lat, mapConfig.lng], mapConfig.zoom);
+
+            // Add event listeners to save map state when user moves or zooms
+            var saveStateTimeout;
+            function scheduleStateSave() {
+                // Debounce the save operation to avoid excessive localStorage writes
+                clearTimeout(saveStateTimeout);
+                saveStateTimeout = setTimeout(function() {
+                    var center = map.getCenter();
+                    var zoom = map.getZoom();
+                    saveMapState(center.lat, center.lng, zoom);
+                }, 500); // Save state 500ms after user stops moving/zooming
+            }
+
+            // Listen for map view changes
+            map.on('moveend', scheduleStateSave);
+            map.on('zoomend', scheduleStateSave);
 
             // Add OSMap branding and attribution
             var attribution = L.control.attribution({
@@ -1507,46 +1599,72 @@
                             </svg>
                         </button>
                     </div>
+                    <div class="zoom-button" title="Toggle Fullscreen">
+                        <button class="zoom-btn" id="fullscreen-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="fullscreen-icon">
+                                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                            </svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="exit-fullscreen-icon" style="display: none;">
+                                <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="zoom-button" title="Reset Map View">
+                        <button class="zoom-btn" id="reset-map-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <polyline points="1 20 1 14 7 14"></polyline>
+                                <path d="m3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                            </svg>
+                        </button>
+                    </div>
                 `;
 
-                // Function to update button states
-                function updateZoomButtons() {
-                    var currentZoom = map.getZoom();
-                    var zoomInBtn = document.getElementById('zoom-in-btn');
-                    var zoomOutBtn = document.getElementById('zoom-out-btn');
+                // Add click handlers after creating the elements
+                setTimeout(() => {
+                    const fullscreenBtn = div.querySelector('#fullscreen-btn');
+                    const fullscreenIcon = fullscreenBtn.querySelector('.fullscreen-icon');
+                    const exitFullscreenIcon = fullscreenBtn.querySelector('.exit-fullscreen-icon');
+                    const mapContainer = document.querySelector('.map');
 
-                    if (zoomInBtn && zoomOutBtn) {
-                        // Disable zoom in if at max zoom
-                        if (currentZoom >= maxZoom) {
-                            zoomInBtn.disabled = true;
-                            zoomInBtn.style.opacity = '0.5';
-                            zoomInBtn.style.cursor = 'not-allowed';
+                    fullscreenBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        if (!mapContainer.classList.contains('fullscreen')) {
+                            // Enter fullscreen
+                            mapContainer.classList.add('fullscreen');
+                            fullscreenIcon.style.display = 'none';
+                            exitFullscreenIcon.style.display = 'block';
+                            map.invalidateSize();
                         } else {
-                            zoomInBtn.disabled = false;
-                            zoomInBtn.style.opacity = '1';
-                            zoomInBtn.style.cursor = 'pointer';
+                            // Exit fullscreen
+                            mapContainer.classList.remove('fullscreen');
+                            fullscreenIcon.style.display = 'block';
+                            exitFullscreenIcon.style.display = 'none';
+                            map.invalidateSize();
                         }
+                    });
 
-                        // Disable zoom out if at minimum zoom (4 steps from initial)
-                        if (currentZoom <= minZoom) {
-                            zoomOutBtn.disabled = true;
-                            zoomOutBtn.style.opacity = '0.5';
-                            zoomOutBtn.style.cursor = 'not-allowed';
-                        } else {
-                            zoomOutBtn.disabled = false;
-                            zoomOutBtn.style.opacity = '1';
-                            zoomOutBtn.style.cursor = 'pointer';
+                    // Handle ESC key to exit fullscreen
+                    document.addEventListener('keydown', function(e) {
+                        if (e.key === 'Escape' && mapContainer.classList.contains('fullscreen')) {
+                            mapContainer.classList.remove('fullscreen');
+                            fullscreenIcon.style.display = 'block';
+                            exitFullscreenIcon.style.display = 'none';
+                            map.invalidateSize();
                         }
-                    }
-                }
+                    });
+                }, 100);
 
-                // Add click handlers
-                setTimeout(function () {
-                    var zoomInBtn = document.getElementById('zoom-in-btn');
-                    var zoomOutBtn = document.getElementById('zoom-out-btn');
+                // Add click handlers for zoom buttons
+                setTimeout(() => {
+                    var zoomInBtn = div.querySelector('#zoom-in-btn');
+                    var zoomOutBtn = div.querySelector('#zoom-out-btn');
+                    var resetMapBtn = div.querySelector('#reset-map-btn');
 
                     if (zoomInBtn) {
-                        zoomInBtn.addEventListener('click', function (e) {
+                        zoomInBtn.addEventListener('click', function(e) {
                             e.preventDefault();
                             e.stopPropagation();
                             if (!this.disabled && map.getZoom() < maxZoom) {
@@ -1556,7 +1674,7 @@
                     }
 
                     if (zoomOutBtn) {
-                        zoomOutBtn.addEventListener('click', function (e) {
+                        zoomOutBtn.addEventListener('click', function(e) {
                             e.preventDefault();
                             e.stopPropagation();
                             if (!this.disabled && map.getZoom() > minZoom) {
@@ -1565,11 +1683,23 @@
                         });
                     }
 
-                    // Initial button state update
-                    updateZoomButtons();
-
-                    // Update button states on zoom changes
-                    map.on('zoomend', updateZoomButtons);
+                    if (resetMapBtn) {
+                        resetMapBtn.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            
+                            // Clear saved map state from localStorage
+                            try {
+                                localStorage.removeItem('mapViewState');
+                                console.log('Map view state cleared from localStorage');
+                            } catch (error) {
+                                console.warn('Error clearing map view state:', error);
+                            }
+                            
+                            // Reload the page to completely reset everything
+                            window.location.reload();
+                        });
+                    }
                 }, 100);
 
                 return div;
@@ -1894,7 +2024,7 @@
 
                             const trajectoryLine = L.polyline(waypointCoords, {
                                 color: 'gray',
-                                weight: 1,
+                                weight: 0.5,
                                 interactive: false
                             });
 
@@ -1918,7 +2048,7 @@
                                 [lineEndLat, lineEndLon]
                             ], {
                                 color: '#0077b6',
-                                weight: 1,
+                                weight: 0.5,
                                 opacity: 0.4,
                                 interactive: false
                             });
@@ -1932,6 +2062,8 @@
 
                         // Add waypoint markers (except the last one where aircraft will be)
                         trajectory.waypoints.forEach((waypoint, wpIndex) => {
+                            console.log(waypoint);
+                            
                             if (wpIndex < trajectory.waypoints.length - 1) {
                                 let markerColor, markerTooltip, markerWeight;
 
@@ -1941,22 +2073,23 @@
                                     markerTooltip = `Start Position<br/>
                                         Lat: ${waypoint.lat ? waypoint.lat.toFixed(6) : 'N/A'}<br/>
                                         Lng: ${waypoint.lon ? waypoint.lon.toFixed(6) : 'N/A'}
-                                        ${waypoint.time ? '<br/>Time: ' + waypoint.time : ''}
+                                        ${waypoint.created_at ? '<br/>Time: ' + waypoint.created_at : ''}
                                         ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
                                         ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}`;
                                 } else {
                                     markerColor = '#ffc107';
-                                    markerWeight = 1; // Make yellow circles thinner
+                                    markerWeight = 0.25; // Make yellow circles thinner
                                     markerTooltip = `Waypoint ${wpIndex + 1}<br/>
                                         Lat: ${waypoint.lat ? waypoint.lat.toFixed(6) : 'N/A'}<br/>
                                         Lng: ${waypoint.lon ? waypoint.lon.toFixed(6) : 'N/A'}
-                                        ${waypoint.time ? '<br/>Time: ' + waypoint.time : ''}
+                                        ${waypoint.created_at ? '<br/>Time: ' + waypoint.created_at : ''}
                                         ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
-                                        ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}`;
+                                        ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
+                                        ${waypoint.flight ? '<br/>Flight: ' + waypoint.flight : ''}`;
                                 }
 
                                 const waypointMarker = L.circleMarker([waypoint.lat, waypoint.lon], {
-                                    radius: 4,
+                                    radius: 3,
                                     fillColor: markerColor,
                                     color: '#ffffff',
                                     weight: markerWeight,
@@ -2275,7 +2408,7 @@ display:none !important
                     transition: background-color 0.2s;
                 }
 
-                .zoom-button:first-child {
+                .zoom-button:not(:last-child) {
                     border-bottom: 1px solid #eee;
                 }
 
@@ -2402,20 +2535,21 @@ display:none !important
 
                 /* Trajectory line styling */
                 .trajectory-tooltip {
-                    background: rgba(40, 167, 69, 0.95) !important;
+                    background: linear-gradient(145deg, rgba(128, 128, 128, 0.95), rgba(96, 96, 96, 0.95)) !important;
                     color: white !important;
-                    border: none !important;
+                    border: 1px solid rgba(255, 255, 255, 0.2) !important;
                     border-radius: 6px !important;
-                    font-size: 11px !important;
+                    font-size: 10px !important;
                     font-weight: 500 !important;
-                    padding: 8px 10px !important;
-                    box-shadow: 0 3px 8px rgba(0,0,0,0.3) !important;
-                    min-width: 160px !important;
-                    line-height: 1.4 !important;
+                    padding: 6px 8px !important;
+                    box-shadow: 0 3px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.3) !important;
+                    min-width: 120px !important;
+                    line-height: 1.3 !important;
+                    backdrop-filter: blur(2px) !important;
                 }
 
                 .trajectory-tooltip::before {
-                    border-top-color: rgba(40, 167, 69, 0.95) !important;
+                    border-top-color: rgba(112, 112, 112, 0.95) !important;
                 }
 
                 /* Waypoint tooltip content styling */
@@ -2425,25 +2559,66 @@ display:none !important
 
                 /* Yellow waypoint specific styling */
                 .leaflet-tooltip.trajectory-tooltip {
-                    background: rgba(255, 193, 7, 0.95) !important;
-                    color: #333 !important;
+                    background: linear-gradient(145deg, rgba(128, 128, 128, 0.95), rgba(96, 96, 96, 0.95)) !important;
+                    color: white !important;
                     font-weight: 600 !important;
                 }
 
                 .leaflet-tooltip.trajectory-tooltip::before {
-                    border-top-color: rgba(255, 193, 7, 0.95) !important;
+                    border-top-color: rgba(112, 112, 112, 0.95) !important;
                 }
 
                 /* Trajectory line z-index (below aircraft but above map) */
                 .leaflet-overlay-pane svg {
                     z-index: 50 !important;
                 }
+
+                /* Existing styles... */
+
+                /* Fullscreen styles */
+                .map.fullscreen {
+                    position: fixed !important;
+                    top: 0 !important;
+                    left: 0 !important;
+                    width: 100vw !important;
+                    height: 100vh !important;
+                    z-index: 9999 !important;
+                    background: white;
+                }
+
+                .map.fullscreen #map {
+                    height: 100vh !important;
+                }
+
+                .fullscreen-icon,
+                .exit-fullscreen-icon {
+                    transition: transform 0.2s ease;
+                }
+
+                .zoom-button:hover .fullscreen-icon,
+                .zoom-button:hover .exit-fullscreen-icon {
+                    transform: scale(1.1);
+                }
+
+                /* Ensure the map container adjusts in fullscreen */
+                .map.fullscreen > div {
+                    padding-bottom: 0 !important;
+                    height: 100vh !important;
+                }
+
+                /* Adjust controls in fullscreen mode */
+                                .map.fullscreen .custom-zoom-control {
+                    bottom: 40px;
+                    right: 20px;
+                }
+
+                /* Existing styles... */
             `;
             document.head.appendChild(style);
 
-
-
-            fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries/DEU.geo.json')
+            
+            if(code == 'DE'){
+                fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries/DEU.geo.json')
                 .then(response => response.json())
                 .then(geojson => {
                     L.geoJSON(geojson, {
@@ -2455,7 +2630,7 @@ display:none !important
                         }
                     }).addTo(map);
                 });
-
+            }
             // Handle airport link clicks
             document.querySelectorAll('.airport-link').forEach(function (link) {
                 link.addEventListener('click', function (e) {
@@ -2481,6 +2656,43 @@ display:none !important
                     }
 
                     window.location.href = url.toString();
+                });
+            });
+
+            // Add fullscreen toggle functionality
+            document.addEventListener('DOMContentLoaded', function() {
+                const mapContainer = document.querySelector('.map');
+                const fullscreenBtn = document.getElementById('fullscreen-btn');
+                const fullscreenIcon = fullscreenBtn.querySelector('.fullscreen-icon');
+                const exitFullscreenIcon = fullscreenBtn.querySelector('.exit-fullscreen-icon');
+
+                fullscreenBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    if (!mapContainer.classList.contains('fullscreen')) {
+                        // Enter fullscreen
+                        mapContainer.classList.add('fullscreen');
+                        fullscreenIcon.style.display = 'none';
+                        exitFullscreenIcon.style.display = 'block';
+                        map.invalidateSize();
+                    } else {
+                        // Exit fullscreen
+                        mapContainer.classList.remove('fullscreen');
+                        fullscreenIcon.style.display = 'block';
+                        exitFullscreenIcon.style.display = 'none';
+                        map.invalidateSize();
+                    }
+                });
+
+                // Handle ESC key to exit fullscreen
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && mapContainer.classList.contains('fullscreen')) {
+                        mapContainer.classList.remove('fullscreen');
+                        fullscreenIcon.style.display = 'block';
+                        exitFullscreenIcon.style.display = 'none';
+                        map.invalidateSize();
+                    }
                 });
             });
 
