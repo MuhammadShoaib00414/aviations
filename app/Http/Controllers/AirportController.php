@@ -10,7 +10,9 @@ use App\Models\Admin\OtherOperator;
 use App\Models\AirportTerminal;
 use App\Models\TimeZone;
 use App\Models\Admin\Airline;
+use App\Models\Admin\Country;
 use App\Models\Admin\SubFleet;
+use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Validator, DB, Auth;
 
@@ -668,6 +670,30 @@ class AirportController extends Controller
                 'stop_emails' => $request->stop_emails ? 1 : NULL,
                 'openflight_id' => ($l_airport?->openflight_id + 1),
             ]);
+
+            $country = Country::where('id', $request->country_id)->first();
+
+            $CreatedValue = [
+                ['key' => 'Name', 'value' => $request->filled('name') && isset($request->name) ? $request->name : 'N/A'],
+                ['key' => 'IATA', 'value' =>  $request->filled('iata_code') && isset($request->iata_code) ? $request->iata_code : 'N/A'],
+                ['key' => 'ICAO', 'value' =>  $request->filled('icao_code') && isset($request->icao_code) ? $request->icao_code : 'N/A'],
+                ['key' => 'LID', 'value' =>  $request->filled('local_code') && isset($request->local_code) ? $request->local_code : 'N/A'],
+                ['key' => 'Elevation', 'value' =>  $request->filled('elevation_ft') && isset($request->elevation_ft) ? $request->elevation_ft : 'N/A'],
+                ['key' => 'Country', 'value' =>  $country != null ? $country->name : ''],
+                ['key' => 'CITY', 'value' =>  $request->filled('city') && isset($request->city) ? $request->city : 'N/A'],
+                ['key' => 'Latitude', 'value' =>  $request->filled('latitude') && isset($request->latitude) ? $request->latitude : 'N/A'],
+                ['key' => 'Longitude', 'value' =>  $request->filled('longitude') && isset($request->longitude) ? $request->longitude : 'N/A'],
+                ['key' => 'Time-Zone', 'value' =>  isset($tz_database_time_zone) ? $tz_database_time_zone : 'N/A'],
+                ['key' => 'Handling Airport', 'value' =>  $request->filled('handling_airport') && isset($request->handling_airport) && $request->handling_airport ? '✅' : '❌'],
+                ['key' => 'Operated', 'value' =>  $request->filled('operated') && isset($request->operated) && $request->operated ? '✅' : '❌'],
+                ['key' => 'Flight watch', 'value' =>  $request->filled('flight_watch') && isset($request->flight_watch) && $request->flight_watch ? '✅' : '❌'],
+                ['key' => 'Email hub', 'value' =>  $request->filled('email_hub') && isset($request->email_hub) && $request->email_hub ? '✅' : '❌'],
+                ['key' => 'Stop Email Forwarding', 'value' =>  $request->filled('stop_emails') && isset($request->stop_emails) && $request->stop_emails ? '✅' : '❌'],
+            ];
+
+
+
+
             if (!empty($airport)) {
                 if (isset($request->terminals) && count($request->terminals) > 0) {
                     foreach ($request->terminals as $key => $terminal) {
@@ -677,9 +703,26 @@ class AirportController extends Controller
                                 'terminal_name' => 'T-' . $terminal,
                                 'created_by_id' => Auth::user()->id ?? 0,
                             ]);
+                            $CreatedValue[] = [
+                                'key' => 'Terminal ' . ($key + 1),
+                                'value' => 'T-' . $terminal,
+                            ];
                         }
                     }
                 }
+
+                $module = Module::where('name', 'Airports')->first();
+
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Created',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  $request->filled('name') && isset($request->name) ? $request->name : '',
+                    ]
+                );
 
                 Flasher::addSuccess('Airport Added');
 
@@ -728,8 +771,19 @@ class AirportController extends Controller
         $data = [];
         DB::beginTransaction();
         try {
+
             $airport = Airport::where('id', $request->id)->first();
             if (!empty($airport)) {
+                $module = Module::where('name', 'Airports')->first();
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Deleted',
+                        'name' =>  $airport->name != null ? $airport->name : '',
+                    ]
+                );
+
                 $airport->delete();
                 Flasher::addSuccess('Airport delete');
                 //                $msg = "Airport delete.";
@@ -779,6 +833,16 @@ class AirportController extends Controller
         $data = [];
         DB::beginTransaction();
         try {
+            $airports = Airport::whereIn('id', $request->airport_ids)->pluck('name')->toArray();
+            $module = Module::where('name', 'Airports')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Deleted',
+                    'name' =>  !empty($airports) != null ? implode(' | ', $airports) : '',
+                ]
+            );
             Airport::whereIn('id', $request->airport_ids)->delete();
             $msg = "Airports deleted.";
             $reply = 1;
@@ -1006,37 +1070,37 @@ class AirportController extends Controller
 
             $dataTables = DataTables::of($instance)
                 ->addIndexColumn()
-//                ->editColumn('name', function ($row) {
-//                    return $row->name ?: '-';
-//                })
+                //                ->editColumn('name', function ($row) {
+                //                    return $row->name ?: '-';
+                //                })
                 ->editColumn('name', function ($row) {
                     return '<a href="' . route('admin.aircraft.registrations.byType', $row->id) . '" class="aircraft-detail-link" target="_blank">' . ($row->name ?: '-') . '</a>';
                 })
                 ->editColumn('iata', function ($row) {
                     return '<a href="' . route('admin.aircraft.registrations.byType', $row->id) . '" class="aircraft-detail-link" target="_blank">' . ($row->iata_name ?: '-') . '</a>';
                 })
-//                ->editColumn('iata', function ($row) {
-//                    return $row->iata_name ?: '-';
-//                })
-//                ->editColumn('icao', function ($row) {
-//                    $icao = $row->icao;
-//
-//                    if (!$icao) {
-//                        return '-';
-//                    }
-//
-//                    $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
-//                    $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
-//
-//                    return '<p class="w-35px mb-0 d-inline-flex"> ' . $icao . '</p>
-//                    <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
-//                        <i class="fas fa-plane-departure text-success"></i>
-//                    </a>
-//                    <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
-//                        <i class="fas fa-tachometer-alt text-primary"></i>
-//                    </a>
-//                ';
-//                })
+                //                ->editColumn('iata', function ($row) {
+                //                    return $row->iata_name ?: '-';
+                //                })
+                //                ->editColumn('icao', function ($row) {
+                //                    $icao = $row->icao;
+                //
+                //                    if (!$icao) {
+                //                        return '-';
+                //                    }
+                //
+                //                    $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
+                //                    $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
+                //
+                //                    return '<p class="w-35px mb-0 d-inline-flex"> ' . $icao . '</p>
+                //                    <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
+                //                        <i class="fas fa-plane-departure text-success"></i>
+                //                    </a>
+                //                    <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
+                //                        <i class="fas fa-tachometer-alt text-primary"></i>
+                //                    </a>
+                //                ';
+                //                })
                 ->editColumn('icao', function ($row) {
                     $icao = $row->icao ?: '-';
 
@@ -1070,10 +1134,10 @@ class AirportController extends Controller
                     }
                     return $sub_fleet;
                 })
-//                ->addColumn('count', function ($row) {
-//                    $count = Aircraft::where('aircraft_type_id', $row->id)->where('airline_id', $row->airline_id)->count();
-//                    return $count;
-//                })
+                //                ->addColumn('count', function ($row) {
+                //                    $count = Aircraft::where('aircraft_type_id', $row->id)->where('airline_id', $row->airline_id)->count();
+                //                    return $count;
+                //                })
                 ->addColumn('count', function ($row) {
                     $count = Aircraft::where('aircraft_type_id', $row->id)
                         ->where('airline_id', $row->airline_id)
@@ -1136,7 +1200,7 @@ class AirportController extends Controller
 
 
             return $dataTables
-                ->rawColumns(['name','iata','icao','count', 'body_type', 'action'])
+                ->rawColumns(['name', 'iata', 'icao', 'count', 'body_type', 'action'])
                 ->make(true);
         }
     }
