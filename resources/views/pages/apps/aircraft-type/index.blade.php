@@ -116,7 +116,9 @@
                         <th rowspan="2" class="px-1 align-middle">Id</th>
                         <th rowspan="1" class="px-5 pt-1 align-middle" colspan="4">Aircraft Type</th>
                         <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
+                        <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
                         <th rowspan="2" class="px-5 align-middle">Body Type</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Config</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
                     </tr>
                     <tr class="h-20px">
@@ -127,6 +129,10 @@
                         <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
                         <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                         <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">F</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">C</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">W</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Y</th>
 
                     </tr>
                 </thead>
@@ -559,7 +565,29 @@
                             "orderable": true,
                         },
                         {
+                            "data": "config_a"
+                        },
+                        {
+                            "data": "config_c"
+                        },
+                        {
+                            "data": "config_w"
+                        },
+                        {
+                            "data": "config_y"
+                        },
+                        {
                             data: 'body_type',
+                        },
+                        {
+                            data: "flexi_config",
+                            class: "text-nowrap px-5",
+                            render: function (data, type, row) {
+                                var status = data === 1 ? 'Yes' : 'No';
+                                var badgeClass = data === 1 ? 'badge-light-success' : 'badge-light-danger';
+
+                                return '<span class="flexiConfigEdit badge ' + badgeClass + ' editable-flexi" data-id="' + row.id + '" data-value="' + data + '">' + status + '</span>';
+                            }
                         },
 
                         {
@@ -567,6 +595,9 @@
                             "class": "text-center",
                         }
 
+                    ],
+                    order: [
+                        [4, 'asc']
                     ],
                     drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)
