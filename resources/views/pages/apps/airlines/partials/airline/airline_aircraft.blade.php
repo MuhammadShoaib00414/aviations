@@ -133,6 +133,42 @@
                     enableHorizontalScrollOnDrag($scrollBody);
                 },
                 ajax: "{{ route('admin.airport-aircraft.index', ['id' => $id]) }}",
+                      buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Aircraft-Type",
+                        filename: 'Aircraft-Type_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Aircraft-Type"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Aircraft-Type",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',
@@ -193,11 +229,26 @@
                 ],
 
             });
-            // $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
-            //     var searchText = $(this).val();
-            //     aicraftTable.search(searchText).draw();
-            // });
-            // aicraftTable.fixedHeader.adjust();
+          
+            // Export to CSV
+            $('.exportCsvAircraftType').on('click', function() {
+                aicraftTable.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
+
+            // Export to Excel
+            $('.exportExcelAircraftType').on('click', function() {
+                aicraftTable.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdfAircraftType').on('click', function() {
+                aicraftTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboardAircraftType').on('click', function() {
+                aicraftTable.button('.buttons-copy').trigger();
+            });
         }
 
 
