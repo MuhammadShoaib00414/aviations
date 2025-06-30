@@ -96,7 +96,7 @@
                         <select type="text" name="text" autocomplete="off"
                             class="input rounded border border-dark border-opacity-50 h-25px" data-control="select2"
                             id="service_type">
-                            <option disabled selected>Select Service Type</option>
+                            <option value=""  disabled selected>Select Service Type</option>
                             <option value="TKT/EMD - NEW">TKT/EMD - NEW</option>
                             <option value="TKT/EMD - REISSUE">TKT/EMD - REISSUE</option>
                             <option value="DATE CHANGE">DATE CHANGE</option>

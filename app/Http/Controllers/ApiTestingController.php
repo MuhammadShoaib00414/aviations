@@ -77,7 +77,7 @@ PX180";
 
     public function flightAware($flightId)
     {
-        
+
         // updateFlightData12AM();
         // die();
         updateFlightByFlightAwareJob($flightId);
@@ -87,7 +87,7 @@ PX180";
     {
         // flightDiverted($flightId);
         $callFrom   =   'UpdateMissingData';
-        updateFlight($flightId,$callFrom);            
+        updateFlight($flightId,$callFrom);
     }
 
     public function flightSequences($date)
@@ -122,7 +122,7 @@ PX180";
 
     public function readExcel(Request $request)
     {
-        
+
         $path = public_path('BA Delay Codes.xlsx'); // adjust the path
         $data = Excel::toArray([], $path);
         if (isset($data[0]) && count($data['0']) > 0) {
@@ -149,7 +149,7 @@ PX180";
                             ]);
                         }
                     }
-                 } 
+                 }
             }
         }
 
@@ -165,7 +165,7 @@ PX180";
             $mat = \App\Models\Admin\MasterAircraftType::where('id',$act->aircraft_type_master_id)->first();
             if (!empty($mat)) {
                 $act->update([
-                    'iata_name' =>  $mat->iata,  
+                    'iata_name' =>  $mat->iata,
                     'icao'      =>  $mat->icao,
                 ]);
             }
@@ -195,7 +195,7 @@ PX180";
                             foreach ($messages as $key => $message) {
                                 \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
                                 $message->delete();
-                           }   
+                           }
                         }
                         $flight->forceDelete();
                     }
@@ -214,7 +214,7 @@ PX180";
                 // \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
                 // \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
                 \App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->delete();
-                
+
                 $flight->delete();
             }
         } else {
@@ -235,9 +235,9 @@ PX180";
                     foreach ($messages as $key => $message) {
                         \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
                         $message->delete();
-                   }   
+                   }
                 }
-                $flight->forceDelete(); 
+                $flight->forceDelete();
             }
         }*/
 
@@ -253,9 +253,9 @@ PX180";
                     foreach ($messages as $key => $message) {
                         \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
                         $message->delete();
-                   }   
+                   }
                 }
-                $flight->forceDelete(); 
+                $flight->forceDelete();
             }
         }*/
 
