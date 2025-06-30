@@ -1412,9 +1412,10 @@
                 }
             });
         });
+        let table = null; 
 
         function AssetInventoryReport() {
-            let table = $('#InventoryTable').DataTable({
+            table = $('#InventoryTable').DataTable({
                 processing: true,
                 searching: true,
                 paging: true,
@@ -1626,10 +1627,10 @@
 
             // Reset filters
             $('#reset-filters').on('click', function() {
-                $('#filter-asset-type').val('');
-                $('#filter-department').val('');
-                $('#filter-asset-location').val('');
-                $('#filter-asset-status').val('');
+                $('#filter-asset-type').val('').trigger('change');
+                $('#filter-department').val('').trigger('change');
+                $('#filter-asset-location').val('').trigger('change');
+                $('#filter-asset-status').val('').trigger('change');
                 $('#filter-from').val('');
                 $('#filter-to').val('');
                 table.ajax.reload();
