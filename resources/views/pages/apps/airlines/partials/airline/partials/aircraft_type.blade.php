@@ -5,7 +5,7 @@
 </style>
 <div class="row mt-2">
     @can('Airline Detail A/C Type Create')
-        <div class="add-button col-11 mt-1 col-lg-4 text-md-start ps-8">            
+        <div class="add-button col-11 mt-1 col-lg-4 text-md-start ps-8">
             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addAircraftType">
                 <span class="rounded me-1 text-white pb-1 px-2 greenBtn" style="padding-top: 0.15rem !important;">+</span>
                 Add Aircraft Type
@@ -26,20 +26,17 @@
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                 data-kt-menu="true">
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                        clipboard</a>
+                    <button class="menu-link px-3 tableExportBtns copyToClipboardAircraftType">Copy to
+                        Clipboard</button>
                 </div>
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                        Excel</a>
+                    <button class="menu-link px-3 tableExportBtns exportExcelAircraftType">Export to Excel</button>
                 </div>
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                        CSV</a>
+                    <button class="menu-link px-3 tableExportBtns exportCsvAircraftType">Export to CSV</button>
                 </div>
                 <div class="menu-item px-3">
-                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                        PDF</a>
+                    <button class="menu-link px-3 tableExportBtns exportPdfAircraftType">Export to PDF</button>
                 </div>
             </div>
         </div>
@@ -93,8 +90,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     <span id="modalLable">Aircraft Type</span>
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>

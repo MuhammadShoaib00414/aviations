@@ -897,27 +897,12 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('equipment-history/{id}', [EquipmentsController::class, 'getEquipmentHistory']);
             Route::delete('delete-equipment-history/{id}', [EquipmentsController::class, 'deleteEquipmentHistory']);
             Route::post('/equipment-history/update/{id}', [EquipmentsController::class, 'updateEquipmentHistory']);
-
-
-
-            //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
-            //            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
-            //            Route::view('/License-Approval-Log', 'pages.apps.license-approval.log');
-
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
-            // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
-            // Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
-            // Route::view('/OPS-report', 'pages.apps.occ.ops-report');
             Route::view('/Licence-Approval', 'pages.apps.license-approval.index');
-            // Route::view('/Modules', 'pages.apps.modules.index');
             Route::view('/Organisation', 'pages.apps.organisation.organisation');
             Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
-
-            // Route::view('/Department','pages.apps.Department.index');
-            // Route::view('/Department-position','pages.apps.Department.inner-position');
-            // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
             Route::get('/Delay-codes', [AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
             Route::get('/OPS-report-data', [OpsReportController::class, 'OpsReportData'])->name('ops.report.data');
 
@@ -1515,10 +1500,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('get-opt-punctuality-data', [OTPNetworkController::class, 'GetOptPunctualityData'])->name('get-opt-punctuality-data');
 
             Route::get('get-opt-delaycode-data', [OTPNetworkController::class, 'getDelayCode'])->name('get-opt-delaycode-data');
-
-            //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
-            //            Route::view('/EquipmentHistory', 'pages.apps.hr-module.staff-list.equipmentHistory');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
             Route::view('/License-Approval-Log', 'pages.apps.license-approval.log')->name('license-approval-log');
 
@@ -1526,24 +1508,10 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('flight-position', [FlightPositionController::class, 'index']);
 
             Route::view('/Airport-Map', 'pages.apps.airport-map-view.index');
-            Route::view('/Inner-Log', 'pages.apps.hr-module.trainings-and-other-duties.innerLog');
-
-
-
-
-            // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
-            // Route::view('/Announcement-Dasboard', 'pages.apps.announcement.dashboard');
+            Route::view('/Inner-Log', 'pages.apps.hr-module.trainings-and-office-duties.innerLog');
             Route::view('Announcement-detail', 'pages.apps.announcement.detail');
-            // Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
-            // Route::view('/OPS-report', 'pages.apps.occ.ops-report');
-            Route::view('/Licence-Approval', 'pages.apps.license-approval.index');
-            // Route::view('/Modules', 'pages.apps.modules.index');
             Route::view('/Organisation', 'pages.apps.organisation.organisation');
             Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
-
-            // Route::view('/Department','pages.apps.Department.index');
-
-            // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
             Route::get('/Delay-codes', [AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
             Route::get('/OPS-report-data', [OpsReportController::class, 'OpsReportData'])->name('ops.report.data');
 
@@ -1672,20 +1640,12 @@ Route::middleware(['authenticate.both'])->group(function () {
             //         ->first();
             //     return view('pages.apps.hr-module.staff-list.module-permissions',compact('userDetail'));
             // });
-            // Route::view('/modulespermissions', 'pages.apps.hr-module.staff-list.module-permissions');
-            // Route::view('/Leave-Setting', 'pages.apps.hr-module.leaveSetting.index');
-            // Route::view('/Attendance-Setting', 'pages.apps.hr-module.attendanceSetting.index');
-            // Route::view('/Gender-Setting', 'pages.apps.hr-module.genderSetting.index');
             Route::view('/comments', 'pages.apps.comments.index');
             Route::view('/rostershours', 'pages.apps.hr-module.staff-list.roster-hours');
             Route::view('/officedutiestraining', 'pages.apps.hr-module.staff-list.office-duties');
             Route::view('/License-History', 'pages.apps.hr-module.staff-list.license-history');
             Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
             Route::view('/Report', 'pages.apps.occ.uld-inner');
-            // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
-            // Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
-            Route::view('/Licence-Approval', 'pages.apps.license-approval.index');
-            // Route::view('/Organisation', 'pages.apps.organisation.organisation');
             Route::prefix('telephone/directory')->middleware('auth')->group(function () {
                 // Airline Routes
                 Route::get('/', [TelephoneDirectoryController::class, 'indexMain'])->name('telephone-directory');
@@ -1714,10 +1674,6 @@ Route::middleware(['authenticate.both'])->group(function () {
             });
 
             Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
-
-            // Route::view('/Department','pages.apps.Department.index');
-            // Route::view('/Department-position', 'pages.apps.Department.inner-position');
-            // Route::view('/Department-organisation', 'pages.apps.Department.inner-organisation');
             Route::get('/Delay-codes', [AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index')->middleware('can:Delay Codes View');
         });
         Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');
