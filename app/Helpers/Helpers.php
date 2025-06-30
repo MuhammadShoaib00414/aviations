@@ -7691,7 +7691,11 @@ if (!function_exists('updateFlight')) {
         $flight = Flight::with('departureAirport', 'arrivalAirport')->where('id', $flight_id)->first();
         $date = $flight->flight_datetime;
         $date = Carbon::parse($date)->format('Y-m-d');
-        $flight_info = strtolower(str_replace([' ', '-'], '', $flight->flight_info));
+        $fi = $flight->flight_info;
+        if (str_starts_with($fi, 'EC ')) {
+            $fi = 'U2' . substr($fi, 2); // Remove 'EC' and prepend 'U2'
+        }
+        $flight_info = strtolower(str_replace([' ', '-'], '', $fi));
         dispatch(new SendFlightUpdateNotification($flight_id, 'Flight std recived'))
             ->onQueue('flight-notificaton-updates');
         try {
