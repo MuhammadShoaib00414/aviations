@@ -589,7 +589,7 @@ class SlaController extends Controller
     {
 
         $airlineSlaService = AirlineSlaService::find($id);
-        dd($airlineSlaService);
+        
 
         if (!$airlineSlaService) {
             Flasher::addError('AirlineSlaService not found');
