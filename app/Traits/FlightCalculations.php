@@ -96,7 +96,7 @@ trait FlightCalculations
         } elseif ($arr_release_type == 'After Arrival') {
             $scheduled_arrival_time   = Carbon::parse($time)->addMinutes($arr_release_time);
         }
-        return ['startTime' => $scheduled_departure_time, 'endTime' => $scheduled_arrival_time_end];
+        return ['startTime' => $scheduled_departure_time ?? '00:00', 'endTime' => $scheduled_arrival_time_end ?? '00:00'];
          
     }
 }

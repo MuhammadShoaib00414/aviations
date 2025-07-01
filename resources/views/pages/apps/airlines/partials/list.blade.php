@@ -487,7 +487,48 @@
     @push('scripts')
         <script src="{{ asset('assets/js/custom/moment/moment.min.js') }}"></script>
         <script src="{{ asset('assets/js/custom/moment/moment-timezone-with-data.min.js') }}"></script>
-        <script>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    const allTabs = document.querySelectorAll('.flightwatchTab');
+
+                    // Set a loading flag
+                    let isPageReady = false;
+
+                    // Intercept all tab clicks
+                    allTabs.forEach(tab => {
+                        tab.addEventListener('click', function (e) {
+                            if (!isPageReady) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                return false;
+                            }
+                        });
+                    });
+
+                    // Wait for full page load
+                    window.addEventListener('load', function () {
+                        isPageReady = true;
+
+                        // Optional: remove dimming once ready
+                        allTabs.forEach(tab => {
+                            tab.style.opacity = '1';
+                            tab.style.cursor = 'pointer';
+                        });
+                    });
+
+                    // Optional: Dim tabs initially
+                    allTabs.forEach(tab => {
+                        tab.style.opacity = '0.5';
+                        tab.style.cursor = 'not-allowed';
+                    });
+                });
+            </script>
+
+
+
+
+            <script>
             $(document).ready(function() {
                 $('#icao_data').on('input', function() {
                     let cleanVal = $(this).val().replace(/[^A-Za-z]/g, '').toUpperCase();
@@ -498,7 +539,7 @@
                     let cleanVal = $(this).val().replace(/[^A-Za-z0-9]/g, '').toUpperCase();
                     $(this).val(cleanVal.substring(0, 2));
                 });
-                
+
                 $(document).on('click', '#delImage', function(e) {
                     e.preventDefault(); // Prevent default form submission or behavior
 
