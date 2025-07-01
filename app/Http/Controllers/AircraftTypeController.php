@@ -20,72 +20,182 @@ class AircraftTypeController extends Controller
     /**
      * Display a listing of the resource.
      */
+//    public function index(Request $request)
+//    {
+//
+//
+//        if ($request->ajax()) {
+//            $data = AircraftType::with([
+//                'aircraft' => function ($query) {
+//                    $query->select('id', 'aircraft_type_id', 'flexi_config');
+//                }
+//            ])->orderBy('id', 'DESC')->get();
+//            return DataTables::of($data)
+//                ->addIndexColumn()
+//                ->editColumn('iata', function ($row) {
+//                    return $row->iata_name ?: '-';
+//                })
+//                ->editColumn('icao', function ($row) {
+//                    $icao = $row->icao;
+//
+//                    if (!$icao) {
+//                        return '-';
+//                    }
+//
+//                    $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
+//                    $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
+//
+//                    return '<p class="w-30px mb-0 d-inline-flex"> '.$icao .'</p>
+//                        <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
+//                            <i class="fas fa-plane-departure text-success"></i>
+//                        </a>
+//                        <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
+//                            <i class="fas fa-tachometer-alt text-primary"></i>
+//                        </a>
+//                    ';
+//                })
+//                ->addColumn('airline', function ($row) {
+//                    $airline = "-";
+//                    if (!empty($row->airline)) {
+//                        $airline = '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . $row->airline->name . '</a>';
+//                    }
+//                    return $airline;
+//                })
+//                ->addColumn('airline_iata', function ($row) {
+//                    $airline_iata = "-";
+//                    if (!empty($row->airline)) {
+//                        $airline_iata = '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . ($row->airline->iata ?? '-') . '</a>';
+//                    }
+//                    return $airline_iata;
+//                })
+//                ->addColumn('airline_icao', function ($row) {
+//                    $airline_icao = "-";
+//                    if (!empty($row->airline)) {
+//                        $airline_icao = '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . ($row->airline->icao ?? '-') . '</a>';
+//                    }
+//                    return $airline_icao;
+//                })
+//
+//                ->addColumn('count', function ($row) {
+//                    $count = Aircraft::where('aircraft_type_id', $row->id)->count();
+//                    return $count;
+//                })
+//
+//                ->addColumn('body_type', function ($row) {
+//                    return $row->body_type ?: '-';
+//                })
+//
+//                ->addColumn('flexi_config', function ($row) {
+//                    return $row->aircraft->contains('flexi_config', 1) ? 1 : 0;
+//                })
+//
+//                ->addColumn('action', function ($row) {
+//                    $canEdit = \Auth::user()->can('Aircraft Type Edit');
+//                    $canDelete = \Auth::user()->can('Aircraft Type Delete');
+//
+//
+//                    $buttons = '';
+//                    if ($canEdit) {
+//                        $buttons .= '<button id="editBtn_' . $row->id .
+//                            '" class="w-45px rounded-start editBtn" onclick="editAircraftType(' .
+//                            $row->id . ')">Edit</button>';
+//                    }
+//
+//                    if ($canDelete) {
+//                        $buttons .= '<button id="deleteBtn_' . $row->id .
+//                            '" class="w-45px rounded-end deleteBtn delAircraftBtn " data-id="' . $row->id .
+//                            '">Delete</button>';
+//                    }
+//
+//
+//                    return $buttons ?: '-';
+//                })
+//                ->rawColumns(['airline','icao', 'airline_iata', 'airline_icao', 'body_type', 'action'])
+//                ->make(true);
+//        }
+//
+//        $airlines = Airline::select('id', 'name', 'iata', 'icao')->orderBy('name','asc')->get();
+//        $master_aircraft_types = MasterAircraftType::select('id', 'name', 'iata', 'icao')->get();
+//        $sub_fleets = SubFleet::select('id', 'name')->get();
+//        $canEdit = \Auth::user()->can('Aircraft Type Edit');
+//        $canDelete = \Auth::user()->can('Aircraft Type Delete');
+//
+//
+//        $data = [
+//            'airlines' => $airlines,
+//            'master_aircraft_types' => $master_aircraft_types,
+//            'sub_fleets' => $sub_fleets,
+//            'canEdit' => $canEdit,
+//            'canDelete' => $canDelete,
+//        ];
+//
+//        return view('pages.apps.aircraft-type.index', $data);
+//    }
+
     public function index(Request $request)
     {
-        $data = AircraftType:: orderBy('id', 'DESC')->get();
-
         if ($request->ajax()) {
-            $data = AircraftType::orderBy('id', 'DESC')->get();
+            $user = \Auth::user();
+            $canEdit = $user->can('Aircraft Type Edit');
+            $canDelete = $user->can('Aircraft Type Delete');
+
+            $data = AircraftType::with([
+                'aircraft:id,aircraft_type_id,flexi_config',
+                'airline:id,name,iata,icao',
+            ])
+                ->withCount('aircraft')
+                ->get();
+
             return DataTables::of($data)
                 ->addIndexColumn()
-                ->editColumn('iata', function ($row) {
-                    return $row->iata_name ?: '-';
-                })
+
+                ->editColumn('iata', fn($row) => $row->iata_name ?: '-')
+
                 ->editColumn('icao', function ($row) {
-                    $icao = $row->icao;
+                    if (!$row->icao) return '-';
 
-                    if (!$icao) {
-                        return '-';
-                    }
+                    $icao = e($row->icao);
+                    $skybraryUrl = "https://skybrary.aero/aircraft/{$icao}";
+                    $eurocontrolUrl = "https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO={$icao}";
 
-                    $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
-                    $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
-
-                    return '<p class="w-30px mb-0 d-inline-flex"> '.$icao .'</p>
-                        <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
-                            <i class="fas fa-plane-departure text-success"></i>
-                        </a>
-                        <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
-                            <i class="fas fa-tachometer-alt text-primary"></i>
-                        </a>
-                    ';
+                    return <<<HTML
+                    <p class="w-30px mb-0 d-inline-flex">{$icao}</p>
+                    <a href="{$skybraryUrl}" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
+                        <i class="fas fa-plane-departure text-success"></i>
+                    </a>
+                    <a href="{$eurocontrolUrl}" target="_blank" title="View on Eurocontrol">
+                        <i class="fas fa-tachometer-alt text-primary"></i>
+                    </a>
+                HTML;
                 })
+
                 ->addColumn('airline', function ($row) {
-                    $airline = "-";
-                    if (!empty($row->airline)) {
-                        $airline = '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . $row->airline->name . '</a>';
-                    }
-                    return $airline;
-                })
-                ->addColumn('airline_iata', function ($row) {
-                    $airline_iata = "-";
-                    if (!empty($row->airline)) {
-                        $airline_iata = '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . ($row->airline->iata ?? '-') . '</a>';
-                    }
-                    return $airline_iata;
-                })
-                ->addColumn('airline_icao', function ($row) {
-                    $airline_icao = "-";
-                    if (!empty($row->airline)) {
-                        $airline_icao = '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . ($row->airline->icao ?? '-') . '</a>';
-                    }
-                    return $airline_icao;
+                    return $row->airline
+                        ? '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . e($row->airline->name) . '</a>'
+                        : '-';
                 })
 
-                ->addColumn('count', function ($row) {
-                    $count = Aircraft::where('aircraft_type_id', $row->id)->count();
-                    return $count;
-                })
+                ->addColumn('airline_iata', fn($row) =>
+                $row->airline
+                    ? '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . ($row->airline->iata ?: '-') . '</a>'
+                    : '-'
+                )
 
-                ->addColumn('body_type', function ($row) {
-                    return $row->body_type ?: '-';
-                })
+                ->addColumn('airline_icao', fn($row) =>
+                $row->airline
+                    ? '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . ($row->airline->icao ?: '-') . '</a>'
+                    : '-'
+                )
 
-                ->addColumn('action', function ($row) {
-                    $canEdit = \Auth::user()->can('Aircraft Type Edit');
-                    $canDelete = \Auth::user()->can('Aircraft Type Delete');
+                ->addColumn('count', fn($row) => $row->aircraft_count)
 
+                ->addColumn('body_type', fn($row) => $row->body_type ?: '-')
 
+                ->addColumn('flexi_config', fn($row) =>
+                $row->aircraft->contains('flexi_config', 1) ? 1 : 0
+                )
+
+                ->addColumn('action', function ($row) use ($canEdit, $canDelete) {
                     $buttons = '';
                     if ($canEdit) {
                         $buttons .= '<button id="editBtn_' . $row->id .
@@ -95,34 +205,29 @@ class AircraftTypeController extends Controller
 
                     if ($canDelete) {
                         $buttons .= '<button id="deleteBtn_' . $row->id .
-                            '" class="w-45px rounded-end deleteBtn delAircraftBtn " data-id="' . $row->id .
+                            '" class="w-45px rounded-end deleteBtn delAircraftBtn" data-id="' . $row->id .
                             '">Delete</button>';
                     }
 
-
                     return $buttons ?: '-';
                 })
+
                 ->rawColumns(['airline','icao', 'airline_iata', 'airline_icao', 'body_type', 'action'])
                 ->make(true);
         }
 
-        $airlines = Airline::select('id', 'name', 'iata', 'icao')->orderBy('name','asc')->get();
-        $master_aircraft_types = MasterAircraftType::select('id', 'name', 'iata', 'icao')->get();
-        $sub_fleets = SubFleet::select('id', 'name')->get();
-        $canEdit = \Auth::user()->can('Aircraft Type Edit');
-        $canDelete = \Auth::user()->can('Aircraft Type Delete');
-
-
+        // Static page load
         $data = [
-            'airlines' => $airlines,
-            'master_aircraft_types' => $master_aircraft_types,
-            'sub_fleets' => $sub_fleets,
-            'canEdit' => $canEdit,
-            'canDelete' => $canDelete,
+            'airlines' => Airline::select('id', 'name', 'iata', 'icao')->orderBy('name','asc')->get(),
+            'master_aircraft_types' => MasterAircraftType::select('id', 'name', 'iata', 'icao')->get(),
+            'sub_fleets' => SubFleet::select('id', 'name')->get(),
+            'canEdit' => \Auth::user()->can('Aircraft Type Edit'),
+            'canDelete' => \Auth::user()->can('Aircraft Type Delete'),
         ];
 
         return view('pages.apps.aircraft-type.index', $data);
     }
+
 
 
     public function masterAircraftTypeDetails(Request $request)

@@ -148,11 +148,11 @@
                             @if ($gate)
                                 GATE: {{ $gate }}
                             @endif
-    
+
                             @if ($gate && $pos)
                                 &nbsp;|&nbsp;
                             @endif
-    
+
                             @if ($pos)
                                 POS: {{ $pos }}
                             @endif
@@ -360,7 +360,7 @@
                                 @can('TRC View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#trc" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0 active"
                                             tabindex="-1">TRC</a>
                                     </li>
                                 @endcan
@@ -368,7 +368,7 @@
                                 @can('CHECK IN View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#chkin" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1">CHECK
                                             IN</a>
                                     </li>
@@ -377,7 +377,7 @@
                                 @can('SSR View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#ssr" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1">SSR</a>
                                     </li>
                                 @endcan
@@ -385,7 +385,7 @@
                                 @can('ARR View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="true" href="#arr" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1">ARR</a>
                                     </li>
                                 @endcan
@@ -394,7 +394,7 @@
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#pts" data-bs-toggle="tab"
                                             id="ptsTab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1">PTS</a>
                                     </li>
                                 @endcan
@@ -402,7 +402,7 @@
                                 @can('DSR View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#dsr" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1">DSR</a>
                                     </li>
                                 @endcan
@@ -410,7 +410,7 @@
                                 @can('Flight Comms FHR View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#fhr" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             id="fhrTab" tabindex="-1">FHR</a>
                                     </li>
                                 @endcan
@@ -418,7 +418,7 @@
                                 @can('Flight Comms STAFF View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1" id="staffTab">STAFF</a>
                                     </li>
                                 @endcan
@@ -426,7 +426,7 @@
                                 @can('Flight Comms OCC View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#occ" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1">OCC</a>
                                     </li>
                                 @endcan
@@ -437,7 +437,7 @@
                     <div class="col-lg-2 col-sm-6 pe-0">
                         <div class="d-flex  float-end">
                             <button id="chatSaveChangesTop"
-                                class="submitButton saveChangesBtn submitButton-green w-100px saveFlightCommsButton">Save
+                                class="submitButton chatSaveChangesTop saveChangesBtn submitButton-green w-100px ">Save
                                 Changes
                             </button>
 
@@ -1753,10 +1753,7 @@
             type: 'POST',
             url: 'flight-comm/trc_save',
             data: trcFieldsArray,
-            // data: {
-            //     flight_id: flight_id,  // Separately send flight_id for backend
-            //     trc_fields: trcFieldsArray  // TRC fields for Firebase/other processing
-            // },
+
             beforeSend: function() {
                 $('.saveChangesBtn').prop('disabled', true).text('Wait...');
             },
@@ -1764,7 +1761,9 @@
 
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
 
-
+                if (response.success === false) {
+                    return;
+                }
 
                 trcFieldsArray.push({
                     name: 'aircraft_type_icao',
@@ -1925,11 +1924,6 @@
 
     function check_in_save() {
 
-        // checkInFieldsArray.push({
-        //     name: 'flight_id',
-        //     value: flight_id,
-        //
-        // });
 
         checkInFieldsArray.push({
             name: 'flight_id',
@@ -1956,6 +1950,10 @@
             success: function(response) {
 
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+
+                if (response.success === false) {
+                    return;
+                }
 
                 checkInFieldsArray.push({
                         name: 'aircraft_type_icao',
@@ -2068,6 +2066,10 @@
             success: function(response) {
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
 
+                if (response.success === false) {
+                    return;
+                }
+
                 (async () => {
                     try {
                         await addDoc(chatRef, {
@@ -2109,6 +2111,12 @@
 
         const db = window.db;
         const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+        var hasData = lofo || lofo_remarks || start_time || end_time || mhb_ahl || ohd || dpr;
+
+        if (!hasData) {
+            return;
+        }
 
         $.ajax({
             type: 'POST',
@@ -2242,6 +2250,11 @@
             success: function(response) {
 
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+
+                if (response.success === false) {
+                    return;
+                }
+
                 (async () => {
                     try {
                         await addDoc(chatRef, {
@@ -2281,6 +2294,12 @@
         var pnr = document.getElementById('pnr').value;
         var fop = document.getElementById('fop').value;
         var service_type = document.getElementById('service_type').value;
+
+        var hasData = flight_no || doi || date || pax_name || currency || amount || pnr || fop || service_type;
+
+        if (!hasData) {
+            return;
+        }
 
         const db = window.db;
         const chatRef = collection(db, 'chats', String(flight_id), 'messages');
@@ -2398,6 +2417,11 @@
             success: function(response) {
 
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+
+                if (response.success === false) {
+                    return;
+                }
+
 
                 let fhrMessageData = {};
                 fhrFormFieldArray.forEach(item => {

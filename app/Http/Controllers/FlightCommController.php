@@ -159,7 +159,7 @@ class FlightCommController extends Controller
             'messages'
         ])
             ->withCount('messages')
-            
+
             ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
             ->where('status', '<>', 'Removed')
             ->where(function ($query) use ($startDate, $endDate) {
@@ -898,6 +898,14 @@ class FlightCommController extends Controller
 
     public function trc_save(Request $request, FlightChatNotifier $notifier)
     {
+        $data = $request->all();
+
+        // ❌ Block processing if only flight_id is received
+        if (count($data) === 1 && $request->has('flight_id')) {
+            return response()->json([
+                'success' => false,
+            ]);
+        }
 
         trc_save($request ,$notifier);
 
@@ -917,8 +925,16 @@ class FlightCommController extends Controller
 
     public function check_in_save(Request $request, FlightChatNotifier $notifier)
     {
-//        return $request->all();
-//        dd($request->all());
+
+        $data = $request->all();
+
+        // ❌ Block processing if only flight_id and ckin_web are received (no actual check-in data)
+        if (count($data) === 2 && $request->has('flight_id') && $request->has('ckin_web')) {
+            return response()->json([
+                'success' => false,
+            ]);
+        }
+
         $flight_id = $request->flight_id;
 
         ckin_save($request ,$notifier );
@@ -1115,6 +1131,14 @@ class FlightCommController extends Controller
 
     public function ssr_save(Request $request, FlightChatNotifier $notifier)
     {
+        $data = $request->all();
+
+        // ❌ Block processing if only flight_id is received
+        if (count($data) === 1 && $request->has('flight_id')) {
+            return response()->json([
+                'success' => false,
+            ]);
+        }
 
         ssr_save($request ,$notifier );
         return response()->json(['status' => 'success']);
@@ -1138,6 +1162,14 @@ class FlightCommController extends Controller
 
     public function fhr_save(Request $request, FlightChatNotifier $notifier)
     {
+        $data = $request->all();
+
+        // ❌ Block processing if only flight_id is received
+        if (count($data) === 1 && $request->has('flight_id')) {
+            return response()->json([
+                'success' => false,
+            ]);
+        }
         fhr_save($request ,$notifier);
         return response()->json(['status' => 'success']);
     }
@@ -1156,6 +1188,15 @@ class FlightCommController extends Controller
 
     public function pts_save(Request $request, FlightChatNotifier $notifier)
     {
+        $data = $request->all();
+
+        // ❌ Block processing if only flight_id is received
+        if (count($data) === 1 && $request->has('flight_id')) {
+            return response()->json([
+                'success' => false,
+            ]);
+        }
+
         $flight_id = $request->flight_id;
         pts_save($request ,$notifier);
         return response()->json($flight_id);
