@@ -461,6 +461,129 @@ class AirportController extends Controller
                         $timezone = $tz->gmt_offset;
                     }
                 }
+                // Save User Activity Here
+                $OldCountry = Country::where('id', $airport->country_id)->first();
+
+                $oldValues = [
+                    'Name' => isset($airport->name) && $airport->name != null ? $airport->name : 'N/A',
+                    'IATA' => isset($airport->iata_code) && $airport->iata_code != null ? $airport->iata_code : 'N/A',
+                    'ICAO' => isset($airport->icao_code) && $airport->icao_code != null ? $airport->icao_code : 'N/A',
+                    'LID' => isset($airport->local_code) && $airport->local_code != null ? $airport->local_code : 'N/A',
+                    'Elevation' => isset($airport->elevation_ft) && $airport->elevation_ft != null ? $airport->elevation_ft : 'N/A',
+                    'Country' => isset($OldCountry) && $OldCountry != null ? $OldCountry->name : 'N/A',
+                    'CITY' => isset($airport->city) && $airport->city != null ? $airport->city : 'N/A',
+                    'Latitude' => isset($airport->latitude) && $airport->latitude != null ? $airport->latitude : 'N/A',
+                    'Longitude' => isset($airport->longitude) && $airport->longitude != null ? $airport->longitude : 'N/A',
+                    'Time-Zone' => isset($airport->tz_database_time_zone) && $airport->tz_database_time_zone != null ? $airport->tz_database_time_zone : 'N/A',
+                    'Handling Airport' => isset($airport->handling_airport) && $airport->handling_airport != null && $airport->handling_airport ? '✅' : '❌',
+                    'Operated' => isset($airport->operated) && $airport->operated != null && $airport->operated ? '✅' : '❌',
+                    'Flight Watch' => isset($airport->flight_watch) && $airport->flight_watch != null && $airport->flight_watch ? '✅' : '❌',
+                    'Email Hub' => isset($airport->email_hub) && $airport->email_hub != null && $airport->email_hub ? '✅' : '❌',
+                    'Stop Email Forwarding' => isset($airport->stop_emails) && $airport->stop_emails != null && $airport->stop_emails ? '✅' : '❌',
+                ];
+
+                $oldAirportTerminal = AirportTerminal::where('airport_id', $airport->id)->get();
+                $oldterminalCount = 1;
+                foreach ($oldAirportTerminal as $terminal) {
+                    $key = 'Terminal ' . $oldterminalCount;
+                    $oldValues[$key] = $terminal->terminal_name ?? 'N/A';
+                    $oldterminalCount++;
+                }
+
+
+
+                $NewCountry = Country::where('id', $request->country_id)->first();
+
+
+                $newValues = [
+                    'Name' => isset($request->name) && $request->name != null ? $request->name : 'N/A',
+                    'IATA' => isset($request->iata_code) && $request->iata_code != null ? $request->iata_code : 'N/A',
+                    'ICAO' => isset($request->icao_code) && $request->icao_code != null ? $request->icao_code : 'N/A',
+                    'LID' => isset($request->local_code) && $request->local_code != null ? $request->local_code : 'N/A',
+                    'Elevation' => isset($request->elevation_ft) && $request->elevation_ft != null ? $request->elevation_ft : 'N/A',
+                    'Country' => isset($NewCountry) && $NewCountry != null ? $NewCountry->name : 'N/A',
+                    'CITY' => isset($request->city) && $request->city != null ? $request->city : 'N/A',
+                    'Latitude' => isset($request->latitude) && $request->latitude != null ? $request->latitude : 'N/A',
+                    'Longitude' => isset($request->longitude) && $request->longitude != null ? $request->longitude : 'N/A',
+                    'Time-Zone' => isset($tz_database_time_zone) && $tz_database_time_zone != null ? $tz_database_time_zone : 'N/A',
+                    'Handling Airport' => isset($request->handling_airport) && $request->handling_airport != null && $request->handling_airport ? '✅' : '❌',
+                    'Operated' => isset($request->operated) && $request->operated != null && $request->operated ? '✅' : '❌',
+                    'Flight Watch' => isset($request->flight_watch) && $request->flight_watch != null && $request->flight_watch ? '✅' : '❌',
+                    'Email Hub' => isset($request->email_hub) && $request->email_hub != null && $request->email_hub ? '✅' : '❌',
+                    'Stop Email Forwarding' => isset($request->stop_emails) && $request->stop_emails != null && $request->stop_emails ? '✅' : '❌',
+                ];
+
+                $newterminalCount = 1;
+
+
+                if (isset($request->old_terminals) && count($request->old_terminals) > 0) {
+                    foreach ($request->old_terminals as $id => $old_terminal) {
+                        if (!empty($old_terminal)) {
+                            $key = 'Terminal ' . $newterminalCount;
+                            $newValues[$key] = 'T-' . $old_terminal;
+                            $newterminalCount++;
+                        }
+                    }
+                }
+
+                if (isset($request->new_terminals) && count($request->new_terminals) > 0) {
+                    foreach ($request->new_terminals as $terminal) {
+                        if (!empty($terminal)) {
+                            $key = 'Terminal ' . $newterminalCount;
+                            $newValues[$key] = 'T-' . $terminal;
+                            $newterminalCount++;
+                        }
+                    }
+                }
+
+
+
+                $allKeys = array_unique(array_merge(array_keys($oldValues), array_keys($newValues)));
+                $changedValues = [];
+                foreach ($allKeys as $key) {
+                    $oldValue = $oldValues[$key] ?? 'N/A';
+                    $newValue = $newValues[$key] ?? 'N/A';
+
+                    if ($oldValue != $newValue) {
+                        $changedValues[] = [
+                            'key' => $key,
+                            'old_value' => $oldValue,
+                            'new_value' => $newValue
+                        ];
+                    }
+                }
+
+
+                if (!empty($changedValues)) {
+                    $module = Module::where('name', 'Airports')->first();
+
+
+                    $previousValues = [];
+                    $updatedValues = [];
+
+                    foreach ($changedValues as $change) {
+                        $previousValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['old_value']
+                        ];
+
+                        $updatedValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['new_value']
+                        ];
+                    }
+
+                    SaveUserActivity(
+                        [
+                            'moduleId' =>  $module->id,
+                            'action' =>  'Updated',
+                            'createdValue' =>  $previousValues,
+                            'updatedValue' =>   $updatedValues,
+                            'name' => isset($request->name) && $request->name != null ? $request->name : '',
+                        ]
+                    );
+                }
+
                 $airport->update([
                     'name' => $request->name,
                     'iata_code' => $request->iata_code,
@@ -878,7 +1001,28 @@ class AirportController extends Controller
         $data = [];
         DB::beginTransaction();
         try {
+
+            $RemoveHandlingAirport = Airport::where('id', $request->id)->first();
+
+            $updatedValue = [
+                ['key' => 'Airport', 'value' => isset($RemoveHandlingAirport->name) && $RemoveHandlingAirport->name != null ? $RemoveHandlingAirport->name : 'N/A'],
+                ['key' => 'Message', 'value' =>  'This Airport has been removed from Handling Airports'],
+
+            ];
+            $module = Module::where('name', 'Hanling Airport')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Deleted',
+                    'updatedValue' =>  $updatedValue,
+                    'name' =>  isset($RemoveHandlingAirport->name) && $RemoveHandlingAirport->name != null ? $RemoveHandlingAirport->name : '',
+                ]
+            );
+
             Airport::where('id', $request->id)->update(['handling_airport' => 0]);
+
+
             $reply = 1;
             Flasher::addSuccess('Airport remove from handling airports');
         } catch (\Exception $e) {
@@ -924,6 +1068,95 @@ class AirportController extends Controller
         $data = [];
         DB::beginTransaction();
         try {
+            // Save User Activity Here 
+            $oldAirportTerminal = AirportTerminal::where('airport_id', $request->terminal_airport_id)->get();
+
+            $oldValues = [];
+
+            $oldterminalCount = 1;
+            foreach ($oldAirportTerminal as $terminal) {
+                $key = 'Terminal ' . $oldterminalCount;
+                $oldValues[$key] = $terminal->terminal_name ?? 'N/A';
+                $oldterminalCount++;
+            }
+
+
+            $newValues = [];
+            $newterminalCount = 1;
+
+
+
+            if (isset($request->old_terminals) && count($request->old_terminals) > 0) {
+                foreach ($request->old_terminals as $id => $old_terminal) {
+                    if (!empty($old_terminal)) {
+                        $key = 'Terminal ' . $newterminalCount;
+                        $newValues[$key] = 'T-' . $old_terminal;
+                        $newterminalCount++;
+                    }
+                }
+            }
+
+            if (isset($request->terminals) && count($request->terminals) > 0) {
+                foreach ($request->terminals as $terminal) {
+                    if (!empty($terminal)) {
+                        $key = 'Terminal ' . $newterminalCount;
+                        $newValues[$key] = 'T-' . $terminal;
+                        $newterminalCount++;
+                    }
+                }
+            }
+
+
+            $airport = Airport::where('id', $request->terminal_airport_id)->first();
+            $allKeys = array_unique(array_merge(array_keys($oldValues), array_keys($newValues)));
+            $changedValues = [];
+            foreach ($allKeys as $key) {
+                $oldValue = $oldValues[$key] ?? 'N/A';
+                $newValue = $newValues[$key] ?? 'N/A';
+
+                if ($oldValue != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValue,
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'Hanling Airport')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => isset($airport->name) && $airport->name != null ? $airport->name : '',
+                    ]
+                );
+            }
+
+
+
+
             if (isset($request->old_terminals) && count($request->old_terminals) > 0) {
                 foreach ($request->old_terminals as $id => $old_terminal) {
                     if (!empty($old_terminal)) {
@@ -1018,6 +1251,25 @@ class AirportController extends Controller
         $data = [];
         DB::beginTransaction();
         try {
+
+            $RemoveAirportTerminal = AirportTerminal::where('id', $request->id)->first();
+            $RemovedAirport = Airport::where('id', $RemoveAirportTerminal->airport_id)->first();
+
+
+            $module = Module::where('name', 'Hanling Airport')->first();
+            SaveUserActivity(
+                [
+                    'moduleId' => $module->id,
+                    'action' => 'Deleted',
+                    'name' => (isset($RemovedAirport->name) && $RemovedAirport->name != null)
+                        ? $RemovedAirport->name . " | " .
+                        ((isset($RemoveAirportTerminal->terminal_name) && $RemoveAirportTerminal->terminal_name != null)
+                            ? $RemoveAirportTerminal->terminal_name
+                            : '')
+                        : 'N/A',
+                ]
+            );
+
             AirportTerminal::where('id', $request->id)->delete();
             $reply = 1;
             $msg = "Airport terminals delete.";
@@ -1055,7 +1307,7 @@ class AirportController extends Controller
         addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
-//            $instance = AircraftType::where('airline_id', $id)->get();
+            //            $instance = AircraftType::where('airline_id', $id)->get();
             $instance = AircraftType::with([
                 'airline:id,name,iata,icao',
                 'sub_fleet:id,name',
