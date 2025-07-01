@@ -1739,24 +1739,23 @@
                 };
             }
 
-            // Simple badge positioning to avoid overlaps
+            // Position badge at the tail of aircraft image with consistent fixed distance
             function calculateBadgePosition(aircraftRotation, index) {
-                // Calculate angle offset based on aircraft rotation and index to avoid overlaps
-                const baseAngle = aircraftRotation + 180; // Position behind aircraft
-                const angleSpread = 30; // Degrees of spread for multiple aircraft
-                const offsetAngle = baseAngle + (index % 5 - 2) * angleSpread; // Spread badges around
+                // Position badge directly at the tail of aircraft (180 degrees from nose)
+                const tailAngle = aircraftRotation + 180;
                 
-                // Distance from aircraft (in pixels)
-                const distance = 35 + (index % 3) * 10; // Varying distances to prevent overlap
+                // FIXED consistent distance for all aircraft - no random spacing
+                const fixedDistance = 42; // Consistent 42px distance from aircraft center
                 
-                // Convert to radians
-                const angleRad = (offsetAngle * Math.PI) / 180;
+                // Convert tail angle to radians
+                const tailAngleRad = (tailAngle * Math.PI) / 180;
                 
-                // Calculate offset in pixels
-                const offsetX = Math.cos(angleRad) * distance;
-                const offsetY = Math.sin(angleRad) * distance;
+                // Calculate precise offset from aircraft center
+                const offsetX = Math.cos(tailAngleRad) * fixedDistance;
+                const offsetY = Math.sin(tailAngleRad) * fixedDistance;
                 
-                // Return anchor point for the div icon
+                // Return anchor point for badge positioning
+                // Using 60,15 as reference point for 120x25 badge size
                 return [60 - offsetX, 15 - offsetY];
             }
 
@@ -1914,16 +1913,20 @@
                 // Set rotation using leaflet-rotatedmarker
                 marker.setRotationAngle(rotation);
 
+                // Calculate stable badge anchor position (only once during creation)
+                const stableBadgeAnchor = calculateBadgePosition(rotation, index);
+
                 // Create badge label positioned relative to aircraft
                 const label = L.marker(aircraftPosition, {
                     icon: L.divIcon({
                         className: 'flight-label',
                         html: point.tooltip_html_2,
                         iconSize: [120, 25],
-                        iconAnchor: [60, 15] // Will be adjusted for better positioning
+                        iconAnchor: stableBadgeAnchor // Use stable anchor position
                     }),
                     zIndexOffset: 100,
-                    interactive: false
+                    interactive: false,
+                    keyboard: false // Prevent keyboard interactions
                 });
 
                 // Create layer group
@@ -1934,6 +1937,7 @@
                 group._badgeLabel = label;
                 group._rotation = rotation;
                 group._index = index;
+                group._stableBadgeAnchor = stableBadgeAnchor; // Store stable anchor for reuse
 
                 // Add popup to marker only
                 const tooltipContent = $(point.content).attr('title');
@@ -2114,16 +2118,7 @@
 
                     const markerGroup = createMarkerWithLabel(point, iconColor, index);
                     
-                    // Apply proper badge positioning
-                    if (markerGroup._badgeLabel && markerGroup._rotation !== undefined) {
-                        const badgeAnchor = calculateBadgePosition(markerGroup._rotation, index);
-                        markerGroup._badgeLabel.setIcon(L.divIcon({
-                            className: 'flight-label',
-                            html: point.tooltip_html_2,
-                            iconSize: [120, 25],
-                            iconAnchor: badgeAnchor
-                        }));
-                    }
+                    // Badge positioning is now handled inside createMarkerWithLabel function
 
                     markerGroup.addTo(map);
 
@@ -2274,13 +2269,14 @@
                                 marker.setRotationAngle(currentRotation);
                             }
 
-                            // Update badge positioning to prevent overlaps
-                            const badgeAnchor = calculateBadgePosition(currentRotation, index);
+                            // Update badge content but maintain stable positioning
+                            // Use stored stable anchor to prevent shifting during zoom/pan
+                            const stableAnchor = markerGroup._stableBadgeAnchor || [60, 15];
                             label.setIcon(L.divIcon({
                                 className: 'flight-label',
                                 html: point.tooltip_html_2,
                                 iconSize: [120, 25],
-                                iconAnchor: badgeAnchor
+                                iconAnchor: stableAnchor // Use stored stable anchor
                             }));
                         }
                     }
@@ -2302,6 +2298,8 @@
                     flex-direction: column;
                     align-items: flex-start;
                     gap: 6px;
+                    transform-origin: center center !important;
+                    transform-style: preserve-3d;
                 }
                 .flight-label .fs-8,
                 .flight-label .last_updated_date_class {
@@ -2373,6 +2371,10 @@
                     transform-origin: center center !important;
                     transition: none !important;
                     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+                    image-rendering: -webkit-optimize-contrast;
+                    image-rendering: crisp-edges;
+                    width: 20px !important;
+                    height: 20px !important;
                 }
 
                 /* Ensure stable positioning during zoom operations */
@@ -2380,6 +2382,13 @@
                 .leaflet-marker-pane .leaflet-marker-icon {
                     backface-visibility: hidden;
                     transform-style: preserve-3d;
+                    position: absolute !important;
+                }
+
+                /* Ensure aircraft markers maintain consistent positioning */
+                .leaflet-marker-icon.aircraft-icon {
+                    margin-left: -10px !important;
+                    margin-top: -10px !important;
                 }
 .leaflet-container a.leaflet-popup-close-button{
 display:none !important
