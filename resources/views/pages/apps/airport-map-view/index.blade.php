@@ -1760,9 +1760,9 @@
             }
 
             // Create aircraft icon function
-            function createAircraftIcon(rotation = 0) {
+            function createAircraftIcon(image) {
                 return L.icon({
-                    iconUrl: '/aircraft.png',
+                    iconUrl: image,
                     iconSize: [20, 20],
                     iconAnchor: [14, 14],
                     className: 'aircraft-icon'
@@ -1787,9 +1787,9 @@
             }
 
             // Aircraft icon colors (keeping original logic)
-            var purpleIcon = createAircraftIcon();
-            var blueIcon = createAircraftIcon();
-            var cyanIcon = createAircraftIcon();
+            // var purpleIcon = createAircraftIcon();
+            // var blueIcon = createAircraftIcon();
+            // var cyanIcon = createAircraftIcon();
 
             // Flight data - use existing data if available
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
@@ -1895,9 +1895,13 @@
                 if (point.flight_position) {
                     point.flight_position.rotationSource = rotationSource;
                 }
-
+                if(point.flight_position.ac_type == 'AT72'){
+                   image = '/ATR72.png'
+                }else{
+                    image = '/aircraft.png'
+                }
                 // Create aircraft marker with stable positioning
-                const aircraftIcon = createAircraftIcon();
+                const aircraftIcon = createAircraftIcon(image);
                 const aircraftPosition = L.latLng(aircraftLat, aircraftLon);
                 
                 const marker = L.marker(aircraftPosition, {
