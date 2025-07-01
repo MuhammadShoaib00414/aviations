@@ -186,7 +186,7 @@
                 <form id="addFlightNumberForm">
                     <div class="modal-body py-2">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-125px" for="airline_id">Airline</label>
 
                                 <div class="input-group w-325px">
@@ -208,14 +208,14 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-125px" for="flight_number">Flight Number</label>
                                 <div class="input-group w-325px">
                                     <input name="flight_number" id="flight_number" class="input rounded" required />
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-125px" for="direction">Direction</label>
                                 <div class="input-group w-325px">
                                     <select name="direction" id="direction" class="input rounded" required>
@@ -227,7 +227,7 @@
                             </div>
 
                             <!-- Departure Airport Dropdown -->
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-125px" for="departure_airport">Departure Airport</label>
                                 <div class="input-group w-325px">
                                     <select class="fs-8 h-25px input rounded" data-control="select2"
@@ -237,7 +237,7 @@
                             </div>
 
                             <!-- Arrival Airport Dropdown -->
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-125px" for="arrival_airport">Arrival Airport</label>
                                 <div class="input-group w-325px">
                                     <select class="fs-8 h-25px input rounded" data-control="select2"
@@ -246,14 +246,14 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-125px" for="distance">Distance (km)</label>
                                 <div class="input-group w-325px">
                                     <input type="number" name="distance" id="distance" class="input rounded" />
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-125px" for="flight_type_id">Flight Type</label>
                                 <div class="input-group w-325px">
                                     <select class=" fs-8 h-25px input rounded" id="flight_type_id"
@@ -278,7 +278,7 @@
 
                         </div>
                     </div>
-                    <div class="modal-footer">
+                    <div class="modal-footer py-4">
                         <button type="submit"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                             <i class="fa-save fa-solid"></i></button>
