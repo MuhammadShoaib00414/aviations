@@ -152,21 +152,16 @@ class AircraftTypeController extends Controller
                 ->editColumn('iata', fn($row) => $row->iata_name ?: '-')
 
                 ->editColumn('icao', function ($row) {
-                    if (!$row->icao) return '-';
+                    $icao = $row->icao;
 
-                    $icao = e($row->icao);
-                    $skybraryUrl = "https://skybrary.aero/aircraft/{$icao}";
-                    $eurocontrolUrl = "https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO={$icao}";
+                    if (!$icao) {
+                        return '-';
+                    }
 
-                    return <<<HTML
-                    <p class="w-30px mb-0 d-inline-flex">{$icao}</p>
-                    <a href="{$skybraryUrl}" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
-                        <i class="fas fa-plane-departure text-success"></i>
-                    </a>
-                    <a href="{$eurocontrolUrl}" target="_blank" title="View on Eurocontrol">
-                        <i class="fas fa-tachometer-alt text-primary"></i>
-                    </a>
-                HTML;
+
+                    return '
+                       <p class="w-30px mb-0 d-inline-flex"> '.$icao .'</p>
+                    ';
                 })
 
                 ->addColumn('airline', function ($row) {
@@ -187,12 +182,32 @@ class AircraftTypeController extends Controller
                     : '-'
                 )
 
+                ->addColumn('performance_data', function ($row) {
+                    $icao = $row->icao;
+
+                    if (!$icao) {
+                        return '-';
+                    }
+
+                    $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
+                    $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
+
+                    return '
+                        <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
+                            <i class="fas fa-plane-departure text-success"></i>
+                        </a>
+                        <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
+                            <i class="fas fa-tachometer-alt text-primary"></i>
+                        </a>
+                    ';
+                })
+
                 ->addColumn('count', fn($row) => $row->aircraft_count)
 
                 ->addColumn('body_type', fn($row) => $row->body_type ?: '-')
 
                 ->addColumn('flexi_config', fn($row) =>
-                $row->aircraft->contains('flexi_config', 1) ? 1 : 0
+                  $row->aircraft->contains('flexi_config', 1) ? 1 : 0
                 )
 
                 ->addColumn('action', function ($row) use ($canEdit, $canDelete) {
@@ -212,7 +227,7 @@ class AircraftTypeController extends Controller
                     return $buttons ?: '-';
                 })
 
-                ->rawColumns(['airline','icao', 'airline_iata', 'airline_icao', 'body_type', 'action'])
+                ->rawColumns(['airline','icao', 'airline_iata', 'airline_icao', 'body_type','performance_data', 'action'])
                 ->make(true);
         }
 
@@ -551,6 +566,7 @@ class AircraftTypeController extends Controller
     // Controller method for aircraft by type
     public function showAircraftByType(Request $request, $type_id)
     {
+
         $airlines = Airline::orderBy('name','asc')->get();
         $engines = Engine::paginate(10);
         $other_operators = OtherOperator::all();

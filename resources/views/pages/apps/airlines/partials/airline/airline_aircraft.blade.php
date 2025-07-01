@@ -125,13 +125,13 @@
                 fixedColumns: {
                     leftColumns: 4
                 },
-                initComplete: function() {
-                    const $tableWrapper = $('#kt_table_handling_aircraft').closest(
-                        '.dataTables_wrapper');
-                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                        .first(); // Use first to avoid multiple matches
-                    enableHorizontalScrollOnDrag($scrollBody);
-                },
+                // initComplete: function() {
+                //     const $tableWrapper = $('#kt_table_handling_aircraft').closest(
+                //         '.dataTables_wrapper');
+                //     const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                //         .first(); // Use first to avoid multiple matches
+                //     enableHorizontalScrollOnDrag($scrollBody);
+                // },
                 ajax: "{{ route('admin.airport-aircraft.index', ['id' => $id]) }}",
                       buttons: [{
                         extend: 'excelHtml5',
@@ -218,9 +218,22 @@
                             className: 'text-center'
                         },
                     @endif
+                    {
+                        "data": "performance_data",
+                    },
 
                     {
                         data: 'body_type',
+                    },
+                    {
+                        data: "flexi_config",
+                        class: "text-nowrap px-5",
+                        render: function (data, type, row) {
+                            var status = data === 1 ? 'Yes' : 'No';
+                            var badgeClass = data === 1 ? 'badge-light-success' : 'badge-light-danger';
+
+                            return '<span class="flexiConfigEdit badge ' + badgeClass + ' editable-flexi" data-id="' + row.id + '" data-value="' + data + '">' + status + '</span>';
+                        }
                     },
 
                     {
@@ -230,7 +243,7 @@
 
                 ],
                 order: [
-                    [4, 'asc']
+                    [1, 'asc']
                 ],
                 drawCallback: function(settings) {
                     // Force renumbering after every draw (sorting, pagination, etc.)
@@ -241,6 +254,29 @@
                         cell.innerHTML = i + 1;
                     });
                 },
+
+                footerCallback: function(row, data, start, end, display) {
+                    var api = this.api();
+
+                    var total = api
+                        .column(4, { search: 'applied' })
+                        .data()
+                        .reduce(function(a, b) {
+                            // Extract number from HTML if it's a link
+                            var aValue = typeof a === 'string' ?
+                                (a.includes('<a') ? parseInt($(a).text()) || 0 : parseInt(a) || 0) :
+                                parseInt(a) || 0;
+
+                            var bValue = typeof b === 'string' ?
+                                (b.includes('<a') ? parseInt($(b).text()) || 0 : parseInt(b) || 0) :
+                                parseInt(b) || 0;
+
+                            return aValue + bValue;
+                        }, 0);
+
+                    // Use the specific ID to display the total
+                    $('#aircraft-total').html(total);
+                }
 
             });
 

@@ -117,6 +117,7 @@
                         <th rowspan="1" class="px-5 pt-1 align-middle" colspan="4">Aircraft Type</th>
                         <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
                         <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Performance Data</th>
                         <th rowspan="2" class="px-5 align-middle">Body Type</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Config</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
@@ -136,6 +137,13 @@
 
                     </tr>
                 </thead>
+                <tfoot>
+                <tr>
+                    <th colspan="3" style="text-align:right">Total</th>
+                    <th id="count-total"></th> <!-- This is where total will show -->
+                    <th colspan="10"></th>
+                </tr>
+                </tfoot>
             </table>
         </div>
     @endcan
@@ -518,16 +526,10 @@
                             }
                         }
                     ],
-                    // fixedHeader: true,
                     fixedColumns: {
                         leftColumns: 2
                     },
-                    // fixedHeader: {
-                    //     header: true,
-                    // },
                     scrollX: true,
-                    // autoWidth: true,
-                    // scrollCollapse: true,
 
                     "columns": [{
                             data: null,
@@ -565,16 +567,19 @@
                             "orderable": true,
                         },
                         {
-                            "data": "config_a"
+                            "data": "config_a",
                         },
                         {
-                            "data": "config_c"
+                            "data": "config_c",
                         },
                         {
-                            "data": "config_w"
+                            "data": "config_w",
                         },
                         {
-                            "data": "config_y"
+                            "data": "config_y",
+                        },
+                        {
+                          "data": "performance_data",
                         },
                         {
                             data: 'body_type',
@@ -597,7 +602,7 @@
 
                     ],
                     order: [
-                        [4, 'asc']
+                        [1, 'asc']
                     ],
                     drawCallback: function(settings) {
                         // Force renumbering after every draw (sorting, pagination, etc.)
@@ -616,7 +621,19 @@
                         enableHorizontalScrollOnDrag($scrollBody);
                         $(window).trigger('resize');
                         this.api().columns.adjust();
-                    }
+                    },
+                    footerCallback: function(row, data, start, end, display) {
+                        var api = this.api();
+
+                        var total = api
+                            .column(4, { search: 'applied' })
+                            .data()
+                            .reduce(function(a, b) {
+                                return (parseInt(a) || 0) + (parseInt(b) || 0);
+                            }, 0);
+
+                        $(api.column(3).footer()).html(total);
+                    },
                 });
                 // Export to CSV
                 $('.exportCsv').on('click', function() {
