@@ -38,7 +38,7 @@ class EmailNotificationFhrController extends Controller
                     if ($row->airline && file_exists(public_path('storage/airline_img/' . $row->airline->picture))) {
                         return $row->airline && isset($row->airline->picture)
                             ? '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->airline_id]) . '">
-                            <img src="' . asset('storage/airline_img/' . $row->airline->picture) . '" width="100px" data-bs-toggle="tooltip" data-bs-placement="right"
+                            <img src="' . asset('storage/airline_img/' . $row->airline->picture) . '" style="max-width: 80px; max-height: 28px;" data-bs-toggle="tooltip" data-bs-placement="right"
                                         data-bs-custom-class="custom-tooltip" data-bs-title="' . $row->airline->name . '">
                           </a>'
                             : 'N/A';
