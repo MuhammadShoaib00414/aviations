@@ -134,6 +134,9 @@
 
                             <input
                                 class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
+                                value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">   
+                                 <input
+                                class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
                                 value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
 
                             <span class="input-group-text rounded-end nextBtn" style="background: #016064d6 !important">

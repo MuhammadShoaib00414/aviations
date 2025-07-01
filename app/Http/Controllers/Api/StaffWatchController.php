@@ -213,12 +213,13 @@ class StaffWatchController extends Controller
                             $abbr = $service->abbr ?? '';
                             $airline_id = $roster_flight->airline_id ?? 0;
                             $teminal_name = $roaster_flight->teminal_name ?? '';
+                            $is_break = $roaster_flight->is_break ?? 0;
                             if ($employee->id !== $lastEmpId) {
                                 $i++;
                                 $numb = $i;
                                 $lastEmpId = $employee->id;
                             }
-                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $teminal_name);
+                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $teminal_name, $is_break);
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
@@ -311,6 +312,7 @@ class StaffWatchController extends Controller
                     $flight_id          = $sla_flight->flight_id;
                     $flight_info        = $sla_flight->flight_info;
                     $terminal_name          = $sla_flight->terminal_name ?? '';
+                    $is_break          = $sla_flight->is_break ?? 0;
 
                     if ($sla_flight->turnaround_service == 1) {
                         $displayArrivalTime   = Carbon::parse($arrivalTime)->format('H:i');
@@ -335,7 +337,7 @@ class StaffWatchController extends Controller
                         $displayStdSta        = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
                         $flight_service_type  = 3;
                     }
-                    $display = $this->slaBars($flight_info, $sla_flight->abbr, $service_type, $displayStdSta, $sla_flight->aircraft_type_name, $minutesDifference, $terminal_name);
+                    $display = $this->slaBars($flight_info, $sla_flight->abbr, $service_type, $displayStdSta, $sla_flight->aircraft_type_name, $minutesDifference, $terminal_name, $is_break);
                     for ($i = 1; $i <= $loop_count; $i++) {
                         $jsonData[] = [
                             'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
@@ -359,10 +361,13 @@ class StaffWatchController extends Controller
         return response()->json($response);
     }
 
-    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference, $terminal_name)
+    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference, $terminal_name, $is_break)
     {
         $display = "<span></span><span style='text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
-        if ($minutesDifference > 60) {
+        if ($is_break) {
+            $breakColor = 'WOUT';
+            $display = "<span></span><span style='text-align: center;'>BREAK</span><span></span>";
+        } elseif ($minutesDifference > 60) {
             // $display = "<span class='d-flex'>
             //                 <span class='ms-1 IconCircle'>{$service_type}</span>
             //                 <span class='ms-1'>{$terminal_name}</span>
@@ -372,30 +377,38 @@ class StaffWatchController extends Controller
             //             <span class='text-center'>{$displayStdSta}</span>
             //             <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             $display = "<span >
-                            <span class='ms-1 IconCircle'>{$service_type}</span>
-                            <span class='ms-1'>{$abbr}</span>
+                        <div class='d-flex'>
+                            <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
+                            <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
+                        </div>
+                            <span class='ms-2'>{$abbr}</span>
                         </span>              
                         <span>
-                            <span class='d-block text-center fw-bold'>{$terminal_name}</span>
                             <span class='d-block text-center'>{$displayStdSta}</span>
                         </span>                  
-                        <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+                        <span class='text-center  mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
         } elseif ($minutesDifference <= 60 && $minutesDifference > 45) {
             $display = "<span >
-                            <span class='ms-1 IconCircle'>{$service_type}</span>
-                            <span class='ms-1'>{$abbr}</span>
+                            <div class='d-flex'>
+                            <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
+                            <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
+                        </div>
+                            <span class='ms-2'>{$abbr}</span>
                         </span>              
                         <span>
-                            <span class='d-block text-center fw-bold'>{$terminal_name}</span>
                             <span class='d-block text-center'>{$displayStdSta}</span>
                         </span>                  
-                        <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+                        <span class='text-center  mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
         } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
             $display = "<span>
-                            <span class='ms-1 IconCircle'>{$service_type}</span>
-                            <span class='ms-1'>{$abbr}</span>
-                        </span>
-                        <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+                          <div class='d-flex'>
+                            <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
+                            <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
+                        </div>
+                            <span class='ms-2'>{$abbr}</span>
+                        </span>              
+                              
+                        <span class='text-center  mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
         }
         $display = "<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
         return $display;
@@ -813,7 +826,7 @@ class StaffWatchController extends Controller
 
                     $employee_name = 'Line ' . $roster_service->row;
                     // . ' (T.H: ' . $formattedTime . ')' . ' (T.G: ' . $formattedGapTime . ')' . ' (W.H: ' . $formattedworktime . ')';
-                    $total_time =  $formattedTime ;
+                    $total_time =  $formattedTime;
                     $total_gap = $formattedGapTime;
                     $total_working_Hours = $formattedworktime;
                     // $employee_name = 'Line ' . $roster_service->row;
@@ -833,6 +846,9 @@ class StaffWatchController extends Controller
                 $minutesDifference    = $carbonDateIn->diffInMinutes($carbonDateOut);
                 $displayStdSta        = "";
                 $service_type         = '';
+
+                [$flight_start, $flight_end] = $this->calculateAdjustedFlightTimes($roster_service, $roster_services);
+
                 if ($roster_service->dep_service > 0) {
                     $displayStdSta  = "<b>{$displayDepartureTime}</b>";
                     $service_type   = 'D';
@@ -845,11 +861,17 @@ class StaffWatchController extends Controller
                 }
                 $flight_info   = $roster_flight->flight_info ?? '';
                 $aircraft_type = $roster_flight->aircraftType->icao ?? '';
-                $abbr          = $service->abbr ?? '';
+
+                if ($roster_service->is_break) {
+                    $abbr          = 'WOUT';
+                } else {
+                    $abbr = $service->abbr ?? '';
+                }
                 $terminal_name = $roster_terminal ?? '';
+                $is_break = $roster_service->is_break ?? 0;
                 // dd($roster_terminal);
                 if (isset($flight_info) && $flight_info != '') {
-                    $display  = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name);
+                    $display  = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $is_break);
                 } else {
                     $abbr    = 'bg-none';
                     $display = '';
@@ -867,6 +889,7 @@ class StaffWatchController extends Controller
                     $context = 'context-menu-one';
                 }
 
+                // $flight_end = $flight_end->copy()->subMinutes(5);
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
@@ -882,7 +905,8 @@ class StaffWatchController extends Controller
                                     
                                 </span>
                             </span>
-                            ",                    'className'  => $abbr,
+                            ",
+                    'className'  => $abbr,
                     'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
             }
@@ -999,6 +1023,107 @@ class StaffWatchController extends Controller
         $response['success']                    = true;
 
         return response()->json($response);
+    }
+
+    private function calculateAdjustedFlightTimes($roster_services, $roster_service)
+    {
+        // Checking Next And Previous Slas
+        $nextSla     = $this->findNextSla($roster_services, $roster_service);
+        $previousSla = $this->findPreviousSla($roster_services, $roster_service);
+
+        if (!empty($nextSla->is_break) && $nextSla->is_break == true) {
+            // Now Checking After Break Sla
+            $afterBreakSla    = $this->findNextSla($roster_services, $nextSla);
+            // Now Getting Start Time Of After Break Sla
+            $afterBreakSlaStartingTime = Carbon::parse($afterBreakSla->sla_time_in);
+            // Now Getting End Time Of Current Sla
+            $currentSlaEndingTime = Carbon::parse($roster_service->sla_time_out);
+            // Now Getting Time Difference Between After Break Sla And Current Sla
+            $gap = $currentSlaEndingTime->diffInMinutes($afterBreakSlaStartingTime);
+            // Now Checking Both Sla Terminals Are Same
+            $sameTerminal = $roster_service->terminal_name === $afterBreakSla->terminal_name;
+            // Checking If Same Terminals Then Add Required 30 mins If Different then 40 minutes
+            $requiredGap = $sameTerminal ? 30 : 40;
+            // Add Condition To Check If Gap is Less Then Required Gap
+            if ($gap <= $requiredGap) {
+                // Now Subtracting Gap From Required Gap
+                $shortfall = $requiredGap - $gap;
+                // Now Dividing By 2 To Get Half Of Shortfall
+                $adjustment = intdiv($shortfall, 2); // floor divide for minutes
+                // Now Adding Adjustment To Current Sla End Time
+                $flight_start = Carbon::parse($roster_service->sla_time_in)->addSeconds(45);
+                $flight_end = $currentSlaEndingTime->copy()->subMinutes($adjustment)->subSeconds(45);
+            }
+        } elseif (!empty($previousSla->is_break) && $previousSla->is_break == true) {
+            // Now Checking Before Break Sla
+            $beforeBreakSla    = $this->findPreviousSla($roster_services, $previousSla);
+            // Now Getting End Time Of Before Break Sla
+            $beforeBreakSlaEndingnTime = Carbon::parse($beforeBreakSla->sla_time_out);
+            // Now Getting Start Time Of Current Sla
+            $currentSlaStartingTime = Carbon::parse($roster_service->sla_time_in);
+            // Now Getting Time Difference Between Before Break Sla And Current Sla
+            $gap = $currentSlaStartingTime->diffInMinutes($beforeBreakSlaEndingnTime);
+            // Now Checking Both Sla Terminals Are Same
+            $sameTerminal = $roster_service->terminal_name === $beforeBreakSla->terminal_name;
+            // Checking If Same Terminals Then Add Required 30 mins If Different then 40 minutes
+            $requiredGap = $sameTerminal ? 30 : 40;
+            // Add Condition To Check If Gap is Less Then Required Gap
+            if ($gap <= $requiredGap) {
+                // Now Subtracting Gap From Required Gap
+                $shortfall = $requiredGap - $gap;
+                // Now Dividing By 2 To Get Half Of Shortfall
+                $adjustment = intdiv($shortfall, 2); // floor divide for minutes
+                // Now Adding Adjustment To Current Sla End Time
+                $flight_start = $currentSlaStartingTime->copy()->addMinutes($adjustment)->addSeconds(70);
+                $flight_end   = Carbon::parse($roster_service->sla_time_out)->subSeconds(45);
+            }
+        } elseif ($roster_service->is_break && $roster_service->is_break == true) {
+            // Now Getting there Time
+            $beforeBreakSlaEndingnTime = Carbon::parse($previousSla->sla_time_out);
+            $afterBreakSlaStartingTime = Carbon::parse($nextSla->sla_time_in);
+            // Now Getting Time Difference Between Before Break Sla And After Break Sla
+            $gap = $afterBreakSlaStartingTime->diffInMinutes($beforeBreakSlaEndingnTime);
+            // Now Checking Both Sla Terminals Are Same
+            $sameTerminal = $nextSla->terminal_name === $previousSla->terminal_name;
+            // Checking If Same Terminals Then Add Required 30 mins If Different then 40 minutes
+            $requiredGap = $sameTerminal ? 30 : 40;
+            // Add Condition To Check If Gap is Less Then Required Gap
+            if ($gap <= $requiredGap) {
+                // Now Subtracting Gap From Required Gap
+                $shortfall = $requiredGap - $gap;
+                // Now Dividing By 2 To Get Half Of Shortfall
+                $adjustment = intdiv($shortfall, 2); // floor divide for minutes
+                // Getting Current Sla Start Time And End Time
+                $currentSlaEndingTime = Carbon::parse($roster_service->sla_time_out);
+                $currentSlaStartingTime = Carbon::parse($roster_service->sla_time_in);
+                // Now Adding Adjustment To Current Sla End Time And Start Time
+                $flight_start = $currentSlaStartingTime->copy()->subMinutes($adjustment);
+                $flight_end = $currentSlaEndingTime->copy()->subMinutes($adjustment);
+            }
+        }
+        return [$flight_start, $flight_end];
+    }
+
+    private function findNextSla($collection, $current)
+    {
+        return $collection
+            ->where('row', $current->row)
+            ->where('date', $current->date)
+            ->where('id', '!=', $current->id)
+            ->filter(fn($s) => Carbon::parse($s->sla_time_in)->gte(Carbon::parse($current->sla_time_in)))
+            ->sortBy('sla_time_in')
+            ->first();
+    }
+
+    private function findPreviousSla($collection, $current)
+    {
+        return $collection
+            ->where('row', $current->row)
+            ->where('date', $current->date)
+            ->where('id', '!=', $current->id)
+            ->filter(fn($s) => Carbon::parse($s->sla_time_out)->lte(Carbon::parse($current->sla_time_out)))
+            ->sortByDesc('sla_time_out')
+            ->first();
     }
 
     public function createStaffSequenceTimelineData(Request $request)
@@ -3410,7 +3535,7 @@ class StaffWatchController extends Controller
                 }
             }
         }
-        $this->optimizeFlightGroupingWithGaps($airportId, $date);
+        // $this->optimizeFlightGroupingWithGaps($airportId, $date);
         $this->checkOverlappingSequences($airportId, $date);
         // 2. Get all newly created rows during overlap resolution
         $newRows = $this->getNewlyCreatedRows();
@@ -3419,19 +3544,113 @@ class StaffWatchController extends Controller
         if (!empty($newRows)) {
             $reorganizationResponse = $this->reorganizeNewRows($airportId, $date, $newRows);
         }
-
-        // $this->assignLofoInGaps($airportId, $date);
+        $this->markCompletedRowsBasedOnGap($airportId, $date);
+        $this->checkAndRemoveExcessSlaGaps($airportId, $date);
         $this->assignLofoInRowGapsWithinShift($airportId, $date);
         $this->makingBreakTime($airportId, $date);
+        $this->rearrangeRowsBySlaTimeIn($airportId, $date);
+
+        $this->generateBreaksForRows($airportId, $date);
 
         $this->updateTotalHoursByRow($airportId, $date);
-        $this->rearrangeRowsBySlaTimeIn($airportId, $date);
 
         // $this->assigningToEmployee($airportId, $date);
 
         return response()->json([
             'message' => 'Staff sequences assigned to rows without overlaps ()',
         ]);
+    }
+    public function checkAndRemoveExcessSlaGaps($airportId, $date)
+    {
+        $allowedOverlapMinutes = 5;
+        $maxGapMinutes = 25;
+        $maxAllowedGapMinutes = 120;
+
+        try {
+            $shiftedSlas = StaffSequence::whereNull('employee_id')
+                ->whereNotNull('sla_id')
+                ->where('shift_id', '!=', 11)
+                ->where('airport_id', $airportId)
+                ->whereDate('date', $date)
+                ->whereNotIn('row', [300, 499])
+                ->get()
+                ->groupBy('shift_id')
+                ->map(function ($shiftGroup) {
+                    return $shiftGroup->groupBy('row');
+                });
+
+            $allExistingRows = StaffSequence::where('airport_id', $airportId)
+                ->whereDate('date', $date)
+                ->pluck('row')
+                ->unique()
+                ->toArray();
+
+            foreach ($shiftedSlas as $shiftId => $rows) {
+                foreach ($rows as $row => $slas) {
+                    $slas = $slas->sortBy('sla_time_in')->values();
+
+                    // Skip if not enough SLAs to compare
+                    if ($slas->count() < 2) {
+                        \Log::debug("Skipping row {$row} in shift {$shiftId} - not enough SLAs to compare");
+                        continue;
+                    }
+
+                    try {
+                        $lastSla = $slas->last();
+                        $secondLastSla = $slas->get($slas->count() - 2);
+
+                        if (!$lastSla || !$secondLastSla) {
+                            \Log::warning("Couldn't get required SLAs in row {$row}, shift {$shiftId}");
+                            continue;
+                        }
+
+                        $gap = Carbon::parse($lastSla->sla_time_in)->diffInMinutes(
+                            Carbon::parse($secondLastSla->sla_time_out)
+                        );
+
+                        if ($gap > $maxGapMinutes) {
+                            \Log::info("Found large gap of {$gap} minutes in row {$row}, shift {$shiftId}");
+
+                            $newRow = $this->findAvailableRowForSequence(
+                                $lastSla,
+                                $row,
+                                $rows,
+                                $allowedOverlapMinutes,
+                                $rows,
+                                $allExistingRows
+                            );
+
+                            if ($newRow != $row) {
+                                \Log::info("Reassigning SLA ID {$lastSla->id} from row {$row} to row {$newRow}");
+
+                                $lastSla->row = $newRow;
+                                $lastSla->completed_row = false;
+                                $lastSla->save();
+
+                                if (!in_array($newRow, $allExistingRows)) {
+                                    $allExistingRows[] = $newRow;
+                                }
+                            }
+                        }
+                    } catch (\Exception $e) {
+                        \Log::error("Error processing row {$row} in shift {$shiftId}: " . $e->getMessage());
+                        continue;
+                    }
+                }
+            }
+
+            return response()->json([
+                'status' => 'complete',
+                'message' => 'Services have been assigned to rows.',
+                'new_rows_created' => $this->newlyCreatedRows ?? []
+            ]);
+        } catch (\Exception $e) {
+            \Log::error("Error in checkAndRemoveExcessSlaGaps: " . $e->getMessage());
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Error processing SLA gaps: ' . $e->getMessage()
+            ], 500);
+        }
     }
     public function checkOverlappingSequences($airportId, $date)
     {
@@ -4064,7 +4283,7 @@ class StaffWatchController extends Controller
     {
         $sequences = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
-            ->whereNotNull('sla_id')
+            // ->whereNotNull('sla_id')
             ->where('shift_id', '!=', 11)
             ->get();
 
@@ -4091,7 +4310,7 @@ class StaffWatchController extends Controller
                     $seq->save();
                 }
 
-                \Log::info("Updated Row #$rowNum of Shift #$shiftId: {$totalHours} hrs from $startTime to $endTime");
+                // \Log::info("Updated Row #$rowNum of Shift #$shiftId: {$totalHours} hrs from $startTime to $endTime");
             }
         }
         $this->calculateRowGapMinutes($airportId, $date);
@@ -4136,7 +4355,7 @@ class StaffWatchController extends Controller
                 $seq->save();
             }
 
-            \Log::info("Row {$row} has total gap: {$totalGapMinutes} minutes");
+            // \Log::info("Row {$row} has total gap: {$totalGapMinutes} minutes");
         }
 
         return response()->json([
@@ -4164,7 +4383,7 @@ class StaffWatchController extends Controller
                 $end = Carbon::parse($seq->sla_time_out);
 
                 $intervals[] = [$start, $end];
-                \Log::debug("Row {$row} | SLA {$seq->id} | {$start->format('H:i')} - {$end->format('H:i')}");
+                // \Log::debug("Row {$row} | SLA {$seq->id} | {$start->format('H:i')} - {$end->format('H:i')}");
             }
 
             // Sort intervals by start time
@@ -4188,7 +4407,7 @@ class StaffWatchController extends Controller
                     $newEnd = $currentEnd->gt($lastEnd) ? $currentEnd : $lastEnd;
                     $merged[$lastIndex] = [$lastStart, $newEnd];
 
-                    \Log::debug("Row {$row} | Merged: {$lastEnd->format('H:i')} → {$currentStart->format('H:i')} (≤10 min gap or overlap)");
+                    // \Log::debug("Row {$row} | Merged: {$lastEnd->format('H:i')} → {$currentStart->format('H:i')} (≤10 min gap or overlap)");
                 } else {
                     $merged[] = $interval;
                 }
@@ -4199,7 +4418,7 @@ class StaffWatchController extends Controller
             foreach ($merged as [$start, $end]) {
                 $duration = $start->diffInMinutes($end);
                 $totalMinutes += $duration;
-                \Log::debug("Row {$row} | Merged interval: {$start->format('H:i')} - {$end->format('H:i')} = {$duration} mins");
+                // \Log::debug("Row {$row} | Merged interval: {$start->format('H:i')} - {$end->format('H:i')} = {$duration} mins");
             }
 
             $decimalHours = round($totalMinutes / 60, 2);
@@ -4210,7 +4429,7 @@ class StaffWatchController extends Controller
                 $seq->save();
             }
 
-            \Log::info("Row {$row} | Final merged working time with ≤10 min gaps: {$decimalHours} hrs ({$totalMinutes} mins)");
+            // \Log::info("Row {$row} | Final merged working time with ≤10 min gaps: {$decimalHours} hrs ({$totalMinutes} mins)");
         }
 
         return response()->json([
@@ -4221,108 +4440,244 @@ class StaffWatchController extends Controller
 
 
 
-    public function assignLofoInGaps($airportId, $date)
+    // public function assignLofoInGaps($airportId, $date)
+    // {
+    //     $allowedOverlap = 5; // minutes
+    //     $requiredBreak = 30; // minutes
+
+    //     // Step 1: Get all unassigned LOFO services (service_id = 56)
+    //     $lofoServices = StaffSequence::with('slaService.airlineSla')
+    //         ->whereNull('employee_id')
+    //         ->whereNotNull('sla_id')
+    //         ->where('shift_id', '!=', 11)
+    //         ->whereHas('slaService.airlineSla', fn($q) => $q->where('service_id', 56))
+    //         ->where('airport_id', $airportId)
+    //         ->whereDate('date', $date)
+    //         ->orderBy('sla_time_in')
+    //         ->get();
+
+    //     // Step 2: Get all assigned sequences grouped by row
+    //     $rows = StaffSequence::whereNotNull('row')
+    //         ->where('airport_id', $airportId)
+    //         ->whereDate('date', $date)
+    //         ->where('shift_id', '!=', 11)
+    //         ->orderBy('row')
+    //         ->orderBy('sla_time_in')
+    //         ->get()
+    //         ->groupBy('row');
+
+    //     foreach ($rows as $rowNumber => $rowSequences) {
+    //         $sorted = $rowSequences->sortBy('sla_time_in')->values();
+
+    //         for ($i = 0; $i < $sorted->count() - 1; $i++) {
+    //             $current = $sorted[$i];
+    //             $next = $sorted[$i + 1];
+
+    //             $currentEnd = Carbon::parse($current->sla_time_out);
+    //             $nextStart = Carbon::parse($next->sla_time_in);
+    //             $gapMinutes = $currentEnd->diffInMinutes($nextStart);
+
+    //             // Skip if there's no gap or too small for anything
+    //             if ($gapMinutes < 1) continue;
+
+    //             // Step 3: Try to deduct a break if gap is large enough
+    //             $breakDeducted = false;
+    //             $availableGap = $gapMinutes;
+
+    //             if ($gapMinutes >= $requiredBreak) {
+    //                 $availableGap = $gapMinutes - $requiredBreak;
+    //                 $breakDeducted = true;
+    //             }
+
+    //             // Step 4: Try to assign LOFO in this gap
+    //             $assignedLofo = false;
+
+    //             foreach ($lofoServices as $index => $lofo) {
+    //                 $lofoStart = Carbon::parse($lofo->sla_time_in);
+    //                 $lofoEnd = Carbon::parse($lofo->sla_time_out);
+    //                 $lofoDuration = $lofoStart->diffInMinutes($lofoEnd);
+
+    //                 $maxAvailableTime = $availableGap + 2 * $allowedOverlap;
+
+    //                 // Only assign if LOFO duration fits in available space
+    //                 if ($lofoDuration > $maxAvailableTime) continue;
+
+    //                 // Check if LOFO overlaps with gap (with 5 min buffer)
+    //                 if (
+    //                     $lofoStart->isBefore($currentEnd->copy()->subMinutes($allowedOverlap)) ||
+    //                     $lofoEnd->isAfter($nextStart->copy()->addMinutes($allowedOverlap))
+    //                 ) {
+    //                     continue;
+    //                 }
+
+    //                 // LOFO fits — assign it to this row
+    //                 $lofo->row = $rowNumber;
+    //                 $lofo->save();
+
+    //                 $lofoServices->forget($index);
+    //                 $assignedLofo = true;
+
+    //                 // \Log::info("LOFO ID {$lofo->id} placed in Row $rowNumber between IDs {$current->id} and {$next->id}");
+    //                 break;
+    //             }
+
+    //             // Step 5: If break was deducted and LOFO didn't fit, mark the break
+    //             if ($breakDeducted && !$assignedLofo) {
+    //                 $current->break_deducted = true;
+    //                 $current->save();
+    //                 // \Log::info("Break deducted in Row $rowNumber after ID {$current->id}");
+    //             }
+
+    //             // Step 6: If both break and LOFO fit, mark both
+    //             if ($breakDeducted && $assignedLofo) {
+    //                 $current->break_deducted = true;
+    //                 $current->save();
+    //                 // \Log::info("Break + LOFO assigned in Row $rowNumber");
+    //             }
+    //         }
+    //     }
+
+    //     return response()->json([
+    //         'message' => 'Breaks and LOFO services assigned where possible.',
+    //         'assigned_lofo_count' => count($lofoServices->whereNotNull('row'))
+    //     ]);
+    // }
+    public function generateBreaksForRows($airportId, $date)
     {
-        $allowedOverlap = 5; // minutes
-        $requiredBreak = 30; // minutes
-
-        // Step 1: Get all unassigned LOFO services (service_id = 56)
-        $lofoServices = StaffSequence::with('slaService.airlineSla')
-            ->whereNull('employee_id')
-            ->whereNotNull('sla_id')
-            ->where('shift_id', '!=', 11)
-            ->whereHas('slaService.airlineSla', fn($q) => $q->where('service_id', 56))
-            ->where('airport_id', $airportId)
+        $rows = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
-            ->orderBy('sla_time_in')
-            ->get();
-
-        // Step 2: Get all assigned sequences grouped by row
-        $rows = StaffSequence::whereNotNull('row')
-            ->where('airport_id', $airportId)
-            ->whereDate('date', $date)
+            ->whereNotNull('row')
+            ->whereNotIn('row', [300, 499])
             ->where('shift_id', '!=', 11)
+            ->orderBy('shift_id')
             ->orderBy('row')
             ->orderBy('sla_time_in')
             ->get()
-            ->groupBy('row');
+            ->groupBy(['shift_id', 'row']);
 
-        foreach ($rows as $rowNumber => $rowSequences) {
-            $sorted = $rowSequences->sortBy('sla_time_in')->values();
+        foreach ($rows as $shiftId => $shiftRows) {
+            foreach ($shiftRows as $row => $slas) {
+                $slas = $slas->sortBy('sla_time_in')->values();
+                if ($slas->count() < 2) continue;
 
-            for ($i = 0; $i < $sorted->count() - 1; $i++) {
-                $current = $sorted[$i];
-                $next = $sorted[$i + 1];
+                $intervals = $slas->map(fn($s) => [
+                    Carbon::parse($s->sla_time_in),
+                    Carbon::parse($s->sla_time_out)
+                ])->sortBy(fn($i) => $i[0])->values();
 
-                $currentEnd = Carbon::parse($current->sla_time_out);
-                $nextStart = Carbon::parse($next->sla_time_in);
-                $gapMinutes = $currentEnd->diffInMinutes($nextStart);
-
-                // Skip if there's no gap or too small for anything
-                if ($gapMinutes < 1) continue;
-
-                // Step 3: Try to deduct a break if gap is large enough
-                $breakDeducted = false;
-                $availableGap = $gapMinutes;
-
-                if ($gapMinutes >= $requiredBreak) {
-                    $availableGap = $gapMinutes - $requiredBreak;
-                    $breakDeducted = true;
-                }
-
-                // Step 4: Try to assign LOFO in this gap
-                $assignedLofo = false;
-
-                foreach ($lofoServices as $index => $lofo) {
-                    $lofoStart = Carbon::parse($lofo->sla_time_in);
-                    $lofoEnd = Carbon::parse($lofo->sla_time_out);
-                    $lofoDuration = $lofoStart->diffInMinutes($lofoEnd);
-
-                    $maxAvailableTime = $availableGap + 2 * $allowedOverlap;
-
-                    // Only assign if LOFO duration fits in available space
-                    if ($lofoDuration > $maxAvailableTime) continue;
-
-                    // Check if LOFO overlaps with gap (with 5 min buffer)
-                    if (
-                        $lofoStart->isBefore($currentEnd->copy()->subMinutes($allowedOverlap)) ||
-                        $lofoEnd->isAfter($nextStart->copy()->addMinutes($allowedOverlap))
-                    ) {
-                        continue;
+                $merged = [];
+                foreach ($intervals as $interval) {
+                    if (empty($merged)) {
+                        $merged[] = $interval;
+                    } else {
+                        $last = &$merged[count($merged) - 1];
+                        if ($interval[0]->lte($last[1])) {
+                            $last[1] = $interval[1]->gt($last[1]) ? $interval[1] : $last[1];
+                        } else {
+                            $merged[] = $interval;
+                        }
                     }
-
-                    // LOFO fits — assign it to this row
-                    $lofo->row = $rowNumber;
-                    $lofo->save();
-
-                    $lofoServices->forget($index);
-                    $assignedLofo = true;
-
-                    \Log::info("LOFO ID {$lofo->id} placed in Row $rowNumber between IDs {$current->id} and {$next->id}");
-                    break;
                 }
 
-                // Step 5: If break was deducted and LOFO didn't fit, mark the break
-                if ($breakDeducted && !$assignedLofo) {
-                    $current->break_deducted = true;
-                    $current->save();
-                    \Log::info("Break deducted in Row $rowNumber after ID {$current->id}");
-                }
+                $rowStart = $merged[0][0];
+                for ($i = 0; $i < count($merged) - 1; $i++) {
+                    $currentEnd = $merged[$i][1];
+                    $nextStart = $merged[$i + 1][0];
 
-                // Step 6: If both break and LOFO fit, mark both
-                if ($breakDeducted && $assignedLofo) {
-                    $current->break_deducted = true;
-                    $current->save();
-                    \Log::info("Break + LOFO assigned in Row $rowNumber");
+                    $gap = $currentEnd->diffInMinutes($nextStart);
+                    $workTillNow = $currentEnd->diffInMinutes($rowStart);
+                    $breakStart = $currentEnd;
+                    // ->copy()->addMinute(); // adds 1 minute
+
+                    if ($workTillNow <= 360 && $gap >= 25) {
+                        $breakEnd = $currentEnd->copy()->addMinutes(30);
+
+                        StaffSequence::create([
+                            'row'           => $row,
+                            'shift_id'      => $shiftId,
+                            'airport_id'    => $airportId,
+                            'airline_id'    => $slas->first()->airline_id,
+                            'date'          => $date,
+                            'flight_no'     => $slas->first()->flight_no,
+                            'flight_id'     => $slas->first()->flight_id,
+                            'is_break'      => true,
+                            'sla_time_in'   => $breakStart,
+                            'sla_time_out'  => $breakEnd,
+                            'terminal_name' => $slas->first()->terminal_name,
+                            'is_active'     => true,
+                            'loop_count'    => 1,
+                        ]);
+
+                        \Log::info("🟢 Break inserted in row {$row} between {$currentEnd->format('H:i')} → {$breakEnd->format('H:i')}");
+                        break; // Insert only one break per row
+                    }
                 }
             }
         }
 
-        return response()->json([
-            'message' => 'Breaks and LOFO services assigned where possible.',
-            'assigned_lofo_count' => count($lofoServices->whereNotNull('row'))
-        ]);
+        return response()->json(['status' => 'Breaks inserted using merged interval logic.']);
     }
+
+    public function markCompletedRowsBasedOnGap($airport, $date)
+    {
+        $rows = StaffSequence::where('airport_id', $airport)
+            ->whereDate('date', $date)
+            ->whereNotNull('row')
+            ->whereNotIn('row', [300, 499])
+
+            ->orderBy('shift_id')
+            ->orderBy('row')
+            ->orderBy('sla_time_in')
+            ->get()
+            ->groupBy(['shift_id', 'row']);
+
+        foreach ($rows as $shiftId => $shiftRows) {
+            foreach ($shiftRows as $rowNumber => $slas) {
+                $slas = $slas->sortBy('sla_time_in')->values();
+                if ($slas->count() < 2) continue;
+
+                $rowStart = Carbon::parse($slas->first()->sla_time_in);
+                $rowEnd   = Carbon::parse($slas->last()->sla_time_out);
+                $totalRowDuration = $rowStart->diffInMinutes($rowEnd);
+
+                // ✅ Require row to be at least 7 hours long
+                if ($totalRowDuration < 480) continue;
+
+                $rowCompleted = false;
+
+                for ($i = 0; $i < $slas->count() - 1; $i++) {
+                    $currentSla = $slas[$i];
+                    $nextSla    = $slas[$i + 1];
+
+                    $currentOut = Carbon::parse($currentSla->sla_time_out);
+                    $nextIn     = Carbon::parse($nextSla->sla_time_in);
+                    $gap        = $currentOut->diffInMinutes($nextIn);
+                    $timeSinceStart = $currentOut->diffInMinutes($rowStart);
+
+                    if ($timeSinceStart <= 360) {
+                        $sameTerminal = $currentSla->terminal_name === $nextSla->terminal_name;
+                        $requiredGap = $sameTerminal ? 25 : 35;
+
+                        if ($gap >= $requiredGap) {
+                            $rowCompleted = true;
+                            break;
+                        }
+                    }
+                }
+
+                if ($rowCompleted) {
+                    foreach ($slas as $sla) {
+                        $sla->completed_row = true;
+                        $sla->save();
+                    }
+                }
+            }
+        }
+
+        return response()->json(['status' => 'Completed rows marked']);
+    }
+
+
     public function assignLofoInRowGapsWithinShift($airportId, $date)
     {
         $lofoServiceId = 56;
@@ -4343,6 +4698,7 @@ class StaffWatchController extends Controller
         }
 
         $rows = StaffSequence::with('slaService.airlineSla', 'shift')
+            ->where('completed_row', false)
             ->whereNotNull('row')
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
@@ -4416,6 +4772,7 @@ class StaffWatchController extends Controller
                                 $lofoIn->greaterThanOrEqualTo($gapStart) &&
                                 !$this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name)
                             ) {
+                                // log::info('lofo assigne to'.$row.' lofo id ' .$lofo->id .'time'.$lofo->sla_time_in .' '. $lofo->sla_time_out );
                                 $lofo->row = $row;
                                 $lofo->shift_id = $shiftId;
                                 $lofo->save();
@@ -4426,42 +4783,65 @@ class StaffWatchController extends Controller
                     }
 
 
-// 2. Between current SLA and next
-if (isset($slas[$i + 1])) {
-    $currentEnd = Carbon::parse($currentSla->sla_time_out);
-    $nextStart  = Carbon::parse($slas[$i + 1]->sla_time_in);
+                    // 2. Between current SLA and next
+                    if (isset($slas[$i + 1])) {
+                        $currentEnd = Carbon::parse($currentSla->sla_time_out);
+                        $nextStart  = Carbon::parse($slas[$i + 1]->sla_time_in);
 
-    $prevTerminal = $currentSla->terminal_name;
-    $nextTerminal = $slas[$i + 1]->terminal_name;
+                        $prevTerminal = $currentSla->terminal_name;
+                        $nextTerminal = $slas[$i + 1]->terminal_name;
 
-    foreach ($lofos as $index => $lofo) {
-        $lofoIn  = Carbon::parse($lofo->sla_time_in);
-        $lofoOut = Carbon::parse($lofo->sla_time_out);
+                        foreach ($lofos as $index => $lofo) {
+                            $lofoIn  = Carbon::parse($lofo->sla_time_in);
+                            $lofoOut = Carbon::parse($lofo->sla_time_out);
+                            $lofoDuration = $lofoIn->diffInMinutes($lofoOut);
 
-        // Skip if LoFo is too far from either neighbor
-        if ($currentEnd->diffInMinutes($lofoIn) > 60) continue;
-        if ($nextStart->diffInMinutes($lofoOut) > 60) continue;
+                            if ($currentEnd->diffInMinutes($lofoIn) > 60) continue;
+                            if ($nextStart->diffInMinutes($lofoOut) > 60) continue;
 
-        // Check if LoFo is between and no overlap
-        if (
-            $lofoIn->greaterThanOrEqualTo($currentEnd) &&
-            !$this->isOverlapSwaps($lofoIn, $lofoOut, $slas->concat($assignedLoFos), 5, $lofo->terminal_name)
-        ) {
-            // 🚫 Ensure LoFo's terminal matches BOTH before and after
-            if (
-                $lofo->terminal_name === $prevTerminal ||
-                $lofo->terminal_name === $nextTerminal
-            ) {
-                $lofo->row = $row;
-                $lofo->shift_id = $shiftId;
-                $lofo->save();
+                            // Only continue if terminal matches either side
+                            if (!(
+                                $lofo->terminal_name === $prevTerminal ||
+                                $lofo->terminal_name === $nextTerminal
+                            )) continue;
 
-                $assignedLoFos->push($lofo);
-                $lofos->forget($index);
-            }
-        }
-    }
-}
+                            // ❗ Check for eligible gaps in the entire row
+                            $rowSLAs = $slas->filter(fn($s) => $s->row === $row)->sortBy('sla_time_in')->values();
+
+                            $gaps = [];
+                            for ($g = 0; $g < $rowSLAs->count() - 1; $g++) {
+                                $endCurrent = Carbon::parse($rowSLAs[$g]->sla_time_out);
+                                $startNext = Carbon::parse($rowSLAs[$g + 1]->sla_time_in);
+                                $gapDuration = $endCurrent->diffInMinutes($startNext);
+
+                                $gaps[] = [
+                                    'start' => $endCurrent,
+                                    'end' => $startNext,
+                                    'duration' => $gapDuration,
+                                ];
+                            }
+
+                            // Check if we meet either of the two conditions
+                            $gapCount30 = collect($gaps)->filter(fn($gap) => $gap['duration'] >= 30)->count();
+                            $hasSingleLargeGap = collect($gaps)->first(fn($gap) => $gap['duration'] >= ($lofoDuration + 30));
+
+                            if ($gapCount30 >= 2 || $hasSingleLargeGap) {
+                                // ✅ All checks passed, assign
+                                if (
+                                    $lofoIn->greaterThanOrEqualTo($currentEnd) &&
+                                    !$this->isOverlapSwaps($lofoIn, $lofoOut, $slas->concat($assignedLoFos), 5, $lofo->terminal_name)
+                                ) {
+                                    $lofo->row = $row;
+                                    $lofo->shift_id = $shiftId;
+                                    $lofo->save();
+
+                                    $assignedLoFos->push($lofo);
+                                    $lofos->forget($index);
+                                }
+                            }
+                        }
+                    }
+
 
                     // 3. After the last SLA
                     if ($i === $slas->count() - 1) {
@@ -4553,6 +4933,7 @@ if (isset($slas[$i + 1])) {
         Log::info("Starting makingBreakTime for Airport ID: $airportId on Date: $date");
 
         $allSLAs = StaffSequence::with('slaService.airlineSla', 'shift')
+            ->where('completed_row', false)
             ->whereNotNull('row')
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
@@ -4639,32 +5020,47 @@ if (isset($slas[$i + 1])) {
 
                     foreach ($slas as $candidate) {
                         $testSLAs = $slas->reject(fn($s) => $s->id === $candidate->id)->values();
-                        $newContinuousWork = 0;
+
+                        // Build and merge intervals (only once here)
+                        $intervals = $testSLAs->map(function ($s) {
+                            return [
+                                Carbon::parse($s->sla_time_in),
+                                Carbon::parse($s->sla_time_out),
+                            ];
+                        })->toArray();
+
+                        usort($intervals, fn($a, $b) => $a[0]->lt($b[0]) ? -1 : 1);
+
+                        $merged = [];
+                        foreach ($intervals as $interval) {
+                            if (empty($merged)) {
+                                $merged[] = $interval;
+                            } else {
+                                $last = &$merged[count($merged) - 1];
+                                if ($interval[0]->lte($last[1])) {
+                                    $last[1] = max($last[1], $interval[1]);
+                                } else {
+                                    $merged[] = $interval;
+                                }
+                            }
+                        }
+
+                        $newContinuousWork = collect($merged)->sum(fn($pair) => $pair[0]->diffInMinutes($pair[1]));
                         $createsBreak = false;
 
-                        foreach ($testSLAs as $i => $sla) {
-                            $duration = Carbon::parse($sla->sla_time_in)->diffInMinutes(Carbon::parse($sla->sla_time_out));
-                            $newContinuousWork += $duration;
+                        for ($i = 0; $i < count($testSLAs) - 1; $i++) {
+                            $sla = $testSLAs[$i];
+                            $nextSla = $testSLAs[$i + 1];
 
-                            if ($i < count($testSLAs) - 1) {
-                                $nextSla = $testSLAs[$i + 1];
-                                $gap = Carbon::parse($sla->sla_time_out)->diffInMinutes(Carbon::parse($nextSla->sla_time_in));
+                            $gap = Carbon::parse($sla->sla_time_out)->diffInMinutes(Carbon::parse($nextSla->sla_time_in));
+                            $currentTerminal = $sla->terminal_name;
+                            $nextTerminal = $nextSla->terminal_name;
+                            $requiredGap = ($currentTerminal === $nextTerminal) ? 25 : 40;
 
-                                $currentTerminal = $sla->terminal_name;
-                                $nextTerminal = $nextSla->terminal_name;
-                                $requiredGap = ($currentTerminal === $nextTerminal) ? 25 : 40;
+                            Log::info("Test SLA {$sla->id} to {$nextSla->id} gap: $gap (Required: $requiredGap)");
 
-                                Log::info("Test SLA {$sla->id} to {$nextSla->id} gap: $gap (Required: $requiredGap)");
-
-                                if ($gap < $requiredGap) {
-                                    $newContinuousWork += $gap;
-                                    continue;
-                                }
-
-                                if (
-                                    $newContinuousWork <= 360 ||
-                                    ($newContinuousWork >= 360 && ($newContinuousWork - $duration) <= 360)
-                                ) {
+                            if ($gap >= $requiredGap) {
+                                if ($newContinuousWork >= 360) {
                                     $createsBreak = true;
                                     break;
                                 }
@@ -4673,7 +5069,6 @@ if (isset($slas[$i + 1])) {
 
                         if ($createsBreak) {
                             $candidateDuration = Carbon::parse($candidate->sla_time_in)->diffInMinutes(Carbon::parse($candidate->sla_time_out));
-
                             if (!$bestCandidate || $candidateDuration < $bestCandidate['duration']) {
                                 $bestCandidate = [
                                     'sla' => $candidate,
