@@ -1020,7 +1020,7 @@
                 data: null,
                 title: "Airline",
                 className: "p-2 text-center",
-                render: data => `<img class='w-75px mh-35px' src="/storage/airline_img/${data.logo}" alt="Airline Logo"/>`
+                render: data => `<img class='mw-75px mh-35px' src="/storage/airline_img/${data.logo}" alt="Airline Logo"/>`
             },
             {
                 data: "fltflt_no",
@@ -1287,7 +1287,7 @@
                     className: "p-2 text-center",
                     "render": function (data) {
                         var url = baseUrl + "storage/airline_img/" + data.logo;
-                        return "<img class='ops-airline-logo w-60px mt-n1' src='" + url + "' alt='Airline Logo'/>";
+                        return "<img class='ops-airline-logo mw-60px mt-n1' src='" + url + "' alt='Airline Logo'/>";
                     }
                 },
                 {
