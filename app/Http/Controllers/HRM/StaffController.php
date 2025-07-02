@@ -3195,7 +3195,7 @@ class StaffController extends Controller
         $positionName = Department::get()->pluck('name', 'id');
         //        $employee = Employee::find($id);
         $shift = Shift::get();
-        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id', 'gender_id')->where('id', $id)->with(['user:id,type', 'gender:id,name'])->first();
+        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id', 'gender_id')->where('id', $id)->with(['user:id,type,avatar', 'gender:id,name'])->first();
         $role = Role::where('name', $employee->user->type)->select('id', 'name')->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
