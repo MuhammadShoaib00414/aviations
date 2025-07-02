@@ -122,7 +122,7 @@ class StaffWatchController extends Controller
         $lastEmpId = null;
         foreach ($employees as $key => $employee) {
             $airport      = Airport::where('id', $employee->airport_id)->select('iata_code','icao_code')->first();
-            $airportname = $airport->iata_code ?? $airport->icao_code ?? "-";
+            $airportname = $airport->iata_code ?? $airport->icao_code ?? "";
             if(env('env_name')!='asg'){
                 $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
             }else{
@@ -137,10 +137,12 @@ class StaffWatchController extends Controller
                 foreach ($employee->leaves as $leave) {
                     $leaveStart     = Carbon::parse($leave->start_date);
                     $leaveEnd       = Carbon::parse($leave->end_date);
+                    $numb = $a = $a + 1;
+
                     $jsonData[]     = [
                         'start_date'    => [$leaveStart->year, $leaveStart->month - 1, $leaveStart->day, 0, 0, 0],
                         'end_date'      => [$leaveEnd->year, $leaveEnd->month - 1, $leaveEnd->day, 23, 59, 0],
-                        "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.profile.user', $employeeId).">{$employee_name}</a>",
+                        "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.profile.user', $employeeId).">{$numb}{$employee_name}</a>",
                         'className'     => "day_off",
                         'content'       => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='DAY OFF' data-from='{$leave->start_date} 00:00:00' data-to='{$leave->end_date} 23:59:00' data-rmks='{$leave->leave_reason}' data-airline=''>
                                         <div class='col-12 flightStandard'>
