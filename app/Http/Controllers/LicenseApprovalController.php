@@ -70,7 +70,7 @@ class LicenseApprovalController extends Controller
                     return '-';
                 })
                 ->addColumn('created_by_time', function ($row) {
-                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i:s') : '-';
+                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i') : '-';
                 })
 
                 ->addColumn('updated_by', function ($row) {
@@ -83,7 +83,7 @@ class LicenseApprovalController extends Controller
                 })
 
                 ->addColumn('updated_by_time', function ($row) {
-                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i:s') : '-';
+                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i') : '-';
                 })
 
                 ->rawColumns(['action', 'created_by', 'updated_by'])
@@ -409,7 +409,7 @@ class LicenseApprovalController extends Controller
                     return '-';
                 })
                 ->addColumn('created_by_time', function ($row) {
-                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i:s') : '-';
+                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i') : '-';
                 })
                 ->addColumn('updated_by', function ($row) {
                     $emp = \App\Models\Employee::where('user_id', $row->updated_by)->select('id', 'name')->first();
@@ -420,7 +420,7 @@ class LicenseApprovalController extends Controller
                     return '-';
                 })
                 ->addColumn('updated_by_time', function ($row) {
-                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i:s') : '-';
+                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i') : '-';
                 })
 
                 ->rawColumns(['action', 'created_by', 'updated_by'])
@@ -484,7 +484,7 @@ class LicenseApprovalController extends Controller
                 })
 
                 ->addColumn('created_by_time', function ($row) {
-                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i:s') : '-';
+                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i') : '-';
                 })
 
                 ->addColumn('updated_by', function ($row) {
@@ -497,7 +497,7 @@ class LicenseApprovalController extends Controller
                 })
 
                 ->addColumn('updated_by_time', function ($row) {
-                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i:s') : '-';
+                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i') : '-';
                 })
 
                 ->rawColumns(['action', 'created_by', 'updated_by'])
@@ -545,7 +545,7 @@ class LicenseApprovalController extends Controller
                 })
 
                 ->addColumn('created_by_time', function ($row) {
-                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i:s') : '-';
+                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i') : '-';
                 })
 
                 ->addColumn('updated_by', function ($row) {
@@ -558,7 +558,7 @@ class LicenseApprovalController extends Controller
                 })
 
                 ->addColumn('updated_by_time', function ($row) {
-                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i:s') : '-';
+                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i') : '-';
                 })
 
                 ->rawColumns(['action', 'created_by', 'updated_by'])
@@ -609,7 +609,7 @@ class LicenseApprovalController extends Controller
                 })
 
                 ->addColumn('created_by_time', function ($row) {
-                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i:s') : '-';
+                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('Y-m-d H:i') : '-';
                 })
 
 
@@ -624,7 +624,7 @@ class LicenseApprovalController extends Controller
                 })
 
                 ->addColumn('updated_by_time', function ($row) {
-                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i:s') : '-';
+                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i') : '-';
                 })
 
                 ->rawColumns(['action', 'created_by', 'updated_by'])

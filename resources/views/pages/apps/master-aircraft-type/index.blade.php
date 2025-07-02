@@ -59,7 +59,7 @@
             <thead class="text-center">
                 <tr>
                     <th class="px-1 align-middle w-1">Id</th>
-                    <th class="px-5 align-middle w-300px">Name</th>
+                    <th class="px-5 align-middle">Name</th>
                     <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                     <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
                     <th class="px-5 align-middle" nowrap="nowrap">Body Type</th>

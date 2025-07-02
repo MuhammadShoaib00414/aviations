@@ -9,13 +9,13 @@
                     <img src="{{ asset('storage/attachment/no-images.jpg') }}" height="35px" width="35px">
                 </a>
                 <a href="{{ $item->library->document ? asset('storage/attachment/' . $item->library->document) : '#' }}"
-                    class="text-dark fw-semibold fs-8 w-100px me-2 textWrap2" target="_black"
+                    class="text-dark fw-semibold fs-8 w-100px me-2 textWrap2" target="_black" title="{{ $item->library->name ?? 'Document' }}"
                     {{ $item->library->document ? 'download' : '' }}>
                     {{ $item->library->name ?? 'Document' }}
                 </a>
                 {{-- 'url' => url('/hr/profileview/' . encrypt($employee->id)) . '#read-sign', --}}
 
-                <a class="text-dark fw-semibold fs-8 me-2 w-60px text-start textWrap2">
+                <a class="text-dark fw-semibold fs-8 me-2 w-60px text-start textWrap2" title="{{ $item->library->type ?? 'Type' }}" style="cursor: pointer">
                     {{ $item->library->type ?? 'Type' }}
                 </a>
 
