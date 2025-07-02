@@ -56,34 +56,33 @@ class AdminDelayCodeController extends Controller
 
             // Return the data for DataTables
             return DataTables::of($data)
-            ->addColumn('sel', function ($row) {
-                return '<input type="checkbox" class="select-checkbox" value="' . $row->id . '">';
-            })
-            ->addColumn('airline', function ($row) {
-                $airlineCodes = $row->airline_codes;
-                if ($row->airline) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->airline]) . '" target="_blank">' . $airlineCodes['iata'] . ' - ' . $airlineCodes['icao'] . '</a>';
-                }
-                return 'N/A';
-            })
-            ->addColumn('group', function ($row) {
-                return $row->group;
-            })
-            ->addColumn('email_notification_group', function ($row) {
-                return $row->email_notification_group;
-            })
-            ->addColumn('actions', 'pages.apps.airlines.partials.airline.actions')
-            ->addIndexColumn()
-            ->rawColumns(['sel', 'airline', 'actions']) // Ensure 'airline' is here
-            ->make(true);
-        
+                ->addColumn('sel', function ($row) {
+                    return '<input type="checkbox" class="select-checkbox" value="' . $row->id . '">';
+                })
+                ->addColumn('airline', function ($row) {
+                    $airlineCodes = $row->airline_codes;
+                    if ($row->airline) {
+                        return '<a href="' . route('admin.airline-list.index', ['id' => $row->airline]) . '" target="_blank">' . $airlineCodes['iata'] . ' - ' . $airlineCodes['icao'] . '</a>';
+                    }
+                    return 'N/A';
+                })
+                ->addColumn('group', function ($row) {
+                    return $row->group;
+                })
+                ->addColumn('email_notification_group', function ($row) {
+                    return $row->email_notification_group;
+                })
+                ->addColumn('actions', 'pages.apps.airlines.partials.airline.actions')
+                ->addIndexColumn()
+                ->rawColumns(['sel', 'airline', 'actions']) // Ensure 'airline' is here
+                ->make(true);
         }
 
         // Load the view without AJAX request
         // return view('pages.apps.airlines.partials.airline.airline_delaycodes');
 
         $delayCodeGroups = DelayCodeGroup::all();
-        $airlines = Airline::all();
+        $airlines = Airline::orderBy('name', 'asc')->get();
         $emailNotificationGroups = EmailNotificationGroup::all();
 
         return view('pages.apps.delay_codes.delay_code', compact('delayCodeGroups', 'airlines', 'emailNotificationGroups'));
@@ -166,18 +165,18 @@ class AdminDelayCodeController extends Controller
     public function update(Request $request, $id)
     {
 
-//        $request->validate([
-//            'editnumeric_code' => 'nullable',
-//            'editalpha_code' => 'nullable',
-//            'editdescription' => 'nullable',
-//            'editdescription_local' => 'nullable',
-//            'editexplanation' => 'nullable',
-//            'editexplanation_local' => 'nullable',
-////            'editairline' => 'required|exists:airline,id',
-//            'editgroup' => 'nullable',
-//            'editnew_group_local' => 'nullable',
-//            'editemail_notification_group_id' => 'nullable|exists:email_notification_group,id',
-//        ]);
+        //        $request->validate([
+        //            'editnumeric_code' => 'nullable',
+        //            'editalpha_code' => 'nullable',
+        //            'editdescription' => 'nullable',
+        //            'editdescription_local' => 'nullable',
+        //            'editexplanation' => 'nullable',
+        //            'editexplanation_local' => 'nullable',
+        ////            'editairline' => 'required|exists:airline,id',
+        //            'editgroup' => 'nullable',
+        //            'editnew_group_local' => 'nullable',
+        //            'editemail_notification_group_id' => 'nullable|exists:email_notification_group,id',
+        //        ]);
         $existingGroup = null;
         if (is_numeric($request->input('editgroup'))) {
             $existingGroup = DelayCodeGroup::find($request->input('editgroup'));
@@ -211,8 +210,6 @@ class AdminDelayCodeController extends Controller
             'success' => true,
         ];
         return response()->json($response);
-
-
     }
 
 

@@ -204,11 +204,11 @@
                                     data-close-on-select="false" data-placeholder="Select Service"
                                     data-allow-clear="true" multiple="multiple">
                                     <option value="select-all">Select All</option>
-                                    @foreach ($services as $service)
-                                        <option value="{{ $service->id }}" data-abbr="{{ $service->abbr }}"
-                                            {{ in_array($service->id, $save_service ?? []) ? 'selected' : '' }}>
-                                            {{ $service->abbr }}</option>
-                                    @endforeach
+{{--                                    @foreach ($services as $service)--}}
+{{--                                        <option value="{{ $service->id }}" data-abbr="{{ $service->abbr }}"--}}
+{{--                                            {{ in_array($service->id, $save_service ?? []) ? 'selected' : '' }}>--}}
+{{--                                            {{ $service->abbr }}</option>--}}
+{{--                                    @endforeach--}}
                                 </select>
                             </div>
                         </div>
@@ -3315,6 +3315,10 @@
     <script>
         $(document).ready(function() {
 
+            if ($('#airportIds').val()?.length > 0) {
+                fetchServicesFromAirports();
+            }
+
             function initializeSelect2(selector, formatOption, formatSelection) {
                 $(selector).select2({
                     dropdownAutoWidth: true,
@@ -3385,6 +3389,64 @@
 
             updateSelectAllState('#airportIds');
             updateSelectAllState('#service_id');
+
+
+            function fetchServicesFromAirports() {
+                const selectedAirports = $('#airportIds').val();
+                const airline_id = "{{ $airline->id }}";
+
+                if (!selectedAirports || selectedAirports.length === 0) {
+                    $('#service_id').empty().trigger('change');
+                    return;
+                }
+
+                $.ajax({
+                    url: "{{ route('admin.sla.fetchServicesByAirport') }}",
+                    method: "GET",
+                    data: {
+                        airport_ids: selectedAirports,
+                        airline_id: airline_id,
+                    },
+                    success: function (response) {
+                        const services = response.services;
+                        const $serviceSelect = $('#service_id');
+
+                        // Remove old options
+                        $serviceSelect.empty();
+
+                        // Add "Select All" first
+                        $serviceSelect.append('<option value="select-all">Select All</option>');
+
+                        // Add new service options
+                        services.forEach(function (service) {
+                            $serviceSelect.append(
+                                `<option value="${service.id}" data-abbr="${service.abbr}">${service.abbr}</option>`
+                            );
+                        });
+
+                        // Destroy old Select2
+                        $serviceSelect.select2('destroy');
+
+                        // ✅ Reinitialize with formatting
+                        initializeSelect2('#service_id',
+                            option => formatOption(option, 'service'),
+                            option => formatSelection(option, 'service')
+                        );
+                        handleSelectAll('#service_id');
+                        updateSelectAllState('#service_id');
+                    },
+                    error: function (xhr) {
+                        console.error("Error fetching services:", xhr);
+                    }
+                });
+            }
+
+// 🔁 Trigger on change
+            $('#airportIds').on('change', fetchServicesFromAirports);
+   //
+   // // 🔁 Also trigger on opening dropdown (click)
+   //          $('#airportIds').on('select2:opening', fetchServicesFromAirports);
+
         });
         var airlineId = window.location.pathname.split('/').pop();
         var Slatables;
@@ -4331,30 +4393,44 @@
                 $('input[type="text"][name="effective_to"]').val('');
             }
 
-            $('#kt_table_handling_airline_sla').on('click', '.deleteBtn-sla', function(e) {
-                e.preventDefault();
-                var deleteUrl = $(this).data('url');
-                var result = confirm("Are you sure you want to delete this record?");
 
-                if (result) {
-                    axios.delete(deleteUrl)
-                        .then(function(response) {
+            $('#kt_table_handling_airline_sla').on('click', '.deleteBtn-sla', function (e) {
+                e.preventDefault();
+
+                const deleteUrl = $(this).data('url'); // ✅ Correct route here
+                const rowData = Slatables.row($(this).closest('tr')).data();
+                const rowId = rowData.id;
+
+                const isParent = rowData.is_parent === true;
+                const deleteType = isParent ? 'parent' : 'child';
+
+                const confirmMessage = isParent
+                    ? 'Are you sure you want to delete this record?'
+                    : 'Are you sure you want to delete this record?';
+
+                if (confirm(confirmMessage)) {
+                    axios.delete(deleteUrl, {
+                        data: {
+                            delete_type: deleteType,
+                            row_id: rowId
+                        }
+                    })
+                        .then(response => {
                             if (response.data.success) {
                                 $('#flash-message-container').html(response.data.flasher);
-                                var $section = $('#airport-filter');
-                                $section.load(window.location.href + ' #airport-filter > *');
                                 Slatables.ajax.reload();
                             } else {
-                                $('#flash-message-container').html(response.data.flasher);
+                                alert("Deletion failed.");
                             }
                         })
-                        .catch(function(error) {
-                            console.error('Error deleting record:', error);
-                            $('#flash-message-container').html(
-                                '<div class="error">An error occurred while deleting.</div>');
+                        .catch(error => {
+                            console.error(error);
+                            alert("An error occurred during deletion.");
                         });
                 }
             });
+
+
 
             // When Click On Service Setting
             $(document).on('click', '.serviceSetting', function() {
@@ -5934,6 +6010,10 @@
                     toastr.error("", "No radio button is selected.", '');
                 }
             });
+
+
+
+
 
         });
     </script>

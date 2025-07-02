@@ -105,6 +105,7 @@ class StaffWatchController extends Controller
                 $query->where('airport_id', $airportId_id);
             })
             ->where('is_active', 1)
+            ->orderBy('name')
             ->get();
             // $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
             // ->whereHas('staffAirports', function ($query) use ($airportId_id) {
@@ -115,12 +116,11 @@ class StaffWatchController extends Controller
           
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
-        $a = 0;
         $i = 0;
         $lastEmpId = null;
         foreach ($employees as $key => $employee) {
             $airport      = Airport::where('id', $employee->airport_id)->select('iata_code','icao_code')->first();
-            $airportname = $airport->iata_code ?? $airport->icao_code ?? "-";
+            $airportname = $airport->iata_code ?? $airport->icao_code ?? "";
             if(env('env_name')!='asg'){
                 $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
             }else{
@@ -196,13 +196,17 @@ class StaffWatchController extends Controller
                             $displayStdSta      = "";
                             $service_type       = '';
                             if ($roster_service_data->roster_type_id == 2) {
-                                $service_type   = 'F';
-                                $service        = $roster_service_data->empService;
+                                $service_type   = 'O';
+                                // $service        = $roster_service_data->empService;
+                                $service        = $roster_service_data->servicesairlinestaffwatch;
                                 $roster_flight  = $roster_service_data->empflight;
                                 $condition      = $roster_service_data->empCondition->name ?? '';
                                 $remark         = $roster_service_data->remark ?? '';
+                                $time_in        =  Carbon::parse($roster_service_data->time_in)->format('H:i');
+                                $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
 
-                                $displayStdSta = "<b>{$condition}<br>{$remark}</b>";
+                                $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
+                                $condition_name = "<b>{$condition} {$remark}</b>";
                             }
                             if ($roster_service_data->dep_service > 0) {
                                 $displayStdSta = "<b>{$displayDepartureTime}</b>";
@@ -221,15 +225,13 @@ class StaffWatchController extends Controller
                             $abbr = $service->abbr ?? '';
                             $airline_id = $roster_flight->airline_id ?? 0;
                             if ($employee->id !== $lastEmpId) {
-                                $i++;
-                                $numb = $i;
                                 $lastEmpId = $employee->id;
                             }
-                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
+                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $condition_name ?? '');
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
-                                "group" => "<a data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$numb} {$employee_name}</a>",
+                                "group" => "<a data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
                                 'className' => $abbr,
                                 'content' => "<div id='employee-{$employee->id}' data-item='employee' data-airline_id='{$airline_id}' data-department_id='{$department_id}' data-name='{$employee_name}' data-roster_service_client_id='{$roster_service_data->id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'>{$display}</div>"
                             ];
@@ -243,9 +245,7 @@ class StaffWatchController extends Controller
             if ($employee->notAvailable->count() > 0) {
                 if (isset($roster_services) && $roster_services->count() > 0) {
                     $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
-                    //$i=$i-1;
                 } else {
-                    $numb = $a = $a + 1;
                     $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
                 }
                 foreach ($employee->notAvailable as $not_avilable) {
@@ -257,7 +257,7 @@ class StaffWatchController extends Controller
                     $jsonData[] = [
                         'start_date' => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
                         'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
-                        "group" => "<a {$group} class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$numb} {$employee_name}</a>",
+                        "group" => "<a {$group} class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
                         'className' => "leave",
                         'content' => "<div id='employee-{$employee->id}' data-item='employee' data-location='{$airport_name}' data-department_id='{$department_id}' data-name='{$employee_name}' data-leave='NOT AVAILABLE' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline='' class='row fw-flight-item' onclick='openModal(this)'>
                                         <div class='col-12 flightStandard'>
@@ -273,11 +273,10 @@ class StaffWatchController extends Controller
 
             // Add employee to the timeline
             if ($is_unassigned === true) {
-                $conut = $a + 1;
                 $jsonData[] = [
                     'start_date'    => $start_datetime,
                     'end_date'      => $end_datetime,
-                    "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.profile.user', $employeeId).">{$conut} {$employee_name}</a>",
+                    "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.profile.user', $employeeId).">{$employee_name}</a>",
                     'className'     => "unassigned",
                     'content'       => "<div id='employee-{$employee->id}' data-item='employee' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal(this)'>
                                     <div class='col-12 flightStandard'>
@@ -285,7 +284,6 @@ class StaffWatchController extends Controller
                                     </div>
                                 </div>"
                 ];
-                $a++;
             }
         }
 
@@ -366,15 +364,18 @@ class StaffWatchController extends Controller
         return response()->json($response);
     }
 
-    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference)
+    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference , $condition_name = '')
     {
         $display = "<span></span><span style='text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
         if ($minutesDifference > 60) {
-            $display = "<span class='d-flex'>
+            $displayClass = $condition_name ? 'd-block' : 'd-flex';
+            $display = "<span class='{$displayClass}'>
+                        <span class='d-flex'>
                             <span class='ms-1 IconCircle'>{$service_type}</span>
-                            <span class='ms-1'>{$abbr}</span>
+                            <span class='ms-1'>{$condition_name}</span>
                         </span>
-                        
+                        <span class='ms-1 text-center'>{$abbr}</span>
+                        </span>
                         <span class='text-center'>{$displayStdSta}</span>
                         <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
         } elseif ($minutesDifference <= 60 && $minutesDifference > 45) {

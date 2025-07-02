@@ -114,6 +114,15 @@ class AirlineLibraryController extends Controller
                 ->addColumn('location', function ($row) {
                     return $row->location;
                 })
+                ->addColumn('created_at', function ($row) {
+                    return $row->created_at != null ? Carbon::parse($row->created_at)->format('Y-m-d H:i') : '';
+                })
+                ->addColumn('updated_at', function ($row) {
+                    return $row->updated_at != null ? Carbon::parse($row->updated_at)->format('Y-m-d H:i') : '';
+                })
+                ->addColumn('uploaded_at', function ($row) {
+                    return $row->uploaded_at != null ? Carbon::parse($row->uploaded_at)->format('Y-m-d H:i') : '';
+                })
                 ->addColumn('actions', function ($row) {
                     $editUrl = route('admin.edit-airline-library', $row->id);
 
@@ -577,7 +586,7 @@ class AirlineLibraryController extends Controller
                     return $row->created_by_user ?? '-';
                 })
                 ->addColumn('created_at', function ($row) {
-                    return $row->created_at;  // Show the creation date/time
+                    return Carbon::parse($row->created_at)->format('Y-m-d H:i');  // Show the creation date/time
                 })
                 ->rawColumns(['staff'])
                 ->make(true);

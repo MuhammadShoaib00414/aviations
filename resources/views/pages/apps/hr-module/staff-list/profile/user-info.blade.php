@@ -104,6 +104,18 @@
                 </div>
             </div>
         </div>
+
+        <div class="mt-8 col-lg-6 col-sm-6">
+            <div class="row w-100">
+                <div class="col-4 pe-0">
+                    <label class="text-nowrap text-dark" for="email">{{ __('Email') }}</label>
+                </div>
+                <div class="col-7">
+                     <input class="input rounded h-30px" name="demail" type="text" id="demail"
+                        placeholder="{{ __('Enter Email') }}" value="{{ $userDetail->user->email }}">
+                </div>
+            </div>
+        </div>
         <div class="mt-8 col-lg-6 col-sm-6">
             <div class="row w-100">
                 <div class="col-4 pe-0">
