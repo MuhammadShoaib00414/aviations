@@ -1307,6 +1307,8 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/admin/airline/sla-service/edit-config', [SlaController::class, 'editConfig'])->name('airline.sla-service.editConfig');
             Route::post('/admin/airline/sla-service/configSubmit', [SlaController::class, 'configSubmit'])->name('airline.sla-service.configSubmit');
             Route::post('/admin/airline/sla-service/configUpdate', [SlaController::class, 'configUpdate'])->name('airline.sla-service.configUpdate');
+            Route::get('/admin/sla/fetch-services-by-airport', [SlaController::class, 'fetchServicesByAirport'])->name('sla.fetchServicesByAirport');
+
 
             Route::view('/Aircraft-test', 'pages.apps.aircraft-type.test');
             Route::resource('/admin/aircraft', AircraftController::class);
