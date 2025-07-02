@@ -57,7 +57,7 @@
                 <button class="rounded border-0 py-2 px-5 px-lg-4 text-nowrap fw-medium mt-md-1 mt-2"
                     id="addServicesToAirport">
                     <span class="rounded-2 me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add Services To All Airports
+                    Add SLA to Airport
                 </button>
                 @endcan
             </div>
@@ -205,7 +205,8 @@
                                     data-allow-clear="true" multiple="multiple">
                                     <option value="select-all">Select All</option>
                                     @foreach ($services as $service)
-                                        <option value="{{ $service->id }}" data-abbr="{{ $service->abbr }}">
+                                        <option value="{{ $service->id }}" data-abbr="{{ $service->abbr }}"
+                                            {{ in_array($service->id, $save_service ?? []) ? 'selected' : '' }}>
                                             {{ $service->abbr }}</option>
                                     @endforeach
                                 </select>
@@ -3313,6 +3314,7 @@
 
     <script>
         $(document).ready(function() {
+
             function initializeSelect2(selector, formatOption, formatSelection) {
                 $(selector).select2({
                     dropdownAutoWidth: true,
@@ -3694,8 +3696,8 @@
             // Airline Service Modal Hidden Work Here
             $('#addServicesToAirportModal').on('hidden.bs.modal' , function(){
                 $('#addServicesToAirportForm')[0].reset();
-                $('#airportIds').val('').trigger('change');
-                $('#service_id').val('').trigger('change');
+                // $('#airportIds').val('').trigger('change');
+                // $('#service_id').val('').trigger('change');
 
             })
 

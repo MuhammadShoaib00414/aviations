@@ -5295,6 +5295,12 @@ class AirlineController extends Controller
 
             $master_aircraft_types = MasterAircraftType::select('id', 'name', 'iata', 'icao')->get();
 
+            // Get Save Serives in Sla
+
+            $save_service = Sla::where('airline_id', $id)
+                ->pluck('service_id')
+                ->toArray();
+
             return view(
                 'pages.apps.airlines.partials.list',
                 [
@@ -5333,6 +5339,7 @@ class AirlineController extends Controller
                     'other_operators' => $other_operators,
                     'engines' => $engines,
                     'master_aircraft_types' => $master_aircraft_types,
+                    'save_service' => $save_service,
                 ]
             );
         } else {
@@ -5370,6 +5377,8 @@ class AirlineController extends Controller
                     ->where('sas.airline_id', $airlineId);
             })
             ->get();
+
+
 
 
 
@@ -5459,10 +5468,10 @@ class AirlineController extends Controller
                 //     return '<a target="_blank"  href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
                 // })
                 ->editColumn('icao', function ($row) {
-                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">' . ($row->icao ?: '--') . '</a>';
                 })
                 ->editColumn('iata', function ($row) {
-                    return '<a target="_blank"   href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+                    return '<a target="_blank"   href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">' . ($row->iata ?: '--') . '</a>';
                 })
 
 

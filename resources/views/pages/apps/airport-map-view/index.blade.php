@@ -1895,11 +1895,12 @@
                 if (point.flight_position) {
                     point.flight_position.rotationSource = rotationSource;
                 }
-                if(point.flight_position.ac_type == 'AT72'){
-                   image = '/ATR72.png'
-                }else{
-                    image = '/aircraft.png'
+                if (point.flight_position.ac_type.startsWith('AT') || point.flight_position.ac_type.startsWith('at')) {
+                    image = '/ATR72.png';
+                } else {
+                    image = '/aircraft.png';
                 }
+
                 // Create aircraft marker with stable positioning
                 const aircraftIcon = createAircraftIcon(image);
                 const aircraftPosition = L.latLng(aircraftLat, aircraftLon);

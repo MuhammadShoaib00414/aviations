@@ -498,6 +498,10 @@ class SlaController extends Controller
                 'airline_id' => 'required',
                 'service_ids' => 'required|array',
             ]);
+
+            $validatedData['airport_ids'] = array_diff($validatedData['airport_ids'], ['select-all']);
+            $validatedData['service_ids'] = array_diff($validatedData['service_ids'], ['select-all']);
+
             foreach ($validatedData['airport_ids'] as $key => $airport_id) {
                 foreach ($validatedData['service_ids'] as $serviceId) {
                     $exist = Sla::where([
@@ -583,7 +587,9 @@ class SlaController extends Controller
 
     public function delete(Request $request, $id)
     {
+
         $airlineSlaService = AirlineSlaService::find($id);
+        
 
         if (!$airlineSlaService) {
             Flasher::addError('AirlineSlaService not found');
@@ -594,6 +600,9 @@ class SlaController extends Controller
         }
 
         $sla = Sla::find($airlineSlaService->airline_sla_id);
+
+
+
 
 
         if (!$sla) {
