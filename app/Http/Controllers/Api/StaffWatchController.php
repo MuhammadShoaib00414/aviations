@@ -106,20 +106,20 @@ class StaffWatchController extends Controller
         //     })
         //     ->where('is_active', 1)
         //     ->get();
-        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
+            $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
             ->whereHas('staffAirports', function ($query) use ($airportId_id) {
-                $query->where('airport_id', $airportId_id);
+                $query->where('airport_id', $airportId_id); 
             })
             ->where('is_active', 1)
             ->get();
-        // dd($employees);
+            // dd($employees);
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $a = 0;
         $i = 0;
         $lastEmpId = null;
         foreach ($employees as $key => $employee) {
-            $airport      = Airport::where('id', $employee->airport_id)->select('iata_code', 'icao_code')->first();
+            $airport      = Airport::where('id', $employee->airport_id)->select('iata_code','icao_code')->first();
             $airportname = $airport->iata_code ?? $airport->icao_code ?? "-";
             $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id ?? 0;
@@ -134,7 +134,7 @@ class StaffWatchController extends Controller
                     $jsonData[]     = [
                         'start_date'    => [$leaveStart->year, $leaveStart->month - 1, $leaveStart->day, 0, 0, 0],
                         'end_date'      => [$leaveEnd->year, $leaveEnd->month - 1, $leaveEnd->day, 23, 59, 0],
-                        "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+                        "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.profile.user', $employeeId).">{$employee_name}</a>",
                         'className'     => "day_off",
                         'content'       => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='DAY OFF' data-from='{$leave->start_date} 00:00:00' data-to='{$leave->end_date} 23:59:00' data-rmks='{$leave->leave_reason}' data-airline=''>
                                         <div class='col-12 flightStandard'>
@@ -266,39 +266,23 @@ class StaffWatchController extends Controller
             }
 
 
-            $a = 0; // Initialize before the loop
-
-            // Inside your loop:
+$a = 0;
+            // Add employee to the timeline
             if ($is_unassigned === true) {
-                $a++; // Move increment to the top of the block for proper sequence
+                $conut = $a + 1;
                 $jsonData[] = [
                     'start_date'    => $start_datetime,
                     'end_date'      => $end_datetime,
-                    "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$a} {$employee_name}</a>",
+                    "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.profile.user', $employeeId).">{$conut} {$employee_name}</a>",
                     'className'     => "unassigned",
                     'content'       => "<div id='employee-{$employee->id}' data-item='employee' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal(this)'>
-                                <div class='col-12 flightStandard'>
-                                    <span class='staff_watch_box_center_100'>Unassigned</span>
-                                </div>
-                            </div>"
+                                    <div class='col-12 flightStandard'>
+                                        <span class='staff_watch_box_center_100'>Unassigned</span>
+                                    </div>
+                                </div>"
                 ];
+                $a++;
             }
-            // // Add employee to the timeline
-            // if ($is_unassigned === true) {
-            //     $conut = $a + 1;
-            //     $jsonData[] = [
-            //         'start_date'    => $start_datetime,
-            //         'end_date'      => $end_datetime,
-            //         "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$conut} {$employee_name}</a>",
-            //         'className'     => "unassigned",
-            //         'content'       => "<div id='employee-{$employee->id}' data-item='employee' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal(this)'>
-            //                         <div class='col-12 flightStandard'>
-            //                             <span class='staff_watch_box_center_100'>Unassigned</span>
-            //                         </div>
-            //                     </div>"
-            //     ];
-            //     $a++;
-            // }
         }
 
 
@@ -479,13 +463,13 @@ class StaffWatchController extends Controller
         $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
             ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
                 $query->where('airline_id', $airline_id)
-                    ->whereNotNull('service_id');
+                    ->whereNotNull('service_id'); 
             })
             // ->whereHas('user', function ($query) use ($airport_id) {
             //     $query->where('airport_id', $airport_id); // base airport
             // })
             ->whereHas('staffAirports', function ($query) use ($airline_id) {
-                $query->where('airline_id', $airline_id);
+                $query->where('airline_id', $airline_id); 
             })
             ->where('is_active', 1)
             ->orderBy('first_name')
