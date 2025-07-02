@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Auth;
 class SlaController extends Controller
 {
 
-        public function show(Request $request)
+    public function show(Request $request)
         {
             // addJavascriptFile('assets/js/custom/lodash.min.js');
             // addJavascriptFile('assets/js/custom/crud.js');
@@ -588,61 +588,54 @@ class SlaController extends Controller
     public function delete(Request $request, $id)
     {
 
-        $airlineSlaService = AirlineSlaService::find($id);
-        
-
-        if (!$airlineSlaService) {
-            Flasher::addError('AirlineSlaService not found');
-            return response()->json([
-                'flasher' => Flasher::render(),
-                'success' => false,
-            ]);
-        }
-
-        $sla = Sla::find($airlineSlaService->airline_sla_id);
+        $deleteType = $request->input('delete_type');
+        $rowId = $request->input('row_id');
 
 
+        if ($deleteType === 'child') {
+            $airlineSlaService = AirlineSlaService::find($rowId);
+            $airlineSlaService->has_child = 0;
+            $airlineSlaService->child_service_data = null;
+            $airlineSlaService->save();
 
+        } elseif ($deleteType === 'parent')
+        {
 
-
-        if (!$sla) {
-            Flasher::addError('SLA not found');
-            return response()->json([
-                'flasher' => Flasher::render(),
-                'success' => false,
-            ]);
-        }
-
-        if(!$sla->service_id){
-            Flasher::addError('SLA not found');
-            return response()->json([
-                'flasher' => Flasher::render(),
-                'success' => false,
-            ]);
-        }
-
-        try {
-            $airlineSlaService->delete();
-
-            if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
-                \DB::table('staff_airline_slas')->where(['service_id'=> $sla->service_id,'airport_id'=>$sla->airport_id])->delete();
-                $sla->delete();
+            $airlineSlaService = AirlineSlaService::find($rowId);
+            if (!$airlineSlaService) {
+                Flasher::addError('AirlineSlaService not found');
+                return response()->json([
+                    'flasher' => Flasher::render(),
+                    'success' => false,
+                ]);
             }
-            Flasher::addSuccess('AirlineSlaService deleted');
-            return response()->json([
-                'flasher' => Flasher::render(),
-                'success' => true,
-            ]);
 
+            $sla = Sla::find($airlineSlaService->airline_sla_id);
 
-        } catch (\Exception $e) {
-            Flasher::addError('Failed to delete AirlineSlaService');
-            $response = [
-                'flasher' => Flasher::render(),
-                'success' => true,
-            ];
-            return response()->json($response);
+            try {
+                $airlineSlaService->delete();
+
+                if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
+                    \DB::table('staff_airline_slas')->where(['service_id'=> $sla->service_id,'airport_id'=>$sla->airport_id])->delete();
+                    $sla->delete();
+                }
+
+            } catch (\Exception $e) {
+                Flasher::addError('Failed to delete AirlineSlaService');
+                $response = [
+                    'flasher' => Flasher::render(),
+                    'success' => true,
+                ];
+                return response()->json($response);
+            }
+
         }
+
+        Flasher::addSuccess('AirlineSlaService deleted');
+        return response()->json([
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ]);
     }
 
     public function fetch(Request $request)
@@ -1578,4 +1571,54 @@ class SlaController extends Controller
             return ajax_form_response($msg, false, 'error_exception');
         }
     }
+
+//    public function fetchServicesByAirport(Request $request)
+//    {
+//        $airportIds = $request->airport_ids;
+//
+//        if (in_array('select-all', $airportIds)) {
+//            // Return all services
+//            $services = Service::select('id', 'abbr')->get();
+//        } else {
+//            // Get all services linked to selected airports
+//            $services = Sla::whereIn('airport_id', $airportIds)
+//                ->pluck('service_id')
+//                ->unique()
+//                ->values();
+//
+//            $services = Service::whereIn('id', $services)->select('id', 'abbr')->get();
+//        }
+//
+//        return response()->json([
+//            'services' => $services
+//        ]);
+//    }
+
+    public function fetchServicesByAirport(Request $request)
+    {
+        $airportIds = $request->airport_ids;
+        $airline_id = $request->airline_id;
+
+        if (in_array('select-all', $airportIds)) {
+            // Show services NOT assigned to any SLA at all
+            $usedServiceIds = Sla::where('airline_id',$airline_id)->pluck('service_id')->unique();
+        } else {
+            // Show services NOT assigned to selected airports
+            $usedServiceIds = Sla::whereIn('airport_id', $airportIds)->where('airline_id',$airline_id)
+                ->pluck('service_id')
+                ->unique();
+        }
+
+
+        // Exclude the used services
+        $services = Service::whereNotIn('id', $usedServiceIds)
+            ->select('id', 'abbr')
+            ->get();
+
+        return response()->json([
+            'services' => $services
+        ]);
+    }
+
+
 }

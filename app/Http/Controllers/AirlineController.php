@@ -5297,9 +5297,9 @@ class AirlineController extends Controller
 
             // Get Save Serives in Sla
 
-            $save_service = Sla::where('airline_id', $id)
-                ->pluck('service_id')
-                ->toArray();
+//            $save_service = Sla::where('airline_id', $id)
+//                ->pluck('service_id')
+//                ->toArray();
 
             return view(
                 'pages.apps.airlines.partials.list',
@@ -5339,7 +5339,7 @@ class AirlineController extends Controller
                     'other_operators' => $other_operators,
                     'engines' => $engines,
                     'master_aircraft_types' => $master_aircraft_types,
-                    'save_service' => $save_service,
+//                    'save_service' => $save_service,
                 ]
             );
         } else {
