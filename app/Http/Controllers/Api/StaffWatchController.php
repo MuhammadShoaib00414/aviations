@@ -121,7 +121,11 @@ class StaffWatchController extends Controller
         foreach ($employees as $key => $employee) {
             $airport      = Airport::where('id', $employee->airport_id)->select('iata_code','icao_code')->first();
             $airportname = $airport->iata_code ?? $airport->icao_code ?? "-";
-            $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
+            if(env('env_name')!='asg'){
+                $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
+            }else{
+                $employee_name  = $employee->first_name . ' ' . $employee->last_name;
+            }
             $department_id  = $employee->department_id ?? 0;
             $is_unassigned  = true;
             $roster_service = null;
