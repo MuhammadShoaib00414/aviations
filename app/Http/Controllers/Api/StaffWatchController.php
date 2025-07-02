@@ -100,19 +100,19 @@ class StaffWatchController extends Controller
             ->where('status', '1')
             ->get();
 
-        // $employees      = Employee::with(['leaves', 'notAvailable'])
-        //     ->wherehas('user', function ($query) use ($airportId_id) {
-        //         $query->where('airport_id', $airportId_id);
-        //     })
-        //     ->where('is_active', 1)
-        //     ->get();
-            $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
-            ->whereHas('staffAirports', function ($query) use ($airportId_id) {
-                $query->where('airport_id', $airportId_id); 
+        $employees      = Employee::with(['leaves', 'notAvailable'])
+            ->wherehas('user', function ($query) use ($airportId_id) {
+                $query->where('airport_id', $airportId_id);
             })
             ->where('is_active', 1)
             ->get();
-            // dd($employees);
+            // $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
+            // ->whereHas('staffAirports', function ($query) use ($airportId_id) {
+            //     $query->where('airport_id', $airportId_id); 
+            // })
+            // ->where('is_active', 1)
+            // ->get();
+          
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $a = 0;
@@ -682,7 +682,7 @@ class StaffWatchController extends Controller
             ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, actual_time_in, actual_time_out)) AS total_difference_in_minutes'))
             ->value('total_difference_in_minutes');
         $employeeDetails = Employee::with('staffAirlineServices.airline')->where('id', $employee_id)->first();
-        $groupedServices = $employeeDetails->user->staffAirlineServices->groupBy(function ($service) {
+        $groupedServices = $employeeDetails->staffAirlineServices->groupBy(function ($service) {
             return $service->airline ? $service->airline->id : null;
         });
         return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date'));
