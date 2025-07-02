@@ -214,7 +214,9 @@ class FhrController extends Controller
             'departureAirport.country:id,name',
             'arrivalAirport.country:id,name',
             'aircraftType',
-            'aircraft'
+            'aircraft',
+            'flightSequence:id,paired_id,flight_id',
+            'flightSequence.pairedFlight:id,flight_info,std,atd,sta,ata,tdn'
         )
             ->where('id', $id)
             ->first();
@@ -287,15 +289,19 @@ class FhrController extends Controller
 
         // Airline Operation Type
         $airline_operation_type = AirlineSetting::where('airline_id', $flight->airline_id)->value('airline_operations_type');
-
-
+   
+        // Calculate Total Schedule Time on Land
+        $on_land = strtotime($flight->std ?? '00:00:00');
+        $off_land = strtotime($flight->flightSequence->pairedFlight->sta ?? '00:00:00');
+        $totalLandMinute = $off_land < $on_land ? ($on_land - $off_land) / 60 : 0;
+        $totalScheduleTimeOnLand = gmdate('H:i', max(0, $on_land - $off_land));
 
         // Calculate Total Time on Land
         $on_land = strtotime($flight->atd ?? '00:00:00');
-        $off_land = strtotime($flight->ata ?? '00:00:00');
-        $totalLandMinute = $off_land > $on_land ? ($off_land - $on_land) / 60 : 0;
-        $totalTimeOnLand = gmdate('H:i', max(0, $off_land - $on_land));
-
+        $off_land = strtotime($flight->flightSequence->pairedFlight->ata ?? '00:00:00');
+        $totalLandMinute = $off_land < $on_land ? ($on_land - $off_land) / 60 : 0;
+        $totalTimeOnLand = gmdate('H:i', max(0, $on_land - $off_land));
+        // dd($on_land, $flight->atd, $off_land, $totalLandMinute, $flight->flightSequence->pairedFlight->ata, $totalTimeOnLand, $flight, $inbound_pairing_flight);
         // Calculate Total Cleaning
         $on_board = strtotime($pts->clearners_on_board ?? '00:00:00');
         $off_board = strtotime($pts->clearners_off_board ?? '00:00:00');
@@ -345,6 +351,7 @@ class FhrController extends Controller
                 'inbound_pairing_flight',
                 'outbound_pairing_flight',
                 'totalTimeOnLand',
+                'totalScheduleTimeOnLand',
                 'totalFuelingTime',
                 'totalLoadingTime',
                 'totalUnloadingTime',

@@ -100,19 +100,19 @@ class StaffWatchController extends Controller
             ->where('status', '1')
             ->get();
 
-        // $employees      = Employee::with(['leaves', 'notAvailable'])
-        //     ->wherehas('user', function ($query) use ($airportId_id) {
-        //         $query->where('airport_id', $airportId_id);
-        //     })
-        //     ->where('is_active', 1)
-        //     ->get();
-            $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
-            ->whereHas('staffAirports', function ($query) use ($airportId_id) {
-                $query->where('airport_id', $airportId_id); 
+        $employees      = Employee::with(['leaves', 'notAvailable'])
+            ->wherehas('user', function ($query) use ($airportId_id) {
+                $query->where('airport_id', $airportId_id);
             })
             ->where('is_active', 1)
             ->get();
-            // dd($employees);
+            // $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
+            // ->whereHas('staffAirports', function ($query) use ($airportId_id) {
+            //     $query->where('airport_id', $airportId_id); 
+            // })
+            // ->where('is_active', 1)
+            // ->get();
+          
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $a = 0;
@@ -121,7 +121,11 @@ class StaffWatchController extends Controller
         foreach ($employees as $key => $employee) {
             $airport      = Airport::where('id', $employee->airport_id)->select('iata_code','icao_code')->first();
             $airportname = $airport->iata_code ?? $airport->icao_code ?? "-";
-            $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
+            if(env('env_name')!='asg'){
+                $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
+            }else{
+                $employee_name  = $employee->first_name . ' ' . $employee->last_name;
+            }
             $department_id  = $employee->department_id ?? 0;
             $is_unassigned  = true;
             $roster_service = null;
@@ -678,7 +682,7 @@ class StaffWatchController extends Controller
             ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, actual_time_in, actual_time_out)) AS total_difference_in_minutes'))
             ->value('total_difference_in_minutes');
         $employeeDetails = Employee::with('staffAirlineServices.airline')->where('id', $employee_id)->first();
-        $groupedServices = $employeeDetails->user->staffAirlineServices->groupBy(function ($service) {
+        $groupedServices = $employeeDetails->staffAirlineServices->groupBy(function ($service) {
             return $service->airline ? $service->airline->id : null;
         });
         return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date'));
