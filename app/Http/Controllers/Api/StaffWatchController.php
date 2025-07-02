@@ -137,7 +137,7 @@ class StaffWatchController extends Controller
                 foreach ($employee->leaves as $leave) {
                     $leaveStart     = Carbon::parse($leave->start_date);
                     $leaveEnd       = Carbon::parse($leave->end_date);
-                    $numb = $a = $a + 1;
+                    $numb = $a + 1;
 
                     $jsonData[]     = [
                         'start_date'    => [$leaveStart->year, $leaveStart->month - 1, $leaveStart->day, 0, 0, 0],
