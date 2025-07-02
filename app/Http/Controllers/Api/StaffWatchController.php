@@ -266,7 +266,7 @@ class StaffWatchController extends Controller
             }
 
 
-$a = 0;
+
             // Add employee to the timeline
             if ($is_unassigned === true) {
                 $conut = $a + 1;
