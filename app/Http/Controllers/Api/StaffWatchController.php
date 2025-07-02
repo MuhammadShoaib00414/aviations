@@ -105,6 +105,7 @@ class StaffWatchController extends Controller
                 $query->where('airport_id', $airportId_id);
             })
             ->where('is_active', 1)
+            ->orderBy('name')
             ->get();
             // $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
             // ->whereHas('staffAirports', function ($query) use ($airportId_id) {
@@ -117,6 +118,7 @@ class StaffWatchController extends Controller
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $a = 0;
         $i = 0;
+        $e = 0;
         $lastEmpId = null;
         foreach ($employees as $key => $employee) {
             $airport      = Airport::where('id', $employee->airport_id)->select('iata_code','icao_code')->first();
@@ -273,6 +275,8 @@ class StaffWatchController extends Controller
 
             // Add employee to the timeline
             if ($is_unassigned === true) {
+                // dd($a , $employee_name);
+                // log::info($a, $employee_name);
                 $conut = $a + 1;
                 $jsonData[] = [
                     'start_date'    => $start_datetime,
