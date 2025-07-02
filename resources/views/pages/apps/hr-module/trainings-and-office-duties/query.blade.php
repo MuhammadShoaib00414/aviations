@@ -191,10 +191,10 @@
                 <th class="px-5 align-middle text-center" nowrap="nowrap">ACT-Start Date Time</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap">PLN-Release Date Time</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap">ACT-Release Date Time</th>
-                <th class="px-5 align-middle text-center">Created_at</th>
-                <th class="px-5 align-middle text-center">Created_by</th>
-                <th class="px-5 align-middle text-center">Updated_at</th>
-                <th class="px-5 align-middle text-center">Updated_by</th>
+                <th class="px-5 align-middle text-center">Created at</th>
+                <th class="px-5 align-middle text-center">Created by</th>
+                <th class="px-5 align-middle text-center">Updated at</th>
+                <th class="px-5 align-middle text-center">Updated by</th>
                 <th class="px-5 align-middle text-center">Actions</th>
             </tr>
         </thead>

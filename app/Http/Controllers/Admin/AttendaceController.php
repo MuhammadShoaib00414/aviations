@@ -397,7 +397,7 @@ class AttendaceController extends Controller
                 return $emp ? $emp->name : '';
             })
             ->addColumn('updated_at', function ($row) {
-                return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i:s') : '';
+                return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i') : '';
             })
 
             ->addColumn('attendance_info', function ($row) {

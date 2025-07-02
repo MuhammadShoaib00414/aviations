@@ -1,7 +1,7 @@
 <x-default-layout>
 
     @section('title')
-    Organisation
+        Organisation
     @endsection
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <style>
@@ -68,4 +68,11 @@
             });
         });
     </script>
+    @push('scripts')
+        <script>
+            $(document).ready(function() {
+                $('#department-select').select2();
+            })
+        </script>
+    @endpush
 </x-default-layout>
