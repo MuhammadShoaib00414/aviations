@@ -206,7 +206,7 @@ class StaffWatchController extends Controller
                                 $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
 
                                 $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
-                                $condition_name = "<b>{$condition}<br>{$remark}</b>";
+                                $condition_name = "<b>{$condition} {$remark}</b>";
                             }
                             if ($roster_service_data->dep_service > 0) {
                                 $displayStdSta = "<b>{$displayDepartureTime}</b>";
