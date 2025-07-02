@@ -751,7 +751,7 @@
                             </div>
                         </div> --}}
                         </div>
-                        <div class="d-flex mt-3">
+                        <div class="d-flex mt-7">
                             <input class="h-15px w-15px" type="checkbox" name="flexCheckstaff" id="flexCheckDefault2"
                                 value="">
                             <label class="form-check-label bg-transparent mt-0 fs-5 text-dark" for="flexCheckDefault">

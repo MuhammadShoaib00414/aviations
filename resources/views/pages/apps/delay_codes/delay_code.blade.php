@@ -147,7 +147,7 @@
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">*Code (Numeric)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="numericCode" name="numeric_code"
@@ -155,7 +155,7 @@
 
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Code (Alpha)</label>
                             <div class="input-group">
                                 <input required="" id="alphaCode" name="alpha_code" name="numeric_code"
@@ -163,7 +163,7 @@
 
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Description</label>
                             <div class="input-group">
                                 <input required="" id="description" name="description" name="numeric_code"
@@ -171,7 +171,7 @@
 
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Description (Local)</label>
                             <div class="input-group">
                                 <input required="" id="descriptionLocal" name="description_local"
@@ -179,7 +179,7 @@
 
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Explanation</label>
                             <div class="input-group">
                                 <input required="" type="text" id="explanation" name="explanation"
@@ -187,7 +187,7 @@
 
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Explanation (Local)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="explanationLocal" name="explanation_local"
@@ -195,7 +195,7 @@
 
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Airline</label>
                             <div class="input-group">
                                 <select class="input rounded h-25px" id="airlines_delay" name="airlines_delay">
@@ -209,7 +209,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label style="width:217px">Delay Codes</label>
                             <div class="input-group d-flex delay">
                                 <select id="delayCodeGroupsDropdown" name="delay_code_group_id"
@@ -232,7 +232,7 @@
                                 </a>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Email Notification</label>
                             <div class="input-group">
                                 <select id="emailNotificationGroupsDropdown" name="email_notification_group_id"
@@ -274,7 +274,7 @@
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">*Code (Numeric)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="editnumericCode" name="editnumeric_code"
@@ -282,7 +282,7 @@
                             </div>
                         </div>
                         <!-- Code (Alpha) Field -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Code (Alpha)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="editalphaCode" name="editalpha_code"
@@ -290,7 +290,7 @@
                             </div>
                         </div>
                         <!-- Description Field -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Description</label>
                             <div class="input-group">
                                 <input required="" type="text" id="editdescription" name="editdescription"
@@ -298,7 +298,7 @@
                             </div>
                         </div>
                         <!-- Description (Local) Field -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Description (Local)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="editdescriptionLocal"
@@ -306,7 +306,7 @@
                             </div>
                         </div>
                         <!-- Explanation Field -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Explanation</label>
                             <div class="input-group">
                                 <input required="" type="text" id="editexplanation" name="editexplanation"
@@ -314,24 +314,16 @@
                             </div>
                         </div>
                         <!-- Explanation (Local) Field -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Explanation (Local)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="editexplanationLocal"
                                     name="editexplanation_local" autocomplete="off" class="input rounded">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Airline</label>
                             <div class="input-group" class="input rounded h-25px">
-                                {{-- <input list="airlineDatalistdelay2" name="airlines_delay2" id="airlines_delay2"
-                                    class="input rounded" placeholder="Select Airline">
-                                <datalist id="airlineDatalistdelay2">
-                                    @foreach ($airlines as $airline)
-                                        <option data-id="{{ $airline->id }}">{{ $airline->iata }} |
-                                            {{ $airline->icao }} | {{ $airline->name }}</option>
-                                    @endforeach
-                                </datalist> --}}
                                 <select class="input rounded h-25px" id="airlines_delay2" name="airlines_delay2">
                                     <option value="" selected disabled>Select airline</option>
                                     @foreach ($airlines as $airline)
@@ -345,7 +337,7 @@
                         </div>
 
                         <!-- Delay Codes Dropdown -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label style="width:217px">Delay Codes</label>
                             <div class="input-group delay">
                                 <select id="editdelayCodeGroupsDropdown" name="editdelay_code_group"
@@ -369,7 +361,7 @@
                             </div>
                         </div>
                         <!-- Email Notification Group Dropdown -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Email Notification</label>
                             <div class="input-group">
                                 <select id="editemailNotificationGroupsDropdown"
