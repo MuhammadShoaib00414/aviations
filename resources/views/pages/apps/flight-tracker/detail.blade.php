@@ -1524,7 +1524,7 @@
                         className: "p-2 text-center",
                         "render": function(data) {
                             var url = "/storage/airline_img/" + data.logo;
-                            return "<img class='w-75px mh-35px' src='" + url + "' alt='Airline Logo'/>";
+                            return "<img class='mw-75px mh-35px' src='" + url + "' alt='Airline Logo'/>";
                         }
                     },
                     {
@@ -1865,7 +1865,7 @@
                                     className: "p-2 text-center",
                                     "render": function(data) {
                                         var url = baseUrl + "storage/airline_img/" + data.logo;
-                                        return "<img class='ops-airline-logo w-60px mt-n1' src='" +
+                                        return "<img class='ops-airline-logo mw-60px mt-n1' src='" +
                                             url +
                                             "' alt='Airline Logo'/>";
                                     }

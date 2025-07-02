@@ -365,7 +365,7 @@
         </div>
         <div class="col-2">
             @if ($flight && $flight->airline->picture)
-                <img class="logo-img w-125px" src="{{ asset('storage/airline_img/' . $flight->airline->picture) }}"
+                <img class="logo-img mw-125px" src="{{ asset('storage/airline_img/' . $flight->airline->picture) }}"
                     alt="{{ $flight->airline->name }}">
             @endif
         </div>

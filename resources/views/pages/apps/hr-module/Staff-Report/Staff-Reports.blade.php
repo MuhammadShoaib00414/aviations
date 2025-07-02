@@ -1559,7 +1559,7 @@
                         render: function(data, type, row) {
                             return '<a target="_blank" href="' +
                                 '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +
-                                '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +
+                                '<img src="' + data + '" class="mw-80px" alt="Airline Logo">' +
                                 '</a>';
 
                         }
@@ -2420,11 +2420,11 @@
 
                             {{-- return '<a target="_blank" href="' + --}}
                             {{--    '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + --}}
-                            {{--    '<img src="' + data + '" class="w-80px" alt="Airline Logo">' + --}}
+                            {{--    '<img src="' + data + '" class="mw-80px" alt="Airline Logo">' + --}}
                             {{--    '</a>'; --}}
                             return '<a target="_blank" href="/admin/airlines/list/' + row
                                 .airline_id + '">' +
-                                '<img src="' + data + '" class="w-80px" alt="Airline Logo" ' +
+                                '<img src="' + data + '" class="mw-80px" alt="Airline Logo" ' +
                                 'data-bs-toggle="tooltip" title="' + row.airline + '">' +
                                 '</a>';
                         }

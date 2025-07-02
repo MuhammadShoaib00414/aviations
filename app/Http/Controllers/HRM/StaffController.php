@@ -188,7 +188,7 @@ class StaffController extends Controller
             $picture = "
             <span class='theme-avtar'>
                 <a href='{$editRoutes[$employee->id]}' class='text-white rounded-start ps-2 pe-1'>
-                    <img id='blah' width='35' src='{$profileImage}' />
+                    <img id='blah' width='35'  height='h-35px' class='rounded-circle' src='{$profileImage}' />
                 </a>
             </span>
         ";
@@ -619,7 +619,7 @@ class StaffController extends Controller
             $picture = "
             <span class='theme-avtar'>
                 <a href='{$editRoutes[$employee->id]}' class='text-white rounded-start ps-2 pe-1'>
-                    <img id='blah' width='35' src='{$profileImage}' />
+                    <img id='blah' width='35' height='h-35px' class='rounded-circle' src='{$profileImage}' />
                 </a>
             </span>
         ";
@@ -1016,7 +1016,7 @@ class StaffController extends Controller
                 return "
                 <span class='theme-avtar'>
                     <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1'>
-                        <img id='blah' width='35' src='{$profileImage}' />
+                        <img id='blah' width='35' height='h-35px' class='rounded-circle'src='{$profileImage}' />
                     </a>
                 </span>
             ";
@@ -1128,7 +1128,7 @@ class StaffController extends Controller
                 return "
                 <span class='theme-avtar'>
                     <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1'>
-                        <img id='blah' width='35' src='{$profileImage}' />
+                        <img id='blah' width='35' height='h-35px' class='rounded-circle'src='{$profileImage}' />
                     </a>
                 </span>
             ";
@@ -3195,7 +3195,7 @@ class StaffController extends Controller
         $positionName = Department::get()->pluck('name', 'id');
         //        $employee = Employee::find($id);
         $shift = Shift::get();
-        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id', 'gender_id')->where('id', $id)->with(['user:id,type', 'gender:id,name'])->first();
+        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id', 'gender_id')->where('id', $id)->with(['user:id,type,avatar', 'gender:id,name'])->first();
         $role = Role::where('name', $employee->user->type)->select('id', 'name')->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
@@ -3965,10 +3965,10 @@ class StaffController extends Controller
             })
 
             ->addColumn('created', function ($row) {
-                return $row->created_at ? Carbon::parse($row->created_at)->format('d-M-Y H:i') : '-';
+                return $row->created_by ? Carbon::parse($row->created_by)->format('d-M-Y H:i') : '-';
             })
             ->addColumn('updated', function ($row) {
-                return $row->updated_at ? Carbon::parse($row->updated_at)->format('d-M-Y H:i') : '-';
+                return $row->updated_by ? Carbon::parse($row->updated_by)->format('d-M-Y H:i') : '-';
             })
             ->addColumn('history', function ($row) {
                 return url('hr/attach-licenses/history', $row->id);

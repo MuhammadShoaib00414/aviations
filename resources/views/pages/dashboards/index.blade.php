@@ -286,12 +286,13 @@
             <!--begin::Table widget 14-->
             <div class="card h-md-100">
                 <!--begin::Header-->
-                <div class="card-header border-0 pt-0 px-5 min-h-40px">
+                <div class="card-header border-0 pt-0 px-5 min-h-50px">
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Safety & Security</span>
                     </h3>
                 </div>
                 <!--end::Header-->
+                            <div class="separator separator-dashed my-3 mx-5"></div>
 
                 <!--begin::Body-->
                 <div class="card-body px-5 py-1">
@@ -299,7 +300,7 @@
                         <!--begin::Item-->
                         <div class="d-flex flex-stack">
                             <!--begin::Section-->
-                            <a href="#" class="text-dark fw-semibold fs-6 me-2">
+                            <a href="#" class="text-dark fs-6 me-2">
                                 {{ $item->description }}
                             </a>
                             <!--end::Section-->
@@ -333,16 +334,18 @@
         <!--begin::Card widget 17-->
         <div class="card card-flush  h-md-100">
             <!--begin::Header-->
-            <div class="card-header px-5">
+            <div class="card-header px-5 pt-2 min-h-50px">
                 <!--begin::Title-->
                 <h3 class="d-flex align-items-center justify-content-between w-100 mb-0">
                     <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Read & Sign</span>
                     <span class="text-gray-400 fw-semibold fs-7" id="readAndSignDateRange"> </span>
                 </h3>
-                <span class="text-gray-400 mt-n2 fw-semibold fs-7" id="readAndSignCount"> </span>
+                <span class="text-gray-400 mt-n2 pt-2 fw-semibold fs-7" id="readAndSignCount"> </span>
 
             </div>
             <!--end::Header-->
+                            <div class="separator separator-dashed my-3 mx-5"></div>
+
             <!--begin::Body-->
             <div class="card-body py-0 px-4 max-height-scrool" id="readAndSignContainer">
 
@@ -371,9 +374,9 @@
                 <!--begin::Header-->
                 <div class="d-flex justify-content-between align-item-center">
                     <!--begin::Section-->
-                    <a class="text-center text-dark fw-bold fs-7 me-2 w-200px">Title</a>
-                    {{-- <a class="text-center text-dark fw-bold fs-7 me-2 w-100px">DOI</a> --}}
-                    <a class="text-center text-dark fw-bold fs-7 me-2 w-100px">DEX</a>
+                    <a class="text-center text-dark fs-7 me-2 w-200px">Title</a>
+                    {{-- <a class="text-center text-dark fs-7 me-2 w-100px">DOI</a> --}}
+                    <a class="text-center text-dark fs-7 me-2 w-100px">DEX</a>
                     <!--end::Section-->
                 </div>
                 <!--end::Header-->
@@ -385,11 +388,11 @@
                     @foreach ($licenceAproval as $license)
                         <!--begin::Item-->
                         <div class="d-flex justify-content-between align-item-center">
-                            <a class="text-dark fw-bold fs-7 me-2 w-200px text-wrap">{{ $license->license->name }}</a>
+                            <a class="text-dark fs-7 me-2 w-200px text-wrap">{{ $license->license->name }}</a>
                             {{-- <a
-                                    class="text-dark fw-bold fs-8 me-2 w-100px text-nowrap">{{ \Carbon\Carbon::parse($license->doi)->format('d M, Y') }}</a> --}}
+                                    class="text-dark fs-8 me-2 w-100px text-nowrap">{{ \Carbon\Carbon::parse($license->doi)->format('d M, Y') }}</a> --}}
                             <a
-                                class="text-dark fw-bold fs-7 me-2 w-100px text-nowrap ps-4">{{ \Carbon\Carbon::parse($license->dex)->format('d M, Y') }}</a>
+                                class="text-dark fs-7 me-2 w-100px text-nowrap ps-4">{{ \Carbon\Carbon::parse($license->dex)->format('d M, Y') }}</a>
                         </div>
                         <!--end::Item-->
 
@@ -400,7 +403,7 @@
                 @else
                     <!-- Display message if no records are available -->
                     <div class="d-flex justify-content-center">
-                        <span class="text-dark fw-bold fs-6">No records available</span>
+                        <span class="text-muted fs-6">No records available</span>
                     </div>
                 @endif
             </div>
@@ -446,7 +449,7 @@
                     <p class="text-gray-500 mt-1 fw-semibold fs-6">01 Mar 2025 - 31 Mar 2025</p>
                 </h3>
                 <div
-                    class="card-label fw-bold text-dark mt-n3 mb-2 me-0 d-flex align-items-center justify-content-between w-100">
+                    class="card-label text-dark mt-n3 mb-2 me-0 d-flex align-items-center justify-content-between w-100">
                     <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>
                     <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
                         <li class="nav-item-inner" role="presentation">
@@ -479,7 +482,7 @@
                             data-bs-toggle="tab" id="fltDelayTab1" href="#fltDelayTab" role="tab"
                             aria-selected="true">
                             <h3 class=" card-title align-items-start text-center flex-column fs-6">
-                                <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">322/2736</span><br>
+                                <span class="card-label fs-xxl-4 fs-lg-6 text-dark">322/2736</span><br>
                                 <span class="text-dark mt-1 fw-semibold fs-8">Flights Delay</span>
                             </h3>
                         </a>
@@ -493,7 +496,7 @@
                             id="fltAvgDelayTab1" href="#fltAvgDelayTab" role="tab" tabindex="-1"
                             aria-selected="false">
                             <h3 class=" card-title align-items-start text-center flex-column fs-6">
-                                <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">23 min</span><br>
+                                <span class="card-label fs-xxl-4 fs-lg-6 text-dark">23 min</span><br>
                                 <span class="text-dark mt-1 fw-semibold fs-8">Average Delay Time</span>
                             </h3>
                         </a>
@@ -507,7 +510,7 @@
                             data-bs-toggle="tab" id="fltScheduleTab1" role="tab" href="#fltScheduleTab"
                             aria-selected="false" tabindex="-1">
                             <h3 class=" card-title align-items-start flex-column fs-6">
-                                <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">82.8%</span><br>
+                                <span class="card-label fs-xxl-4 fs-lg-6 text-dark">82.8%</span><br>
                                 <span class="text-dark mt-1 fw-semibold fs-8">On Schedule %</span>
                             </h3>
                         </a>
@@ -531,11 +534,11 @@
                                         <!--end::Bullet-->
 
                                         <!--begin::Label-->
-                                        <div class="fs-5 fw-bold text-gray-600 me-5">On-Time:</div>
+                                        <div class="fs-5 text-gray-600 me-5">On-Time:</div>
                                         <!--end::Label-->
 
                                         <!--begin::Stats-->
-                                        <div class="ms-auto fw-bolder text-gray-700 text-end">72.56%</div>
+                                        <div class="ms-auto text-gray-700 text-end">72.56%</div>
                                         <!--end::Stats-->
                                     </div>
                                     <!--end::Label-->
@@ -548,11 +551,11 @@
                                         <!--end::Bullet-->
 
                                         <!--begin::Label-->
-                                        <div class="fs-5 fw-bold text-gray-600 me-5">Controllable Delays:</div>
+                                        <div class="fs-5 text-gray-600 me-5">Controllable Delays:</div>
                                         <!--end::Label-->
 
                                         <!--begin::Stats-->
-                                        <div class="ms-auto fw-bolder text-gray-700 text-end">29.34%</div>
+                                        <div class="ms-auto text-gray-700 text-end">29.34%</div>
                                         <!--end::Stats-->
                                     </div>
                                     <!--end::Label-->
@@ -566,11 +569,11 @@
                                         <!--end::Bullet-->
 
                                         <!--begin::Label-->
-                                        <div class="fs-5 fw-bold text-gray-600 me-5">Uncontrollable Delays:</div>
+                                        <div class="fs-5 text-gray-600 me-5">Uncontrollable Delays:</div>
                                         <!--end::Label-->
 
                                         <!--begin::Stats-->
-                                        <div class="ms-auto fw-bolder text-gray-700 text-end">17.83%</div>
+                                        <div class="ms-auto text-gray-700 text-end">17.83%</div>
                                         <!--end::Stats-->
                                     </div>
                                     <!--end::Label-->
@@ -651,7 +654,7 @@
                     @foreach ($announcements as $key => $announcement)
                         <!--begin::Item-->
                         <div class="d-flex align-items-center">
-                            <a class="text-dark fw-bold fs-6">{{ $key + 1 }}.</a>
+                            <a class="text-dark fs-6">{{ $key + 1 }}.</a>
                             <div class="w-40px ms-2">
                                 @if ($announcement->thumbnail && file_exists(public_path('announcementFiles/thumbnail/' . $announcement->thumbnail)))
                                     <img src="{{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}"
@@ -665,7 +668,7 @@
                             <div class="d-flex flex-column w-75 ms-xxl-4 ms-lg-2">
                                 <div class="d-flex justify-content-between">
                                     <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
-                                        class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
+                                        class="text-dark fs-5 me-2 textWrap">{{ $announcement->title }}</a>
                                     <span class="text-gray-600 fw-semibold w-25 mt-1 pe-3 text-end ">
                                         {{ \Carbon\Carbon::parse($announcement->created_at)->format('H:i') }}
                                     </span>
@@ -790,10 +793,10 @@
                     <!--begin::Item-->
                     <div class="d-flex justify-content-between align-item-center">
                         <!--begin::Section-->
-                        <a class="text-dark fw-bold fs-6 me-2">No.</a>
-                        <a class="text-dark fw-bold fs-6 me-2">Subject</a>
-                        {{-- <a class="text-dark fw-bold fs-6 me-2">Info</a> --}}
-                        <a class="text-dark fw-bold fs-6 me-2">Detail</a>
+                        <a class="text-dark fs-6 me-2">No.</a>
+                        <a class="text-dark fs-6 me-2">Subject</a>
+                        {{-- <a class="text-dark fs-6 me-2">Info</a> --}}
+                        <a class="text-dark fs-6 me-2">Detail</a>
                         <!--end::Section-->
                     </div>
                     <!--end::Item-->
@@ -802,9 +805,9 @@
                     <!--end::Separator-->
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6 me-2 w-30px">1.</a>
+                        <a class="text-dark fs-6 me-2 w-30px">1.</a>
                         <div class="d-flex flex-column">
-                            <a class="text-dark fw-bold fs-6 me-2 w-200px">Loading and unloading bags</a>
+                            <a class="text-dark fs-6 me-2 w-200px">Loading and unloading bags</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
@@ -822,9 +825,9 @@
                     <!--end::Separator-->
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6 me-2 w-30px">2.</a>
+                        <a class="text-dark fs-6 me-2 w-30px">2.</a>
                         <div class="d-flex flex-column">
-                            <a class="text-dark fw-bold fs-6 me-2 w-200px">Directing passengers through security</a>
+                            <a class="text-dark fs-6 me-2 w-200px">Directing passengers through security</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
@@ -842,9 +845,9 @@
                     <!--end::Separator-->
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6 me-2 w-30px">3.</a>
+                        <a class="text-dark fs-6 me-2 w-30px">3.</a>
                         <div class="d-flex flex-column">
-                            <a class="text-dark fw-bold fs-6 me-2 w-200px">Directing passengers to departure gates</a>
+                            <a class="text-dark fs-6 me-2 w-200px">Directing passengers to departure gates</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
@@ -853,16 +856,16 @@
                                 </svg>27 DEC 2023
                             </span>
                         </div>
-                        {{-- <a class="text-dark fw-bold fs-6 me-2 w-80px">Wednesday</a> --}}
+                        {{-- <a class="text-dark fs-6 me-2 w-80px">Wednesday</a> --}}
                         <a class="btn btn-sm bg-success px-2 py-2">View</a>
                     </div>
                     <!--end::Item-->
                     <div class="separator separator-dashed my-3"></div>
 
                     <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6 me-2 w-30px">1.</a>
+                        <a class="text-dark fs-6 me-2 w-30px">1.</a>
                         <div class="d-flex flex-column">
-                            <a class="text-dark fw-bold fs-6 me-2 w-200px">Loading and unloading bags</a>
+                            <a class="text-dark fs-6 me-2 w-200px">Loading and unloading bags</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
@@ -888,7 +891,7 @@
             <!--begin::List widget 26-->
             <div class="card card-flush  h-lg-100">
                 <!--begin::Header-->
-                <div class="card-header px-5 align-items-center min-h-40px">
+                <div class="card-header px-5 align-items-center min-h-45px">
                     <!--begin::Title-->
                     <h3 class="card-title text-gray-800 fw-bold">My Leaves</h3>
                     <button data-url="" data-title="{{ __('Apply for Leave') }}" class="submitButton my-2"
@@ -899,14 +902,15 @@
                     <!--end::Title-->
                 </div>
                 <!--end::Header-->
+                 <div class="separator separator-dashed my-3 mx-5"></div>
                 <!--begin::Body-->
                 <div class="card-body pt-0 px-3 max-height-scrool">
                     <div class="d-flex justify-content-around align-item-center">
                         <!--begin::Section-->
-                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Leave Type</a>
-                        <a class="text-dark text-center w-80px fw-bold fs-6 me-2">Entitlement (Days)</a>
-                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Used (Days)</a>
-                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Balance (Days)</a>
+                        <a class="text-dark text-center w-75px fs-6 me-2">Leave Type</a>
+                        <a class="text-dark text-center w-80px fs-6 me-2">Entitlement (Days)</a>
+                        <a class="text-dark text-center w-75px fs-6 me-2">Used (Days)</a>
+                        <a class="text-dark text-center w-75px fs-6 me-2">Balance (Days)</a>
                         <!--end::Section-->
                     </div>
 
@@ -944,7 +948,7 @@
                     @else
                         <!-- Display message if no records are available -->
                         <div class="d-flex justify-content-center">
-                            <span class="text-dark fw-bold fs-6">No records available</span>
+                            <span class="text-muted fs-6">No records available</span>
                         </div>
                     @endif
 
@@ -959,20 +963,13 @@
             <!--begin::Table widget 14-->
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
-                <div class="card-header border-0 pt-0 px-5 min-h-40px">
+                <div class="card-header border-0 pt-0 px-5 min-h-45px">
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Calender</span>
-
-                        {{-- <span class="text-muted mt-1 fw-semibold fs-7">Total 424,567 deliveries</span> --}}
                     </h3>
-
-                    <!--begin::Toolbar-->
-                    {{-- <div class="card-toolbar">
-                        <a href="#" class="btn btn-sm btn-light">Report Cecnter</a>
-                    </div> --}}
-                    <!--end::Toolbar-->
                 </div>
                 <!--end::Header-->
+    <div class="separator separator-dashed my-3 mx-5"></div>
 
                 <!--begin::Body-->
                 <div class="card-body pt-0 px-0 pb-0 max-height-scrool">
@@ -985,8 +982,8 @@
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  "
                                 data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_1" aria-selected="false"
                                 tabindex="-1" role="tab">
-                                <span class="fs-7 fw-bold text-dark">Tu</span>
-                                <span class="fs-6 fw-bold text-dark">23</span>
+                                <span class="fs-7 text-dark">Tu</span>
+                                <span class="fs-6 text-dark">23</span>
                             </a>
                             <!--end::Date-->
                         </li>
@@ -997,8 +994,8 @@
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  "
                                 data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_4" aria-selected="false"
                                 tabindex="-1" role="tab">
-                                <span class="fs-7 fw-bold text-dark">Tu</span>
-                                <span class="fs-6 fw-bold text-dark">23</span>
+                                <span class="fs-7 text-dark">Tu</span>
+                                <span class="fs-6 text-dark">23</span>
                             </a>
                             <!--end::Date-->
                         </li>
@@ -1009,8 +1006,8 @@
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  active"
                                 data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_3" aria-selected="true"
                                 role="tab">
-                                <span class="fs-7 fw-bold text-dark">Su</span>
-                                <span class="fs-6 fw-bold text-dark">22</span>
+                                <span class="fs-7 text-dark">Su</span>
+                                <span class="fs-6 text-dark">22</span>
                             </a>
                             <!--end::Date-->
                         </li>
@@ -1021,8 +1018,8 @@
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  "
                                 data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_4" aria-selected="false"
                                 tabindex="-1" role="tab">
-                                <span class="fs-7 fw-bold text-dark">Tu</span>
-                                <span class="fs-6 fw-bold text-dark">23</span>
+                                <span class="fs-7 text-dark">Tu</span>
+                                <span class="fs-6 text-dark">23</span>
                             </a>
                             <!--end::Date-->
                         </li>
@@ -1033,8 +1030,8 @@
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  "
                                 data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_5" aria-selected="false"
                                 tabindex="-1" role="tab">
-                                <span class="fs-7 fw-bold text-dark">Tu</span>
-                                <span class="fs-6 fw-bold text-dark">24</span>
+                                <span class="fs-7 text-dark">Tu</span>
+                                <span class="fs-6 text-dark">24</span>
                             </a>
                             <!--end::Date-->
                         </li>
@@ -1682,25 +1679,25 @@
                     <!--begin::Header-->
                     <div class="d-flex justify-content-around align-item-center">
                         <!--begin::Section-->
-                        <a class="text-dark fw-bold fs-6 me-2">Title</a>
-                        <a class="text-dark fw-bold fs-6 me-2">Date</a>
-                        <a class="text-dark fw-bold fs-6 me-2">Day</a>
+                        <a class="text-dark fs-6 me-2">Title</a>
+                        <a class="text-dark fs-6 me-2">Date</a>
+                        <a class="text-dark fs-6 me-2">Day</a>
                         <!--end::Section-->
                     </div>
                     <!--end::Header-->
 
                     <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
+                    <div class="separator separator-dashed mt-2 mb-3"></div>
                     <!--end::Separator-->
                     @if ($publicHolidays && $publicHolidays->isNotEmpty())
                         @foreach ($publicHolidays as $holiday)
                             <!--begin::Item-->
                             <div class="d-flex flex-stack">
-                                <a class="text-dark fw-bold fs-6 me-2 w-85px">{{ $holiday->name }}</a>
+                                <a class="text-dark fs-6 me-2 w-85px">{{ $holiday->name }}</a>
                                 <a
-                                    class="text-dark fw-bold fs-6 me-2 w-100px">{{ \Carbon\Carbon::parse($holiday->date)->format('d M, Y') }}</a>
+                                    class="text-dark fs-6 me-2 w-100px">{{ \Carbon\Carbon::parse($holiday->date)->format('d M, Y') }}</a>
                                 <a
-                                    class="text-dark fw-bold fs-6 me-2 w-80px">{{ \Carbon\Carbon::parse($holiday->date)->format('l') }}</a>
+                                    class="text-dark fs-6 me-2 w-80px">{{ \Carbon\Carbon::parse($holiday->date)->format('l') }}</a>
                             </div>
                             <!--end::Item-->
 
@@ -1711,7 +1708,7 @@
                     @else
                         <!-- Display message if no records are available -->
                         <div class="d-flex justify-content-center">
-                            <span class="text-dark fw-bold fs-6">No records available</span>
+                            <span class="text-muted fs-6">No records available</span>
                         </div>
                     @endif
                 </div>

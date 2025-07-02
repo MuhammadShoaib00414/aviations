@@ -882,7 +882,7 @@ function updateFlightTracker(data){
                 className: "p-2 text-center",
                 "render": function(data) {
                     var url = "/storage/airline_img/" + data.logo;
-                    return "<img class='w-75px mh-35px' src='" +
+                    return "<img class='mw-75px mh-35px' src='" +
                         url + "' alt='Airline Logo'/>";
                 }
             },
@@ -1054,7 +1054,7 @@ function updateFlightTracker(data){
                 className: "p-2 text-center",
                 "render": function(data) {
                     var url = "/storage/airline_img/" + data.logo;
-                    return "<img class='w-75px mh-35px' src='" +
+                    return "<img class='mw-75px mh-35px' src='" +
                         url + "' alt='Airline Logo'/>";
                 }
             },
@@ -1226,7 +1226,7 @@ function updateFlightTracker(data){
                 className: "p-2 text-center",
                 "render": function(data) {
                     var url = "/storage/airline_img/" + data.logo;
-                    return "<img class='w-75px mh-35px' src='" +
+                    return "<img class='mw-75px mh-35px' src='" +
                         url + "' alt='Airline Logo'/>";
                 }
             },
