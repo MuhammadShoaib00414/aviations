@@ -558,7 +558,7 @@ class FlightPositionController extends Controller
         $bags_info = !empty($data['total_bags']) ? 'BAGS: ' . $data['total_bags'] . ' PCs' : '';
 
         return '<div class="fs-8 pt-0 ' . $data['tooltip_cross_class'] . '">
-                    <img src="' . asset('storage/airline_img/' . $data['airline_picture']) . '" class="w-60px mt-n1 mb-2" alt="" /><br>
+                    <img src="' . asset('/storage/airline_img/' . $data['airline_picture']) . '" class="w-60px mt-n1 mb-2" alt="" /><br>
                     <div class="w-150px ms-2">' . $data['flight_info'] . ' | ' . $data['call_sign'] . '</div>
                     <div class="w-150px ms-2"> ' . $data['departureAirport'] . '<img src="' . asset('assets/media/1.png') . '" class="w-20px mx-3" alt="" /> ' . $data['arrivalAirport'] . '</div>
                     ' . $aircraft_info . '
@@ -589,7 +589,7 @@ class FlightPositionController extends Controller
         }
         $imageHtml = '';
         if (!empty($data['mobile_logo'])) {
-            $imageHtml = "<img src=\"{$data['mobile_logo']}\" class=\"w-15px mt-n1 me-3 ms-n3\" alt=\"\" style=\"flex-shrink: 0;\" />";
+            $imageHtml = "<img src=\"storage/airline_img/{$data['mobile_logo']}\" class=\"w-15px mt-n1 me-3 ms-n3\" alt=\"\" style=\"flex-shrink: 0;\" />";
         }
  
         // Main flight info HTML

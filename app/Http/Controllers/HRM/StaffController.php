@@ -106,6 +106,7 @@ class StaffController extends Controller
             'id',
             'first_name',
             'last_name',
+            'name',
             'branch_id',
             'company',
             'company_doj',
@@ -133,7 +134,8 @@ class StaffController extends Controller
                 'gender:id,name',
                 'user:id,email,avatar,is_active,is_disable',
                 'user.role:id,role_level'
-            ])->whereNull('deleted_at');
+            ])->whereNull('deleted_at')
+            ->orderBy('name', 'ASC');
 
         if ($roleLevel > 2) {
             $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {

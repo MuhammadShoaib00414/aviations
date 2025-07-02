@@ -63,6 +63,12 @@ class RosterServiceClient extends Model
     {
         return $this->belongsTo(AirlineSlaService::class, 'sla_id', 'id');
     }
+
+        public function servicesairlinestaffwatch()
+    {
+        return $this->belongsTo(AirlineSlaService::class, 'sla_id', 'airline_sla_id');
+    }
+
     public function airlineSla()
     {
         return $this->belongsTo(Sla::class, 'sla_id');

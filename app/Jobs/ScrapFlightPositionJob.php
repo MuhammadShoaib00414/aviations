@@ -79,10 +79,12 @@ class ScrapFlightPositionJob implements ShouldQueue
 
         foreach ($liveFlights as $flight) {
             $detail = $flight['detail'] ?? null;
-            if (!$detail) {
-                Log::info("Missing detail data for flight.");
-                continue;
-            }
+            // if (!$detail) {
+            //     Log::info("Missing detail data for flight.");
+            //     continue;
+            // }
+         if (isset($detail) && ($detail['flight'] == $this->name)) {
+
             FlightPosition::create([
                 'flight_id' => $this->flightId,
                 'label' => $flight['label'] ?? null,
@@ -103,6 +105,7 @@ class ScrapFlightPositionJob implements ShouldQueue
                 'operator_id' => $detail['operator_id'] ?? null,
                 'last_updated_date' => now(),
             ]);
+        }
             
         }
         // dd($this->name);
