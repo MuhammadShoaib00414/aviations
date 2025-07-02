@@ -188,7 +188,7 @@ class StaffController extends Controller
             $picture = "
             <span class='theme-avtar'>
                 <a href='{$editRoutes[$employee->id]}' class='text-white rounded-start ps-2 pe-1'>
-                    <img id='blah' width='35' src='{$profileImage}' />
+                    <img id='blah' width='35'  height='h-35px' class='rounded-circle' src='{$profileImage}' />
                 </a>
             </span>
         ";
@@ -619,7 +619,7 @@ class StaffController extends Controller
             $picture = "
             <span class='theme-avtar'>
                 <a href='{$editRoutes[$employee->id]}' class='text-white rounded-start ps-2 pe-1'>
-                    <img id='blah' width='35' src='{$profileImage}' />
+                    <img id='blah' width='35' height='h-35px' class='rounded-circle' src='{$profileImage}' />
                 </a>
             </span>
         ";
@@ -1016,7 +1016,7 @@ class StaffController extends Controller
                 return "
                 <span class='theme-avtar'>
                     <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1'>
-                        <img id='blah' width='35' src='{$profileImage}' />
+                        <img id='blah' width='35' height='h-35px' class='rounded-circle'src='{$profileImage}' />
                     </a>
                 </span>
             ";
@@ -1128,7 +1128,7 @@ class StaffController extends Controller
                 return "
                 <span class='theme-avtar'>
                     <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1'>
-                        <img id='blah' width='35' src='{$profileImage}' />
+                        <img id='blah' width='35' height='h-35px' class='rounded-circle'src='{$profileImage}' />
                     </a>
                 </span>
             ";
