@@ -266,23 +266,39 @@ class StaffWatchController extends Controller
             }
 
 
-            $a = 0;
-            // Add employee to the timeline
+            $a = 0; // Initialize before the loop
+
+            // Inside your loop:
             if ($is_unassigned === true) {
-                $a++;
+                $a++; // Move increment to the top of the block for proper sequence
                 $jsonData[] = [
                     'start_date'    => $start_datetime,
                     'end_date'      => $end_datetime,
                     "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$a} {$employee_name}</a>",
                     'className'     => "unassigned",
                     'content'       => "<div id='employee-{$employee->id}' data-item='employee' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal(this)'>
-                                    <div class='col-12 flightStandard'>
-                                        <span class='staff_watch_box_center_100'>Unassigned</span>
-                                    </div>
-                                </div>"
+                                <div class='col-12 flightStandard'>
+                                    <span class='staff_watch_box_center_100'>Unassigned</span>
+                                </div>
+                            </div>"
                 ];
-                $a++;
             }
+            // // Add employee to the timeline
+            // if ($is_unassigned === true) {
+            //     $conut = $a + 1;
+            //     $jsonData[] = [
+            //         'start_date'    => $start_datetime,
+            //         'end_date'      => $end_datetime,
+            //         "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$conut} {$employee_name}</a>",
+            //         'className'     => "unassigned",
+            //         'content'       => "<div id='employee-{$employee->id}' data-item='employee' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal(this)'>
+            //                         <div class='col-12 flightStandard'>
+            //                             <span class='staff_watch_box_center_100'>Unassigned</span>
+            //                         </div>
+            //                     </div>"
+            //     ];
+            //     $a++;
+            // }
         }
 
 
