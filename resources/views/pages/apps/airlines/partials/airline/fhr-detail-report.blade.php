@@ -330,7 +330,9 @@
                                                     <tr>
                                                         @if (!empty($totalDelayFormatted))
                                                             <td class="fs-xxl-7 fs-lg-8 w-100px"> Arrival Delay</td>
-                                                            <td class="fs-xxl-7 fs-lg-8 {{ $isDelayed ? 'text-danger' : '' }}">{{ $totalDelayFormatted }}
+                                                            <td
+                                                                class="fs-xxl-7 fs-lg-8 {{ $isDelayed ? 'text-danger' : '' }}">
+                                                                {{ $totalDelayFormatted }}
                                                             </td>
                                                         @endif
                                                     </tr>
@@ -504,9 +506,29 @@
                                                 $totalDelayFormatted =
                                                     $totalDelaySeconds > 0 ? gmdate('H:i', $totalDelaySeconds) : '';
 
+                                                $std = $flight->sta ? \Carbon\Carbon::parse($flight->std) : null;
+                                                $atd = $flight->ata ? \Carbon\Carbon::parse($flight->atd) : null;
+
+                                                if (empty($totalDelayFormatted)) {
+                                                    if ($std && $atd) {
+                                                        $differenceInMinutes = $atd->diffInMinutes($std, false); // false gives signed diff
+
+                                                        $hours = floor(abs($differenceInMinutes) / 60);
+                                                        $minutes = abs($differenceInMinutes) % 60;
+
+                                                        $sign = $differenceInMinutes > 0 ? '-' : '';
+
+                                                        $totalDelayFormatted =
+                                                            $sign . sprintf('%02d:%02d', $hours, $minutes);
+                                                    }
+                                                }
+                                                $justifyContentEnd = $inbound_pairing_flight
+                                                    ? 'justify_content_end '
+                                                    : '';
                                             @endphp
                                             <div class="col-6">
-                                                <div class="d-flex justify-content-end">
+                                                <div
+                                                    class="d-flex {{ $justifyContentEnd ? 'justify-content-end' : '' }}">
                                                     <table>
                                                         <tr>
                                                             <td class="fs-xxl-7 fs-lg-8"><b> Outbound</b></td>
@@ -588,10 +610,19 @@
                                                                 {{ $dlCodeDisplay }}
                                                             </td>
                                                         </tr>
+                                                        @php
+                                                            $isDelayed =
+                                                                !empty($totalDelayFormatted) &&
+                                                                str_starts_with($totalDelayFormatted, '-') === false;
+                                                        @endphp
                                                         <tr>
-                                                            <td class="fs-xxl-7 fs-lg-8 w-100px"> DL TIME</td>
-                                                            <td class="fs-xxl-7 fs-lg-8 text-danger ">
-                                                                {{ $totalDelayFormatted }}</td>
+                                                            @if (!empty($totalDelayFormatted))
+                                                                <td class="fs-xxl-7 fs-lg-8 w-100px"> DL TIME</td>
+                                                                <td
+                                                                    class="fs-xxl-7 fs-lg-8 {{ $isDelayed ? 'text-danger' : '' }}">
+                                                                    {{ $totalDelayFormatted }}
+                                                                </td>
+                                                            @endif
                                                         </tr>
                                                     </table>
                                                 </div>
@@ -645,6 +676,8 @@
                                             <td style="width:12.5% !important;" class="text-center">
                                                 C
                                             </td>
+                                        @elseif($flight->aircraftType->config_c != null)
+                                            <td style="width:12.5% !important;" class="text-center">C</td>
                                         @else
                                             <td style="width:12.5% !important;" class="text-center d-none">
 
@@ -659,9 +692,10 @@
                                             <td style="width:12.5% !important;" class="text-center">
                                                 W
                                             </td>
+                                        @elseif($flight->aircraftType->config_w != null)
+                                            <td style="width:12.5% !important;" class="text-center">W</td>
                                         @else
                                             <td style="width:12.5% !important;" class="text-center d-none">
-
                                             </td>
                                         @endif
 
@@ -670,6 +704,8 @@
                                         @elseif($flight->capacity_y != null)
                                             <td style="width:12.5% !important;" class="text-center">Y</td>
                                         @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                            <td style="width:12.5% !important;" class="text-center">Y</td>
+                                        @elseif($flight->aircraftType->config_y != null)
                                             <td style="width:12.5% !important;" class="text-center">Y</td>
                                         @else
                                             <td style="width:12.5% !important;" class="text-center d-none">
@@ -720,12 +756,16 @@
                                                     </div>
                                                 </div>
                                             </td>
-                                        @elseif (!empty($flight->capacity_c))
+                                        @elseif (!empty($flight->capacity_c || $flight->aircraftType->config_c != null))
                                             <td class="text-center border-bottom border-5 border-white">
                                                 <div class="d-flex justify-content-center">
                                                     <div style="background: #edeff5 !important;"
                                                         class="w-55px h-20px">
-                                                        {{ $flight_details['flight']['capacity_c'] }}
+                                                         @if ($flight_details['flight']['capacity_c'] != null)
+                                                            {{ $flight_details['flight']['capacity_c'] }}
+                                                        @else
+                                                            {{ $flight->aircraftType->config_c }}
+                                                        @endif
                                                     </div>
                                                 </div>
 
@@ -743,12 +783,16 @@
                                                     </div>
                                                 </div>
                                             </td>
-                                        @elseif ($flight->capacity_w != null)
+                                        @elseif ($flight->capacity_w != null || $flight->aircraftType->config_w != null)
                                             <td class="text-center border-bottom border-5 border-white">
                                                 <div class="d-flex justify-content-center">
                                                     <div style="background: #edeff5 !important;"
                                                         class="w-55px h-20px">
-                                                        {{ $flight_details['flight']['capacity_w'] }}
+                                                         @if ($flight_details['flight']['capacity_w'] != null)
+                                                            {{ $flight_details['flight']['capacity_w'] }}
+                                                        @else
+                                                            {{ $flight->aircraftType->config_w }}
+                                                        @endif
                                                     </div>
                                                 </div>
                                             </td>
@@ -765,12 +809,16 @@
                                                     </div>
                                                 </div>
                                             </td>
-                                        @elseif ($flight->capacity_y != null)
+                                        @elseif ($flight->capacity_y != null || $flight->aircraftType->config_y != null)
                                             <td class="text-center border-bottom border-5 border-white">
                                                 <div class="d-flex justify-content-center">
                                                     <div style="background: #edeff5 !important;"
                                                         class="w-55px h-20px">
-                                                        {{ $flight_details['flight']['capacity_y'] }}
+                                                        @if ($flight_details['flight']['capacity_y'] != null)
+                                                            {{ $flight_details['flight']['capacity_y'] }}
+                                                        @else
+                                                            {{ $flight->aircraftType->config_y }}
+                                                        @endif
                                                     </div>
                                                 </div>
                                             </td>
@@ -1177,6 +1225,14 @@
                             </tr>
                         </thead>
                         <tbody>
+                            <tr>
+                                <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
+                                    Schedule Ground Time
+                                </td>
+                                <td class="text-center">
+                                    {{ $totalScheduleTimeOnLand }}
+                                </td>
+                            </tr>
                             <tr>
                                 <td class="fw-semibold ps-xxl-8 ps-lg-8 ps-md-3">
                                     Actual Ground Time
