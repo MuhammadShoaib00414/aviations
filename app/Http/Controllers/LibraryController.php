@@ -536,7 +536,7 @@ class LibraryController extends Controller
             $positionIds = $oldReadAndSign->pluck('position_id')->unique()->toArray();
             $employeeIds = $oldReadAndSign->pluck('employee_id')->unique()->toArray();
 
-            $olddepartments = Department::whereIn('id', $departmentIds)->first();
+            $olddepartments = Department::whereIn('id', $departmentIds)->pluck('name')->toArray();
             $oldpositions = Position::whereIn('id', $positionIds)->pluck('name')->toArray();
             $oldemployees = Employee::whereIn('id', $employeeIds)->pluck('name')->toArray();
 
@@ -554,19 +554,20 @@ class LibraryController extends Controller
                 'Type' => $library->type ? $library->type : '',
                 'Issue Date' => $library->issue_date ? Carbon::parse($library->issue_date)->format('Y-m-d') : '',
                 'Effective Date' => $library->effective_date ? Carbon::parse($library->effective_date)->format('Y-m-d') : '',
-                'Read & Sign' => $olddepartments ? ucwords($olddepartments->name) : '',
-                'Position' => $oldpositions ? implode(',', $oldpositions) : '',
-                'Employee' => $oldemployees ? implode(',', $oldemployees) : '',
+                'Read & Sign' => !empty($olddepartments) ? implode(',', $olddepartments) : '',
+                'Position' => !empty($oldpositions) ? implode(',', $oldpositions) : '',
+                'Employee' => !empty($oldemployees) ? implode(',', $oldemployees) : '',
                 'Sign By' => !empty($oldReadAndSign) ?
                     ((isset($oldReadAndSign[0]['time_limit']) && $oldReadAndSign[0]['time_limit'] != null) ?
                         Carbon::parse($oldReadAndSign[0]['time_limit'])->format('Y-m-d') : '') : '',
+                'Attachment' => $library->document != null ? '✅' : '❌',        
                 'Edition No' => $library->edition_no ? $library->edition_no : '',
                 'Details/Notes' => $library->details ? ucwords($library->details) : ''
             ];
 
             $newairport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
             $newlibraryClosure = LibraryClosure::find($OldFolderID);
-            $newdepartment = !empty($request->department_id) ? Department::find($request->department_id) : null;
+            $newdepartment = !empty($request->department_id) ? Department::whereIn('id', $request->department_id)->pluck('name')->toArray() : null;
             $newposition = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
             $newReademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
 
@@ -580,10 +581,11 @@ class LibraryController extends Controller
                 'Type' => $validatedData['type'] ? $validatedData['type'] : '',
                 'Issue Date' => $validatedData['issue_date'] ?  Carbon::parse($validatedData['issue_date'])->format('Y-m-d') : '',
                 'Effective Date' => $request->effective_date ? Carbon::parse($request->effective_date)->format('Y-m-d') : '',
-                'Read & Sign' => $newdepartment ? ucwords($newdepartment->name) : '',
-                'Position' => $newposition ? implode(',', $newposition) : '',
-                'Employee' => $newReademployee ? implode(',', $newReademployee) : '',
+                'Read & Sign' => !empty($newdepartment) ? implode(', ', $newdepartment) : '',
+                'Position' => !empty($newposition) ? implode(',', $newposition) : '',
+                'Employee' => !empty($newReademployee) ? implode(',', $newReademployee) : '',
                 'Sign By' => $request->filled('timeLimit') ? Carbon::parse($request->timeLimit)->format('Y-m-d') : '',
+                'Attachment' => $request->hasFile('document') ? '✅' : '❌',        
                 'Edition No' => $validatedData['edition'] ? $validatedData['edition'] : '',
                 'Details/Notes' => $validatedData['details'] ? $validatedData['details'] : '',
             ];
@@ -631,14 +633,34 @@ class LibraryController extends Controller
             }
 
             $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
+            if ($request->hasFile('document')) {
+                $file = $request->file('document');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('storage/attachment'), $filename);
+                $library->document = $filename;
+                $library->uploaded_at = now();
+                $library->uploaded_by_user = $name;
+                $library->save();
+            }
         } else {
             $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
+
+            if ($request->hasFile('document')) {
+                $file = $request->file('document');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('storage/attachment'), $filename);
+                $library->document = $filename;
+                $library->uploaded_at = now();
+                $library->uploaded_by_user = $name;
+                $library->save();
+            }
+
 
             // Save User Activity Here
 
             $airport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
             $libraryClosure = LibraryClosure::find($OldFolderID);
-            $department = !empty($request->department_id) ? Department::whereIn('id',$request->department_id)->pluck('name')->toArray() : null;
+            $department = !empty($request->department_id) ? Department::whereIn('id', $request->department_id)->pluck('name')->toArray() : null;
             $position = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
             $Reademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
 
@@ -655,6 +677,7 @@ class LibraryController extends Controller
                 ['key' => 'Position', 'value' => !empty($position) ? implode(', ', $position) : ''],
                 ['key' => 'Employee', 'value' => !empty($Reademployee) ? implode(', ', $Reademployee) : ''],
                 ['key' => 'Sign by', 'value' => $request->timeLimit ? Carbon::parse($request->timeLimit)->format('Y-m-d') : ''],
+                ['key' => 'Attachment', 'value' => $request->hasFile('document') ? '✅' : '❌'],
                 ['key' => 'Edition No', 'value' => $validatedData['edition'] ? $validatedData['edition'] : ''],
                 ['key' => 'Details/Notes', 'value' => $validatedData['details'] ? $validatedData['details'] : ''],
 
@@ -735,7 +758,7 @@ class LibraryController extends Controller
                         'user_id' => $employee->user_id,
                         'time_limit' => $time_limit,
                         'assigned_by' => $request->input('assigned_by'),
-                        'department_id' => $validatedData['department_id'],
+                        'department_id' => $employee->department_id,
                         'employee_id' => $employee->id,
                         'position_id' => $employee->designation_id,
                     ]);
