@@ -286,7 +286,7 @@ class UserManagementController extends Controller
 
             return [
                 'profile' => '<span class="theme-avtar">
-                                <img id="blah" width="35" src="' . $employee->profileImage . '"
+                                <img id="blah" width="35" height="h-35px" class="rounded-circle" src="' . $employee->profileImage . '"
                                     loading="lazy" />
                             </span>',
                 'first_name' => '<a href="' . route('hr.profile.user', ['id' => Crypt::encrypt($employee->id)]) . '"

@@ -22,7 +22,7 @@ class PositionController extends Controller
 
         $positions = Position::with('department', 'role')->orderBy('name')->get();
         $departments = Department::orderBy('name')->get(); // Assuming you need to pass departments for the dropdown
-        $roles = ModelsRole::whereNotNull('role_level')->get();
+        $roles = ModelsRole::whereNotNull('role_level')->orderBy('name')->get();
         //         $roles = DB::table('hrm_roles')->select('id', 'name')->get();
 
 
@@ -43,7 +43,7 @@ class PositionController extends Controller
         $departments = Department::orderBy('name', 'asc')->get();
 
         //        $roles = DB::table('hrm_roles')->select('id', 'name')->get();
-        $roles = ModelsRole::whereNotNull('role_level')->get();
+        $roles = ModelsRole::whereNotNull('role_level')->orderBy('name', 'asc')->get();
 
 
 

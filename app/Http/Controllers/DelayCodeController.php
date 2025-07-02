@@ -418,6 +418,7 @@ class DelayCodeController extends Controller
                 'flasher' => Flasher::render(),
                 'success' => true,
             ];
+
             return response()->json($response);
         } else {
             return response()->json([

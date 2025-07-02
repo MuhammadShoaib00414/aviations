@@ -205,8 +205,8 @@
                             <div class="col-12 d-flex mt-3">
                                 <label class="w-150px" for="departmentSelect">Department</label>
                                 <select class="input rounded h-25px" id="departmentSelect" name="departmentSelect[]"
-                                    data-close-on-select="false" data-placeholder="Select Departments" data-allow-clear="true"
-                                    multiple="multiple">
+                                    data-close-on-select="false" data-placeholder="Select Departments"
+                                    data-allow-clear="true" multiple="multiple">
                                     {{-- <select class="input rounded" id="departmentSelect"> --}}
                                     <option value="">Select Department</option>
                                     <option value="select-all">Select All</option>
@@ -234,6 +234,11 @@
                             <div class="col-12 d-flex mt-7">
                                 <label for="timeLimit"class="w-150px">Sign By</label>
                                 <input class="input rounded target-time-limit" id="timeLimit">
+                                {{--                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit"> --}}
+                            </div>
+                            <div class="col-12 d-flex mt-7">
+                                <label for="document"class="w-150px">Attachment</label>
+                                <input type="file" class="input rounded" id="document" name="document">
                                 {{--                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit"> --}}
                             </div>
                         </div>
@@ -419,12 +424,15 @@
                 if (isChecked === true) {
                     var department_id = $('#departmentSelect').val();
                     var position_id = $('#positionSelect').val(); // This returns an array
-                    var employee_id = $('#employeeSelect').val(); // This returns an array
+                    var employee_id = $('#employeeSelect').val();
+                    var attachment = $('#document')[0].files[0];
                 } else {
                     department_id = null;
                     position_id = null;
                     employee_id = null;
+                    attachment = null;
                 }
+
                 // Log the collected data
                 // console.log({
                 //     id: id,
@@ -446,31 +454,100 @@
                 //     position_id: position_id
                 // });
 
-                var data = {
-                    id: id,
-                    location: selectedLocations,
-                    name: name,
-                    abbr: abb,
-                    folder_id: folder_id,
-                    new_folder: new_folder,
-                    type: type,
-                    issue_date: issue_date,
-                    effective_date: effective_date,
-                    edition: edition,
-                    details: details,
-                    selectedUser: selectedUser,
-                    timeLimit: timeLimit,
-                    assigned_by: assignedBy,
-                    department_id: department_id,
-                    employee_id: employee_id,
-                    position_id: position_id,
-                    toggleInputButton: isChecked
-                };
+                // var data = {
+                //     id: id,
+                //     location: selectedLocations,
+                //     name: name,
+                //     abbr: abb,
+                //     folder_id: folder_id,
+                //     new_folder: new_folder,
+                //     type: type,
+                //     issue_date: issue_date,
+                //     effective_date: effective_date,
+                //     edition: edition,
+                //     details: details,
+                //     selectedUser: selectedUser,
+                //     timeLimit: timeLimit,
+                //     assigned_by: assignedBy,
+                //     department_id: department_id,
+                //     employee_id: employee_id,
+                //     position_id: position_id,
+                //     document: attachment,
+                //     toggleInputButton: isChecked
+                // };
+
+
+                var formData = new FormData();
+
+                if (id) {
+
+                    formData.append('id', id);
+                }
+                formData.append('name', name);
+                formData.append('abbr', abb);
+                formData.append('folder_id', folder_id);
+                formData.append('new_folder', new_folder);
+                formData.append('type', type);
+                formData.append('issue_date', issue_date);
+                formData.append('effective_date', effective_date);
+                formData.append('edition', edition);
+                formData.append('details', details);
+                formData.append('timeLimit', timeLimit);
+                formData.append('assigned_by', assignedBy);
+                formData.append('toggleInputButton', isChecked);
+
+                if (Array.isArray(selectedLocations)) {
+                    selectedLocations.forEach(loc => {
+                        formData.append('location[]', loc);
+                    });
+                } else {
+                    formData.append('location', selectedLocations);
+                }
+
+                if (Array.isArray(selectedUser)) {
+                    selectedUser.forEach((user, index) => {
+                        formData.append('selectedUser[]', user);
+                    });
+                } else {
+                    formData.append('selectedUser', selectedUser);
+                }
+
+                if (Array.isArray(department_id)) {
+                    department_id.forEach(id => {
+                        formData.append('department_id[]', id);
+                    });
+                } else {
+                    formData.append('department_id', department_id);
+                }
+
+                if (Array.isArray(employee_id)) {
+                    employee_id.forEach(id => {
+                        formData.append('employee_id[]', id);
+                    });
+                } else {
+                    formData.append('employee_id', employee_id);
+                }
+
+                if (Array.isArray(position_id)) {
+                    position_id.forEach(id => {
+                        formData.append('position_id[]', id);
+                    });
+                } else {
+                    formData.append('position_id', position_id);
+                }
+
+                if (attachment) {
+                    formData.append('document', attachment);
+                }
+
+
 
                 $.ajax({
                     type: 'POST',
                     url: 'library/library_save',
-                    data: data,
+                    data: formData,
+                    processData: false,
+                    contentType: false,
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },

@@ -34,6 +34,7 @@ use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
 use App\Models\Admin\EmailNotificationGroup;
 use App\Models\Admin\ClientAirportAirlineMapping;
+use App\Models\AirportTerminal;
 use App\Models\Module;
 
 class AirlineController extends Controller
@@ -5114,6 +5115,32 @@ class AirlineController extends Controller
                         $reply = 1;
                         $msg = "Terminal added.";
                     }
+
+                    // Save User Activity Here
+                    $CreatedAirport = Airport::where('id', $request->airport_id)->first();
+                    $CreatedTerminal = AirportTerminal::where('id',$request->terminal)->first();
+                    $CreatedAirline = Airline::where('id',$request->airline_id)->first();
+
+                    $createdValue = [
+                        ['key' => 'Airline', 'value' => $CreatedAirline != null ? ($CreatedAirline->name != null ? ucwords($CreatedAirline->name) : strtoupper($CreatedAirline->icao) . ' (' . strtoupper($CreatedAirline->iata) . ')')  : 'N/A'],
+                        ['key' => 'Airport', 'value' => isset($CreatedAirport->name) && $CreatedAirport->name != null ? $CreatedAirport->name : 'N/A'],
+                        ['key' => 'Terminal', 'value' => isset($CreatedTerminal->terminal_name) && $CreatedTerminal->terminal_name != null ? $CreatedTerminal->terminal_name : 'N/A'],
+                        ['key' => 'Message', 'value' =>  'This Terminal has been added to the Airline for the Specified airport'],
+
+                    ];
+
+                    $module = Module::where('name', 'Hanling Airlines')->first();
+
+                    SaveUserActivity(
+                        [
+                            'moduleId' =>  $module->id,
+                            'action' =>  'Created',
+                            'createdValue' =>  $createdValue,
+                            'name' => '',
+                            'airlineId' => $request->airline_id,
+                        ]
+                    );
+
                 } else {
                     if (!empty($caam)) {
                         AirlineAirportTerminal::where([
@@ -5128,6 +5155,30 @@ class AirlineController extends Controller
 
                         $reply = 1;
                         $msg = "Terminal remove.";
+                        // Save User Activity Here
+                    $DeletedAirport = Airport::where('id', $request->airport_id)->first();
+                    $DeletedTerminal = AirportTerminal::where('id',$request->terminal)->first();
+                    $DeletedAirline = Airline::where('id',$request->airline_id)->first();
+
+                    $DeletedValue = [
+                        ['key' => 'Airline', 'value' => $DeletedAirline != null ? ($DeletedAirline->name != null ? ucwords($DeletedAirline->name) : strtoupper($DeletedAirline->icao) . ' (' . strtoupper($DeletedAirline->iata) . ')')  : 'N/A'],
+                        ['key' => 'Airport', 'value' => isset($DeletedAirport->name) && $DeletedAirport->name != null ? $DeletedAirport->name : 'N/A'],
+                        ['key' => 'Terminal', 'value' => isset($DeletedTerminal->terminal_name) && $DeletedTerminal->terminal_name != null ? $DeletedTerminal->terminal_name : 'N/A'],
+                        ['key' => 'Message', 'value' =>  'This terminal has been removed from the Airline at the specified Airport'],
+
+                    ];
+
+                    $module = Module::where('name', 'Hanling Airlines')->first();
+
+                    SaveUserActivity(
+                        [
+                            'moduleId' =>  $module->id,
+                            'action' =>  'Deleted',
+                            'createdValue' =>  $DeletedValue,
+                            'name' => '',
+                            'airlineId' => $request->airline_id,
+                        ]
+                    );
                     }
                 }
             }
@@ -5297,9 +5348,9 @@ class AirlineController extends Controller
 
             // Get Save Serives in Sla
 
-            $save_service = Sla::where('airline_id', $id)
-                ->pluck('service_id')
-                ->toArray();
+//            $save_service = Sla::where('airline_id', $id)
+//                ->pluck('service_id')
+//                ->toArray();
 
             return view(
                 'pages.apps.airlines.partials.list',
@@ -5339,7 +5390,7 @@ class AirlineController extends Controller
                     'other_operators' => $other_operators,
                     'engines' => $engines,
                     'master_aircraft_types' => $master_aircraft_types,
-                    'save_service' => $save_service,
+//                    'save_service' => $save_service,
                 ]
             );
         } else {

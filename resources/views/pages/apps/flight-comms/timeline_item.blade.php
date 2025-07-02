@@ -293,7 +293,7 @@
                 <div class="m-0 d-flex">
                     <div class="w-70px">
                         <img src="{{ asset('storage/airline_img/' . $item->airline?->picture) }}"
-                            class="w-60px mh-21px">
+                            class="mw-60px mh-21px">
                     </div>
                     <div class="two fs-xxl-7 fs-8 text-dark fw-bold ps-1 w-65px inline-flex">{{ $item->flight_info }}
                     </div>

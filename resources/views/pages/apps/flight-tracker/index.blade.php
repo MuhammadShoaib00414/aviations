@@ -803,7 +803,7 @@
                                 "&mode=edit"; // Adjust as needed
 
                             return '<a target="_blank" href="' + airlineUrl + '">' +
-                                '<img class="w-75px mh-35px" src="' + url + '" alt="Airline Logo"/>' +
+                                '<img class="mw-75px mh-35px" src="' + url + '" alt="Airline Logo"/>' +
                                 '</a>';
                         }
                     },
