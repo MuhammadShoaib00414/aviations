@@ -200,13 +200,17 @@ class StaffWatchController extends Controller
                             $displayStdSta      = "";
                             $service_type       = '';
                             if ($roster_service_data->roster_type_id == 2) {
-                                $service_type   = 'F';
-                                $service        = $roster_service_data->empService;
+                                $service_type   = 'O';
+                                // $service        = $roster_service_data->empService;
+                                $service        = $roster_service_data->servicesairlinestaffwatch;
                                 $roster_flight  = $roster_service_data->empflight;
                                 $condition      = $roster_service_data->empCondition->name ?? '';
                                 $remark         = $roster_service_data->remark ?? '';
+                                $time_in        =  Carbon::parse($roster_service_data->time_in)->format('H:i');
+                                $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
 
-                                $displayStdSta = "<b>{$condition}<br>{$remark}</b>";
+                                $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
+                                $condition_name = "<b>{$condition}<br>{$remark}</b>";
                             }
                             if ($roster_service_data->dep_service > 0) {
                                 $displayStdSta = "<b>{$displayDepartureTime}</b>";
@@ -229,7 +233,7 @@ class StaffWatchController extends Controller
                                 $numb = $i;
                                 $lastEmpId = $employee->id;
                             }
-                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
+                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $condition_name ?? '');
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
@@ -372,15 +376,18 @@ class StaffWatchController extends Controller
         return response()->json($response);
     }
 
-    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference)
+    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference , $condition_name = '')
     {
         $display = "<span></span><span style='text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
         if ($minutesDifference > 60) {
-            $display = "<span class='d-flex'>
+            $displayClass = $condition_name ? 'd-block' : 'd-flex';
+            $display = "<span class='{$displayClass}'>
+                        <span class='d-flex'>
                             <span class='ms-1 IconCircle'>{$service_type}</span>
-                            <span class='ms-1'>{$abbr}</span>
+                            <span class='ms-1'>{$condition_name}</span>
                         </span>
-                        
+                        <span class='ms-1 text-center'>{$abbr}</span>
+                        </span>
                         <span class='text-center'>{$displayStdSta}</span>
                         <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
         } elseif ($minutesDifference <= 60 && $minutesDifference > 45) {
