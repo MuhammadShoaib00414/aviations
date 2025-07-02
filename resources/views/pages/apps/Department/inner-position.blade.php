@@ -201,7 +201,7 @@
                                 <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Roles</label>
                                     <div class="input-group w-75">
-                                        <select class="input rounded h-25px" name="role_id">
+                                        <select class="input rounded h-25px" id="EditRole" name="role_id">
                                             <option value="">Select a role</option>
                                             @foreach ($roles as $role)
                                                 <option value="{{ $role->id }}"
@@ -284,7 +284,7 @@
                                 <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Roles</label>
                                     <div class="input-group w-75">
-                                        <select class="input rounded h-25px" name="role_id">
+                                        <select class="input rounded h-25px" id="AddRole" name="role_id">
                                             <option value="" selected>Select a role</option>
                                             @foreach ($roles as $role)
                                                 <option value="{{ $role->id }}">{{ $role->name }}</option>
@@ -350,9 +350,21 @@
         $('#EditDepartmentDrop').select2({
             dropdownParent: $('#editPositionModal'),
         })
+        $('#EditRole').select2({
+            dropdownParent: $('#editPositionModal'),
+        })
 
         $('#AddDepartmentDrop').select2({
             dropdownParent: $('#addNewPosition'),
+        })
+        $('#AddRole').select2({
+            dropdownParent: $('#addNewPosition'),
+        })
+
+        $('#addNewPosition').on('hidden.bs.modal', function() {
+            $('#addNewPositionForm')[0].reset();
+            $('#AddRole').val('').trigger('change');
+            $('#AddDepartmentDrop').val('').trigger('change');
         })
 
 
@@ -532,7 +544,8 @@
                 $('#editPositionForm').attr('action', '/department-positions/' + positionId);
                 $('#editPositionForm input[name="id"]').val(positionId);
                 $('#editPositionForm input[name="name"]').val(data.name);
-                $('#editPositionForm select[name="department_id"]').val(data.department_id).trigger('change');
+                $('#editPositionForm select[name="department_id"]').val(data.department_id)
+                    .trigger('change');
                 $('#editPositionForm select[name="type"]').val(data.type);
                 $('#editIsHead').prop('checked', data.is_head);
                 $('#editPositionModal').modal('show');

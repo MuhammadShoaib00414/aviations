@@ -101,6 +101,15 @@ class LibraryController extends Controller
                 ->addColumn('read_and_sign', function ($row) {
                     return $row->read_and_sign ?? 'x';
                 })
+                ->addColumn('created_at', function ($row) {
+                    return $row->created_at != null ? Carbon::parse($row->created_at)->format('Y-m-d H:i')    : '';
+                })
+                ->addColumn('uploaded_at', function ($row) {
+                    return $row->uploaded_at != null ? Carbon::parse($row->uploaded_at)->format('Y-m-d H:i')    : '';
+                })
+                ->addColumn('updated_at', function ($row) {
+                    return $row->updated_at != null ? Carbon::parse($row->updated_at)->format('Y-m-d H:i')    : '';
+                })
 
                 ->addColumn('actions', function ($row) {
                     $editUrl = route('admin.editLibrary', $row->id);
@@ -475,7 +484,7 @@ class LibraryController extends Controller
             'effective_date' => 'nullable|date',
             'edition' => 'nullable|string',
             'details' => 'nullable|string',
-            'department_id' => 'nullable|integer',
+            'department_id' => 'nullable|array',
             'position_id' => 'nullable|array',
             'employee_id' => 'nullable|array',
             'id' => 'nullable|integer',
@@ -629,7 +638,7 @@ class LibraryController extends Controller
 
             $airport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
             $libraryClosure = LibraryClosure::find($OldFolderID);
-            $department = !empty($request->department_id) ? Department::find($request->department_id) : null;
+            $department = !empty($request->department_id) ? Department::whereIn('id',$request->department_id)->pluck('name')->toArray() : null;
             $position = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
             $Reademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
 
@@ -642,9 +651,9 @@ class LibraryController extends Controller
                 ['key' => 'Type', 'value' => $validatedData['type'] ? $validatedData['type'] : ''],
                 ['key' => 'Issue Date', 'value' =>  $validatedData['issue_date'] ?  Carbon::parse($validatedData['issue_date'])->format('Y-m-d') : ''],
                 ['key' => 'Effective Date', 'value' => $validatedData['effective_date'] ?  Carbon::parse($validatedData['effective_date'])->format('Y-m-d') : ''],
-                ['key' => 'Read & Sign', 'value' => $department ? ucwords($department->name) : ''],
-                ['key' => 'Position', 'value' => $position ? implode(', ', $position) : ''],
-                ['key' => 'Employee', 'value' => $Reademployee ? implode(', ', $Reademployee) : ''],
+                ['key' => 'Read & Sign', 'value' => !empty($department) ? implode(', ', $department) : ''],
+                ['key' => 'Position', 'value' => !empty($position) ? implode(', ', $position) : ''],
+                ['key' => 'Employee', 'value' => !empty($Reademployee) ? implode(', ', $Reademployee) : ''],
                 ['key' => 'Sign by', 'value' => $request->timeLimit ? Carbon::parse($request->timeLimit)->format('Y-m-d') : ''],
                 ['key' => 'Edition No', 'value' => $validatedData['edition'] ? $validatedData['edition'] : ''],
                 ['key' => 'Details/Notes', 'value' => $validatedData['details'] ? $validatedData['details'] : ''],
@@ -891,7 +900,7 @@ class LibraryController extends Controller
                     return '<a href="' . url('airline-library-index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
                 })
                 ->addColumn('last_updated', function ($airline) {
-                    return $airline->last_updated ? $airline->last_updated : '--';
+                    return $airline->last_updated ? Carbon::parse($airline->last_updated)->format('Y-m-d H:i') : '--';
                 })
                 ->rawColumns(['picture',  'icao', 'iata'])
                 ->make(true);
@@ -961,7 +970,7 @@ class LibraryController extends Controller
                     return $row->created_by_user ?? '-';
                 })
                 ->addColumn('created_at', function ($row) {
-                    return $row->created_at;  // Show the creation date/time
+                    return $row->created_at ? Carbon::parse($row->created_at)->format('Y-m-d H:i') : '';  // Show the creation date/time
                 })
                 ->make(true);
         }
