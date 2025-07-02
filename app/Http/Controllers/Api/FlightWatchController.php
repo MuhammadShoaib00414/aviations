@@ -734,9 +734,9 @@ class FlightWatchController extends Controller
 
             $gate = "";
             if (in_array($schedule->departure_airport_id, $h_airports)) {
-                $gate = $schedule->flight?->gate_dep;
-            } elseif (in_array($schedule->arrival_airport_id, $h_airports)) {
                 $gate = $schedule->flight?->gate;
+            } elseif (in_array($schedule->arrival_airport_id, $h_airports)) {
+                $gate = $schedule->flight?->gate_dep;
             }
 
             $data = [
