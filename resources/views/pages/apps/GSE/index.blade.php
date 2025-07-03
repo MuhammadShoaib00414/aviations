@@ -1,12 +1,12 @@
 <x-default-layout>
     @section('title')
-        GSE Equipment List
+        GSE List
     @endsection
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#" class="w-275px">Ground Support Equipment</a></li>
-                <li><a href="#" class="secondStep w-275px">GSE Equipment List</a></li>
+                <li><a href="#" class="secondStep">GSE List</a></li>
             </ul>
         </div>
     </div>
