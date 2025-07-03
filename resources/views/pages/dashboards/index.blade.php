@@ -664,7 +664,7 @@
                                     <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
                                         class="text-dark fs-5 me-2 textWrap">{{ $announcement->title }}</a>
                                     <span class="text-gray-600 fw-semibold w-25 mt-1 pe-3 text-end ">
-                                        {{ \Carbon\Carbon::parse($announcement->created_at)->format('Y m d') }}
+                                        {{ \Carbon\Carbon::parse($announcement->created_at)->format('H:i') }}
                                     </span>
                                 </div>
 
@@ -711,100 +711,57 @@
             <!--end::Header-->
             <div class="card-body px-5 py-1 max-height-scrool">
                 <!--begin::Item-->
-                @can('Staff Watch')
-                    <div class="d-flex flex-stack">
-                        <!--begin::Section-->
-                        <a href="{{ url('/staff-watch') }}" target="_blank"
-                            class="text-primary fw-semibold fs-6 me-2">Staff Watch</a>
-                        <!--end::Section-->
+                <div class="d-flex flex-stack">
+                    <!--begin::Section-->
+                    <a href="#" class="text-primary fw-semibold fs-6 me-2">Access Emails</a>
+                    <!--end::Section-->
 
-                        <!--begin::Action-->
-                        <a href="{{ url('/staff-watch') }}" target="_blank"
-                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i></a>
-                        <!--end::Action-->
-                    </div>
-                    <!--end::Item-->
+                    <!--begin::Action-->
+                    <button type="button"
+                        class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                        <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                class="path2"></span></i></button>
+                    <!--end::Action-->
+                </div>
+                <!--end::Item-->
 
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-                @endcan
-                @can('Flight Watch')
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <!--begin::Section-->
-                        <a href="{{ route('flight-watch') }}" target="_blank"
-                            class="text-primary fw-semibold fs-6 me-2">Flight Watch</a>
-                        <!--end::Section-->
-
-                        <!--begin::Action-->
-                        <a href="{{ route('flight-watch') }}" target="_blank"
-                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i></a>
-                        <!--end::Action-->
-                    </div>
-                    <!--end::Item-->
-
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-                @endcan
-
-
+                <!--begin::Separator-->
+                <div class="separator separator-dashed my-3"></div>
+                <!--end::Separator-->
 
                 <!--begin::Item-->
                 <div class="d-flex flex-stack">
                     <!--begin::Section-->
-                    <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}"
-                        target="_blank" class="text-primary fw-semibold fs-6 me-2">My Profile</a>
+                    <a href="#" class="text-primary fw-semibold fs-6 me-2">Instagram Followers</a>
                     <!--end::Section-->
 
                     <!--begin::Action-->
-                    <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}"
-                        target="_blank"
+                    <button type="button"
                         class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
                         <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                class="path2"></span></i></a>
+                                class="path2"></span></i></button>
                     <!--end::Action-->
                 </div>
+                <!--end::Item-->
+
+                <!--begin::Separator-->
                 <div class="separator separator-dashed my-3"></div>
+                <!--end::Separator-->
 
-                @can('My Duties')
-                    <div class="d-flex flex-stack">
-                        <!--begin::Section-->
-                        <a href="{{ url('/My-duties') }}" target="_blank" class="text-primary fw-semibold fs-6 me-2">My
-                            Duties</a>
-                        <!--end::Section-->
+                <!--begin::Item-->
+                <div class="d-flex flex-stack">
+                    <!--begin::Section-->
+                    <a href="#" class="text-primary fw-semibold fs-6 me-2">Google Ads CPC</a>
+                    <!--end::Section-->
 
-                        <!--begin::Action-->
-                        <a href="{{ url('/My-duties') }}" target="_blank"
-                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i></a>
-                        <!--end::Action-->
-                    </div>
-                    <!--end::Item-->
-                    <div class="separator separator-dashed my-3"></div>
-                @endcan
-                @can('Flight')
-                    <div class="d-flex flex-stack">
-                        <!--begin::Section-->
-                        <a href="{{ route('flights.index') }}" target="_blank" class="text-primary fw-semibold fs-6 me-2">Flight</a>
-                        <!--end::Section-->
-
-                        <!--begin::Action-->
-                        <a href="{{ route('flights.index') }}" target="_blank"
-                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i></a>
-                        <!--end::Action-->
-                    </div>
-                    <!--end::Item-->
-                @endcan
-
+                    <!--begin::Action-->
+                    <button type="button"
+                        class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                        <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                class="path2"></span></i></button>
+                    <!--end::Action-->
+                </div>
+                <!--end::Item-->
 
 
             </div>
