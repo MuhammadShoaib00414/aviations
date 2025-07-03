@@ -96,8 +96,7 @@
         /* === TEXT ROTATION ONLY === */
         .cube-wrapper {
             position: relative;
-            height: 30px;
-            /* Adjust as per text size */
+            height: 40px;
             overflow: hidden;
             perspective: 1000px;
             width: 100%;
@@ -253,8 +252,8 @@
                         </div>
 
                         <!-- Red announcement box (static container, rotating text only) -->
-                        <div class="announcement text-start"
-                            style="background-color: #e63600; transform: skewX(-20deg);width:99%">
+                        <div class="announcement text-start mt-n1"
+                            style="transform: skewX(-20deg);width:99%">
                             <div class="cube-wrapper">
                                 <div class="cubespinner announcement-spinner">
                                     @foreach ($repeatedAnnouncements as $announcement)
