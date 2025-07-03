@@ -21,7 +21,7 @@ class GenderController extends Controller
     public function data()
     {
 
-        $genders = Gender::latest()
+        $genders = Gender::orderBY('name', 'asc')
             ->get();
 
         $formattedgenders = $genders->map(function ($gender) {

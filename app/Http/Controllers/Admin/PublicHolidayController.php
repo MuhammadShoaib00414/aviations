@@ -19,7 +19,7 @@ class PublicHolidayController extends Controller
      */
     public function index()
     {
-        $publicHolidays = PublicHoliday::all();
+        $publicHolidays = PublicHoliday::orderBy('name','asc')->get();
         $airports = Airport::where('handling_airport', 1)->get();
 
         return view('pages.apps.public-holiday.publicholiday', compact('publicHolidays', 'airports'));
