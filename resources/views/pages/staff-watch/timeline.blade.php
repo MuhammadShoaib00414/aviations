@@ -739,7 +739,11 @@ function checkYAxisMatch(draggedElement) {
 
         // console.log("top", dTop_tBottom, dBottom_tTop, textElement);
 
-        if (dTop_tBottom || dBottom_tTop) {
+        if (
+            (draggedRect.top) < textRect.bottom &&
+            (draggedRect.bottom) > textRect.top
+        ) {
+            // if (dTop_tBottom || dBottom_tTop) {
             matched = true;
             // textElement.style.backgroundColor = "green"; // Testing ke liye
             console.log("Y-axis match found with:", textElement);
@@ -872,6 +876,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                     console.log("Checking intersection...");
 
                     let employee_id = checkYAxisMatch(elementToUpdate);
+                    console.log(employee_id)
                     if (!employee_id) {
                         console.warn("No matching employee found, skipping API request.");
                         return;

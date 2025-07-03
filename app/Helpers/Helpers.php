@@ -6542,7 +6542,7 @@ if (!function_exists('updateFlightData12AM')) {
                                     $history_data['old_call_sign'] = $flight_q->call_sign;
                                 }
 
-                                if (empty($flight_q->gate) && !empty($flight_data['gate_destination'])) {
+                                /*if (empty($flight_q->gate) && !empty($flight_data['gate_destination'])) {
                                     $update_data['gate'] = $flight_data['gate_destination'];
 
                                     $history_data['gate'] = $flight_data['gate_destination'];
@@ -6554,6 +6554,20 @@ if (!function_exists('updateFlightData12AM')) {
 
                                     $history_data['gate_dep'] = $flight_data['gate_origin'];
                                     $history_data['old_gate_dep'] = $flight_q->gate_dep;
+                                }*/
+
+                                if (empty($flight_q->gate_dep) && !empty($flight_data['gate_destination'])) {
+                                    $update_data['gate_dep'] = $flight_data['gate_destination'];
+
+                                    $history_data['gate_dep'] = $flight_data['gate_destination'];
+                                    $history_data['old_gate_dep'] = $flight_q->gate_dep;                        
+                                }
+
+                                if (empty($flight_q->gate) && !empty($flight_data['gate_origin'])) {
+                                    $update_data['gate'] = $flight_data['gate_origin'];
+
+                                    $history_data['gate'] = $flight_data['gate_origin'];
+                                    $history_data['old_gate'] = $flight_q->gate;
                                 }
 
                                 Log::info('Update 12 AM ' . $flight_q->flight_info . ' ' . $flight_q->id . ' ATD: ' . $atd_val . ' ATA: ' . $ata_val);
@@ -6818,11 +6832,19 @@ if (!function_exists('flightAware15Min')) {
                     //     $history_data['old_scheduled_arrival_time'] = $flight_q->scheduled_arrival_time;
                     // }
 
-                    if (empty($flight_q->aircraft_id) && !empty($flight_data['registration'])) {
+                    if ((config("app.CLIENT_ID") == 3)  && !empty($flight_data['registration'])) {
                         $aircraft = registerAircraft(str_replace('-', '', $flight_data['registration']), $flight_q->airline_id);
                         if ($aircraft && !empty($aircraft->id)) {
                             $update_data['aircraft_id'] = $aircraft->id;
                             $history_data['aircraft_id'] = $aircraft->id;
+                            $history_data['old_aircraft_id'] = $flight_q->aircraft_id;
+                        }
+                    }  elseif (empty($flight_q->aircraft_id) && !empty($flight_data['registration'])) {
+                        $aircraft = registerAircraft(str_replace('-', '', $flight_data['registration']), $flight_q->airline_id);
+                        if ($aircraft && !empty($aircraft->id)) {
+                            $update_data['aircraft_id'] = $aircraft->id;
+                            $history_data['aircraft_id'] = $aircraft->id;
+                            $history_data['old_aircraft_id'] = $flight_q->aircraft_id;
                         }
                     }
 
@@ -7467,11 +7489,19 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                     }
 
 
-                    if (empty($flight_q->aircraft_id) && !empty($flight_data['registration'])) {
+                    if ((config("app.CLIENT_ID") == 3)  && !empty($flight_data['registration'])) {
                         $aircraft = registerAircraft(str_replace('-', '', $flight_data['registration']), $flight_q->airline_id);
                         if ($aircraft && !empty($aircraft->id)) {
                             $update_data['aircraft_id'] = $aircraft->id;
                             $history_data['aircraft_id'] = $aircraft->id;
+                            $history_data['old_aircraft_id'] = $flight_q->aircraft_id;
+                        }
+                    }  elseif (empty($flight_q->aircraft_id) && !empty($flight_data['registration'])) {
+                        $aircraft = registerAircraft(str_replace('-', '', $flight_data['registration']), $flight_q->airline_id);
+                        if ($aircraft && !empty($aircraft->id)) {
+                            $update_data['aircraft_id'] = $aircraft->id;
+                            $history_data['aircraft_id'] = $aircraft->id;
+                            $history_data['old_aircraft_id'] = $flight_q->aircraft_id;
                         }
                     }
 
@@ -7974,7 +8004,16 @@ if (!function_exists('updateFlight')) {
 
                     $aircraft = "";
 
-                    if (empty($flight->aircraft_id) && !empty($result['aircraft_reg'])) {
+                    if ((config("app.CLIENT_ID") == 3)  && !empty($result['aircraft_reg'])) {
+                        $aircraft = registerAircraft(str_replace('-', '', $result['aircraft_reg']), $flight->airline_id);
+                        if ($aircraft && !empty($aircraft->id)) {
+                            $update_data['aircraft_id'] = $aircraft->id;
+
+                            $history_data['aircraft_id'] = $aircraft->id;
+                            $history_data['old_aircraft_id'] = $flight->aircraft_id;
+                            $history_data['is_processed'] = 0;
+                        }
+                    }  elseif (empty($flight->aircraft_id) && !empty($result['aircraft_reg'])) {
                         $aircraft = registerAircraft(str_replace('-', '', $result['aircraft_reg']), $flight->airline_id);
                         if ($aircraft && !empty($aircraft->id)) {
                             $update_data['aircraft_id'] = $aircraft->id;
