@@ -299,7 +299,7 @@
                         <!--begin::Item-->
                         <div class="d-flex flex-stack">
                             <!--begin::Section-->
-                            <a href="#" class="text-dark fs-6 me-2">
+                            <a href="#" class="text-dark fs-6=7 me-2">
                                 {{ $item->description }}
                             </a>
                             <!--end::Section-->
