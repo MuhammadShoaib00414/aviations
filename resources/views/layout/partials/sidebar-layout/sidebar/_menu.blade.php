@@ -1361,7 +1361,7 @@ if($hasPermission){
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
                 </span>
-                <span class="menu-title">GSE Equipment List</span>
+                <span class="menu-title">GSE List</span>
             </a>
         </div>
             </div>
