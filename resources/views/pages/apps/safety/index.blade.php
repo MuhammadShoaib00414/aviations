@@ -94,7 +94,7 @@
                     <input type="hidden" id="SafetyType" name="SafetyType" value="add">
                     <div class="modal-body py-2">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Headline</label>
                                 <div class="input-group">
                                     <input required="" name="headline" id="headline" type="text"
@@ -102,7 +102,7 @@
                                     <span></span>
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Description</label>
                                 <div class="input-group">
                                     <textarea required="" name="description" id="description" type="text" autocomplete="off" class="input rounded"
@@ -111,7 +111,7 @@
 
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Published On</label>
                                 <div class="input-group">
                                     <input required="" name="published_date" id="published_date" type="text"
@@ -122,7 +122,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <button type="submit" id="BtnSubmit"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                             <i class="fa-save fa-solid"></i></button>

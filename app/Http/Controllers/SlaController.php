@@ -616,7 +616,11 @@ class SlaController extends Controller
         $deleteType = $request->input('delete_type');
         $rowId = $request->input('row_id');
 
+
         // Save User Activity Here
+        $airlineSlaService = AirlineSlaService::find($rowId);
+
+        $sla = Sla::find($airlineSlaService->airline_sla_id);
 
         $DeletedService = Service::where('id', $sla->service_id)->first();
         $DeletedAirport = Airport::where('id', $sla->airport_id)->first();
@@ -635,7 +639,6 @@ class SlaController extends Controller
 
 
         if ($deleteType === 'child') {
-            $airlineSlaService = AirlineSlaService::find($rowId);
             $airlineSlaService->has_child = 0;
             $airlineSlaService->child_service_data = null;
             $airlineSlaService->save();
@@ -643,7 +646,6 @@ class SlaController extends Controller
         } elseif ($deleteType === 'parent')
         {
 
-            $airlineSlaService = AirlineSlaService::find($rowId);
             if (!$airlineSlaService) {
                 Flasher::addError('AirlineSlaService not found');
                 return response()->json([
@@ -651,8 +653,6 @@ class SlaController extends Controller
                     'success' => false,
                 ]);
             }
-
-            $sla = Sla::find($airlineSlaService->airline_sla_id);
 
             try {
                 $airlineSlaService->delete();

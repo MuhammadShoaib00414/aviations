@@ -72,13 +72,14 @@ class DashboardController extends Controller
             ->get()
             ->filter(function ($license) use ($today, $cutoffDate) {
                 try {
-                    $dex = Carbon::createFromFormat('d-M-Y', $license->dex);
+                    $dex = Carbon::createFromFormat('Y-m-d', $license->dex);
                     return $dex->between($today, $cutoffDate);
                 } catch (\Exception $e) {
                     return false; // skip if date is invalid
                 }
             });
 
+//        dd($licenceAproval);
 
         $leaves = Leave::with('leaveType')->where('employee_id', $employee->id)->get();
 

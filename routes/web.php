@@ -578,6 +578,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::name('Operations.')->group(function () {
             Route::view('/under-construction3', 'pages.apps.under-construction.index')->name('under-construction3');
+            Route::view('/GSE-List', 'pages.apps.GSE.index')->name('under-construction5');
         });
         Route::name('Irops.')->group(function () {
             Route::view('/under-construction4', 'pages.apps.under-construction.index')->name('under-construction4');

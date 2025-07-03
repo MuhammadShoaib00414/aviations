@@ -96,8 +96,7 @@
         /* === TEXT ROTATION ONLY === */
         .cube-wrapper {
             position: relative;
-            height: 30px;
-            /* Adjust as per text size */
+            height: 40px;
             overflow: hidden;
             perspective: 1000px;
             width: 100%;
@@ -110,7 +109,9 @@
             height: 100%;
             transform-style: preserve-3d;
             transform-origin: center center;
-            animation: rotateTextCube 11s ease-in-out infinite;
+            transition: transform 0.5s ease-in-out;
+            /* JS overrides this on rotation */
+            /* animation: rotateTextCube 20s ease-in-out infinite; */
             animation-timing-function: ease-in-out;
         }
 
@@ -151,21 +152,19 @@
                 transform: rotateX(0deg);
             }
 
-            15% {
-                transform: rotateX(-0deg);
+            5% {
+                transform: rotateX(0deg);
             }
 
-            /* Pause at face 1 */
-            25% {
+            10% {
+                transform: rotateX(-90deg);
+            }
+
+            35% {
                 transform: rotateX(-90deg);
             }
 
             40% {
-                transform: rotateX(-90deg);
-            }
-
-            /* Pause at face 2 */
-            50% {
                 transform: rotateX(-180deg);
             }
 
@@ -173,20 +172,19 @@
                 transform: rotateX(-180deg);
             }
 
-            /* Pause at face 3 */
-            75% {
+            70% {
                 transform: rotateX(-270deg);
             }
 
-            90% {
+            95% {
                 transform: rotateX(-270deg);
             }
 
-            /* Pause at face 4 */
             100% {
                 transform: rotateX(-360deg);
             }
         }
+
 
         .textWrap {
             white-space: nowrap;
@@ -255,8 +253,7 @@
                         </div>
 
                         <!-- Red announcement box (static container, rotating text only) -->
-                        <div class="announcement text-start"
-                            style="background-color: #e63600; transform: skewX(-20deg);width:99%">
+                        <div class="announcement text-start mt-n1" style="transform: skewX(-20deg);width:99%">
                             <div class="cube-wrapper">
                                 <div class="cubespinner announcement-spinner">
                                     @foreach ($repeatedAnnouncements as $announcement)
@@ -302,7 +299,7 @@
                         <!--begin::Item-->
                         <div class="d-flex flex-stack">
                             <!--begin::Section-->
-                            <a href="#" class="text-dark fs-6 me-2">
+                            <a href="#" class="text-dark fs-6=7 me-2">
                                 {{ $item->description }}
                             </a>
                             <!--end::Section-->
@@ -1827,7 +1824,7 @@
             const items = Array.from(ticker.querySelectorAll('.news-ticker-item'));
             let current = 0;
             let inStartTime = null;
-            let remainingInTime = 6000;
+            let remainingInTime = 20000;
             let outTimeout = null;
             let isPaused = false;
 
@@ -1856,7 +1853,7 @@
                     setTimeout(() => {
                         current = (index + 1) % items.length;
                         if (!isPaused) showItem(current);
-                    }, 1000);
+                    }, 20000);
                 }, remainingInTime);
             }
 
@@ -1872,7 +1869,7 @@
                 });
 
                 inStartTime = Date.now();
-                remainingInTime = 6000;
+                remainingInTime = 20000;
 
                 scheduleOutAnimation(index);
             }
@@ -1900,10 +1897,11 @@
         });
         document.addEventListener('DOMContentLoaded', function() {
             const titleFaces = document.querySelectorAll('.title-spinner .face');
-            const redCube = document.querySelector('.cubespinner.announcement-spinner');
+            const announcementCube = document.querySelector('.cubespinner.announcement-spinner');
             const newsTicker = document.querySelector('.news-ticker-container');
             const totalFaces = titleFaces.length;
             let currentIndex = 0;
+            let totalRotation = 0;
 
             function showTitleFace(index) {
                 titleFaces.forEach((face, i) => {
@@ -1911,49 +1909,43 @@
                 });
             }
 
-            // Show first face initially
+            function rotateCubeToNext() {
+                totalRotation -= 90;
+                announcementCube.style.transition = `transform 0.5s ease-in-out`;
+                announcementCube.style.transform = `rotateX(${totalRotation}deg)`;
+            }
+
             showTitleFace(currentIndex);
+            rotateCubeToNext();
 
-            if (!redCube || !newsTicker) {
-                console.warn('Required elements not found!');
-                return;
-            }
-
-            const animationDuration = 10000; // 11s to match your CSS
-            const faceDuration = animationDuration / totalFaces; // e.g. 2750ms
-
-            let animationStartTime = performance.now();
-            let rafId = null;
+            const pauseTime = 9000; // Stay duration
+            const rotateTime = 500; // Spin duration
             let isPaused = false;
+            let intervalId = null;
 
-            function updateTitleFace() {
-                if (isPaused) {
-                    rafId = requestAnimationFrame(updateTitleFace);
-                    return;
-                }
-                const elapsed = (performance.now() - animationStartTime) % animationDuration;
-                const newIndex = Math.floor(elapsed / faceDuration);
-                if (newIndex !== currentIndex) {
-                    currentIndex = newIndex;
-                    showTitleFace(currentIndex);
-                }
-                rafId = requestAnimationFrame(updateTitleFace);
+            function loop() {
+                intervalId = setTimeout(() => {
+                    if (!isPaused) {
+                        currentIndex = (currentIndex + 1) % totalFaces;
+                        showTitleFace(currentIndex);
+                        rotateCubeToNext();
+                    }
+                    loop();
+                }, pauseTime + rotateTime);
             }
-
-            redCube.addEventListener('animationiteration', () => {
-                animationStartTime = performance.now();
-            });
 
             newsTicker.addEventListener('mouseenter', () => {
                 isPaused = true;
             });
+
             newsTicker.addEventListener('mouseleave', () => {
                 isPaused = false;
-                animationStartTime = performance.now() - currentIndex * faceDuration;
             });
 
-            updateTitleFace();
+            loop();
         });
+
+
         // cb(start, end);
         // Initialize the date range picker
         function cb(start, end) {
