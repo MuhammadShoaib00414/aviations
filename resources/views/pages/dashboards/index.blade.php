@@ -118,7 +118,7 @@
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            padding-left: 10px;
+            padding-left: 12px;
             box-sizing: border-box;
             backface-visibility: hidden;
             box-shadow: rgb(255 255 255 / 41%) 0px 4px 12px;
