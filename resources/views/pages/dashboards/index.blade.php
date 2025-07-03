@@ -253,7 +253,7 @@
                                 <div class="cubespinner announcement-spinner">
                                     @foreach ($repeatedAnnouncements as $announcement)
                                         <div class="face">
-                                            <span class="unskew p-0 fs-5">
+                                            <span class="unskew py-0 px-2 fs-5">
                                                 {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}
                                                 - {{ $announcement->announcement }}
                                             </span>
