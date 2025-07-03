@@ -16,12 +16,13 @@
                 <label class="fs-7 mb-0 ms-2 w-175px" for="">Leave Type</label>
                 <select name="leave_type" id="leave_type" class="input rounded h-25px">
                     <option value="" selected disabled>Select</option>
-                    <option value="working_days" {{ $logo->leave_type == 'working_days' ? 'selected' : '' }}>Working
-                        Days
-                    </option>
                     <option value="calendar_days" {{ $logo->leave_type == 'calendar_days' ? 'selected' : '' }}>Calendar
                         Days
                     </option>
+                    <option value="working_days" {{ $logo->leave_type == 'working_days' ? 'selected' : '' }}>Working
+                        Days
+                    </option>
+
                 </select>
 
             </div>

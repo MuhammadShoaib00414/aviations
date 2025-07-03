@@ -102,20 +102,15 @@
             width: 100%;
         }
 
-        /* Spinner only for text */
         .cubespinner {
             position: absolute;
             width: 100%;
             height: 100%;
             transform-style: preserve-3d;
             transform-origin: center center;
-            transition: transform 0.5s ease-in-out;
-            /* JS overrides this on rotation */
-            /* animation: rotateTextCube 20s ease-in-out infinite; */
-            animation-timing-function: ease-in-out;
+            transition: transform 0.7s ease-in-out;
         }
 
-        /* Each text face */
         .cubespinner .face {
             position: absolute;
             width: 100%;
@@ -123,28 +118,28 @@
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            padding-left: 10px;
+            padding-left: 12px;
             box-sizing: border-box;
             backface-visibility: hidden;
             box-shadow: rgb(255 255 255 / 41%) 0px 4px 12px;
         }
 
-        /* 4-sided rotation — add more if needed */
         .cubespinner .face:nth-child(1) {
-            transform: rotateX(0deg) translateZ(15px);
+            transform: rotateX(0deg) translateZ(25px);
         }
 
         .cubespinner .face:nth-child(2) {
-            transform: rotateX(90deg) translateZ(15px);
+            transform: rotateX(90deg) translateZ(25px);
         }
 
         .cubespinner .face:nth-child(3) {
-            transform: rotateX(180deg) translateZ(15px);
+            transform: rotateX(180deg) translateZ(25px);
         }
 
         .cubespinner .face:nth-child(4) {
-            transform: rotateX(270deg) translateZ(15px);
+            transform: rotateX(270deg) translateZ(25px);
         }
+
 
         /* Animation */
         @keyframes rotateTextCube {
@@ -258,7 +253,7 @@
                                 <div class="cubespinner announcement-spinner">
                                     @foreach ($repeatedAnnouncements as $announcement)
                                         <div class="face">
-                                            <span class="unskew p-0 fs-5">
+                                            <span class="unskew py-0 px-2 fs-5">
                                                 {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}
                                                 - {{ $announcement->announcement }}
                                             </span>
@@ -667,9 +662,9 @@
                             <div class="d-flex flex-column w-75 ms-xxl-4 ms-lg-2">
                                 <div class="d-flex justify-content-between">
                                     <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
-                                        class="text-dark fs-5 me-2 textWrap">{{ $announcement->title }}</a>
-                                    <span class="text-gray-600 fw-semibold w-25 mt-1 pe-3 text-end ">
-                                        {{ \Carbon\Carbon::parse($announcement->created_at)->format('H:i') }}
+                                        class="text-dark fs-5 me-2 textWrap2">{{ $announcement->title }}</a>
+                                    <span class="text-gray-600 fw-semibold w-100px mt-1 pe-3 text-end ">
+                                        {{ \Carbon\Carbon::parse($announcement->created_at)->format('Y m d') }}
                                     </span>
                                 </div>
 
@@ -715,58 +710,102 @@
             </div>
             <!--end::Header-->
             <div class="card-body px-5 py-1 max-height-scrool">
+                @can('Staff Watch')
+                    <div class="d-flex flex-stack">
+                        <!--begin::Section-->
+                        <a href="{{ url('/staff-watch') }}" target="_blank"
+                            class="text-primary fw-semibold fs-6 me-2">Staff Watch</a>
+                        <!--end::Section-->
+
+                        <!--begin::Action-->
+                        <a href="{{ url('/staff-watch') }}" target="_blank"
+                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                    class="path2"></span></i></a>
+                        <!--end::Action-->
+                    </div>
+                    <!--end::Item-->
+
+                    <!--begin::Separator-->
+                    <div class="separator separator-dashed my-3"></div>
+                    <!--end::Separator-->
+                @endcan
+                @can('Flight Watch')
+                    <!--begin::Item-->
+                    <div class="d-flex flex-stack">
+                        <!--begin::Section-->
+                        <a href="{{ route('flight-watch') }}" target="_blank"
+                            class="text-primary fw-semibold fs-6 me-2">Flight Watch</a>
+                        <!--end::Section-->
+
+                        <!--begin::Action-->
+                        <a href="{{ route('flight-watch') }}" target="_blank"
+                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                    class="path2"></span></i></a>
+                        <!--end::Action-->
+                    </div>
+                    <!--end::Item-->
+
+                    <!--begin::Separator-->
+                    <div class="separator separator-dashed my-3"></div>
+                    <!--end::Separator-->
+                @endcan
+
+
+
                 <!--begin::Item-->
                 <div class="d-flex flex-stack">
                     <!--begin::Section-->
-                    <a href="#" class="text-primary fw-semibold fs-6 me-2">Access Emails</a>
+                    <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}"
+                        target="_blank" class="text-primary fw-semibold fs-6 me-2">My Profile</a>
                     <!--end::Section-->
 
                     <!--begin::Action-->
-                    <button type="button"
+                    <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}"
+                        target="_blank"
                         class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
                         <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                class="path2"></span></i></button>
+                                class="path2"></span></i></a>
                     <!--end::Action-->
                 </div>
-                <!--end::Item-->
-
-                <!--begin::Separator-->
                 <div class="separator separator-dashed my-3"></div>
-                <!--end::Separator-->
 
-                <!--begin::Item-->
-                <div class="d-flex flex-stack">
-                    <!--begin::Section-->
-                    <a href="#" class="text-primary fw-semibold fs-6 me-2">Instagram Followers</a>
-                    <!--end::Section-->
+                @can('My Duties')
+                    <div class="d-flex flex-stack">
+                        <!--begin::Section-->
+                        <a href="{{ url('/My-duties') }}" target="_blank" class="text-primary fw-semibold fs-6 me-2">My
+                            Duties</a>
+                        <!--end::Section-->
 
-                    <!--begin::Action-->
-                    <button type="button"
-                        class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                        <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                class="path2"></span></i></button>
-                    <!--end::Action-->
-                </div>
-                <!--end::Item-->
+                        <!--begin::Action-->
+                        <a href="{{ url('/My-duties') }}" target="_blank"
+                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                    class="path2"></span></i></a>
+                        <!--end::Action-->
+                    </div>
+                    <!--end::Item-->
+                    <div class="separator separator-dashed my-3"></div>
+                @endcan
+                @can('Flight')
+                    <div class="d-flex flex-stack">
+                        <!--begin::Section-->
+                        <a href="{{ route('flights.index') }}" target="_blank"
+                            class="text-primary fw-semibold fs-6 me-2">Flight</a>
+                        <!--end::Section-->
 
-                <!--begin::Separator-->
-                <div class="separator separator-dashed my-3"></div>
-                <!--end::Separator-->
+                        <!--begin::Action-->
+                        <a href="{{ route('flights.index') }}" target="_blank"
+                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                    class="path2"></span></i></a>
+                        <!--end::Action-->
+                    </div>
+                    <!--end::Item-->
+                @endcan
 
-                <!--begin::Item-->
-                <div class="d-flex flex-stack">
-                    <!--begin::Section-->
-                    <a href="#" class="text-primary fw-semibold fs-6 me-2">Google Ads CPC</a>
-                    <!--end::Section-->
 
-                    <!--begin::Action-->
-                    <button type="button"
-                        class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                        <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                class="path2"></span></i></button>
-                    <!--end::Action-->
-                </div>
-                <!--end::Item-->
 
 
             </div>
@@ -1857,38 +1896,43 @@
             const announcementCube = document.querySelector('.cubespinner.announcement-spinner');
             const newsTicker = document.querySelector('.news-ticker-container');
             const totalFaces = titleFaces.length;
-            let currentIndex = 0;
-            let totalRotation = 0;
 
-            function showTitleFace(index) {
+            let currentIndex = parseInt(localStorage.getItem('announcementIndex')) || 0;
+            let cycleCount = parseInt(localStorage.getItem('announcementCycles')) || 0;
+            let totalRotation = -(currentIndex * 90 + cycleCount * 360);
+            let isPaused = false;
+
+            function showTitle(index) {
                 titleFaces.forEach((face, i) => {
                     face.classList.toggle('active', i === index);
                 });
             }
 
-            function rotateCubeToNext() {
-                totalRotation -= 90;
-                announcementCube.style.transition = `transform 0.5s ease-in-out`;
+            function rotateAnnouncementCube(index) {
+                // If we looped back to 0, count another full rotation
+                if (index === 0 && totalRotation !== 0) {
+                    cycleCount++;
+                }
+
+                totalRotation = -(index * 90 + cycleCount * 360);
                 announcementCube.style.transform = `rotateX(${totalRotation}deg)`;
             }
 
-            showTitleFace(currentIndex);
-            rotateCubeToNext();
+            // Initial display
+            showTitle(currentIndex);
+            rotateAnnouncementCube(currentIndex);
 
-            const pauseTime = 9000; // Stay duration
-            const rotateTime = 500; // Spin duration
-            let isPaused = false;
-            let intervalId = null;
+            function rotateNext() {
+                if (!isPaused) {
+                    currentIndex = (currentIndex + 1) % totalFaces;
+                    showTitle(currentIndex);
+                    rotateAnnouncementCube(currentIndex);
 
-            function loop() {
-                intervalId = setTimeout(() => {
-                    if (!isPaused) {
-                        currentIndex = (currentIndex + 1) % totalFaces;
-                        showTitleFace(currentIndex);
-                        rotateCubeToNext();
-                    }
-                    loop();
-                }, pauseTime + rotateTime);
+                    // Persist new values
+                    localStorage.setItem('announcementIndex', currentIndex);
+                    localStorage.setItem('announcementCycles', cycleCount);
+                }
+                setTimeout(rotateNext, 9000);
             }
 
             newsTicker.addEventListener('mouseenter', () => {
@@ -1899,8 +1943,9 @@
                 isPaused = false;
             });
 
-            loop();
+            setTimeout(rotateNext, 9000);
         });
+
 
 
         // cb(start, end);

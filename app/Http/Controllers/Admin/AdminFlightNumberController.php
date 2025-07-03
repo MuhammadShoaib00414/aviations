@@ -26,7 +26,7 @@ class AdminFlightNumberController extends Controller
 
         try {
             if ($request->ajax()) {
-                $query = FlightNumber::with('airline:id,name,icao,iata', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'flightType:id,name,code');
+                $query = FlightNumber::orderBy('flight_info','asc')->with('airline:id,name,icao,iata', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'flightType:id,name,code');
 
                 if ($request->has('airline_id')) {
                     $query->whereIn('airline_id', $request->airline_id);
