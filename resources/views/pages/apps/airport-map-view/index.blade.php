@@ -2402,8 +2402,8 @@
                     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
                     image-rendering: -webkit-optimize-contrast;
                     image-rendering: crisp-edges;
-                    width: 20px !important;
-                    height: 20px !important;
+                    width: 31px !important;
+                    height: 30px !important;
                 }
 
                 /* Ensure stable positioning during zoom operations */
