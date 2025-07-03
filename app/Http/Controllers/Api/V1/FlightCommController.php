@@ -146,10 +146,10 @@ class FlightCommController extends Controller
 
         $query = Flight::select('id', 'flight_info', 'airline_id', 'departure_airport_id',
             'arrival_airport_id', 'scheduled_departure_time', 'scheduled_arrival_time', 'status',
-            'aircraft_id', 'std', 'atd', 'sta', 'ata','eta','etd')
+            'aircraft_id','aircraft_type_id', 'std', 'atd', 'sta', 'ata','eta','etd')
             ->with([
                 'airline:id,picture,mobile_logo', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'aircraft:id,name,aircraft_type_id',
-                'aircraft.aircraftType:id,icao', 'flightDelays:id,flight_id,delay_type,delay_code,delay_date'
+                'aircraftType:id,icao', 'flightDelays:id,flight_id,delay_type,delay_code,delay_date'
             ])
             ->withCount([
                 'chats',
@@ -274,35 +274,7 @@ class FlightCommController extends Controller
             }
             $item->is_favorite = in_array($item->id, $favFlightIds);
 
-//            try {
-//                $std = $item->std ? Carbon::parse($item->std) : null;
-//                $atd = $item->atd ? Carbon::parse($item->atd) : null;
-//                $sta = $item->sta ? Carbon::parse($item->sta) : null;
-//                $ata = $item->ata ? Carbon::parse($item->ata) : null;
-//                $eta = $item->eta ? Carbon::parse($item->eta) : null;
-//
-//                if ($std && $atd) {
-//                    $depDiff = $atd->diffInMinutes($std, false);
-//                    $item->departure_delay_minutes = $depDiff;
-//                    $item->departure_delay_color = $depDiff < 0 ? 'red' : 'green';
-//                }
-//
-//                if ($sta && $ata) {
-//                    $arrDiff = $ata->diffInMinutes($sta, false);
-//                    $item->arrival_delay_minutes = $arrDiff;
-//                    $item->arrival_delay_color = $arrDiff < 0 ? 'red' : 'green';
-//                }else if ($sta && $eta) {
-//                    $title = 'ETA';
-//                    $arrDiff = $sta->diffInMinutes($eta, false);
-//                    $item->arrival_delay_minutes = $arrDiff;
-//                    $item->arrival_delay_color = $arrDiff < 0 ? 'red' : 'green';
-//                }
-//            } catch (\Exception $e) {
-//                $item->departure_delay_minutes = null;
-//                $item->arrival_delay_minutes = null;
-//                $item->departure_delay_color = null;
-//                $item->arrival_delay_color = null;
-//            }
+
 
             try {
                 $std = $item->std ? Carbon::parse($item->std) : null;
