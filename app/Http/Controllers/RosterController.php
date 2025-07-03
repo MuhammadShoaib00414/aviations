@@ -121,13 +121,25 @@ class RosterController extends Controller
                 return optional($row->shift)->shift_name ?? '-';
             })
             ->editColumn('created_at', function ($row) {
-                return $row->created_at ? $row->created_at->format('Y-m-d H:i:s') : '';
+                return $row->created_at ? $row->created_at->format('Y-m-d H:i') : '';
+            })
+            ->editColumn('time_in', function ($row) {
+                return $row->time_in ? Carbon::parse($row->time_in)->format('Y-m-d H:i') : '';
+            })
+            ->editColumn('time_out', function ($row) {
+                return $row->time_out ? Carbon::parse($row->time_out)->format('Y-m-d H:i') : '';
+            })
+            ->editColumn('actual_time_in', function ($row) {
+                return $row->actual_time_in ? Carbon::parse($row->actual_time_in)->format('Y-m-d H:i') : '';
+            })
+            ->editColumn('actual_time_out', function ($row) {
+                return $row->actual_time_out ? Carbon::parse($row->actual_time_out)->format('Y-m-d H:i') : '';
             })
             ->editColumn('created_by', function ($row) {
                 return $row->created_by_name ?? '-';
             })
             ->editColumn('updated_at', function ($row) {
-                return $row->updated_at ? $row->updated_at->format('Y-m-d H:i:s') : '';
+                return $row->updated_at ? $row->updated_at->format('Y-m-d H:i') : '';
             })
             ->editColumn('updated_by', function ($row) {
                 return $row->updated_by_name ?? '-';
@@ -573,11 +585,11 @@ class RosterController extends Controller
                 'actual_time_out' => $roster->actual_time_out ? date('Y-M-d H:i', strtotime($roster->actual_time_out)) : '-',
                 'id' => $roster->id,
                 'created_at' => ($roster->created_at && $roster->created_at != '0000-00-00 00:00:00')
-                    ? \Carbon\Carbon::parse($roster->created_at)->format('Y-m-d H:i:s')
+                    ? \Carbon\Carbon::parse($roster->created_at)->format('Y-m-d H:i')
                     : '-',
                 'created_by' => optional($roster->createdByUser)->name ?? '-',
                 'updated_at' => ($roster->updated_at && $roster->updated_at != '0000-00-00 00:00:00')
-                    ? \Carbon\Carbon::parse($roster->updated_at)->format('Y-m-d H:i:s')
+                    ? \Carbon\Carbon::parse($roster->updated_at)->format('Y-m-d H:i')
                     : '-',
                 'updated_by' => optional($roster->updatedByUser)->name ?? '-',
             ];
