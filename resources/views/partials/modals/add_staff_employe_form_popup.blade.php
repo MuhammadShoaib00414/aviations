@@ -27,11 +27,16 @@
     <form>
         <input type="hidden" class="roster_id" value="{{$roster->id??0}}">
         <input type="hidden" class="employee_id" data-department_id="{{ $department_id??0 }}" value="{{$employee_id}}">
-        <select class="form-select fs-8 h-25px input rounded flight"  data-close-on-select="true" name="flight[]" data-control="select2" data-placeholder="Select Flight">
+        <select class="form-select fs-8 h-25px input rounded flight" id="flight"  data-close-on-select="true" name="flight[]" data-control="select2" data-placeholder="Select Flight">
             <option value="" selected disabled>Select Flight</option>
 
             @foreach ($flights as $flight)
-                <option value="{{ $flight->flight_id }}" >{{ $flight->flight_info }} {{ $flight->itinerary }}  @if($flight->departure_airport_id==$airport_id) STD:{{dateTimeFormate($flight->std,'H:i')}} @elseif($flight->arrival_airport_id==$airport_id) STA:{{dateTimeFormate($flight->sta,'H:i')}}@endif</option>
+                <option value="{{ $flight->flight_id }}" data-flight-info="{{ $flight->flight_info}}" 
+                    @if($flight->departure_airport_id==$airport_id) data-flight-stdtime="{{'STD '.dateTimeFormate($flight->std,'H:i')}}" 
+                    @elseif($flight->arrival_airport_id==$airport_id) data-flight-statime="{{'STA '.dateTimeFormate($flight->sta,'H:i')}}" @endif 
+                    data-flight-itinerary="{{ $flight->itinerary}}" >{{ $flight->flight_info }} {{ $flight->itinerary }}  
+                    @if($flight->departure_airport_id==$airport_id) STD:{{dateTimeFormate($flight->std,'H:i')}} @elseif($flight->arrival_airport_id==$airport_id) STA:{{dateTimeFormate($flight->sta,'H:i')}}@endif
+                </option>
             @endforeach
         </select>
         <div class="row flightData w-100" style="margin-left: 0.10rem">
@@ -45,6 +50,52 @@
 
 
     <script>
+         $(document).ready(function() {
+        $('#flight').select2({
+            dropdownAutoWidth: true,
+            templateResult: formatOption, // Customize option appearance
+            templateSelection: formatSelection // Customize selected item
+        });
+
+        // Format options with minimized spacing
+        function formatOption(option) {
+            if (!option.id) return option.text; // For placeholder
+        
+           const flightInfo = $(option.element).data('flight-info');
+           const stdTime = $(option.element).data('flight-stdtime');
+           const staTime = $(option.element).data('flight-statime');
+        
+           let time = '';
+           let color = '';
+        
+        if (stdTime) {
+            time = stdTime;
+            color = '#6DBBDB'; // skyblue (darker than lightblue)
+        } else if (staTime) {
+           time = staTime;
+           color = '#66bb6a'; // medium green
+        }
+
+           return $(`
+               <div style="color:${color}; display: grid; grid-template-columns: 55px 80px;">
+                   <span>${flightInfo}</span>
+                   <span>${time}</span>
+               </div>
+           `);
+        }
+
+        // Format the selected option
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const flightInfo = $(option.element).data('flight-info');
+            const stdTime = $(option.element).data('flight-stdtime');
+            const staTime = $(option.element).data('flight-statime');
+
+            time = stdTime ? stdTime : staTime;
+
+            return `${flightInfo}  ${time}`;
+        }
+    });
         $(document).ready(function () {
             $('.removeRowemp').on('click', function () {
                 $(this).closest('.dynamic-row').remove();
@@ -60,7 +111,12 @@
                         var airlines    = jQuery('#airline').val();
                         var airport     = jQuery('#airport').val();
                         customMethod(inputDate, airlines, airport);
-                        toastr.success("Success", "Employee removed from service successfully.", 'Success');
+                        // toastr.success("Success", "Employee removed from service successfully.", 'Success');
+                        renderFlasher(
+                          'success', // Type (success/error/warning/info)
+                          'Staff Watch', // Title
+                          'Employee removed from service successfully.' // Message
+                        );
                     },
                     error: function (xhr) {
                         // Handle error
@@ -152,7 +208,12 @@
                                 var airlines    = jQuery('#airline').val();
                                 var airport     = jQuery('#airport').val();
                                 customMethod(inputDate, airlines, airport);
-                                toastr.success("Success", "Roster created successfully.", 'Success');
+                                // toastr.success("Success", "Roster created successfully.", 'Success');
+                                renderFlasher(
+                                       'success', // Type (success/error/warning/info)
+                                       'Staff Watch', // Title
+                                       'Roster created successfully.' // Message
+                                    );
                         },
                         error: function (xhr) {
                             $('#loader').hide();

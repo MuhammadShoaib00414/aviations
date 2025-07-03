@@ -73,11 +73,11 @@
                         <div class="blueShade2 text-white p-1 rounded text-center h-100">
                             <h5 class="mb-0 text-white fs-7">
                                 @if ($row->departure_service > 0)
-                                    {{ timeformate($row->dep_report_time) }}
+                                    {{ $row->dep_report_time == 0 ? '0m' : timeformate($row->dep_report_time) }}
                                 @elseif($row->arrival_service > 0)
-                                    {{ timeformate($row->arr_report_time) }}
+                                    {{ $row->arr_report_time == 0 ? '0m' : timeformate($row->arr_report_time) }}
                                 @elseif($row->turnaround_service > 0)
-                                    {{ timeformate($row->turn_report_time) }}
+                                    {{ $row->turn_report_time == 0 ? '0m' : timeformate($row->turn_report_time) }}
                                 @else
                                 @endif
                                 </h4>
@@ -97,11 +97,11 @@
                         <div class="blueShade3 text-white p-1 rounded text-center h-100">
                             <h5 class="mb-0 text-white fs-7">
                                 @if ($row->departure_service > 0)
-                                    {{ timeformate($row->dep_release_time) }}
+                                    {{ $row->dep_release_time == 0 ? '0m' : timeformate($row->dep_release_time) }}
                                 @elseif($row->arrival_service > 0)
-                                    {{ timeformate($row->arr_release_time) }}
+                                    {{ $row->arr_release_time == 0 ? '0m' : timeformate($row->arr_release_time) }}
                                 @elseif($row->turnaround_service > 0)
-                                    {{ timeformate($row->turn_release_time) }}
+                                    {{ $row->turn_release_time == 0 ? '0m' : timeformate($row->turn_release_time) }}
                                 @else
                                 @endif
                                 </h4>
