@@ -1,0 +1,279 @@
+----Add Airline :
+
+Enter ICAO code : BAW
+Enter IATA code : BA
+
+----Edit Airline :
+Previous values:
+
+Airline : British Airways
+Country : United Kingdom
+Founded : N/A
+Frequent Flyer: N/A
+Fleet Size: N/A
+Destinations: N/A
+Key People: N/A
+Headquarters: N/A
+Employees: N/A
+Commenced: N/A
+Hubs: N/A
+Parent Company: N/A
+Websites: N/A
+Slogans: N/A
+Operation Bases: N/A
+ 
+Updated values :
+
+Airline : British Airways
+Country : United Kingdom
+Founded : 2
+Frequent Flyer: 3
+Fleet Size: 4
+Destinations: 5
+Key People: 6
+Headquarters: 7
+Employees : 220
+Commenced: 8
+Hubs: 9
+Parent Company: 10
+Websites: 11
+Slogans: 12
+Operation Bases: 13
+
+----Add Airline SLA:
+Airline: British Airways
+Airport : Frankfurt
+Service : CKIN , GATE
+Effective Date : 2025-06-12
+Discontinue Date : 2025-06-30
+
+----Airline FHR settings :  
+
+FHR Fields : MISSED ARTSG 5 EXPLANATION, DELAY EXPLANATION
+Select PTS option : JETWAY / STEPS, JETWAY ON , BACK STEP USED 
+Show off Option : Name 
+
+Edit Airline FHR settings : 
+Previous values : 
+
+FHR Fields : MISSED ARTSG 5 EXPLANATION, DELAY EXPLANATION
+Select PTS option : JETWAY / STEPS, JETWAY ON , BACK STEP USED 
+Show off Option : Name 
+
+Updated values: 
+
+FHR Fields : RAMP/CREWDISRUPTIVE PAX ETC,INVOL DENIED BOARDING
+Select PTS option :FIRST PAX OFF, LAST PAX OFF 
+Show off Option : Count 
+
+----Edit Airline licenses Approval : 
+
+Airline : British Airways
+Service : CKIN
+Licenses Attached  : Basic Check in Course
+
+----Approved staff : 
+
+Authorize staff : FRA-Ammar Ahmad
+Airline: Brithish Airways
+Airport: DUS
+SLA Assigned: CKIN, GATE, LOFO
+
+
+Edit :
+Staff : FRA-Ammar Ahmad
+Airline: Brithish Airways
+Airport: DUS
+SLA Assigned: CKIN, GATE, LOFO
+SLA Removed : LOFO
+
+Add Airline Delay code : 
+
+Airline : British Airways
+Code (Numeric) : 1234
+Code (Alpha) : Test 
+Description : test delay codes
+Description (Local) : Notice Delays
+Explanation : Airline Delays
+Explanation (Local) : TEST
+Delay code : Test
+Email Notification : British Airways Test
+
+----Edit Airline Delay code : 
+
+Previous values : 
+
+Airline : British Airways
+Code (Numeric) : 1234
+Code (Alpha) : Test 
+Description : test delay codes
+Description (Local) : Notice Delay
+Explanation : Airline Delays
+Explanation (Local) : TEST
+Delay code : Test
+Email Notification : British Airways Test
+
+Updated values : 
+
+
+Airline : British Airways
+Code (Numeric) : 5678
+Code (Alpha) : Actual
+Description : Actual delay codes
+Description (Local) : Actual Delay
+Explanation : Actual test Delays
+Explanation (Local) : Actual
+Delay code : Actual
+Email Notification : British Airways Actual test
+
+Add Airline Flight number :
+
+Airline : British Airways
+Flight Number : TEST 
+Direction :In-bound
+Departure Airport : Goroka Airport
+Arrival Airport :  Frankfurt am Main International Airport
+Distance : 112289
+Flight type : C
+
+----Edit Airline Flight number :
+Previous values :
+
+Airline : British Airways
+Flight Number : TEST 
+Direction :In-bound
+Departure Airport : Goroka Airport
+Arrival Airport :  Frankfurt am Main International Airport
+Distance : 112289
+Flight type : C
+
+Updated values :
+
+Airline : British Airways
+Flight Number : TEST 1
+Direction : Out-bound
+Departure Airport : Madang Airport
+Arrival Airport :  Hamburg Airport
+Distance : 345667
+Flight type : J
+
+----Edit contact :
+Previous values : 
+
+Airline : British Airways
+Name : Areeba Fahad
+Department : Finance
+Number : 1512 1234567
+Email : areebafahad2005@gmail.com
+Airport : FRA
+STA : 25
+
+Updated values : 
+
+Airline : British Airways
+Name : Ammar Ahmed
+Department : DC
+Number : 03339599405
+Email : ammar@minhasoft.com
+Airport : DUS
+STA : 30
+
+
+----Airline Settings :
+
+General Configration : 
+Flight number : 22
+Delay code : Alpha 
+Fligt auto created by : MVT,LDM,CPM
+
+Cabin Configration :
+First class : Long Haul 
+Symbol : L
+Business class : Mid Haul
+Symbol : M
+
+
+
+Edit Airline Settings :
+Previous values: 
+
+General Configration : 
+Flight number : 22
+Delay code : Alpha 
+Fligt auto created by : MVT,LDM,CPM
+
+Cabin Configration :
+First class : Long Haul 
+Symbol : L
+Business class : Mid Haul
+Symbol : M
+
+updated values : 
+
+General Configration : 
+Flight number : 481
+Delay code : Numeric 
+Fligt auto created by : PAL,PNLPTM
+
+Cabin Configration :
+First class : Short Haul 
+Symbol : S
+Business class : Long Haul
+Symbol : H
+
+----Airport settings in Airline :
+
+Airline : British Airways 
+
+Airports : FRA , HAM
+General Configration 
+
+Delay Tolerance (In Minutes) : 10
+Airline Operations Type : Turnaround
+
+OTP Configuration
+
+ ✅ OTP Data
+ ✅ OTP Data of other Operators (Callsign)
+ ❌ OTP Data of other Operators (Aircraft Reg)
+
+SSR Configration
+
+SSR for billing : AVIH, BBSL
+
+Edit Airport settings in Airline :
+Previous values :
+
+Airline : British Airways 
+Airports : FRA , HAM
+General Configration 
+
+Delay Tolerance (In Minutes) : 10
+Airline Operations Type : Turnaround
+
+OTP Configuration
+
+ ✅ OTP Data
+ ✅ OTP Data of other Operators (Callsign)
+ ❌ OTP Data of other Operators (Aircraft Reg)
+
+SSR Configration
+SSR for billing : AVIH, BBSL
+
+Updated values :
+
+Airline : British Airways 
+Airports : DUS, MUC
+General Configration 
+
+Delay Tolerance (In Minutes) : 5
+Airline Operations Type : Hub Operations
+
+OTP Configuration
+
+ ❌ OTP Data
+ ✅ OTP Data of other Operators (Callsign)
+ ❌ OTP Data of other Operators (Aircraft Reg)
+
+SSR Configration
+SSR for billing : BIKE, DEPA

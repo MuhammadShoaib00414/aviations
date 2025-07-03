@@ -102,20 +102,15 @@
             width: 100%;
         }
 
-        /* Spinner only for text */
         .cubespinner {
             position: absolute;
             width: 100%;
             height: 100%;
             transform-style: preserve-3d;
             transform-origin: center center;
-            transition: transform 0.5s ease-in-out;
-            /* JS overrides this on rotation */
-            /* animation: rotateTextCube 20s ease-in-out infinite; */
-            animation-timing-function: ease-in-out;
+            transition: transform 0.7s ease-in-out;
         }
 
-        /* Each text face */
         .cubespinner .face {
             position: absolute;
             width: 100%;
@@ -129,22 +124,22 @@
             box-shadow: rgb(255 255 255 / 41%) 0px 4px 12px;
         }
 
-        /* 4-sided rotation — add more if needed */
         .cubespinner .face:nth-child(1) {
-            transform: rotateX(0deg) translateZ(15px);
+            transform: rotateX(0deg) translateZ(25px);
         }
 
         .cubespinner .face:nth-child(2) {
-            transform: rotateX(90deg) translateZ(15px);
+            transform: rotateX(90deg) translateZ(25px);
         }
 
         .cubespinner .face:nth-child(3) {
-            transform: rotateX(180deg) translateZ(15px);
+            transform: rotateX(180deg) translateZ(25px);
         }
 
         .cubespinner .face:nth-child(4) {
-            transform: rotateX(270deg) translateZ(15px);
+            transform: rotateX(270deg) translateZ(25px);
         }
+
 
         /* Animation */
         @keyframes rotateTextCube {
@@ -1857,49 +1852,43 @@
             const announcementCube = document.querySelector('.cubespinner.announcement-spinner');
             const newsTicker = document.querySelector('.news-ticker-container');
             const totalFaces = titleFaces.length;
+
             let currentIndex = 0;
+            let isPaused = false;
             let totalRotation = 0;
 
-            function showTitleFace(index) {
+            function showTitle(index) {
                 titleFaces.forEach((face, i) => {
                     face.classList.toggle('active', i === index);
                 });
             }
 
-            function rotateCubeToNext() {
-                totalRotation -= 90;
-                announcementCube.style.transition = `transform 0.5s ease-in-out`;
+            function rotateAnnouncementCube(index) {
+                totalRotation = index * -90;
                 announcementCube.style.transform = `rotateX(${totalRotation}deg)`;
             }
 
-            showTitleFace(currentIndex);
-            rotateCubeToNext();
+            // Initial display
+            showTitle(currentIndex);
+            rotateAnnouncementCube(currentIndex);
 
-            const pauseTime = 9000; // Stay duration
-            const rotateTime = 500; // Spin duration
-            let isPaused = false;
-            let intervalId = null;
-
-            function loop() {
-                intervalId = setTimeout(() => {
-                    if (!isPaused) {
-                        currentIndex = (currentIndex + 1) % totalFaces;
-                        showTitleFace(currentIndex);
-                        rotateCubeToNext();
-                    }
-                    loop();
-                }, pauseTime + rotateTime);
+            function rotateNext() {
+                if (!isPaused) {
+                    currentIndex = (currentIndex + 1) % totalFaces;
+                    showTitle(currentIndex);
+                    rotateAnnouncementCube(currentIndex);
+                }
+                setTimeout(rotateNext, 9000); // time between rotations
             }
 
             newsTicker.addEventListener('mouseenter', () => {
                 isPaused = true;
             });
-
             newsTicker.addEventListener('mouseleave', () => {
                 isPaused = false;
             });
 
-            loop();
+            setTimeout(rotateNext, 9000); // start loop
         });
 
 

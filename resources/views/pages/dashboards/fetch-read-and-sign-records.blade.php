@@ -1,5 +1,5 @@
 @if (count($read_and_sign) == 0)
-  <span class="text-muted fs-6 text-center">No records available</span>
+  <p class="text-muted fs-6 text-center">No records available</p>
 @else
     @foreach ($read_and_sign as $item)
         @if ($item->library)

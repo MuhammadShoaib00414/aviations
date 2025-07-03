@@ -25,7 +25,7 @@ class DepartmentController extends Controller
     {
         // dd('sa');
         // if (\Auth::user()->can('Manage Department')) {
-        $departments = Department::get();
+        $departments = Department::orderBy('name', 'asc')->get();
         $department = Department::first();
         $branch = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
 
@@ -149,7 +149,7 @@ class DepartmentController extends Controller
     public function shift_index()
     {
         // Fetch all the shift records from the database
-        $shifts = Shift::all();
+        $shifts = Shift::orderBy('shift_name', 'asc')->get();
         return view('pages.apps.hr-module.shifts.index', compact('shifts'));
     }
 
@@ -615,7 +615,7 @@ class DepartmentController extends Controller
 
     public function attendance_settings_update(Request $request)
     {
-        
+
         $config = ClientConfiguration::firstOrNew();
         $config->attendance_proxy = $request->attendance_proxy;
         $config->location_required = $request->location_required;
