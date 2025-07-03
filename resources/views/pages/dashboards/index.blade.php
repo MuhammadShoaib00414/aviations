@@ -1897,9 +1897,10 @@
             const newsTicker = document.querySelector('.news-ticker-container');
             const totalFaces = titleFaces.length;
 
-            let currentIndex = 0;
+            let currentIndex = parseInt(localStorage.getItem('announcementIndex')) || 0;
+            let cycleCount = parseInt(localStorage.getItem('announcementCycles')) || 0;
+            let totalRotation = -(currentIndex * 90 + cycleCount * 360);
             let isPaused = false;
-            let totalRotation = 0;
 
             function showTitle(index) {
                 titleFaces.forEach((face, i) => {
@@ -1908,7 +1909,12 @@
             }
 
             function rotateAnnouncementCube(index) {
-                totalRotation = index * -90;
+                // If we looped back to 0, count another full rotation
+                if (index === 0 && totalRotation !== 0) {
+                    cycleCount++;
+                }
+
+                totalRotation = -(index * 90 + cycleCount * 360);
                 announcementCube.style.transform = `rotateX(${totalRotation}deg)`;
             }
 
@@ -1921,19 +1927,25 @@
                     currentIndex = (currentIndex + 1) % totalFaces;
                     showTitle(currentIndex);
                     rotateAnnouncementCube(currentIndex);
+
+                    // Persist new values
+                    localStorage.setItem('announcementIndex', currentIndex);
+                    localStorage.setItem('announcementCycles', cycleCount);
                 }
-                setTimeout(rotateNext, 9000); // time between rotations
+                setTimeout(rotateNext, 9000);
             }
 
             newsTicker.addEventListener('mouseenter', () => {
                 isPaused = true;
             });
+
             newsTicker.addEventListener('mouseleave', () => {
                 isPaused = false;
             });
 
-            setTimeout(rotateNext, 9000); // start loop
+            setTimeout(rotateNext, 9000);
         });
+
 
 
         // cb(start, end);

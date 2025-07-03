@@ -598,7 +598,8 @@ class FlightPositionController extends Controller
                     ' . $imageHtml . '
                     <span class="fs-9 ms-n2">'  . $data['flight_info'] .'</span>
                         <div style="font-size: 8px; font-weight: 300; line-height: 1.1;">
-                            <div class="mb-0 text-center">' . $data['departureAirport'] . '-' . $data['arrivalAirport']  . $eta_display .  '</div>
+                            <div class="mb-0 text-center">' . $data['departureAirport'] . '-' . $data['arrivalAirport']  .  '</div>
+                            <div class="mb-0 text-center">' . $eta_display . '</div>
                         </div>
                     </div>
                 </div>';
