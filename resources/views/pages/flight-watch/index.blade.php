@@ -104,6 +104,9 @@
     .groupIataCode{display:inline-block; width:30px; text-align:left;color:#d93c3c;}
     .groupIcaoCode{display:inline-block; width:42px; text-align:left;color:#2e8b57;}
     .groupCodeSeparator{display:inline-block; width:5px; text-align:center;color:#2e8b57;}
+    .select2-container .select2-selection--single .select2-selection__rendered {
+    font-size: 11px !important;
+}
 </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
