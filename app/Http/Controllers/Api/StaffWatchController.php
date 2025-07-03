@@ -273,9 +273,16 @@ class StaffWatchController extends Controller
 
             // Add employee to the timeline
             if ($is_unassigned === true) {
+                
+                $end_datetimenew= Carbon::parse($request->get('end_date'));;
+                if ($end_datetimenew->hour < 12) {
+                    $end_datetimenew=  $end_datetimenew->addHours(12);
+                }
+                $end_datetimenew           = [(string)$end_datetimenew->year, $end_datetimenew->month - 1, (string)$end_datetimenew->day, (string)$end_datetimenew->hour, $endDate->minute, 0];
+                
                 $jsonData[] = [
                     'start_date'    => $start_datetime,
-                    'end_date'      => $end_datetime,
+                    'end_date'      => $end_datetimenew,
                     "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.profile.user', $employeeId).">{$employee_name}</a>",
                     'className'     => "unassigned",
                     'content'       => "<div id='employee-{$employee->id}' data-item='employee' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal(this)'>
