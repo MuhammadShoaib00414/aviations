@@ -6542,7 +6542,7 @@ if (!function_exists('updateFlightData12AM')) {
                                     $history_data['old_call_sign'] = $flight_q->call_sign;
                                 }
 
-                                if (empty($flight_q->gate) && !empty($flight_data['gate_destination'])) {
+                                /*if (empty($flight_q->gate) && !empty($flight_data['gate_destination'])) {
                                     $update_data['gate'] = $flight_data['gate_destination'];
 
                                     $history_data['gate'] = $flight_data['gate_destination'];
@@ -6554,6 +6554,20 @@ if (!function_exists('updateFlightData12AM')) {
 
                                     $history_data['gate_dep'] = $flight_data['gate_origin'];
                                     $history_data['old_gate_dep'] = $flight_q->gate_dep;
+                                }*/
+
+                                if (empty($flight_q->gate_dep) && !empty($flight_data['gate_destination'])) {
+                                    $update_data['gate_dep'] = $flight_data['gate_destination'];
+
+                                    $history_data['gate_dep'] = $flight_data['gate_destination'];
+                                    $history_data['old_gate_dep'] = $flight_q->gate_dep;                        
+                                }
+
+                                if (empty($flight_q->gate) && !empty($flight_data['gate_origin'])) {
+                                    $update_data['gate'] = $flight_data['gate_origin'];
+
+                                    $history_data['gate'] = $flight_data['gate_origin'];
+                                    $history_data['old_gate'] = $flight_q->gate;
                                 }
 
                                 Log::info('Update 12 AM ' . $flight_q->flight_info . ' ' . $flight_q->id . ' ATD: ' . $atd_val . ' ATA: ' . $ata_val);
