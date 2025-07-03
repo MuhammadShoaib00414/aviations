@@ -21,7 +21,7 @@ class GenderController extends Controller
     public function data()
     {
 
-        $genders = Gender::latest()
+        $genders = Gender::orderBY('name', 'asc')
             ->get();
 
         $formattedgenders = $genders->map(function ($gender) {
@@ -31,9 +31,9 @@ class GenderController extends Controller
                 'id' => $gender->id,
                 'name' => ucwords($gender->name),
                 'created_by' => $CreatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($CreatedByEmployee->id)]) . '" target="_blank">' . $CreatedByEmployee->name . '</a>' : 'N/A',
-                'created_date' => $gender->created_at_time ? Carbon::parse($gender->created_at_time)->format('Y-m-d H:i:s') : 'N/A',
+                'created_date' => $gender->created_at_time ? Carbon::parse($gender->created_at_time)->format('Y-m-d H:i') : 'N/A',
                 'updated_by' => $UpdatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>' : 'N/A',
-                'updated_date' => $gender->updated_at_time ? Carbon::parse($gender->updated_at_time)->format('Y-m-d H:i:s') : 'N/A',
+                'updated_date' => $gender->updated_at_time ? Carbon::parse($gender->updated_at_time)->format('Y-m-d H:i') : 'N/A',
                 'actions' => '
                         <div class="btn-group btn-group-sm">' .
                     (auth()->user()->can('Gender Setting Edit') ?

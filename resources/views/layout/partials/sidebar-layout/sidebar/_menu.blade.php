@@ -1057,6 +1057,7 @@ if($hasPermission){
                      request()->routeIs('admin.license-approval-log') ||
                      request()->routeIs('admin.licence-approval.index') ||
                      request()->routeIs('Operations.under-construction3') ||
+                     request()->is('GSE-List') ||
                      request()->routeIs('admin.flight-type.index') ||
                      request()->routeIs('admin.admin-flight-number.index') ||
                      request()->is('admin/upload-delay-codes') ||
@@ -1075,17 +1076,6 @@ if($hasPermission){
 
 
     <div class="menu-sub menu-sub-accordion">
-
-        <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('Operations.under-construction3') ? 'active' : ''}}"
-            href="{{url('/under-construction3')}}"
-                target="_blank">
-                <span class="menu-bullet ms-8">
-                    <span class="bullet bullet-dot"></span>
-                </span>
-                <span class="menu-title">GSE Watch</span>
-            </a>
-        </div>
                 <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion">
             <span class="menu-link border border-light pe-2 rounded-0">
                 <span class="menu-bullet ms-8">
@@ -1340,7 +1330,42 @@ if($hasPermission){
         @php
         }
         @endphp
+        {{-- GSE Submenu --}}
+        <div data-kt-menu-trigger="click"
+            class="menu-item pt-1 menu-accordion {{request()->routeIs('Operations.under-construction3') || request()->is('GSE-List') ? 'here show' : '' }}">
+            <span class="menu-link border border-light pe-2 rounded-0">
+                <span class="menu-bullet ms-8">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+                <span class="menu-title"> Ground Support Equipment</span>
+                <span class="menu-arrow"></span>
+            </span>
+            <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg"
+                style="display: {{request()->routeIs('Operations.under-construction3') || request()->is('GSE-List')  ? 'block' : 'none' }};">
 
+        <div class="menu-item pt-1">
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('Operations.under-construction3') ? 'active' : ''}}"
+            href="{{url('/under-construction3')}}"
+                target="_blank">
+                <span class="menu-bullet ms-8">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+                <span class="menu-title">GSE Watch</span>
+            </a>
+        </div>
+
+        <div class="menu-item pt-1">
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('GSE-List') ? 'active' : ''}}"
+            href="{{url('/GSE-List')}}"
+                target="_blank">
+                <span class="menu-bullet ms-8">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+                <span class="menu-title">GSE List</span>
+            </a>
+        </div>
+            </div>
+        </div>
         {{-- OCC --}}
 
 
@@ -1755,7 +1780,7 @@ if($hasPermission){
             </div>
         </div>
         <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0  {{ request()->routeIs('Security.under-construction5') ? 'active' : ''}}" href="{{url('/under-construction5')}}"
+            <a class="menu-link border border-light pe-2 rounded-0  {{ request()->routeIs('Security.GSE-List') ? 'active' : ''}}" href="{{url('/GSE-List')}}"
                 target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>

@@ -25,7 +25,7 @@ class LeaveTypeController extends Controller
         if (\Auth::user()->can('Leave Type View')) {
 
             //            $leaveTypes = LeaveType::where('created_by', '=', \Auth::user()->id)->get();
-            $leaveTypes = LeaveType::all();
+            $leaveTypes = LeaveType::orderBy('title','asc')->get();
 
             return view('pages.apps.leave-type.index', compact('leaveTypes'));
         } else {

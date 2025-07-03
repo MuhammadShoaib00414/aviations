@@ -589,16 +589,17 @@ class FlightPositionController extends Controller
         }
         $imageHtml = '';
         if (!empty($data['mobile_logo'])) {
-            $imageHtml = "<img src=\"storage/airline_img/{$data['mobile_logo']}\" class=\"w-15px mt-n1 me-3 ms-n3\" alt=\"\" style=\"flex-shrink: 0;\" />";
+            $imageHtml = "<img src=\"storage/airline_img/{$data['mobile_logo']}\" class=\"w-15px mt-n1 mx-1\" alt=\"\" style=\"flex-shrink: 0;\" />";
         }
  
         // Main flight info HTML
         $flightInfoHtml = '<div class="fs-8 py-1 px-1 last_updated_date_class' . $data['tooltip_cross_class'] . '">
-                    <div class="flight-info-section">
+                    <div class="flight-info-section d-flex">
                     ' . $imageHtml . '
-                    <span class="fs-9 ms-n2">'  . $data['flight_info'] .'</span>
-                        <div style="font-size: 8px; font-weight: 300; line-height: 1.1;">
-                            <div class="mb-0 text-center">' . $data['departureAirport'] . '-' . $data['arrivalAirport']  . $eta_display .  '</div>
+                    <div style="font-size: 8px; font-weight: 300; line-height: 1.1;">
+                    <div class="fs-9 text-start">'  . $data['flight_info'] .'</div>
+                            <div class="mb-0 text-start">' . $data['departureAirport'] . '-' . $data['arrivalAirport']  .  '</div>
+                            <div class="mb-0 text-start">' . $eta_display . '</div>
                         </div>
                     </div>
                 </div>';

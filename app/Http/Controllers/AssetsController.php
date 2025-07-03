@@ -14,6 +14,7 @@ use App\Models\AssetAssignment;
 use App\Models\HRM\Employee as HRMEmployee;
 use App\Models\Module;
 use App\Models\User;
+use Carbon\Carbon;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -139,9 +140,9 @@ class AssetsController extends Controller
                 'id' => $assettype->id,
                 'name' => $assettype->name,
                 'created_by' => $CreatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($CreatedByEmployee->id)]) . '" target="_blank">' . $CreatedByEmployee->name . '</a>' : 'N/A',
-                'created_date' => $assettype->created_date ?? 'N/A',
+                'created_date' => $assettype->created_date ? Carbon::parse($assettype->created_date)->format('Y m d H:i') : 'N/A',
                 'updated_by' => $UpdatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>' : 'N/A',
-                'updated_date' => $assettype->updated_date ?? 'N/A',
+                'updated_date' => $assettype->updated_date ? Carbon::parse($assettype->updated_date)->format('Y m d H:i')  : 'N/A',
                 'actions' => '
                         <div class="btn-group btn-group-sm">' .
                     (auth()->user()->can('Asset Type Edit') ?

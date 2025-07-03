@@ -111,7 +111,7 @@
                         @foreach ($airports as $airport)
                             <option value="{{ $airport->id }}" class="airport-option"
                                 data-icao="{{ $airport->icao_code ?? 'X' }}"
-                                data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                data-iata="{{ $airport->iata_code ?? 'X' }}"  {{ count($airports) === 1 ? 'selected' : '' }}>>
                                 <span>{{ $airport->iata_code ?? 'X' }}</span> |
                                 <span>{{ $airport->icao_code ?? 'X' }}</span>
                             </option>
@@ -316,7 +316,9 @@
                 customMethod(inputDate, airlines, airport, group_id);
                 document.cookie = "staff_timelineAirport=" + airport + ";path=/";
             });
-
+            $(document).ready(function () {
+                $('#airport').trigger('change');
+            });
             jQuery('#go_to_date_form').on('submit', function(e) {
                 e.preventDefault();
                 var inputDate = $(".dateFilter").val();
@@ -739,7 +741,11 @@ function checkYAxisMatch(draggedElement) {
 
         // console.log("top", dTop_tBottom, dBottom_tTop, textElement);
 
-        if (dTop_tBottom || dBottom_tTop) {
+        if (
+            (draggedRect.top) < textRect.bottom &&
+            (draggedRect.bottom) > textRect.top
+        ) {
+            // if (dTop_tBottom || dBottom_tTop) {
             matched = true;
             // textElement.style.backgroundColor = "green"; // Testing ke liye
             console.log("Y-axis match found with:", textElement);
@@ -872,6 +878,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                     console.log("Checking intersection...");
 
                     let employee_id = checkYAxisMatch(elementToUpdate);
+                    console.log(employee_id)
                     if (!employee_id) {
                         console.warn("No matching employee found, skipping API request.");
                         return;

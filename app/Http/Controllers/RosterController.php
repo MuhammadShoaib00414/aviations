@@ -121,13 +121,25 @@ class RosterController extends Controller
                 return optional($row->shift)->shift_name ?? '-';
             })
             ->editColumn('created_at', function ($row) {
-                return $row->created_at ? $row->created_at->format('Y-m-d H:i:s') : '';
+                return $row->created_at ? $row->created_at->format('Y-m-d H:i') : '';
+            })
+            ->editColumn('time_in', function ($row) {
+                return $row->time_in ? Carbon::parse($row->time_in)->format('Y-m-d H:i') : '';
+            })
+            ->editColumn('time_out', function ($row) {
+                return $row->time_out ? Carbon::parse($row->time_out)->format('Y-m-d H:i') : '';
+            })
+            ->editColumn('actual_time_in', function ($row) {
+                return $row->actual_time_in ? Carbon::parse($row->actual_time_in)->format('Y-m-d H:i') : '';
+            })
+            ->editColumn('actual_time_out', function ($row) {
+                return $row->actual_time_out ? Carbon::parse($row->actual_time_out)->format('Y-m-d H:i') : '';
             })
             ->editColumn('created_by', function ($row) {
                 return $row->created_by_name ?? '-';
             })
             ->editColumn('updated_at', function ($row) {
-                return $row->updated_at ? $row->updated_at->format('Y-m-d H:i:s') : '';
+                return $row->updated_at ? $row->updated_at->format('Y-m-d H:i') : '';
             })
             ->editColumn('updated_by', function ($row) {
                 return $row->updated_by_name ?? '-';
@@ -573,11 +585,11 @@ class RosterController extends Controller
                 'actual_time_out' => $roster->actual_time_out ? date('Y-M-d H:i', strtotime($roster->actual_time_out)) : '-',
                 'id' => $roster->id,
                 'created_at' => ($roster->created_at && $roster->created_at != '0000-00-00 00:00:00')
-                    ? \Carbon\Carbon::parse($roster->created_at)->format('Y-m-d H:i:s')
+                    ? \Carbon\Carbon::parse($roster->created_at)->format('Y-m-d H:i')
                     : '-',
                 'created_by' => optional($roster->createdByUser)->name ?? '-',
                 'updated_at' => ($roster->updated_at && $roster->updated_at != '0000-00-00 00:00:00')
-                    ? \Carbon\Carbon::parse($roster->updated_at)->format('Y-m-d H:i:s')
+                    ? \Carbon\Carbon::parse($roster->updated_at)->format('Y-m-d H:i')
                     : '-',
                 'updated_by' => optional($roster->updatedByUser)->name ?? '-',
             ];
@@ -1262,7 +1274,7 @@ class RosterController extends Controller
 
 
 
-            if ($serviceMatch) {
+            // if ($serviceMatch) {
                 if ($type == 1) {
                     $arrival_service = 1;
                 }
@@ -1346,13 +1358,13 @@ class RosterController extends Controller
 
                 DB::commit();
                 return response()->json(['success' => true, 'message' => 'Roster created. ']);
-            } else {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Service Doesnot Match ',
-                ], 500);
-                return response()->json(['success' => true, 'message' => 'Roster created. ']);
-            }
+            // } else {
+            //     return response()->json([
+            //         'success' => false,
+            //         'message' => 'Service Doesnot Match ',
+            //     ], 500);
+            //     return response()->json(['success' => true, 'message' => 'Roster created. ']);
+            // }
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json([
@@ -1757,101 +1769,84 @@ class RosterController extends Controller
             $timeIns[] = $timeIn;
             $timeOuts[] = $timeOut;
         }
-        $airport_id = $request->airport_id;
-        $airline_id = -1;
-        $minTimeIn = min($timeIns);
-        $maxTimeOut = max($timeOuts);
 
-        $roster = Roster::whereDate('from', $minTimeIn)
-            ->whereDate('to', $maxTimeOut)
-            ->where('airport_id', $airport_id)
-            ->first();
-        if ($roster) {
-            $airline_ids = json_decode($roster['airline_id'], true);
-            if (!in_array($airline_id, $airline_ids)) {
-                $airline_ids[] = $airline_id;
-            }
-            $roster->update(['airline_id' => json_encode($airline_ids), 'status' => 1]);
-        } else {
-            $roster = Roster::create([
-                'from' => $minTimeIn,
-                'to' => $maxTimeOut,
-                'airline_id' => json_encode([$airline_id]),
-                'type' => '2',
-                'status' => 1,
-                'created_at' => now(),
-                'updated_at' => now(),
-                'airport_id' => $request->airport_id,
-            ]);
-        }
-        $rosterService = RosterService::updateOrCreate(
-            ['roster_id' => $roster->id, 'flight_id' => '-1', 'service_id' => '-1'],
-            [
-                'roster_id' => $roster->id,
-                'flight_id' => '-1',
-                'service_id' => '-1',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]
-        );
+foreach ($request->employee_id as $index => $employeeId) {
+    $dateString = $request->dates[$index];
+    preg_match('/^\d{2}/', $dateString, $matches);
+    $day = $matches[0];
 
-        foreach ($request->employee_id as $index => $employeeId) {
-            $dateString = $request->dates[$index];
-            preg_match('/^\d{2}/', $dateString, $matches);
-            $day = $matches[0];
+    $parsedDate = substr($request->dates[$index], 0, 10);
+    $date = Carbon::parse($parsedDate);
+    $combinedDate = \Carbon\Carbon::create($date);
 
-            $parsedDate = substr($request->dates[$index], 0, 10);
-            $date = Carbon::parse($parsedDate);
-            $combinedDate = \Carbon\Carbon::create($date);
-            $timeIn = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
-            $timeOut = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
-            $sla = $request->has('sla_id') && isset($request->sla_id[$index]) ? $request->sla_id[$index] : null;
+    $timeIn = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
+    $timeOut = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
 
-            $employee = \App\Models\Employee::find($employeeId);
-            $userId = $employee->user_id;
-            $departmentId = $employee->department_id;
-            $airlineId = $request->airline_id[$index];
-            $flight_id = $request->flight_id[$index];
-            if ($airlineId === "null") {
-                $airlineId = null;
-            }
-            if ($flight_id === "null") {
-                $flight_id = null;
-            }
-            $serviceId = $request->sla_id;
-            $sla = Sla::where('airport_id', $request->airport_id)
-                ->where('service_id', $serviceId)
-                ->first();
-            //   dd($sla,$request->airport_id,$serviceId);
+    $employee = \App\Models\Employee::find($employeeId);
+    $userId = $employee->user_id;
+    $departmentId = $employee->department_id;
 
-            RosterServiceClient::create([
-                'employee_id' => $employeeId,
-                'condition_id' => $request->condition_id[$index],
-                'airline_id' => $airlineId,
-                'flight_id' => $flight_id,
-                'shift_id' => $request->shift_id[$index],
-                'time_in' => $timeIn,
-                'time_out' => $timeOut,
-                'date' => $combinedDate->format('Y-m-d'),
-                //'date' => $combinedDate->format('j-M-y'),
-                'remark' => $request->remarks[$index] ?? null,
-                'sla_id' => $sla->id ?? null,
-                'airport_id' => $request->airport_id,
-                'entry_time' => now(),
-                'user_id' => $userId,
-                'created_by' => auth()->id(),
-                'roster_type_id' => 2,
-                'is_active' => 1,
-                'updated_at' => null,
-                'updated_by' => null,
-                'roster_id' => $roster->id,
-                'roster_service_id' => $rosterService->id,
-                'department_id' => $departmentId,
-            ]);
-        }
+    $airlineId = $request->airline_id[$index] === "null" ? null : $request->airline_id[$index];
+    $flight_id = $request->flight_id[$index] === "null" ? null : $request->flight_id[$index];
+
+    // Create Roster (per employee)
+    $roster = Roster::create([
+        'from' => $timeIn,
+        'to' => $timeOut,
+        'airline_id' => json_encode([$airlineId]),
+        'type' => '2',
+        'status' => 1,
+        'created_at' => now(),
+        'updated_at' => now(),
+        'airport_id' => $request->airport_id,
+    ]);
+
+    // Create RosterService for this Roster
+    $rosterService = RosterService::updateOrCreate(
+        ['roster_id' => $roster->id, 'flight_id' => '-1', 'service_id' => '-1'],
+        [
+            'roster_id' => $roster->id,
+            'flight_id' => '-1',
+            'service_id' => '-1',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]
+    );
+
+    // Get SLA (if any)
+    $serviceId = $request->sla_id[$index] ?? null;
+    $sla = Sla::where('airport_id', $request->airport_id)
+        ->where('service_id', $serviceId)
+        ->first();
+
+    // Create RosterServiceClient
+    RosterServiceClient::create([
+        'employee_id' => $employeeId,
+        'condition_id' => $request->condition_id[$index],
+        'airline_id' => $airlineId,
+        'flight_id' => $flight_id,
+        'shift_id' => $request->shift_id[$index],
+        'time_in' => $timeIn,
+        'time_out' => $timeOut,
+        'date' => $combinedDate->format('Y-m-d'),
+        'remark' => $request->remarks[$index] ?? null,
+        'sla_id' => $sla->id ?? null,
+        'airport_id' => $request->airport_id,
+        'entry_time' => now(),
+        'user_id' => $userId,
+        'created_by' => auth()->id(),
+        'roster_type_id' => 2,
+        'is_active' => 1,
+        'updated_at' => null,
+        'updated_by' => null,
+        'roster_id' => $roster->id,
+        'roster_service_id' => $rosterService->id,
+        'department_id' => $departmentId,
+    ]);
+}
 
         // Save User Activity Here 
-        // dd($request->all());
+
 
         $airport = Airport::find($request->airport_id);
         $airline = Airline::find($request->airline_id[0]);
