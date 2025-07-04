@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="{{ asset('assets/js/custom/contextmenu/jquery.contextMenu.min.css') }}"> -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 
 
     @push('styles')
@@ -596,14 +597,131 @@
             }
 
             /* Existing styles... */
+
+            /* Collapsible sections styles */
+            .transition-all {
+                transition: all 0.3s ease-in-out;
+            }
+
+            .collapsed {
+                flex: 0 0 auto !important;
+                width: 0% !important;
+                min-width: 0 !important;
+                max-width: 0 !important;
+                overflow: hidden !important;
+                opacity: 0;
+            }
+
+            .expanded-map {
+                flex: 0 0 auto !important;
+                width: 100% !important;
+            }
+
+            .half-expanded-map {
+                flex: 0 0 auto !important;
+                width: 79% !important;
+            }
+
+            /* Panel toggle buttons - always visible */
+            .panel-toggle-btn {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                z-index: 1000;
+                background: #0077b6;
+                color: white;
+                border: none;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                font-size: 16px;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            .panel-toggle-btn:hover {
+                background: #005a8a;
+                transform: translateY(-50%) scale(1.1);
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            }
+
+            .panel-toggle-btn i {
+                transition: transform 0.3s ease;
+            }
+
+            /* Left toggle button positioning */
+            .left-toggle {
+                left: -20px;
+            }
+
+            .left-toggle.collapsed-state {
+                left: 10px;
+            }
+
+            /* Right toggle button positioning */
+            .right-toggle {
+                right: -20px;
+            }
+
+            .right-toggle.collapsed-state {
+                right: 10px;
+            }
+
+            /* Responsive adjustments */
+            @media (max-width: 991px) {
+                .collapsed {
+                    display: none !important;
+                }
+                
+                .expanded-map,
+                .half-expanded-map {
+                    width: 100% !important;
+                }
+
+                .panel-toggle-btn {
+                    display: none !important;
+                }
+            }
+
+            /* Ensure map resizes properly */
+            .map {
+                transition: all 0.3s ease-in-out;
+            }
+
+            /* Map container padding adjustments */
+            .map-container {
+                transition: padding-bottom 0.3s ease-in-out;
+            }
+
+            .map-container.both-collapsed {
+                padding-bottom: 50% !important;
+            }
+
+            .map-container.default-state {
+                padding-bottom: 75% !important;
+            }
         </style>
     @endpush
 
     <input class="form-control py-0 px-1 h-30px dateFilter" id="input_date" name="go_to_date"
         value="{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}"
         style="margin:0px;text-align: center;font-size: 14px;display: none;" type="text">
-    <div class="row">
-        <div class="col-lg-3 col-sm-6 px-0">
+        <div class="row position-relative">
+         <!-- Left Toggle Button (Always Visible) -->
+         <button class="panel-toggle-btn left-toggle" id="arrivals-toggle" title="Toggle Arrivals Panel">
+             <i class="fas fa-chevron-left" id="arrivals-icon"></i>
+         </button>
+         
+         <!-- Right Toggle Button (Always Visible) -->
+         <button class="panel-toggle-btn right-toggle" id="departures-toggle" title="Toggle Departures Panel">
+             <i class="fas fa-chevron-right" id="departures-icon"></i>
+         </button>
+
+         <div class="col-lg-3 col-sm-6 px-0 transition-all" id="arrivals-section">
             <div class="acheduleDiv">
                 <div
                     class="d-flex justify-content-center flex-column align-items-center darkbluebgs text-light h-100px">
@@ -640,7 +758,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-lg-6 col-sm-6 px-lg-0">
+        <div class="col-lg-6 col-sm-6 px-lg-0 transition-all" id="map-section">
             <div
                 class="mainHead darkbluebgs text-center p-3 text-light h-100px d-flex justify-content-center flex-column align-items-center">
                 <div class="text-center mb-2 fs-3">
@@ -707,15 +825,14 @@
                 </div>
             </div>
             <div class="map position-relative w-100">
-                <div style="position: relative; padding-bottom:75%; height: 0; overflow: hidden;">
-                    <div id="map"
-                        style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
+                <div class="map-container default-state" style="position: relative; padding-bottom:75%; height: 0; overflow: hidden;">
+                    <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
                     </div>
                 </div>
             </div>
 
         </div>
-        <div class="col-lg-3 col-sm-6 px-0">
+                 <div class="col-lg-3 col-sm-6 px-0 transition-all" id="departures-section">
             <div class="">
                 <div class="scheduleDiv">
                     <div
@@ -760,7 +877,8 @@
     @push('scripts')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
         <script src="https://unpkg.com/leaflet-rotatedmarker/leaflet.rotatedMarker.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
@@ -797,7 +915,7 @@
                     columnDefs: [{
                         targets: 0,
                         type: 'strip-html',
-                        render: function(data, type, row) {
+                        render: function (data, type, row) {
                             if (type === 'filter') {
                                 // Create a temporary div to parse HTML
                                 let div = document.createElement('div');
@@ -812,7 +930,7 @@
                                 // Get airline codes and flight numbers - expanded selector
                                 let airlineCodes = div.querySelectorAll(
                                     '.fs-8, .fw-bold, img[alt], .text-dark');
-                                airlineCodes.forEach(function(element) {
+                                airlineCodes.forEach(function (element) {
                                     // Get text content
                                     let content = element.textContent || element.innerText || '';
                                     // Also check alt attribute for airline codes
@@ -822,14 +940,14 @@
 
                                 // Get any additional flight data from spans and divs
                                 let additionalInfo = div.querySelectorAll('span, div');
-                                additionalInfo.forEach(function(element) {
+                                additionalInfo.forEach(function (element) {
                                     let content = element.textContent || element.innerText || '';
                                     flightInfo += ' ' + content;
                                 });
 
                                 // Extract airline codes from image filenames
                                 let images = div.querySelectorAll('img');
-                                images.forEach(function(img) {
+                                images.forEach(function (img) {
                                     let src = img.getAttribute('src') || '';
                                     // Extract airline code from src if present
                                     let matches = src.match(/airline[_-]([A-Z]{2})/i);
@@ -858,7 +976,7 @@
                         regex: false,
                         caseInsensitive: true
                     },
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -890,7 +1008,7 @@
                     columnDefs: [{
                         targets: 0,
                         type: 'strip-html',
-                        render: function(data, type, row) {
+                        render: function (data, type, row) {
                             if (type === 'filter') {
                                 // Create a temporary div to parse HTML
                                 let div = document.createElement('div');
@@ -905,7 +1023,7 @@
                                 // Get airline codes and flight numbers - expanded selector
                                 let airlineCodes = div.querySelectorAll(
                                     '.fs-8, .fw-bold, img[alt], .text-dark');
-                                airlineCodes.forEach(function(element) {
+                                airlineCodes.forEach(function (element) {
                                     // Get text content
                                     let content = element.textContent || element.innerText || '';
                                     // Also check alt attribute for airline codes
@@ -915,14 +1033,14 @@
 
                                 // Get any additional flight data from spans and divs
                                 let additionalInfo = div.querySelectorAll('span, div');
-                                additionalInfo.forEach(function(element) {
+                                additionalInfo.forEach(function (element) {
                                     let content = element.textContent || element.innerText || '';
                                     flightInfo += ' ' + content;
                                 });
 
                                 // Extract airline codes from image filenames
                                 let images = div.querySelectorAll('img');
-                                images.forEach(function(img) {
+                                images.forEach(function (img) {
                                     let src = img.getAttribute('src') || '';
                                     // Extract airline code from src if present
                                     let matches = src.match(/airline[_-]([A-Z]{2})/i);
@@ -951,7 +1069,7 @@
                         regex: false,
                         caseInsensitive: true
                     },
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -988,7 +1106,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -1003,7 +1121,7 @@
 
                 $('#all-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchAllFlight').on('keyup', function() {
+                $('#searchAllFlight').on('keyup', function () {
                     allFlightsTable.search($(this).val()).draw();
                 });
             }
@@ -1029,7 +1147,7 @@
                     info: false,
                     searching: true,
                     order: [],
-                    drawCallback: function(settings) {
+                    drawCallback: function (settings) {
                         var api = this.api();
                         var info = api.page.info();
                         var filteredRecords = api.rows({
@@ -1044,11 +1162,135 @@
 
                 $('#cancelled-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-                $('#searchCancelledFlight').on('keyup', function() {
+                $('#searchCancelledFlight').on('keyup', function () {
                     cancelledFlightsTable.search($(this).val()).draw();
                 });
             }
             //CANCELLED
+
+            // Collapsible sections functionality
+            function initializeCollapsibleSections() {
+                let arrivalsCollapsed = false;
+                let departuresCollapsed = false;
+
+                // Function to update map container padding
+                function updateMapContainerPadding() {
+                    const mapContainer = $('.map-container');
+                    
+                    if (arrivalsCollapsed && departuresCollapsed) {
+                        // Both panels collapsed - reduce padding to 50%
+                        mapContainer.removeClass('default-state').addClass('both-collapsed');
+                    } else {
+                        // At least one panel is open - use default padding of 75%
+                        mapContainer.removeClass('both-collapsed').addClass('default-state');
+                    }
+                }
+
+                // Handle arrivals section toggle
+                $('#arrivals-toggle').on('click', function() {
+                    const arrivalsSection = $('#arrivals-section');
+                    const mapSection = $('#map-section');
+                    const arrivalsIcon = $('#arrivals-icon');
+                    const arrivalsToggle = $(this);
+                    
+                    arrivalsCollapsed = !arrivalsCollapsed;
+                    
+                    if (arrivalsCollapsed) {
+                        // Collapse arrivals section
+                        arrivalsSection.addClass('collapsed');
+                        arrivalsIcon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
+                        arrivalsToggle.addClass('collapsed-state');
+                        
+                        // Adjust map width based on departures state
+                        if (departuresCollapsed) {
+                            mapSection.addClass('expanded-map').removeClass('half-expanded-map');
+                        } else {
+                            mapSection.addClass('half-expanded-map').removeClass('expanded-map');
+                        }
+                    } else {
+                        // Expand arrivals section
+                        arrivalsSection.removeClass('collapsed');
+                        arrivalsIcon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
+                        arrivalsToggle.removeClass('collapsed-state');
+                        
+                        // Adjust map width based on departures state
+                        if (departuresCollapsed) {
+                            mapSection.addClass('half-expanded-map').removeClass('expanded-map');
+                        } else {
+                            mapSection.removeClass('expanded-map half-expanded-map');
+                        }
+                    }
+                    
+                    // Update map container padding
+                    updateMapContainerPadding();
+                    
+                    // Trigger map resize after animation
+                    setTimeout(() => {
+                        if (typeof map !== 'undefined') {
+                            map.invalidateSize();
+                        }
+                    }, 350);
+                });
+
+                // Handle departures section toggle
+                $('#departures-toggle').on('click', function() {
+                    const departuresSection = $('#departures-section');
+                    const mapSection = $('#map-section');
+                    const departuresIcon = $('#departures-icon');
+                    const departuresToggle = $(this);
+                    
+                    departuresCollapsed = !departuresCollapsed;
+                    
+                    if (departuresCollapsed) {
+                        // Collapse departures section
+                        departuresSection.addClass('collapsed');
+                        departuresIcon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
+                        departuresToggle.addClass('collapsed-state');
+                        
+                        // Adjust map width based on arrivals state
+                        if (arrivalsCollapsed) {
+                            mapSection.addClass('expanded-map').removeClass('half-expanded-map');
+                        } else {
+                            mapSection.addClass('half-expanded-map').removeClass('expanded-map');
+                        }
+                    } else {
+                        // Expand departures section
+                        departuresSection.removeClass('collapsed');
+                        departuresIcon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
+                        departuresToggle.removeClass('collapsed-state');
+                        
+                        // Adjust map width based on arrivals state
+                        if (arrivalsCollapsed) {
+                            mapSection.addClass('half-expanded-map').removeClass('expanded-map');
+                        } else {
+                            mapSection.removeClass('expanded-map half-expanded-map');
+                        }
+                    }
+                    
+                    // Update map container padding
+                    updateMapContainerPadding();
+                    
+                    // Trigger map resize after animation
+                    setTimeout(() => {
+                        if (typeof map !== 'undefined') {
+                            map.invalidateSize();
+                        }
+                    }, 350);
+                });
+
+                // Handle ESC key to expand all sections
+                $(document).on('keydown', function(e) {
+                    if (e.key === 'Escape' && (arrivalsCollapsed || departuresCollapsed)) {
+                        // Expand all sections
+                        if (arrivalsCollapsed) {
+                            $('#arrivals-toggle').trigger('click');
+                        }
+                        if (departuresCollapsed) {
+                            $('#departures-toggle').trigger('click');
+                        }
+                    }
+                });
+            }
 
             function updateDataTable(data) {
                 depTotalRecords = data.departure_flights.length;
@@ -1073,13 +1315,16 @@
                 cancelledFlightsTable.search(searchValue).draw();
             }
 
-            $(document).ready(function() {
+            $(document).ready(function () {
+                // Collapsible sections functionality
+                initializeCollapsibleSections();
+
                 const $searchContainer = $('.flightSearchContainer');
                 const $searchIcon = $('.searchFlight');
                 const $searchInput = $('#searchAllFlights');
 
                 // Toggle visibility on icon click
-                $searchIcon.on('click', function(e) {
+                $searchIcon.on('click', function (e) {
                     e.stopPropagation();
 
                     const isVisible = !$searchContainer.hasClass('d-none');
@@ -1100,9 +1345,9 @@
 
                         // Use setTimeout to let this click finish before listening to outside clicks
                         setTimeout(() => {
-                            $(document).one('click.closeSearch', function(event) {
+                            $(document).one('click.closeSearch', function (event) {
                                 if (!$(event.target).closest(
-                                        '.flightSearchContainer, .searchFlight').length) {
+                                    '.flightSearchContainer, .searchFlight').length) {
                                     $searchContainer.addClass('d-none');
                                     // Clear search when closing
                                     $searchInput.val('');
@@ -1119,12 +1364,12 @@
                 });
 
                 // Prevent click inside input from closing
-                $searchContainer.on('click', function(e) {
+                $searchContainer.on('click', function (e) {
                     e.stopPropagation();
                 });
 
                 // Handle search input
-                $searchInput.on('keyup', function() {
+                $searchInput.on('keyup', function () {
                     const searchValue = $(this).val();
 
                     // Apply search to all tables
@@ -1135,7 +1380,7 @@
                 });
 
                 // ESC closes search
-                $(document).on('keydown', function(e) {
+                $(document).on('keydown', function (e) {
                     if (e.key === 'Escape') {
                         $searchContainer.addClass('d-none');
                         // Clear search when closing
@@ -1154,7 +1399,7 @@
 
 
                 // Modify the airport link click handler
-                $(document).on('click', '.airport-link', function(e) {
+                $(document).on('click', '.airport-link', function (e) {
                     e.preventDefault();
 
                     let airportId = $(this).data('airport-id');
@@ -1187,7 +1432,7 @@
                         loadFlights();
                     }
 
-                    loadFlightsInterval = setInterval(function() {
+                    loadFlightsInterval = setInterval(function () {
                         loadFlights(true);
                     }, 5000000);
                 });
@@ -1249,7 +1494,7 @@
                 } else {
                     loadFlights();
                 }
-                loadFlightsInterval = setInterval(function() {
+                loadFlightsInterval = setInterval(function () {
                     loadFlights(true);
                 }, 5000000);
             }
@@ -1273,7 +1518,7 @@
                         flight_id: flight_id,
                         airport_id: airport_id
                     },
-                    success: function(data) {
+                    success: function (data) {
                         if (updateOnly && depFlightsTable) {
                             updateDataTable(data);
                         } else {
@@ -1366,7 +1611,7 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function(response) {
+                    success: function (response) {
                         $('.flightcommdetailget').empty();
                         $('.flightcommdetailget').html(response);
 
@@ -1378,12 +1623,12 @@
                         get_chat(flight_id);
                         seenMessage(flight_id);
                         // get_attach(flight_id);
-                        loadChatsInterval = setInterval(function() {
+                        loadChatsInterval = setInterval(function () {
                             get_chat(flight_id);
                         }, 5000000);
 
                     },
-                    error: function() {
+                    error: function () {
                         alert('An error occurred while fetching flight details.');
                     },
                 });
@@ -1391,7 +1636,7 @@
         </script>
     @endpush
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
 
             var latlong = @json($latlong);
             var code = @json($code);
@@ -1544,7 +1789,7 @@
             function scheduleStateSave() {
                 // Debounce the save operation to avoid excessive localStorage writes
                 clearTimeout(saveStateTimeout);
-                saveStateTimeout = setTimeout(function() {
+                saveStateTimeout = setTimeout(function () {
                     var center = map.getCenter();
                     var zoom = map.getZoom();
                     saveMapState(center.lat, center.lng, zoom);
@@ -1567,7 +1812,7 @@
             var osMapTitle = L.control({
                 position: 'topright'
             });
-            osMapTitle.onAdd = function(map) {
+            osMapTitle.onAdd = function (map) {
                 var div = L.DomUtil.create('div', 'osmap-title');
                 div.innerHTML = '<span style="font-size: 18px; font-weight: 500; color: #0077b6;">osMap</span>';
                 return div;
@@ -1587,7 +1832,7 @@
                 position: 'bottomright'
             });
 
-            customZoomControl.onAdd = function(map) {
+            customZoomControl.onAdd = function (map) {
                 var div = L.DomUtil.create('div', 'custom-zoom-control');
                 div.innerHTML = `
                     <div class="zoom-button" title="Zoom In">
@@ -1633,7 +1878,7 @@
                     const exitFullscreenIcon = fullscreenBtn.querySelector('.exit-fullscreen-icon');
                     const mapContainer = document.querySelector('.map');
 
-                    fullscreenBtn.addEventListener('click', function(e) {
+                    fullscreenBtn.addEventListener('click', function (e) {
                         e.preventDefault();
                         e.stopPropagation();
 
@@ -1653,7 +1898,7 @@
                     });
 
                     // Handle ESC key to exit fullscreen
-                    document.addEventListener('keydown', function(e) {
+                    document.addEventListener('keydown', function (e) {
                         if (e.key === 'Escape' && mapContainer.classList.contains(
                             'fullscreen')) {
                             mapContainer.classList.remove('fullscreen');
@@ -1671,7 +1916,7 @@
                     var resetMapBtn = div.querySelector('#reset-map-btn');
 
                     if (zoomInBtn) {
-                        zoomInBtn.addEventListener('click', function(e) {
+                        zoomInBtn.addEventListener('click', function (e) {
                             e.preventDefault();
                             e.stopPropagation();
                             if (!this.disabled && map.getZoom() < maxZoom) {
@@ -1681,7 +1926,7 @@
                     }
 
                     if (zoomOutBtn) {
-                        zoomOutBtn.addEventListener('click', function(e) {
+                        zoomOutBtn.addEventListener('click', function (e) {
                             e.preventDefault();
                             e.stopPropagation();
                             if (!this.disabled && map.getZoom() > minZoom) {
@@ -1691,7 +1936,7 @@
                     }
 
                     if (resetMapBtn) {
-                        resetMapBtn.addEventListener('click', function(e) {
+                        resetMapBtn.addEventListener('click', function (e) {
                             e.preventDefault();
                             e.stopPropagation();
 
@@ -1835,7 +2080,7 @@
                     }
                     console.log(
                         `Using aircraft position from last waypoint: ${aircraftLat}, ${aircraftLon}, rotation: ${rotation}°`
-                        );
+                    );
                 } else {
                     // Fallback to flight position
                     aircraftLat = point.flight_position.lat;
@@ -1856,7 +2101,7 @@
                             rotationSource = `destination ${destAirportCode}`;
                             console.log(
                                 `Aircraft ${point.flight_position.flight_id || index} rotating towards ${destAirportCode}: ${rotation}°`
-                                );
+                            );
                         }
                     }
 
@@ -1967,14 +2212,14 @@
                     className: 'custom-popup'
                 });
 
-                marker.on('mouseover', function(e) {
+                marker.on('mouseover', function (e) {
                     this.openPopup();
                     if (this.getElement()) {
                         this.getElement().style.zIndex = '2002';
                     }
                 });
 
-                marker.on('mouseout', function(e) {
+                marker.on('mouseout', function (e) {
                     this.closePopup();
                     if (this.getElement()) {
                         this.getElement().style.zIndex = '2001';
@@ -1982,7 +2227,7 @@
                 });
 
                 // Add click handler to toggle trajectory visibility
-                marker.on('click', function(e) {
+                marker.on('click', function (e) {
                     // Determine flight ID for this marker
                     let flightId = point.flight_position?.flight_id || `flight_${index}`;
 
@@ -2023,7 +2268,7 @@
             }
 
             // Add aircraft markers with labels and trajectory lines to map
-            flightData.forEach(function(point, index) {
+            flightData.forEach(function (point, index) {
                 if (point.flight_position?.lat && point.flight_position?.lon) {
                     let iconColor;
                     switch (index % 3) {
@@ -2046,7 +2291,7 @@
                         // Create flight roadmap connecting all waypoints
                         if (trajectory.waypoints.length >= 2) {
                             const waypointCoords = trajectory.waypoints.map(waypoint => [waypoint.lat,
-                                waypoint.lon
+                            waypoint.lon
                             ]);
 
                             const trajectoryLine = L.polyline(waypointCoords, {
@@ -2118,7 +2363,7 @@
                                 }
 
                                 const waypointMarker = L.circleMarker([waypoint.lat, waypoint
-                                .lon], {
+                                    .lon], {
                                     radius: 3,
                                     fillColor: markerColor,
                                     color: '#ffffff',
@@ -2183,18 +2428,18 @@
                 });
 
                 // Show popup on hover for better UX
-                marker.on('mouseover', function() {
+                marker.on('mouseover', function () {
                     this.openPopup();
                 });
 
-                marker.on('mouseout', function() {
+                marker.on('mouseout', function () {
                     setTimeout(() => {
                         this.closePopup();
                     }, 2000); // Keep popup open for 2 seconds
                 });
 
                 // Open airport map in new tab on click
-                marker.on('click', function() {
+                marker.on('click', function () {
                     const icaoCode = airport.icao_code;
                     if (icaoCode) {
                         // Open the airport map route in a new tab
@@ -2218,7 +2463,7 @@
             };
 
             // Add airports to respective layers
-            allAirportsData.forEach(function(airport) {
+            allAirportsData.forEach(function (airport) {
                 const marker = createAirportMarker(airport);
                 const isHandlingAirport = airport.handling_airport == 1;
 
@@ -2255,7 +2500,7 @@
                 collapsed: false
             }).addTo(map);
 
-            map.on('overlayadd', function(e) {
+            map.on('overlayadd', function (e) {
                 if (e.name === "All Airports") {
                     map.setView([mapConfig.lat, mapConfig.lng], 6);
                 }
@@ -2266,7 +2511,7 @@
             function updateAircraftPositions() {
                 console.log('Updating aircraft positions with new flight data...');
 
-                flightData.forEach(function(point, index) {
+                flightData.forEach(function (point, index) {
                     const markerId = point.flight_position?.flight_id || `marker_${index}`;
                     if (point.flight_position?.lat && point.flight_position?.lon && markers[markerId]) {
                         const markerGroup = markers[markerId];
@@ -2671,14 +2916,14 @@ display:none !important
                     });
             }
             // Handle airport link clicks
-            document.querySelectorAll('.airport-link').forEach(function(link) {
-                link.addEventListener('click', function(e) {
+            document.querySelectorAll('.airport-link').forEach(function (link) {
+                link.addEventListener('click', function (e) {
                     e.preventDefault();
 
                     const airportId = this.getAttribute('data-airport-id');
 
                     // Update active state
-                    document.querySelectorAll('.airport-link').forEach(function(l) {
+                    document.querySelectorAll('.airport-link').forEach(function (l) {
                         l.classList.remove('fw-bold', 'text-primary');
                         l.classList.add('text-light');
                     });
@@ -2699,13 +2944,13 @@ display:none !important
             });
 
             // Add fullscreen toggle functionality
-            document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('DOMContentLoaded', function () {
                 const mapContainer = document.querySelector('.map');
                 const fullscreenBtn = document.getElementById('fullscreen-btn');
                 const fullscreenIcon = fullscreenBtn.querySelector('.fullscreen-icon');
                 const exitFullscreenIcon = fullscreenBtn.querySelector('.exit-fullscreen-icon');
 
-                fullscreenBtn.addEventListener('click', function(e) {
+                fullscreenBtn.addEventListener('click', function (e) {
                     e.preventDefault();
                     e.stopPropagation();
 
@@ -2725,7 +2970,7 @@ display:none !important
                 });
 
                 // Handle ESC key to exit fullscreen
-                document.addEventListener('keydown', function(e) {
+                document.addEventListener('keydown', function (e) {
                     if (e.key === 'Escape' && mapContainer.classList.contains('fullscreen')) {
                         mapContainer.classList.remove('fullscreen');
                         fullscreenIcon.style.display = 'block';
