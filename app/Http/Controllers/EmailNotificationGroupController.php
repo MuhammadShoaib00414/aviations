@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Admin\EmailNotificationGroup;
+use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
@@ -77,6 +78,32 @@ class EmailNotificationGroupController extends Controller
 
             $emailNotificationGroup->save();
 
+            // Save User Activity Here
+
+            $CreatedValue = [
+                ['key' => 'Group Name', 'value' =>  $request->filled('group_name') ? $request->input('group_name') : 'N/A'],
+                ['key' => 'Email Addresses', 'value' =>  $request->filled('email_addresses') ? $request->input('email_addresses') : 'N/A'],
+                ['key' => 'Diverted Flights', 'value' =>  $request->filled('diverted_flights') && $request->input('diverted_flights')  ? '✅' : '❌'],
+                ['key' => 'Auto Created Flights', 'value' =>  $request->filled('auto_created_flights') && $request->input('auto_created_flights')  ? '✅' : '❌'],
+                ['key' => 'Disabled', 'value' =>  $request->filled('disabled') && $request->input('disabled')  ? '✅' : '❌'],
+                ['key' => 'Details', 'value' =>  $request->input('details') ? $request->input('details') : 'N/A'],
+                ['key' => 'Email Subject', 'value' =>  $request->input('email_subject') ? $request->input('email_subject') : 'N/A'],
+                ['key' => 'CC', 'value' =>  $request->input('cc') ? $request->input('cc') : 'N/A'],
+                ['key' => 'BC', 'value' =>  $request->input('bc') ? $request->input('bc') : 'N/A'],
+            ];
+
+            $module = Module::where('name', 'Delay Diversion')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  $request->filled('group_name') ? $request->input('group_name') : 'N/A',
+                ]
+            );
+
             Flasher::addSuccess('Email Notification Group created');
             $response = [
                 'flasher' => Flasher::render(),
@@ -84,7 +111,6 @@ class EmailNotificationGroupController extends Controller
             ];
 
             return response()->json($response);
-
         } catch (\Exception $e) {
             Flasher::addError('An error occurred while creating the email notification group.');
             $response = [
@@ -113,6 +139,78 @@ class EmailNotificationGroupController extends Controller
         try {
             $emailNotificationGroup = EmailNotificationGroup::findOrFail($id);
 
+            // Save User Activity Here
+
+
+            $oldValues = [
+                'Group Name' => $emailNotificationGroup->group_name ? $emailNotificationGroup->group_name : 'N/A',
+                'Email Addresses' => $emailNotificationGroup->email_addresses ? $emailNotificationGroup->email_addresses : 'N/A',
+                'Diverted Flights' => $emailNotificationGroup->diverted_flights ? '✅' : '❌',
+                'Auto Created Flights' => $emailNotificationGroup->diverted_flights ? '✅' : '❌',
+                'Disabled' => $emailNotificationGroup->diverted_flights ? '✅' : '❌',
+                'Details' => $emailNotificationGroup->details ? $emailNotificationGroup->details : 'N/A',
+                'Email Subject' => $emailNotificationGroup->email_subject ? $emailNotificationGroup->email_subject : 'N/A',
+                'CC' => $emailNotificationGroup->cc ? $emailNotificationGroup->cc : 'N/A',
+                'BC' => $emailNotificationGroup->bc ? $emailNotificationGroup->bc : 'N/A',
+            ];
+
+
+
+            $newValues = [
+                'Group Name' => $request->group_name ? $request->group_name : 'N/A',
+                'Email Addresses' => $request->email_addresses ? $request->email_addresses : 'N/A',
+                'Diverted Flights' => $request->diverted_flights ? '✅' : '❌',
+                'Auto Created Flights' => $request->diverted_flights ? '✅' : '❌',
+                'Disabled' => $request->diverted_flights ? '✅' : '❌',
+                'Details' => $request->details ? $request->details : 'N/A',
+                'Email Subject' => $request->email_subject ? $request->email_subject : 'N/A',
+                'CC' => $request->cc ? $request->cc : 'N/A',
+                'BC' => $request->bc ? $request->bc : 'N/A',
+            ];
+
+
+            $changedValues = [];
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'Delay Diversion')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => $request->group_name ? $request->group_name : 'N/A',
+                    ]
+                );
+            }
+
             $emailNotificationGroup->update([
                 'group_name' => $request->input('group_name'),
                 'email_addresses' => $request->input('email_addresses'),
@@ -133,7 +231,6 @@ class EmailNotificationGroupController extends Controller
             ];
 
             return response()->json($response);
-
         } catch (\Exception $e) {
             Flasher::addError('An error occurred while updating the email notification group.');
             $response = [
@@ -149,6 +246,18 @@ class EmailNotificationGroupController extends Controller
     {
 
         $group = EmailNotificationGroup::findOrFail($id);
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Delay Diversion')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  $group != null ? $group->group_name : '',
+            ]
+        );
+
         $group->delete();
 
         Flasher::addSuccess('Email notification group deleted!');
@@ -179,5 +288,4 @@ class EmailNotificationGroupController extends Controller
             ], 404);
         }
     }
-
 }

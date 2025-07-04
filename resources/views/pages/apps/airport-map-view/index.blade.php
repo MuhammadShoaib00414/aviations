@@ -2418,6 +2418,7 @@
                 .leaflet-marker-icon.aircraft-icon {
                     margin-left: -10px !important;
                     margin-top: -10px !important;
+                    z-index:11000 !important
                 }
 .leaflet-container a.leaflet-popup-close-button{
 display:none !important
