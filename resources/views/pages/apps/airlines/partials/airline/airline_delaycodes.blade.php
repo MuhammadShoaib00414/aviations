@@ -75,7 +75,19 @@
                 </select>
                 <button type="button" class="ms-lg-2 btn btn-primary btn-sm apply-selected-btn">Apply</button>
             </div>
+
+            <br>
+            <div class="d-flex justify-content-end">
+                <label class="w-150px">Type</label>
+                <select name="group_type" class="w-150px input rounded h-30px ms-lg-2">
+                    <option value="" selected>Select</option>
+                    <option value="controllable_delays">Controllable Delays</option>
+                    <option value="uncontrollable_delays">Uncontrollable Delays</option>
+                </select>
+                <button type="button" class="ms-lg-2 btn btn-primary btn-sm apply-type-btn">Apply</button>
+            </div>
         </div>
+
     </div>
 @endif
 
@@ -91,6 +103,7 @@
                 <th class="px-3" scope="col" nowrap="nowrap">Code - Numeric Alpha</th>
                 <th class="px-3" scope="col" nowrap="nowrap">Code - Alpha</th>
                 <th class="px-3" scope="col" nowrap="nowrap">Email Notification Group</th>
+                <th class="px-3" scope="col" nowrap="nowrap">Group Type</th>
                 <th class="px-3" scope="col">Description</th>
                 <th class="px-3" scope="col" nowrap="nowrap">Description (Local)</th>
                 <th class="px-3" scope="col">Explanatiom</th>
@@ -561,6 +574,10 @@
                                         name: 'email_notification_group',
                                     },
                                     {
+                                        data: 'group_type',
+                                        name: 'group_type',
+                                    },
+                                    {
                                         data: 'description',
                                         class: 'text-nowrap',
                                         name: 'description',
@@ -834,6 +851,7 @@
         function resetForm() {
             $('#selectAllCheckbox').prop('checked', false);
             $('select[name="email_notification_group"]').val('');
+            $('select[name="group_type"]').val('');
         }
 
         $(document).on('change', '#selectAllCheckbox', function() {
@@ -932,6 +950,56 @@
                 );
             }
         });
+
+        // Type Delay Button
+
+            $('.apply-type-btn').click(function() {
+                var selectedIds = $('.select-checkbox:checked').map(function() {
+                    return $(this).val();
+                }).get();
+
+                var group_type = $('select[name="group_type"]').val();
+                if (selectedIds.length > 0 && group_type) {
+                    $.ajax({
+                        url: "{{ route('admin.airline.delaycodes.updateType') }}",
+                        type: "POST",
+                        data: {
+                            ids: selectedIds,
+                            group_type: group_type,
+                            _token: "{{ csrf_token() }}"
+                        },
+
+                        success: function(response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                delayTable.ajax.reload();
+                                resetForm();
+
+                            }
+                        },
+
+
+                        error: function(xhr, status, error) {
+                            console.error(xhr.responseText);
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                'An error occurred while updating delay codes. Please check the console for more details.' // Message
+                            );
+                            // alert(
+                            //     'An error occurred while updating delay codes. Please check the console for more details.'
+                            // );
+                        }
+                    });
+                } else {
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'Please select delay type and at least one item to apply changes.'
+                    );
+
+                }
+            });
 
 
         $(document).on('click', '[id^="delaydlt-btn_"]', function() {

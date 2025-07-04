@@ -691,8 +691,6 @@ class OTPNetworkController extends Controller
                 'aircraft.aircraftType:id,icao',
                 'flightDelays',
                 'airline:id,name,picture',
-                'chat_ssr',
-                'flight_comm_ckin',
                 'flightSequence:id,paired_id,flight_id',
                 'flightSequence.pairedFlight:id,flight_info,pax_y_actual,pax_a_actual,pax_c_actual,pax_inf_actual,std,atd,sta,ata,tdn'
             ])
