@@ -741,11 +741,11 @@ function checkYAxisMatch(draggedElement) {
 
         // console.log("top", dTop_tBottom, dBottom_tTop, textElement);
 
-        if (
-            (draggedRect.top) < textRect.bottom &&
-            (draggedRect.bottom) > textRect.top
-        ) {
-            // if (dTop_tBottom || dBottom_tTop) {
+        // if (
+        //     (draggedRect.top) < textRect.bottom &&
+        //     (draggedRect.bottom) > textRect.top
+        // ) {
+            if (dTop_tBottom && dBottom_tTop) {
             matched = true;
             // textElement.style.backgroundColor = "green"; // Testing ke liye
             console.log("Y-axis match found with:", textElement);
@@ -834,14 +834,14 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
 
 
 
-            MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
+            MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 34;
             if (MOVED_CAN_CALL_API) {
                 console.log("🚨 Called API!");
             }
 
 
              // Auto-scroll logic
-            let DistanceBeforeScrolling = 50;
+            let DistanceBeforeScrolling = 30;
             let mouseY = e.clientY;
 
             if (mouseY <= DistanceBeforeScrolling) {

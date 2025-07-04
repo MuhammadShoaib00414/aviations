@@ -182,9 +182,9 @@ class FlightNumberController extends Controller
 
                 // Save User Activity Here
 
-                $depAirport = Airport::find($request->departure_airport_id);
-                $arrAirport = Airport::find($request->arrival_airport_id);
-                $flightType = Flighttype::find($flight_type_id);
+                $depAirport = $request->filled('departure_airport_id') ? Airport::find($request->departure_airport_id) : null;
+                $arrAirport = $request->filled('arrival_airport_id') ? Airport::find($request->arrival_airport_id) : null;
+                $flightType = $flight_type_id != null ? Flighttype::find($flight_type_id) : null;
 
                 $CreatedValue = [
                     ['key' => 'Airline', 'value' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A'],
@@ -275,7 +275,7 @@ class FlightNumberController extends Controller
     public function edit($id)
     {
         $flight_number = FlightNumber::where('id', $id)->first();
-//        dd($flight_number);
+        //        dd($flight_number);
         $flighttypes = Flighttype::all();
         $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
         $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
@@ -299,8 +299,8 @@ class FlightNumberController extends Controller
             'id'                =>  ['required'],
             'airline_id'        =>  ['required'],
             'flight_number'        =>  ['required'],
-//            'arrival_airport_id'        =>  ['required'],
-//            'arrival_airport_id'        =>  ['required'],
+            //            'arrival_airport_id'        =>  ['required'],
+            //            'arrival_airport_id'        =>  ['required'],
         ]);
 
         if ($validator->fails()) {
@@ -495,8 +495,6 @@ class FlightNumberController extends Controller
 
                 // Save User Activity Here
 
-
-
                 $module = Module::where('name', 'Airline Detail Flight Numbers')->first();
 
                 SaveUserActivity(
@@ -576,7 +574,12 @@ class FlightNumberController extends Controller
             // Save User Activity Here
 
             $FlightNumbers =  FlightNumber::whereIn('id', $ids)->pluck('flight_info')->toArray();
-            $module = Module::where('name', 'Airline Detail Flight Numbers')->first();
+            $module = null;
+            if ($request->filled('airlineId')) {
+                $module = Module::where('name', 'Airline Detail Flight Numbers')->first();
+            } else {
+                $module = Module::where('name', 'Flight Numbers')->first();
+            }
 
             SaveUserActivity(
                 [

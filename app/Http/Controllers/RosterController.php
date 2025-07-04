@@ -1274,7 +1274,7 @@ class RosterController extends Controller
 
 
 
-            if ($serviceMatch) {
+            // if ($serviceMatch) {
                 if ($type == 1) {
                     $arrival_service = 1;
                 }
@@ -1358,13 +1358,13 @@ class RosterController extends Controller
 
                 DB::commit();
                 return response()->json(['success' => true, 'message' => 'Roster created. ']);
-            } else {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Service Doesnot Match ',
-                ], 500);
-                return response()->json(['success' => true, 'message' => 'Roster created. ']);
-            }
+            // } else {
+            //     return response()->json([
+            //         'success' => false,
+            //         'message' => 'Service Doesnot Match ',
+            //     ], 500);
+            //     return response()->json(['success' => true, 'message' => 'Roster created. ']);
+            // }
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json([
