@@ -589,6 +589,142 @@ class DashboardController extends Controller
         ));
     }
 
+
+    public function fetchTotalFlights(Request $request)
+    {
+
+        $startDate = Carbon::parse($request->start_date)->startOfDay();
+        $endDate = Carbon::parse($request->end_date)->endOfDay();
+
+
+        // Handling airports
+        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+
+
+        $flights = Flight::with([
+            'flightDelays',
+        ])->where('status', 'Active')
+            ->whereNotNull('airline_id')
+            ->whereNull('deleted_at')
+            ->whereBetween('flight_datetime', [$startDate, $endDate])
+            ->where(function ($query) use ($handlingAirportIds) {
+                $query->whereIn('departure_airport_id', $handlingAirportIds)
+                    ->orWhereIn('arrival_airport_id', $handlingAirportIds);
+            })
+            ->whereExists(function ($subQuery) {
+                $subQuery->selectRaw(1)
+                    ->from('airline_otp_settings')
+                    ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
+                    ->where(function ($inner) {
+                        $inner->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
+                            ->orWhereColumn('airline_otp_settings.airport_id', 'flights.arrival_airport_id');
+                    })
+                    ->where(function ($inner) {
+                        $inner->where('airline_otp_settings.call_sign_operator', true)
+                            ->orWhere(function ($q) {
+                                $q->where('airline_otp_settings.call_sign_operator', true)
+                                    ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
+                            });
+                    });
+            })
+
+            ->get(['departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
+
+
+        // - Arrival
+
+        $arrivalTotal = 0;
+        $arrivalOnTime = 0;
+        $totalArrDelayedFlights = 0;
+        $arrControllableDelayCount = 0;
+        $arrUncontrollableDelayCount = 0;
+
+        foreach ($flights as $flight) {
+            if (in_array($flight->arrival_airport_id, $handlingAirportIds)) {
+
+                $arrivalTotal++;
+                if ($flight->ata && $flight->sta) {
+                    $actual = Carbon::parse($flight->ata);
+                    $scheduled = Carbon::parse($flight->sta);
+
+                    $differenceInMinutes = $actual->diffInMinutes($scheduled, true);
+
+                    if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
+                        $arrivalOnTime++;
+                    }
+
+                }
+
+                foreach ($flight->flightDelays as $delay) {
+                    if ($delay->delayCode) {
+                        if ($delay->delayCode->delay_type === 'Controllable') {
+                            $arrControllableDelayCount++;
+                        } elseif ($delay->delayCode->delay_type === 'Uncontrollable') {
+                            $arrUncontrollableDelayCount++;
+                        }
+                    }
+
+                    $totalArrDelayedFlights++;
+                }
+            }
+        }
+
+
+
+        // Departure
+        // === DEPARTURE STATS ===
+        $departureTotal = 0;
+        $departureOnTime = 0;
+        $totalDepDelayedFlights = 0;
+        $depControllableDelayCount = 0;
+        $depUncontrollableDelayCount = 0;
+
+        foreach ($flights as $flight) {
+            if (in_array($flight->departure_airport_id, $handlingAirportIds)) {
+
+
+                if ($flight->atd && $flight->std) {
+                    $actual = Carbon::parse($flight->atd);
+                    $scheduled = Carbon::parse($flight->std);
+
+
+                    $differenceInMinutes = $actual->diffInMinutes($scheduled, true);
+
+                    if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
+                        $departureOnTime++;
+                    }
+
+                    $departureTotal++;
+
+                    foreach ($flight->flightDelays as $delay) {
+                        if ($delay->delayCode) {
+                            if ($delay->delayCode->delay_type === 'Controllable') {
+                                $depControllableDelayCount++;
+                            } elseif ($delay->delayCode->delay_type === 'Uncontrollable') {
+                                $depUncontrollableDelayCount++;
+                            }
+                        }
+
+                        $totalDepDelayedFlights++;
+                    }
+
+
+                }
+            }
+        }
+
+
+
+
+        return view('pages.dashboards.partials.totalFlight', compact(
+        'arrivalTotal', 'arrivalOnTime', 'departureTotal',
+        'departureOnTime','startDate', 'endDate','arrControllableDelayCount',
+        'arrUncontrollableDelayCount','totalDepDelayedFlights',
+        'depControllableDelayCount', 'depUncontrollableDelayCount', 'totalArrDelayedFlights'
+
+        ));
+    }
+
     // Fetch Attendance
     public function fetchAttendance(Request $request)
     {

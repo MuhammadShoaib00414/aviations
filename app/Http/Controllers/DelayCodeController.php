@@ -118,6 +118,15 @@ class DelayCodeController extends Controller
                 ->addColumn('email_notification_group', function ($row) {
                     return $row->email_notification_group;
                 })
+                ->addColumn('group_type', function ($row) {
+                    if ($row->group_type == 'controllable_delays') {
+                        return 'Controllable Delays';
+                    } elseif ($row->group_type == 'uncontrollable_delays') {
+                        return 'Uncontrollable Delays';
+                    } else {
+                        return '';
+                    }
+                })
                 ->addColumn('actions', 'pages.apps.airlines.partials.airline.actions')
                 ->addIndexColumn()
                 ->rawColumns(['sel', 'actions'])
@@ -474,6 +483,26 @@ class DelayCodeController extends Controller
 
 
         Flasher::addSuccess('Notification group updated');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
+
+
+        //         return response()->json(['message' => 'Notification group updated']);
+    }
+
+
+    public function updateTypeData(Request $request)
+    {
+
+        $selectedIds = $request->input('ids', []);
+        DelayCode::whereIn('id', $selectedIds)
+            ->update(['group_type' => $request->input('group_type')]);
+
+
+        Flasher::addSuccess('Type updated');
         $response = [
             'flasher' => Flasher::render(),
             'success' => true,
