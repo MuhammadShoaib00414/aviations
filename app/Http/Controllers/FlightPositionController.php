@@ -175,12 +175,12 @@ class FlightPositionController extends Controller
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
-             ->whereIn('flight_id', $flights_id)
+            //  ->whereIn('flight_id', $flights_id)
             // ->whereIn('flight_id', [867])
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
-            //  ->limit(5)
+             ->limit(5)
             ->get();
      
         // Get all waypoints for each flight to draw complete roadmap
@@ -557,13 +557,14 @@ class FlightPositionController extends Controller
 
         $bags_info = !empty($data['total_bags']) ? 'BAGS: ' . $data['total_bags'] . ' PCs' : '';
 
-        return '<div class="fs-8 pt-0 ' . $data['tooltip_cross_class'] . '">
+        return '<div class="fs-8 py-0 ' . $data['tooltip_cross_class'] . '">
                     <img src="' . asset('/storage/airline_img/' . $data['airline_picture']) . '" class="w-60px mt-n1 mb-2" alt="" /><br>
-                    <div class="w-150px ms-2">' . $data['flight_info'] . ' | ' . $data['call_sign'] . '</div>
-                    <div class="w-150px ms-2"> ' . $data['departureAirport'] . '<img src="' . asset('assets/media/1.png') . '" class="w-20px mx-3" alt="" /> ' . $data['arrivalAirport'] . '</div>
-                    ' . $aircraft_info . '
-                    <br>' . $data['tooltip_timings'] . '<br>' . $data['delays_html'] . '
-                    <div class="text-nowrap">' . $data['pax_tooltip'] . '<br>' . $bags_info . '</div>
+                    <div class="fs-9 w-150px ms-2">' . $data['flight_info'] . ' | ' . $data['call_sign'] . '</div>
+                    <div class="fs-9 w-150px ms-2"> ' . $data['departureAirport'] . '<img src="' . asset('assets/media/1.png') . '" class="w-20px mx-3" alt="" /> ' . $data['arrivalAirport'] . '</div>
+                    <div class="fs-9 w-150px ms-2"> ' . $aircraft_info . '
+                    <br>' . $data['tooltip_timings'] . '<br>' . $data['delays_html'] . '</div>
+                    <div class="fs-9 text-nowrap">' . $data['pax_tooltip'] . '</div>
+                    <div class="fs-9 text-nowrap">' . $bags_info . '</div>
                     <!--PCL : 1WCHS | 1VIP | 1UMNR-->
                   </div>';
     }
@@ -720,7 +721,7 @@ class FlightPositionController extends Controller
 
         // Append last update time to tooltip if available
         if ($last_updated_date && $last_updated_date != "--") {
-            $tooltip_timings .= '<span style="position: absolute; bottom: 5px; right: 5px; font-size: 9px; color: grey; background: rgba(255,255,255,0.8); padding: 3px 6px; border-radius: 4px; z-index: 999;">Last Updated: ' . $last_updated_date->format('H:i') . '</span>';
+            $tooltip_timings .= '<span style="position: absolute; bottom: -4px; right: 5px; font-size: 9px; color: grey; padding: 3px 6px; border-radius: 4px; z-index: 999;margin-top:5px">Last Updated: ' . $last_updated_date->format('H:i') . '</span>';
         }
 
         return [
