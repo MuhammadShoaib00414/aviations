@@ -179,16 +179,17 @@
         @foreach ($rosterServices as $rosterService)
         <div class="col-lg-3 col-sm-6 mt-3 text-center">
             <div class="addSla" data-flight_id="{{ $rosterService->service->flight->id ?? ''}}" data-airline_id="{{ $rosterService->service->flight->airline_id ?? ''}}">
-                <h5 class="mb-0">{{dateTimeFormate($rosterService->sla_time_in,'H:i')}} - {{ dateTimeFormate($rosterService->sla_time_out,'H:i') }}</h5>
-                <div class="{{ $rosterService->service->sla_service->abbr ?? ''}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"  style="min-width: max-content;padding:0.25rem 0.5rem !important">
+                <h5 class="mb-0">{{ dateTimeFormate($rosterService->sla_time_in ?? $rosterService->time_in, 'H:i') }} - {{ dateTimeFormate($rosterService->sla_time_out ?? $rosterService->time_out, 'H:i') }}</h5>
+                <div class="{{ $rosterService->service->sla_service->abbr ?? $rosterService->servicesairlinestaffwatch->abbr ?? ''}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"  style="min-width: max-content;padding:0.25rem 0.5rem !important">
                     <span class="d-flex">
-                        <span class="IconCircle h-20px w-20px pt-0">@if($rosterService->dep_service > 0) D @elseif($rosterService->arr_service > 0) A @elseif($rosterService->turn_around_service > 0) T @else @endif</span>
+                        <span class="IconCircle h-20px w-20px pt-0.5">@if($rosterService->dep_service > 0) D @elseif($rosterService->arr_service > 0) A @elseif($rosterService->turn_around_service > 0) T @else O @endif</span>
                         <span class="ms-1" style="margin-top: 0.10rem">T-1</span>
                     </span>
-
-                    <span class="px-1">{{ $rosterService->service->flight->flight_info ?? ''}} - {{ $rosterService->service->sla_service->abbr ?? ''}}</span>
+                    <span class="px-1">{{ $rosterService->service->flight->flight_info ?? $rosterService->empflight->flight_info ?? ''}} - {{ $rosterService->service->sla_service->abbr ?? $rosterService->servicesairlinestaffwatch->abbr ?? ''}}</span>
                 </div>
-                @php($timeDiff=timeDiff($rosterService->sla_time_in,$rosterService->sla_time_out))
+                @php($timeIn = $rosterService->sla_time_in ?? $rosterService->time_in)
+                @php($timeOut = $rosterService->sla_time_out ?? $rosterService->time_out)
+                @php($timeDiff = timeDiff($timeIn, $timeOut))
                 <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
                 @php($times[]=$timeDiff)
             </div>
