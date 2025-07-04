@@ -590,12 +590,12 @@ class FlightPositionController extends Controller
         }
         $imageHtml = '';
         if (!empty($data['mobile_logo'])) {
-            $imageHtml = "<img src=\"storage/airline_img/{$data['mobile_logo']}\" class=\"w-15px mt-n1 mx-1\" alt=\"\" style=\"flex-shrink: 0;\" />";
+            $imageHtml = "<img src=\"storage/airline_img/{$data['mobile_logo']}\" class=\"w-15px h-15px mt-n1 mx-1\" alt=\"\" style=\"flex-shrink: 0;\" />";
         }
  
         // Main flight info HTML
         $flightInfoHtml = '<div class="fs-8 py-1 px-1 last_updated_date_class' . $data['tooltip_cross_class'] . '">
-                    <div class="flight-info-section d-flex">
+                    <div class="flight-info-section d-flex align-items-center">
                     ' . $imageHtml . '
                     <div style="font-size: 8px; font-weight: 300; line-height: 1.1;">
                     <div class="fs-9 text-start">'  . $data['flight_info'] .'</div>
