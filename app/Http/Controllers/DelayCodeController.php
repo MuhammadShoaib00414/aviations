@@ -162,7 +162,7 @@ class DelayCodeController extends Controller
                     ['key' => 'Code (Alpha)', 'value' =>  $validatedData['alpha_code'] ? $validatedData['alpha_code'] : 'N/A'],
                     ['key' => 'Description', 'value' =>  $validatedData['description'] ? $validatedData['description'] : 'N/A'],
                     ['key' => 'Description (Local)', 'value' =>  $validatedData['description_local'] ? $validatedData['description_local'] : 'N/A'],
-                    ['key' => 'Explanation', 'value' =>  $validatedData['explanation'] ? $validatedData['explanation'] : ''],
+                    ['key' => 'Explanation', 'value' =>  $validatedData['explanation'] ? $validatedData['explanation'] : 'N/A'],
                     ['key' => 'Explanation (Local)', 'value' =>  $validatedData['explanation_local'] ? $validatedData['explanation_local'] : 'N/A'],
                     ['key' => 'Delay code', 'value' =>  $DelayCodeGroup ? $DelayCodeGroup->group_name : 'N/A'],
                     ['key' => 'Email Notification', 'value' =>  $EmailNotificationGroup ? $EmailNotificationGroup->group_name : 'N/A'],
@@ -211,6 +211,24 @@ class DelayCodeController extends Controller
                     'group_name' => $validatedData['new_group'],
                     'group_local' => $validatedData['new_group_local'] ?? null,
                 ]);
+
+                $CreatedValue = [
+                    ['key' => 'Group Name', 'value' =>  $validatedData['new_group'] ? $validatedData['new_group'] : 'N/A'],
+                    ['key' => 'Group Name (Local)', 'value' =>  $validatedData['new_group_local'] ? $validatedData['new_group_local'] : 'N/A'],
+                ];
+
+                $module = Module::where('name', 'Delay Codes')->first();
+
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Created',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  $validatedData['new_group'] ? $validatedData['new_group'] : '',
+                    ]
+                );
 
                 Flasher::addSuccess('Group added');
                 $response = [
@@ -285,11 +303,11 @@ class DelayCodeController extends Controller
 
         // Save User Activity Here
 
-        $airline = Airline::find($delayCode->airline);
+        $airline = $delayCode->airline != null ? Airline::find($delayCode->airline) : null;
 
 
-        $oldDelayCodeGroup = $delayCode->delay_code_group_id ?  DelayCodeGroup::find($delayCode->delay_code_group_id) : null;
-        $oldEmailNotificationGroup = $delayCode->email_notification_group ? EmailNotificationGroup::find($delayCode->email_notification_group) : null;
+        $oldDelayCodeGroup = $delayCode->delay_code_group_id != null ?  DelayCodeGroup::find($delayCode->delay_code_group_id) : null;
+        $oldEmailNotificationGroup = $delayCode->email_notification_group != null ? EmailNotificationGroup::find($delayCode->email_notification_group) : null;
 
         $oldValues = [
             'Airline' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A',
@@ -305,8 +323,8 @@ class DelayCodeController extends Controller
         ];
 
 
-        $newDelayCodeGroup = $existingGroup ?  DelayCodeGroup::find($existingGroup->id) : null;
-        $newEmailNotificationGroup = $request->input('editemail_notification_group_id') ? EmailNotificationGroup::find($request->input('editemail_notification_group_id')) : null;
+        $newDelayCodeGroup = $existingGroup != null ?  DelayCodeGroup::find($existingGroup->id) : null;
+        $newEmailNotificationGroup = $request->filled('editemail_notification_group_id') ? EmailNotificationGroup::find($request->input('editemail_notification_group_id')) : null;
 
         $newValues = [
             'Airline' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A',
@@ -398,13 +416,18 @@ class DelayCodeController extends Controller
             $DeleyCode = DelayCode::whereIn('id', $ids)->get()->pluck('alpha_code')->toArray();
 
 
-            $module = Module::where('name', 'Airline Detail Delay Codes')->first();
+            $module = null;
+            if ($request->filled('airlineId')) {
+                $module = Module::where('name', 'Airline Detail Delay Codes')->first();
+            } else {
+                $module = Module::where('name', 'Delay Codes')->first();
+            }
 
             SaveUserActivity(
                 [
                     'moduleId' =>  $module->id,
                     'action' =>  'Deleted',
-                    'name' =>  implode(', ', $DeleyCode),
+                    'name' =>  !empty($DeleyCode) ? implode(', ', $DeleyCode) : '',
                     'airlineId' => $request->airlineId,
                 ]
             );
