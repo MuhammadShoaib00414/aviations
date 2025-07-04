@@ -606,9 +606,9 @@ class FlightPositionController extends Controller
                 </div>';
         
         // Add baggage info as separate element if available
-        if (!empty($bags_info)) {
-            $flightInfoHtml .= ' ' . $bags_info;
-        }
+        // if (!empty($bags_info)) {
+        //     $flightInfoHtml .= ' ' . $bags_info;
+        // }
         
         return $flightInfoHtml;
     }
