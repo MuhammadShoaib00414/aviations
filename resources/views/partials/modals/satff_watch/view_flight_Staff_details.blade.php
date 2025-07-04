@@ -80,10 +80,24 @@
     cursor: pointer;
 }
 </style>
+ @php
+      if (isset($employeeDetails->user) && !empty($employeeDetails->user->avatar)) {
+          $profileImage = asset('uploads/avatar/' . $employeeDetails->user->avatar);
+      } else {
+           // Check gender and set default image
+          if ($employeeDetails->gender != null && $employeeDetails->gender === 'Male') {
+               $profileImage = asset('uploads/avatar/male.jpg');
+           } elseif ($employeeDetails->gender != null && $employeeDetails->gender === 'Female') {
+               $profileImage = asset('uploads/avatar/female.jpg');
+           } else {
+               $profileImage = asset('uploads/avatar/male.jpg');
+          }
+      }
+@endphp
 <div class="row">
     <div class="col-2 d-flex justify-content-between flex-column align-items-center">
         <div class="staff-img d-flex align-items-start">
-            <img src="/storage/uploads/avatar/avatar.png" height="90px" class="align-self-start rounded">
+            <img src="{{$profileImage}}" height="90px" class="align-self-start rounded">
             <input type="hidden" class="airport_name" value="{{ $airport_name }}">
             <input type="hidden" class="employee_id" value="{{ $employeeDetails->id }}" data-department_id="{{ $department_id??0 }}">
             <input type="hidden" class="staff_id" value="{{ $employeeDetails->user->id }}">
