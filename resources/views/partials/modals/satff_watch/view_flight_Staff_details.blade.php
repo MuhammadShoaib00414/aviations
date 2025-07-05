@@ -151,13 +151,14 @@
         <div class="row mt-2 ">
             <div class="col-12 ps-2">
                 <input type="hidden" value="{{ $airport_id }}" class="airport_id">
-                <select class="form-select fs-8 h-25px input rounded airline"  data-close-on-select="true"  data-control="select2" data-placeholder="Select Airline">
-                    <option value="" selected disabled >Select Airline</option>
-                     @foreach ($groupedServices as $airlineId => $services)
-                        @if($airlineId)
+                <select class="form-select fs-8 h-25px input rounded airline"  data-close-on-select="true"  data-placeholder="Select Airline">
+                    <option value="" selected disabled>Select Airline</option>
+                        @foreach ($groupedServices as $airlineId => $services)
                             @php($airline = $services->first()->airline)
-                            <option value="{{ $airline->id }}">{{ $airline->full_name }}</option>
-                        @endif
+                            <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                    data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                    {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                            </option>
                     @endforeach
                 </select>
             </div>
@@ -178,7 +179,7 @@
         @php($times=[])
         @foreach ($rosterServices as $rosterService)
         <div class="col-lg-3 col-sm-6 mt-3 text-center">
-            <div class="addSla" data-flight_id="{{ $rosterService->service->flight->id ?? ''}}" data-airline_id="{{ $rosterService->service->flight->airline_id ?? ''}}">
+            <div class="addSla" data-flight_id="{{ $rosterService->service->flight->id ?? $rosterService->flight_id ?? ''}}" data-airline_id="{{ $rosterService->service->flight->airline_id ?? ''}}">
                 <h5 class="mb-0">{{ dateTimeFormate($rosterService->sla_time_in ?? $rosterService->time_in, 'H:i') }} - {{ dateTimeFormate($rosterService->sla_time_out ?? $rosterService->time_out, 'H:i') }}</h5>
                 <div class="{{ $rosterService->service->sla_service->abbr ?? $rosterService->servicesairlinestaffwatch->abbr ?? ''}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"  style="min-width: max-content;padding:0.25rem 0.5rem !important">
                     <span class="d-flex">
@@ -231,6 +232,37 @@
 
 
 <script>
+        $(document).ready(function() {
+        $('.airline').select2({
+            dropdownAutoWidth: true,
+            templateResult: formatOption, // Customize option appearance
+            templateSelection: formatSelection // Customize selected item
+        });
+        // Format options with minimized spacing
+        function formatOption(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+            return $(
+                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+                </div>`
+            );
+        }
+        // Format the selected option
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+            return `${iata} | ${icao} | ${name}`;
+        }
+    });
     $(document).ready(function () {
         $('.totaltime').html(@json($totaltime));
         function formatMinutes(minutes) {
