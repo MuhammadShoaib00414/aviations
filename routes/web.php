@@ -522,6 +522,7 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('otp-by-station', [DashboardController::class, 'otpByStation']);
         Route::get('otp-by-airline', [DashboardController::class, 'otpByAirline']);
         Route::get('fetch-attendance', [DashboardController::class, 'fetchAttendance']);
+        Route::get('fetch-total-flights', [DashboardController::class, 'fetchTotalFlights']);
 
         Route::prefix('occ')->group(function () {
             Route::get('/flight-schedule', [FlightScheduleController::class, 'flightSchedule'])->name('occ.flightSchedule');
@@ -1209,6 +1210,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/admin/airline/delaycodes/update/{id}', [DelayCodeController::class, 'update'])->name('airline.delaycodes.update');
             Route::get('/admin/airline/delaycodes/fetch-data', [DelayCodeController::class, 'fetchData'])->name('airline.delaycodes.fetchData');
             Route::post('/admin/airline/delaycodes/updateentries', [DelayCodeController::class, 'updateSelectedEntries'])->name('airline.delaycodes.updateSelectedEntries');
+            Route::post('/admin/airline/delaycodes/updateType', [DelayCodeController::class, 'updateTypeData'])->name('airline.delaycodes.updateType');
             Route::get('/admin/airline/delaycodes/airlines', [DelayCodeController::class, 'getAirlines'])->name('airline.delaycodes.airlines');
             Route::get('/admin/airline/delaycodes/groups', [DelayCodeController::class, 'getGroups'])->name('airline.delaycodes.groups');
             Route::get('/admin/airline/delaycodes/emailnotificationgroups', [DelayCodeController::class, 'getEmailNotificationGroups'])->name('airline.delaycodes.emailnotificationgroups');
