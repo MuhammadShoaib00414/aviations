@@ -604,71 +604,82 @@
             }
 
             .collapsed {
-                flex: 0 0 auto !important;
-                width: 0% !important;
-                min-width: 0 !important;
-                max-width: 0 !important;
-                overflow: hidden !important;
-                opacity: 0;
+                flex: 0 0 40px !important;
+                width: 40px !important;
+                min-width: 40px !important;
+                max-width: 40px !important;
+                overflow: visible !important;
             }
 
-            .expanded-map {
-                flex: 0 0 auto !important;
-                width: 100% !important;
+            /* Map expansion classes */
+            .expanded-map-one {
+                flex: 0 0 calc(50% + 25% - 40px) !important;
+                width: calc(50% + 25% - 40px) !important;
             }
 
-            .half-expanded-map {
-                flex: 0 0 auto !important;
-                width: 79% !important;
+            .expanded-map-both {
+                flex: 0 0 calc(100% - 80px) !important;
+                width: calc(100% - 80px) !important;
             }
 
-            /* Panel toggle buttons - always visible */
-            .panel-toggle-btn {
-                position: absolute;
-                top: 50%;
-                transform: translateY(-50%);
-                z-index: 1000;
-                background: #0077b6;
-                color: white;
-                border: none;
-                width: 40px;
-                height: 40px;
-                border-radius: 50%;
+            .collapsed .collapsible-content {
+                display: none;
+            }
+
+            .collapsed .collapse-btn {
+                position: fixed !important;
+                top: 50% !important;
+                transform: translateY(-50%) !important;
+                z-index: 1000 !important;
+                width: 35px !important;
+                height: 35px !important;
+                background-color: rgba(0, 119, 182, 0.9) !important;
+                border: 2px solid rgba(255, 255, 255, 0.8) !important;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+            }
+
+            .collapsed .collapse-btn:hover {
+                background-color: rgba(0, 119, 182, 1) !important;
+                transform: translateY(-50%) scale(1.1) !important;
+            }
+
+            #arrivals-section.collapsed .collapse-btn {
+                left: 10px !important;
+            }
+
+            #departures-section.collapsed .collapse-btn {
+                right: 10px !important;
+            }
+
+            .collapsed .darkbluebgs {
+                display: none;
+            }
+
+            .collapse-btn {
+                transition: all 0.3s ease;
+                opacity: 0.8;
+                width: 30px;
+                height: 30px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                cursor: pointer;
-                font-size: 16px;
-                transition: all 0.3s ease;
-                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                border-radius: 50%;
+                background-color: rgba(255, 255, 255, 0.1) !important;
             }
 
-            .panel-toggle-btn:hover {
-                background: #005a8a;
+            .collapse-btn:hover {
+                opacity: 1;
+                background-color: rgba(255, 255, 255, 0.2) !important;
                 transform: translateY(-50%) scale(1.1);
-                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
             }
 
-            .panel-toggle-btn i {
+            .collapse-btn:focus {
+                outline: none;
+                box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+            }
+
+            .collapse-btn i {
                 transition: transform 0.3s ease;
-            }
-
-            /* Left toggle button positioning */
-            .left-toggle {
-                left: -20px;
-            }
-
-            .left-toggle.collapsed-state {
-                left: 10px;
-            }
-
-            /* Right toggle button positioning */
-            .right-toggle {
-                right: -20px;
-            }
-
-            .right-toggle.collapsed-state {
-                right: 10px;
             }
 
             /* Responsive adjustments */
@@ -677,13 +688,10 @@
                     display: none !important;
                 }
                 
-                .expanded-map,
-                .half-expanded-map {
+                .expanded-map-one,
+                .expanded-map-both {
                     width: 100% !important;
-                }
-
-                .panel-toggle-btn {
-                    display: none !important;
+                    flex: 0 0 100% !important;
                 }
             }
 
@@ -691,49 +699,30 @@
             .map {
                 transition: all 0.3s ease-in-out;
             }
-
-            /* Map container padding adjustments */
-            .map-container {
-                transition: padding-bottom 0.3s ease-in-out;
-            }
-
-            .map-container.both-collapsed {
-                padding-bottom: 50% !important;
-            }
-
-            .map-container.default-state {
-                padding-bottom: 75% !important;
-            }
         </style>
     @endpush
 
     <input class="form-control py-0 px-1 h-30px dateFilter" id="input_date" name="go_to_date"
         value="{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}"
         style="margin:0px;text-align: center;font-size: 14px;display: none;" type="text">
-        <div class="row position-relative">
-         <!-- Left Toggle Button (Always Visible) -->
-         <button class="panel-toggle-btn left-toggle" id="arrivals-toggle" title="Toggle Arrivals Panel">
-             <i class="fas fa-chevron-left" id="arrivals-icon"></i>
-         </button>
-         
-         <!-- Right Toggle Button (Always Visible) -->
-         <button class="panel-toggle-btn right-toggle" id="departures-toggle" title="Toggle Departures Panel">
-             <i class="fas fa-chevron-right" id="departures-icon"></i>
-         </button>
-
+                <div class="row">
          <div class="col-lg-3 col-sm-6 px-0 transition-all" id="arrivals-section">
             <div class="acheduleDiv">
                 <div
-                    class="d-flex justify-content-center flex-column align-items-center darkbluebgs text-light h-100px">
+                    class="d-flex justify-content-center flex-column align-items-center darkbluebgs text-light h-100px position-relative">
                     <div class="mt-5">
                         ARRIVALS
                     </div>
                     <div class="selected-airport mt-6">
-                        ALL
+                     Online Airport
                     </div>
+                    <!-- Collapse/Expand Icon for Arrivals -->
+                    <button class="collapse-btn position-absolute" id="arrivals-toggle" title="Collapse/Expand Arrivals Panel" style="right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: white; cursor: pointer; font-size: 16px; z-index: 10;">
+                        <i class="fas fa-chevron-left" id="arrivals-icon"></i>
+                    </button>
                 </div>
 
-                <div class="tab-pane bg-color-white w-100 arrivalFlightTab" id="ArrivalsFlightTab">
+                <div class="tab-pane bg-color-white w-100 arrivalFlightTab collapsible-content" id="ArrivalsFlightTab">
 
 
                     <div class="card-body p-1 " id="kt_chat_contacts_body">
@@ -774,7 +763,7 @@
                     @if ($currentUrl !== 'https://asg.avsysdev.com')
                         <a href="javascript:void(0)"
                             class="airport-link text-light {{ !request()->has('airport_id') ? 'fw-bold text-primary' : '' }}"
-                            data-airport-id="all">ALL</a>
+                            data-airport-id="all">Online Airport</a>
                         @if (count($airports) > 0)
                             |
                         @endif
@@ -796,7 +785,7 @@
                     @endif
 
                 </div>
-                <p class="mb-1">Last updated {{ $lastUpdatedTime }} </p>
+                <!-- <p class="mb-1">Last updated {{ $lastUpdatedTime }} </p> -->
                 <div
                     class="midHead text-light d-flex justify-content-between w-100 align-items-center position-relative">
                     <!-- Centered Date/Time Block -->
@@ -825,27 +814,31 @@
                 </div>
             </div>
             <div class="map position-relative w-100">
-                <div class="map-container default-state" style="position: relative; padding-bottom:75%; height: 0; overflow: hidden;">
+                <div style="position: relative; padding-bottom:75%; height: 0; overflow: hidden;">
                     <div id="map" style="position: absolute; top: 0; left: 0; width: 100%; height: 90%; border: 0;">
                     </div>
                 </div>
             </div>
 
         </div>
-                 <div class="col-lg-3 col-sm-6 px-0 transition-all" id="departures-section">
+        <div class="col-lg-3 col-sm-6 px-0 transition-all" id="departures-section">
             <div class="">
                 <div class="scheduleDiv">
                     <div
-                        class="d-flex justify-content-center flex-column align-items-center darkbluebgs text-light h-100px">
+                        class="d-flex justify-content-center flex-column align-items-center darkbluebgs text-light h-100px position-relative">
                         <div class="mt-5">
                             DEPARTURES
                         </div>
                         <div class="selected-airport mt-6">
-                            ALL
+                            Online Airport 
                         </div>
+                        <!-- Collapse/Expand Icon for Departures -->
+                        <button class="collapse-btn position-absolute" id="departures-toggle" title="Collapse/Expand Departures Panel" style="left: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: white; cursor: pointer; font-size: 16px; z-index: 10;">
+                            <i class="fas fa-chevron-right" id="departures-icon"></i>
+                        </button>
                     </div>
 
-                    <div class="tab-pane active bg-color-white w-100 departureFlightTab" id="DeparturesFlightTab">
+                    <div class="tab-pane active bg-color-white w-100 departureFlightTab collapsible-content" id="DeparturesFlightTab">
                         <div class="card-body p-1 " id="kt_chat_contacts_body">
                             <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
                                 data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
@@ -1173,56 +1166,38 @@
                 let arrivalsCollapsed = false;
                 let departuresCollapsed = false;
 
-                // Function to update map container padding
-                function updateMapContainerPadding() {
-                    const mapContainer = $('.map-container');
+                function updateMapWidth() {
+                    const mapSection = $('#map-section');
+                    
+                    // Remove all expansion classes first
+                    mapSection.removeClass('expanded-map-one expanded-map-both');
                     
                     if (arrivalsCollapsed && departuresCollapsed) {
-                        // Both panels collapsed - reduce padding to 50%
-                        mapContainer.removeClass('default-state').addClass('both-collapsed');
-                    } else {
-                        // At least one panel is open - use default padding of 75%
-                        mapContainer.removeClass('both-collapsed').addClass('default-state');
+                        // Both panels collapsed - map takes almost full width
+                        mapSection.addClass('expanded-map-both');
+                    } else if (arrivalsCollapsed || departuresCollapsed) {
+                        // One panel collapsed - map expands to fill that space
+                        mapSection.addClass('expanded-map-one');
                     }
+                    // If neither collapsed, map returns to normal width (no class needed)
                 }
 
                 // Handle arrivals section toggle
                 $('#arrivals-toggle').on('click', function() {
                     const arrivalsSection = $('#arrivals-section');
-                    const mapSection = $('#map-section');
                     const arrivalsIcon = $('#arrivals-icon');
-                    const arrivalsToggle = $(this);
                     
                     arrivalsCollapsed = !arrivalsCollapsed;
                     
                     if (arrivalsCollapsed) {
-                        // Collapse arrivals section
                         arrivalsSection.addClass('collapsed');
                         arrivalsIcon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
-                        arrivalsToggle.addClass('collapsed-state');
-                        
-                        // Adjust map width based on departures state
-                        if (departuresCollapsed) {
-                            mapSection.addClass('expanded-map').removeClass('half-expanded-map');
-                        } else {
-                            mapSection.addClass('half-expanded-map').removeClass('expanded-map');
-                        }
                     } else {
-                        // Expand arrivals section
                         arrivalsSection.removeClass('collapsed');
                         arrivalsIcon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
-                        arrivalsToggle.removeClass('collapsed-state');
-                        
-                        // Adjust map width based on departures state
-                        if (departuresCollapsed) {
-                            mapSection.addClass('half-expanded-map').removeClass('expanded-map');
-                        } else {
-                            mapSection.removeClass('expanded-map half-expanded-map');
-                        }
                     }
                     
-                    // Update map container padding
-                    updateMapContainerPadding();
+                    updateMapWidth();
                     
                     // Trigger map resize after animation
                     setTimeout(() => {
@@ -1235,40 +1210,19 @@
                 // Handle departures section toggle
                 $('#departures-toggle').on('click', function() {
                     const departuresSection = $('#departures-section');
-                    const mapSection = $('#map-section');
                     const departuresIcon = $('#departures-icon');
-                    const departuresToggle = $(this);
                     
                     departuresCollapsed = !departuresCollapsed;
                     
                     if (departuresCollapsed) {
-                        // Collapse departures section
                         departuresSection.addClass('collapsed');
                         departuresIcon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
-                        departuresToggle.addClass('collapsed-state');
-                        
-                        // Adjust map width based on arrivals state
-                        if (arrivalsCollapsed) {
-                            mapSection.addClass('expanded-map').removeClass('half-expanded-map');
-                        } else {
-                            mapSection.addClass('half-expanded-map').removeClass('expanded-map');
-                        }
                     } else {
-                        // Expand departures section
                         departuresSection.removeClass('collapsed');
                         departuresIcon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
-                        departuresToggle.removeClass('collapsed-state');
-                        
-                        // Adjust map width based on arrivals state
-                        if (arrivalsCollapsed) {
-                            mapSection.addClass('half-expanded-map').removeClass('expanded-map');
-                        } else {
-                            mapSection.removeClass('expanded-map half-expanded-map');
-                        }
                     }
                     
-                    // Update map container padding
-                    updateMapContainerPadding();
+                    updateMapWidth();
                     
                     // Trigger map resize after animation
                     setTimeout(() => {
@@ -1281,7 +1235,6 @@
                 // Handle ESC key to expand all sections
                 $(document).on('keydown', function(e) {
                     if (e.key === 'Escape' && (arrivalsCollapsed || departuresCollapsed)) {
-                        // Expand all sections
                         if (arrivalsCollapsed) {
                             $('#arrivals-toggle').trigger('click');
                         }
@@ -1316,7 +1269,7 @@
             }
 
             $(document).ready(function () {
-                // Collapsible sections functionality
+                // Initialize collapsible sections
                 initializeCollapsibleSections();
 
                 const $searchContainer = $('.flightSearchContainer');

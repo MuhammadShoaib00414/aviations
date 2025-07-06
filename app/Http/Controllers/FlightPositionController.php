@@ -418,7 +418,8 @@ class FlightPositionController extends Controller
                 'pax_tooltip' => $pax_tooltip,
                 'total_bags' => $total_bags,
                 'airline_lata' => $airline_lata,
-                'mobile_logo' => $mobile_logo
+                'mobile_logo' => $mobile_logo,
+                'last_updated_date' => $last_updated_date
             ]);
 
 
@@ -601,10 +602,12 @@ class FlightPositionController extends Controller
                     <div class="fs-9 text-start">'  . $data['flight_info'] .'</div>
                             <div class="mb-0 text-start">' . $data['departureAirport'] . '-' . $data['arrivalAirport']  .  '</div>
                             <div class="mb-0 text-start">' . $eta_display . '</div>
+                            <div class="mb-0 text-right"> ' . $data['last_updated_date']->format('H:i') . '</div>
                         </div>
                     </div>
                 </div>';
         
+        // dd($flightInfoHtml);
         // Add baggage info as separate element if available
         // if (!empty($bags_info)) {
         //     $flightInfoHtml .= ' ' . $bags_info;
@@ -721,7 +724,7 @@ class FlightPositionController extends Controller
 
         // Append last update time to tooltip if available
         if ($last_updated_date && $last_updated_date != "--") {
-            $tooltip_timings .= '<span style="position: absolute; bottom: -4px; right: 5px; font-size: 9px; color: grey; padding: 3px 6px; border-radius: 4px; z-index: 999;margin-top:5px">Last Updated: ' . $last_updated_date->format('H:i') . '</span>';
+            // $tooltip_timings .= '<span style="position: absolute; bottom: -4px; right: 5px; font-size: 9px; color: grey; padding: 3px 6px; border-radius: 4px; z-index: 999;margin-top:5px">Last Updated: ' . $last_updated_date->format('H:i') . '</span>';
         }
 
         return [
