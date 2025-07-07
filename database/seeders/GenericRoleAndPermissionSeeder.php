@@ -246,6 +246,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Device Registration' => [
                     'Register Devices' => [
                         'View',
+                        'Edit',
                         'Delete',
                     ],
                     'Pending Devices' => [
