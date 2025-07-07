@@ -2543,7 +2543,7 @@
                     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
                     text-align: center;
                     pointer-events: none;
-                    min-width: 75px;
+                    min-width: 55px;
                     position: relative;
                     font-weight: bolder;
                     line-height: 1.2;
