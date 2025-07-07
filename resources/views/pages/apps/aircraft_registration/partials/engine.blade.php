@@ -85,7 +85,7 @@
         </tbody>
     </table>
 </div>
-
+{{-- 
 <div class="col-lg-12 col-md-12 col-12">
     <nav aria-label="Page navigation">
         <ul class="pagination justify-content-start mb-2">
@@ -93,3 +93,4 @@
         </ul>
     </nav>
 </div>
+--}}
