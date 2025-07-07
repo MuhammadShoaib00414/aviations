@@ -5076,14 +5076,62 @@ if (!function_exists('getFlightData')) {
                                 $history_data['aircraft_type_id'] = $aircraft_type->id;
                                 $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                             } else {
-                                $aircraft_type = AircraftType::create([
-                                    'airline_id' => $flight_q->airline_id,
-                                    'icao' => $result['aircraft'],
-                                ]);
-                                $update_data['aircraft_type_id'] = $aircraft_type->id;
+                                $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($result) {
+                                        $q->where('icao', $result['aircraft'])
+                                            ->orWhere('iata', $result['aircraft']);
+                                    })->first();
+                                if (!empty($mat)) {
+                                    $aircraft_type = AircraftType::create([
+                                        'airline_id' => $flight_q->airline_id,
+                                        'aircraft_type_master_id' => $mat->id,
+                                        'name' => $mat->name,
+                                        'icao' => $mat->icao,
+                                        'iata_name' => $mat->iata,
+                                        'creation_source'  =>  'getFlightData',
+                                    ]);
+                                    if (!empty($aircraft_type)) {
+                                        $update_data['aircraft_type_id'] = $aircraft_type->id;
 
-                                $history_data['aircraft_type_id'] = $aircraft_type->id;
-                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                        $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                        $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                    }
+                                } else {
+                                    $icao = null;
+                                    $iata = null;
+                                    if (strlen($result['aircraft']) == 3) {
+                                        $iata = $result['aircraft'];
+                                    } else {
+                                        $icao = $result['aircraft'];
+                                    }
+                                    $mat = \App\Models\Admin\MasterAircraftType::create([
+                                        'icao' => $icao,
+                                        'iata' => $iata,
+                                    ]);
+
+                                    if (!empty($mat)) {
+                                        $aircraft_type = AircraftType::create([
+                                            'airline_id' => $flight_q->airline_id,
+                                            'aircraft_type_master_id' => $mat->id,
+                                            'icao' => $mat->icao,
+                                            'iata' => $mat->iata,
+                                            'creation_source'  =>  'getFlightData',
+                                        ]);
+                                        if (!empty($aircraft_type)) {
+                                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                            $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                            $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                        }
+                                    }
+                                }
+                                // $aircraft_type = AircraftType::create([
+                                //     'airline_id' => $flight_q->airline_id,
+                                //     'icao' => $result['aircraft'],
+                                // ]);
+                                // $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                // $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                // $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                             }
                         }
                         // dd($result);
@@ -5640,14 +5688,62 @@ if (!function_exists('getFlightDataApi')) {
                                     $history_data['aircraft_type_id'] = $aircraft_type->id;
                                     $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                                 } else {
-                                    $aircraft_type = AircraftType::create([
+                                    /*$aircraft_type = AircraftType::create([
                                         'airline_id' => $flight_q->airline_id,
                                         'icao' => $flight_data['aircraft_type'],
                                     ]);
                                     $update_data['aircraft_type_id'] = $aircraft_type->id;
 
                                     $history_data['aircraft_type_id'] = $aircraft_type->id;
-                                    $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                    $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;*/
+                                    $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($flight_data) {
+                                        $q->where('icao', $flight_data['aircraft_type'])
+                                            ->orWhere('iata', $flight_data['aircraft_type']);
+                                    })->first();
+                                    if (!empty($mat)) {
+                                        $aircraft_type = AircraftType::create([
+                                            'airline_id' => $flight_q->airline_id,
+                                            'aircraft_type_master_id' => $mat->id,
+                                            'name' => $mat->name,
+                                            'icao' => $mat->icao,
+                                            'iata_name' => $mat->iata,
+                                            'creation_source'  =>  'getFlightDataApi',
+                                        ]);
+                                        if (!empty($aircraft_type)) {
+                                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                            $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                            $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                        }
+                                    } else {
+                                        $icao = null;
+                                        $iata = null;
+                                        if (strlen($flight_data['aircraft_type']) == 3) {
+                                            $iata = $flight_data['aircraft_type'];
+                                        } else {
+                                            $icao = $flight_data['aircraft_type'];
+                                        }
+                                        $mat = \App\Models\Admin\MasterAircraftType::create([
+                                            'icao' => $icao,
+                                            'iata' => $iata,
+                                        ]);
+
+                                        if (!empty($mat)) {
+                                            $aircraft_type = AircraftType::create([
+                                                'airline_id' => $flight_q->airline_id,
+                                                'aircraft_type_master_id' => $mat->id,
+                                                'icao' => $mat->icao,
+                                                'iata' => $mat->iata,
+                                                'creation_source'  =>  'getFlightDataApi',
+                                            ]);
+                                            if (!empty($aircraft_type)) {
+                                                $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                                $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                            }
+                                        }
+                                    }
                                 }
                             }
 
@@ -5889,7 +5985,7 @@ if (!function_exists('updateFlightStackDataApi')) {
                                 $history_data['aircraft_type_id'] = $aircraft_type->id;
                                 $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                             } else {
-                                $aircraft_type = AircraftType::create([
+                                /*$aircraft_type = AircraftType::create([
                                     'airline_id' => $flight_q->airline_id,
                                     'icao' => $flight_data['aircraft']['icao'],
                                     'iata_name' => $flight_data['aircraft']['iata'],
@@ -5897,7 +5993,49 @@ if (!function_exists('updateFlightStackDataApi')) {
 
                                 $update_data['aircraft_type_id'] = $aircraft_type->id;
                                 $history_data['aircraft_type_id'] = $aircraft_type->id;
-                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;*/
+                                $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($flight_data) {
+                                    $q->where('icao', $flight_data['aircraft']['icao'])
+                                        ->orWhere('iata', $flight_data['aircraft']['iata']);
+                                    })->first();
+                                if (!empty($mat)) {
+                                    $aircraft_type = AircraftType::create([
+                                        'airline_id' => $flight_q->airline_id,
+                                        'aircraft_type_master_id' => $mat->id,
+                                        'name' => $mat->name,
+                                        'icao' => $mat->icao,
+                                        'iata_name' => $mat->iata,
+                                        'creation_source'  =>  'updateFlightStackDataApi',
+                                    ]);
+                                    if (!empty($aircraft_type)) {
+                                        $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                        $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                        $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                    }
+                                } else {
+                                    
+                                    $mat = \App\Models\Admin\MasterAircraftType::create([
+                                        'icao' => $flight_data['aircraft']['icao'],
+                                        'iata' => $flight_data['aircraft']['iata'],
+                                    ]);
+
+                                    if (!empty($mat)) {
+                                        $aircraft_type = AircraftType::create([
+                                            'airline_id' => $flight_q->airline_id,
+                                            'aircraft_type_master_id' => $mat->id,
+                                            'icao' => $mat->icao,
+                                            'iata' => $mat->iata,
+                                            'creation_source'  =>  'updateFlightStackDataApi',
+                                        ]);
+                                        if (!empty($aircraft_type)) {
+                                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                            $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                            $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -6493,6 +6631,7 @@ if (!function_exists('updateFlightData12AM')) {
                                                 'name' => $mat->name,
                                                 'icao' => $mat->icao,
                                                 'iata_name' => $mat->iata,
+                                                'creation_source'  =>  'updateFlightData12AM',
                                             ]);
                                             if (!empty($aircraft_type)) {
                                                 $update_data['aircraft_type_id'] = $aircraft_type->id;
@@ -6518,6 +6657,7 @@ if (!function_exists('updateFlightData12AM')) {
                                                     'aircraft_type_master_id' => $mat->id,
                                                     'icao' => $mat->icao,
                                                     'iata' => $mat->iata,
+                                                    'creation_source'  =>  'updateFlightData12AM',
                                                 ]);
                                                 if (!empty($aircraft_type)) {
                                                     $update_data['aircraft_type_id'] = $aircraft_type->id;
@@ -6871,6 +7011,7 @@ if (!function_exists('flightAware15Min')) {
                                     'name' => $mat->name,
                                     'icao' => $mat->icao,
                                     'iata_name' => $mat->iata,
+                                    'creation_source'  =>  'flightAware15Min',
                                 ]);
                                 if (!empty($aircraft_type)) {
                                     $update_data['aircraft_type_id'] = $aircraft_type->id;
@@ -6896,6 +7037,7 @@ if (!function_exists('flightAware15Min')) {
                                         'aircraft_type_master_id' => $mat->id,
                                         'icao' => $mat->icao,
                                         'iata' => $mat->iata,
+                                        'creation_source'  =>  'flightAware15Min',
                                     ]);
                                     if (!empty($aircraft_type)) {
                                         $update_data['aircraft_type_id'] = $aircraft_type->id;
@@ -7113,7 +7255,7 @@ if (!function_exists('processAeroDataBox')) {
                         $history_data['aircraft_type_id'] = $aircraft_type->id;
                         $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                     } else {
-                        $mat = \App\Models\Admin\MasterAircraftType::where('name', $flight_data['aircraft']['model'])->first();
+                        /*$mat = \App\Models\Admin\MasterAircraftType::where('name', $flight_data['aircraft']['model'])->first();
                         if (!empty($mat)) {
                             $aircraft_type = AircraftType::create([
                                 'airline_id' => $flight_q->airline_id,
@@ -7126,6 +7268,54 @@ if (!function_exists('processAeroDataBox')) {
                                 $update_data['aircraft_type_id'] = $aircraft_type->id;
                                 $history_data['aircraft_type_id'] = $aircraft_type->id;
                                 $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                            }
+                        }*/
+                        $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($flight_data) {
+                                $q->where('icao', $flight_data['aircraft']['model'])
+                                    ->orWhere('iata', $flight_data['aircraft']['model']);
+                            })->first();
+                        if (!empty($mat)) {
+                            $aircraft_type = AircraftType::create([
+                                'airline_id' => $flight_q->airline_id,
+                                'aircraft_type_master_id' => $mat->id,
+                                'name' => $mat->name,
+                                'icao' => $mat->icao,
+                                'iata_name' => $mat->iata,
+                                'creation_source'  =>  'processAeroDataBox',
+                            ]);
+                            if (!empty($aircraft_type)) {
+                                $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                            }
+                        } else {
+                            $icao = null;
+                            $iata = null;
+                            if (strlen($flight_data['aircraft']['model']) == 3) {
+                                $iata = $flight_data['aircraft']['model'];
+                            } else {
+                                $icao = $flight_data['aircraft']['model'];
+                            }
+                            $mat = \App\Models\Admin\MasterAircraftType::create([
+                                'icao' => $icao,
+                                'iata' => $iata,
+                            ]);
+
+                            if (!empty($mat)) {
+                                $aircraft_type = AircraftType::create([
+                                    'airline_id' => $flight_q->airline_id,
+                                    'aircraft_type_master_id' => $mat->id,
+                                    'icao' => $mat->icao,
+                                    'iata' => $mat->iata,
+                                    'creation_source'  =>  'processAeroDataBox',
+                                ]);
+                                if (!empty($aircraft_type)) {
+                                    $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                    $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                    $history_data['old_aircraft_type_id'] = $flight->aircraft_type_id;
+                                }
                             }
                         }
                     }
@@ -7527,6 +7717,7 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                                     'name' => $mat->name,
                                     'icao' => $mat->icao,
                                     'iata_name' => $mat->iata,
+                                    'creation_source'  =>  'updateFlightByFlightAwareJob',
                                 ]);
                                 if (!empty($aircraft_type)) {
                                     $update_data['aircraft_type_id'] = $aircraft_type->id;
@@ -7552,6 +7743,7 @@ if (!function_exists('updateFlightByFlightAwareJob')) {
                                         'aircraft_type_master_id' => $mat->id,
                                         'icao' => $mat->icao,
                                         'iata' => $mat->iata,
+                                        'creation_source'  =>  'updateFlightByFlightAwareJob',
                                     ]);
                                     if (!empty($aircraft_type)) {
                                         $update_data['aircraft_type_id'] = $aircraft_type->id;
@@ -8048,6 +8240,7 @@ if (!function_exists('updateFlight')) {
                                     'name' => $mat->name,
                                     'icao' => $mat->icao,
                                     'iata_name' => $mat->iata,
+                                    'creation_source'  =>  'updateFlight',
                                 ]);
                                 if (!empty($aircraft_type)) {
                                     $update_data['aircraft_type_id'] = $aircraft_type->id;
@@ -8074,6 +8267,7 @@ if (!function_exists('updateFlight')) {
                                         'aircraft_type_master_id' => $mat->id,
                                         'icao' => $mat->icao,
                                         'iata' => $mat->iata,
+                                        'creation_source'  =>  'updateFlight',
                                     ]);
                                     if (!empty($aircraft_type)) {
                                         $update_data['aircraft_type_id'] = $aircraft_type->id;
@@ -8323,11 +8517,53 @@ if (!function_exists("createFlightByFlightRadar")) {
                 if ($aircraft_type) {
                     $update_data['aircraft_type_id'] = $aircraft_type->id;
                 } else {
-                    $aircraft_type = AircraftType::create([
+                    /*$aircraft_type = AircraftType::create([
                         'airline_id' => $airline_id,
                         'icao' => $fr_result['aircraft'],
                     ]);
-                    $update_data['aircraft_type_id'] = $aircraft_type->id;
+                    $update_data['aircraft_type_id'] = $aircraft_type->id;*/
+                    $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($fr_result) {
+                        $q->where('icao', $fr_result['aircraft'])
+                            ->orWhere('iata', $fr_result['aircraft']);
+                    })->first();
+                    if (!empty($mat)) {
+                        $aircraft_type = AircraftType::create([
+                            'airline_id' => $airline_id,
+                            'aircraft_type_master_id' => $mat->id,
+                            'name' => $mat->name,
+                            'icao' => $mat->icao,
+                            'iata_name' => $mat->iata,
+                            'creation_source'  =>  'createFlightByFlightRadar',
+                        ]);
+                        if (!empty($aircraft_type)) {
+                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+                        }
+                    } else {
+                        $icao = null;
+                        $iata = null;
+                        if (strlen($fr_result['aircraft']) == 3) {
+                            $iata = $fr_result['aircraft'];
+                        } else {
+                            $icao = $fr_result['aircraft'];
+                        }
+                        $mat = \App\Models\Admin\MasterAircraftType::create([
+                            'icao' => $icao,
+                            'iata' => $iata,
+                        ]);
+
+                        if (!empty($mat)) {
+                            $aircraft_type = AircraftType::create([
+                                'airline_id' => $airline_id,
+                                'aircraft_type_master_id' => $mat->id,
+                                'icao' => $mat->icao,
+                                'iata' => $mat->iata,
+                                'creation_source'  =>  'createFlightByFlightRadar',
+                            ]);
+                            if (!empty($aircraft_type)) {
+                                $update_data['aircraft_type_id'] = $aircraft_type->id;
+                            }
+                        }
+                    }
                 }
             }
 
@@ -8495,11 +8731,53 @@ if (!function_exists("flightDiverted")) {
                             if ($aircraft_type) {
                                 $update_data['aircraft_type_id'] = $aircraft_type->id;
                             } else {
-                                $aircraft_type = AircraftType::create([
+                                /*$aircraft_type = AircraftType::create([
                                     'airline_id' => $airline_id,
                                     'icao' => $datum['aircraft'],
                                 ]);
-                                $update_data['aircraft_type_id'] = $aircraft_type->id;
+                                $update_data['aircraft_type_id'] = $aircraft_type->id;*/
+                                $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($datum) {
+                                    $q->where('icao', $datum['aircraft'])
+                                        ->orWhere('iata', $datum['aircraft']);
+                                })->first();
+                                if (!empty($mat)) {
+                                    $aircraft_type = AircraftType::create([
+                                        'airline_id' => $airline_id,
+                                        'aircraft_type_master_id' => $mat->id,
+                                        'name' => $mat->name,
+                                        'icao' => $mat->icao,
+                                        'iata_name' => $mat->iata,
+                                        'creation_source'  =>  'flightDiverted',
+                                    ]);
+                                    if (!empty($aircraft_type)) {
+                                        $update_data['aircraft_type_id'] = $aircraft_type->id;
+                                    }
+                                } else {
+                                    $icao = null;
+                                    $iata = null;
+                                    if (strlen($datum['aircraft']) == 3) {
+                                        $iata = $datum['aircraft'];
+                                    } else {
+                                        $icao = $datum['aircraft'];
+                                    }
+                                    $mat = \App\Models\Admin\MasterAircraftType::create([
+                                        'icao' => $icao,
+                                        'iata' => $iata,
+                                    ]);
+
+                                    if (!empty($mat)) {
+                                        $aircraft_type = AircraftType::create([
+                                            'airline_id' => $airline_id,
+                                            'aircraft_type_master_id' => $mat->id,
+                                            'icao' => $mat->icao,
+                                            'iata' => $mat->iata,
+                                            'creation_source'  =>  'flightDiverted',
+                                        ]);
+                                        if (!empty($aircraft_type)) {
+                                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -8783,14 +9061,62 @@ if (!function_exists('getFlightScheduleData')) {
                                 $history_data['aircraft_type_id'] = $aircraft_type->id;
                                 $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                             } else {
-                                $aircraft_type = AircraftType::create([
+                                /*$aircraft_type = AircraftType::create([
                                     'airline_id' => $flight_q->airline_id,
                                     'icao' => $result['aircraft'],
                                 ]);
                                 $update_data['aircraft_type_id'] = $aircraft_type->id;
 
                                 $history_data['aircraft_type_id'] = $aircraft_type->id;
-                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;*/
+                                $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($result) {
+                                    $q->where('icao', $result['aircraft'])
+                                        ->orWhere('iata', $result['aircraft']);
+                                })->first();
+                                if (!empty($mat)) {
+                                    $aircraft_type = AircraftType::create([
+                                        'airline_id' => $flight_q->airline_id,
+                                        'aircraft_type_master_id' => $mat->id,
+                                        'name' => $mat->name,
+                                        'icao' => $mat->icao,
+                                        'iata_name' => $mat->iata,
+                                        'creation_source'  =>  'getFlightScheduleData',
+                                    ]);
+                                    if (!empty($aircraft_type)) {
+                                        $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                        $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                        $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                    }
+                                } else {
+                                    $icao = null;
+                                    $iata = null;
+                                    if (strlen($result['aircraft']) == 3) {
+                                        $iata = $result['aircraft'];
+                                    } else {
+                                        $icao = $result['aircraft'];
+                                    }
+                                    $mat = \App\Models\Admin\MasterAircraftType::create([
+                                        'icao' => $icao,
+                                        'iata' => $iata,
+                                    ]);
+
+                                    if (!empty($mat)) {
+                                        $aircraft_type = AircraftType::create([
+                                            'airline_id' => $flight_q->airline_id,
+                                            'aircraft_type_master_id' => $mat->id,
+                                            'icao' => $mat->icao,
+                                            'iata' => $mat->iata,
+                                            'creation_source'  =>  'getFlightScheduleData',
+                                        ]);
+                                        if (!empty($aircraft_type)) {
+                                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                            $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                            $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -9091,14 +9417,62 @@ if (!function_exists('getFlightSDTThreeHoursData')) {
                                 $history_data['aircraft_type_id'] = $aircraft_type->id;
                                 $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                             } else {
-                                $aircraft_type = AircraftType::create([
+                                /*$aircraft_type = AircraftType::create([
                                     'airline_id' => $flight_q->airline_id,
                                     'icao' => $result['aircraft'],
                                 ]);
                                 $update_data['aircraft_type_id'] = $aircraft_type->id;
 
                                 $history_data['aircraft_type_id'] = $aircraft_type->id;
-                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id*/;
+                                $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($result) {
+                                    $q->where('icao', $result['aircraft'])
+                                        ->orWhere('iata', $result['aircraft']);
+                                })->first();
+                                if (!empty($mat)) {
+                                    $aircraft_type = AircraftType::create([
+                                        'airline_id' => $flight_q->airline_id,
+                                        'aircraft_type_master_id' => $mat->id,
+                                        'name' => $mat->name,
+                                        'icao' => $mat->icao,
+                                        'iata_name' => $mat->iata,
+                                        'creation_source'  =>  'getFlightSDTThreeHoursData',
+                                    ]);
+                                    if (!empty($aircraft_type)) {
+                                        $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                        $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                        $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                    }
+                                } else {
+                                    $icao = null;
+                                    $iata = null;
+                                    if (strlen($result['aircraft']) == 3) {
+                                        $iata = $result['aircraft'];
+                                    } else {
+                                        $icao = $result['aircraft'];
+                                    }
+                                    $mat = \App\Models\Admin\MasterAircraftType::create([
+                                        'icao' => $icao,
+                                        'iata' => $iata,
+                                    ]);
+
+                                    if (!empty($mat)) {
+                                        $aircraft_type = AircraftType::create([
+                                            'airline_id' => $flight_q->airline_id,
+                                            'aircraft_type_master_id' => $mat->id,
+                                            'icao' => $mat->icao,
+                                            'iata' => $mat->iata,
+                                            'creation_source'  =>  'getFlightSDTThreeHoursData',
+                                        ]);
+                                        if (!empty($aircraft_type)) {
+                                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                            $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                            $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -9399,14 +9773,62 @@ if (!function_exists('getFlightSDTOneHourData')) {
                                 $history_data['aircraft_type_id'] = $aircraft_type->id;
                                 $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                             } else {
-                                $aircraft_type = AircraftType::create([
+                                /*$aircraft_type = AircraftType::create([
                                     'airline_id' => $flight_q->airline_id,
                                     'icao' => $result['aircraft'],
                                 ]);
                                 $update_data['aircraft_type_id'] = $aircraft_type->id;
 
                                 $history_data['aircraft_type_id'] = $aircraft_type->id;
-                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;*/
+                                $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($result) {
+                                    $q->where('icao', $result['aircraft'])
+                                        ->orWhere('iata', $result['aircraft']);
+                                })->first();
+                                if (!empty($mat)) {
+                                    $aircraft_type = AircraftType::create([
+                                        'airline_id' => $flight_q->airline_id,
+                                        'aircraft_type_master_id' => $mat->id,
+                                        'name' => $mat->name,
+                                        'icao' => $mat->icao,
+                                        'iata_name' => $mat->iata,
+                                        'creation_source'  =>  'getFlightSDTOneHourData',
+                                    ]);
+                                    if (!empty($aircraft_type)) {
+                                        $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                        $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                        $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                    }
+                                } else {
+                                    $icao = null;
+                                    $iata = null;
+                                    if (strlen($result['aircraft']) == 3) {
+                                        $iata = $result['aircraft'];
+                                    } else {
+                                        $icao = $result['aircraft'];
+                                    }
+                                    $mat = \App\Models\Admin\MasterAircraftType::create([
+                                        'icao' => $icao,
+                                        'iata' => $iata,
+                                    ]);
+
+                                    if (!empty($mat)) {
+                                        $aircraft_type = AircraftType::create([
+                                            'airline_id' => $flight_q->airline_id,
+                                            'aircraft_type_master_id' => $mat->id,
+                                            'icao' => $mat->icao,
+                                            'iata' => $mat->iata,
+                                            'creation_source'  =>  'getFlightSDTOneHourData',
+                                        ]);
+                                        if (!empty($aircraft_type)) {
+                                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                            $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                            $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -9617,7 +10039,7 @@ if (!function_exists('getFlighteraNet')) {
                         }
 
                         if (empty($flight_q->aircraft_type_id) && !empty($result['aircraft'])) {
-                            $aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
+                            /*$aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
                                 ->where('icao', $result['aircraft'])
                                 ->first();
                             if ($aircraft_type) {
@@ -9628,6 +10050,67 @@ if (!function_exists('getFlighteraNet')) {
                                     'icao' => $result['aircraft'],
                                 ]);
                                 $update_data['aircraft_type_id'] = $aircraft_type->id;
+                            }*/
+                            $aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
+                                ->where(function ($q) use ($result) {
+                                    $q->where('icao', $result['aircraft'])
+                                        ->orWhere('iata_name', $result['aircraft']);
+                                })
+                                ->first();
+                            if ($aircraft_type) {
+                                $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                            } else {
+                                $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($result) {
+                                    $q->where('icao', $result['aircraft'])
+                                        ->orWhere('iata', $result['aircraft']);
+                                })->first();
+                                if (!empty($mat)) {
+                                    $aircraft_type = AircraftType::create([
+                                        'airline_id' => $flight_q->airline_id,
+                                        'aircraft_type_master_id' => $mat->id,
+                                        'name' => $mat->name,
+                                        'icao' => $mat->icao,
+                                        'iata_name' => $mat->iata,
+                                        'creation_source'  =>  'getFlighteraNet',
+                                    ]);
+                                    if (!empty($aircraft_type)) {
+                                        $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                        $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                        $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                    }
+                                } else {
+                                    $icao = null;
+                                    $iata = null;
+                                    if (strlen($result['aircraft']) == 3) {
+                                        $iata = $result['aircraft'];
+                                    } else {
+                                        $icao = $result['aircraft'];
+                                    }
+                                    $mat = \App\Models\Admin\MasterAircraftType::create([
+                                        'icao' => $icao,
+                                        'iata' => $iata,
+                                    ]);
+
+                                    if (!empty($mat)) {
+                                        $aircraft_type = AircraftType::create([
+                                            'airline_id' => $flight_q->airline_id,
+                                            'aircraft_type_master_id' => $mat->id,
+                                            'icao' => $mat->icao,
+                                            'iata' => $mat->iata,
+                                            'creation_source'  =>  'getFlighteraNet',
+                                        ]);
+                                        if (!empty($aircraft_type)) {
+                                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                            $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                            $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -12370,6 +12853,7 @@ if (!function_exists('insertCRFFlight')) {
                                             'name' => $mat->name,
                                             'icao' => $mat->icao,
                                             'iata_name' => $mat->iata,
+                                            'creation_source'  =>  'insertCRFFlight',
                                         ]);
                                         if (!empty($aircraft_type)) {
                                             $update_data['aircraft_type_id'] = $aircraft_type->id;
@@ -12393,6 +12877,7 @@ if (!function_exists('insertCRFFlight')) {
                                                 'aircraft_type_master_id' => $mat->id,
                                                 'icao' => $mat->icao,
                                                 'iata' => $mat->iata,
+                                                'creation_source'  =>  'insertCRFFlight',
                                             ]);
                                             if (!empty($aircraft_type)) {
                                                 $update_data['aircraft_type_id'] = $aircraft_type->id;
