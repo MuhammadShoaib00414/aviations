@@ -604,17 +604,17 @@
             }
 
             .collapsed {
-                flex: 0 0 40px !important;
-                width: 40px !important;
-                min-width: 40px !important;
-                max-width: 40px !important;
+                flex: 0 0 1px !important;
+                width: 1px !important;
+                min-width: 1px !important;
+                max-width: 1px !important;
                 overflow: visible !important;
             }
 
             /* Map expansion classes */
             .expanded-map-one {
-                flex: 0 0 calc(50% + 25% - 40px) !important;
-                width: calc(50% + 25% - 40px) !important;
+                flex: 0 0 calc(50% + 30.7% - 40px) !important;
+                width: calc(50% + 30% - 40px) !important;
             }
 
             .expanded-map-both {
@@ -623,7 +623,7 @@
             }
 
             .collapsed .collapsible-content {
-                display: none;
+                display: none !important;
             }
 
             .collapsed .collapse-btn {
@@ -658,18 +658,22 @@
             .collapse-btn {
                 transition: all 0.3s ease;
                 opacity: 0.8;
-                width: 30px;
-                height: 30px;
+                width: 35px;
+                height: 35px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 border-radius: 50%;
-                background-color: rgba(255, 255, 255, 0.1) !important;
+                background-color: rgba(0, 119, 182, 0.9) !important;
+                border: 2px solid rgba(255, 255, 255, 0.8) !important;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
             }
 
             .collapse-btn:hover {
                 opacity: 1;
-                background-color: rgba(255, 255, 255, 0.2) !important;
+                    background-color: rgba(0, 119, 182, 1) !important;
+                border: 2px solid rgba(255, 255, 255, 0.8) !important;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
                 transform: translateY(-50%) scale(1.1);
             }
 
@@ -707,19 +711,19 @@
         style="margin:0px;text-align: center;font-size: 14px;display: none;" type="text">
                 <div class="row">
          <div class="col-lg-3 col-sm-6 px-0 transition-all" id="arrivals-section">
-            <div class="acheduleDiv">
+            <div class="acheduleDiv position-relative">
+                <!-- Collapse/Expand Icon for Arrivals -->
+                <button class="collapse-btn position-fixed" id="arrivals-toggle" title="Collapse/Expand Arrivals Panel" style="left: 5px; top: 50%; transform: translateY(-50%); background: none; border: none; color: white; cursor: pointer; font-size: 16px; z-index: 10;">
+                    <i class="fas fa-chevron-left" id="arrivals-icon"></i>
+                </button>
                 <div
-                    class="d-flex justify-content-center flex-column align-items-center darkbluebgs text-light h-100px position-relative">
+                    class="d-flex justify-content-center flex-column align-items-center darkbluebgs text-light h-100px collapsible-content">
                     <div class="mt-5">
                         ARRIVALS
                     </div>
                     <div class="selected-airport mt-6">
-                     Online Airport
+                     ALL
                     </div>
-                    <!-- Collapse/Expand Icon for Arrivals -->
-                    <button class="collapse-btn position-absolute" id="arrivals-toggle" title="Collapse/Expand Arrivals Panel" style="right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: white; cursor: pointer; font-size: 16px; z-index: 10;">
-                        <i class="fas fa-chevron-left" id="arrivals-icon"></i>
-                    </button>
                 </div>
 
                 <div class="tab-pane bg-color-white w-100 arrivalFlightTab collapsible-content" id="ArrivalsFlightTab">
@@ -763,7 +767,7 @@
                     @if ($currentUrl !== 'https://asg.avsysdev.com')
                         <a href="javascript:void(0)"
                             class="airport-link text-light {{ !request()->has('airport_id') ? 'fw-bold text-primary' : '' }}"
-                            data-airport-id="all">Online Airport</a>
+                            data-airport-id="all">ALL</a>
                         @if (count($airports) > 0)
                             |
                         @endif
@@ -823,19 +827,19 @@
         </div>
         <div class="col-lg-3 col-sm-6 px-0 transition-all" id="departures-section">
             <div class="">
-                <div class="scheduleDiv">
+                <div class="scheduleDiv position-relative">
+                    <!-- Collapse/Expand Icon for Departures -->
+                    <button class="collapse-btn position-fixed" id="departures-toggle" title="Collapse/Expand Departures Panel" style="right: 5px; top: 50%; transform: translateY(-50%); background: none; border: none; color: white; cursor: pointer; font-size: 16px; z-index: 10;">
+                        <i class="fas fa-chevron-right" id="departures-icon"></i>
+                    </button>
                     <div
-                        class="d-flex justify-content-center flex-column align-items-center darkbluebgs text-light h-100px position-relative">
+                        class="d-flex justify-content-center flex-column align-items-center darkbluebgs text-light h-100px collapsible-content">
                         <div class="mt-5">
                             DEPARTURES
                         </div>
                         <div class="selected-airport mt-6">
-                            Online Airport 
+                            ALL 
                         </div>
-                        <!-- Collapse/Expand Icon for Departures -->
-                        <button class="collapse-btn position-absolute" id="departures-toggle" title="Collapse/Expand Departures Panel" style="left: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: white; cursor: pointer; font-size: 16px; z-index: 10;">
-                            <i class="fas fa-chevron-right" id="departures-icon"></i>
-                        </button>
                     </div>
 
                     <div class="tab-pane active bg-color-white w-100 departureFlightTab collapsible-content" id="DeparturesFlightTab">
@@ -2443,7 +2447,7 @@
             // Add layer control for airports
             const overlayMaps = {
                 "Handling Airports": airportLayers.handling,
-                "All Airports": airportLayers.all,
+                "Online Airports": airportLayers.all,
                 // "Regular Airports": airportLayers.regular
             };
 
@@ -2454,7 +2458,7 @@
             }).addTo(map);
 
             map.on('overlayadd', function (e) {
-                if (e.name === "All Airports") {
+                if (e.name === "Online Airports") {
                     map.setView([mapConfig.lat, mapConfig.lng], 6);
                 }
             });
@@ -2539,7 +2543,7 @@
                     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
                     text-align: center;
                     pointer-events: none;
-                    min-width: 75px;
+                    min-width: 55px;
                     position: relative;
                     font-weight: bolder;
                     line-height: 1.2;
@@ -2692,7 +2696,8 @@ display:none !important
                 }
 
                 .airport-marker.regular {
-                    background: #48cae4;
+                    background: transparent !important;
+                    border:none !important;
                     color: white;
                     width: 16px;
                     height: 16px;

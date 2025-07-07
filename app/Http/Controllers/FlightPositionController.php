@@ -602,7 +602,7 @@ class FlightPositionController extends Controller
                     <div class="fs-9 text-start">'  . $data['flight_info'] .'</div>
                             <div class="mb-0 text-start">' . $data['departureAirport'] . '-' . $data['arrivalAirport']  .  '</div>
                             <div class="mb-0 text-start">' . $eta_display . '</div>
-                            <div class="mb-0 text-right"> ' . $data['last_updated_date']->format('H:i') . '</div>
+                            <div class="mb-0 text-end fs-10">Updated: ' . $data['last_updated_date']->format('H:i') . '</div>
                         </div>
                     </div>
                 </div>';
