@@ -118,7 +118,7 @@
                                         <!--end::Label-->
 
                                         <!--begin::Stats-->
-                                        <div class="ms-auto text-gray-700 text-end">  {{ $totalDepDelayedFlights > 0 ? round(($controllableDelayedFlights / $totalDepDelayedFlights) * 100, 2) : 0 }}%</div>
+                                        <div class="ms-auto text-gray-700 text-end">  {{ $totalDepDelayedFlights > 0 ? round(($depControllableDelayCount / $totalDepDelayedFlights) * 100, 2) : 0 }}%</div>
                                         <!--end::Stats-->
                                     </div>
                                     <!--end::Label-->
@@ -136,7 +136,7 @@
                                         <!--end::Label-->
 
                                         <!--begin::Stats-->
-                                        <div class="ms-auto text-gray-700 text-end"> {{ $totalDepDelayedFlights > 0 ? round(($uncontrollableDelayedFlights / $totalDepDelayedFlights) * 100, 2) : 0 }}%</div>
+                                        <div class="ms-auto text-gray-700 text-end"> {{ $totalDepDelayedFlights > 0 ? round(($depUncontrollableDelayCount / $totalDepDelayedFlights) * 100, 2) : 0 }}%</div>
                                         <!--end::Stats-->
                                     </div>
                                     <!--end::Label-->
