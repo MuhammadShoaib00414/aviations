@@ -337,4 +337,11 @@ class Flight extends Model
     {
         return $this->hasMany(RosterService::class, 'flight_id', 'id');
     }
+
+    public function delayCodes()
+    {
+        return $this->hasMany(FlightDelay::class, 'flight_delay_id', 'id');
+    }
+
+
 }

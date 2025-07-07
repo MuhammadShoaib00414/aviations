@@ -628,7 +628,7 @@ class DashboardController extends Controller
                     });
             })
 
-            ->get(['departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
+            ->get(['id','departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
 
 
         // - Arrival

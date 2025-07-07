@@ -1301,9 +1301,9 @@
                         });
                     }
 
-                    $('#bannerImage').html(rowData.banner)
+                    $('#BannerImage').html(rowData.banner)
                     if (rowData.banner) {
-                        $('#bannerImage').css({
+                        $('#BannerImage').css({
                             "width": "100px",
                             "height": "50px",
                             "margin-left": "157px",
