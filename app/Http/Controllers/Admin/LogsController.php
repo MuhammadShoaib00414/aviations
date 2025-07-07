@@ -32,47 +32,72 @@ class LogsController extends Controller
         //     $query->whereIn('module_id', $request->module_id);
         // }
 
+        // if ($request->has('module_id') || $request->has('submodule_id')) {
+        //     $query->where(function ($q) use ($request) {
+        //         $allFilterIds = collect();
+
+        //         if ($request->has('module_id')) {
+        //             $mainModuleIds = (array)$request->module_id;
+
+        //             $getAllChildren = function ($parentIds) use (&$getAllChildren) {
+        //                 $children = Module::whereIn('parent_id', $parentIds)->pluck('id');
+        //                 if ($children->isNotEmpty()) {
+        //                     return $children->merge($getAllChildren($children));
+        //                 }
+        //                 return $children;
+        //             };
+
+        //             $allChildrenIds = $getAllChildren($mainModuleIds);
+        //             $allFilterIds = $allFilterIds->merge($mainModuleIds)->merge($allChildrenIds);
+        //         }
+
+        //         if ($request->has('submodule_id')) {
+        //             $subModuleIds = (array)$request->submodule_id;
+        //             $allFilterIds = $allFilterIds->merge($subModuleIds);
+        //         }
+
+        //         $q->whereIn('module_id', $allFilterIds->unique()->toArray());
+        //     });
+        // }
+
         if ($request->has('module_id') || $request->has('submodule_id')) {
             $query->where(function ($q) use ($request) {
-                // Filter by main modules (including all their descendants)
+                $filterIds = collect();
+
+                // 1. Handle Main Module Filter
                 if ($request->has('module_id')) {
-                    $mainModuleIds = (array)$request->module_id;
+                    $mainIds = (array)$request->module_id;
 
-                    // Get all IDs including main modules and all their descendants
-                    $allIds = Module::whereIn('id', $mainModuleIds)
-                        ->orWhereIn('parent_id', $mainModuleIds)
-                        ->pluck('id');
+                    // Get all descendants recursively
+                    $getHierarchyIds = function ($parentIds) use (&$getHierarchyIds) {
+                        $children = Module::whereIn('parent_id', $parentIds)->pluck('id');
+                        return $children->merge(
+                            $children->isNotEmpty() ? $getHierarchyIds($children) : collect()
+                        );
+                    };
 
-                    $q->whereIn('module_id', $allIds);
+                    $hierarchyIds = $getHierarchyIds($mainIds);
+                    $filterIds = $filterIds->merge($mainIds)->merge($hierarchyIds);
                 }
 
-                // Filter by submodules (including all their descendants) - FIXED
+                // 2. Handle Submodule Filter (EXACT matches only)
                 if ($request->has('submodule_id')) {
                     $submoduleIds = (array)$request->submodule_id;
 
-                    // First get the actual submodules (direct children of main modules)
-                    $actualSubmodules = Module::whereIn('id', $submoduleIds)
-                        ->whereHas('parent', function ($q) {
-                            $q->whereNull('parent_id'); // Parent is main module
-                        })
+                    // Get only valid submodules (must have parent_id)
+                    $validSubmodules = Module::whereIn('id', $submoduleIds)
+                        ->whereNotNull('parent_id')
                         ->pluck('id');
 
-                    // Get all IDs including submodules and their descendants
-                    $allIds = Module::whereIn('id', $actualSubmodules)
-                        ->orWhereIn('parent_id', $actualSubmodules)
-                        ->pluck('id');
+                    $filterIds = $filterIds->merge($validSubmodules);
+                }
 
-                    // Use separate where clause for proper OR condition
-                    if ($request->has('module_id')) {
-                        $q->orWhereIn('module_id', $allIds);
-                    } else {
-                        $q->whereIn('module_id', $allIds);
-                    }
+                // Apply the final filter
+                if ($filterIds->isNotEmpty()) {
+                    $q->whereIn('module_id', $filterIds->unique()->toArray());
                 }
             });
         }
-
-
 
 
         if ($request->has('user_id')) {

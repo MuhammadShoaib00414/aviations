@@ -7,6 +7,7 @@ use App\Models\Announcement;
 use App\Models\AnnouncementAttachment;
 use App\Models\Department;
 use App\Models\HRM\Employee;
+use App\Models\Module;
 use App\Models\Position;
 use App\Models\TempFile;
 use App\Rules\BannerImageDimensions;
@@ -285,29 +286,23 @@ class AnnouncementController extends Controller
 
                     return $buttons;
                 })
-                ->addColumn('critical_announcement',function($row){
+                ->addColumn('critical_announcement', function ($row) {
 
-                    if($row->critical_announcement == 'yes'){
+                    if ($row->critical_announcement == 'yes') {
 
                         return '✔️';
-                    }
-                    else if($row->critical_announcement == 'no'){
+                    } else if ($row->critical_announcement == 'no') {
                         return '❌';
-                    }
-                    else {
+                    } else {
                         return '';
-
                     }
-
                 })
-                ->addColumn('critical_announcement_value',function($row){
+                ->addColumn('critical_announcement_value', function ($row) {
 
-                    return $row->critical_announcement;  
-                    
-
+                    return $row->critical_announcement;
                 })
 
-                
+
                 ->rawColumns(['station_id', 'station', 'departments', 'positions', 'department_id', 'position_id', 'action', 'thumbnail', 'banner', 'card', 'attachments'])
                 ->make(true);
         }
@@ -428,6 +423,41 @@ class AnnouncementController extends Controller
 
 
 
+        $stations = !empty($request->station_id) ? Airport::whereIn('id', $request->station_id)->pluck('iata_code')->toArray() : [];
+        $departments = !empty($request->department_id) ? Department::whereIn('id', $request->department_id)->pluck('name')->toArray() : [];
+        $positions = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : [];
+
+
+        $CreatedValue = [
+            ['key' => 'Title', 'value' =>  $request->filled('title') ? $request->input('title') : 'N/A'],
+            ['key' => 'Announcement', 'value' =>  $request->filled('announcement') ? $request->input('announcement') : 'N/A'],
+            ['key' => 'Critical Announcement', 'value' =>  $request->filled('critical_announcement') && $request->critical_announcement  ? '✅' : '❌'],
+            ['key' => 'Thumbnail Image', 'value' =>  $request->hasFile('thumbnail')  ? '✅' : '❌'],
+            ['key' => 'Card Image', 'value' =>  $request->hasFile('card_img')  ? '✅' : '❌'],
+            ['key' => 'Banner Image', 'value' =>  $request->hasFile('banner_image')  ? '✅' : '❌'],
+            ['key' => 'Attachments', 'value' => !empty($request->file_array) ? (count($request->file_array) . ' file(s) uploaded') : 'No attachments'],
+            ['key' => 'Stations', 'value' =>  !empty($stations) ? implode(', ', $stations) : 'N/A'],
+            ['key' => 'Departments', 'value' =>  !empty($departments) ? implode(', ', $departments) : 'N/A'],
+            ['key' => 'Positions', 'value' =>  !empty($positions) ? implode(', ', $positions) : 'N/A'],
+            ['key' => 'Announcement Date', 'value' =>  $request->filled('announcement_date') ? Carbon::parse($request->input('announcement_date'))->format('Y m d') : 'N/A'],
+            ['key' => 'End Date', 'value' =>  $request->input('end_date') ? Carbon::parse($request->input('end_date'))->format('Y m d') : 'N/A'],
+        ];
+
+        $module = Module::where('name', 'General Announcement')->first();
+
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $request->filled('title') ? $request->input('title') : 'N/A',
+            ]
+        );
+
+
+
 
 
         // Upload Attachments here
@@ -531,6 +561,90 @@ class AnnouncementController extends Controller
             ]);
         }
 
+
+        // Save User Activity Here
+
+
+        // Set old values for activity log (before update)
+        $stations = !empty($announcement->station_id) ? Airport::whereIn('id', json_decode($announcement->station_id, true))->pluck('iata_code')->toArray() : [];
+        $departments = !empty($announcement->departments_id) ? Department::whereIn('id', json_decode($announcement->departments_id, true))->pluck('name')->toArray() : [];
+        $positions = !empty($announcement->position_id) ? Position::whereIn('id', json_decode($announcement->position_id, true))->pluck('name')->toArray() : [];
+        $attachmentsCount = AnnouncementAttachment::where('announcement_id', $announcement->id)->count();
+
+        $oldValues = [
+            'Title' => $announcement->title ?? 'N/A',
+            'Announcement' => $announcement->announcement ?? 'N/A',
+            'Critical Announcement' => ($announcement->critical_announcement === 'yes') ? '✅' : '❌',
+            'Thumbnail Image' => !empty($announcement->thumbnail) ? '✅' : '❌',
+            'Card Image' => !empty($announcement->card_img) ? '✅' : '❌',
+            'Banner Image' => !empty($announcement->banner_img) ? '✅' : '❌',
+            'Attachments' => $attachmentsCount > 0 ? ($attachmentsCount . ' file(s) uploaded') : 'No attachments',
+            'Stations' => !empty($stations) ? implode(', ', $stations) : 'N/A',
+            'Departments' => !empty($departments) ? implode(', ', $departments) : 'N/A',
+            'Positions' => !empty($positions) ? implode(', ', $positions) : 'N/A',
+            'Announcement Date' => $announcement->announcement_date ? Carbon::parse($announcement->announcement_date)->format('Y m d') : 'N/A',
+            'End Date' => $announcement->end_date ? Carbon::parse($announcement->end_date)->format('Y m d') : 'N/A',
+        ];
+
+
+
+        $newValues = [
+            'Title' => $request->title ?? 'N/A',
+            'Announcement' => $request->announcement ?? 'N/A',
+            'Critical Announcement' => ($request->critical_announcement === 'yes') ? '✅' : '❌',
+            'Thumbnail Image' => $request->hasFile('thumbnail') || !empty($announcement->thumbnail) ? '✅' : '❌',
+            'Card Image' => $request->hasFile('card_img') || !empty($announcement->card_img) ? '✅' : '❌',
+            'Banner Image' => $request->hasFile('banner_image') || !empty($announcement->banner_img) ? '✅' : '❌',
+            'Attachments' => !empty($request->file_array) ? (count($request->file_array) . ' file(s) uploaded') : 'No attachments',
+            'Stations' => !empty($request->station_id) ? implode(', ', Airport::whereIn('id', (array)$request->station_id)->pluck('iata_code')->toArray()) : 'N/A',
+            'Departments' => !empty($request->department_id) ? implode(', ', Department::whereIn('id', (array)$request->department_id)->pluck('name')->toArray()) : 'N/A',
+            'Positions' => !empty($request->position_id) ? implode(', ', Position::whereIn('id', (array)$request->position_id)->pluck('name')->toArray()) : 'N/A',
+            'Announcement Date' => $request->announcement_date ? Carbon::parse($request->announcement_date)->format('Y m d') : 'N/A',
+            'End Date' => $request->end_date ? Carbon::parse($request->end_date)->format('Y m d') : 'N/A',
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'General Announcement')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $request->title ? $request->title : 'N/A',
+                ]
+            );
+        }
 
         // Update Here
 
@@ -691,6 +805,17 @@ class AnnouncementController extends Controller
             File::delete(public_path("announcementFiles/banner/" . $announcement->banner_img));
         }
 
+        // Save User Activity Here
+
+        $module = Module::where('name', 'General Announcement')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  $announcement != null ? $announcement->title : '',
+            ]
+        );
 
         $announcement->delete();
 
@@ -719,6 +844,18 @@ class AnnouncementController extends Controller
         if (File::exists(public_path("announcementFiles/attachments/" . $attachment->file_path))) {
             File::delete(public_path("announcementFiles/attachments/" . $attachment->file_path));
         }
+
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Announcement Attachment')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  'Attachment Deleted',
+            ]
+        );
 
         $attachment->delete();
 
@@ -776,6 +913,18 @@ class AnnouncementController extends Controller
             }
             $attachment->file_path = $ImageName;
             $attachment->update();
+
+            // Save User Activity Here
+
+            $module = Module::where('name', 'Announcement Attachment')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'name' =>  'Attachment Updated',
+                ]
+            );
 
             Flasher::addSuccess("Attachment File Updated");
             return response()->json([

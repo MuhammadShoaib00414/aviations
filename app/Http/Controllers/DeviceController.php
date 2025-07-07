@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\UserDevice;
 use Illuminate\Http\Request;
 use App\Mail\DeviceApprovedMail;
+use App\Models\HRM\Employee;
+use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
@@ -110,7 +112,7 @@ class DeviceController extends Controller
                                 <button class="deleteBtn rounded-end w-55px rejectBtn" data-id="' . $device->id . '">Reject</button>
                             ';
                             }
-                            
+
                             break;
 
                         case 'temporary':
@@ -122,7 +124,7 @@ class DeviceController extends Controller
 
                         case 'rejected':
                             if (auth()->user()->can('Rejected Devices Delete')) {
-                                 $btnGroup .= '
+                                $btnGroup .= '
                             <button class="blueBtn restoreBtn rounded-start" data-id="' . $device->id . '">Restore</button>';
                             }
 
@@ -154,6 +156,35 @@ class DeviceController extends Controller
             $device->rejected_at = null;
             $device->requested_at = now();
             $device->save();
+
+            // Save User Activity
+
+            $employee = Employee::where('user_id', $device->user_id)->first();
+            $department = $employee && $employee->department ? $employee->department->name : 'N/A';
+            $position = $employee && $employee->position ? $employee->position->name : 'N/A';
+            $airport = $employee && $employee->airport ? $employee->airport->iata_code : 'N/A';
+
+            $CreatedValue = [
+                ['key' => 'Name', 'value' =>  $employee != null ? $employee->name : 'N/A'],
+                ['key' => 'Department', 'value' =>  $department],
+                ['key' => 'Position', 'value' =>  $position],
+                ['key' => 'Station', 'value' =>  $airport],
+                ['key' => 'Device Type', 'value' =>  $device != null ? ucwords($device->device_type) : 'N/A'],
+                ['key' => 'Action', 'value' =>  'Device Restored'],
+            ];
+
+            $module = Module::where('name', 'Device Registration')->first();
+
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $CreatedValue,
+                    'name' => $employee != null ? $employee->name . ' Device Restored' : 'Device Restored',
+                ]
+            );
 
             Flasher::addSuccess('Device restored to pending!');
 
@@ -198,6 +229,35 @@ class DeviceController extends Controller
         $device->rejected_at = null;
         $device->save();
 
+        // Save User Activity
+
+        $employee = Employee::where('user_id', $device->user_id)->first();
+        $department = $employee && $employee->department ? $employee->department->name : 'N/A';
+        $position = $employee && $employee->position ? $employee->position->name : 'N/A';
+        $airport = $employee && $employee->airport ? $employee->airport->iata_code : 'N/A';
+
+        $CreatedValue = [
+            ['key' => 'Name', 'value' =>  $employee != null ? $employee->name : 'N/A'],
+            ['key' => 'Department', 'value' =>  $department],
+            ['key' => 'Position', 'value' =>  $position],
+            ['key' => 'Station', 'value' =>  $airport],
+            ['key' => 'Device Type', 'value' =>  $device != null ? ucwords($device->device_type) : 'N/A'],
+            ['key' => 'Action', 'value' =>  'Device Approved'],
+        ];
+
+        $module = Module::where('name', 'Device Registration')->first();
+
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Updated',
+                'createdValue' =>  $CreatedValue,
+                'name' => $employee != null ? $employee->name . ' Device Approved' : 'Device Approved',
+            ]
+        );
+
         // // Send approval email
         // if ($device->user && $device->user->email) {
         //     Mail::to($device->user->email)->send(new DeviceApprovedMail($device));
@@ -230,6 +290,35 @@ class DeviceController extends Controller
 
             $device->save();
 
+            // Save User Activity
+
+            $employee = Employee::where('user_id', $device->user_id)->first();
+            $department = $employee && $employee->department ? $employee->department->name : 'N/A';
+            $position = $employee && $employee->position ? $employee->position->name : 'N/A';
+            $airport = $employee && $employee->airport ? $employee->airport->iata_code : 'N/A';
+
+            $CreatedValue = [
+                ['key' => 'Name', 'value' =>  $employee != null ? $employee->name : 'N/A'],
+                ['key' => 'Department', 'value' =>  $department],
+                ['key' => 'Position', 'value' =>  $position],
+                ['key' => 'Station', 'value' =>  $airport],
+                ['key' => 'Device Type', 'value' =>  $device != null ? ucwords($device->device_type) : 'N/A'],
+                ['key' => 'Action', 'value' =>  'Device Declined'],
+            ];
+
+            $module = Module::where('name', 'Device Registration')->first();
+
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $CreatedValue,
+                    'name' => $employee != null ? $employee->name . ' Device Declined' : 'Device Declined',
+                ]
+            );
+
             Flasher::addSuccess('Device rejected');
 
             return response()->json([
@@ -244,6 +333,35 @@ class DeviceController extends Controller
     public function destroy($id)
     {
         $device = UserDevice::findOrFail($id);
+        // Save User Activity
+
+        $employee = Employee::where('user_id', $device->user_id)->first();
+        $department = $employee && $employee->department ? $employee->department->name : 'N/A';
+        $position = $employee && $employee->position ? $employee->position->name : 'N/A';
+        $airport = $employee && $employee->airport ? $employee->airport->iata_code : 'N/A';
+
+        $CreatedValue = [
+            ['key' => 'Name', 'value' =>  $employee != null ? $employee->name : 'N/A'],
+            ['key' => 'Department', 'value' =>  $department],
+            ['key' => 'Position', 'value' =>  $position],
+            ['key' => 'Station', 'value' =>  $airport],
+            ['key' => 'Device Type', 'value' =>  $device != null ? ucwords($device->device_type) : 'N/A'],
+            ['key' => 'Action', 'value' =>  'Device Deleted'],
+        ];
+
+        $module = Module::where('name', 'Device Registration')->first();
+
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'createdValue' =>  $CreatedValue,
+                'name' => $employee != null ? $employee->name . ' Device Deleted' : 'Device Deleted',
+            ]
+        );
+
         $device->delete();
 
         Flasher::addSuccess('Device deleted');
@@ -267,6 +385,36 @@ class DeviceController extends Controller
         $device->approved_by = $user->id;
         $device->approved_at = now();
         $device->save();
+
+        // Save User Activity
+
+        $employee = Employee::where('user_id', $device->user_id)->first();
+        $department = $employee && $employee->department ? $employee->department->name : 'N/A';
+        $position = $employee && $employee->position ? $employee->position->name : 'N/A';
+        $airport = $employee && $employee->airport ? $employee->airport->iata_code : 'N/A';
+        $status = $request->status === 'Active' ? 'Device Activated' : ($request->status === 'Inactive' ? 'Device In Activated' : 'N/A');
+
+        $CreatedValue = [
+            ['key' => 'Name', 'value' =>  $employee != null ? $employee->name : 'N/A'],
+            ['key' => 'Department', 'value' =>  $department],
+            ['key' => 'Position', 'value' =>  $position],
+            ['key' => 'Station', 'value' =>  $airport],
+            ['key' => 'Device Type', 'value' =>  $device != null ? ucwords($device->device_type) : 'N/A'],
+            ['key' => 'Action', 'value' =>  $status],
+        ];
+
+        $module = Module::where('name', 'Device Registration')->first();
+
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Updated',
+                'createdValue' =>  $CreatedValue,
+                'name' => $employee != null ? $employee->name . ' ' . $status : '',
+            ]
+        );
 
         Flasher::addSuccess('Device Status updated!');
 
