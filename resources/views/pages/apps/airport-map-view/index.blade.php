@@ -613,7 +613,7 @@
 
             /* Map expansion classes */
             .expanded-map-one {
-                flex: 0 0 calc(50% + 31.7% - 40px) !important;
+                flex: 0 0 calc(50% + 30.7% - 40px) !important;
                 width: calc(50% + 30% - 40px) !important;
             }
 
