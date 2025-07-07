@@ -902,6 +902,18 @@ div.timeline-frame div.WOUT {
     border-width: 0 !important;
     padding: 0 !important;
 }
+.BREAK,
+div.timeline-frame div.BREAK {
+    background: #b52950;
+    border-width: 0 !important;
+    padding: 0 !important;
+}
+.TRAVEL,
+div.timeline-frame div.TRAVEL {
+    background: #b56a29;
+    border-width: 0 !important;
+    padding: 0 !important;
+}
 .LOFO,
 div.timeline-frame div.LOFO {
     background: #8f8c2b;

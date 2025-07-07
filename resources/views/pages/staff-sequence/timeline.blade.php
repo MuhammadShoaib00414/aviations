@@ -514,7 +514,7 @@
                             var airlines = '';
                             var airport = jQuery('#airport').val();
                             customMethod(inputDate, airlines, airport);
-                            toastr.success("Success", response.message, 'Success');
+                           
                             $('#loader').hide();
                         },
                         error: function(xhr, status, error) {

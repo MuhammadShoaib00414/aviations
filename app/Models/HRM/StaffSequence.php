@@ -32,6 +32,7 @@ class StaffSequence extends Model
         'flight_id',
         'flight_no',
         'is_break',
+        'is_travel',
         'terminal_name',
         'department_id',
         'total_hours',
