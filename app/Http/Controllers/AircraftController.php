@@ -768,8 +768,14 @@ class AircraftController extends Controller
 
 //        dd($request->all());
 
+        if($request->aircraftType == 'aircraft_type'){
+            $aircraft = Aircraft::where('aircraft_type_id', $request->id)->first();
+        }else{
+            $aircraft = Aircraft::find($request->id);
+        }
 
-        $aircraft = Aircraft::find($request->id);;
+
+
         $aircraft->flexi_config = $request->flexi_config;
         $aircraft->save();
 
