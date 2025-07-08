@@ -482,7 +482,7 @@ class FlightPositionController extends Controller
                     if ($key == 0) {
                         $flight_delays .= $flight_delay->delay_type;
                     }
-                    if (!in_array($flight_delay->delay_code, $delay_code_array) && count($delay_code_array) <i 3) {
+                    if (!in_array($flight_delay->delay_code, $delay_code_array) && count($delay_code_array) < 3) {
                         $delay_code_array[] = $flight_delay->delay_code;
                         $flight_delays .= '/' . $flight_delay->delay_code;
                     }
