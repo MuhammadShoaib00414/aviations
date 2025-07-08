@@ -4723,9 +4723,8 @@ class StaffController extends Controller
                 'dob' => $row[3],                   // Date of Birth
                 'doj' => $row[4],                   // Date of Joining
                 'airport_id' => Airport::where('iata_code', $row[6])->first()->id ?? null,  // Station (airport)
-                'position' => Position::where('name', $row[9])->first()->name ?? null,     // Position
                 'password' => Hash::make('123456'), // Default Papssword
-                'type' => 'employee',                // User Type
+                'type' => 'Admin',                // User Type
             ]);
 
             // Save Employee data
@@ -4735,9 +4734,11 @@ class StaffController extends Controller
                 'last_name' => $row[2],             // Last Name
                 'name' => $row[1] . ' ' . $row[2],  // Full Name
                 'dob' => $row[3],                   // Date of Birth
+                'airport_id' => Airport::where('iata_code', $row[6])->first()->id ?? null,
                 'gender' => $row[10],               // Gender
                 'email' => $row[7],                 // Email
                 'department_id' => Department::where('name', $row[8])->first()->id ?? null,  // Department
+                'designation_id' => Position::where('name', $row[9])->first()->id ?? null,     // Position
                 'password' => Hash::make('123456'), // Default Password for Employee
                 'created_by' => $user->id,          // Created by
             ]);

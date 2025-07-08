@@ -114,10 +114,9 @@
                 <thead class="text-center">
                     <tr class="h-20px">
                         <th rowspan="2" class="px-1 align-middle">Id</th>
-                        <th rowspan="1" class="px-5 pt-1 align-middle" colspan="4">Aircraft Type</th>
+                        <th rowspan="1" class="px-5 pt-1 align-middle" colspan="5">Aircraft Type</th>
                         <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
                         <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
-                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Performance Data</th>
                         <th rowspan="2" class="px-5 align-middle">Body Type</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Config</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
@@ -126,6 +125,7 @@
                         <th class="px-5 pt-1 align-middle" nowrap="nowrap">Name</th>
                         <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                         <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Performance Data</th>
                         <th class="px-5 align-middle" nowrap="nowrap">Count</th>
                         <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
                         <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
@@ -139,7 +139,7 @@
                 </thead>
                 <tfoot>
                 <tr>
-                    <th colspan="3" style="text-align:right">Total</th>
+                    <th colspan="5" style="text-align:right">Total</th>
                     <th id="count-total"></th> <!-- This is where total will show -->
                     <th colspan="10"></th>
                 </tr>
@@ -551,8 +551,12 @@
                         },
 
                         {
+                            "data": "performance_data",
+                        },
+                        {
                             data: 'count'
                         },
+
                         {
                             "data": "airline",
                             "class": "text-nowrap text-start",
@@ -577,9 +581,6 @@
                         },
                         {
                             "data": "config_y",
-                        },
-                        {
-                          "data": "performance_data",
                         },
                         {
                             data: 'body_type',
@@ -626,14 +627,15 @@
                         var api = this.api();
 
                         var total = api
-                            .column(4, { search: 'applied' })
+                            .column(5, { search: 'applied' })
                             .data()
                             .reduce(function(a, b) {
                                 return (parseInt(a) || 0) + (parseInt(b) || 0);
                             }, 0);
 
-                        $(api.column(3).footer()).html(total);
-                    },
+                        // Place total below "Count" column
+                        $(api.column(5).footer()).html(total);
+                    }
                 });
                 // Export to CSV
                 $('.exportCsv').on('click', function() {
@@ -655,6 +657,38 @@
                     ATtable.button('.buttons-copy').trigger();
                 });
 
+
+                // Flex Config Change
+
+                $(document).on('click', '.flexiConfigEdit', function() {
+                    var currentValue = parseInt($(this).data('value'));
+                    var recordId = $(this).data('id');
+                    var newValue = currentValue === 1 ? 0 : 1;
+
+
+                    $.ajax({
+                        url: "{{ route('admin.update-flexi-config') }}",
+                        type: 'POST',
+                        data: {
+                            id: recordId,
+                            flexi_config: newValue,
+                             aircraftType: 'aircraft_type',
+                            _token: '{{ csrf_token() }}',
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                $('#aircraftTypeTable').DataTable().ajax.reload();
+                                $('#flash-message-container').html(response.flasher);
+
+                            } else {
+                                alert("Failed to delete records.");
+                            }
+                        },
+                        error: function(xhr) {
+                            alert('Something went wrong!');
+                        }
+                    });
+                });
 
 
                 $('#aircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {

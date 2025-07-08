@@ -188,6 +188,9 @@
                     {
                         data: 'icao'
                     },
+                    {
+                        "data": "performance_data",
+                    },
 
                     {
                         data: 'count'
@@ -218,9 +221,7 @@
                             className: 'text-center'
                         },
                     @endif
-                    {
-                        "data": "performance_data",
-                    },
+
 
                     {
                         data: 'body_type',
@@ -259,7 +260,7 @@
                     var api = this.api();
 
                     var total = api
-                        .column(4, { search: 'applied' })
+                        .column(5, { search: 'applied' })
                         .data()
                         .reduce(function(a, b) {
                             // Extract number from HTML if it's a link
@@ -440,6 +441,38 @@
 
 
 
+        });
+
+        // Flex Config Change
+
+        $(document).on('click', '.flexiConfigEdit', function() {
+            var currentValue = parseInt($(this).data('value'));
+            var recordId = $(this).data('id');
+            var newValue = currentValue === 1 ? 0 : 1;
+
+
+            $.ajax({
+                url: "{{ route('admin.update-flexi-config') }}",
+                type: 'POST',
+                data: {
+                    id: recordId,
+                    flexi_config: newValue,
+                    aircraftType: 'aircraft_type',
+                    _token: '{{ csrf_token() }}',
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $('#kt_table_handling_aircraft').DataTable().ajax.reload();
+                        $('#flash-message-container').html(response.flasher);
+
+                    } else {
+                        alert("Failed to delete records.");
+                    }
+                },
+                error: function(xhr) {
+                    alert('Something went wrong!');
+                }
+            });
         });
 
 

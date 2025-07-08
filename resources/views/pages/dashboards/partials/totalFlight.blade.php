@@ -59,7 +59,7 @@
                            id="fltAvgDelayTab1" href="#fltAvgDelayTab" role="tab" tabindex="-1"
                            aria-selected="false">
                             <h3 class=" card-title align-items-start text-center flex-column fs-6">
-                                <span class="card-label fs-xxl-4 fs-lg-6 text-dark">23 min</span><br>
+                                <span class="card-label fs-xxl-4 fs-lg-6 text-dark">{{$depAverageDelayMin}} min</span><br>
                                 <span class="text-dark mt-1 fw-semibold fs-8">Average Delay Time</span>
                             </h3>
                         </a>
@@ -73,7 +73,7 @@
                            data-bs-toggle="tab" id="fltScheduleTab1" role="tab" href="#fltScheduleTab"
                            aria-selected="false" tabindex="-1">
                             <h3 class=" card-title align-items-start flex-column fs-6">
-                                <span class="card-label fs-xxl-4 fs-lg-6 text-dark">82.8%</span><br>
+                                <span class="card-label fs-xxl-4 fs-lg-6 text-dark">{{$onTimeDepAverage}}%</span><br>
                                 <span class="text-dark mt-1 fw-semibold fs-8">On Schedule %</span>
                             </h3>
                         </a>
@@ -101,7 +101,7 @@
                                         <!--end::Label-->
 
                                         <!--begin::Stats-->
-                                        <div class="ms-auto text-gray-700 text-end">{{ $departureTotal > 0 ? round(($departureOnTime / $departureTotal) * 100, 2) : 0 }}%</div>
+                                        <div class="ms-auto text-gray-700 text-end">{{$onTimeDepAverage}}%</div>
                                         <!--end::Stats-->
                                     </div>
                                     <!--end::Label-->
@@ -118,7 +118,7 @@
                                         <!--end::Label-->
 
                                         <!--begin::Stats-->
-                                        <div class="ms-auto text-gray-700 text-end">  {{ $totalDepDelayedFlights > 0 ? round(($depControllableDelayCount / $totalDepDelayedFlights) * 100, 2) : 0 }}%</div>
+                                        <div class="ms-auto text-gray-700 text-end">  {{$controllableDepDelayPercentage}}%</div>
                                         <!--end::Stats-->
                                     </div>
                                     <!--end::Label-->
@@ -136,7 +136,7 @@
                                         <!--end::Label-->
 
                                         <!--begin::Stats-->
-                                        <div class="ms-auto text-gray-700 text-end"> {{ $totalDepDelayedFlights > 0 ? round(($depUncontrollableDelayCount / $totalDepDelayedFlights) * 100, 2) : 0 }}%</div>
+                                        <div class="ms-auto text-gray-700 text-end"> {{$uncontrollableDepDelayPercentage}}%</div>
                                         <!--end::Stats-->
                                     </div>
                                     <!--end::Label-->
@@ -146,19 +146,19 @@
                             <!--end::Col-->
 
                             <!--begin::Col-->
-                            <div class="col-6 d-flex justify-content-end ps-0 pe-10">
+                            <div class="col-4 d-flex justify-content-end ps-0 pe-10">
                                 <!--begin::Chart-->
-                                <div id="kt_card_widget_19_chart" class="min-h-auto h-150px w-150px"
-                                     data-kt-size="150" data-kt-line="25">
-                                </div>
+{{--                                <div id="kt_card_widget_19_chart" class="min-h-auto h-150px w-150px"--}}
+{{--                                     data-kt-size="150" data-kt-line="25">--}}
+{{--                                </div>--}}
+                                <canvas id="kt_card_widget_19000_chart" width="25" height="25"></canvas>
                                 <!--end::Chart-->
                             </div>
                             <!--end::Col-->
                         </div>
 
                     </div>
-                    <div class="tab-pane fade" id="fltAvgDelayTab">.,,,,.</div>
-                    <div class="tab-pane fade" id="fltScheduleTab">......................</div>
+
                 </div>
             </div>
         </div>
@@ -188,7 +188,7 @@
                            id="fltAvgDelayTab1" href="#fltAvgDelayTab" role="tab" tabindex="-1"
                            aria-selected="false">
                             <h3 class=" card-title align-items-start text-center flex-column fs-6">
-                                <span class="card-label fs-xxl-4 fs-lg-6 text-dark">23 min</span><br>
+                                <span class="card-label fs-xxl-4 fs-lg-6 text-dark">{{$arrAverageDelayMin}} min</span><br>
                                 <span class="text-dark mt-1 fw-semibold fs-8">Average Delay Time</span>
                             </h3>
                         </a>
@@ -202,7 +202,7 @@
                            data-bs-toggle="tab" id="fltScheduleTab1" role="tab" href="#fltScheduleTab"
                            aria-selected="false" tabindex="-1">
                             <h3 class=" card-title align-items-start flex-column fs-6">
-                                <span class="card-label fs-xxl-4 fs-lg-6 text-dark">82.8%</span><br>
+                                <span class="card-label fs-xxl-4 fs-lg-6 text-dark">{{$onTimeArrAverage}}%</span><br>
                                 <span class="text-dark mt-1 fw-semibold fs-8">On Schedule %</span>
                             </h3>
                         </a>
@@ -230,7 +230,7 @@
                                         <!--end::Label-->
 
                                         <!--begin::Stats-->
-                                        <div class="ms-auto text-gray-700 text-end">{{ $arrivalTotal > 0 ? round(($arrivalOnTime / $arrivalTotal) * 100, 2) : 0 }}%</div>
+                                        <div class="ms-auto text-gray-700 text-end">{{$onTimeArrAverage}}%</div>
                                         <!--end::Stats-->
                                     </div>
                                     <!--end::Label-->
@@ -247,7 +247,7 @@
                                         <!--end::Label-->
 
                                         <!--begin::Stats-->
-                                        <div class="ms-auto text-gray-700 text-end">{{ $totalArrDelayedFlights > 0 ? round(($arrControllableDelayCount / $totalArrDelayedFlights) * 100, 2) : 0 }}%</div>
+                                        <div class="ms-auto text-gray-700 text-end">{{$controllableArrDelayPercentage}}%</div>
                                         <!--end::Stats-->
                                     </div>
                                     <!--end::Label-->
@@ -265,7 +265,7 @@
                                         <!--end::Label-->
 
                                         <!--begin::Stats-->
-                                        <div class="ms-auto text-gray-700 text-end">{{ $totalArrDelayedFlights > 0 ? round(($arrUncontrollableDelayCount / $totalArrDelayedFlights) * 100, 2) : 0 }}%</div>
+                                        <div class="ms-auto text-gray-700 text-end">{{$uncontrollableArrDelayPercentage}}%</div>
                                         <!--end::Stats-->
                                     </div>
                                     <!--end::Label-->
@@ -277,17 +277,17 @@
                             <!--begin::Col-->
                             <div class="col-6 d-flex justify-content-end ps-0 pe-10">
                                 <!--begin::Chart-->
-                                <div id="kt_card_widget_19_chart" class="min-h-auto h-150px w-150px"
-                                     data-kt-size="150" data-kt-line="25">
-                                </div>
+{{--                                <div id="kt_card_widget_19_chart" class="min-h-auto h-150px w-150px"--}}
+{{--                                     data-kt-size="150" data-kt-line="25">--}}
+{{--                                </div>--}}
+                                <canvas id="kt_card_widget_19001_chart" width="10" height="10"></canvas>
                                 <!--end::Chart-->
                             </div>
                             <!--end::Col-->
                         </div>
 
                     </div>
-                    <div class="tab-pane fade" id="fltAvgDelayTab">.,,,,.</div>
-                    <div class="tab-pane fade" id="fltScheduleTab">......................</div>
+
                 </div>
             </div>
         </div>
