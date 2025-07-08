@@ -964,6 +964,7 @@
                             "data": null,
                             "orderable": false,
                             "searchable": false,
+                            "sortable": false,
                             "class": "text-center",
                             "render": function(data, type, row) {
                                 return '<input type="checkbox" class="row-select" data-id="' + row.id +
@@ -1176,7 +1177,7 @@
 
                         // { data: 'actions' },
                     ],
-                    // order: [[1, 'ASC']]
+                    order: [[3, 'ASC']]
                 });
 
                 aircraftRegTable.fixedHeader.adjust();
