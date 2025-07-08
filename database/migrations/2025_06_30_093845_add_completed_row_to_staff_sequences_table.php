@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('staff_sequences', function (Blueprint $table) {
-        // $table->boolean('completed_row')->default(false)->after('row');
-        // $table->boolean('is_break')->default(false)->after('loop_count');
+        $table->boolean('completed_row')->default(false)->after('row');
+        $table->boolean('is_break')->default(false)->after('loop_count');
         $table->boolean('is_travel')->default(false)->after('is_break');
         });
     }

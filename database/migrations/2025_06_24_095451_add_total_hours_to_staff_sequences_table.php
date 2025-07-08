@@ -16,7 +16,7 @@ return new class extends Migration
            $table->decimal('working_hours',5,2)->nullable()->after('total_hours');
            $table->integer('total_gap_minutes')->nullable()->after('working_hours');
            $table->string('terminal_name')->nullable()->after('airport_id');
-           $table->boolean('break_deducted')->default(false);
+        //    $table->boolean('break_deducted')->default(false);
             // $table->dropColumn('total_working_hours');
             // $table->dropColumn('total_hours');
 
@@ -33,7 +33,7 @@ return new class extends Migration
             $table->dropColumn('total_hours');
             $table->dropColumn('total_gap_minutes');
             $table->dropColumn('terminal_name');
-            $table->dropColumn('break_deducted');
+            // $table->dropColumn('break_deducted');
 
         });
     }
