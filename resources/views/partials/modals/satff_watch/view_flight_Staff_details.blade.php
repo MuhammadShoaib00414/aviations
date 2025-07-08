@@ -112,16 +112,16 @@
         <div class="row">
             <div class="col-lg-7 col-sm-6 ps-2">
                 <div class="fs-7 fw-bold text-start text-wrap">
-                    <p class="mb-0">{{ $employee_name }}</p>
+                    <p class="mb-2">{{ $employee_name }}</p>
                     Weekly:
                     <span class="oceanText fw-bold">{{ $employeeDetails->max_hours/4 }}h</span><br>
-                    <p class="mb-0 text-start">{{ $employeeDetails->position->name??'' }}
+                    <p class="mb-1 mt-2 text-start">{{ $employeeDetails->position->name??'' }}
                     </p>
                 </div>
             </div>
             <div class="col-lg-5 col-sm-6">
                 <div class="d-flex flex-column align-items-end w-100">
-                    <div class="d-flex">
+                    <div class="d-flex mb-2">
                         <div class="w-115px fs-7 fw-bold me-3">
                             Max Monthly:
                             <span class="oceanText fw-bold">{{ $employeeDetails->max_hours??0 }}h</span>
@@ -133,7 +133,7 @@
                     </div>
                     <div class="d-flex align-items-center flex-column w-225px">
                         <div
-                            class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-225px mt-auto mb-2 fs-7 fw-bold">
+                            class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-225px mt-auto mb-4 fs-7 fw-bold">
                             <span>Monthly Progress</span>
 
                             <span> @php( $total = $actualMinuts > 0 && $employeeDetails->max_hours >0 ? ($actualMinuts/(($employeeDetails->max_hours)*60))*100 : 0 ) {{ round($total) }}%</span>
@@ -150,8 +150,9 @@
         </div>
         <div class="row mt-2 ">
             <div class="col-12 ps-2">
+                <label>Authorized Airline</label>
                 <input type="hidden" value="{{ $airport_id }}" class="airport_id">
-                <select class="form-select fs-8 h-25px input rounded airline"  data-close-on-select="true"  data-placeholder="Select Airline">
+                <select class="form-select fs-8 h-25px pt-2 input rounded airline"  data-close-on-select="true"  data-placeholder="Select Airline">
                     <option value="" selected disabled>Select Airline</option>
                         @foreach ($groupedServices as $airlineId => $services)
                             @php($airline = $services->first()->airline)
@@ -201,7 +202,7 @@
     @endif
 </div>
 <div class="row">
-    <div class="col-sm-12">
+    <div class="col-sm-12 mt-2">
         <div id='newStaffFormBody'></div>
     </div>
 </div>
