@@ -3625,24 +3625,24 @@ class StaffWatchController extends Controller
                         if ($gap > $maxGapMinutes) {
                             \Log::info("Found large gap of {$gap} minutes in row {$row}, shift {$shiftId}");
     // 🆕 Fresh query to get latest rows of the same shift, date, and airport
-    $freshRows = StaffSequence::whereNotNull('row')
-        ->where('airport_id', $airportId)
-        ->whereDate('date', $date)
-        ->where('shift_id', $shiftId)
-        ->orderBy('row')
-        ->orderBy('sla_time_in')
-        ->get()
-        ->groupBy('row');
+    // $freshRows = StaffSequence::whereNotNull('row')
+    //     ->where('airport_id', $airportId)
+    //     ->whereDate('date', $date)
+    //     ->where('shift_id', $shiftId)
+    //     ->orderBy('row')
+    //     ->orderBy('sla_time_in')
+    //     ->get()
+    //     ->groupBy('row');
 
-    $rowsInShift = $freshRows->map(fn($group) => $group->sortBy('sla_time_in')->values());
-    $existingRows = $freshRows->keys()->toArray();
+    // $rowsInShift = $freshRows->map(fn($group) => $group->sortBy('sla_time_in')->values());
+    // $existingRows = $freshRows->keys()->toArray();
     // dd($rowsInShift,$existingRows,$rows);
                             $newRow = $this->findAvailableRowForSequence(
                                 $lastSla,
                                 $row,
-                                $rowsInShift,
+                                $rows,
                                 $allowedOverlapMinutes,
-                                $rowsInShift,
+                                $rows,
                                 $allExistingRows
                             );
 
