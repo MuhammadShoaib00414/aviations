@@ -643,14 +643,6 @@
                 transform: translateY(-50%) scale(1.1) !important;
             }
 
-            #arrivals-section.collapsed .collapse-btn {
-                left: 10px !important;
-            }
-
-            #departures-section.collapsed .collapse-btn {
-                right: 10px !important;
-            }
-
             .collapsed .darkbluebgs {
                 display: none;
             }
@@ -713,7 +705,7 @@
          <div class="col-lg-3 col-sm-6 px-0 transition-all" id="arrivals-section">
             <div class="acheduleDiv position-relative">
                 <!-- Collapse/Expand Icon for Arrivals -->
-                <button class="collapse-btn position-fixed" id="arrivals-toggle" title="Collapse/Expand Arrivals Panel" style="left: 5px; top: 50%; transform: translateY(-50%); background: none; border: none; color: white; cursor: pointer; font-size: 16px; z-index: 10;">
+                <button class="collapse-btn position-fixed justify-content-end pe-2" id="arrivals-toggle" title="Collapse/Expand Arrivals Panel" style="left: -15px; top: 50%; transform: translateY(-50%); background: none; border: none; color: white; cursor: pointer; font-size: 16px; z-index: 10;">
                     <i class="fas fa-chevron-left" id="arrivals-icon"></i>
                 </button>
                 <div
@@ -829,7 +821,7 @@
             <div class="">
                 <div class="scheduleDiv position-relative">
                     <!-- Collapse/Expand Icon for Departures -->
-                    <button class="collapse-btn position-fixed" id="departures-toggle" title="Collapse/Expand Departures Panel" style="right: 5px; top: 50%; transform: translateY(-50%); background: none; border: none; color: white; cursor: pointer; font-size: 16px; z-index: 10;">
+                    <button class="collapse-btn position-fixed justify-content-start ps-2" id="departures-toggle" title="Collapse/Expand Departures Panel" style="right: -15px; top: 50%; transform: translateY(-50%); background: none; border: none; color: white; cursor: pointer; font-size: 16px; z-index: 10;">
                         <i class="fas fa-chevron-right" id="departures-icon"></i>
                     </button>
                     <div
@@ -2543,7 +2535,7 @@
                     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
                     text-align: center;
                     pointer-events: none;
-                    min-width: 55px;
+                    min-width: 52px;
                     position: relative;
                     font-weight: bolder;
                     line-height: 1.2;
