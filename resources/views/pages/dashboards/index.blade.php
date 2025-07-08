@@ -281,7 +281,7 @@
             <div class="card h-md-100">
                 <!--begin::Header-->
                 <div class="card-header border-0 pt-0 px-5 min-h-50px">
-                    <h3 class="card-title align-items-start flex-column">
+                    <h3 class="card-title align-items-start flex-column mt-0 mb-3">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Safety & Security</span>
                     </h3>
                 </div>
@@ -445,7 +445,7 @@
             <!--begin::Chart Widget 35-->
             <div class="card card-flush  h-md-100 ">
                 <!--begin::Header-->
-                <div class="card-header px-6 pt-0 min-h-25px">
+                <div class="card-header px-6 pt-0 min-h-45px">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start mb-0 flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Current Affairs</span>
@@ -454,6 +454,8 @@
                     <!--end::Title-->
                 </div>
                 <!--end::Header-->
+                            <div class="separator separator-dashed my-3 mx-5"></div>
+
                 <!--begin::Body-->
                 <div class="card-body px-6 py-1 max-height-scrool">
                     <span class=" fw-semibold text-dark me-0 fs-7">Updated : Dec 22, 2023</span><br>
@@ -474,7 +476,7 @@
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="today_announcement">
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
-                <div class="card-header flex-nowrap pt-0 px-5 min-h-40px">
+                <div class="card-header flex-nowrap pt-2 px-5 min-h-45px">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold fs-4 text-gray-800">Today's
@@ -484,6 +486,7 @@
                     <!--end::Title-->
                 </div>
                 <!--end::Header-->
+            <div class="separator separator-dashed my-3 mx-5"></div>
 
                 <!--begin::Body-->
                 <div class="card-body pt-0 max-height-scrool px-5">
@@ -542,7 +545,7 @@
         <!--begin::Chart Widget 35-->
         <div class="card card-flush  h-md-100 ">
             <!--begin::Header-->
-            <div class="card-header px-5 pt-0 min-h-25px">
+            <div class="card-header px-5 pt-0 min-h-45px">
                 <!--begin::Title-->
                 <h3 class="card-title align-items-start flex-column mt-1 mb-0">
                     <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Quick Links</span>
@@ -551,6 +554,8 @@
                 <!--end::Title-->
             </div>
             <!--end::Header-->
+                        <div class="separator separator-dashed my-3 mx-5"></div>
+
             <div class="card-body px-5 py-1 max-height-scrool">
                 @can('Staff Watch')
                     <div class="d-flex flex-stack">
@@ -1546,7 +1551,7 @@
             <!--begin::Chart widget 24-->
             <div class="card card-flush h-lg-100">
                 <!--begin::Header-->
-                <div class="card-header px-5 pb-0 pt-0 min-h-40px">
+                <div class="card-header px-5 pb-0 pt-2 min-h-30px">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">Upcoming Holidays</span>
@@ -1557,7 +1562,7 @@
                 <!--begin::Body-->
                 <div class="card-body px-5 pt-0">
                     <!--begin::Header-->
-                    <div class="d-flex justify-content-around align-item-center">
+                    <div class="d-flex justify-content-around align-item-center mt-n2">
                         <!--begin::Section-->
                         <a class="text-dark fs-6 me-2">Title</a>
                         <a class="text-dark fs-6 me-2">Date</a>

@@ -3,7 +3,7 @@
     <div class="card-header px-5 pt-1">
         <h3 class="d-flex align-items-center justify-content-between my-0 w-100">
             <p class="card-label fw-bold text-gray-900 mb-0">Total Flights</p>
-            <p class="text-gray-500 mt-1 fw-semibold fs-6"> {{ $startDate->format('d M Y') }}
+            <p class="text-gray-500 mt-1 fw-semibold fs-7"> {{ $startDate->format('d M Y') }}
                 - {{ $endDate->format('d M Y') }}</p>
         </h3>
         <div class="card-label fw-bold text-dark me-0 d-flex align-items-center justify-content-end w-100">
@@ -35,8 +35,9 @@
         <div class="tab-pane fade show active" id="departure-flightpane">
 
             <div class="card-body pt-0 px-3">
-                <span class="text-gray-500 mt-1 fw-semibold fs-6">{{ $departureTotal }} Flights</span>
+                <span class="text-gray-500 mt-1 fw-semibold fs-6 ps-3">{{ $departureTotal }} Flights</span>
                 <!-- Nav tabs -->
+                  <hr class="my-2">
                 <ul class="nav d-flex justify-content-between mb-3 mx-2">
                     <!--begin::Item-->
                     <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
@@ -86,7 +87,7 @@
                     <div class="tab-pane fade active show" id="fltDelayTab">
                         <div class="row align-items-center mx-2 w-100">
                             <!--begin::Col-->
-                            <div class="col-6 px-0">
+                            <div class="col-8 px-0">
                                 <!--begin::Labels-->
                                 <div class="d-flex flex-column content-justify-center">
                                     <!--begin::Label-->
@@ -164,8 +165,9 @@
         </div>
         <div class="tab-pane fade" id="arrival-flightpane">
             <div class="card-body pt-0 px-3">
-                <span class="text-gray-500 mt-1 fw-semibold fs-6"> {{ $arrivalTotal }} Flights</span>
+                <span class="text-gray-500 mt-1 fw-semibold fs-6 ps-3"> {{ $arrivalTotal }} Flights</span>
                 <!-- Nav tabs -->
+                  <hr class="my-2">
                 <ul class="nav d-flex justify-content-between mb-3 mx-2">
                     <!--begin::Item-->
                     <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
@@ -215,7 +217,7 @@
                     <div class="tab-pane fade active show" id="fltDelayTab">
                         <div class="row align-items-center mx-2 w-100">
                             <!--begin::Col-->
-                            <div class="col-6 px-0">
+                            <div class="col-8 px-0">
                                 <!--begin::Labels-->
                                 <div class="d-flex flex-column content-justify-center">
                                     <!--begin::Label-->
@@ -275,7 +277,7 @@
                             <!--end::Col-->
 
                             <!--begin::Col-->
-                            <div class="col-6 d-flex justify-content-end ps-0 pe-10">
+                            <div class="col-4 d-flex justify-content-end ps-0 pe-10">
                                 <!--begin::Chart-->
 {{--                                <div id="kt_card_widget_19_chart" class="min-h-auto h-150px w-150px"--}}
 {{--                                     data-kt-size="150" data-kt-line="25">--}}
