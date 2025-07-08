@@ -26,9 +26,9 @@ class FlightPositionController extends Controller
      */
 
 
-    public function index()
+    public function index(Request $request)
     {
-
+        $flight_id = $request->get('flight_id');
         $now = Carbon::now();
         $date = $now->toDateString(); // e.g., '2025-05-15'
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
@@ -175,8 +175,8 @@ class FlightPositionController extends Controller
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
-             ->whereIn('flight_id', $flights_id)
-            // ->whereIn('flight_id', [867])
+              ->whereIn('flight_id', $flights_id)
+           
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
@@ -202,7 +202,7 @@ class FlightPositionController extends Controller
                         'lat' => (float) $position->lat,
                         'lon' => (float) $position->lon,
                         'flight' => $position->flight,
-                        'created_at' => Carbon::parse($position->created_at)->setTimezone('UTC')->format('d-M-Y H:i:s \U\T\C')
+                        'created_at' => Carbon::parse($position->created_at)->setTimezone('UTC')->format('H:i')
                     ];
                 }
                 

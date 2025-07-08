@@ -411,7 +411,7 @@ Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
 Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
 
 
-
+Route::get('/add-capacity-data', [AircraftController::class, 'addCapacityFromFlight']);
 
 Route::middleware(['authenticate.both'])->group(function () {
     Route::post('firebase-token',[DashboardController::class,'firebaseToken']);

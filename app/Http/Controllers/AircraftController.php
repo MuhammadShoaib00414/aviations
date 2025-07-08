@@ -1218,4 +1218,104 @@ class AircraftController extends Controller
 //
 //    }
 
+
+//    public function addCapacityFromFlight(Request $request){
+//
+//        $airlines = Airline::all();
+//
+//        foreach($airlines as $airline) {
+//            $aircrafts = Aircraft::where('airline_id', $airline->id)->get();
+////            dd($aircrafts);
+//            foreach ($aircrafts as $aircraft) {
+//                $flights = Flight::where('aircraft_id', $aircraft->id)
+//                    ->where('status', 'Active')
+//                    ->orderBy('created_at', 'desc')
+//                    ->get();
+//
+//                if ($flights->isEmpty()) {
+//                    continue; // Skip if no flights found for this aircraft
+//                }
+//
+//                foreach($flights as $flight) {
+//
+//                    $aircraft = Aircraft::find($flight->aircraft_id);
+//                    if (!$aircraft) {
+//                        continue; // Skip if aircraft not found
+//                    }
+//
+//                    preg_match('/F(\d+)/', $flight->capacity_f, $matchA);
+//                    preg_match('/J(\d+)/', $flight->capacity_j, $matchB);
+//                    preg_match('/C(\d+)/', $flight->capacity_c, $matchC);
+//                    preg_match('/W(\d+)/', $flight->capacity_w, $matchW);
+//                    preg_match('/M(\d+)/', $flight->capacity_m, $matchM);
+//                    preg_match('/Y(\d+)/', $flight->capacity_y, $matchy);
+//
+//                    $config_a = $matchA[1] ?? 0;
+//                    $config_c = $matchB[1] ?? $matchC[1] ?? 0;
+//                    $config_w = $matchW[1] ?? 0;
+//                    $config_y = $matchy[1] ?? $matchM[1] ?? 0;
+//
+//                    // Update the aircraft's configuration
+//                    $aircraft->config_a = $config_a;
+//                    $aircraft->config_c = $config_c;
+//                    $aircraft->config_w = $config_w;
+//                    $aircraft->config_y = $config_y;
+//                    $aircraft->save();
+//
+//                }
+//
+//
+//
+//
+//            }
+//        }
+//    }
+
+    public function addCapacityFromFlight(Request $request)
+    {
+        $airlines = Airline::all();
+
+        foreach ($airlines as $airline) {
+            $aircrafts = Aircraft::where('airline_id', $airline->id)->get();
+
+            foreach ($aircrafts as $aircraft) {
+                $flight = Flight::where('aircraft_id', $aircraft->id)
+                    ->where('status', 'Active')
+                    ->orderBy('id', 'desc')
+                    ->whereNotNull('capacity_f')
+                    ->whereNotNull('capacity_j')
+                    ->whereNotNull('capacity_c')
+                    ->whereNotNull('capacity_w')
+                    ->whereNotNull('capacity_m')
+                    ->whereNotNull('capacity_y')
+                    ->first();
+
+
+
+                if (!$flight) {
+                    continue;
+                }
+
+                preg_match('/F(\d+)/', $flight->capacity_f ?? '', $matchA);
+                preg_match('/J(\d+)/', $flight->capacity_j ?? '', $matchB);
+                preg_match('/C(\d+)/', $flight->capacity_c ?? '', $matchC);
+                preg_match('/W(\d+)/', $flight->capacity_w ?? '', $matchW);
+                preg_match('/M(\d+)/', $flight->capacity_m ?? '', $matchM);
+                preg_match('/Y(\d+)/', $flight->capacity_y ?? '', $matchY);
+
+                $aircraft->config_a = $matchA[1] ?? '';
+                $aircraft->config_c = $matchB[1] ?? $matchC[1] ?? '';
+                $aircraft->config_w = $matchW[1] ?? '';
+                $aircraft->config_y = $matchY[1] ?? $matchM[1] ?? '';
+
+                $aircraft->save();
+
+            }
+        }
+
+        return response()->json(['message' => 'Aircraft capacity updated successfully.']);
+    }
+
+
+
 }

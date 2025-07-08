@@ -1763,6 +1763,202 @@
                 });
             });
 
+            function Aircraftreg_save() {
+                // Get all form values with proper null checks
+                const getId = (id) => {
+                    const element = document.getElementById(id);
+                    return element ? (element.value || '') : '';
+                };
+
+                const getChecked = (id) => {
+                    const element = document.getElementById(id);
+                    return element ? (element.checked ? 1 : 0) : 0;
+                };
+
+                // Main aircraft fields
+                const id = getId('editAcreg');
+                const name = getId('name');
+                const mvt_name = getId('mvt_name');
+                const hex_code = getId('hex_code');
+                const owner_operator_id = getId('owner_operator_id');
+                const airline_id = getId('airline_aircraft_id');
+                const type_select = getId('aircraft_type');
+                const engine_id = getId('engine_id');
+                const delivery_date = getId('delivery_date');
+                const status_select = getId('status_select');
+                const description = getId('description');
+                const msn = getId('msn');
+                const line_number = getId('line_number');
+                const first_flight = getId('first_flight');
+                const noise_category = getId('noise_category');
+                const cargo_compartments = getId('cargo_compartments');
+                const cargo_volume = getId('cargo_volume');
+                const hourly_fuel_consumption = getId('hourly_fuel_consumption');
+                const email_recipients = getId('email_recipients');
+                const stop_emails = getChecked('stop_emails');
+
+                // First class specific fields
+                const fcapacity = getId('f_capacity');
+                const frowStarts = getId('f_row_starts');
+                const frowEnd = getId('f_row_end');
+                // Safe way to get seat letters
+                let fseatLetters = [];
+                const firstclassInputs = document.querySelectorAll('#firstclass input.h-25px');
+                if (firstclassInputs && firstclassInputs.length > 0) {
+                    fseatLetters = Array.from(firstclassInputs).map(input => input.value);
+                }
+                const femptyRows = getId('f_empty_rows');
+                const femptySeats = getId('f_empty_seats');
+                const fextraSpace = getId('f-extra_seat');
+                const fflexiConfig = getChecked('f_flexi_config');
+                const fnumberDecks = getId('f_number_decks');
+                const fdefaultConfig = getChecked('f_default_configuration');
+
+                // Business class specific fields
+                const bcapacity = getId('b_capacity');
+                const browStarts = getId('b_row_starts');
+                const browEnd = getId('b_row_end');
+                const bseatLetters1 = getId('b_seat_letters_1');
+                const bseatLetters2 = getId('b_seat_letters_2');
+                const bseatLetters3 = getId('b_seat_letters_3');
+                const bemptyRows = getId('b_empty_rows');
+                const bemptySeats = getId('b_empty_seats');
+                const bextraSpace = getId('b_extra_seat');
+                const bflexiConfig = getChecked('b_flexi_config');
+                const bnumberDecks = getId('b_number_decks');
+                const bdefaultConfig = getChecked('b_default_configuration');
+
+                // Premium economy class specific fields
+                const pcapacity = getId('p_capacity');
+                const prowStarts = getId('p_row_starts');
+                const prowEnd = getId('p_row_end');
+                const pseatLetters1 = getId('p_seat_letters_1');
+                const pseatLetters2 = getId('p_seat_letters_2');
+                const pseatLetters3 = getId('p_seat_letters_3');
+                const pemptyRows = getId('p_empty_rows');
+                const pemptySeats = getId('p_empty_seats');
+                const pextraSpace = getId('p_extra_seat');
+                const pflexiConfig = getChecked('p_flexi_config');
+                const pnumberDecks = getId('p_number_decks');
+                const pdefaultConfig = getChecked('p_default_configuration');
+
+                // Economy class specific fields
+                const ecapacity = getId('e_capacity');
+                const erowStarts = getId('e_row_starts');
+                const erowEnd = getId('e_row_end');
+                const eseatLetters1 = getId('e_seat_letters_1');
+                const eseatLetters2 = getId('e_seat_letters_2');
+                const eseatLetters3 = getId('e_seat_letters_3');
+                const eemptyRows = getId('e_empty_rows');
+                const eemptySeats = getId('e_empty_seats');
+                const eextraSpace = getId('e_extra_seat');
+                const eflexiConfig = getChecked('e_flexi_config');
+                const enumberDecks = getId('e_number_decks');
+                const edefaultConfig = getChecked('e_default_configuration');
+
+                const payload = {
+                    id: id,
+                    name: name,
+                    mvt_name: mvt_name,
+                    hex_code: hex_code,
+                    owner_operator_id: owner_operator_id,
+                    airline_id: airline_id,
+                    engine_id: engine_id,
+                    type_select: type_select,
+                    delivery_date: delivery_date,
+                    description: description,
+                    msn: msn,
+                    status_select: status_select,
+                    line_number: line_number,
+                    first_flight: first_flight,
+                    noise_category: noise_category,
+                    cargo_compartments: cargo_compartments,
+                    cargo_volume: cargo_volume,
+                    hourly_fuel_consumption: hourly_fuel_consumption,
+                    email_recipients: email_recipients,
+                    stop_emails: stop_emails,
+
+                    // Include First class specific fields
+                    // Removed the undefined "first_class" variable
+                    fcapacity: fcapacity,
+                    frowStarts: frowStarts,
+                    frowEnd: frowEnd,
+                    fseatLetters: fseatLetters,
+                    femptyRows: femptyRows,
+                    femptySeats: femptySeats,
+                    fextraSpace: fextraSpace,
+                    fflexiConfig: fflexiConfig,
+                    fnumberDecks: fnumberDecks,
+                    fdefaultConfig: fdefaultConfig,
+
+                    // Business class specific fields
+                    bcapacity: bcapacity,
+                    browStarts: browStarts,
+                    browEnd: browEnd,
+                    bseatLetters: [bseatLetters1, bseatLetters2, bseatLetters3],
+                    bemptyRows: bemptyRows,
+                    bemptySeats: bemptySeats,
+                    bextraSpace: bextraSpace,
+                    bflexiConfig: bflexiConfig,
+                    bnumberDecks: bnumberDecks,
+                    bdefaultConfig: bdefaultConfig,
+
+                    // Premium economy class specific fields
+                    pcapacity: pcapacity,
+                    prowStarts: prowStarts,
+                    prowEnd: prowEnd,
+                    pseatLetters: [pseatLetters1, pseatLetters2, pseatLetters3],
+                    pemptyRows: pemptyRows,
+                    pemptySeats: pemptySeats,
+                    pextraSpace: pextraSpace,
+                    pflexiConfig: pflexiConfig,
+                    pnumberDecks: pnumberDecks,
+                    pdefaultConfig: pdefaultConfig,
+
+                    // Economy class specific fields
+                    ecapacity: ecapacity,
+                    erowStarts: erowStarts,
+                    erowEnd: erowEnd,
+                    eseatLetters: [eseatLetters1, eseatLetters2, eseatLetters3],
+                    eemptyRows: eemptyRows,
+                    eemptySeats: eemptySeats,
+                    eextraSpace: eextraSpace,
+                    eflexiConfig: eflexiConfig,
+                    enumberDecks: enumberDecks,
+                    edefaultConfig: edefaultConfig
+                };
+
+                // For debugging
+                console.log('Sending payload:', payload);
+
+                const method = id ? 'PUT' : 'POST';
+
+                $.ajax({
+                    type: method,
+                    url: '/aircraft_registration/' + (id ? 'update/' + id : 'add'),
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    data: JSON.stringify(payload),
+                    contentType: 'application/json',
+                    success: function(response) {
+                        if (response.success) {
+                            $("#aircraftRegForm")[0].reset();
+                            $('#airline_aircraft_id').val(null).trigger('change');
+                            $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>')
+                                .trigger('change');
+                            $('#kt_table_handling_aircraft_registration').DataTable().ajax.reload();
+                            $('#addNewaircraftreg').modal('hide');
+                            $('#flash-message-container').html(response.flasher);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error saving aircraft registration:', error);
+                        // Show error message to user
+                        alert('Error saving aircraft registration. Please check the form and try again.');
+                    }
+                });
+            }
 
         </script>
     @endpush

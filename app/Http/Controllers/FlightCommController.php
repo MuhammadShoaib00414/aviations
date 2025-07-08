@@ -9,6 +9,7 @@ use App\Models\Arr;
 use App\Models\Dsr;
 use App\Models\Fhr;
 use App\Models\Occ;
+use Illuminate\Support\Facades\Log;
 use App\Models\Pts;
 use App\Models\TRC;
 use App\Models\Chat;
@@ -87,7 +88,6 @@ class FlightCommController extends Controller
     public function flightCommsDataNewFlightPosotion(Request $request)
     {
 
-
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
         $currentDate = Carbon::parse($request->date);
         $startDate = $currentDate->startOfDay();
@@ -163,31 +163,38 @@ class FlightCommController extends Controller
             ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
             ->where('status', '<>', 'Removed')
             ->where(function ($query) use ($startDate, $endDate) {
-                $query->where('scheduled_arrival_time', '>=', $startDate)
-                    ->where('scheduled_departure_time', '<=', $endDate);
+                $query->where(function ($q) use ($startDate, $endDate) {
+                    // For departure flights - check departure time
+                    $q->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
+                })->orWhere(function ($q) use ($startDate, $endDate) {
+                    // For arrival flights - check arrival time
+                    $q->whereBetween('scheduled_arrival_time', [$startDate, $endDate]);
+                });
             });
             // ->where(function ($query) use ($now) {
             //    $query->whereTime('scheduled_departure_time', '>', $now->toTimeString())
             //    ->whereTime('scheduled_arrival_time', '>', $now->toTimeString());
             // });
 
-        // Filter by handling airports
-        $query->where(function ($query) use ($h_airports) {
-            $query->whereIn('departure_airport_id', $h_airports)
-                ->orWhereIn('arrival_airport_id', $h_airports);
-        });
-
+        // Filter flights based on airport
         if ($airport_id == 2738) {
+            // For airport 2738, show all handling airport flights
             $query->where(function ($query) use ($h_airports) {
                 $query->whereIn('departure_airport_id', $h_airports)
                     ->orWhereIn('arrival_airport_id', $h_airports);
             });
-        }
-        // Additional filter for specific airport if provided
-        if ($airport_id && $airport_id != 2738) {
-            $query->where(function ($query) use ($airport_id) {
-                $query->where('departure_airport_id', $airport_id)
-                    ->orWhere('arrival_airport_id', $airport_id);
+        } else if ($airport_id) {
+            // For specific airport, only show departure or arrival flights
+            $query->where(function ($q) use ($airport_id) {
+                $q->where('departure_airport_id', $airport_id)
+                  ->orWhere('arrival_airport_id', $airport_id);
+            });
+        
+        } else {
+            // Default case: show all handling airport flights
+            $query->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
             });
         }
         $flights = $query->orderByRaw("
@@ -196,6 +203,7 @@ class FlightCommController extends Controller
                 WHEN departure_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_departure_time
             END ASC
         ")->get();
+
 
         //DEPARTURE FLIGHTS
         $departure_flights = $flights->filter(function ($schedule) use ($h_airports) {
@@ -212,6 +220,7 @@ class FlightCommController extends Controller
                 'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render()
             ];
         })->filter()->values();
+
         //DEPARTURE FLIGHTS
 
         //ARRIVAL FLIGHTS
