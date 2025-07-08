@@ -482,7 +482,7 @@ class FlightPositionController extends Controller
                     if ($key == 0) {
                         $flight_delays .= $flight_delay->delay_type;
                     }
-                    if (!in_array($flight_delay->delay_code, $delay_code_array) && count($delay_code_array) < 3) {
+                    if (!in_array($flight_delay->delay_code, $delay_code_array) && count($delay_code_array) <i 3) {
                         $delay_code_array[] = $flight_delay->delay_code;
                         $flight_delays .= '/' . $flight_delay->delay_code;
                     }
@@ -595,14 +595,14 @@ class FlightPositionController extends Controller
         }
  
         // Main flight info HTML
-        $flightInfoHtml = '<div class="fs-8 py-1 px-1 last_updated_date_class' . $data['tooltip_cross_class'] . '">
+        $flightInfoHtml = '<div class="fs-8 pt-1 ps-1 last_updated_date_class' . $data['tooltip_cross_class'] . '">
                     <div class="flight-info-section d-flex align-items-center">
                     ' . $imageHtml . '
                     <div style="font-size: 8px; font-weight: 300; line-height: 1.1;">
                     <div class="fs-9 text-start">'  . $data['flight_info'] .'</div>
                             <div class="mb-0 text-start">' . $data['departureAirport'] . '-' . $data['arrivalAirport']  .  '</div>
                             <div class="mb-0 text-start">' . $eta_display . '</div>
-                            <div class="mb-0 text-end fs-10">Updated: ' . $data['last_updated_date']->format('H:i') . '</div>
+                            <div class="mb-0 text-end fs-10"><i>Updated: ' . $data['last_updated_date']->format('H:i') . '</i></div>
                         </div>
                     </div>
                 </div>';

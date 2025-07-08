@@ -89,14 +89,7 @@
         </div>
 
         <div class="data-table table-responsive  ">
-            {{-- <div class="scroll-buttons">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollLeft">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollRight">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
-                    </div> --}}
+            
             <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
                 id="kt_table_aircraft_registration">
                 <thead class="text-center h-20px">
@@ -145,7 +138,5 @@
     <div class="tab-pane fade" id="other_operator_tab" role="tabpanel" aria-labelledby="other_operator">
         @include('pages.apps.aircraft_registration.partials.aircraft_other_operator')
     </div>
-
-
 
 </div>

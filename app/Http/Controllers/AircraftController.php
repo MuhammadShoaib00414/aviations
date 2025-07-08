@@ -18,31 +18,46 @@ use App\Models\Admin\AircraftClass;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 use PhpOffice\PhpSpreadsheet\IOFactory;
-
+use Illuminate\Support\Facades\Cache;
 
 class AircraftController extends Controller
 {
 
     public function Aircraft_reg_index(Request $request)
     {
-        addJavascriptFile('assets/js/custom/lodash.min.js');
-        addJavascriptFile('assets/js/custom/crud.js');
+        // addJavascriptFile('assets/js/custom/lodash.min.js');
+        // addJavascriptFile('assets/js/custom/crud.js');
 
-        $airlines = Airline::orderBy('name','asc')->get();
-        $engines = Engine::paginate(10);
-        $other_operators = OtherOperator::all();
+        // $airlines = Airline::orderBy('name','asc')->get();
+        // $engines = Engine::paginate(10);
+        // $other_operators = OtherOperator::all();
+
+        $airlines = Cache::remember('airlines_list', 60*60, function () {
+            return Airline::orderBy('name')->get();
+        });
+        $engines = Cache::remember('engines_list', 60*60, function () {
+            return Engine::all();
+        });
+        $other_operators = Cache::remember('other_operators_list', 60*60, function () {
+            return OtherOperator::all();
+        });
 
 
         if ($request->ajax()) {
 
-            $data = Aircraft::with(['airline:id,name,iata,icao', 'aircraft_type.sub_fleet', 'engine:id,name'])
-                ->select('id', 'name', 'airline_id', 'aircraft_type_id', 'engine_id', 'mvt_name',
-                    'hex_code', 'delivery_date', 'line_number',  'first_flight', 'msn',
-                    'config_a','config_c','config_w','config_y','flexi_config','airframe_status',
-                    'body_type', 'email_recipients', 'stop_emails')
-                ->whereNull('type')
-                ->orderBy('id', 'desc')
-                ->get();
+            $data = Aircraft::with([
+                'airline:id,name,iata,icao',
+                'aircraft_type:id,name,iata_name,icao,sub_fleet_id',
+                'aircraft_type.sub_fleet:id,name',
+                'engine:id,name'
+            ])
+            ->select([
+                'id', 'name', 'airline_id', 'aircraft_type_id', 'engine_id', 'mvt_name',
+                'hex_code', 'delivery_date', 'line_number', 'first_flight', 'msn',
+                'config_a','config_c','config_w','config_y','flexi_config','airframe_status',
+                'body_type', 'email_recipients', 'stop_emails'
+            ])
+            ->whereNull('type');
 
 
             return DataTables::of($data)

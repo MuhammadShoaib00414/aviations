@@ -1,6 +1,6 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> --}}
     <style>
         .input-group {
             position: relative;
@@ -141,15 +141,7 @@
                                     <div class="col-sm-11 d-flex mt-6">
                                         <label class=" w-175px">Owner Operator</label>
                                         <div class="input-group w-200px">
-                                            {{-- <select class="input rounded w-200px" id="owner_operator_id"
-                                                    data-control="select2" data-placeholder="Select Owner Operator">
-                                                <option value=""></option>
-                                                @foreach ($other_operators as $operator)
-                                                    <option value="{{ $operator->id }}">
-                                                        {{ $operator->iata }}|{{ $operator->icao }}|{{ $operator->name }}
-                                                    </option>
-                                                @endforeach
-                                            </select> --}}
+                                           
                                             <select class="input rounded w-200px" id="owner_operator_id"
                                                 data-control="select2" data-placeholder="Select Owner Operator">
                                                 <option value=""></option>

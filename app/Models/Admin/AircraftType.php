@@ -32,6 +32,7 @@ class AircraftType extends Model
         'policy_fcm',
         'wake_category',
         'details',
+        'creation_source',
     ];
 
 
