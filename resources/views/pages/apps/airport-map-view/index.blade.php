@@ -2320,7 +2320,7 @@
                                 } else {
                                     markerColor = '#ffc107';
                                     markerWeight = 0.25; // Make yellow circles thinner
-                                    markerTooltip = ` ${waypoint.flight ? '<br/>' + waypoint.flight : ''} - Waypoint ${wpIndex + 1}<br/>
+                                    markerTooltip = ` ${waypoint.flight ?  waypoint.flight : ''} - Waypoint ${wpIndex + 1}<br/>
                                         Lat/Lng: ${waypoint.lat ? waypoint.lat.toFixed(2) : 'N/A'}, ${waypoint.lon ? waypoint.lon.toFixed(2) : 'N/A'}
                                         ${waypoint.created_at ? '<br/>Time: ' + waypoint.created_at : ''}
                                         ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
