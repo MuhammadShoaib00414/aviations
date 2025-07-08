@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\FlightDelays;
 use App\Models\ClientConfiguration;
 use Carbon\Carbon;
 use App\Models\User;
@@ -22,6 +23,7 @@ use App\Models\Admin\ReadAndSign;
 use App\Models\HRM\AttachLicense;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\StaffAttendance;
+use App\Models\Admin\DelayCode;
 use Spatie\Permission\Models\Role as ModelsRole;
 
 use Kreait\Firebase\Factory;
@@ -638,6 +640,7 @@ class DashboardController extends Controller
         $totalArrDelayedFlights = 0;
         $arrControllableDelayCount = 0;
         $arrUncontrollableDelayCount = 0;
+        $totalArrDelayMinutes = 0;
 
         foreach ($flights as $flight) {
             if (in_array($flight->arrival_airport_id, $handlingAirportIds)) {
@@ -655,21 +658,37 @@ class DashboardController extends Controller
 
                 }
 
+
                 foreach ($flight->flightDelays as $delay) {
-                    if ($delay->delayCode) {
-                        if ($delay->delayCode->delay_type === 'Controllable') {
+                    $data = DelayCode::where('flight_delay_id', $delay->id)
+                        ->select('id','group_type')->first();
+
+                    if ($data) {
+                        if ($data->group_type === 'controllable_delays') {
                             $arrControllableDelayCount++;
-                        } elseif ($delay->delayCode->delay_type === 'Uncontrollable') {
+                        } elseif ($data->group_type === 'uncontrollable_delays') {
                             $arrUncontrollableDelayCount++;
                         }
                     }
 
+                    // sum of delay min
+                    if (!empty($delay->delay_date)) {
+                        $minutes = $this->convertDelayToMinutes($delay->delay_date);
+                        $totalArrDelayMinutes += $minutes;
+                    }
+
+                    // Count Data
                     $totalArrDelayedFlights++;
                 }
+
             }
         }
 
 
+        $arrAverageDelayMin = $totalArrDelayedFlights > 0 ? round($totalArrDelayMinutes / $totalArrDelayedFlights, 2) : 0;
+        $onTimeArrAverage = $arrivalTotal > 0 ? round(($arrivalOnTime / $arrivalTotal) * 100, 2) : 0;
+        $controllableArrDelayPercentage = $arrivalTotal > 0 ? round(($arrControllableDelayCount / $arrivalTotal) * 100, 2) : 0;
+        $uncontrollableArrDelayPercentage = $arrivalTotal > 0 ? round(($arrUncontrollableDelayCount / $arrivalTotal) * 100, 2) : 0;
 
         // Departure
         // === DEPARTURE STATS ===
@@ -678,6 +697,7 @@ class DashboardController extends Controller
         $totalDepDelayedFlights = 0;
         $depControllableDelayCount = 0;
         $depUncontrollableDelayCount = 0;
+        $totalDepDelayMinutes = 0;
 
         foreach ($flights as $flight) {
             if (in_array($flight->departure_airport_id, $handlingAirportIds)) {
@@ -696,13 +716,23 @@ class DashboardController extends Controller
 
                     $departureTotal++;
 
+
                     foreach ($flight->flightDelays as $delay) {
-                        if ($delay->delayCode) {
-                            if ($delay->delayCode->delay_type === 'Controllable') {
+                        $data = DelayCode::where('flight_delay_id', $delay->id)
+                            ->select('id','group_type')->first();
+
+                        if ($data) {
+                            if ($data->group_type === 'controllable_delays') {
                                 $depControllableDelayCount++;
-                            } elseif ($delay->delayCode->delay_type === 'Uncontrollable') {
+                            } elseif ($data->group_type === 'uncontrollable_delays') {
                                 $depUncontrollableDelayCount++;
                             }
+                        }
+
+                        // sum of delay min
+                        if (!empty($delay->delay_date)) {
+                            $minutes = $this->convertDelayToMinutes($delay->delay_date);
+                            $totalDepDelayMinutes += $minutes;
                         }
 
                         $totalDepDelayedFlights++;
@@ -714,16 +744,60 @@ class DashboardController extends Controller
         }
 
 
+        $depAverageDelayMin = $totalDepDelayedFlights > 0 ? round($totalDepDelayMinutes / $totalDepDelayedFlights, 2) : 0;
+        $onTimeDepAverage = $departureTotal > 0 ? round(($departureOnTime / $departureTotal) * 100, 2) : 0;
+        $controllableDepDelayPercentage = $departureTotal > 0 ? round(($depControllableDelayCount / $departureTotal) * 100, 2) : 0;
+        $uncontrollableDepDelayPercentage = $departureTotal > 0 ? round(($depUncontrollableDelayCount / $departureTotal) * 100, 2) : 0;
 
 
-        return view('pages.dashboards.partials.totalFlight', compact(
-        'arrivalTotal', 'arrivalOnTime', 'departureTotal',
-        'departureOnTime','startDate', 'endDate','arrControllableDelayCount',
-        'arrUncontrollableDelayCount','totalDepDelayedFlights',
-        'depControllableDelayCount', 'depUncontrollableDelayCount', 'totalArrDelayedFlights'
+        $tableView = view(' pages.dashboards.partials.totalFlight', compact(
+          'arrivalTotal',  'arrAverageDelayMin', 'onTimeArrAverage', 'controllableArrDelayPercentage',
+         'uncontrollableArrDelayPercentage',  'totalArrDelayedFlights',
+         'departureTotal', 'depAverageDelayMin','onTimeDepAverage', 'controllableDepDelayPercentage',
+         'uncontrollableDepDelayPercentage', 'totalDepDelayedFlights', 'startDate', 'endDate')
+        )->render();
 
-        ));
+        return response()->json([
+            'data' => $tableView,
+            'arrivalTotal' => $arrivalTotal,
+            'arrAverageDelayMin' => $arrAverageDelayMin,
+            'onTimeArrAverage' => $onTimeArrAverage,
+            'controllableArrDelayPercentage' => $controllableArrDelayPercentage,
+            'uncontrollableArrDelayPercentage' => $uncontrollableArrDelayPercentage,
+            'totalArrDelayedFlights' => $totalArrDelayedFlights,
+            'departureTotal' => $departureTotal,
+            'depAverageDelayMin' => $depAverageDelayMin,
+            'onTimeDepAverage' => $onTimeDepAverage,
+            'controllableDepDelayPercentage' => $controllableDepDelayPercentage,
+            'uncontrollableDepDelayPercentage' => $uncontrollableDepDelayPercentage,
+            'totalDepDelayedFlights' => $totalDepDelayedFlights,
+        ]);
+
+
+//        return view('pages.dashboards.partials.totalFlight', compact(
+//        'arrivalTotal',  'arrAverageDelayMin', 'onTimeArrAverage', 'controllableArrDelayPercentage',
+//         'uncontrollableArrDelayPercentage',  'totalArrDelayedFlights',
+//        'departureTotal', 'depAverageDelayMin','onTimeDepAverage', 'controllableDepDelayPercentage',
+//         'uncontrollableDepDelayPercentage', 'totalDepDelayedFlights', 'startDate', 'endDate'
+//        ));
     }
+
+
+    function convertDelayToMinutes($value)
+    {
+        $value = trim($value);
+
+        // If length is 4 and all digits: assume HHMM
+        if (ctype_digit($value) && strlen($value) === 4) {
+            $hours = intval(substr($value, 0, 2));
+            $minutes = intval(substr($value, 2, 2));
+            return ($hours * 60) + $minutes;
+        }
+
+        // Otherwise, treat as raw minutes
+        return is_numeric($value) ? intval($value) : 0;
+    }
+
 
     // Fetch Attendance
     public function fetchAttendance(Request $request)

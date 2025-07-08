@@ -1650,6 +1650,8 @@
     {{-- Time Out Model --}}
 
 
+        <script src="/assets/plugins/global/plugins.bundle.js"></script>
+        <script src="/assets/js/scripts.bundle.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
@@ -2209,13 +2211,105 @@
                 },
                 success: function(response) {
 
-                    jQuery('#total_searched_flights').html(response);
+                    jQuery('#total_searched_flights').html(response.data);
+
+                    // Departure Delay Pie Chart
+                    const onTime = response.onTimeDepAverage || 0;
+                    const controllable = response.controllableDepDelayPercentage || 0;
+                    const uncontrollable = response.uncontrollableDepDelayPercentage || 0;
+
+                    renderDepDelayPieChart(onTime, controllable, uncontrollable); // ✅
+
+                    // Arrival Delay Pie Chart
+                    const onTimeArr = response.onTimeArrAverage || 0;
+                    const controllableArr = response.controllableArrDelayPercentage || 0;
+                    const uncontrollableArr = response.uncontrollableArrDelayPercentage || 0;
+                    renderArrDelayPieChart(onTimeArr, controllableArr, uncontrollableArr); // ✅
                 },
                 error: function() {
                     alert("Failed to fetch records. Please try again.");
                 }
             });
         }
+
+
+        // Render Departure Delay Pie Chart
+
+        let depDelayChart = null;
+
+        function renderDepDelayPieChart(onTime, controllable, uncontrollable) {
+            const ctx = document.getElementById('kt_card_widget_19000_chart').getContext('2d');
+
+            // Destroy previous chart instance if it exists
+            if (depDelayChart) {
+                depDelayChart.destroy();
+            }
+
+            depDelayChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['On-Time', 'Controllable', 'Uncontrollable'],
+                    datasets: [{
+                        data: [onTime, controllable, uncontrollable],
+                        backgroundColor: ['#50CD89', '#3E97FF', '#E4E6EF'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function (tooltipItem) {
+                                    return `${tooltipItem.label}: ${tooltipItem.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render Arrival Delay Pie Chart
+        let arrDelayChart = null;
+        function renderArrDelayPieChart(onTime, controllable, uncontrollable) {
+            const ctx = document.getElementById('kt_card_widget_19001_chart').getContext('2d');
+
+            // Destroy previous chart instance if it exists
+            if (arrDelayChart) {
+                arrDelayChart.destroy();
+            }
+
+            arrDelayChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['On-Time', 'Controllable', 'Uncontrollable'],
+                    datasets: [{
+                        data: [onTime, controllable, uncontrollable],
+                        backgroundColor: ['#50CD89', '#3E97FF', '#E4E6EF'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function (tooltipItem) {
+                                    return `${tooltipItem.label}: ${tooltipItem.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+
+
+
 
         // Fetch Attendance
         function fetchAttendance(startDate, endDate) {
@@ -2229,6 +2323,7 @@
                 success: function(response) {
 
                     jQuery('#attendence').html(response);
+
                 },
                 error: function() {
                     alert("Failed to fetch records. Please try again.");

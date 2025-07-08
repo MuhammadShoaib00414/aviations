@@ -48,11 +48,10 @@
         <thead class="text-center sticky-top-52">
             <tr class="h-20px">
                 <th rowspan="2" class="px-1 align-middle">Id</th>
-                <th rowspan="1" class="px-5 align-middle" colspan="4">Aircraft Type</th>
+                <th rowspan="1" class="px-5 align-middle" colspan="5">Aircraft Type</th>
                 <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
                 <th rowspan="1" class="px-5 align-middle" colspan="{{ count($symbols) ?: 1 }}">Default Configuration
                 </th>
-                <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Performance Data</th>
                 <th rowspan="2" class="px-5 align-middle">Body Type</th>
                 <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Config</th>
                 <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
@@ -61,6 +60,7 @@
                 <th class="px-5 align-middle" nowrap="nowrap">Name</th>
                 <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
                 <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                <th class="px-5 align-middle" nowrap="nowrap">Performance Data</th>
                 <th class="px-5 align-middle" nowrap="nowrap">Count</th>
                 <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
                 <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
@@ -79,6 +79,7 @@
             <th></th> <!-- Id column -->
             <th></th> <!-- Name column -->
             <th></th> <!-- IATA column -->
+            <th></th> <!-- Performance Data -->
             <th style="text-align:right; font-weight: bold;">Total:</th> <!-- ICAO column - show "Total" label -->
             <th id="aircraft-total" style="text-align:center; font-weight: bold;"></th> <!-- Count column - show total -->
             <th></th> <!-- Airline Name -->
@@ -92,7 +93,7 @@
                 <th></th>
             @endforelse
 
-            <th></th> <!-- Performance Data -->
+
             <th></th> <!-- Body Type -->
             <th></th> <!-- Flexi Config -->
             <th></th> <!-- Action -->
