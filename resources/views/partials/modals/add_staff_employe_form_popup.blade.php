@@ -27,7 +27,7 @@
     <form>
         <input type="hidden" class="roster_id" value="{{$roster->id??0}}">
         <input type="hidden" class="employee_id" data-department_id="{{ $department_id??0 }}" value="{{$employee_id}}">
-        <select class="form-select fs-8 h-25px input rounded flight" id="flight"  data-close-on-select="true" name="flight[]" data-control="select2" data-placeholder="Select Flight">
+        <select class="form-select fs-8 h-25px input pt-2 rounded flight" id="flight"  data-close-on-select="true" name="flight[]" data-control="select2" data-placeholder="Select Flight">
             <option value="" selected disabled>Select Flight</option>
 
             @foreach ($flights as $flight)
@@ -42,7 +42,7 @@
         <div class="row flightData w-100" style="margin-left: 0.10rem">
         </div>
         <hr>
-        <button id="saveReportButton" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn  float-end me-0">Save <i class="fa-save fa-solid"></i>
+        <button id="saveReportButton" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn mt-0 float-end me-0">Save <i class="fa-save fa-solid"></i>
         </button>
     </form>
 </div>
