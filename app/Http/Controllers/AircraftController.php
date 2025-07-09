@@ -29,11 +29,11 @@ class AircraftController extends Controller
         $airlines = Cache::remember('airlines_list', 30*60, function () {
             return Airline::select('id', 'name', 'iata', 'icao')->orderBy('name')->get();
         });
-        
+
         $engines = Cache::remember('engines_list', 30*60, function () {
             return Engine::select('id', 'name')->get();
         });
-        
+
         $other_operators = Cache::remember('other_operators_list', 30*60, function () {
             return OtherOperator::select('id', 'name')->get();
         });
@@ -69,7 +69,7 @@ class AircraftController extends Controller
                     if (!$icao) {
                         return '-';
                     }
-                    
+
                     // URLs ko cache mein store karein
                     $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
                     $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
@@ -478,7 +478,6 @@ class AircraftController extends Controller
 
             $validatedData = $request->validate([
                 'name' => 'required|string|max:255',
-                 'airline_id' => 'required',
             ]);
 
             // Find the aircraft by ID
