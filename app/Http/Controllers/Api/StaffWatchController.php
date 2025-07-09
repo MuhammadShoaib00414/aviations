@@ -5127,13 +5127,13 @@ class StaffWatchController extends Controller
                             // Skip if terminals differ AND gap is less than 15 minutes
                             if ($lofo->terminal_name !== $currentSla->terminal_name) {
                                 $gap = $lastEnd->diffInMinutes($lofoIn);
-                                if ($gap < 15) {
+                                // if ($gap < 15) {
                                     // \Log::info("❌ Skipping LoFo {$lofo->id} due to terminal switch with insufficient gap ({$gap} mins)");
                                     continue;
-                                }
+                                // }
                                 $serviceDuration = $lofoIn->diffInMinutes($lofoOut);
                                 if ($serviceDuration < 40) {
-                                    // \Log::info("❌ Skipping LoFo {$lofo->id} due to short service duration ({$serviceDuration} mins)");
+                                    \Log::info("❌ Skipping LoFo {$lofo->id} due to short service duration ({$serviceDuration} mins)");
                                     continue;
                                 }
                                 // continue;
