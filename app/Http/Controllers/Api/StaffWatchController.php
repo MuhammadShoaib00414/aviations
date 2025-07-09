@@ -5040,7 +5040,7 @@ class StaffWatchController extends Controller
 
                             // Only continue if terminal matches either side
                             if (!(
-                                $lofo->terminal_name === $prevTerminal ||
+                                $lofo->terminal_name === $prevTerminal &&
                                 $lofo->terminal_name === $nextTerminal
                             )) continue;
 
