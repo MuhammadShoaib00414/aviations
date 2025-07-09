@@ -11,6 +11,7 @@ use App\Models\Admin\Airport;
 use App\Models\Admin\Service;
 use App\Models\HRM\StaffAirlineSla;
 use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\DB;
 
 class StaffServiceController extends Controller
 {
@@ -165,7 +166,7 @@ class StaffServiceController extends Controller
     public function airline_service(Request $request)
     {
         $editMode = $request->input('editMode');
-        $employee = Employee::where('user_id', auth()->id())->firstOrFail();
+        $employee = Employee::where('id', $request->employeeId)->firstOrFail();
         $employeeId = $employee->id;
         $allSlas = Sla::all();
         $selectedServices = ['CKIN', 'GATE', 'ADMN', 'CSD', 'QHOST', 'LOFO', 'TKTG', 'TRC', 'SPVR', 'AUX', 'OCC', 'SECS', 'ASVC', 'SECG', 'ACCS'];
@@ -337,7 +338,7 @@ class StaffServiceController extends Controller
             'airport_id' => 'required|integer'
         ]);
 
-        $staff_id = Employee::where('user_id', auth()->id())->first();
+        $staff_id = Employee::where('id', $request->employeeId)->first();
         // dd($request->service_id, $request->airport_id, $request->airline_id );
         $record = StaffAirlineSla::withTrashed()
             ->where('staff_id', $staff_id->id)
@@ -379,6 +380,88 @@ class StaffServiceController extends Controller
                 'flasher' => Flasher::render(),
             ]);
             // return response()->json(['message' => 'Service unassigned.']);
+        }
+    }
+
+    public function toggleBulkAirlineServices(Request $request)
+    {
+        $request->validate([
+            'updates' => 'required|array',
+            'updates.*.service_id' => 'required|integer',
+            'updates.*.airline_id' => 'required|integer',
+            'updates.*.airport_id' => 'required|integer',
+            'updates.*.status' => 'required|boolean',
+            'employeeId' => 'required|integer'
+        ]);
+
+        $staff = Employee::findOrFail($request->employeeId);
+        $results = [
+            'assigned' => 0,
+            'unassigned' => 0,
+            'failed' => 0,
+            'messages' => []
+        ];
+
+        DB::beginTransaction();
+        try {
+            foreach ($request->updates as $update) {
+                try {
+                    $record = StaffAirlineSla::withTrashed()
+                        ->where('staff_id', $staff->id)
+                        ->where('service_id', $update['service_id'])
+                        ->where('airline_id', $update['airline_id'])
+                        ->where('airport_id', $update['airport_id'])
+                        ->first();
+
+                    if ($update['status']) {
+                        if ($record) {
+                            $record->restore();
+                        } else {
+                            StaffAirlineSla::create([
+                                'staff_id' => $staff->id,
+                                'service_id' => $update['service_id'],
+                                'airline_id' => $update['airline_id'],
+                                'airport_id' => $update['airport_id']
+                            ]);
+                        }
+                        $results['assigned']++;
+                    } else {
+                        if ($record && !$record->trashed()) {
+                            $record->delete();
+                            $results['unassigned']++;
+                        } else {
+                            $results['failed']++;
+                        }
+                    }
+                } catch (\Exception $e) {
+                    $results['failed']++;
+                    $results['messages'][] = "Error processing services  " . $e->getMessage();
+                }
+            }
+
+            DB::commit();
+
+            if ($results['assigned'] > 0) {
+                Flasher::addSuccess("Services assigned");
+            }
+            if ($results['unassigned'] > 0) {
+                Flasher::addSuccess("Services unassigned");
+            }
+            if ($results['failed'] > 0) {
+                Flasher::addError("Failed to update {$results['failed']} services");
+            }
+
+            return response()->json([
+                'status' => true,
+                'results' => $results,
+                'flasher' => Flasher::render()
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'status' => false,
+                'message' => 'Bulk update failed: ' . $e->getMessage()
+            ], 500);
         }
     }
 }

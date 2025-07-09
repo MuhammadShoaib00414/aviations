@@ -834,6 +834,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/hr/leave-management/user-details/{leaveId}', [LeaveController::class, 'getUserLeaveDetailApproval'])->name('leave.user-details');
 
             Route::post('/staffservices-airline-toggle', [StaffServiceController::class, 'toggleAirlineService'])->name('staffservices-airline-toggle');
+            Route::post('/BulkStaffServices-airline-toggle', [StaffServiceController::class, 'toggleBulkAirlineServices'])->name('BulkStaffServices-airline-toggle');
             Route::get('staff-service/{id}', [StaffController::class, 'staffservice'])->name('staffservice');
             Route::get('staff-service-airline', [StaffServiceController::class, 'airline_service'])->name('staffservices-airline');
             Route::get('staff-modules-permissions/{id}', [StaffModulePermissionController::class, 'index'])->name('staff-modules-permissions');
