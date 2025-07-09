@@ -766,23 +766,286 @@
                 <!-- <p class="mb-1">Last updated {{ $lastUpdatedTime }} </p> -->
                 <div
                     class="midHead text-light d-flex justify-content-between w-100 align-items-center position-relative">
-                    <!-- Centered Date/Time Block -->
-                    <div class="position-absolute start-50 translate-middle-x w-475px text-center">
-                        <span
-                            class="text-white">{{ !empty(\Request::get('date')) ? \Request::get('date') : date('l, d-M-Y') }}</span>
-                        <span class="px-2 timeNow" id="timeNow"></span>
+                    <!-- Left Side - Date Navigation -->
+                    <div class="d-flex align-items-center gap-3">
+                        <!-- Previous Date Button -->
+                        <div class="date-nav-button" id="prevDate" title="Previous Day">
+                            <div class="calendar-box">
+                                @php
+                                    $prevDate = !empty(Request::get('date')) ? 
+                                        \Carbon\Carbon::createFromFormat('d-M-Y', Request::get('date'))->subDay() : 
+                                        \Carbon\Carbon::now()->subDay();
+                                @endphp
+                                <div class="date-number">{{ $prevDate->format('d') }} {{ $prevDate->format('M') }} {{ $prevDate->format('y') }}</div>
+                            </div>
+                        </div>
+
+                        <!-- Current Date Display -->
+                        <div class="position-relative cursor-pointer" id="datePickerContainer">
+                            <div class="current-date-display">
+                                @php
+                                    $currentDate = !empty(Request::get('date')) ? 
+                                        \Carbon\Carbon::createFromFormat('d-M-Y', Request::get('date')) : 
+                                        \Carbon\Carbon::now();
+                                @endphp
+                                <h4 class="mb-0">{{ $currentDate->format('l, d-M-Y') }} <span class="timeNow" id="timeNow"></span></h4>
+                            </div>
+                            <input type="text" class="form-control d-none" id="datePicker" 
+                                value="{{ !empty(Request::get('date')) ? Request::get('date') : date('d-M-Y') }}">
+                        </div>
+
+                        <!-- Next Date Button -->
+                        <div class="date-nav-button" id="nextDate" title="Next Day">
+                            <div class="calendar-box">
+                                @php
+                                    $nextDate = !empty(Request::get('date')) ? 
+                                        \Carbon\Carbon::createFromFormat('d-M-Y', Request::get('date'))->addDay() : 
+                                        \Carbon\Carbon::now()->addDay();
+                                @endphp
+                                <div class="date-number">{{ $nextDate->format('d') }} {{ $nextDate->format('M') }} {{ $nextDate->format('y') }}</div>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Right Corner Search Block -->
-                    <div class="ms-auto d-flex w-150px justify-content-end pe-15 mt-1">
+                    <style>
+                        .date-nav-button {
+                            cursor: pointer;
+                            padding: 5px;
+                            border-radius: 8px;
+                            background: rgba(255, 255, 255, 0.1);
+                            transition: all 0.3s ease;
+                        }
+                        .date-nav-button:hover {
+                            background: rgba(255, 255, 255, 0.2);
+                        }
+                        .calendar-box {
+                            text-align: center;
+                            color: white;
+                            padding: 5px 10px;
+                        }
+                        .date-number {
+                            font-size: 14px;
+                            font-weight: 500;
+                            white-space: nowrap;
+                        }
+                        .current-date-display {
+                            background: rgba(255, 255, 255, 0.1);
+                            padding: 8px 20px;
+                            border-radius: 8px;
+                            text-align: center;
+                        }
+                        .current-date-display h4 {
+                            color: white;
+                            font-size: 18px;
+                            font-weight: 500;
+                        }
+                    </style>
+
+                    <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        // Initialize date picker
+                        const datePicker = document.getElementById('datePicker');
+                        const datePickerContainer = document.getElementById('datePickerContainer');
+                        const dateDisplay = datePickerContainer.querySelector('h4');
+                        const prevDateBtn = document.getElementById('prevDate');
+                        const nextDateBtn = document.getElementById('nextDate');
+
+                        // Initialize date picker with jQuery datetimepicker
+                        if (datePicker) {
+                            $(datePicker).datetimepicker({
+                                format: 'd-M-Y',
+                                timepicker: false,
+                                dayOfWeekStart: 1,
+                                scrollMonth: false,
+                                scrollTime: false,
+                                scrollInput: false,
+                                closeOnDateSelect: true,
+                                onSelectDate: function(ct) {
+                                    const formattedDate = moment(ct).format('DD-MMM-YYYY');
+                                    const displayDate = moment(ct).format('dddd, DD-MMM-YYYY');
+                                    dateDisplay.textContent = displayDate;
+                                    navigateToDate(formattedDate);
+                                }
+                            });
+                        }
+
+                        // Show date picker on container click
+                        if (datePickerContainer) {
+                            datePickerContainer.addEventListener('click', function() {
+                                datePicker.classList.remove('d-none');
+                                $(datePicker).datetimepicker('show');
+                            });
+                        }
+
+                        // Previous date button
+                        if (prevDateBtn) {
+                            prevDateBtn.addEventListener('click', function() {
+                                const currentDate = datePicker.value;
+                                const prevDate = moment(currentDate, 'DD-MMM-YYYY');
+                                const formattedDate = prevDate.subtract(1, 'days').format('DD-MMM-YYYY');
+                                navigateToDate(formattedDate);
+                            });
+                        }
+
+                        // Next date button
+                        if (nextDateBtn) {
+                            nextDateBtn.addEventListener('click', function() {
+                                const currentDate = datePicker.value;
+                                const nextDate = moment(currentDate, 'DD-MMM-YYYY');
+                                const formattedDate = nextDate.add(1, 'days').format('DD-MMM-YYYY');
+                                navigateToDate(formattedDate);
+                            });
+                        }
+
+                        function navigateToDate(date) {
+                            let currentUrl = window.location.href;
+                            let url = new URL(currentUrl);
+                            const flight_id = url.searchParams.get('flight_id');
+                            
+                            // Build new URL with required parameters
+                            url.search = '';
+                            url.searchParams.set('date', date);
+                            if (flight_id) {
+                                url.searchParams.set('flight_id', flight_id);
+                            }
+                            
+                            window.location.href = url.toString();
+                        }
+                    });
+                    </script>
+
+                    <!-- Center - Time -->
+                    <div class="position-absolute start-50 translate-middle-x">
+                        
+                    </div>
+
+                    <!-- Right Side - Flight Navigation and Search -->
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="flight-navigation d-none">
+                            <button class="btn btn-sm btn-icon btn-light-primary" id="prevFlight" title="Previous Flight">
+                                <i class="fas fa-angle-left"></i>
+                            </button>
+                            <button class="btn btn-sm btn-icon btn-light-primary" id="nextFlight" title="Next Flight">
+                                <i class="fas fa-angle-right"></i>
+                            </button>
+                        </div>
+                        <div class="ms-auto d-flex align-items-center gap-2">
                         <label class="me-2">Search</label>
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                             stroke="currentColor" class="size-6 h-20px searchFlight cursor-pointer">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                         </svg>
+                        </div>
                     </div>
                 </div>
+
+                <style>
+                    .btn-light-primary {
+                        color: #ffffff;
+                        background-color: rgba(255, 255, 255, 0.1);
+                        border: 1px solid rgba(255, 255, 255, 0.2);
+                    }
+                    .btn-light-primary:hover {
+                        background-color: rgba(255, 255, 255, 0.2);
+                        color: #ffffff;
+                    }
+                    #datePickerContainer {
+                        padding: 0.25rem 0.5rem;
+                        border-radius: 0.475rem;
+                        transition: all 0.2s ease;
+                    }
+                    #datePickerContainer:hover {
+                        background-color: rgba(255, 255, 255, 0.1);
+                    }
+                    .flight-navigation.d-none {
+                        display: none !important;
+                    }
+                    .gap-2 {
+                        gap: 0.5rem !important;
+                    }
+                </style>
+
+                <script>
+                    // Date navigation functionality
+                    document.addEventListener('DOMContentLoaded', function() {
+                        // Initialize date picker
+                        const datePicker = document.getElementById('datePicker');
+                        const datePickerContainer = document.getElementById('datePickerContainer');
+                        const dateDisplay = datePickerContainer.querySelector('.date-display');
+                        const prevDateBtn = document.getElementById('prevDate');
+                        const nextDateBtn = document.getElementById('nextDate');
+                        const prevFlightBtn = document.getElementById('prevFlight');
+                        const nextFlightBtn = document.getElementById('nextFlight');
+                        const flightNavigation = document.querySelector('.flight-navigation');
+
+                        // Initialize date picker with jQuery datetimepicker
+                        if (datePicker) {
+                            $(datePicker).datetimepicker({
+                                format: 'd-M-Y',
+                                timepicker: false,
+                                dayOfWeekStart: 1,
+                                scrollMonth: false,
+                                scrollTime: false,
+                                scrollInput: false,
+                                closeOnDateSelect: true,
+                                onSelectDate: function(ct) {
+                                    const formattedDate = moment(ct).format('DD-MMM-YYYY');
+                                    const displayDate = moment(ct).format('dddd, DD-MMM-YYYY');
+                                    dateDisplay.textContent = displayDate;
+                                    navigateToDate(formattedDate);
+                                }
+                            });
+                        }
+
+                        // Show date picker on container click
+                        if (datePickerContainer) {
+                            datePickerContainer.addEventListener('click', function() {
+                                datePicker.classList.remove('d-none');
+                                $(datePicker).datetimepicker('show');
+                            });
+                        }
+
+                        // Previous date button
+                        if (prevDateBtn) {
+                            prevDateBtn.addEventListener('click', function() {
+                                const currentDate = datePicker.value;
+                                const prevDate = moment(currentDate, 'DD-MMM-YYYY');
+                                const formattedDate = prevDate.subtract(1, 'days').format('DD-MMM-YYYY');
+                                const displayDate = prevDate.format('dddd, DD-MMM-YYYY');
+                                dateDisplay.textContent = displayDate;
+                                navigateToDate(formattedDate);
+                            });
+                        }
+
+                        // Next date button
+                        if (nextDateBtn) {
+                            nextDateBtn.addEventListener('click', function() {
+                                const currentDate = datePicker.value;
+                                const nextDate = moment(currentDate, 'DD-MMM-YYYY');
+                                const formattedDate = nextDate.add(1, 'days').format('DD-MMM-YYYY');
+                                const displayDate = nextDate.format('dddd, DD-MMM-YYYY');
+                                dateDisplay.textContent = displayDate;
+                                navigateToDate(formattedDate);
+                            });
+                        }
+
+                        function navigateToDate(date) {
+                            let currentUrl = window.location.href;
+                            let url = new URL(currentUrl);
+                            const flight_id = url.searchParams.get('flight_id');
+                            
+                            // Build new URL with required parameters
+                            url.search = '';
+                            url.searchParams.set('date', date);
+                            if (flight_id) {
+                                url.searchParams.set('flight_id', flight_id);
+                            }
+                            
+                            window.location.href = url.toString();
+                        }
+                    });
+                </script>
 
                 <div class="flightSearchContainer d-none">
                     <form class="w-100 position-relative py-3 px-2" autocomplete="off">
@@ -853,8 +1116,16 @@
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
-
         <script>
+            // Global variables for map functionality
+            var map;
+            var markersForMap = {};
+            var airportMarkers = {};
+            var trajectoryLinesForMap = {}; 
+            var trajectoryVisibilityForMap = {}; 
+            var allTrajectoryLines = []; // Array to store all trajectory lines
+            var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
+
             var firstLoad = 0;
 
             // var depFlightsTable = $('#departure_all').DataTable();
@@ -1403,7 +1674,7 @@
                 let url = new URL(currentUrl);
 
                 // Remove date parameter from URL if exists
-                url.searchParams.delete('date');
+                // url.searchParams.delete('date');
                 window.history.replaceState(null, null, url);
 
                 // Always use current date
@@ -1530,44 +1801,72 @@
             //Today UTC Time
 
             function hit_me(flight_id) {
-                $(".timeline-item").removeClass("leftPanelItemActive");
-                $("#" + flight_id).find('.timeline-item').addClass("leftPanelItemActive");
+                // Remove active class from all timeline items
+                document.querySelectorAll('.timeline-item').forEach(item => {
+                    item.classList.remove('leftPanelItemActive');
+                });
 
+                // Add active class to the selected timeline item
+                const selectedItem = document.getElementById(flight_id);
+                if (selectedItem) {
+                    const timelineItem = selectedItem.querySelector('.timeline-item');
+                    if (timelineItem) {
+                        timelineItem.classList.add('leftPanelItemActive');
+                    }
+                }
+
+                // Update URL with flight_id
                 let currentUrl = window.location.href;
                 let url = new URL(currentUrl);
                 url.searchParams.set('flight_id', flight_id);
                 window.history.replaceState(null, null, url);
 
-                $.ajax({
-                    type: 'POST',
-                    url: '/flight-comm/get-flight',
-                    data: {
-                        flight_id: flight_id
-                    },
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    success: function (response) {
-                        $('.flightcommdetailget').empty();
-                        $('.flightcommdetailget').html(response);
-
-                        if (loadChatsInterval) {
-                            clearInterval(loadChatsInterval);
+                // Find the marker for this flight
+                if (markersForMap[flight_id]) {
+                    // Get the aircraft marker (first layer in the group)
+                    const markerGroup = markersForMap[flight_id];
+                    const aircraftMarker = markerGroup.getLayers()[0];
+                    
+                    // Get saved map state from localStorage
+                    let savedMapState;
+                    try {
+                        const savedState = localStorage.getItem('mapViewState');
+                        if (savedState) {
+                            savedMapState = JSON.parse(savedState);
                         }
+                    } catch (e) {
+                        console.warn('Error loading saved map state:', e);
+                    }
 
-                        firstLoad = 0;
-                        get_chat(flight_id);
-                        seenMessage(flight_id);
-                        // get_attach(flight_id);
-                        loadChatsInterval = setInterval(function () {
-                            get_chat(flight_id);
-                        }, 5000000);
+                    // Use saved zoom level or default to 8
+                    const zoomLevel = savedMapState?.zoom || 8;
 
-                    },
-                    error: function () {
-                        alert('An error occurred while fetching flight details.');
-                    },
-                });
+                    // Center map on aircraft with animation
+                    map.setView(aircraftMarker.getLatLng(), Math.max(map.getZoom(), zoomLevel), {
+                        animate: true,
+                        duration: 1
+                    });
+
+                    // Show trajectory for this flight
+                    const flightTrajectories = allTrajectoryLines.filter(t => t.flightId === flight_id);
+                    
+                    // First hide all trajectories
+                    allTrajectoryLines.forEach(t => {
+                        if (t.line && map.hasLayer(t.line)) {
+                            map.removeLayer(t.line);
+                        }
+                    });
+
+                    // Then show trajectories for selected flight
+                    flightTrajectories.forEach(t => {
+                        if (t.line) {
+                            map.addLayer(t.line);
+                        }
+                    });
+
+                    // Open popup
+                    aircraftMarker.openPopup();
+                }
             }
         </script>
     @endpush
@@ -1711,7 +2010,7 @@
             var maxZoom = 18; // Maximum zoom level
 
             // Initialize map with dynamic coordinates and zoom restrictions
-            var map = L.map('map', {
+            map = L.map('map', {
                 attributionControl: false, // We'll add our own attribution control
                 minZoom: minZoom, // Set minimum zoom for all zoom methods
                 maxZoom: maxZoom // Set maximum zoom for all zoom methods
@@ -1879,7 +2178,6 @@
                             // Clear saved map state from localStorage
                             try {
                                 localStorage.removeItem('mapViewState');
-                                console.log('Map view state cleared from localStorage');
                             } catch (error) {
                                 console.warn('Error clearing map view state:', error);
                             }
@@ -1987,12 +2285,10 @@
 
             var markers = {};
             var airportMarkers = {};
-            var trajectoryLines = {}; // Track trajectory lines for each flight
-            var trajectoryVisibility = {}; // Track visibility state of trajectory lines for each flight
+            var trajectoryLinesForMap = {}; // Track trajectory lines for each flight
+            var trajectoryVisibilityForMap = {}; // Track visibility state of trajectory lines for each flight
 
             function createMarkerWithLabel(point, iconColor, index) {
-                console.log('point createMarkerWithLabel', point);
-                console.log('point createMarkerWithLabel', point.tooltip_html_2);
 
                 // Determine aircraft position and rotation
                 let aircraftLat, aircraftLon, rotation = 0;
@@ -2004,8 +2300,7 @@
                     aircraftLon = point.flight_trajectory.aircraft_position.lon;
 
                     // For single waypoint flights, use default direction logic
-                    console.log('point.flight_trajectory.aircraft_rotation', point.flight_trajectory
-                        .aircraft_rotation);
+                    
                     if (point.flight_trajectory.waypoints && point.flight_trajectory.waypoints.aircraft_rotation ===
                         234) {
                         rotation = 0; // Will be calculated using default logic below
@@ -2014,9 +2309,7 @@
                         rotation = point.flight_trajectory.aircraft_rotation || 0;
                         rotationSource = 'waypoint bearing';
                     }
-                    console.log(
-                        `Using aircraft position from last waypoint: ${aircraftLat}, ${aircraftLon}, rotation: ${rotation}°`
-                    );
+                   
                 } else {
                     // Fallback to flight position
                     aircraftLat = point.flight_position.lat;
@@ -2035,9 +2328,7 @@
                                 destAirport.lng
                             );
                             rotationSource = `destination ${destAirportCode}`;
-                            console.log(
-                                `Aircraft ${point.flight_position.flight_id || index} rotating towards ${destAirportCode}: ${rotation}°`
-                            );
+                            
                         }
                     }
 
@@ -2166,47 +2457,43 @@
                 marker.on('click', function (e) {
                     // Determine flight ID for this marker
                     let flightId = point.flight_position?.flight_id || `flight_${index}`;
-                    
-                    // Hide all other trajectories and waypoints first
-                    Object.keys(trajectoryLines).forEach(key => {
-                        // If it's not the current flight's trajectory or waypoint, hide it
-                        if (key !== flightId && !key.startsWith(flightId + '_waypoint_')) {
-                            if (trajectoryLines[key]) {
-                                map.removeLayer(trajectoryLines[key]);
-                                // Update visibility state for other flights
-                                if (!key.includes('_waypoint_')) {
-                                    trajectoryVisibility[key] = false;
-                                }
-                            }
-                        }
-                    });
 
                     // Toggle trajectory visibility for the clicked aircraft
-                    if (trajectoryVisibility[flightId] !== undefined) {
-                        if (trajectoryVisibility[flightId]) {
+                    if (trajectoryVisibilityForMap[flightId] !== undefined) {
+                        if (trajectoryVisibilityForMap[flightId]) {
                             // Hide trajectory and waypoints
-                            if (trajectoryLines[flightId]) {
-                                map.removeLayer(trajectoryLines[flightId]);
+                            if (trajectoryLinesForMap[flightId]) {
+                                map.removeLayer(trajectoryLinesForMap[flightId]);
                             }
                             // Hide all waypoint markers for this flight
-                            Object.keys(trajectoryLines).forEach(key => {
+                            Object.keys(trajectoryLinesForMap).forEach(key => {
                                 if (key.startsWith(flightId + '_waypoint_')) {
-                                    map.removeLayer(trajectoryLines[key]);
+                                    map.removeLayer(trajectoryLinesForMap[key]);
                                 }
                             });
-                            trajectoryVisibility[flightId] = false;
+                            trajectoryVisibilityForMap[flightId] = false;
                         } else {
-                            // Show trajectory and waypoints
-                            if (trajectoryLines[flightId]) {
-                                map.addLayer(trajectoryLines[flightId]);
+                            // Hide all other trajectories first
+                            Object.keys(trajectoryLinesForMap).forEach(key => {
+                                if (key !== flightId && !key.includes('_waypoint_')) {
+                                    if (trajectoryLinesForMap[key]) {
+                                        map.removeLayer(trajectoryLinesForMap[key]);
+                                        trajectoryVisibilityForMap[key] = false;
+                                    }
+                                }
+                            });
+                            
+                            // Show trajectory and waypoints for clicked aircraft
+                            if (trajectoryLinesForMap[flightId]) {
+                                map.addLayer(trajectoryLinesForMap[flightId]);
                             }
                             // Show all waypoint markers for this flight
-                            Object.keys(trajectoryLines).forEach(key => {
+                            Object.keys(trajectoryLinesForMap).forEach(key => {
                                 if (key.startsWith(flightId + '_waypoint_')) {
-                                    map.addLayer(trajectoryLines[key]);
+                                    map.addLayer(trajectoryLinesForMap[key]);
                                 }
                             });
-                            trajectoryVisibility[flightId] = true;
+                            trajectoryVisibilityForMap[flightId] = true;
                         }
                     }
 
@@ -2232,11 +2519,12 @@
                             iconColor = 'cyan';
                     }
 
+                    const flightId = point.flight_position.flight_id;
+
                     // Create flight roadmap if waypoints exist
                     if (point.flight_trajectory && point.flight_trajectory.waypoints && point
                         .flight_trajectory.waypoints.length >= 1) {
                         const trajectory = point.flight_trajectory;
-                        const flightId = point.flight_position?.flight_id || `flight_${index}`;
 
                         // Create flight roadmap connecting all waypoints
                         if (trajectory.waypoints.length >= 2) {
@@ -2253,8 +2541,17 @@
                             // Initially hide the trajectory line
                             trajectoryLine.addTo(map);
                             map.removeLayer(trajectoryLine);
-                            trajectoryLines[flightId] = trajectoryLine;
-                            trajectoryVisibility[flightId] = false;
+                            trajectoryLinesForMap[flightId] = trajectoryLine;
+                            trajectoryVisibilityForMap[flightId] = false;
+
+                            // Store trajectory info in array
+                            allTrajectoryLines.push({
+                                flightId: flightId,
+                                line: trajectoryLine,
+                                waypoints: trajectory.waypoints,
+                                type: 'multi'
+                            });
+
                         } else if (trajectory.waypoints.length === 1) {
                             // For single waypoint, draw a short, light line
                             const singleWaypoint = trajectory.waypoints[0];
@@ -2280,34 +2577,39 @@
                             // Initially hide the trajectory line
                             shortLine.addTo(map);
                             map.removeLayer(shortLine);
-                            trajectoryLines[flightId] = shortLine;
-                            trajectoryVisibility[flightId] = false;
+                            trajectoryLinesForMap[flightId] = shortLine;
+                            trajectoryVisibilityForMap[flightId] = false;
+
+                            // Store trajectory info in array
+                            allTrajectoryLines.push({
+                                flightId: flightId,
+                                line: shortLine,
+                                waypoints: trajectory.waypoints,
+                                type: 'single'
+                            });
                         }
 
-                        // Add waypoint markers (except the last one where aircraft will be)
+                        // Add waypoint markers
                         trajectory.waypoints.forEach((waypoint, wpIndex) => {
-                            console.log(waypoint);
-
                             if (wpIndex < trajectory.waypoints.length - 1) {
                                 let markerColor, markerTooltip, markerWeight;
 
                                 if (wpIndex === 0) {
                                     markerColor = '#28a745';
                                     markerWeight = 2;
-                                    markerTooltip = `Start Position<br/>
-                                        Lat/Lng: ${waypoint.lat ? waypoint.lat.toFixed(2) : 'N/A'}, ${waypoint.lon ? waypoint.lon.toFixed(2) : 'N/A'}
-                                        ${waypoint.created_at ? '<br/>Time: ' + waypoint.created_at : ''}
+                                    markerTooltip = ` ${waypoint.flight ?  waypoint.flight : ''} - Waypoint ${wpIndex + 1}<br/>
+                                        Lat/Lng: ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'}, ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
+                                        ${waypoint.created_at ? '<br/>Updated: ' + waypoint.created_at : ''}
                                         ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
                                         ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}`;
                                 } else {
                                     markerColor = '#ffc107';
-                                    markerWeight = 0.25; // Make yellow circles thinner
+                                    markerWeight = 0.25;
                                     markerTooltip = ` ${waypoint.flight ?  waypoint.flight : ''} - Waypoint ${wpIndex + 1}<br/>
-                                        Lat/Lng: ${waypoint.lat ? waypoint.lat.toFixed(2) : 'N/A'}, ${waypoint.lon ? waypoint.lon.toFixed(2) : 'N/A'}
-                                        ${waypoint.created_at ? '<br/>Time: ' + waypoint.created_at : ''}
+                                        Lat/Lng: ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'}, ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
+                                        ${waypoint.created_at ? '<br/>Updated: ' + waypoint.created_at : ''}
                                         ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
-                                        ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
-                                       `;
+                                        ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}`;
                                 }
 
                                 const waypointMarker = L.circleMarker([waypoint.lat, waypoint
@@ -2318,10 +2620,9 @@
                                     weight: markerWeight,
                                     opacity: 1,
                                     fillOpacity: 0.9,
-                                    interactive: true // Make interactive for hover tooltips
+                                    interactive: true
                                 });
 
-                                // Initially hide the waypoint marker
                                 waypointMarker.addTo(map);
                                 map.removeLayer(waypointMarker);
                                 waypointMarker.bindTooltip(markerTooltip, {
@@ -2332,19 +2633,27 @@
                                         'trajectory-tooltip waypoint-tooltip'
                                 });
 
-                                trajectoryLines[flightId + '_waypoint_' + wpIndex] = waypointMarker;
+                                trajectoryLinesForMap[flightId + '_waypoint_' + wpIndex] = waypointMarker;
+                                
+                                // Store waypoint marker in array
+                                allTrajectoryLines.push({
+                                    flightId: flightId,
+                                    line: waypointMarker,
+                                    waypoint: waypoint,
+                                    type: 'waypoint',
+                                    index: wpIndex
+                                });
                             }
                         });
                     }
 
                     const markerGroup = createMarkerWithLabel(point, iconColor, index);
-
-                    // Badge positioning is now handled inside createMarkerWithLabel function
-
                     markerGroup.addTo(map);
 
-                    const markerId = point.flight_position?.flight_id || `marker_${index}`;
-                    markers[markerId] = markerGroup;
+                    // Store the marker with the flight ID as the key
+                    if (flightId) {
+                        markersForMap[flightId] = markerGroup;
+                    }
                 }
             });
 
@@ -2432,7 +2741,7 @@
 
             // Simple initialization - no complex position protection needed
             setTimeout(() => {
-                console.log('Map initialized with aircraft markers');
+                // console.log('Map initialized with aircraft markers');
             }, 500);
 
             // Add layer control for airports
@@ -2457,7 +2766,7 @@
 
             // Simplified update function for aircraft positions when new data arrives
             function updateAircraftPositions() {
-                console.log('Updating aircraft positions with new flight data...');
+                // console.log('Updating aircraft positions with new flight data...');
 
                 flightData.forEach(function (point, index) {
                     const markerId = point.flight_position?.flight_id || `marker_${index}`;

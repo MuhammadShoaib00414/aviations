@@ -171,6 +171,7 @@ class FlightCommController extends Controller
                     $q->whereBetween('scheduled_arrival_time', [$startDate, $endDate]);
                 });
             });
+
             // ->where(function ($query) use ($now) {
             //    $query->whereTime('scheduled_departure_time', '>', $now->toTimeString())
             //    ->whereTime('scheduled_arrival_time', '>', $now->toTimeString());
@@ -433,6 +434,7 @@ class FlightCommController extends Controller
                 $query->where('scheduled_arrival_time', '>=', $startDate)
                     ->where('scheduled_departure_time', '<=', $endDate);
             });
+
 
         $query->where(function ($query) use ($h_airports) {
             $query->whereIn('departure_airport_id', $h_airports)
