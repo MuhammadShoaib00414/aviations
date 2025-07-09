@@ -5075,63 +5075,63 @@ class StaffWatchController extends Controller
 
 
                     // 2. Between current SLA and next
-                    // if (isset($slas[$i + 1])) {
-                    //     $currentEnd = Carbon::parse($currentSla->sla_time_out);
-                    //     $nextStart  = Carbon::parse($slas[$i + 1]->sla_time_in);
+                    if (isset($slas[$i + 1])) {
+                        $currentEnd = Carbon::parse($currentSla->sla_time_out);
+                        $nextStart  = Carbon::parse($slas[$i + 1]->sla_time_in);
 
-                    //     $prevTerminal = $currentSla->terminal_name;
-                    //     $nextTerminal = $slas[$i + 1]->terminal_name;
+                        $prevTerminal = $currentSla->terminal_name;
+                        $nextTerminal = $slas[$i + 1]->terminal_name;
 
-                    //     foreach ($lofos as $index => $lofo) {
-                    //         $lofoIn  = Carbon::parse($lofo->sla_time_in);
-                    //         $lofoOut = Carbon::parse($lofo->sla_time_out);
-                    //         $lofoDuration = $lofoIn->diffInMinutes($lofoOut);
+                        foreach ($lofos as $index => $lofo) {
+                            $lofoIn  = Carbon::parse($lofo->sla_time_in);
+                            $lofoOut = Carbon::parse($lofo->sla_time_out);
+                            $lofoDuration = $lofoIn->diffInMinutes($lofoOut);
 
-                    //         if ($currentEnd->diffInMinutes($lofoIn) > 60) continue;
-                    //         if ($nextStart->diffInMinutes($lofoOut) > 60) continue;
+                            if ($currentEnd->diffInMinutes($lofoIn) > 60) continue;
+                            if ($nextStart->diffInMinutes($lofoOut) > 60) continue;
 
-                    //         // Only continue if terminal matches either side
-                    //         if (!(
-                    //             $lofo->terminal_name === $prevTerminal &&
-                    //             $lofo->terminal_name === $nextTerminal
-                    //         )) continue;
+                            // Only continue if terminal matches either side
+                            if (!(
+                                $lofo->terminal_name === $prevTerminal &&
+                                $lofo->terminal_name === $nextTerminal
+                            )) continue;
 
-                    //         // ❗ Check for eligible gaps in the entire row
-                    //         $rowSLAs = $slas->filter(fn($s) => $s->row === $row)->sortBy('sla_time_in')->values();
+                            // ❗ Check for eligible gaps in the entire row
+                            $rowSLAs = $slas->filter(fn($s) => $s->row === $row)->sortBy('sla_time_in')->values();
 
-                    //         $gaps = [];
-                    //         for ($g = 0; $g < $rowSLAs->count() - 1; $g++) {
-                    //             $endCurrent = Carbon::parse($rowSLAs[$g]->sla_time_out);
-                    //             $startNext = Carbon::parse($rowSLAs[$g + 1]->sla_time_in);
-                    //             $gapDuration = $endCurrent->diffInMinutes($startNext);
+                            $gaps = [];
+                            for ($g = 0; $g < $rowSLAs->count() - 1; $g++) {
+                                $endCurrent = Carbon::parse($rowSLAs[$g]->sla_time_out);
+                                $startNext = Carbon::parse($rowSLAs[$g + 1]->sla_time_in);
+                                $gapDuration = $endCurrent->diffInMinutes($startNext);
 
-                    //             $gaps[] = [
-                    //                 'start' => $endCurrent,
-                    //                 'end' => $startNext,
-                    //                 'duration' => $gapDuration,
-                    //             ];
-                    //         }
+                                $gaps[] = [
+                                    'start' => $endCurrent,
+                                    'end' => $startNext,
+                                    'duration' => $gapDuration,
+                                ];
+                            }
 
-                    //         // Check if we meet either of the two conditions
-                    //         $gapCount30 = collect($gaps)->filter(fn($gap) => $gap['duration'] >= 30)->count();
-                    //         $hasSingleLargeGap = collect($gaps)->first(fn($gap) => $gap['duration'] >= ($lofoDuration + 30));
+                            // Check if we meet either of the two conditions
+                            $gapCount30 = collect($gaps)->filter(fn($gap) => $gap['duration'] >= 30)->count();
+                            $hasSingleLargeGap = collect($gaps)->first(fn($gap) => $gap['duration'] >= ($lofoDuration + 30));
 
-                    //         if ($gapCount30 >= 2 || $hasSingleLargeGap) {
-                    //             // ✅ All checks passed, assign
-                    //             if (
-                    //                 $lofoIn->greaterThanOrEqualTo($currentEnd) &&
-                    //                 !$this->isOverlapSwaps($lofoIn, $lofoOut, $slas->concat($assignedLoFos), 5, $lofo->terminal_name)
-                    //             ) {
-                    //                 $lofo->row = $row;
-                    //                 $lofo->shift_id = $shiftId;
-                    //                 $lofo->save();
+                            if ($gapCount30 >= 2 || $hasSingleLargeGap) {
+                                // ✅ All checks passed, assign
+                                if (
+                                    $lofoIn->greaterThanOrEqualTo($currentEnd) &&
+                                    !$this->isOverlapSwaps($lofoIn, $lofoOut, $slas->concat($assignedLoFos), 5, $lofo->terminal_name)
+                                ) {
+                                    $lofo->row = $row;
+                                    $lofo->shift_id = $shiftId;
+                                    $lofo->save();
 
-                    //                 $assignedLoFos->push($lofo);
-                    //                 $lofos->forget($index);
-                    //             }
-                    //         }
-                    //     }
-                    // }
+                                    $assignedLoFos->push($lofo);
+                                    $lofos->forget($index);
+                                }
+                            }
+                        }
+                    }
 
                     //    // 3. After the last SLA
                     //                     if ($i === $slas->count() - 1) {
@@ -5169,48 +5169,48 @@ class StaffWatchController extends Controller
                     //                         }
                     //                     } 
                     // 3. After the last SLA
-                    if ($i === $slas->count() - 1) {
-                        $lastEnd = Carbon::parse($currentSla->sla_time_out);
+                    // if ($i === $slas->count() - 1) {
+                    //     $lastEnd = Carbon::parse($currentSla->sla_time_out);
 
-                        foreach ($lofos as $index => $lofo) {
-                            $lofoIn  = Carbon::parse($lofo->sla_time_in);
-                            $lofoOut = Carbon::parse($lofo->sla_time_out);
+                    //     foreach ($lofos as $index => $lofo) {
+                    //         $lofoIn  = Carbon::parse($lofo->sla_time_in);
+                    //         $lofoOut = Carbon::parse($lofo->sla_time_out);
 
-                            // Skip if terminals differ AND gap is less than 15 minutes
-                            if ($lofo->terminal_name !== $currentSla->terminal_name) {
-                                $gap = $lastEnd->diffInMinutes($lofoIn);
-                                // if ($gap < 15) {
-                                    // \Log::info("❌ Skipping LoFo {$lofo->id} due to terminal switch with insufficient gap ({$gap} mins)");
-                                    continue;
-                                // }
-                                $serviceDuration = $lofoIn->diffInMinutes($lofoOut);
-                                if ($serviceDuration < 40) {
-                                    \Log::info("❌ Skipping LoFo {$lofo->id} due to short service duration ({$serviceDuration} mins)");
-                                    continue;
-                                }
-                                // continue;
-                            }
+                    //         // Skip if terminals differ AND gap is less than 15 minutes
+                    //         if ($lofo->terminal_name !== $currentSla->terminal_name) {
+                    //             $gap = $lastEnd->diffInMinutes($lofoIn);
+                    //             // if ($gap < 15) {
+                    //                 // \Log::info("❌ Skipping LoFo {$lofo->id} due to terminal switch with insufficient gap ({$gap} mins)");
+                    //                 continue;
+                    //             // }
+                    //             $serviceDuration = $lofoIn->diffInMinutes($lofoOut);
+                    //             if ($serviceDuration < 40) {
+                    //                 \Log::info("❌ Skipping LoFo {$lofo->id} due to short service duration ({$serviceDuration} mins)");
+                    //                 continue;
+                    //             }
+                    //             // continue;
+                    //         }
 
-                            if ($lastEnd->diffInMinutes($lofoIn) > 60) continue;
+                    //         if ($lastEnd->diffInMinutes($lofoIn) > 60) continue;
 
-                            $firstSlaStart = Carbon::parse($slas->first()->sla_time_in);
-                            $totalDutyHours = $firstSlaStart->diffInMinutes($lofoOut) / 60;
+                    //         $firstSlaStart = Carbon::parse($slas->first()->sla_time_in);
+                    //         $totalDutyHours = $firstSlaStart->diffInMinutes($lofoOut) / 60;
 
-                            $combined = $slas->concat($assignedLoFos);
-                            if (
-                                $lofoIn->greaterThanOrEqualTo($lastEnd) &&
-                                !$this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name) &&
-                                $totalDutyHours <= $maxDutyHours
-                            ) {
-                                $lofo->row = $row;
-                                $lofo->shift_id = $shiftId;
-                                $lofo->save();
+                    //         $combined = $slas->concat($assignedLoFos);
+                    //         if (
+                    //             $lofoIn->greaterThanOrEqualTo($lastEnd) &&
+                    //             !$this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name) &&
+                    //             $totalDutyHours <= $maxDutyHours
+                    //         ) {
+                    //             $lofo->row = $row;
+                    //             $lofo->shift_id = $shiftId;
+                    //             $lofo->save();
 
-                                $assignedLoFos->push($lofo);
-                                $lofos->forget($index);
-                            }
-                        }
-                    }
+                    //             $assignedLoFos->push($lofo);
+                    //             $lofos->forget($index);
+                    //         }
+                    //     }
+                    // }
                 }
             }
         }
