@@ -25,26 +25,20 @@ class AircraftController extends Controller
 
     public function Aircraft_reg_index(Request $request)
     {
-        // addJavascriptFile('assets/js/custom/lodash.min.js');
-        // addJavascriptFile('assets/js/custom/crud.js');
-
-        // $airlines = Airline::orderBy('name','asc')->get();
-        // $engines = Engine::paginate(10);
-        // $other_operators = OtherOperator::all();
-
-        $airlines = Cache::remember('airlines_list', 60*60, function () {
-            return Airline::orderBy('name')->get();
+        // Cache time ko kam karein
+        $airlines = Cache::remember('airlines_list', 30*60, function () {
+            return Airline::select('id', 'name', 'iata', 'icao')->orderBy('name')->get();
         });
-        $engines = Cache::remember('engines_list', 60*60, function () {
-            return Engine::all();
+        
+        $engines = Cache::remember('engines_list', 30*60, function () {
+            return Engine::select('id', 'name')->get();
         });
-        $other_operators = Cache::remember('other_operators_list', 60*60, function () {
-            return OtherOperator::all();
+        
+        $other_operators = Cache::remember('other_operators_list', 30*60, function () {
+            return OtherOperator::select('id', 'name')->get();
         });
-
 
         if ($request->ajax()) {
-
             $data = Aircraft::with([
                 'airline:id,name,iata,icao',
                 'aircraft_type:id,name,iata_name,icao,sub_fleet_id',
@@ -59,54 +53,37 @@ class AircraftController extends Controller
             ])
             ->whereNull('type');
 
-
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('id', function ($row) {
                     return $row->id;
                 })
-
                 ->addColumn('aircraft_name', function ($row) {
                     return $row->aircraft_type->name ?? '-';
                 })
-
                 ->editColumn('iata', function ($row){
-                    if ($row->aircraft_type) {
-                        return $row->aircraft_type->iata_name;
-                    } else {
-                        return '-';
-                    }
+                    return $row->aircraft_type ? $row->aircraft_type->iata_name : '-';
                 })
-
                 ->editColumn('icao', function ($row) {
                     $icao = optional($row->aircraft_type)->icao;
-
                     if (!$icao) {
                         return '-';
                     }
-
+                    
+                    // URLs ko cache mein store karein
                     $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
                     $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
 
-                    return '<p class="w-35px mb-0 d-inline-flex"> '.$icao .'</p>
+                    return '<p class="w-35px mb-0 d-inline-flex">'.$icao.'</p>
                     <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
                         <i class="fas fa-plane-departure text-success"></i>
                     </a>
                     <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
                         <i class="fas fa-tachometer-alt text-primary"></i>
-                    </a>
-                ';
+                    </a>';
                 })
-
-
                 ->addColumn('airline_name', function ($row) {
-                    $airline_name =  "-";
-                    if ($row->airline) {
-                        $airline_name = $row->airline->name;
-                        $link = route('admin.airline-list.index', ['id' => $row->airline->id]);
-
-                    }
-                    return $airline_name;
+                    return $row->airline ? $row->airline->name : "-";
                 })
                 ->addColumn('airline_iata', function ($row) {
                     return $row->airline ? $row->airline->iata : '';
@@ -120,20 +97,57 @@ class AircraftController extends Controller
                 ->addColumn('type_icao_code', function ($row) {
                     return $row->aircraft_type ? $row->aircraft_type->icao : '';
                 })
-
                 ->addColumn('type_subfleet', function ($row) {
                     return $row->aircraft_type && $row->aircraft_type->sub_fleet
                         ? $row->aircraft_type->sub_fleet->name
                         : '';
                 })
-
-
-
                 ->addColumn('engine_name', function ($row) {
                     return $row->engine ? $row->engine->name : '';
                 })
                 ->addColumn('body_type', function ($row) {
                     return $row->body_type ? $row->body_type : '';
+                })
+                // Search filter configuration - specify which columns can be searched
+                ->filterColumn('iata', function($query, $keyword) {
+                    $query->whereHas('aircraft_type', function($q) use ($keyword) {
+                        $q->where('iata_name', 'like', "%{$keyword}%");
+                    });
+                })
+                ->filterColumn('icao', function($query, $keyword) {
+                    $query->whereHas('aircraft_type', function($q) use ($keyword) {
+                        $q->where('icao', 'like', "%{$keyword}%");
+                    });
+                })
+                ->filterColumn('aircraft_name', function($query, $keyword) {
+                    $query->whereHas('aircraft_type', function($q) use ($keyword) {
+                        $q->where('name', 'like', "%{$keyword}%");
+                    });
+                })
+                ->filterColumn('airline_name', function($query, $keyword) {
+                    $query->whereHas('airline', function($q) use ($keyword) {
+                        $q->where('name', 'like', "%{$keyword}%");
+                    });
+                })
+                ->filterColumn('airline_iata', function($query, $keyword) {
+                    $query->whereHas('airline', function($q) use ($keyword) {
+                        $q->where('iata', 'like', "%{$keyword}%");
+                    });
+                })
+                ->filterColumn('airline_icao', function($query, $keyword) {
+                    $query->whereHas('airline', function($q) use ($keyword) {
+                        $q->where('icao', 'like', "%{$keyword}%");
+                    });
+                })
+                ->filterColumn('type_subfleet', function($query, $keyword) {
+                    $query->whereHas('aircraft_type.sub_fleet', function($q) use ($keyword) {
+                        $q->where('name', 'like', "%{$keyword}%");
+                    });
+                })
+                ->filterColumn('engine_name', function($query, $keyword) {
+                    $query->whereHas('engine', function($q) use ($keyword) {
+                        $q->where('name', 'like', "%{$keyword}%");
+                    });
                 })
                 ->rawColumns(['icao','aircraft_name'])
                 ->make(true);
@@ -1203,5 +1217,105 @@ class AircraftController extends Controller
 //
 //
 //    }
+
+
+//    public function addCapacityFromFlight(Request $request){
+//
+//        $airlines = Airline::all();
+//
+//        foreach($airlines as $airline) {
+//            $aircrafts = Aircraft::where('airline_id', $airline->id)->get();
+////            dd($aircrafts);
+//            foreach ($aircrafts as $aircraft) {
+//                $flights = Flight::where('aircraft_id', $aircraft->id)
+//                    ->where('status', 'Active')
+//                    ->orderBy('created_at', 'desc')
+//                    ->get();
+//
+//                if ($flights->isEmpty()) {
+//                    continue; // Skip if no flights found for this aircraft
+//                }
+//
+//                foreach($flights as $flight) {
+//
+//                    $aircraft = Aircraft::find($flight->aircraft_id);
+//                    if (!$aircraft) {
+//                        continue; // Skip if aircraft not found
+//                    }
+//
+//                    preg_match('/F(\d+)/', $flight->capacity_f, $matchA);
+//                    preg_match('/J(\d+)/', $flight->capacity_j, $matchB);
+//                    preg_match('/C(\d+)/', $flight->capacity_c, $matchC);
+//                    preg_match('/W(\d+)/', $flight->capacity_w, $matchW);
+//                    preg_match('/M(\d+)/', $flight->capacity_m, $matchM);
+//                    preg_match('/Y(\d+)/', $flight->capacity_y, $matchy);
+//
+//                    $config_a = $matchA[1] ?? 0;
+//                    $config_c = $matchB[1] ?? $matchC[1] ?? 0;
+//                    $config_w = $matchW[1] ?? 0;
+//                    $config_y = $matchy[1] ?? $matchM[1] ?? 0;
+//
+//                    // Update the aircraft's configuration
+//                    $aircraft->config_a = $config_a;
+//                    $aircraft->config_c = $config_c;
+//                    $aircraft->config_w = $config_w;
+//                    $aircraft->config_y = $config_y;
+//                    $aircraft->save();
+//
+//                }
+//
+//
+//
+//
+//            }
+//        }
+//    }
+
+    public function addCapacityFromFlight(Request $request)
+    {
+        $airlines = Airline::all();
+
+        foreach ($airlines as $airline) {
+            $aircrafts = Aircraft::where('airline_id', $airline->id)->get();
+
+            foreach ($aircrafts as $aircraft) {
+                $flight = Flight::where('aircraft_id', $aircraft->id)
+                    ->where('status', 'Active')
+                    ->orderBy('id', 'desc')
+                    ->whereNotNull('capacity_f')
+                    ->whereNotNull('capacity_j')
+                    ->whereNotNull('capacity_c')
+                    ->whereNotNull('capacity_w')
+                    ->whereNotNull('capacity_m')
+                    ->whereNotNull('capacity_y')
+                    ->first();
+
+
+
+                if (!$flight) {
+                    continue;
+                }
+
+                preg_match('/F(\d+)/', $flight->capacity_f ?? '', $matchA);
+                preg_match('/J(\d+)/', $flight->capacity_j ?? '', $matchB);
+                preg_match('/C(\d+)/', $flight->capacity_c ?? '', $matchC);
+                preg_match('/W(\d+)/', $flight->capacity_w ?? '', $matchW);
+                preg_match('/M(\d+)/', $flight->capacity_m ?? '', $matchM);
+                preg_match('/Y(\d+)/', $flight->capacity_y ?? '', $matchY);
+
+                $aircraft->config_a = $matchA[1] ?? '';
+                $aircraft->config_c = $matchB[1] ?? $matchC[1] ?? '';
+                $aircraft->config_w = $matchW[1] ?? '';
+                $aircraft->config_y = $matchY[1] ?? $matchM[1] ?? '';
+
+                $aircraft->save();
+
+            }
+        }
+
+        return response()->json(['message' => 'Aircraft capacity updated successfully.']);
+    }
+
+
 
 }

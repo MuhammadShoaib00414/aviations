@@ -411,7 +411,7 @@ Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
 Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
 
 
-
+Route::get('/add-capacity-data', [AircraftController::class, 'addCapacityFromFlight']);
 
 Route::middleware(['authenticate.both'])->group(function () {
     Route::post('firebase-token',[DashboardController::class,'firebaseToken']);
@@ -1458,7 +1458,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             // Aircraft Registration
             //
-            Route::get('/admin/aircraft_registration', [AircraftController::class, 'Aircraft_reg_index'])->name('Aircraft_reg_index')->middleware('can:Aircraft Registrations');
+            Route::any('/admin/aircraft_registration', [AircraftController::class, 'Aircraft_reg_index'])->name('Aircraft_reg_index')->middleware('can:Aircraft Registrations');
             Route::post('/aircraft_registration/add', [AircraftController::class, 'Aircraftreg_save'])->name('Aircraftreg_save')->middleware('can:Aircraft Registration Create');
             Route::get('/aircraft_registration/edit/{id}', [AircraftController::class, 'AircraftReg_edit'])->name('AircraftReg_edit')->middleware('can:Aircraft Registration Edit');
             Route::put('/aircraft_registration/update/{id}', [AircraftController::class, 'Aircraftreg_update'])->name('Aircrafttype_update')->middleware('can:Aircraft Registration Edit');

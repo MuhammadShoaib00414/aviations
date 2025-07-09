@@ -1062,298 +1062,334 @@
 
 
 
+                // Frontend DataTable Configuration
                 var AT_REGtable = $('#kt_table_aircraft_registration').DataTable({
-                    "ajax": "{{ route('admin.Aircraft_reg_index') }}",
-                    processing: true,
-                    // serverSide: false,
+                    "ajax": {
+                        "url": "{{ route('admin.Aircraft_reg_index') }}",
+                        "type": "POST",
+                        "data": function(d) {
+                            return {
+                                draw: d.draw,
+                                start: d.start,
+                                length: d.length,
+                                search: d.search,
+                                order: d.order,
+                                columns: d.columns,
+                                _token: '{{ csrf_token() }}'
+                            };
+                        }
+                    },
+                    serverSide: true,
                     searching: true,
-                    enableExport: true,
+                    deferRender: true,
+                    
+                    // Processing indicator settings
+    loadingRecords: "Loading...",
+    processing: true,
+
+                    // Pagination settings
                     paging: true,
                     pageLength: 500,
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    
+                    // Remove virtual scrolling for pagination
+                    scrollY: false,
+                    scrollX: true,
+                    scrollCollapse: false,
+                    scroller: false,
+                    
                     dom: 'lfrtip',
                     fixedHeader: true,
-                    buttons: [{
+                    
+               
+                    
+                    drawCallback: function(settings) {
+                        $('.editable-config, .editable-flexi, .airframeStatusEdit').off('click').on('click', function() {
+                            // Handle click events efficiently
+                        });
+                    },
+                    
+                    buttons: [
+                        {
                             extend: 'excelHtml5',
                             title: () => "Aircraft-Registration",
                             filename: 'Aircraft-Registration_' + new Date().toISOString().slice(0, 10),
                             exportOptions: {
-                                columns: ':visible' // Export only visible columns
+                                columns: ':visible',
+                                modifier: {
+                                    search: 'applied',
+                                    order: 'applied'
+                                }
                             }
                         },
                         {
                             extend: 'csvHtml5',
                             text: 'CSV',
-                            title: () => "Aircraft-Registration"
-                        },
-                        {
-                            extend: 'pdfHtml5',
                             title: () => "Aircraft-Registration",
-                            orientation: 'landscape',
-                            pageSize: 'A2',
-                            customize: (doc) => {
-                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                                doc.content[1].layout = {
-                                    hLineWidth: () => 0.5,
-                                    vLineWidth: () => 0.1,
-                                    paddingLeft: () => 4,
-                                    paddingRight: () => 4
-                                };
-                            }
-                        },
-                        {
-                            extend: 'copyHtml5', // Add Copy Button
-                            text: 'Copy to Clipboard', // Customize button text
                             exportOptions: {
-                                columns: ':visible' // Export only visible columns
+                                columns: ':visible'
                             }
                         }
                     ],
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 3,
-                    },
-                    "columns": [{
-                            "data": null,
-                            "orderable": false,
-                            "searchable": false,
-                            "class": "text-center",
-                            "render": function(data, type, row) {
-                                return '<input type="checkbox" class="row-select" data-id="' + row.id +
-                                    '">';
+                    
+                    columns: [
+                        {
+                            data: null,
+                            orderable: false,
+                            searchable: false,
+                            className: "text-center",
+                            width: "30px",
+                            render: function(data, type, row) {
+                                return '<input type="checkbox" class="row-select" data-id="' + row.id + '">';
                             }
                         },
-
                         {
                             data: 'DT_RowIndex',
                             searchable: false,
                             orderable: false,
-                            class: 'fw-bold'
+                            className: 'fw-bold',
+                            width: "50px"
                         },
                         {
-                            "data": "name",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return data ? data : "-";
+                            data: "name",
+                            name: "name",
+                            className: "text-nowrap px-2",
+                            width: "120px",
+                            render: function(data, type, row) {
+                                return data || "-";
                             }
                         },
                         {
-                            "data": "mvt_name",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return data ? data : "-";
+                            data: "mvt_name",
+                            name: "mvt_name",
+                            className: "text-nowrap px-2",
+                            width: "100px",
+                            render: function(data, type, row) {
+                                return data || "-";
                             }
                         },
                         {
-                            "data": "hex_code",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return data ? data : "-";
+                            data: "hex_code",
+                            name: "hex_code",
+                            className: "text-nowrap px-2",
+                            width: "100px",
+                            render: function(data, type, row) {
+                                return data || "-";
                             }
                         },
                         {
-                            "data": 'aircraft_name',
-                            "class": "text-start",
+                            data: 'aircraft_name',
+                            name: 'aircraft_name',
+                            className: "text-start px-2",
+                            width: "150px"
                         },
                         {
-                            data: 'iata'
+                            data: 'iata',
+                            name: 'iata',
+                            width: "80px"
                         },
                         {
-                            data: 'icao'
+                            data: 'icao',
+                            name: 'icao',
+                            width: "150px"
                         },
                         {
-                            "data": "type_subfleet",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return data ? data : "-";
-                            }
-                        },
-
-                        {
-                            "data": "airline_name",
-                            "class": "text-nowrap px-5 align-middle",
-                            "render": function(data, type, row) {
-                                return '<a target="_blank" href="' +
-                                    '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +
-                                    data + '</a>';
-                            }
-                        },
-                        {
-                            "data": "airline_iata",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return '<a target="_blank" href="' +
-                                    '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +
-                                    data + '</a>';
+                            data: "type_subfleet",
+                            name: "type_subfleet",
+                            className: "text-nowrap px-2",
+                            width: "120px",
+                            render: function(data, type, row) {
+                                return data || "-";
                             }
                         },
                         {
-                            "data": "airline_icao",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return '<a target="_blank" href="' +
-                                    '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +
-                                    data + '</a>';
-                            }
-                        },
-
-                        {
-                            "data": "config_a",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_a">' + (data ? data : '-') + '</span>';
+                            data: "airline_name",
+                            name: "airline_name",
+                            className: "text-nowrap px-2",
+                            width: "150px",
+                            render: function(data, type, row) {
+                                if (!data || data === "-") return "-";
+                                return '<a target="_blank" href="{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
                         },
                         {
-                            "data": "config_c",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_c">' + (data ? data : '-') + '</span>';
+                            data: "airline_iata",
+                            name: "airline_iata",
+                            width: "80px",
+                        },
+                        {
+                            data: "airline_icao",
+                            name: "airline_icao",
+                            width: "80px",
+                            
+                        },
+                        {
+                            data: "config_a",
+                            name: "config_a",
+                            className: "text-nowrap px-2",
+                            width: "60px",
+                            render: function(data, type, row) {
+                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_a">' + (data || '-') + '</span>';
                             }
                         },
                         {
-                            "data": "config_w",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_w">' + (data ? data : '-') + '</span>';
+                            data: "config_c",
+                            name: "config_c",
+                            className: "text-nowrap px-2",
+                            width: "60px",
+                            render: function(data, type, row) {
+                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_c">' + (data || '-') + '</span>';
                             }
                         },
                         {
-                            "data": "config_y",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_y">' + (data ? data : '-') + '</span>';
+                            data: "config_w",
+                            name: "config_w",
+                            className: "text-nowrap px-2",
+                            width: "60px",
+                            render: function(data, type, row) {
+                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_w">' + (data || '-') + '</span>';
                             }
                         },
-
+                        {
+                            data: "config_y",
+                            name: "config_y",
+                            className: "text-nowrap px-2",
+                            width: "60px",
+                            render: function(data, type, row) {
+                                return '<span class="editable-config" contenteditable="true" data-id="' + row.id + '" data-key="config_y">' + (data || '-') + '</span>';
+                            }
+                        },
                         {
                             data: "flexi_config",
-                            class: "text-nowrap px-5",
+                            name: "flexi_config",
+                            className: "text-nowrap px-2",
+                            width: "100px",
                             render: function (data, type, row) {
                                 var status = data === 1 ? 'Yes' : 'No';
                                 var badgeClass = data === 1 ? 'badge-light-success' : 'badge-light-danger';
-
-                                return '<span class="flexiConfigEdit  badge ' + badgeClass + ' editable-flexi" data-id="' + row.id + '" data-value="' + data + '">' + status + '</span>';
+                                return '<span class="flexiConfigEdit badge ' + badgeClass + ' editable-flexi" data-id="' + row.id + '" data-value="' + data + '">' + status + '</span>';
                             }
                         },
                         {
                             data: "body_type",
+                            name: "body_type",
+                            width: "100px"
                         },
                         {
-                            "data": "engine_name",
-                            class: "text-nowrap px-5",
+                            data: "engine_name",
+                            name: "engine_name",
+                            className: "text-nowrap px-2",
+                            width: "150px",
                             render: function(data, type, row) {
-                                return data ? data : "-";
+                                return data || "-";
                             }
                         },
                         {
-                            "data": "delivery_date",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return data ? data : "-";
+                            data: "delivery_date",
+                            name: "delivery_date",
+                            className: "text-nowrap px-2",
+                            width: "120px",
+                            render: function(data, type, row) {
+                                return data || "-";
                             }
                         },
                         {
-                            "data": "msn",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return data ? data : "-";
+                            data: "msn",
+                            name: "msn",
+                            className: "text-nowrap px-2",
+                            width: "100px",
+                            render: function(data, type, row) {
+                                return data || "-";
                             }
                         },
                         {
-                            "data": "line_number",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return data ? data : "-";
+                            data: "line_number",
+                            name: "line_number",
+                            className: "text-nowrap px-2",
+                            width: "120px",
+                            render: function(data, type, row) {
+                                return data || "-";
                             }
                         },
                         {
-                            "data": "first_flight",
-                            "class": "text-nowrap px-5",
-                            "render": function(data, type, row) {
-                                return data ? data : "-";
+                            data: "first_flight",
+                            name: "first_flight",
+                            className: "text-nowrap px-2",
+                            width: "120px",
+                            render: function(data, type, row) {
+                                return data || "-";
                             }
                         },
                         {
-                            "data": "airframe_status",
-                            class: 'text-nowrap px-5',
+                            data: "airframe_status",
+                            name: "airframe_status",
+                            className: 'text-nowrap px-2',
+                            width: "100px",
                             render: function (data, type, row) {
                                 var statusText = (data === 1) ? 'Active' : 'Inactive';
                                 var badgeClass = (data === 1) ? 'badge-light-success' : 'badge-light-danger';
-
-                                return '<span class="badge ' + badgeClass + ' airframeStatusEdit" ' +
-                                    'data-id="' + row.id + '" data-value="' + data + '" ' +
-                                    'style="cursor:pointer;">' + statusText + '</span>';
+                                return '<span class="badge ' + badgeClass + ' airframeStatusEdit" data-id="' + row.id + '" data-value="' + data + '" style="cursor:pointer;">' + statusText + '</span>';
                             }
                         },
                         {
-                            "data": "stop_emails",
-                            "render": function(data, type, row) {
+                            data: "stop_emails",
+                            name: "stop_emails",
+                            width: "60px",
+                            render: function(data, type, row) {
                                 if (data === null || data === 0) {
-                                    return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg text-danger w-15px h-16px" viewBox="0 0 16 16">' +
-                                        '<path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"></path>' +
-                                        '</svg>';
+                                    return '<i class="fas fa-times text-danger"></i>';
                                 } else {
-                                    return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-lg text-success w-15px h-16px" viewBox="0 0 16 16">' +
-                                        '<path d="M6.61 11.22a.75.75 0 0 0 1.08 0l5.5-5.5a.75.75 0 0 0-1.06-1.06L7.5 9.44 5.97 7.91a.75.75 0 0 0-1.06 1.06l2.5 2.5z"></path>' +
-                                        '</svg>';
+                                    return '<i class="fas fa-check text-success"></i>';
                                 }
                             }
                         },
                         {
-                            "data": null,
-                            "class": "text-nowrap px-5",
-                            "orderable": false,
-                            "searchable": false,
-                            "render": function(data, type, row) {
-                                var editBtnId = 'editBtn_' + row.id;
-                                var deleteBtnId = 'deleteBtn_' + row.id;
-
-                                var action = '';
-
+                            data: null,
+                            className: "text-nowrap px-2",
+                            orderable: false,
+                            searchable: false,
+                            width: "200px",
+                            render: function(data, type, row) {
+                                var actions = '';
                                 var canEdit = @json(auth()->user()->can('Aircraft Registration Edit'));
                                 var canDelete = @json(auth()->user()->can('Aircraft Registration Delete'));
                                 var showFlight = @json(auth()->user()->can('Show Flight View'));
                                 var view = @json(auth()->user()->can('Aircraft Registration View'));
 
                                 if (showFlight) {
-                                    action += '<a href="/admin/aircraft_registration/show-flight/' + row
-                                        .id +
-                                        '" ><button class="greenBtn rounded-start">Show Flight</button></a>';
+                                    actions += '<a href="/admin/aircraft_registration/show-flight/' + row.id + '" class="btn btn-sm btn-success me-1">Flight</a>';
                                 }
-
                                 if (canEdit) {
-                                    action += '<button id="' + editBtnId +
-                                        '" class="editBtn w-50px" onclick="editAircraftreg(' + row.id +
-                                        ')">Edit</button>';
+                                    actions += '<button class="btn btn-sm btn-primary me-1 editBtn" onclick="editAircraftreg(' + row.id + ')">Edit</button>';
                                 }
-
                                 if (view) {
-                                    action +=
-                                        '<button type="button" class="blueBtn w-50px">View</button>';
+                                    actions += '<button type="button" class="btn btn-sm btn-info me-1">View</button>';
                                 }
-
                                 if (canDelete) {
-                                    action += '<button id="' + deleteBtnId +
-                                        '" class="removeBtn delAircraftBtn rounded-end" data-id="' + row.id +
-                                        '">Remove</button>';
+                                    actions += '<button class="btn btn-sm btn-danger delAircraftBtn" data-id="' + row.id + '">Delete</button>';
                                 }
 
-                                return action;
-
+                                return actions;
                             }
                         }
                     ],
 
+                    stateSave: false,
+                    retrieve: false,
+                    destroy: false,
+                    
                     initComplete: function() {
-                        const $tableWrapper = $('#kt_table_aircraft_registration').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                            .first(); // Use first to avoid multiple matches
-                        enableHorizontalScrollOnDrag($scrollBody);
+                        console.log('DataTable initialized with Yajra pagination');
+                    }
+                });
+
+                // Memory management
+                $(window).on('beforeunload', function() {
+                    if (AT_REGtable) {
+                        AT_REGtable.destroy();
                     }
                 });
                 // Export to CSV
