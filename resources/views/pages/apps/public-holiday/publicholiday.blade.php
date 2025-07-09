@@ -238,7 +238,7 @@
                                                             <option value="{{ $airport->id }}"
                                                                 data-icao="{{ $airport->icao_code }}"
                                                                 data-iata="{{ $airport->iata_code }}"
-                                                                @if (in_array($airport->id, old('airline_ids', $stationIds))) selected @endif>
+                                                                @if (!empty($stationIds) && in_array($airport->id, old('airline_ids', $stationIds))) selected @endif>
                                                                 {{ $airport->iata_code }} |
                                                                 {{ $airport->icao_code }}
                                                             </option>

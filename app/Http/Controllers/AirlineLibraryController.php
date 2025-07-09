@@ -265,6 +265,7 @@ class AirlineLibraryController extends Controller
                 'Sign By' => !empty($oldReadAndSign) ?
                     ((isset($oldReadAndSign[0]['time_limit']) && $oldReadAndSign[0]['time_limit'] != null) ?
                         Carbon::parse($oldReadAndSign[0]['time_limit'])->format('Y-m-d') : '') : '',
+                'Attachment' => $library->document != null ? '✅' : '❌',
                 'Edition No' => $library->edition_no ? $library->edition_no : '',
                 'Details/Notes' => $library->details ? ucwords($library->details) : ''
             ];
@@ -289,6 +290,7 @@ class AirlineLibraryController extends Controller
                 'Position' => $newposition ? implode(',', $newposition) : '',
                 'Employee' => $newReademployee ? implode(',', $newReademployee) : '',
                 'Sign By' => $request->filled('timeLimit') ? Carbon::parse($request->timeLimit)->format('Y-m-d') : '',
+                'Attachment' => $request->hasFile('document') ? '✅' : '❌',
                 'Edition No' => $validatedData['edition'] ? $validatedData['edition'] : '',
                 'Details/Notes' => $validatedData['details'] ? $validatedData['details'] : '',
             ];
@@ -339,8 +341,27 @@ class AirlineLibraryController extends Controller
 
 
             $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
+            if ($request->hasFile('document')) {
+                $file = $request->file('document');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('storage/attachment'), $filename);
+                $library->document = $filename;
+                $library->uploaded_at = now();
+                $library->uploaded_by_user = $name;
+                $library->save();
+            }
         } else {
             $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
+
+            if ($request->hasFile('document')) {
+                $file = $request->file('document');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('storage/attachment'), $filename);
+                $library->document = $filename;
+                $library->uploaded_at = now();
+                $library->uploaded_by_user = $name;
+                $library->save();
+            }
 
             // Save User Activity Here
 
@@ -363,6 +384,7 @@ class AirlineLibraryController extends Controller
                 ['key' => 'Position', 'value' => $position ? implode(', ', $position) : ''],
                 ['key' => 'Employee', 'value' => $Reademployee ? implode(', ', $Reademployee) : ''],
                 ['key' => 'Sign by', 'value' => $request->timeLimit ? Carbon::parse($request->timeLimit)->format('Y-m-d') : ''],
+                ['key' => 'Attachment', 'value' => $request->hasFile('document') ? '✅' : '❌'],
                 ['key' => 'Edition No', 'value' => $validatedData['edition'] ? $validatedData['edition'] : ''],
                 ['key' => 'Details/Notes', 'value' => $validatedData['details'] ? $validatedData['details'] : ''],
 

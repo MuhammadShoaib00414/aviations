@@ -60,6 +60,18 @@
         </div>
     </div>
 
+    @can('Aircraft Registration Create')
+        <div class="add-button px-0 col-sm-6 ms-0 my-2 col-lg-4 text-md-start">
+            <!-- <a href="{{ url('/add-aircraft_reg') }}"> -->
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                    data-bs-target="#addNewaircraftreg">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add New Aircraft
+            </button>
+            <!-- </a> -->
+        </div>
+    @endcan
+
 
     <div class="row mt-2">
         {{--            <div class="col searchCol ps-5">--}}
@@ -1155,10 +1167,12 @@
                     },
 
                         {
-                            data: 'DT_RowIndex',
-                            searchable: false,
+                            data: null,
+                            name: 'serial',
                             orderable: false,
-                            class: 'fw-bold'
+                            render: function(data, type, row, meta) {
+                                return meta.row + 1;
+                            }
                         },
                         {
                             "data": "name",
@@ -1375,6 +1389,15 @@
                             }
                         }
                     ],
+                    order: [[2, 'asc']],
+                    drawCallback: function(settings) {
+                        var api = this.api();
+                        api.column(1, {
+                            page: 'current'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
 
                     initComplete: function() {
                         const $tableWrapper = $('#kt_table_aircraft_registration').closest(
@@ -1781,7 +1804,7 @@
                 const mvt_name = getId('mvt_name');
                 const hex_code = getId('hex_code');
                 const owner_operator_id = getId('owner_operator_id');
-                const airline_id = getId('airline_aircraft_id');
+                const airline_id = getId('airline_id');
                 const type_select = getId('aircraft_type');
                 const engine_id = getId('engine_id');
                 const delivery_date = getId('delivery_date');
@@ -1947,7 +1970,7 @@
                             $('#airline_aircraft_id').val(null).trigger('change');
                             $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>')
                                 .trigger('change');
-                            $('#kt_table_handling_aircraft_registration').DataTable().ajax.reload();
+                            $('#kt_table_aircraft_registration').DataTable().ajax.reload();
                             $('#addNewaircraftreg').modal('hide');
                             $('#flash-message-container').html(response.flasher);
                         }

@@ -72,6 +72,27 @@ class DepartmentController extends Controller
             $subDepartment->save();
         }
 
+        // Save User Activity Here
+        $CreatedValue = [
+            ['key' => 'Name', 'value' =>  $request->filled('name') ? $request->input('name') : 'N/A'],
+            ['key' => 'Abbreviation', 'value' =>  $request->filled('abbr') ? $request->input('abbr') : 'N/A'],
+            ['key' => 'Library', 'value' =>  $request->filled('library') && $request->input('library') ? '✅' : '❌'],
+            ['key' => 'Sub Department', 'value' =>  $request->filled('sub_department') && $request->input('sub_department') ? '✅' : '❌'],
+            ['key' => 'Sub Department Name', 'value' =>  $request->filled('sub_department_name') ? $request->input('sub_department_name') : 'N/A'],
+        ];
+
+        $module = Module::where('name', 'Department')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $request->filled('name') ? $request->input('name') : '',
+            ]
+        );
+
         return redirect()->back()->with('success', 'Department added');
     }
 
@@ -105,6 +126,73 @@ class DepartmentController extends Controller
         ]);
 
         $department = Department::findOrFail($id);
+
+        // Save User Activity Here
+        $oldSubDepartment = SubDepartment::where('department_id', $id)->first();
+
+
+        $oldValues = [
+            'Name' => $department->name ? $department->name : 'N/A',
+            'ABBR' => $department->abbr ? $department->abbr : 'N/A',
+            'Library' => $department->library ? '✅' : '❌',
+            'Sub Department' => $department->sub_department ? '✅' : '❌',
+            'Sub Department Name' => $oldSubDepartment ? $oldSubDepartment->name : 'N/A' ,
+        ];
+
+
+
+        $newValues = [
+            'Name' => $request->filled('name') ? $request->name : 'N/A',
+            'ABBR' => $request->filled('abbr') ? $request->abbr : 'N/A',
+            'Library' => $request->has('library') ? '✅' : '❌',
+            'Sub Department' => $request->has('sub_department') ? '✅' : '❌',
+            'Sub Department Name' => $request->filled('sub_department_name') ? $request->sub_department_name : ($oldSubDepartment ? $oldSubDepartment->name : 'N/A'),
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Department')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $request->filled('name') ? $request->name : '',
+                ]
+            );
+        }
+
+
         $department->name = $request->name;
         $department->abbr = $request->abbr;
         $department->library = $request->has('library');
@@ -140,6 +228,19 @@ class DepartmentController extends Controller
     public function destroy($id)
     {
         $department = Department::findOrFail($id);
+        
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Department')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  $department != null ? $department->name : '',
+            ]
+        );
+
         $department->delete();
 
         return redirect()->back()->with('success', 'Department Deleted');

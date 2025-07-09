@@ -27,7 +27,7 @@
     .plane-animation {
         width: 200px;
         height: 200px;
-      background-image: url('/storage/uploads/sample/loader-blue.png');
+        background-image: url('/storage/uploads/sample/loader-blue.png');
         background-size: contain;
         background-repeat: no-repeat;
         animation: fly-plane 2s linear infinite;
@@ -82,7 +82,7 @@
     }
 
     #kt_table_handling_airline_service .checkbox-container:has(> input:disabled:checked)::after {
-        line-height:15px !important
+        line-height: 15px !important
     }
 </style>
 @php
@@ -110,8 +110,8 @@
         <div class="col mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 @can('Airline Operator Export')
-                    <button type="button" class="btn btn-primary btn-sm w-75px h-25px pt-1" data-kt-menu-trigger="click" style="background-color: #00bec1 !important;"
-                        data-kt-menu-placement="bottom-end">
+                    <button type="button" class="btn btn-primary btn-sm w-75px h-25px pt-1" data-kt-menu-trigger="click"
+                        style="background-color: #00bec1 !important;" data-kt-menu-placement="bottom-end">
                         {{-- <i class="ki-duotone ki-exit-up fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
@@ -163,14 +163,32 @@
 
 @push('scripts')
     <script>
+        function updateMasterCheckbox(row) {
+            var totalEnabled = row.find('.airline-service-checkbox:not(.disabled-checkbox)').length;
+            var checkedEnabled = row.find('.airline-service-checkbox:not(.disabled-checkbox):checked').length;
+            var masterCheckbox = row.find('.all-service-check');
+            if (checkedEnabled === totalEnabled && totalEnabled > 0) {
+                masterCheckbox.prop('checked', true);
+            } else {
+                masterCheckbox.prop('checked', false);
+            }
+        }
         $(document).ready(function() {
             document.getElementById('plane-loader').style.display = 'none';
+            let CheckemployeeId = "{{ $employee->id }}";
+
+
+
+
+
 
             $(document).on('change', '.airline-service-checkbox', function() {
                 let checkbox = $(this);
                 let airlineId = checkbox.data('airline-id');
                 let serviceId = checkbox.data('service-id');
                 let airportId = checkbox.data('airport-id');
+                var row = $(this).closest('tr');
+                updateMasterCheckbox(row);
 
                 let isChecked = checkbox.is(':checked');
 
@@ -185,6 +203,7 @@
                         airline_id: airlineId,
                         service_id: serviceId,
                         airport_id: airportId,
+                        employeeId: CheckemployeeId,
                         status: isChecked ? 1 : 0
                     },
                     success: function(response) {
@@ -204,6 +223,70 @@
                     }
                 });
             });
+
+            $(document).on('change', '.all-service-check', function() {
+                var row = $(this).closest('tr');
+                var isMasterChecked = $(this).prop('checked');
+                var bulkData = [];
+                row.find('.airline-service-checkbox:not(.disabled-checkbox)').each(function() {
+                    $(this).prop('checked', isMasterChecked);
+
+                    if (!$(this).hasClass('disabled-checkbox')) {
+                        let checkbox = $(this);
+                        let airlineId = checkbox.data('airline-id');
+                        let serviceId = checkbox.data('service-id');
+                        let airportId = checkbox.data('airport-id');
+                        let isChecked = checkbox.is(':checked');
+
+
+                        bulkData.push({
+                            airline_id: $(this).data('airline-id'),
+                            service_id: $(this).data('service-id'),
+                            airport_id: $(this).data('airport-id'),
+                            status: isChecked ? 1 : 0
+                        });
+
+                        checkbox.prop('disabled', true);
+
+
+
+                    }
+
+
+                });
+                if (bulkData.length > 0) {
+                    $.ajax({
+                        url: "{{ route('hr.BulkStaffServices-airline-toggle') }}",
+                        method: "POST",
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            updates: bulkData,
+                            employeeId: CheckemployeeId,
+                        },
+                        success: function(response) {
+                            $('#flash-message-container').html(response.flasher);
+
+                            // toastr.success(response.message ||
+                            //     'Service status updated successfully.');
+                        },
+                        error: function(xhr) {
+                            toastr.error(xhr.responseJSON.message ||
+                                'Failed to update service status.');
+                            checkbox.prop('checked', !isChecked);
+                            row.find(
+                                '.airline-service-checkbox:not(.disabled-checkbox)'
+                            ).prop('checked', !isChecked);
+
+                        },
+                        complete: function() {
+                            row.find(
+                                '.airline-service-checkbox:not(.disabled-checkbox)'
+                            ).prop('disabled', false);
+                        }
+                    });
+                }
+            });
+
             // initializeAirlineServiceTable();
         });
         let isEditMode = false;
@@ -293,11 +376,13 @@
                 ]
             });
 
+            let employeeId = "{{ $employee->id }}";
             $.ajax({
                 url: "{{ route('hr.staffservices-airline') }}",
                 method: 'GET',
                 data: {
-                    editMode: isEditMode // Send the editMode state in the request
+                    editMode: isEditMode,
+                    employeeId: employeeId // Send the editMode state in the request
                 },
                 beforeSend: function() {
                     $('#loader').show();
@@ -306,6 +391,9 @@
                     document.getElementById('plane-loader').style.display = 'none';
 
                     $('#airline-service-container').html(response.html);
+                    $(document).find('#kt_table_handling_airline_service tbody tr').each(function() {
+                        updateMasterCheckbox($(this));
+                    });
 
                     if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
                         $('#kt_table_handling_airline_service').DataTable().destroy();

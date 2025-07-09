@@ -1,6 +1,7 @@
 <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_airline_service">
     <thead>
         <tr>
+            <th class="text-center px-3 align-middle">Sel</th>
             <th class="text-center px-3 align-middle">No.</th>
             <th class="text-center px-3 align-middle">Airline</th>
             {{-- <th class="text-center px-3 align-middle">Name</th> --}}
@@ -17,6 +18,7 @@
         @if (isset($records) && count($records) > 0)
             @foreach ($records as $k => $record)
                 <tr>
+                    <td class="text-center"><input type="checkbox" class="all-service-check"></td>
                     <td class="text-center">{{ $record['DT_RowIndex'] }}</td>
                     <td class="text-center" data-sort="{{ $record['name'] }}">
                         @if (!empty($record['picture']))

@@ -63,8 +63,7 @@ class DashboardController extends Controller
 
 
         //            $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)->get();
-        $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)
-            ->whereDate('date', '>=', $today)
+        $publicHolidays = PublicHoliday::whereDate('date', '>=', $today)
             ->orderBy('date', 'asc') // Optional: upcoming holidays first
             ->get();
 
@@ -81,7 +80,7 @@ class DashboardController extends Controller
                 }
             });
 
-//        dd($licenceAproval);
+        //        dd($licenceAproval);
 
         $leaves = Leave::with('leaveType')->where('employee_id', $employee->id)->get();
 
@@ -630,7 +629,7 @@ class DashboardController extends Controller
                     });
             })
 
-            ->get(['id','departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
+            ->get(['id', 'departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
 
 
         // - Arrival
@@ -655,13 +654,12 @@ class DashboardController extends Controller
                     if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
                         $arrivalOnTime++;
                     }
-
                 }
 
 
                 foreach ($flight->flightDelays as $delay) {
                     $data = DelayCode::where('flight_delay_id', $delay->id)
-                        ->select('id','group_type')->first();
+                        ->select('id', 'group_type')->first();
 
                     if ($data) {
                         if ($data->group_type === 'controllable_delays') {
@@ -680,7 +678,6 @@ class DashboardController extends Controller
                     // Count Data
                     $totalArrDelayedFlights++;
                 }
-
             }
         }
 
@@ -719,7 +716,7 @@ class DashboardController extends Controller
 
                     foreach ($flight->flightDelays as $delay) {
                         $data = DelayCode::where('flight_delay_id', $delay->id)
-                            ->select('id','group_type')->first();
+                            ->select('id', 'group_type')->first();
 
                         if ($data) {
                             if ($data->group_type === 'controllable_delays') {
@@ -737,8 +734,6 @@ class DashboardController extends Controller
 
                         $totalDepDelayedFlights++;
                     }
-
-
                 }
             }
         }
@@ -750,11 +745,24 @@ class DashboardController extends Controller
         $uncontrollableDepDelayPercentage = $departureTotal > 0 ? round(($depUncontrollableDelayCount / $departureTotal) * 100, 2) : 0;
 
 
-        $tableView = view(' pages.dashboards.partials.totalFlight', compact(
-          'arrivalTotal',  'arrAverageDelayMin', 'onTimeArrAverage', 'controllableArrDelayPercentage',
-         'uncontrollableArrDelayPercentage',  'totalArrDelayedFlights',
-         'departureTotal', 'depAverageDelayMin','onTimeDepAverage', 'controllableDepDelayPercentage',
-         'uncontrollableDepDelayPercentage', 'totalDepDelayedFlights', 'startDate', 'endDate')
+        $tableView = view(
+            ' pages.dashboards.partials.totalFlight',
+            compact(
+                'arrivalTotal',
+                'arrAverageDelayMin',
+                'onTimeArrAverage',
+                'controllableArrDelayPercentage',
+                'uncontrollableArrDelayPercentage',
+                'totalArrDelayedFlights',
+                'departureTotal',
+                'depAverageDelayMin',
+                'onTimeDepAverage',
+                'controllableDepDelayPercentage',
+                'uncontrollableDepDelayPercentage',
+                'totalDepDelayedFlights',
+                'startDate',
+                'endDate'
+            )
         )->render();
 
         return response()->json([
@@ -774,12 +782,12 @@ class DashboardController extends Controller
         ]);
 
 
-//        return view('pages.dashboards.partials.totalFlight', compact(
-//        'arrivalTotal',  'arrAverageDelayMin', 'onTimeArrAverage', 'controllableArrDelayPercentage',
-//         'uncontrollableArrDelayPercentage',  'totalArrDelayedFlights',
-//        'departureTotal', 'depAverageDelayMin','onTimeDepAverage', 'controllableDepDelayPercentage',
-//         'uncontrollableDepDelayPercentage', 'totalDepDelayedFlights', 'startDate', 'endDate'
-//        ));
+        //        return view('pages.dashboards.partials.totalFlight', compact(
+        //        'arrivalTotal',  'arrAverageDelayMin', 'onTimeArrAverage', 'controllableArrDelayPercentage',
+        //         'uncontrollableArrDelayPercentage',  'totalArrDelayedFlights',
+        //        'departureTotal', 'depAverageDelayMin','onTimeDepAverage', 'controllableDepDelayPercentage',
+        //         'uncontrollableDepDelayPercentage', 'totalDepDelayedFlights', 'startDate', 'endDate'
+        //        ));
     }
 
 
