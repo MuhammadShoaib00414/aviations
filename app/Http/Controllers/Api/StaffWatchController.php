@@ -3634,7 +3634,7 @@ class StaffWatchController extends Controller
                             );
 
                             if ($newRow != $row) {
-                                // \Log::info("Reassigning SLA ID {$lastSla->id} from row {$row} to row {$newRow}");
+                                \Log::info("Reassigning SLA ID {$lastSla->id} from row {$row} to row {$newRow}");
 
                                 $lastSla->row = $newRow;
                                 $lastSla->completed_row = false;
