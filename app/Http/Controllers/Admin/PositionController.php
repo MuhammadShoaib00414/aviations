@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 
 use App\Models\Department;
+use App\Models\Module;
 use App\Models\Position;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -145,6 +146,30 @@ class PositionController extends Controller
         $position->role_id = $request->has('role_id');
         $position->save();
 
+        // Save User Activity Here
+        $department = $request->filled('department') ? Department::find($request->input('department')) : null;
+        $role = $request->filled('role_id') ? ModelsRole::find($request->input('role_id')) : null;
+
+        $CreatedValue = [
+            ['key' => 'Name', 'value' =>  $request->filled('name') ? $request->input('name') : 'N/A'],
+            ['key' => 'Department', 'value' =>  $department != null ? $department->name : 'N/A'],
+            ['key' => 'Type', 'value' =>  $request->filled('type') ? $request->input('type') : 'N/a'],
+            ['key' => 'Role', 'value' =>  $role != null ? $role->name : 'N/A'],
+            ['key' => 'Head of Department', 'value' =>  $request->filled('is_head') && $request->has('is_head') ? '✅' : '❌'],
+        ];
+
+        $module = Module::where('name', 'Department Position')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $request->filled('name') ? $request->input('name') : '',
+            ]
+        );
+
         return redirect()->back()->with('success', 'Position added');
     }
     /**
@@ -171,6 +196,73 @@ class PositionController extends Controller
             'role_id' => 'nullable',
         ]);
 
+        // Save User Activity Here
+        $oldDepartment = $position->department_id != null ? Department::find($position->department_id) : null;
+        $oldRole = $position->role_id != null ? ModelsRole::find($position->role_id) : null;
+
+
+        $oldValues = [
+            'Name' => $position->name ? $position->name : 'N/A',
+            'Department' => $oldDepartment != null ? $oldDepartment->name : 'N/A',
+            'Type' => $position->type != null ? $position->type : 'N/A',
+            'Role' => $oldRole != null ? $oldRole->name : 'N/A',
+            'Head Of Department' => $position->is_head ? '✅' : '❌',
+        ];
+
+
+        $newDepartment = $request->filled('department_id') != null ? Department::find($request->input('department_id')) : null;
+        $newRole = $request->filled('role_id') != null ? ModelsRole::find($request->input('role_id')) : null;
+        $newValues = [
+            'Name' => $request->filled('name') ? $request->name : 'N/A',
+            'Department' => $newDepartment != null ? $newDepartment->name : 'N/A',
+            'Type' => $request->type != null ? $request->type : 'N/A',
+            'Role' => $newRole != null ? $newRole->name : 'N/A',
+            'Head Of Department' => $request->filled('is_head') && $request->has('is_head')  ? '✅' : '❌',
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Department Position')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $request->filled('name') ? $request->name : '',
+                ]
+            );
+        }
+
         // Set default value of 'is_head' to 0 if not present in request
         $data = $request->only('name', 'department_id', 'type', 'role_id');
         $data['is_head'] = $request->input('is_head', 0);
@@ -184,6 +276,19 @@ class PositionController extends Controller
     {
         // $position->delete();
         $department = Position::findOrFail($id);
+
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Department Position')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  $department != null ? $department->name : '',
+            ]
+        );
+
         $department->delete();
 
 
