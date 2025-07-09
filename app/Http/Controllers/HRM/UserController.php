@@ -311,7 +311,7 @@ class UserController extends Controller
 
     public function editprofile(Request $request)
     {
-
+       
         $employee = Employee::where('email', $request->email)->first();
         $employee->airport_id = $request->airports_id;
         $employee->shift_id = $request->shift_id;
@@ -320,7 +320,12 @@ class UserController extends Controller
         //        $id = $employee['id'];
         $userDetail = \Auth::user();
         $employeeUser = User::find($employee->user_id);
-        $employeeUser->email = $request->demail;
+        if($request->demail){
+            $employeeUser->email = $request->demail;
+        }else{
+            $employeeUser->email = $request->email;
+        }
+//        $employeeUser->email = $request->demail;
         $employeeUser->save();
 
         $previousUrl = URL::previous();
