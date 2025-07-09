@@ -66,6 +66,20 @@
         min-width: 100%;
     }
 
+    .BREAK,
+    div.timeline-frame div.BREAK {
+        background: #bd0000 !important;
+        border-width: 0 !important;
+        padding: 0 !important;
+    }
+
+    .TRAVEL,
+    div.timeline-frame div.TRAVEL {
+        background: #bb5700 !important;
+        border-width: 0 !important;
+        padding: 0 !important;
+    }
+
     /* 👉 IMPORTANT: hover to show tooltip
 
 .tooltip-wrapper .tooltip-trigger:hover + .tooltip-content {
@@ -95,7 +109,6 @@
         transform: translateX(-50%);
         border-color: #333 transparent transparent transparent;
     }
-    
 </style>
 
 <script>
@@ -134,8 +147,8 @@
 
                             <input
                                 class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
-                                value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">   
-                                 <input
+                                value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
+                            <input
                                 class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
                                 value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
 
@@ -514,7 +527,7 @@
                             var airlines = '';
                             var airport = jQuery('#airport').val();
                             customMethod(inputDate, airlines, airport);
-                           
+
                             $('#loader').hide();
                         },
                         error: function(xhr, status, error) {
