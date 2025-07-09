@@ -633,49 +633,31 @@
                 z-index: 1000 !important;
                 width: 35px !important;
                 height: 35px !important;
-                background-color: rgba(0, 119, 182, 0.9) !important;
-                border: 2px solid rgba(255, 255, 255, 0.8) !important;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+                background-color: transparent !important
             }
-
-            .collapsed .collapse-btn:hover {
-                background-color: rgba(0, 119, 182, 1) !important;
-                transform: translateY(-50%) scale(1.1) !important;
-            }
-
             .collapsed .darkbluebgs {
                 display: none;
             }
 
             .collapse-btn {
                 transition: all 0.3s ease;
-                opacity: 0.8;
                 width: 35px;
                 height: 35px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 border-radius: 50%;
-                background-color: rgba(0, 119, 182, 0.9) !important;
-                border: 2px solid rgba(255, 255, 255, 0.8) !important;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
-            }
-
-            .collapse-btn:hover {
-                opacity: 1;
-                    background-color: rgba(0, 119, 182, 1) !important;
-                border: 2px solid rgba(255, 255, 255, 0.8) !important;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
-                transform: translateY(-50%) scale(1.1);
+                background-color: transparent !important
             }
 
             .collapse-btn:focus {
                 outline: none;
-                box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
             }
 
             .collapse-btn i {
                 transition: transform 0.3s ease;
+                font-size: 1.7rem !important;
+                color: #3b557c !important
             }
 
             /* Responsive adjustments */
@@ -705,7 +687,7 @@
          <div class="col-lg-3 col-sm-6 px-0 transition-all" id="arrivals-section">
             <div class="acheduleDiv position-relative">
                 <!-- Collapse/Expand Icon for Arrivals -->
-                <button class="collapse-btn position-fixed justify-content-end pe-2" id="arrivals-toggle" title="Collapse/Expand Arrivals Panel" style="left: -15px; top: 50%; transform: translateY(-50%); background: none; border: none; color: white; cursor: pointer; font-size: 16px; z-index: 10;">
+                <button class="collapse-btn position-fixed justify-content-end pe-2" id="arrivals-toggle" title="Collapse/Expand Arrivals Panel" style="left: -15px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 10;">
                     <i class="fas fa-chevron-left" id="arrivals-icon"></i>
                 </button>
                 <div
@@ -821,7 +803,7 @@
             <div class="">
                 <div class="scheduleDiv position-relative">
                     <!-- Collapse/Expand Icon for Departures -->
-                    <button class="collapse-btn position-fixed justify-content-start ps-2" id="departures-toggle" title="Collapse/Expand Departures Panel" style="right: -15px; top: 50%; transform: translateY(-50%); background: none; border: none; color: white; cursor: pointer; font-size: 16px; z-index: 10;">
+                    <button class="collapse-btn position-fixed justify-content-start ps-2" id="departures-toggle" title="Collapse/Expand Departures Panel" style="right: -15px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 10;">
                         <i class="fas fa-chevron-right" id="departures-icon"></i>
                     </button>
                     <div
