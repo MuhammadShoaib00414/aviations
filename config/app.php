@@ -220,4 +220,5 @@ return [
 
     'CLIENT_ID' =>  env('CLIENT_ID',''),
     'FIREBASE_PROJECT_ID'    =>  env("FIREBASE_PROJECT_ID",""),
+    'DEPLOY'    =>  env('deploy','')
 ];
