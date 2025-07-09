@@ -1265,6 +1265,11 @@
             }
 
             $(document).ready(function () {
+                if (window.location.href.includes('airport_id')) {
+                    var airportId = getQueryParam('airport_id');
+                    var airportName = $('.airport-link[data-airport-id="' + airportId + '"]').text();
+                    $('.selected-airport').text(airportName);
+                }
                 // Initialize collapsible sections
                 initializeCollapsibleSections();
 
@@ -1350,7 +1355,7 @@
                 // Modify the airport link click handler
                 $(document).on('click', '.airport-link', function (e) {
                     e.preventDefault();
-
+                    
                     let airportId = $(this).data('airport-id');
                     let airportText = airportId === 'all' ? 'ALL' : $(this).text();
 
@@ -2179,8 +2184,22 @@
                 marker.on('click', function (e) {
                     // Determine flight ID for this marker
                     let flightId = point.flight_position?.flight_id || `flight_${index}`;
+                    
+                    // Hide all other trajectories and waypoints first
+                    Object.keys(trajectoryLines).forEach(key => {
+                        // If it's not the current flight's trajectory or waypoint, hide it
+                        if (key !== flightId && !key.startsWith(flightId + '_waypoint_')) {
+                            if (trajectoryLines[key]) {
+                                map.removeLayer(trajectoryLines[key]);
+                                // Update visibility state for other flights
+                                if (!key.includes('_waypoint_')) {
+                                    trajectoryVisibility[key] = false;
+                                }
+                            }
+                        }
+                    });
 
-                    // Toggle trajectory visibility
+                    // Toggle trajectory visibility for the clicked aircraft
                     if (trajectoryVisibility[flightId] !== undefined) {
                         if (trajectoryVisibility[flightId]) {
                             // Hide trajectory and waypoints
@@ -2294,21 +2313,19 @@
                                     markerColor = '#28a745';
                                     markerWeight = 2;
                                     markerTooltip = `Start Position<br/>
-                                        Lat: ${waypoint.lat ? waypoint.lat.toFixed(6) : 'N/A'}<br/>
-                                        Lng: ${waypoint.lon ? waypoint.lon.toFixed(6) : 'N/A'}
+                                        Lat/Lng: ${waypoint.lat ? waypoint.lat.toFixed(2) : 'N/A'}, ${waypoint.lon ? waypoint.lon.toFixed(2) : 'N/A'}
                                         ${waypoint.created_at ? '<br/>Time: ' + waypoint.created_at : ''}
                                         ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
                                         ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}`;
                                 } else {
                                     markerColor = '#ffc107';
                                     markerWeight = 0.25; // Make yellow circles thinner
-                                    markerTooltip = `Waypoint ${wpIndex + 1}<br/>
-                                        Lat: ${waypoint.lat ? waypoint.lat.toFixed(6) : 'N/A'}<br/>
-                                        Lng: ${waypoint.lon ? waypoint.lon.toFixed(6) : 'N/A'}
+                                    markerTooltip = ` ${waypoint.flight ?  waypoint.flight : ''} - Waypoint ${wpIndex + 1}<br/>
+                                        Lat/Lng: ${waypoint.lat ? waypoint.lat.toFixed(2) : 'N/A'}, ${waypoint.lon ? waypoint.lon.toFixed(2) : 'N/A'}
                                         ${waypoint.created_at ? '<br/>Time: ' + waypoint.created_at : ''}
                                         ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
                                         ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
-                                        ${waypoint.flight ? '<br/>Flight: ' + waypoint.flight : ''}`;
+                                       `;
                                 }
 
                                 const waypointMarker = L.circleMarker([waypoint.lat, waypoint
@@ -2885,9 +2902,13 @@ display:none !important
                     const url = new URL(window.location);
                     if (airportId === 'all') {
                         url.searchParams.delete('airport_id');
+                       
                     } else {
                         url.searchParams.set('airport_id', airportId);
                     }
+
+                    var airportName = $(link).text();
+                    $('.selected-airport').text(airportName);
 
                     window.location.href = url.toString();
                 });
