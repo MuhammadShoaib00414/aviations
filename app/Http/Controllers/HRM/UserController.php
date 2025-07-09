@@ -311,7 +311,7 @@ class UserController extends Controller
 
     public function editprofile(Request $request)
     {
-       
+
         $employee = Employee::where('email', $request->email)->first();
         $employee->airport_id = $request->airports_id;
         $employee->shift_id = $request->shift_id;

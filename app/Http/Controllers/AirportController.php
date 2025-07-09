@@ -1068,7 +1068,7 @@ class AirportController extends Controller
         $data = [];
         DB::beginTransaction();
         try {
-            // Save User Activity Here 
+            // Save User Activity Here
             $oldAirportTerminal = AirportTerminal::where('airport_id', $request->terminal_airport_id)->get();
 
             $oldValues = [];
@@ -1535,8 +1535,8 @@ class AirportController extends Controller
 
     public function aircraftRegistration(Request $request, $id)
     {
-        addJavascriptFile('assets/js/custom/lodash.min.js');
-        addJavascriptFile('assets/js/custom/crud.js');
+//        addJavascriptFile('assets/js/custom/lodash.min.js');
+//        addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
             $instance = Aircraft::where('airline_id', $id)
@@ -1600,18 +1600,7 @@ class AirportController extends Controller
                     if (!$icao) {
                         return '-';
                     }
-
-                    $skybraryUrl = 'https://skybrary.aero/aircraft/' . urlencode($icao);
-                    $eurocontrolUrl = 'https://contentzone.eurocontrol.int/aircraftperformance/details.aspx?ICAO=' . $icao;
-
-                    return '<p class="w-35px mb-0 d-inline-flex"> ' . $icao . '</p>
-                    <a href="' . $skybraryUrl . '" target="_blank" title="View on Skybrary" style="margin-left: 8px; margin-right: 6px;">
-                        <i class="fas fa-plane-departure text-success"></i>
-                    </a>
-                    <a href="' . $eurocontrolUrl . '" target="_blank" title="View on Eurocontrol">
-                        <i class="fas fa-tachometer-alt text-primary"></i>
-                    </a>
-                ';
+                    return '<p class="w-35px mb-0 d-inline-flex"> ' . $icao . '</p>';
                 })
                 ->addColumn('type_subfleet', function ($row) {
                     return $row->aircraft_type && $row->aircraft_type->sub_fleet
