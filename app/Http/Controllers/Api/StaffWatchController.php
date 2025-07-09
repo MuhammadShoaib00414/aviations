@@ -3499,19 +3499,19 @@ class StaffWatchController extends Controller
 
 
                             // // ⛔️ Add this: terminal mismatch + small gap check
-                            // $fsIn = Carbon::parse($fs->sla_time_in);
-                            // $existingOut = Carbon::parse($existing->sla_time_out);
-                            // $gap = $existingOut->diffInMinutes($fsIn);
+                            $fsIn = Carbon::parse($fs->sla_time_in);
+                            $existingOut = Carbon::parse($existing->sla_time_out);
+                            $gap = $existingOut->diffInMinutes($fsIn);
 
-                            // if (
-                            //     $fs->terminal_name !== $existing->terminal_name &&
-                            //     $gap > 0 && $gap < 15
-                            // ) {
-                            //     // Too little time to switch terminals
-                            //     // log::info([$fs->flight_no, $fs->terminal_name,$existing->terminal_name ,$existing->flight_no,$gap]);
-                            //     $timeGapValid = false;
-                            //     // break 2;
-                            // }
+                            if (
+                                $fs->terminal_name !== $existing->terminal_name &&
+                                $gap > 0 && $gap < 15
+                            ) {
+                                // Too little time to switch terminals
+                                // log::info([$fs->flight_no, $fs->terminal_name,$existing->terminal_name ,$existing->flight_no,$gap]);
+                                $timeGapValid = false;
+                                // break 2;
+                            }
                         }
 
                         // Check time gap with previous sequence in this row
@@ -3561,7 +3561,7 @@ class StaffWatchController extends Controller
         $this->assignLofoInRowGapsWithinShift($airportId, $date);
         $this->makingBreakTime($airportId, $date);
         $this->rearrangeRowsBySlaTimeIn($airportId, $date);
-        $this->detectShortGapsWithTerminalSwitch($airportId, $date);
+        // $this->detectShortGapsWithTerminalSwitch($airportId, $date);
 
         $this->generateBreaksForRows($airportId, $date);
         $this->generateTravelTimeForRows($airportId, $date);
