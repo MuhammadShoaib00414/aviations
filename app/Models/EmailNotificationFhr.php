@@ -19,7 +19,9 @@ class EmailNotificationFhr extends Model
         'disabled',
         'notes',
         'created_by',
+        'created_by_time', 
         'updated_by',
+        'updated_by_time'
     ];
 
     protected $casts = [

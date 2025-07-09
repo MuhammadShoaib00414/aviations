@@ -8,6 +8,7 @@ use App\Models\Admin\Airport;
 use Flasher\Laravel\Facade\Flasher;
 use App\Models\EmailNotificationFhr;
 use App\Models\Module;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -24,7 +25,9 @@ class EmailNotificationFhrController extends Controller
                 MAX(disabled) as disabled,
                 MAX(notes) as notes,
                 MAX(created_by) as created_by,
+                MAX(created_by_time) as created_by_time,
                 MAX(updated_by) as updated_by,
+                MAX(updated_by_time) as updated_by_time,
                 MAX(created_at) as created_at,
                 MAX(updated_at) as updated_at,
                 MAX(atd_minutes) as atd_minutes')  // Add this line
@@ -77,10 +80,10 @@ class EmailNotificationFhrController extends Controller
                     }
                 })
                 ->addColumn('created_at_formatted', function ($row) {
-                    return $row->created_at ? $row->created_at->format('d M y H:i') : '';
+                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('d M y H:i') : '';
                 })
                 ->addColumn('updated_at_formatted', function ($row) {
-                    return $row->updated_at ? $row->updated_at->format('d M y H:i') : '';
+                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('d M y H:i') : '';
                 })
                 ->addColumn('actions', function ($row) {
                     $firstId = EmailNotificationFhr::where('name', $row->name)
@@ -143,7 +146,7 @@ class EmailNotificationFhrController extends Controller
                     'disabled' => $request->has('disabled'),
                     'notes' => $request->notes,
                     'created_by' => Auth::id(),
-                    'updated_by' => Auth::id()
+                    'created_by_time' => now(),
                 ]);
             }
 
@@ -340,7 +343,8 @@ class EmailNotificationFhrController extends Controller
                     'atd_minutes' => $request->atd_minutes,
                     'disabled' => $request->has('disabled'),
                     'notes' => $request->notes,
-                    'updated_by' => Auth::id()
+                    'updated_by' => Auth::id(),
+                    'updated_by_time' => now()
                 ]);
             }
         }

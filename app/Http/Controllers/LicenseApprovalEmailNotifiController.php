@@ -39,6 +39,7 @@ class LicenseApprovalEmailNotifiController extends Controller
             'email_body' => $request->email_body,
         ]);
 
+        // Save User Activity Here
 
         $CreatedValue = [
             ['key' => 'Name', 'value' =>  $request->filled('name') ? $request->input('name') : 'N/A'],
