@@ -1282,12 +1282,14 @@ class AircraftController extends Controller
                 $flight = Flight::where('aircraft_id', $aircraft->id)
                     ->where('status', 'Active')
                     ->orderBy('id', 'desc')
-                    ->whereNotNull('capacity_f')
-                    ->whereNotNull('capacity_j')
-                    ->whereNotNull('capacity_c')
-                    ->whereNotNull('capacity_w')
-                    ->whereNotNull('capacity_m')
-                    ->whereNotNull('capacity_y')
+                    ->where(function ($query) {
+                        $query->orWhereNotNull('capacity_f')
+                            ->orWhereNotNull('capacity_j')
+                            ->orWhereNotNull('capacity_c')
+                            ->orWhereNotNull('capacity_w')
+                            ->orWhereNotNull('capacity_m')
+                            ->orWhereNotNull('capacity_y');
+                    })
                     ->first();
 
 
