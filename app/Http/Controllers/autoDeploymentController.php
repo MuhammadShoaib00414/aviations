@@ -11,7 +11,7 @@ class autoDeploymentController extends Controller
   }
   
   public function deploy(){
-    $output = shell_exec(env('deploy'));
+    $output = shell_exec(config('app.DEPLOY'));
     return "<pre>$output</pre>";
   }
   
