@@ -186,7 +186,7 @@ class AirlineLibraryController extends Controller
             'effective_date' => 'nullable|date',
             'edition' => 'nullable|string',
             'details' => 'nullable|string',
-            'department_id' => 'nullable|integer',
+            'department_id' => 'nullable|array',
             'position_id' => 'nullable|array',
             'employee_id' => 'nullable|array',
             'id' => 'nullable|integer',
@@ -241,7 +241,7 @@ class AirlineLibraryController extends Controller
             $positionIds = $oldReadAndSign->pluck('position_id')->unique()->toArray();
             $employeeIds = $oldReadAndSign->pluck('employee_id')->unique()->toArray();
 
-            $olddepartments = Department::whereIn('id', $departmentIds)->first();
+            $olddepartments = Department::whereIn('id', $departmentIds)->pluck('name')->toArray();
             $oldpositions = Position::whereIn('id', $positionIds)->pluck('name')->toArray();
             $oldemployees = Employee::whereIn('id', $employeeIds)->pluck('name')->toArray();
 
@@ -259,7 +259,7 @@ class AirlineLibraryController extends Controller
                 'Type' => $library->type ? $library->type : '',
                 'Issue Date' => $library->issue_date ? Carbon::parse($library->issue_date)->format('Y-m-d') : '',
                 'Effective Date' => $library->effective_date ? Carbon::parse($library->effective_date)->format('Y-m-d') : '',
-                'Read & Sign' => $olddepartments ? ucwords($olddepartments->name) : '',
+                'Read & Sign' => !empty($olddepartments) ? implode(',', $olddepartments) : '',
                 'Position' => $oldpositions ? implode(',', $oldpositions) : '',
                 'Employee' => $oldemployees ? implode(',', $oldemployees) : '',
                 'Sign By' => !empty($oldReadAndSign) ?
@@ -272,7 +272,7 @@ class AirlineLibraryController extends Controller
 
             $newairport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
             $newlibraryClosure = LibraryClosure::find($OldFolderID);
-            $newdepartment = !empty($request->department_id) ? Department::find($request->department_id) : null;
+            $newdepartment = !empty($request->department_id) ? Department::whereIn('id', $request->department_id)->pluck('name')->toArray() : null;
             $newposition = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
             $newReademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
 
@@ -286,7 +286,7 @@ class AirlineLibraryController extends Controller
                 'Type' => $validatedData['type'] ? $validatedData['type'] : '',
                 'Issue Date' => $validatedData['issue_date'] ?  Carbon::parse($validatedData['issue_date'])->format('Y-m-d') : '',
                 'Effective Date' => $request->effective_date ? Carbon::parse($request->effective_date)->format('Y-m-d') : '',
-                'Read & Sign' => $newdepartment ? ucwords($newdepartment->name) : '',
+                'Read & Sign' => !empty($newdepartment) ? implode(', ', $newdepartment) : '',
                 'Position' => $newposition ? implode(',', $newposition) : '',
                 'Employee' => $newReademployee ? implode(',', $newReademployee) : '',
                 'Sign By' => $request->filled('timeLimit') ? Carbon::parse($request->timeLimit)->format('Y-m-d') : '',
@@ -367,7 +367,7 @@ class AirlineLibraryController extends Controller
 
             $airport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
             $libraryClosure = LibraryClosure::find($OldFolderID);
-            $department = !empty($request->department_id) ? Department::find($request->department_id) : null;
+            $department = !empty($request->department_id) ? Department::whereIn('id', $request->department_id)->pluck('name')->toArray() : null;
             $position = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
             $Reademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
 
@@ -380,7 +380,7 @@ class AirlineLibraryController extends Controller
                 ['key' => 'Type', 'value' => $validatedData['type'] ? $validatedData['type'] : ''],
                 ['key' => 'Issue Date', 'value' =>  $validatedData['issue_date'] ?  Carbon::parse($validatedData['issue_date'])->format('Y-m-d') : ''],
                 ['key' => 'Effective Date', 'value' => $validatedData['effective_date'] ?  Carbon::parse($validatedData['effective_date'])->format('Y-m-d') : ''],
-                ['key' => 'Read & Sign', 'value' => $department ? ucwords($department->name) : ''],
+                ['key' => 'Read & Sign', 'value' => !empty($department) ? implode(', ', $department) : ''],
                 ['key' => 'Position', 'value' => $position ? implode(', ', $position) : ''],
                 ['key' => 'Employee', 'value' => $Reademployee ? implode(', ', $Reademployee) : ''],
                 ['key' => 'Sign by', 'value' => $request->timeLimit ? Carbon::parse($request->timeLimit)->format('Y-m-d') : ''],
@@ -493,7 +493,7 @@ class AirlineLibraryController extends Controller
                         'user_id' => $employee->user_id,
                         'time_limit' => $time_limit,
                         'assigned_by' => $request->input('assigned_by'),
-                        'department_id' => $validatedData['department_id'],
+                        'department_id' => $employee->department_id,
                         'employee_id' => $employee->id,
                         'position_id' => $employee->designation_id,
                     ]);
