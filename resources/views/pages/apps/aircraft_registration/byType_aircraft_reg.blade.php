@@ -58,7 +58,7 @@
         </div>
     </div>
 
-    @can('Aircraft Registration Create')
+    @can('Airline Detail A/C Registrations Create')
         <div class="add-button px-0 col-sm-6 ms-0 my-2 col-lg-4 text-md-start">
             <!-- <a href="{{ url('/add-aircraft_reg') }}"> -->
             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
@@ -84,13 +84,13 @@
         <div class="col-lg-12 col-sm-6 mt-1 m-t-1">
 
             <div class="d-flex justify-content-end exportBtns">
-                @can('Aircraft Registration Delete')
+                @can('Airline Detail A/C Registrations Delete')
                     <button type="button" class="submitButton mt-0 submitButton-red me-3 bulk-delete-btn w-95px">
                         Delete
                     </button>
                 @endcan
 
-                @can('Bulk Change')
+                @can('Airline Detail A/C Registration Bulk Change View')
                     <button type="button" class="submitButton mt-0 submitButton-orange me-4 w-95px"
                             id="bulk-change-btn">
                         Bulk Change
@@ -1354,10 +1354,10 @@
 
                                 var action = '';
 
-                                var canEdit = @json(auth()->user()->can('Aircraft Registration Edit'));
-                                var canDelete = @json(auth()->user()->can('Aircraft Registration Delete'));
-                                var showFlight = @json(auth()->user()->can('Show Flight View'));
-                                var view = @json(auth()->user()->can('Aircraft Registration View'));
+                                var canEdit = @json(auth()->user()->can('Airline Detail A/C Registrations Edit'));
+                                var canDelete = @json(auth()->user()->can('Airline Detail A/C Registrations Delete'));
+                                var showFlight = @json(auth()->user()->can('Airline Detail A/c Registrations Show Flight'));
+                                var view = @json(auth()->user()->can('Airline Detail A/c Registrations Show Flight View'));
 
                                 if (showFlight) {
                                     action += '<a href="/admin/aircraft_registration/show-flight/' + row
@@ -1551,6 +1551,34 @@
                     }
 
                 });
+
+                // Delete Aircraft
+                $(document).on('click', '.delAircraftBtn', function() {
+                    if (confirm('Are you sure you want to delete aircraft registration?')) {
+                        var id = $(this).data('id');
+                        $.ajax({
+                            url: '/aircraft/delete/' + id,
+                            type: 'POST',
+                            data: {
+                                '_method': 'DELETE'
+                            },
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            success: function(response) {
+                                // Operatortables.ajax.reload();
+                                setTimeout(function() {
+                                    location.reload();
+                                }, 1000);
+                            },
+                            error: function(xhr, status, error) {
+                                console.error('Error deleting aircraft registration:', error);
+                                toastr.error("Failed to delete aircraft registration.");
+                            }
+                        });
+                    }
+                });
+                // Delete Aircraft
 
 
 

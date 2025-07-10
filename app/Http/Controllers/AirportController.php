@@ -1302,9 +1302,9 @@ class AirportController extends Controller
 
     public function aircraft(Request $request, $id)
     {
-
-        addJavascriptFile('assets/js/custom/lodash.min.js');
-        addJavascriptFile('assets/js/custom/crud.js');
+//
+//        addJavascriptFile('assets/js/custom/lodash.min.js');
+//        addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
             //            $instance = AircraftType::where('airline_id', $id)->get();
@@ -1368,7 +1368,7 @@ class AirportController extends Controller
                     return $sub_fleet;
                 })
                 ->addColumn('count', function ($row) {
-                    $url = route('admin.aircraft_reg_data', $row->id);
+                    $url = route('admin.aircraft.registrations.byType', $row->id);
                     return '<a href="' . $url . '" target="_blank">' . $row->count . '</a>';
                 })
 

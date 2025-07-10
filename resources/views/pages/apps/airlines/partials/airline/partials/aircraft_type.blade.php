@@ -443,13 +443,13 @@
                                 $('#flash-message-container').html(response.flasher);
                                 $('#kt_table_handling_aircraft').DataTable().ajax.reload();
                             } else {
-                                alert('could not delete aircraft type');
+                                $('#flash-message-container').html(response.flasher);
                             }
 
                         },
                         error: function(xhr, status, error) {
-                            console.error('Error deleting Aircraft type', error);
-                            toastr.error("Failed to delete Aircraft type.");
+                            console.log('error');
+
                         }
                     });
                 }

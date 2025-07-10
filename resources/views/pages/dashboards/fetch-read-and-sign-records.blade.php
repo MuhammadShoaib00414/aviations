@@ -3,7 +3,7 @@
 @else
     @foreach ($read_and_sign as $item)
         @if ($item->library)
-            <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center justify-content-between min-h-37px">
                 <a href="{{ $item->library->document ? asset('storage/attachment/' .$item->library->document) : '#' }}"
                     class="text-dark fw-semibold fs-7 me-2" {{ $item->library->document ? 'download' : '' }}>
                     <img src="{{ asset('storage/attachment/no-images.jpg') }}" height="30px" width="30px">
