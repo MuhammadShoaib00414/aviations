@@ -27,6 +27,7 @@ class DelayCode extends Model
         'delay_type',
         'numeric_code',
         'alpha_code',
+        'group_type',
         'email_notification_group',
         'description',
         'description_local',

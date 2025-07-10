@@ -17,6 +17,7 @@ class UserActivity extends Model
         'updated_value',
         'time',
         'staff_id',
+        'airline_id',
         'name',
     ];
 

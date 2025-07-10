@@ -20,6 +20,10 @@
             margin-top: -35px;
         }
 
+        .page-title {
+            margin-left: 0.75rem !important
+        }
+
         /* === FIXED BACKGROUND BLOCKS === */
         .title,
         .announcement {
@@ -92,25 +96,21 @@
         /* === TEXT ROTATION ONLY === */
         .cube-wrapper {
             position: relative;
-            height: 30px;
-            /* Adjust as per text size */
+            height: 40px;
             overflow: hidden;
             perspective: 1000px;
             width: 100%;
         }
 
-        /* Spinner only for text */
         .cubespinner {
             position: absolute;
             width: 100%;
             height: 100%;
             transform-style: preserve-3d;
             transform-origin: center center;
-            animation: rotateTextCube 11s ease-in-out infinite;
-            animation-timing-function: ease-in-out;
+            transition: transform 0.7s ease-in-out;
         }
 
-        /* Each text face */
         .cubespinner .face {
             position: absolute;
             width: 100%;
@@ -118,28 +118,28 @@
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            padding-left: 10px;
+            padding-left: 12px;
             box-sizing: border-box;
             backface-visibility: hidden;
             box-shadow: rgb(255 255 255 / 41%) 0px 4px 12px;
         }
 
-        /* 4-sided rotation — add more if needed */
         .cubespinner .face:nth-child(1) {
-            transform: rotateX(0deg) translateZ(15px);
+            transform: rotateX(0deg) translateZ(25px);
         }
 
         .cubespinner .face:nth-child(2) {
-            transform: rotateX(90deg) translateZ(15px);
+            transform: rotateX(90deg) translateZ(25px);
         }
 
         .cubespinner .face:nth-child(3) {
-            transform: rotateX(180deg) translateZ(15px);
+            transform: rotateX(180deg) translateZ(25px);
         }
 
         .cubespinner .face:nth-child(4) {
-            transform: rotateX(270deg) translateZ(15px);
+            transform: rotateX(270deg) translateZ(25px);
         }
+
 
         /* Animation */
         @keyframes rotateTextCube {
@@ -147,21 +147,19 @@
                 transform: rotateX(0deg);
             }
 
-            15% {
-                transform: rotateX(-0deg);
+            5% {
+                transform: rotateX(0deg);
             }
 
-            /* Pause at face 1 */
-            25% {
+            10% {
+                transform: rotateX(-90deg);
+            }
+
+            35% {
                 transform: rotateX(-90deg);
             }
 
             40% {
-                transform: rotateX(-90deg);
-            }
-
-            /* Pause at face 2 */
-            50% {
                 transform: rotateX(-180deg);
             }
 
@@ -169,19 +167,44 @@
                 transform: rotateX(-180deg);
             }
 
-            /* Pause at face 3 */
-            75% {
+            70% {
                 transform: rotateX(-270deg);
             }
 
-            90% {
+            95% {
                 transform: rotateX(-270deg);
             }
 
-            /* Pause at face 4 */
             100% {
                 transform: rotateX(-360deg);
             }
+        }
+
+
+        .textWrap {
+            white-space: nowrap;
+            width: 95%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .textWrap2 {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .textWrap3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-height: 37.5px
+        }
+
+        .min-h-37px {
+            min-height: 37.5px
         }
     </style>
     <script>
@@ -238,13 +261,12 @@
                         </div>
 
                         <!-- Red announcement box (static container, rotating text only) -->
-                        <div class="announcement text-start"
-                            style="background-color: #e63600; transform: skewX(-20deg);width:99%">
+                        <div class="announcement text-start mt-n1" style="transform: skewX(-20deg);width:99%">
                             <div class="cube-wrapper">
                                 <div class="cubespinner announcement-spinner">
                                     @foreach ($repeatedAnnouncements as $announcement)
                                         <div class="face">
-                                            <span class="unskew p-0 fs-5">
+                                            <span class="unskew py-0 px-2 fs-5">
                                                 {{ \Carbon\Carbon::parse($announcement->announcement_date)->format('d M Y') }}
                                                 - {{ $announcement->announcement }}
                                             </span>
@@ -271,12 +293,13 @@
             <!--begin::Table widget 14-->
             <div class="card h-md-100">
                 <!--begin::Header-->
-                <div class="card-header border-0 pt-0 px-5">
-                    <h3 class="card-title align-items-start flex-column">
+                <div class="card-header border-0 pt-0 px-5 min-h-50px">
+                    <h3 class="card-title align-items-start flex-column mt-0 mb-3">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Safety & Security</span>
                     </h3>
                 </div>
                 <!--end::Header-->
+                <div class="separator separator-dashed my-3 mx-5"></div>
 
                 <!--begin::Body-->
                 <div class="card-body px-5 py-1">
@@ -284,7 +307,7 @@
                         <!--begin::Item-->
                         <div class="d-flex flex-stack">
                             <!--begin::Section-->
-                            <a href="#" class="text-dark fw-semibold fs-6 me-2">
+                            <a href="#" class="text-dark fs-7 textWrap3 me-2">
                                 {{ $item->description }}
                             </a>
                             <!--end::Section-->
@@ -318,18 +341,20 @@
         <!--begin::Card widget 17-->
         <div class="card card-flush  h-md-100">
             <!--begin::Header-->
-            <div class="card-header pt-7 px-5">
+            <div class="card-header px-5 pt-2 min-h-50px">
                 <!--begin::Title-->
-                <h3 class="d-flex align-items-center justify-content-between w-100">
+                <h3 class="d-flex align-items-center justify-content-between w-100 mb-0">
                     <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Read & Sign</span>
                     <span class="text-gray-400 fw-semibold fs-7" id="readAndSignDateRange"> </span>
                 </h3>
-                <span class="text-gray-400 mt-1 fw-semibold fs-7" id="readAndSignCount"> </span>
+                <span class="text-gray-400 mt-n2 pt-2 fw-semibold fs-7" id="readAndSignCount"> </span>
 
             </div>
             <!--end::Header-->
+            <div class="separator separator-dashed my-3 mx-5"></div>
+
             <!--begin::Body-->
-            <div class="card-body py-0 px-4 max-height-scrool" id="readAndSignContainer">
+            <div class="card-body py-1 px-4 max-height-scrool" id="readAndSignContainer">
 
             </div>
 
@@ -343,9 +368,9 @@
         <!--begin::Chart widget 24-->
         <div class="card card-flush h-md-100">
             <!--begin::Header-->
-            <div class="card-header pb-0 pt-0 px-5">
+            <div class="card-header pb-0 pt-0 px-5 min-h-30px">
                 <!--begin::Title-->
-                <h3 class="card-title align-items-start flex-column">
+                <h3 class="card-title align-items-start flex-column mb-0">
                     <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">Licenses & Approvals</span>
                 </h3>
                 <!--end::Title-->
@@ -356,9 +381,9 @@
                 <!--begin::Header-->
                 <div class="d-flex justify-content-between align-item-center">
                     <!--begin::Section-->
-                    <a class="text-center text-dark fw-bold fs-6 me-2 w-200px">Title</a>
-                    {{-- <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DOI</a> --}}
-                    <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DEX</a>
+                    <a class="text-center text-dark fs-7 me-2 w-200px">Title</a>
+                    {{-- <a class="text-center text-dark fs-7 me-2 w-100px">DOI</a> --}}
+                    <a class="text-center text-dark fs-7 me-2 w-100px">DEX</a>
                     <!--end::Section-->
                 </div>
                 <!--end::Header-->
@@ -370,11 +395,11 @@
                     @foreach ($licenceAproval as $license)
                         <!--begin::Item-->
                         <div class="d-flex justify-content-between align-item-center">
-                            <a class="text-dark fw-bold fs-7 me-2 w-200px text-wrap">{{ $license->license->name }}</a>
+                            <a class="text-dark fs-7 me-2 w-200px text-wrap">{{ $license->license->name }}</a>
                             {{-- <a
-                                    class="text-dark fw-bold fs-8 me-2 w-100px text-nowrap">{{ \Carbon\Carbon::parse($license->doi)->format('d M, Y') }}</a> --}}
+                                    class="text-dark fs-8 me-2 w-100px text-nowrap">{{ \Carbon\Carbon::parse($license->doi)->format('d M, Y') }}</a> --}}
                             <a
-                                class="text-dark fw-bold fs-7 me-2 w-100px text-nowrap ps-4">{{ \Carbon\Carbon::parse($license->dex)->format('d M, Y') }}</a>
+                                class="text-dark fs-7 me-2 w-100px text-nowrap ps-4">{{ \Carbon\Carbon::parse($license->dex)->format('d M, Y') }}</a>
                         </div>
                         <!--end::Item-->
 
@@ -385,7 +410,7 @@
                 @else
                     <!-- Display message if no records are available -->
                     <div class="d-flex justify-content-center">
-                        <span class="text-dark fw-bold fs-6">No records available</span>
+                        <span class="text-muted fs-6">No records available</span>
                     </div>
                 @endif
             </div>
@@ -423,165 +448,7 @@
     </div>
     <div class="col-xl-8 mb-md-2 mb-xl-4" id="total_searched_flights">
         <!--begin::Card widget 17-->
-        <div class="card card-flush h-md-100 mb-5 mb-xl-10">
-            <!--begin::Header-->
-            <div class="card-header px-5 pt-7">
-                <h3 class="d-flex align-items-center justify-content-between my-0 w-100">
-                    <p class="card-label fw-bold text-gray-900">Total Flights</p>
-                    <p class="text-gray-500 mt-1 fw-semibold fs-6">01 Mar 2025 - 31 Mar 2025</p>
-                </h3>
-                <div
-                    class="card-label fw-bold text-dark mt-n3 mb-2 me-0 d-flex align-items-center justify-content-between w-100">
-                    <span class="text-gray-500 mt-1 fw-semibold fs-6">2736 Flights</span>
-                    <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
-                        <li class="nav-item-inner" role="presentation">
-                            <a role="tab" aria-selected="false" href="#" data-bs-toggle="tab"
-                                class="active" tabindex="-1"> <button type="button"
-                                    class="rounded p-1 h-30px border-0 btn-flex w-85px ps-2 fw-bold btn-sm ms-2 fs-7 bg-gray-300 filterBtn text-dark justify-content-center">Departures
-                                </button>
-                            </a>
-                        </li>
-                        <li class="nav-item-inner ms-xxl-2 me-2 ms-lg-0 w-75px" role="presentation">
-                            <a role="tab" aria-selected="true" href="#" data-bs-toggle="tab"
-                                class="" tabindex="-1"><button type="button"
-                                    class="rounded p-1 border-0 h-30px btn-flex fw-bold w-85px text-center justify-content-center btn-smms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrivals
-                                </button>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <!--end::Header-->
-            <!--begin::Body-->
-            <div class="card-body pt-0 px-3">
 
-                <!-- Nav tabs -->
-                <ul class="nav d-flex justify-content-between mb-3 mx-2">
-                    <!--begin::Item-->
-                    <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
-                        <!--begin::Link-->
-                        <a class="nav-link btn flex-center  btn-color-gray-600 rounded-2 p-1 active"
-                            data-bs-toggle="tab" id="fltDelayTab1" href="#fltDelayTab" role="tab"
-                            aria-selected="true">
-                            <h3 class=" card-title align-items-start text-center flex-column fs-6">
-                                <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">322/2736</span><br>
-                                <span class="text-dark mt-1 fw-semibold fs-8">Flights Delay</span>
-                            </h3>
-                        </a>
-                        <!--end::Link-->
-                    </li>
-                    <!--end::Item-->
-                    <!--begin::Item-->
-                    <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
-                        <!--begin::Link-->
-                        <a class="nav-link btn flex-center  btn-color-gray-600 rounded-2 p-1" data-bs-toggle="tab"
-                            id="fltAvgDelayTab1" href="#fltAvgDelayTab" role="tab" tabindex="-1"
-                            aria-selected="false">
-                            <h3 class=" card-title align-items-start text-center flex-column fs-6">
-                                <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">23 min</span><br>
-                                <span class="text-dark mt-1 fw-semibold fs-8">Average Delay Time</span>
-                            </h3>
-                        </a>
-                        <!--end::Link-->
-                    </li>
-                    <!--end::Item-->
-                    <!--begin::Item-->
-                    <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
-                        <!--begin::Link-->
-                        <a class="nav-link btn flex-center text-center btn-color-gray-600 rounded-2 p-1"
-                            data-bs-toggle="tab" id="fltScheduleTab1" role="tab" href="#fltScheduleTab"
-                            aria-selected="false" tabindex="-1">
-                            <h3 class=" card-title align-items-start flex-column fs-6">
-                                <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">82.8%</span><br>
-                                <span class="text-dark mt-1 fw-semibold fs-8">On Schedule %</span>
-                            </h3>
-                        </a>
-                        <!--end::Link-->
-                    </li>
-                    <!--end::Item-->
-                </ul>
-                <!-- Tab panes -->
-                <div class="tab-content">
-                    <div class="tab-pane fade active show" id="fltDelayTab">
-                        <div class="row align-items-center mx-2 w-100">
-                            <!--begin::Col-->
-                            <div class="col-6 px-0">
-                                <!--begin::Labels-->
-                                <div class="d-flex flex-column content-justify-center">
-                                    <!--begin::Label-->
-                                    <div class="d-flex fs-6 fw-semibold align-items-center">
-                                        <!--begin::Bullet-->
-                                        <div class="bullet bg-green me-3"
-                                            style="border-radius: 3px;width: 12px;height: 12px"></div>
-                                        <!--end::Bullet-->
-
-                                        <!--begin::Label-->
-                                        <div class="fs-5 fw-bold text-gray-600 me-5">On-Time:</div>
-                                        <!--end::Label-->
-
-                                        <!--begin::Stats-->
-                                        <div class="ms-auto fw-bolder text-gray-700 text-end">72.56%</div>
-                                        <!--end::Stats-->
-                                    </div>
-                                    <!--end::Label-->
-
-                                    <!--begin::Label-->
-                                    <div class="d-flex fs-6 fw-semibold align-items-center my-4">
-                                        <!--begin::Bullet-->
-                                        <div class="bullet bg-blue me-3"
-                                            style="border-radius: 3px;width: 12px;height: 12px"></div>
-                                        <!--end::Bullet-->
-
-                                        <!--begin::Label-->
-                                        <div class="fs-5 fw-bold text-gray-600 me-5">Controllable Delays:</div>
-                                        <!--end::Label-->
-
-                                        <!--begin::Stats-->
-                                        <div class="ms-auto fw-bolder text-gray-700 text-end">29.34%</div>
-                                        <!--end::Stats-->
-                                    </div>
-                                    <!--end::Label-->
-
-                                    <!--begin::Label-->
-                                    <div class="d-flex fs-6 fw-semibold align-items-center">
-                                        <!--begin::Bullet-->
-                                        <div class="bullet me-3"
-                                            style="border-radius: 3px;background-color: #E4E6EF;width: 12px;height: 12px">
-                                        </div>
-                                        <!--end::Bullet-->
-
-                                        <!--begin::Label-->
-                                        <div class="fs-5 fw-bold text-gray-600 me-5">Uncontrollable Delays:</div>
-                                        <!--end::Label-->
-
-                                        <!--begin::Stats-->
-                                        <div class="ms-auto fw-bolder text-gray-700 text-end">17.83%</div>
-                                        <!--end::Stats-->
-                                    </div>
-                                    <!--end::Label-->
-                                </div>
-                                <!--end::Labels-->
-                            </div>
-                            <!--end::Col-->
-
-                            <!--begin::Col-->
-                            <div class="col-6 d-flex justify-content-end ps-0 pe-10">
-                                <!--begin::Chart-->
-                                <div id="kt_card_widget_19_chart" class="min-h-auto h-150px w-150px"
-                                    data-kt-size="150" data-kt-line="25">
-                                </div>
-                                <!--end::Chart-->
-                            </div>
-                            <!--end::Col-->
-                        </div>
-
-                    </div>
-                    <div class="tab-pane fade" id="fltAvgDelayTab">.,,,,.</div>
-                    <div class="tab-pane fade" id="fltScheduleTab">......................</div>
-                </div>
-            </div>
-            <!--end::Body-->
-        </div>
         <!--end::Card widget 17-->
     </div>
     <div class="row g-5 g-xl-3">
@@ -591,15 +458,17 @@
             <!--begin::Chart Widget 35-->
             <div class="card card-flush  h-md-100 ">
                 <!--begin::Header-->
-                <div class="card-header px-6 pt-0">
+                <div class="card-header px-6 pt-0 min-h-45px">
                     <!--begin::Title-->
-                    <h3 class="card-title align-items-start flex-column">
+                    <h3 class="card-title align-items-start mb-0 flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Current Affairs</span>
                         {{-- <span class="text-gray-400 mt-1 fw-semibold fs-7">Total : 2756 Flights</span> --}}
                     </h3>
                     <!--end::Title-->
                 </div>
                 <!--end::Header-->
+                <div class="separator separator-dashed my-3 mx-5"></div>
+
                 <!--begin::Body-->
                 <div class="card-body px-6 py-1 max-height-scrool">
                     <span class=" fw-semibold text-dark me-0 fs-7">Updated : Dec 22, 2023</span><br>
@@ -620,7 +489,7 @@
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="today_announcement">
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
-                <div class="card-header flex-nowrap pt-0 px-5">
+                <div class="card-header flex-nowrap pt-2 px-5 min-h-45px">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold fs-4 text-gray-800">Today's
@@ -630,13 +499,14 @@
                     <!--end::Title-->
                 </div>
                 <!--end::Header-->
+                <div class="separator separator-dashed my-3 mx-5"></div>
 
                 <!--begin::Body-->
                 <div class="card-body pt-0 max-height-scrool px-5">
                     @foreach ($announcements as $key => $announcement)
                         <!--begin::Item-->
                         <div class="d-flex align-items-center">
-                            <a class="text-dark fw-bold fs-6">{{ $key + 1 }}.</a>
+                            <a class="text-dark fs-6">{{ $key + 1 }}.</a>
                             <div class="w-40px ms-2">
                                 @if ($announcement->thumbnail && file_exists(public_path('announcementFiles/thumbnail/' . $announcement->thumbnail)))
                                     <img src="{{ asset('announcementFiles/thumbnail/' . $announcement->thumbnail) }}"
@@ -650,9 +520,9 @@
                             <div class="d-flex flex-column w-75 ms-xxl-4 ms-lg-2">
                                 <div class="d-flex justify-content-between">
                                     <a href="{{ route('announcement.detail', \Illuminate\Support\Facades\Crypt::encrypt($announcement->id)) }}"
-                                        class="text-dark fw-bold fs-5 me-2 textWrap">{{ $announcement->title }}</a>
-                                    <span class="text-gray-600 fw-semibold w-25 mt-1 pe-3 text-end ">
-                                        {{ \Carbon\Carbon::parse($announcement->created_at)->format('H:i') }}
+                                        class="text-dark fs-5 me-2 textWrap2">{{ $announcement->title }}</a>
+                                    <span class="text-gray-600 fw-semibold w-100px mt-1 pe-3 text-end ">
+                                        {{ \Carbon\Carbon::parse($announcement->created_at)->format('Y m d') }}
                                     </span>
                                 </div>
 
@@ -688,68 +558,114 @@
         <!--begin::Chart Widget 35-->
         <div class="card card-flush  h-md-100 ">
             <!--begin::Header-->
-            <div class="card-header px-5 pt-0">
+            <div class="card-header px-5 pt-0 min-h-45px">
                 <!--begin::Title-->
-                <h3 class="card-title align-items-start flex-column mt-1">
+                <h3 class="card-title align-items-start flex-column mt-1 mb-0">
                     <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Quick Links</span>
                     {{-- <span class="text-gray-400 mt-1 fw-semibold fs-7">Total : 2756 Flights</span> --}}
                 </h3>
                 <!--end::Title-->
             </div>
             <!--end::Header-->
+            <div class="separator separator-dashed my-3 mx-5"></div>
+
             <div class="card-body px-5 py-1 max-height-scrool">
+                @can('Staff Watch')
+                    <div class="d-flex flex-stack">
+                        <!--begin::Section-->
+                        <a href="{{ url('/staff-watch') }}" target="_blank"
+                            class="text-primary fw-semibold fs-6 me-2">Staff Watch</a>
+                        <!--end::Section-->
+
+                        <!--begin::Action-->
+                        <a href="{{ url('/staff-watch') }}" target="_blank"
+                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                    class="path2"></span></i></a>
+                        <!--end::Action-->
+                    </div>
+                    <!--end::Item-->
+
+                    <!--begin::Separator-->
+                    <div class="separator separator-dashed my-3"></div>
+                    <!--end::Separator-->
+                @endcan
+                @can('Flight Watch')
+                    <!--begin::Item-->
+                    <div class="d-flex flex-stack">
+                        <!--begin::Section-->
+                        <a href="{{ route('flight-watch') }}" target="_blank"
+                            class="text-primary fw-semibold fs-6 me-2">Flight Watch</a>
+                        <!--end::Section-->
+
+                        <!--begin::Action-->
+                        <a href="{{ route('flight-watch') }}" target="_blank"
+                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                    class="path2"></span></i></a>
+                        <!--end::Action-->
+                    </div>
+                    <!--end::Item-->
+
+                    <!--begin::Separator-->
+                    <div class="separator separator-dashed my-3"></div>
+                    <!--end::Separator-->
+                @endcan
+
+
+
                 <!--begin::Item-->
                 <div class="d-flex flex-stack">
                     <!--begin::Section-->
-                    <a href="#" class="text-primary fw-semibold fs-6 me-2">Access Emails</a>
+                    <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}"
+                        target="_blank" class="text-primary fw-semibold fs-6 me-2">My Profile</a>
                     <!--end::Section-->
 
                     <!--begin::Action-->
-                    <button type="button"
+                    <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}"
+                        target="_blank"
                         class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
                         <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                class="path2"></span></i></button>
+                                class="path2"></span></i></a>
                     <!--end::Action-->
                 </div>
-                <!--end::Item-->
-
-                <!--begin::Separator-->
                 <div class="separator separator-dashed my-3"></div>
-                <!--end::Separator-->
 
-                <!--begin::Item-->
-                <div class="d-flex flex-stack">
-                    <!--begin::Section-->
-                    <a href="#" class="text-primary fw-semibold fs-6 me-2">Instagram Followers</a>
-                    <!--end::Section-->
+                @can('My Duties')
+                    <div class="d-flex flex-stack">
+                        <!--begin::Section-->
+                        <a href="{{ url('/My-duties') }}" target="_blank" class="text-primary fw-semibold fs-6 me-2">My
+                            Duties</a>
+                        <!--end::Section-->
 
-                    <!--begin::Action-->
-                    <button type="button"
-                        class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                        <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                class="path2"></span></i></button>
-                    <!--end::Action-->
-                </div>
-                <!--end::Item-->
+                        <!--begin::Action-->
+                        <a href="{{ url('/My-duties') }}" target="_blank"
+                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                    class="path2"></span></i></a>
+                        <!--end::Action-->
+                    </div>
+                    <!--end::Item-->
+                    <div class="separator separator-dashed my-3"></div>
+                @endcan
+                @can('Flight')
+                    <div class="d-flex flex-stack">
+                        <!--begin::Section-->
+                        <a href="{{ route('flights.index') }}" target="_blank"
+                            class="text-primary fw-semibold fs-6 me-2">Flight</a>
+                        <!--end::Section-->
 
-                <!--begin::Separator-->
-                <div class="separator separator-dashed my-3"></div>
-                <!--end::Separator-->
+                        <!--begin::Action-->
+                        <a href="{{ route('flights.index') }}" target="_blank"
+                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                    class="path2"></span></i></a>
+                        <!--end::Action-->
+                    </div>
+                    <!--end::Item-->
+                @endcan
 
-                <!--begin::Item-->
-                <div class="d-flex flex-stack">
-                    <!--begin::Section-->
-                    <a href="#" class="text-primary fw-semibold fs-6 me-2">Google Ads CPC</a>
-                    <!--end::Section-->
 
-                    <!--begin::Action-->
-                    <button type="button"
-                        class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                        <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                class="path2"></span></i></button>
-                    <!--end::Action-->
-                </div>
-                <!--end::Item-->
 
 
             </div>
@@ -762,9 +678,9 @@
             <!--begin::Card widget 17-->
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
-                <div class="card-header px-5 pt-0">
+                <div class="card-header px-5 pt-0 min-h-25px">
                     <!--begin::Title-->
-                    <div class="card-title d-flex flex-column">
+                    <div class="card-title d-flex flex-column mb-0 mt-1">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Today Tasks</span>
                     </div>
                     <!--end::Title-->
@@ -775,10 +691,10 @@
                     <!--begin::Item-->
                     <div class="d-flex justify-content-between align-item-center">
                         <!--begin::Section-->
-                        <a class="text-dark fw-bold fs-6 me-2">No.</a>
-                        <a class="text-dark fw-bold fs-6 me-2">Subject</a>
-                        {{-- <a class="text-dark fw-bold fs-6 me-2">Info</a> --}}
-                        <a class="text-dark fw-bold fs-6 me-2">Detail</a>
+                        <a class="text-dark fs-6 me-2">No.</a>
+                        <a class="text-dark fs-6 me-2">Subject</a>
+                        {{-- <a class="text-dark fs-6 me-2">Info</a> --}}
+                        <a class="text-dark fs-6 me-2">Detail</a>
                         <!--end::Section-->
                     </div>
                     <!--end::Item-->
@@ -787,9 +703,9 @@
                     <!--end::Separator-->
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6 me-2 w-30px">1.</a>
+                        <a class="text-dark fs-6 me-2 w-30px">1.</a>
                         <div class="d-flex flex-column">
-                            <a class="text-dark fw-bold fs-6 me-2 w-200px">Loading and unloading bags</a>
+                            <a class="text-dark fs-6 me-2 w-200px">Loading and unloading bags</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
@@ -807,9 +723,9 @@
                     <!--end::Separator-->
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6 me-2 w-30px">2.</a>
+                        <a class="text-dark fs-6 me-2 w-30px">2.</a>
                         <div class="d-flex flex-column">
-                            <a class="text-dark fw-bold fs-6 me-2 w-200px">Directing passengers through security</a>
+                            <a class="text-dark fs-6 me-2 w-200px">Directing passengers through security</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
@@ -827,9 +743,9 @@
                     <!--end::Separator-->
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6 me-2 w-30px">3.</a>
+                        <a class="text-dark fs-6 me-2 w-30px">3.</a>
                         <div class="d-flex flex-column">
-                            <a class="text-dark fw-bold fs-6 me-2 w-200px">Directing passengers to departure gates</a>
+                            <a class="text-dark fs-6 me-2 w-200px">Directing passengers to departure gates</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
@@ -838,16 +754,16 @@
                                 </svg>27 DEC 2023
                             </span>
                         </div>
-                        {{-- <a class="text-dark fw-bold fs-6 me-2 w-80px">Wednesday</a> --}}
+                        {{-- <a class="text-dark fs-6 me-2 w-80px">Wednesday</a> --}}
                         <a class="btn btn-sm bg-success px-2 py-2">View</a>
                     </div>
                     <!--end::Item-->
                     <div class="separator separator-dashed my-3"></div>
 
                     <div class="d-flex flex-stack">
-                        <a class="text-dark fw-bold fs-6 me-2 w-30px">1.</a>
+                        <a class="text-dark fs-6 me-2 w-30px">1.</a>
                         <div class="d-flex flex-column">
-                            <a class="text-dark fw-bold fs-6 me-2 w-200px">Loading and unloading bags</a>
+                            <a class="text-dark fs-6 me-2 w-200px">Loading and unloading bags</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                     fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
@@ -873,10 +789,10 @@
             <!--begin::List widget 26-->
             <div class="card card-flush  h-lg-100">
                 <!--begin::Header-->
-                <div class="card-header px-5 align-items-center">
+                <div class="card-header px-5 align-items-center min-h-45px">
                     <!--begin::Title-->
                     <h3 class="card-title text-gray-800 fw-bold">My Leaves</h3>
-                    <button data-url="" data-title="{{ __('Apply for Leave') }}" class="submitButton"
+                    <button data-url="" data-title="{{ __('Apply for Leave') }}" class="submitButton my-2"
                         data-size="lg" data-bs-toggle="modal" data-bs-target="#applyLeave" data-bs-toggle="tooltip"
                         data-bs-original-title="{{ __('Apply for Leave') }}" style="width: 10rem">
                         Apply For Leave
@@ -884,14 +800,15 @@
                     <!--end::Title-->
                 </div>
                 <!--end::Header-->
+                <div class="separator separator-dashed my-3 mx-5"></div>
                 <!--begin::Body-->
                 <div class="card-body pt-0 px-3 max-height-scrool">
                     <div class="d-flex justify-content-around align-item-center">
                         <!--begin::Section-->
-                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Leave Type</a>
-                        <a class="text-dark text-center w-80px fw-bold fs-6 me-2">Entitlement (Days)</a>
-                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Used (Days)</a>
-                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Balance (Days)</a>
+                        <a class="text-dark text-center w-75px fs-6 me-2">Leave Type</a>
+                        <a class="text-dark text-center w-80px fs-6 me-2">Entitlement (Days)</a>
+                        <a class="text-dark text-center w-75px fs-6 me-2">Used (Days)</a>
+                        <a class="text-dark text-center w-75px fs-6 me-2">Balance (Days)</a>
                         <!--end::Section-->
                     </div>
 
@@ -929,7 +846,7 @@
                     @else
                         <!-- Display message if no records are available -->
                         <div class="d-flex justify-content-center">
-                            <span class="text-dark fw-bold fs-6">No records available</span>
+                            <span class="text-muted fs-6">No records available</span>
                         </div>
                     @endif
 
@@ -944,20 +861,13 @@
             <!--begin::Table widget 14-->
             <div class="card card-flush  h-md-100">
                 <!--begin::Header-->
-                <div class="card-header border-0 pt-0 px-5">
+                <div class="card-header border-0 pt-0 px-5 min-h-45px">
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-gray-900">Calender</span>
-
-                        {{-- <span class="text-muted mt-1 fw-semibold fs-7">Total 424,567 deliveries</span> --}}
                     </h3>
-
-                    <!--begin::Toolbar-->
-                    {{-- <div class="card-toolbar">
-                        <a href="#" class="btn btn-sm btn-light">Report Cecnter</a>
-                    </div> --}}
-                    <!--end::Toolbar-->
                 </div>
                 <!--end::Header-->
+                <div class="separator separator-dashed my-3 mx-5"></div>
 
                 <!--begin::Body-->
                 <div class="card-body pt-0 px-0 pb-0 max-height-scrool">
@@ -970,8 +880,8 @@
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  "
                                 data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_1" aria-selected="false"
                                 tabindex="-1" role="tab">
-                                <span class="fs-7 fw-bold text-dark">Tu</span>
-                                <span class="fs-6 fw-bold text-dark">23</span>
+                                <span class="fs-7 text-dark">Tu</span>
+                                <span class="fs-6 text-dark">23</span>
                             </a>
                             <!--end::Date-->
                         </li>
@@ -982,8 +892,8 @@
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  "
                                 data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_4" aria-selected="false"
                                 tabindex="-1" role="tab">
-                                <span class="fs-7 fw-bold text-dark">Tu</span>
-                                <span class="fs-6 fw-bold text-dark">23</span>
+                                <span class="fs-7 text-dark">Tu</span>
+                                <span class="fs-6 text-dark">23</span>
                             </a>
                             <!--end::Date-->
                         </li>
@@ -994,8 +904,8 @@
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  active"
                                 data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_3" aria-selected="true"
                                 role="tab">
-                                <span class="fs-7 fw-bold text-dark">Su</span>
-                                <span class="fs-6 fw-bold text-dark">22</span>
+                                <span class="fs-7 text-dark">Su</span>
+                                <span class="fs-6 text-dark">22</span>
                             </a>
                             <!--end::Date-->
                         </li>
@@ -1006,8 +916,8 @@
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  "
                                 data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_4" aria-selected="false"
                                 tabindex="-1" role="tab">
-                                <span class="fs-7 fw-bold text-dark">Tu</span>
-                                <span class="fs-6 fw-bold text-dark">23</span>
+                                <span class="fs-7 text-dark">Tu</span>
+                                <span class="fs-6 text-dark">23</span>
                             </a>
                             <!--end::Date-->
                         </li>
@@ -1018,8 +928,8 @@
                             <a class="nav-link btn d-flex flex-column flex-center rounded-pill min-w-45px py-4 px-3  "
                                 data-bs-toggle="tab" href="#kt_timeline_widget_3_tab_content_5" aria-selected="false"
                                 tabindex="-1" role="tab">
-                                <span class="fs-7 fw-bold text-dark">Tu</span>
-                                <span class="fs-6 fw-bold text-dark">24</span>
+                                <span class="fs-7 text-dark">Tu</span>
+                                <span class="fs-6 text-dark">24</span>
                             </a>
                             <!--end::Date-->
                         </li>
@@ -1654,7 +1564,7 @@
             <!--begin::Chart widget 24-->
             <div class="card card-flush h-lg-100">
                 <!--begin::Header-->
-                <div class="card-header px-5 pb-0 pt-0">
+                <div class="card-header px-5 pb-0 pt-2 min-h-30px">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">Upcoming Holidays</span>
@@ -1665,27 +1575,27 @@
                 <!--begin::Body-->
                 <div class="card-body px-5 pt-0">
                     <!--begin::Header-->
-                    <div class="d-flex justify-content-around align-item-center">
+                    <div class="d-flex justify-content-around align-item-center mt-n2">
                         <!--begin::Section-->
-                        <a class="text-dark fw-bold fs-6 me-2">Title</a>
-                        <a class="text-dark fw-bold fs-6 me-2">Date</a>
-                        <a class="text-dark fw-bold fs-6 me-2">Day</a>
+                        <a class="text-dark fs-6 me-2">Title</a>
+                        <a class="text-dark fs-6 me-2">Date</a>
+                        <a class="text-dark fs-6 me-2">Day</a>
                         <!--end::Section-->
                     </div>
                     <!--end::Header-->
 
                     <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
+                    <div class="separator separator-dashed mt-2 mb-3"></div>
                     <!--end::Separator-->
                     @if ($publicHolidays && $publicHolidays->isNotEmpty())
                         @foreach ($publicHolidays as $holiday)
                             <!--begin::Item-->
                             <div class="d-flex flex-stack">
-                                <a class="text-dark fw-bold fs-6 me-2 w-85px">{{ $holiday->name }}</a>
+                                <a class="text-dark fs-6 me-2 w-85px">{{ $holiday->name }}</a>
                                 <a
-                                    class="text-dark fw-bold fs-6 me-2 w-100px">{{ \Carbon\Carbon::parse($holiday->date)->format('d M, Y') }}</a>
+                                    class="text-dark fs-6 me-2 w-100px">{{ \Carbon\Carbon::parse($holiday->date)->format('d M, Y') }}</a>
                                 <a
-                                    class="text-dark fw-bold fs-6 me-2 w-80px">{{ \Carbon\Carbon::parse($holiday->date)->format('l') }}</a>
+                                    class="text-dark fs-6 me-2 w-80px">{{ \Carbon\Carbon::parse($holiday->date)->format('l') }}</a>
                             </div>
                             <!--end::Item-->
 
@@ -1696,7 +1606,7 @@
                     @else
                         <!-- Display message if no records are available -->
                         <div class="d-flex justify-content-center">
-                            <span class="text-dark fw-bold fs-6">No records available</span>
+                            <span class="text-muted fs-6">No records available</span>
                         </div>
                     @endif
                 </div>
@@ -1758,6 +1668,8 @@
     {{-- Time Out Model --}}
 
 
+    <script src="/assets/plugins/global/plugins.bundle.js"></script>
+    <script src="/assets/js/scripts.bundle.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
@@ -1770,7 +1682,7 @@
             const items = Array.from(ticker.querySelectorAll('.news-ticker-item'));
             let current = 0;
             let inStartTime = null;
-            let remainingInTime = 6000;
+            let remainingInTime = 20000;
             let outTimeout = null;
             let isPaused = false;
 
@@ -1799,7 +1711,7 @@
                     setTimeout(() => {
                         current = (index + 1) % items.length;
                         if (!isPaused) showItem(current);
-                    }, 1000);
+                    }, 20000);
                 }, remainingInTime);
             }
 
@@ -1815,7 +1727,7 @@
                 });
 
                 inStartTime = Date.now();
-                remainingInTime = 6000;
+                remainingInTime = 20000;
 
                 scheduleOutAnimation(index);
             }
@@ -1843,60 +1755,61 @@
         });
         document.addEventListener('DOMContentLoaded', function() {
             const titleFaces = document.querySelectorAll('.title-spinner .face');
-            const redCube = document.querySelector('.cubespinner.announcement-spinner');
+            const announcementCube = document.querySelector('.cubespinner.announcement-spinner');
             const newsTicker = document.querySelector('.news-ticker-container');
             const totalFaces = titleFaces.length;
-            let currentIndex = 0;
 
-            function showTitleFace(index) {
+            let currentIndex = parseInt(localStorage.getItem('announcementIndex')) || 0;
+            let cycleCount = parseInt(localStorage.getItem('announcementCycles')) || 0;
+            let totalRotation = -(currentIndex * 90 + cycleCount * 360);
+            let isPaused = false;
+
+            function showTitle(index) {
                 titleFaces.forEach((face, i) => {
                     face.classList.toggle('active', i === index);
                 });
             }
 
-            // Show first face initially
-            showTitleFace(currentIndex);
+            function rotateAnnouncementCube(index) {
+                // If we looped back to 0, count another full rotation
+                if (index === 0 && totalRotation !== 0) {
+                    cycleCount++;
+                }
 
-            if (!redCube || !newsTicker) {
-                console.warn('Required elements not found!');
-                return;
+                totalRotation = -(index * 90 + cycleCount * 360);
+                announcementCube.style.transform = `rotateX(${totalRotation}deg)`;
             }
 
-            const animationDuration = 10000; // 11s to match your CSS
-            const faceDuration = animationDuration / totalFaces; // e.g. 2750ms
+            // Initial display
+            showTitle(currentIndex);
+            rotateAnnouncementCube(currentIndex);
 
-            let animationStartTime = performance.now();
-            let rafId = null;
-            let isPaused = false;
+            function rotateNext() {
+                if (!isPaused) {
+                    currentIndex = (currentIndex + 1) % totalFaces;
+                    showTitle(currentIndex);
+                    rotateAnnouncementCube(currentIndex);
 
-            function updateTitleFace() {
-                if (isPaused) {
-                    rafId = requestAnimationFrame(updateTitleFace);
-                    return;
+                    // Persist new values
+                    localStorage.setItem('announcementIndex', currentIndex);
+                    localStorage.setItem('announcementCycles', cycleCount);
                 }
-                const elapsed = (performance.now() - animationStartTime) % animationDuration;
-                const newIndex = Math.floor(elapsed / faceDuration);
-                if (newIndex !== currentIndex) {
-                    currentIndex = newIndex;
-                    showTitleFace(currentIndex);
-                }
-                rafId = requestAnimationFrame(updateTitleFace);
+                setTimeout(rotateNext, 9000);
             }
-
-            redCube.addEventListener('animationiteration', () => {
-                animationStartTime = performance.now();
-            });
 
             newsTicker.addEventListener('mouseenter', () => {
                 isPaused = true;
             });
+
             newsTicker.addEventListener('mouseleave', () => {
                 isPaused = false;
-                animationStartTime = performance.now() - currentIndex * faceDuration;
             });
 
-            updateTitleFace();
+            setTimeout(rotateNext, 9000);
         });
+
+
+
         // cb(start, end);
         // Initialize the date range picker
         function cb(start, end) {
@@ -1906,6 +1819,7 @@
             fetchOTPByAirline(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
             fetchOTP(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
             fetchAttendance(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
+            fetchTotalFlightsData(start.format("YYYY-MM-DD"), end.format("YYYY-MM-DD"));
         }
 
         let start = moment().subtract(6, "days");
@@ -1960,15 +1874,16 @@
                     $("#totalFlightsByStation").text('Total : ' + response.flight_count + ' Flights')
                     $("#flightDateRange").text(response.fromDate + ' - ' + response.toDate);
 
-                    var totalFlights  =  response.total_flights;
+                    var totalFlights = response.total_flights;
 
-                    loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.onTimeData , totalFlights);
+                    loadStationGraph('kt_charts_widget_38chart', 'On-Time', '--bs-green', response.onTimeData,
+                        totalFlights);
                     loadStationGraph('kt_charts_widget_38chart_2', 'Within 30 min', '--bs-orange', response
-                        .within30MinData , totalFlights);
+                        .within30MinData, totalFlights);
                     loadStationGraph('kt_charts_widget_38chart_1', 'Within 15 min', '--bs-blue', response
                         .within15MinData, totalFlights);
                     loadStationGraph('kt_charts_widget_38chart_3', 'Above 1 hr', '--bs-pink', response
-                        .above60MinData , totalFlights);
+                        .above60MinData, totalFlights);
                     // $("#otpByStation").html(response);
                     // jQuery('#otpByStation').html(response);
                 },
@@ -1993,6 +1908,7 @@
 
 
                     // Load the graph with response data
+
                     loadOTPGraph([
                         response.onTimeSum,
                         response.within15MinSum,
@@ -2021,6 +1937,7 @@
             if (!element) {
                 return;
             }
+
 
             var height = parseInt(KTUtil.css(element, 'height'));
             var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
@@ -2055,13 +1972,26 @@
                 },
                 dataLabels: {
                     enabled: true,
-                    offsetY: -28,
+                    offsetY: function({
+                        seriesIndex,
+                        dataPointIndex,
+                        w
+                    }) {
+                        const val = w.config.series[seriesIndex].data[dataPointIndex];
+                        return val >= 20 ? -40 : -28; // Move label higher if bar is tall
+                    },
                     style: {
                         fontSize: '11px',
                         colors: [labelColor]
                     },
-                    formatter: function(val) {
-                        return val; // + "H";
+                    formatter: function(val, opts) {
+                        const index = opts.dataPointIndex;
+                        const total = totalFlights[index] ?? 0;
+
+                        if (total === 0) return '0%';
+
+                        const percentage = Math.round((val / total) * 100); // round to whole number
+                        return `${percentage}%`;
                     }
                 },
                 stroke: {
@@ -2132,14 +2062,8 @@
                         fontSize: '12px'
                     },
                     y: {
-                        formatter: function(val, opts) {
-                            const index = opts.dataPointIndex;
-                            const total = totalFlights[index] ?? 0;
-
-                            if (total === 0) return '0%';
-
-                            const percentage = ((val / total) * 100).toFixed(2);
-                            return `${percentage}%`;
+                        formatter: function(val) {
+                            return val;
                         }
                     }
                 },
@@ -2155,11 +2079,8 @@
                 }
             };
 
-
             stationCharts[id] = new ApexCharts(element, options);
-            // chart.self = new ApexCharts(element, options);
 
-            // Set timeout to properly get the parent elements width
             setTimeout(function() {
                 stationCharts[id].render();
             }, 100);
@@ -2198,10 +2119,30 @@
                         distributed: true, // Unique color per bar
                         barHeight: 20,
                         dataLabels: {
-                            position: 'bottom' // Consistent with KTChartsWidget6
+                            position: 'top' // Consistent with KTChartsWidget6
                         }
                     }
                 },
+   dataLabels: {
+    enabled: true,
+    offsetY: -25, // Moves label above the bar
+    formatter: function(val) {
+        const totalFlights = data[4]; // Assuming index 4 is total
+
+        if (!totalFlights || totalFlights === 0) {
+            return `${val}%`;
+        }
+
+        const percent = Math.round((val / totalFlights) * 100); // Rounded value
+        return `${percent}%`;
+    },
+    style: {
+        colors: ['#000'], // Use dark color if label is above bars
+        fontSize: '12px',
+        fontWeight: '600'
+    }
+},
+
                 legend: {
                     show: false
                 },
@@ -2251,14 +2192,9 @@
                     },
                     y: {
                         formatter: function(val, opts) {
-                            const totalFlights = data[4]; // This is now the sum of all flights
 
-                            if (!totalFlights || totalFlights === 0) {
-                                return `${val} Flights (0%)`;
-                            }
+                            return val;
 
-                            const percent = ((val / totalFlights) * 100).toFixed(2);
-                            return `${percent}%`;
                         }
                     }
                 }
@@ -2270,6 +2206,7 @@
             // Save chart instance for destruction on update
             chartElement.chartInstance = chart;
         }
+
 
 
         // Otp By Airline
@@ -2291,6 +2228,122 @@
             });
         }
 
+        // Fetch Total Flights
+        function fetchTotalFlightsData(startDate, endDate) {
+            $.ajax({
+                url: '/fetch-total-flights',
+                method: 'GET',
+                data: {
+                    start_date: startDate,
+                    end_date: endDate
+                },
+                success: function(response) {
+
+                    jQuery('#total_searched_flights').html(response.data);
+
+                    // Departure Delay Pie Chart
+                    const onTime = response.onTimeDepAverage || 0;
+                    const controllable = response.controllableDepDelayPercentage || 0;
+                    const uncontrollable = response.uncontrollableDepDelayPercentage || 0;
+
+                    renderDepDelayPieChart(onTime, controllable, uncontrollable); // ✅
+
+                    // Arrival Delay Pie Chart
+                    const onTimeArr = response.onTimeArrAverage || 0;
+                    const controllableArr = response.controllableArrDelayPercentage || 0;
+                    const uncontrollableArr = response.uncontrollableArrDelayPercentage || 0;
+                    renderArrDelayPieChart(onTimeArr, controllableArr, uncontrollableArr); // ✅
+                },
+                error: function() {
+                    alert("Failed to fetch records. Please try again.");
+                }
+            });
+        }
+
+
+        // Render Departure Delay Pie Chart
+
+        let depDelayChart = null;
+
+        function renderDepDelayPieChart(onTime, controllable, uncontrollable) {
+            const ctx = document.getElementById('kt_card_widget_19000_chart').getContext('2d');
+
+            // Destroy previous chart instance if it exists
+            if (depDelayChart) {
+                depDelayChart.destroy();
+            }
+
+            depDelayChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['On-Time', 'Controllable', 'Uncontrollable'],
+                    datasets: [{
+                        data: [onTime, controllable, uncontrollable],
+                        backgroundColor: ['#50CD89', '#3E97FF', '#E4E6EF'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(tooltipItem) {
+                                    return `${tooltipItem.label}: ${tooltipItem.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render Arrival Delay Pie Chart
+        let arrDelayChart = null;
+
+        function renderArrDelayPieChart(onTime, controllable, uncontrollable) {
+            const ctx = document.getElementById('kt_card_widget_19001_chart').getContext('2d');
+
+            // Destroy previous chart instance if it exists
+            if (arrDelayChart) {
+                arrDelayChart.destroy();
+            }
+
+            arrDelayChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['On-Time', 'Controllable', 'Uncontrollable'],
+                    datasets: [{
+                        data: [onTime, controllable, uncontrollable],
+                        backgroundColor: ['#50CD89', '#3E97FF', '#E4E6EF'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(tooltipItem) {
+                                    return `${tooltipItem.label}: ${tooltipItem.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+
+
+
+
         // Fetch Attendance
         function fetchAttendance(startDate, endDate) {
             $.ajax({
@@ -2303,6 +2356,7 @@
                 success: function(response) {
 
                     jQuery('#attendence').html(response);
+
                 },
                 error: function() {
                     alert("Failed to fetch records. Please try again.");
@@ -2559,7 +2613,7 @@
 </script>
 <style>
     .max-height-scrool {
-        height: 325px !important;
+        height: 275px !important;
         overflow: auto;
     }
 </style>

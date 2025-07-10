@@ -53,7 +53,7 @@
                 <div class="input-group">
                     <select class="input rounded h-25px fs-8" data-control="select2" data-close-on-select="false"
                         data-placeholder="Select A/C Type" data-allow-clear="true" name="aircraft_type_id"
-                        id="aircraft_type_id_trc">
+                        id="aircraft_type_id_ckin">
                         <option disabled selected>Select A/C Type</option>
 
                         @foreach ($aircraftTypes as $aircraftType)
@@ -73,7 +73,7 @@
             <div class="d-flex">
                 <div class="input-group">
                     <select autocomplete="off" class="input rounded h-25px fs-8" name="aircraft_id"
-                        id="aircraft_id_trc">
+                        id="aircraft_id_ckin">
                         <option disabled selected>A/C REGN</option>
 
                         @foreach ($aircrafts as $aircraft)
@@ -3836,8 +3836,8 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
     </div>
     <input type="hidden" value="{{ $flight_details['flight_id'] }}" id="flight_id">
     @can('CHECK IN Edit')
-        <div class="d-flex mt-4">
-            <button class="submitButton saveChangesBtn submitButton-green w-100px ms-1" onclick="check_in_save()">Save
+        <div class="d-flex mt-4 justify-content-end">
+            <button class="submitButton saveChangesBtn submitButton-green me-0 w-100px ms-1 float-end" onclick="check_in_save()">Save
                 Changes
             </button>
         </div>

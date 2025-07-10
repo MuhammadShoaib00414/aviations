@@ -15,7 +15,8 @@
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns copyToClipboardApproval">Copy to Clipboard</button>
+                        <button class="menu-link px-3 tableExportBtns copyToClipboardApproval">Copy to
+                            Clipboard</button>
                     </div>
                     <div class="menu-item px-3">
                         <button class="menu-link px-3 tableExportBtns exportExcelApproval">Export to Excel</button>
@@ -58,8 +59,9 @@
                     Edit/Attach License
                 </h5>
 
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -122,11 +124,19 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#licenseApprovalTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     dom: 'lfrtip',
                     buttons: [{
                             extend: 'excelHtml5',
                             title: () => "Airline License Approval",
-                            filename: 'Airline_License_Approval_' + new Date().toISOString().slice(0, 10),
+                            filename: 'Airline_License_Approval_' + new Date().toISOString().slice(0,
+                                10),
                             exportOptions: {
                                 columns: ':visible' // Export only visible columns
                             }

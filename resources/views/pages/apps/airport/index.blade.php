@@ -150,6 +150,10 @@
             })
 
             $(document).ready(function() {
+
+
+
+
                 $(document).on('change', '#ahaSwitch', function() {
                     if ($(this).is(':checked')) {
                         edit_airline_handling_airports();
@@ -177,7 +181,12 @@
                         error: function(xhr, status, error) {
                             // Handle the error response
                             console.error(error);
-                            toastr.error(error);
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                error // Message
+                            );
+                            // toastr.error(error);
                         }
                     });
                 });
@@ -201,6 +210,11 @@
                                 // allAirportTable.ajax.reload();
 
                             } else {
+                                renderFlasher(
+                                    'error', // Type (success/error/warning/info)
+                                    'Error', // Title
+                                    response.message // Message
+                                );
                                 $('#flash-message-container').html(response.flasher);
                             }
                         },

@@ -101,6 +101,15 @@ class LibraryController extends Controller
                 ->addColumn('read_and_sign', function ($row) {
                     return $row->read_and_sign ?? 'x';
                 })
+                ->addColumn('created_at', function ($row) {
+                    return $row->created_at != null ? Carbon::parse($row->created_at)->format('Y-m-d H:i')    : '';
+                })
+                ->addColumn('uploaded_at', function ($row) {
+                    return $row->uploaded_at != null ? Carbon::parse($row->uploaded_at)->format('Y-m-d H:i')    : '';
+                })
+                ->addColumn('updated_at', function ($row) {
+                    return $row->updated_at != null ? Carbon::parse($row->updated_at)->format('Y-m-d H:i')    : '';
+                })
 
                 ->addColumn('actions', function ($row) {
                     $editUrl = route('admin.editLibrary', $row->id);
@@ -198,8 +207,78 @@ class LibraryController extends Controller
 
                 $folder = LibraryClosure::findOrFail($request->id);
 
+                // Save User Activity Here
+
+                $oldParentFolder = $folder->parent_id ? LibraryClosure::find($folder->parent_id) : null;
+
+                $oldValues = [
+                    'Parent Folder' => $oldParentFolder ? $oldParentFolder->name : 'N/A',
+                    'Name' => $folder->name ? $folder->name : 'N/A',
+                    'Description' => $folder->description ? $folder->description : 'N/A',
+                ];
+
+                $newParentFolder = $request->parent_id ? LibraryClosure::find($request->parent_id) : null;
+
+                $newValues = [
+                    'Parent Folder' => $newParentFolder ? $newParentFolder->name : 'N/A',
+                    'Name' => $request->name ? $request->name : 'N/A',
+                    'Description' => $request->description ? $request->description : 'N/A',
+                ];
+
+
+                $changedValues = [];
+                foreach ($newValues as $key => $newValue) {
+                    if ($oldValues[$key] != $newValue) {
+                        $changedValues[] = [
+                            'key' => $key,
+                            'old_value' => $oldValues[$key],
+                            'new_value' => $newValue
+                        ];
+                    }
+                }
+
+
+                if (!empty($changedValues)) {
+
+                    $module = null;
+                    if ($folder->airline_id != null) {
+
+                        $module = Module::where('name', 'Airline Detail Library Folder')->first();
+                    } else {
+                        $module = Module::where('name', 'Folder Structure')->first();
+                    }
+
+
+                    $previousValues = [];
+                    $updatedValues = [];
+
+                    foreach ($changedValues as $change) {
+                        $previousValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['old_value']
+                        ];
+
+                        $updatedValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['new_value']
+                        ];
+                    }
+
+                    SaveUserActivity(
+                        [
+                            'moduleId' =>  $module->id,
+                            'action' =>  'Updated',
+                            'createdValue' =>  $previousValues,
+                            'updatedValue' =>   $updatedValues,
+                            'name' => $folder->name ? $folder->name : 'N/A',
+                            'airlineId' => $folder->airline_id != null ? $folder->airline_id : null,
+                        ]
+                    );
+                }
+
                 if ($parent_id == null) {
                     $folder->update($validatedData);
+                    Flasher::addSuccess('Folder updated.');
                 } else {
                     if ($parent_id) {
 
@@ -208,12 +287,13 @@ class LibraryController extends Controller
                             'parent_id' => $parent_id,   // Update the parent ID if necessary
                             'description' => $request->description,
                         ]);
+
+                        Flasher::addSuccess('Sub Folder updated.');
                     } else {
                         $folder->update($validatedData);
+                        Flasher::addSuccess('Folder updated.');
                     }
                 }
-
-                Flasher::addSuccess('Folder updated.');
             } else {
                 $folder = LibraryClosure::create($validatedData);
 
@@ -404,7 +484,7 @@ class LibraryController extends Controller
             'effective_date' => 'nullable|date',
             'edition' => 'nullable|string',
             'details' => 'nullable|string',
-            'department_id' => 'nullable|integer',
+            'department_id' => 'nullable|array',
             'position_id' => 'nullable|array',
             'employee_id' => 'nullable|array',
             'id' => 'nullable|integer',
@@ -456,7 +536,7 @@ class LibraryController extends Controller
             $positionIds = $oldReadAndSign->pluck('position_id')->unique()->toArray();
             $employeeIds = $oldReadAndSign->pluck('employee_id')->unique()->toArray();
 
-            $olddepartments = Department::whereIn('id', $departmentIds)->first();
+            $olddepartments = Department::whereIn('id', $departmentIds)->pluck('name')->toArray();
             $oldpositions = Position::whereIn('id', $positionIds)->pluck('name')->toArray();
             $oldemployees = Employee::whereIn('id', $employeeIds)->pluck('name')->toArray();
 
@@ -474,17 +554,20 @@ class LibraryController extends Controller
                 'Type' => $library->type ? $library->type : '',
                 'Issue Date' => $library->issue_date ? Carbon::parse($library->issue_date)->format('Y-m-d') : '',
                 'Effective Date' => $library->effective_date ? Carbon::parse($library->effective_date)->format('Y-m-d') : '',
-                'Read & Sign' => $olddepartments ? ucwords($olddepartments->name) : '',
-                'Position' => $oldpositions ? implode(',', $oldpositions) : '',
-                'Employee' => $oldemployees ? implode(',', $oldemployees) : '',
-                'Sign By' => $oldReadAndSign != null && $oldReadAndSign[0]['time_limit'] != null  ? Carbon::parse($oldReadAndSign[0]['time_limit'])->format('Y-m-d') : '',
+                'Read & Sign' => !empty($olddepartments) ? implode(',', $olddepartments) : '',
+                'Position' => !empty($oldpositions) ? implode(',', $oldpositions) : '',
+                'Employee' => !empty($oldemployees) ? implode(',', $oldemployees) : '',
+                'Sign By' => !empty($oldReadAndSign) ?
+                    ((isset($oldReadAndSign[0]['time_limit']) && $oldReadAndSign[0]['time_limit'] != null) ?
+                        Carbon::parse($oldReadAndSign[0]['time_limit'])->format('Y-m-d') : '') : '',
+                'Attachment' => $library->document != null ? '✅' : '❌',        
                 'Edition No' => $library->edition_no ? $library->edition_no : '',
                 'Details/Notes' => $library->details ? ucwords($library->details) : ''
             ];
 
             $newairport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
             $newlibraryClosure = LibraryClosure::find($OldFolderID);
-            $newdepartment = !empty($request->department_id) ? Department::find($request->department_id) : null;
+            $newdepartment = !empty($request->department_id) ? Department::whereIn('id', $request->department_id)->pluck('name')->toArray() : null;
             $newposition = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
             $newReademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
 
@@ -498,10 +581,11 @@ class LibraryController extends Controller
                 'Type' => $validatedData['type'] ? $validatedData['type'] : '',
                 'Issue Date' => $validatedData['issue_date'] ?  Carbon::parse($validatedData['issue_date'])->format('Y-m-d') : '',
                 'Effective Date' => $request->effective_date ? Carbon::parse($request->effective_date)->format('Y-m-d') : '',
-                'Read & Sign' => $newdepartment ? ucwords($newdepartment->name) : '',
-                'Position' => $newposition ? implode(',', $newposition) : '',
-                'Employee' => $newReademployee ? implode(',', $newReademployee) : '',
+                'Read & Sign' => !empty($newdepartment) ? implode(', ', $newdepartment) : '',
+                'Position' => !empty($newposition) ? implode(',', $newposition) : '',
+                'Employee' => !empty($newReademployee) ? implode(',', $newReademployee) : '',
                 'Sign By' => $request->filled('timeLimit') ? Carbon::parse($request->timeLimit)->format('Y-m-d') : '',
+                'Attachment' => $request->hasFile('document') ? '✅' : '❌',        
                 'Edition No' => $validatedData['edition'] ? $validatedData['edition'] : '',
                 'Details/Notes' => $validatedData['details'] ? $validatedData['details'] : '',
             ];
@@ -549,14 +633,34 @@ class LibraryController extends Controller
             }
 
             $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
+            if ($request->hasFile('document')) {
+                $file = $request->file('document');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('storage/attachment'), $filename);
+                $library->document = $filename;
+                $library->uploaded_at = now();
+                $library->uploaded_by_user = $name;
+                $library->save();
+            }
         } else {
             $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
+
+            if ($request->hasFile('document')) {
+                $file = $request->file('document');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('storage/attachment'), $filename);
+                $library->document = $filename;
+                $library->uploaded_at = now();
+                $library->uploaded_by_user = $name;
+                $library->save();
+            }
+
 
             // Save User Activity Here
 
             $airport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
             $libraryClosure = LibraryClosure::find($OldFolderID);
-            $department = !empty($request->department_id) ? Department::find($request->department_id) : null;
+            $department = !empty($request->department_id) ? Department::whereIn('id', $request->department_id)->pluck('name')->toArray() : null;
             $position = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
             $Reademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
 
@@ -569,10 +673,11 @@ class LibraryController extends Controller
                 ['key' => 'Type', 'value' => $validatedData['type'] ? $validatedData['type'] : ''],
                 ['key' => 'Issue Date', 'value' =>  $validatedData['issue_date'] ?  Carbon::parse($validatedData['issue_date'])->format('Y-m-d') : ''],
                 ['key' => 'Effective Date', 'value' => $validatedData['effective_date'] ?  Carbon::parse($validatedData['effective_date'])->format('Y-m-d') : ''],
-                ['key' => 'Read & Sign', 'value' => $department ? ucwords($department->name) : ''],
-                ['key' => 'Position', 'value' => $position ? implode(', ', $position) : ''],
-                ['key' => 'Employee', 'value' => $Reademployee ? implode(', ', $Reademployee) : ''],
+                ['key' => 'Read & Sign', 'value' => !empty($department) ? implode(', ', $department) : ''],
+                ['key' => 'Position', 'value' => !empty($position) ? implode(', ', $position) : ''],
+                ['key' => 'Employee', 'value' => !empty($Reademployee) ? implode(', ', $Reademployee) : ''],
                 ['key' => 'Sign by', 'value' => $request->timeLimit ? Carbon::parse($request->timeLimit)->format('Y-m-d') : ''],
+                ['key' => 'Attachment', 'value' => $request->hasFile('document') ? '✅' : '❌'],
                 ['key' => 'Edition No', 'value' => $validatedData['edition'] ? $validatedData['edition'] : ''],
                 ['key' => 'Details/Notes', 'value' => $validatedData['details'] ? $validatedData['details'] : ''],
 
@@ -653,7 +758,7 @@ class LibraryController extends Controller
                         'user_id' => $employee->user_id,
                         'time_limit' => $time_limit,
                         'assigned_by' => $request->input('assigned_by'),
-                        'department_id' => $validatedData['department_id'],
+                        'department_id' => $employee->department_id,
                         'employee_id' => $employee->id,
                         'position_id' => $employee->designation_id,
                     ]);
@@ -708,13 +813,21 @@ class LibraryController extends Controller
             $folder = LibraryClosure::findOrFail($request->id);
 
             // Save User Activity Here
-            $module = Module::where('name', 'Folder Structure')->first();
+            $module = null;
+            if ($folder->airline_id != null) {
+                $module = Module::where('name', 'Airline Detail Library Folder')->first();
+            } else {
+
+                $module = Module::where('name', 'Folder Structure')->first();
+            }
 
             SaveUserActivity(
                 [
                     'moduleId' =>  $module->id,
                     'action' =>  'Deleted',
-                    'name' => ucwords($folder->name)
+                    'name' => ucwords($folder->name),
+                    'airlineId' => $folder->airline_id != null ? $folder->airline_id : null,
+
                 ]
             );
 
@@ -810,7 +923,7 @@ class LibraryController extends Controller
                     return '<a href="' . url('airline-library-index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
                 })
                 ->addColumn('last_updated', function ($airline) {
-                    return $airline->last_updated ? $airline->last_updated : '--';
+                    return $airline->last_updated ? Carbon::parse($airline->last_updated)->format('Y-m-d H:i') : '--';
                 })
                 ->rawColumns(['picture',  'icao', 'iata'])
                 ->make(true);
@@ -880,7 +993,7 @@ class LibraryController extends Controller
                     return $row->created_by_user ?? '-';
                 })
                 ->addColumn('created_at', function ($row) {
-                    return $row->created_at;  // Show the creation date/time
+                    return $row->created_at ? Carbon::parse($row->created_at)->format('Y-m-d H:i') : '';  // Show the creation date/time
                 })
                 ->make(true);
         }
@@ -1113,15 +1226,13 @@ class LibraryController extends Controller
             $readsign = ReadAndSign::where('library_id', $document->id)->where('employee_id', $employee_id)->first();
 
 
-            if ($readsign) {
-                if ($readsign->viewed_at) {
-                    $status = '<span class="badge w-60px d-block badge-success">Viewed</span>';
-                } else {
-                    $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
-                }
+
+            if ($document->doc_view) {
+                $status = '<span class="badge w-60px d-block badge-success StatusBadge">Viewed</span>';
             } else {
-                $status = '<span class="badge w-60px d-block badge-danger">Pending</span>';
+                $status = '<span class="badge w-60px d-block badge-danger StatusBadge">Pending</span>';
             }
+
 
 
             return [
@@ -1242,6 +1353,8 @@ class LibraryController extends Controller
         $readAndSign = ReadAndSign::where('library_id', $library_id)->where('employee_id', $employee_id)
             ->first();
 
+        // dd($employee_id);
+
 
         $library = Library::find($library_id);
 
@@ -1251,6 +1364,13 @@ class LibraryController extends Controller
             $library->doc_view = 'view';
 
             $readAndSign->save();
+            $library->save();
+
+            return response()->json([
+                'success' => true,
+            ]);
+        } else if ($library) {
+            $library->doc_view = 'view';
             $library->save();
 
             return response()->json([

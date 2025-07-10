@@ -15,6 +15,7 @@ use Illuminate\Support\Arr; // Import Arr helper
 use App\Models\EquipmentAssignment;
 use App\Models\HRM\Employee as HRMEmployee;
 use App\Models\Module;
+use Carbon\Carbon;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -100,9 +101,9 @@ class EquipmentsController extends Controller
                 'id' => $equipmentTypes->id,
                 'name' => $equipmentTypes->name,
                 'created_by' => $CreatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($CreatedByEmployee->id)]) . '" target="_blank">' . $CreatedByEmployee->name . '</a>' : 'N/A',
-                'created_date' => $equipmentTypes->created_date ?? 'N/A',
+                'created_date' => $equipmentTypes->created_date ? Carbon::parse($equipmentTypes->created_date)->format('Y m d H:i') : 'N/A',
                 'updated_by' => $UpdatedByEmployee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($UpdatedByEmployee->id)]) . '" target="_blank">' . $UpdatedByEmployee->name . '</a>' : 'N/A',
-                'updated_date' => $equipmentTypes->updated_date ?? 'N/A',
+                'updated_date' => $equipmentTypes->updated_date ? Carbon::parse($equipmentTypes->updated_date)->format('Y m d H:i') : 'N/A',
                 'actions' => '
                     <div class="btn-group btn-group-sm">' .
                     (auth()->user()->can('Equipment Type Edit') ?
@@ -628,14 +629,15 @@ class EquipmentsController extends Controller
 
 
             $equipmentId = $equipment->id;
+            $AccStaff = Employee::find($validated['acc_staff']);
 
             EquipmentAssignment::updateOrCreate(
                 ['equipment_id' =>  $equipmentId], // Search criteria
                 [
                     'accountability' => $validated['accountability'] ?? 'no',
                     'acc_attachment' => $validated['acc_attachment'],
-                    'acc_department' => $validated['acc_department'],
-                    'acc_position' => $validated['acc_position'],
+                    'acc_department' => $AccStaff != null ? $AccStaff->department_id : null,
+                    'acc_position' => $AccStaff != null ? $AccStaff->designation_id : null,
                     'acc_staff' => $validated['acc_staff'],
                     'assign_staff' => $validated['assign_staff'] ?? 'no',
                     'asset_location' => $validated['asset_location'],
@@ -857,13 +859,15 @@ class EquipmentsController extends Controller
             $equipmentId = $equipment->id;
             $SpecificEquipmentAssignment = EquipmentAssignment::where('equipment_id', $equipmentId)->first();
 
+            $AccStaff = Employee::find($validated['acc_staff']);
+
             EquipmentAssignment::updateOrCreate(
                 ['equipment_id' =>  $equipmentId], // Search criteria
                 [
                     'accountability' => $validated['accountability'] ?? 'no',
                     'acc_attachment' => $validated['acc_attachment'] ?? $SpecificEquipmentAssignment?->acc_attachment,
-                    'acc_department' => $validated['acc_department'],
-                    'acc_position' => $validated['acc_position'],
+                    'acc_department' => $AccStaff != null ? $AccStaff->department_id : null,
+                    'acc_position' => $AccStaff != null ? $AccStaff->designation_id : null,
                     'acc_staff' => $validated['acc_staff'],
                     'assign_staff' => $validated['assign_staff'] ?? 'no',
                     'asset_location' => $validated['asset_location'],
@@ -939,6 +943,7 @@ class EquipmentsController extends Controller
 
                     // Show position name
                     $pos = Position::where('id', $EquipmentsAssign->acc_position)->select('name')->first();
+
                     $acc_position = $pos ? $pos->name : 'N/A';
 
                     // Show employee name
@@ -999,6 +1004,7 @@ class EquipmentsController extends Controller
                 ];
             });
 
+        // dd($equipments);
         return datatables()->of($equipments)
             ->rawColumns(['authorised_by', 'order_by', 'receive_by', 'acc_staff', 'employee'])
             ->make(true);
@@ -1479,8 +1485,7 @@ class EquipmentsController extends Controller
                         data-bs-toggle="modal"
                         data-id="' . $row->id . '">Edit</button>
             </div>';
-                }
-                else{
+                } else {
 
                     return '';
                 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 
 use App\Models\Department;
+use App\Models\Module;
 use App\Models\Position;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -20,17 +21,18 @@ class PositionController extends Controller
     public function index()
     {
 
-        $positions = Position::with('department' , 'role')->orderBy('name')->get();
-        $departments = Department::all(); // Assuming you need to pass departments for the dropdown
-        $roles = ModelsRole::all();
-//         $roles = DB::table('hrm_roles')->select('id', 'name')->get();
+        $positions = Position::with('department', 'role')->orderBy('name')->get();
+        $departments = Department::orderBy('name')->get(); // Assuming you need to pass departments for the dropdown
+        $roles = ModelsRole::whereNotNull('role_level')->orderBy('name')->get();
+        //         $roles = DB::table('hrm_roles')->select('id', 'name')->get();
 
 
 
         $roles = $roles->filter(function ($role) {
-            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
+            return strtolower($role->name) !== 'super admin';
         });
-        return view('pages.apps.Department.inner-position', compact('positions', 'departments' , 'roles'));
+
+        return view('pages.apps.Department.inner-position', compact('positions', 'departments', 'roles'));
     }
 
     public function SepratePositions(Request $request, $id)
@@ -39,12 +41,18 @@ class PositionController extends Controller
         $positions = Position::with('department')->where('department_id', $id)->get();
 
         // Retrieve all departments, assuming you need this for the dropdown
-        $departments = Department::all();
+        $departments = Department::orderBy('name', 'asc')->get();
 
-//        $roles = DB::table('hrm_roles')->select('id', 'name')->get();
-        $roles = ModelsRole::all();
+        //        $roles = DB::table('hrm_roles')->select('id', 'name')->get();
+        $roles = ModelsRole::whereNotNull('role_level')->orderBy('name', 'asc')->get();
+
+
+
+        $roles = $roles->filter(function ($role) {
+            return strtolower($role->name) !== 'super admin';
+        });
         // Pass the filtered positions and departments to the view
-        return view('pages.apps.Department.inner-position', compact('positions', 'departments','roles'));
+        return view('pages.apps.Department.inner-position', compact('positions', 'departments', 'roles'));
     }
 
 
@@ -58,11 +66,11 @@ class PositionController extends Controller
                 return $row->name ?? '-';
             })
             ->addColumn('report_to', function ($row) use ($data) {
-                $html = '<div class="text-start text-nowrap report-to-cell" data-id="'.$row->id.'" style="cursor:pointer;">';
+                $html = '<div class="text-start text-nowrap report-to-cell" data-id="' . $row->id . '" style="cursor:pointer;">';
 
                 // Yeh visible span jo user ko dikhai dega
                 $reportToName = optional($data->firstWhere('id', $row->report_to))->name ?? 'N/A';
-                $html .= '<span class="report-to-text">'.$reportToName.'</span>';
+                $html .= '<span class="report-to-text">' . $reportToName . '</span>';
 
                 // Dropdown with all positions
                 $html .= '<select class="form-control report-to-dropdown d-none">';
@@ -70,7 +78,7 @@ class PositionController extends Controller
 
                 foreach ($data as $pos) {
                     $selected = ($pos->id == $row->report_to) ? 'selected' : '';
-                    $html .= '<option value="'.$pos->id.'" '.$selected.'>'.$pos->name.'</option>';
+                    $html .= '<option value="' . $pos->id . '" ' . $selected . '>' . $pos->name . '</option>';
                 }
 
                 $html .= '</select></div>';
@@ -106,17 +114,15 @@ class PositionController extends Controller
             ->addColumn('action', function ($row) {
                 $btns = '';
                 if (auth()->user()->can('Department Position Edit')) {
-                    $btns .= '<button class="editBtn btn btn-sm btn-primary" data-id="'.$row->id.'">Edit</button> ';
+                    $btns .= '<button class="editBtn btn btn-sm btn-primary" data-id="' . $row->id . '">Edit</button> ';
                 }
                 if (auth()->user()->can('Department Position Delete')) {
-                    $btns .= '<button class="deleteBtn btn btn-sm btn-danger" data-id="'.$row->id.'">Delete</button>';
+                    $btns .= '<button class="deleteBtn btn btn-sm btn-danger" data-id="' . $row->id . '">Delete</button>';
                 }
                 return $btns;
             })
             ->rawColumns(['report_to', 'is_head', 'action'])
             ->make(true);
-
-
     }
 
 
@@ -140,21 +146,45 @@ class PositionController extends Controller
         $position->role_id = $request->has('role_id');
         $position->save();
 
+        // Save User Activity Here
+        $department = $request->filled('department') ? Department::find($request->input('department')) : null;
+        $role = $request->filled('role_id') ? ModelsRole::find($request->input('role_id')) : null;
+
+        $CreatedValue = [
+            ['key' => 'Name', 'value' =>  $request->filled('name') ? $request->input('name') : 'N/A'],
+            ['key' => 'Department', 'value' =>  $department != null ? $department->name : 'N/A'],
+            ['key' => 'Type', 'value' =>  $request->filled('type') ? $request->input('type') : 'N/a'],
+            ['key' => 'Role', 'value' =>  $role != null ? $role->name : 'N/A'],
+            ['key' => 'Head of Department', 'value' =>  $request->filled('is_head') && $request->has('is_head') ? '✅' : '❌'],
+        ];
+
+        $module = Module::where('name', 'Department Position')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $request->filled('name') ? $request->input('name') : '',
+            ]
+        );
+
         return redirect()->back()->with('success', 'Position added');
     }
     /**
      * Display the specified resource.
      */
-    public function show(Request $request,Position $position ,$id)
+    public function show(Request $request, Position $position, $id)
     {
 
         $position =  Position::find($id);
-//        dd($position);
+        //        dd($position);
 
         return response()->json($position);
     }
 
-    public function update(Request $request, Position $position,$id)
+    public function update(Request $request, Position $position, $id)
     {
 
         $position =  Position::find($id);
@@ -166,8 +196,75 @@ class PositionController extends Controller
             'role_id' => 'nullable',
         ]);
 
+        // Save User Activity Here
+        $oldDepartment = $position->department_id != null ? Department::find($position->department_id) : null;
+        $oldRole = $position->role_id != null ? ModelsRole::find($position->role_id) : null;
+
+
+        $oldValues = [
+            'Name' => $position->name ? $position->name : 'N/A',
+            'Department' => $oldDepartment != null ? $oldDepartment->name : 'N/A',
+            'Type' => $position->type != null ? $position->type : 'N/A',
+            'Role' => $oldRole != null ? $oldRole->name : 'N/A',
+            'Head Of Department' => $position->is_head ? '✅' : '❌',
+        ];
+
+
+        $newDepartment = $request->filled('department_id') != null ? Department::find($request->input('department_id')) : null;
+        $newRole = $request->filled('role_id') != null ? ModelsRole::find($request->input('role_id')) : null;
+        $newValues = [
+            'Name' => $request->filled('name') ? $request->name : 'N/A',
+            'Department' => $newDepartment != null ? $newDepartment->name : 'N/A',
+            'Type' => $request->type != null ? $request->type : 'N/A',
+            'Role' => $newRole != null ? $newRole->name : 'N/A',
+            'Head Of Department' => $request->filled('is_head') && $request->has('is_head')  ? '✅' : '❌',
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Department Position')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $request->filled('name') ? $request->name : '',
+                ]
+            );
+        }
+
         // Set default value of 'is_head' to 0 if not present in request
-        $data = $request->only('name', 'department_id', 'type' , 'role_id');
+        $data = $request->only('name', 'department_id', 'type', 'role_id');
         $data['is_head'] = $request->input('is_head', 0);
 
         $position->update($data);
@@ -175,10 +272,23 @@ class PositionController extends Controller
         return redirect()->back()->with('success', 'Position updated');
     }
 
-    public function destroy(Position $position,$id)
+    public function destroy(Position $position, $id)
     {
         // $position->delete();
         $department = Position::findOrFail($id);
+
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Department Position')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  $department != null ? $department->name : '',
+            ]
+        );
+
         $department->delete();
 
 
@@ -213,6 +323,4 @@ class PositionController extends Controller
 
         return redirect()->back()->with('success', 'Report to updated')->with('reload', true);
     }
-
-
 }

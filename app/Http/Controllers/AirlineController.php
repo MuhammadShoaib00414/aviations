@@ -34,6 +34,7 @@ use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\Validator;
 use App\Models\Admin\EmailNotificationGroup;
 use App\Models\Admin\ClientAirportAirlineMapping;
+use App\Models\AirportTerminal;
 use App\Models\Module;
 
 class AirlineController extends Controller
@@ -4798,9 +4799,13 @@ class AirlineController extends Controller
                 ->addIndexColumn()
                 ->addColumn('picture', function ($row) {
                     $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
+                    $editUrl = '#';
+                    if (auth()->check() && method_exists(auth()->user(), 'can') && auth()->user()->can('Airline Operator Edit')) {
+                        $editUrl = route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']);
+                    }
                     return '<td data-sort="' . $row->name . '">
                     <div class="btn-group btn-group-sm" role="group">
-                        <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">
+                        <a target="_blank" href="' . $editUrl . '">
                             <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 28px;" data-bs-toggle="tooltip" data-bs-placement="right"
                                         data-bs-custom-class="custom-tooltip" data-bs-title="' . $row->name . '"/>
                         </a>
@@ -4809,11 +4814,11 @@ class AirlineController extends Controller
                 })
 
                 ->editColumn('icao', function ($row) {
-                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">' . ($row->icao ?: '--') . '</a>';
                 })
                 ->editColumn('iata', function ($row) {
 
-                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">' . ($row->iata ?: '--') . '</a>';
                 })
                 ->editColumn('iata_form', function ($row) {
                     return $row->iata_form ?? '--';
@@ -4852,17 +4857,17 @@ class AirlineController extends Controller
                     $actions = '<div class="btn-group btn-group-sm" role="group">';
 
                     // Check if the user has permission to edit
-                    if (auth()->user()->can('Airline Edit')) {
+                    if (auth()->user()->can('Airline Operator Edit')) {
                         $actions .= '<a target="_blank" tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn w-45px rounded-start text-white" style=" padding:1px 5px;line-height:2">Edit</a>';
                     }
 
-                    if (auth()->user()->can('Airline View')) {
+                    if (auth()->user()->can('Airline Operator View')) {
                         $actions .= '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="blueBtn text-light w-45px" style=" padding:1px 4px;line-height:2">View</a>';
                     }
 
 
                     // Check if the user has permission to delete
-                    if (auth()->user()->can('Airline Delete')) {
+                    if (auth()->user()->can('Airline Operator Delete')) {
                         $actions .= '<a href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn w-45px rounded-end" id="AirlineDelete" style=" padding:1px 4px;line-height:2;color:white;">Delete</a>';
                     }
 
@@ -4887,10 +4892,47 @@ class AirlineController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'icao' => 'required|string|max:4',
-            'iata' => 'required|string|max:3',
+        $validator = Validator::make($request->all(), [
+            'icao' => [
+                'required',
+                'string',
+                'size:3',
+                'regex:/^[A-Z]+$/',
+                'uppercase',
+            ],
+            'iata' => [
+                'nullable',
+                'string',
+                'max:2',
+                'uppercase',
+                function ($attribute, $value, $fail) {
+                    if ($value && !preg_match('/^[A-Z0-9]+$/', $value)) {
+                        $fail('IATA  must be alphanumeric and uppercase.');
+                    }
+                    if ($value && ctype_digit($value)) {
+                        $fail('IATA  cannot be entirely numeric.');
+                    }
+                },
+            ],
+        ], [
+            'icao.required' => 'ICAO  is mandatory.',
+            'icao.size' => 'ICAO  must be exactly 3 letters.',
+            'icao.regex' => 'ICAO  must contain only uppercase letters (A-Z).',
+            'icao.uppercase' => ' code must be in uppercase.',
+            'iata.max' => 'IATA  cannot exceed 2 characters.',
+            'iata.uppercase' => 'IATA  must be in uppercase.',
         ]);
+
+        if ($validator->fails()) {
+            foreach ($validator->errors()->all() as $error) {
+                Flasher::addError($error);
+            }
+            return redirect()->back()->withInput();
+        }
+
+
+
+
 
         $airline = Airline::withTrashed()
             ->where('icao', $request->icao)
@@ -4903,17 +4945,13 @@ class AirlineController extends Controller
                 'icao' => $request->icao,
                 'iata' => $request->iata,
             ]);
-
             // Save User Activity Here
-
             $CreatedValue = [
                 ['key' => 'ICAO Code', 'value' => $request->icao],
                 ['key' => 'IATA Code', 'value' =>  $request->iata],
             ];
 
             $module = Module::where('name', 'Airline')->first();
-
-
 
             SaveUserActivity(
                 [
@@ -4934,8 +4972,6 @@ class AirlineController extends Controller
         if (!$airline) {
             return redirect()->back()->with('error', 'Airline not found');
         }
-        $airline->delete();
-        
         // Save User Activity Here
 
         $module = Module::where('name', 'Airline')->first();
@@ -4944,9 +4980,14 @@ class AirlineController extends Controller
             [
                 'moduleId' =>  $module->id,
                 'action' =>  'Deleted',
-               'name' =>  $airline->icao . ' - ' . $airline->iata,
+                'name' =>  $airline->icao . ' - ' . $airline->iata,
+                'airlineId' => $airline->id,
             ]
         );
+
+        $airline->delete();
+
+
         return redirect()->back()->with('success', 'Airline deleted.');
     }
 
@@ -5074,6 +5115,32 @@ class AirlineController extends Controller
                         $reply = 1;
                         $msg = "Terminal added.";
                     }
+
+                    // Save User Activity Here
+                    $CreatedAirport = Airport::where('id', $request->airport_id)->first();
+                    $CreatedTerminal = AirportTerminal::where('id',$request->terminal)->first();
+                    $CreatedAirline = Airline::where('id',$request->airline_id)->first();
+
+                    $createdValue = [
+                        ['key' => 'Airline', 'value' => $CreatedAirline != null ? ($CreatedAirline->name != null ? ucwords($CreatedAirline->name) : strtoupper($CreatedAirline->icao) . ' (' . strtoupper($CreatedAirline->iata) . ')')  : 'N/A'],
+                        ['key' => 'Airport', 'value' => isset($CreatedAirport->name) && $CreatedAirport->name != null ? $CreatedAirport->name : 'N/A'],
+                        ['key' => 'Terminal', 'value' => isset($CreatedTerminal->terminal_name) && $CreatedTerminal->terminal_name != null ? $CreatedTerminal->terminal_name : 'N/A'],
+                        ['key' => 'Message', 'value' =>  'This Terminal has been added to the Airline for the Specified airport'],
+
+                    ];
+
+                    $module = Module::where('name', 'Hanling Airlines')->first();
+
+                    SaveUserActivity(
+                        [
+                            'moduleId' =>  $module->id,
+                            'action' =>  'Created',
+                            'createdValue' =>  $createdValue,
+                            'name' => '',
+                            'airlineId' => $request->airline_id,
+                        ]
+                    );
+
                 } else {
                     if (!empty($caam)) {
                         AirlineAirportTerminal::where([
@@ -5088,6 +5155,30 @@ class AirlineController extends Controller
 
                         $reply = 1;
                         $msg = "Terminal remove.";
+                        // Save User Activity Here
+                    $DeletedAirport = Airport::where('id', $request->airport_id)->first();
+                    $DeletedTerminal = AirportTerminal::where('id',$request->terminal)->first();
+                    $DeletedAirline = Airline::where('id',$request->airline_id)->first();
+
+                    $DeletedValue = [
+                        ['key' => 'Airline', 'value' => $DeletedAirline != null ? ($DeletedAirline->name != null ? ucwords($DeletedAirline->name) : strtoupper($DeletedAirline->icao) . ' (' . strtoupper($DeletedAirline->iata) . ')')  : 'N/A'],
+                        ['key' => 'Airport', 'value' => isset($DeletedAirport->name) && $DeletedAirport->name != null ? $DeletedAirport->name : 'N/A'],
+                        ['key' => 'Terminal', 'value' => isset($DeletedTerminal->terminal_name) && $DeletedTerminal->terminal_name != null ? $DeletedTerminal->terminal_name : 'N/A'],
+                        ['key' => 'Message', 'value' =>  'This terminal has been removed from the Airline at the specified Airport'],
+
+                    ];
+
+                    $module = Module::where('name', 'Hanling Airlines')->first();
+
+                    SaveUserActivity(
+                        [
+                            'moduleId' =>  $module->id,
+                            'action' =>  'Deleted',
+                            'createdValue' =>  $DeletedValue,
+                            'name' => '',
+                            'airlineId' => $request->airline_id,
+                        ]
+                    );
                     }
                 }
             }
@@ -5115,7 +5206,7 @@ class AirlineController extends Controller
 
     public function list(Request $request, $id)
     {
-        if (\Auth::user()->can('Airline Create')) {
+        if (\Auth::user()->can('Airline Operator')) {
             $users = User::select('id', 'name')->get();
             $other_operators = OtherOperator::all();
             $engines = Engine::all();
@@ -5255,6 +5346,12 @@ class AirlineController extends Controller
 
             $master_aircraft_types = MasterAircraftType::select('id', 'name', 'iata', 'icao')->get();
 
+            // Get Save Serives in Sla
+
+//            $save_service = Sla::where('airline_id', $id)
+//                ->pluck('service_id')
+//                ->toArray();
+
             return view(
                 'pages.apps.airlines.partials.list',
                 [
@@ -5293,6 +5390,7 @@ class AirlineController extends Controller
                     'other_operators' => $other_operators,
                     'engines' => $engines,
                     'master_aircraft_types' => $master_aircraft_types,
+//                    'save_service' => $save_service,
                 ]
             );
         } else {
@@ -5330,6 +5428,8 @@ class AirlineController extends Controller
                     ->where('sas.airline_id', $airlineId);
             })
             ->get();
+
+
 
 
 
@@ -5419,10 +5519,10 @@ class AirlineController extends Controller
                 //     return '<a target="_blank"  href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
                 // })
                 ->editColumn('icao', function ($row) {
-                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">' . ($row->icao ?: '--') . '</a>';
                 })
                 ->editColumn('iata', function ($row) {
-                    return '<a target="_blank"   href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+                    return '<a target="_blank"   href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">' . ($row->iata ?: '--') . '</a>';
                 })
 
 
@@ -6046,6 +6146,85 @@ class AirlineController extends Controller
             'airline_id' => 'required|exists:airline,id',
         ]);
 
+        // Save User Activity Here
+
+        $airline = Airline::find($request->airline_id);
+        $oldAirlineContactName = AirlineContact::where('airline_id', $airline->id)->pluck('name_department')->toArray();
+        $oldAirlineContactDepartment = AirlineContact::where('airline_id', $airline->id)->pluck('department')->toArray();
+        $oldAirlineContactPhone = AirlineContact::where('airline_id', $airline->id)->pluck('phone_no')->toArray();
+        $oldAirlineContactEmail = AirlineContact::where('airline_id', $airline->id)->pluck('email')->toArray();
+        $oldAirlineContactAirportIds = AirlineContact::where('airline_id', $airline->id)->pluck('airport_id')->toArray();
+        $oldAirlineContactSita = AirlineContact::where('airline_id', $airline->id)->pluck('sita')->toArray();
+        $oldAirlineContactAirport = Airport::whereIn('id', $oldAirlineContactAirportIds)->pluck('iata_code')->toArray();
+
+        $oldValues = [
+            'Airline' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A',
+            'Name' => !empty($oldAirlineContactName) && isset($oldAirlineContactName) ? implode(' | ', $oldAirlineContactName) : 'N/A',
+            'Department' => !empty($oldAirlineContactDepartment) && isset($oldAirlineContactDepartment) ? implode(' | ', $oldAirlineContactDepartment) : 'N/A',
+            'Number' => !empty($oldAirlineContactPhone) && isset($oldAirlineContactPhone) ? implode(' | ', $oldAirlineContactPhone) : 'N/A',
+            'Email' => !empty($oldAirlineContactEmail) && isset($oldAirlineContactEmail) ? implode(' | ', $oldAirlineContactEmail) : 'N/A',
+            'Airport' => !empty($oldAirlineContactAirport) && isset($oldAirlineContactAirport) ? implode(' | ', $oldAirlineContactAirport) : 'N/A',
+            'STA' => !empty($oldAirlineContactSita) && isset($oldAirlineContactSita) ? implode(' | ', $oldAirlineContactSita) : 'N/A',
+        ];
+
+        $newAirlineContactAirport = Airport::whereIn('id', $request->airport)->pluck('iata_code')->toArray();
+
+
+
+        $newValues = [
+            'Airline' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A',
+            'Name' => !empty($request->name_department) && isset($request->name_department) ? implode(' | ', $request->name_department) : 'N/A',
+            'Department' => !empty($request->department) && isset($request->department) ? implode(' | ', $request->department) : 'N/A',
+            'Number' => !empty($request->phone_no) && isset($request->phone_no) ? implode(' | ', $request->phone_no) : 'N/A',
+            'Email' => !empty($request->email) && isset($request->email) ? implode(' | ', $request->email) : 'N/A',
+            'Airport' => !empty($newAirlineContactAirport) && isset($newAirlineContactAirport) ? implode(' | ', $newAirlineContactAirport) : 'N/A',
+            'STA' => !empty($request->sita) && isset($request->sita) ? implode(' | ', $request->sita) : 'N/A',
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Airline Detail Contact')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => !empty($request->name_department) && isset($request->name_department) ? implode(' | ', $request->name_department) : 'N/A',
+                    'airlineId' => $airline->id,
+                ]
+            );
+        }
+
 
         foreach ($request->name_department as $index => $name) {
             AirlineContact::updateOrCreate(
@@ -6061,6 +6240,9 @@ class AirlineController extends Controller
                 ]
             );
         }
+
+
+
         Flasher::addSuccess('Contacts saved');
         return response()->json([
             'success' => true,
@@ -6081,6 +6263,19 @@ class AirlineController extends Controller
         $contact = AirlineContact::find($request->contact_id);
 
         if ($contact) {
+
+            // Save User Activity Here
+            $module = Module::where('name', 'Airline Detail Contact')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Deleted',
+                    'name' =>  $contact->name_department ? $contact->name_department : 'N/A',
+                    'airlineId' => $contact->airline_id,
+                ]
+            );
+
             $contact->delete();
             // return response()->json(['success' => true]);
             Flasher::addSuccess('Contact deleted');

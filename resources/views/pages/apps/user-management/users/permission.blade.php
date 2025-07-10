@@ -103,7 +103,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="{{ route('admin-list') }}" aria-current="page">User Admins</a></li>
+                <li><a href="{{ route('admin-list') }}" aria-current="page">User Admin</a></li>
                 <li><a href="#" class="w-225px">Roles & Permissions</a></li>
             </ul>
         </div>
@@ -118,9 +118,9 @@
                                 $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
                             } else {
                                 // Check gender and set default image
-                                if ($employee->gender === 'Male') {
+                                if ($employee->gender != null && $employee->gender->name === 'Male') {
                                     $profileImage = asset('uploads/avatar/male.jpg');
-                                } elseif ($employee->gender === 'Female') {
+                                } elseif ($employee->gender != null && $employee->gender->name === 'Female') {
                                     $profileImage = asset('uploads/avatar/female.jpg');
                                 } else {
                                     $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender

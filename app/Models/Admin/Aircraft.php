@@ -5,6 +5,7 @@ namespace App\Models\Admin;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\User;
 
 class Aircraft extends Model
 {
@@ -53,6 +54,7 @@ class Aircraft extends Model
         'created_by',
         'updated_by',
         'date_registered',
+        'is_update'
     ];
 
     protected $dates = ['deleted_at'];

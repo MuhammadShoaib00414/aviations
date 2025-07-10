@@ -111,7 +111,7 @@
                         @foreach ($airports as $airport)
                             <option value="{{ $airport->id }}" class="airport-option"
                                 data-icao="{{ $airport->icao_code ?? 'X' }}"
-                                data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                data-iata="{{ $airport->iata_code ?? 'X' }}"  {{ count($airports) === 1 ? 'selected' : '' }}>>
                                 <span>{{ $airport->iata_code ?? 'X' }}</span> |
                                 <span>{{ $airport->icao_code ?? 'X' }}</span>
                             </option>
@@ -316,7 +316,9 @@
                 customMethod(inputDate, airlines, airport, group_id);
                 document.cookie = "staff_timelineAirport=" + airport + ";path=/";
             });
-
+            $(document).ready(function () {
+                $('#airport').trigger('change');
+            });
             jQuery('#go_to_date_form').on('submit', function(e) {
                 e.preventDefault();
                 var inputDate = $(".dateFilter").val();
@@ -339,11 +341,11 @@
             })
 
             $('#btn_next_date').on('click', function() {
-            
+
                 var payload = {
                     "title": "Hello Users",
                     "body": "This is a test notification for all users.",
-                    "user_id": "{{ auth()->id() }}" 
+                    "user_id": "{{ auth()->id() }}"
                 };
                 $.ajax({
                     type: "GET",
@@ -351,7 +353,6 @@
                     data: payload,
                     success: function (response) {
                         console.log(response);
-                        
                     },
                     error: function (error) {
                         toastr.error("Error", "Service Doesnot Match ", 'Error');
@@ -452,7 +453,7 @@
                 }
                 $('#loader').hide();
                 handleDragAndDrop(".timeline-event");
-                
+
                 setTimeout(() => {
                     staffToggleClassOnScrollDirection({ selector: '.staff_header_crName2', className: '_', threshold: 220 });
                     staffToggleClassOnScrollDirection({ selector: '.staff_header_s1', className: '_', threshold: 220 });
@@ -572,25 +573,25 @@
              $.contextMenu({
                 selector: '.sidebarList',
                 callback: function(key, options) {
-                    
+
                     console.log("clicked key", key);
 
                     let dataElem = options.$trigger
                     let dataId = options.$trigger.attr('data-id');
                     let alredyCopied = $(dataElem).hasClass("copied");
-                   
+
 
                     if (key === "paste") {
                         $('#loader').hide();
 
                         let childElem = dataElem[0].querySelector(".color-green");
                         let isEmployee = childElem?.getAttribute('data-item') == "employee";
-                        
+
                         console.log("Paste action ids", selectedStaffIds, dataElem, childElem, isEmployee );
 
 
                         if(isEmployee) {
-                                
+
                             let fromItemPayLoad = {
                                 selectedStaffIds: selectedStaffIds,
                                 date: $('.dateFilter').val(),
@@ -705,7 +706,7 @@
             });
         });
 
-        
+
 function extractFlightData(htmlString) {
     const parser = new DOMParser();
     const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
@@ -737,14 +738,18 @@ function checkYAxisMatch(draggedElement) {
         let textRect = textElement.getBoundingClientRect();
         let dTop_tBottom = (draggedRect.top) < textRect.bottom;
         let dBottom_tTop = (draggedRect.bottom) > textRect.top;
-        
+
         // console.log("top", dTop_tBottom, dBottom_tTop, textElement);
 
-        if (dTop_tBottom || dBottom_tTop) {
+        // if (
+        //     (draggedRect.top) < textRect.bottom &&
+        //     (draggedRect.bottom) > textRect.top
+        // ) {
+            if (dTop_tBottom && dBottom_tTop) {
             matched = true;
             // textElement.style.backgroundColor = "green"; // Testing ke liye
             console.log("Y-axis match found with:", textElement);
-            let dataId = textElement.getAttribute("data-id"); 
+            let dataId = textElement.getAttribute("data-id");
             response = dataId
         } else {
             console.log("not matched")
@@ -757,9 +762,9 @@ function checkYAxisMatch(draggedElement) {
     }
     return response
 }
-        
+
 function handleDragAndDrop(selector = ".timeline-event", callBack = () => { console.log("API Call") }) {
-    
+
         let isDragging = false;
         let activeElement = null;
         let offsetY = 0;
@@ -767,7 +772,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
         let scrollSpeed = 10;
         let scrollInterval = null;
         let MOVED_CAN_CALL_API = false;
-        
+
         let initialTop = null; // Store initial Y position
         let positionUpdateInterval = null; // 🔥 ADD THIS LINE
 
@@ -777,7 +782,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
             }
         }
 
-        
+
         function startScrolling(speed) {
             if (scrollInterval) return;
 
@@ -812,8 +817,8 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
             element.addEventListener("mousedown", (e) => {
                 isDragging = true;
                 activeElement = element;
-               
-                offsetY = e.clientY + window.scrollY - activeElement.offsetTop; 
+
+                offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
                 // offsetY = e.clientY - activeElement.offsetTop;
                 activeElement.style.cursor = "grabbing";
 
@@ -829,14 +834,14 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
 
 
 
-            MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 50;
+            MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 34;
             if (MOVED_CAN_CALL_API) {
                 console.log("🚨 Called API!");
             }
 
-            
+
              // Auto-scroll logic
-            let DistanceBeforeScrolling = 50;
+            let DistanceBeforeScrolling = 30;
             let mouseY = e.clientY;
 
             if (mouseY <= DistanceBeforeScrolling) {
@@ -847,15 +852,15 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                 stopScrolling();
             }
 
-            
+
         });
 
         document.addEventListener("mouseup", () => {
-            
+
             if (isDragging && activeElement) {
                 activeElement.style.cursor = "grab";
                 lastTopValue = activeElement.offsetTop;
-                let elementToUpdate = activeElement; 
+                let elementToUpdate = activeElement;
 
                 // console.log(`Last top value: ${lastTopValue}px`);
 
@@ -867,12 +872,13 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                         elementToUpdate.style.opacity = 1;
                         elementToUpdate.style.color = `white`;
                         console.log(elementToUpdate, "Style applied after 2 seconds!");
-                        
 
-                        
+
+
                     console.log("Checking intersection...");
 
                     let employee_id = checkYAxisMatch(elementToUpdate);
+                    console.log(employee_id)
                     if (!employee_id) {
                         console.warn("No matching employee found, skipping API request.");
                         return;
@@ -906,7 +912,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
                                 //console.error("Error:", error);
                             }
                         });
-                        
+
                     }
                 }, 1000);
 
@@ -914,7 +920,7 @@ function handleDragAndDrop(selector = ".timeline-event", callBack = () => { cons
             }
             isDragging = false;
         });
-         
+
 }
 
 

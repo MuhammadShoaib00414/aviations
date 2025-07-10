@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use App\Models\HRM\Condition;
 use Flasher\Laravel\Facade\Flasher;
 use App\Http\Controllers\Controller;
+use App\Models\ClientConfiguration;
 use App\Models\Module;
 use Illuminate\Support\Facades\Validator;
 use Yajra\DataTables\Facades\DataTables;
@@ -24,7 +25,7 @@ class DepartmentController extends Controller
     {
         // dd('sa');
         // if (\Auth::user()->can('Manage Department')) {
-        $departments = Department::get();
+        $departments = Department::orderBy('name', 'asc')->get();
         $department = Department::first();
         $branch = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
 
@@ -71,6 +72,27 @@ class DepartmentController extends Controller
             $subDepartment->save();
         }
 
+        // Save User Activity Here
+        $CreatedValue = [
+            ['key' => 'Name', 'value' =>  $request->filled('name') ? $request->input('name') : 'N/A'],
+            ['key' => 'Abbreviation', 'value' =>  $request->filled('abbr') ? $request->input('abbr') : 'N/A'],
+            ['key' => 'Library', 'value' =>  $request->filled('library') && $request->input('library') ? '✅' : '❌'],
+            ['key' => 'Sub Department', 'value' =>  $request->filled('sub_department') && $request->input('sub_department') ? '✅' : '❌'],
+            ['key' => 'Sub Department Name', 'value' =>  $request->filled('sub_department_name') ? $request->input('sub_department_name') : 'N/A'],
+        ];
+
+        $module = Module::where('name', 'Department')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $request->filled('name') ? $request->input('name') : '',
+            ]
+        );
+
         return redirect()->back()->with('success', 'Department added');
     }
 
@@ -104,6 +126,73 @@ class DepartmentController extends Controller
         ]);
 
         $department = Department::findOrFail($id);
+
+        // Save User Activity Here
+        $oldSubDepartment = SubDepartment::where('department_id', $id)->first();
+
+
+        $oldValues = [
+            'Name' => $department->name ? $department->name : 'N/A',
+            'ABBR' => $department->abbr ? $department->abbr : 'N/A',
+            'Library' => $department->library ? '✅' : '❌',
+            'Sub Department' => $department->sub_department ? '✅' : '❌',
+            'Sub Department Name' => $oldSubDepartment ? $oldSubDepartment->name : 'N/A' ,
+        ];
+
+
+
+        $newValues = [
+            'Name' => $request->filled('name') ? $request->name : 'N/A',
+            'ABBR' => $request->filled('abbr') ? $request->abbr : 'N/A',
+            'Library' => $request->has('library') ? '✅' : '❌',
+            'Sub Department' => $request->has('sub_department') ? '✅' : '❌',
+            'Sub Department Name' => $request->filled('sub_department_name') ? $request->sub_department_name : ($oldSubDepartment ? $oldSubDepartment->name : 'N/A'),
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Department')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $request->filled('name') ? $request->name : '',
+                ]
+            );
+        }
+
+
         $department->name = $request->name;
         $department->abbr = $request->abbr;
         $department->library = $request->has('library');
@@ -139,6 +228,19 @@ class DepartmentController extends Controller
     public function destroy($id)
     {
         $department = Department::findOrFail($id);
+        
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Department')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  $department != null ? $department->name : '',
+            ]
+        );
+
         $department->delete();
 
         return redirect()->back()->with('success', 'Department Deleted');
@@ -148,7 +250,7 @@ class DepartmentController extends Controller
     public function shift_index()
     {
         // Fetch all the shift records from the database
-        $shifts = Shift::all();
+        $shifts = Shift::orderBy('shift_name', 'asc')->get();
         return view('pages.apps.hr-module.shifts.index', compact('shifts'));
     }
 
@@ -564,5 +666,69 @@ class DepartmentController extends Controller
 
 
             ->make(true);
+    }
+
+    public function leave_settings()
+    {
+        $logo = ClientConfiguration::first();
+
+
+        return view('pages.apps.hr-module.leaveSetting.index', compact('logo'));
+    }
+
+    public function leave_settings_update(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'leave_type' => 'required|string|max:255',
+        ]);
+
+        if ($validator->fails()) {
+            Flasher::addError($validator->errors()->first());
+
+            return response()->json([
+                'status' => false,
+                'flasher' => Flasher::render(),
+
+                'message' => $validator->errors()->first(),
+            ], 422);
+        }
+
+
+        $config = ClientConfiguration::firstOrNew();
+        $config->leave_type = $request->leave_type;
+        $config->save();
+
+        Flasher::addSuccess('Leave settings updated');
+
+        return response()->json([
+            'status' => true,
+            'flasher' => Flasher::render(),
+            'message' => 'Leave settings updated',
+        ]);
+    }
+
+    public function attendance_settings()
+    {
+        $logo = ClientConfiguration::first();
+
+        return view('pages.apps.hr-module.attendanceSetting.index', compact('logo'));
+    }
+
+    public function attendance_settings_update(Request $request)
+    {
+
+        $config = ClientConfiguration::firstOrNew();
+        $config->attendance_proxy = $request->attendance_proxy;
+        $config->location_required = $request->location_required;
+        $config->ip_require = $request->ip_require;
+        $config->save();
+
+        Flasher::addSuccess('Attendance settings updated');
+
+        return response()->json([
+            'status' => true,
+            'flasher' => Flasher::render(),
+            'message' => 'Attendance settings updated',
+        ]);
     }
 }

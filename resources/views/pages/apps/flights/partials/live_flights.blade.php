@@ -74,38 +74,38 @@
                 <th nowrap="nowrap" class="px-5" rowspan="2">Actions</th>
             </tr>
             <tr>
-                <th nowrap="nowrap" class="px-13">STD
+                <th nowrap="nowrap" class="px-13 py-0">STD
                 </th>
-                <!-- <th nowrap="nowrap" class="px-13">PTD</th> -->
-                <th nowrap="nowrap" class="px-13">ETD
+                <!-- <th nowrap="nowrap" class="px-13 py-0">PTD</th> -->
+                <th nowrap="nowrap" class="px-13 py-0">ETD
                 </th>
-                <th nowrap="nowrap" class="px-13">ATD
+                <th nowrap="nowrap" class="px-13 py-0">ATD
                 </th>
-                <th nowrap="nowrap" class="px-13">ABN
+                <th nowrap="nowrap" class="px-13 py-0">ABN
                 </th>
-                {{-- <th nowrap="nowrap" class="px-13">OTP
+                {{-- <th nowrap="nowrap" class="px-13 py-0">OTP
                 </th> --}}
-                <th nowrap="nowrap" class="px-13">STA
+                <th nowrap="nowrap" class="px-13 py-0">STA
                 </th>
-                <!-- <th nowrap="nowrap" class="px-13">PTA</th> -->
+                <!-- <th nowrap="nowrap" class="px-13 py-0">PTA</th> -->
 
-                <th nowrap="nowrap" class="px-13">ETA
+                <th nowrap="nowrap" class="px-13 py-0">ETA
                 </th>
-                <th nowrap="nowrap" class="px-13">TDN
+                <th nowrap="nowrap" class="px-13 py-0">TDN
                 </th>
-                <th nowrap="nowrap" class="px-13">ATA
+                <th nowrap="nowrap" class="px-13 py-0">ATA
                 </th>
-                {{-- <th nowrap="nowrap" class="px-13">OTP
+                {{-- <th nowrap="nowrap" class="px-13 py-0">OTP
                 </th> --}}
-                <th nowrap="nowrap" class="px-13">User
+                <th nowrap="nowrap" class="px-13 py-0">User
                 </th>
-                <th nowrap="nowrap" class="px-13">Date
+                <th nowrap="nowrap" class="px-13 py-0">Date
                 </th>
-                <th nowrap="nowrap" class="px-13">Schedule
+                <th nowrap="nowrap" class="px-13 py-0">Schedule
                 </th>
-                <th nowrap="nowrap" class="px-13">User
+                <th nowrap="nowrap" class="px-13 py-0">User
                 </th>
-                <th nowrap="nowrap" class="px-13">Date
+                <th nowrap="nowrap" class="px-13 py-0">Date
                 </th>
             </tr>
         </thead>
@@ -267,74 +267,74 @@
                     },
                     {
                         data: 'std',
-                        class: 'text-nowrap py-1'
+                        class: 'text-nowrap'
                     },
-                    // { data: 'ptd',class: 'text-nowrap py-1' },
+                    // { data: 'ptd',class: 'text-nowrap' },
                     {
                         data: 'etd',
-                        class: 'text-nowrap py-1'
+                        class: 'text-nowrap'
                     },
                     {
                         data: 'atd',
-                        class: 'text-nowrap py-1'
+                        class: 'text-nowrap'
                     },
                     {
                         data: 'abn',
-                        class: 'text-nowrap py-1'
+                        class: 'text-nowrap'
                     },
                     // {
                     //     data: 'dep_otp',
-                    //     class: 'text-nowrap py-1'
+                    //     class: 'text-nowrap'
                     // },
                     {
                         data: 'sta',
-                        class: 'text-nowrap py-1'
+                        class: 'text-nowrap'
                     },
-                    // { data: 'pta',class: 'text-nowrap py-1' },
+                    // { data: 'pta',class: 'text-nowrap' },
                     {
                         data: 'eta',
-                        class: 'text-nowrap py-1'
+                        class: 'text-nowrap'
                     },
                     {
                         data: 'tdn',
-                        class: 'text-nowrap py-1'
+                        class: 'text-nowrap'
                     },
                     {
                         data: 'ata',
-                        class: 'text-nowrap py-1'
+                        class: 'text-nowrap'
                     },
                     // {
 
                     //     data: 'arr_otp',
-                    //     class: 'text-nowrap py-1'
+                    //     class: 'text-nowrap'
                     // },
                     {
                         data: 'messages',
-                        class: 'text-start text-nowrap py-1'
+                        class: 'text-start text-nowrap'
                     },
                     {
                         data: 'notes',
-                        class: 'text-start text-nowrap py-1'
+                        class: 'text-start text-nowrap'
                     },
                     {
                         data: 'last_updated_user',
-                        class: 'text-nowrap py-1'
+                        class: 'text-nowrap'
                     },
                     {
                         data: 'last_updated_at',
-                        class: 'text-nowrap py-1'
+                        class: 'text-nowrap'
                     },
                     {
                         data: 'schedule',
-                        class: 'text-nowrap py-1'
+                        class: 'text-nowrap'
                     },
                     {
                         data: 'created_by_user',
-                        class: 'text-nowrap py-1'
+                        class: 'text-nowrap'
                     },
                     {
                         data: 'created_at',
-                        class: 'text-nowrap py-1'
+                        class: 'text-nowrap'
                     },
                     {
                         data: 'actions',

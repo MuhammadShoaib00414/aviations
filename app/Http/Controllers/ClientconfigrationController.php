@@ -74,6 +74,9 @@ class ClientconfigrationController extends Controller
     $request->validate([
         'company_name' => 'required|string|max:255',
         'country_name' => 'required|string|max:255',
+        'company_phone' => 'nullable|numeric',
+        'company_email' => 'nullable|email|max:255',
+        'company_address' => 'nullable|string|max:255',
         'country_code' => 'required|string|max:5',
         'notification_audio' => 'nullable|file|mimes:mp3,wav,aac,ogg|max:5120',
     ]);
@@ -82,11 +85,16 @@ class ClientconfigrationController extends Controller
 
     $config->company_name = $request->company_name;
     $config->country_name = $request->country_name;
+    $config->company_phone = $request->company_phone;
+    $config->company_email = $request->company_email;
+    $config->company_address = $request->company_address;
+    $config->legal_name = $request->company_legal_name;
+    $config->company_abbr = $request->company_abbr;
+    $config->company_billing_currency = $request->company_billing_currency;
+    $config->company_color = $request->company_color;
     $config->country_code = strtoupper($request->country_code);
-    $config->leave_type = $request->leave_type;
-    $config->attendance_proxy = $request->attendance_proxy;
-    $config->location_required = $request->location_required;
-    $config->ip_require = $request->ip_require;
+
+  
     $config->save();
 
     if ($request->hasFile('notification_audio')) {

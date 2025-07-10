@@ -34,9 +34,9 @@
     @can('Services List View')
         <div class="tab-pane fade active show" id="tablists" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
-                @can('Services Create')
+                @can('Services List Create')
                     <div class="add-button px-1 ms-2 col-lg-2 text-center text-md-start">
-                        <a href="{{ route('admin.services.create') }}">
+                        <a href="{{ route('admin.services.create') }}" target="_blank">
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                                 Add Service
@@ -46,7 +46,7 @@
                 @endCan
                 <div class="col mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        @can('Services Export')
+                        @can('Services List Export')
                             <button type="button" class="btn btn-primary btn-sm  w-95px" data-kt-menu-trigger="click"
                                 data-kt-menu-placement="bottom-end">
                                 <i class="ki-duotone ki-exit-up fs-2">
@@ -412,37 +412,6 @@
                             data: 'actions'
                         },
                     ],
-                    drawCallback: function(settings) {
-                        const $tableWrapper = $('#kt_table_airline_service').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                            .first();
-
-                        // Show arrow only if horizontal scroll is possible
-                        if ($scrollBody[0].scrollWidth > $scrollBody.outerWidth()) {
-                            // Target the fixed right header cell in original table
-                            const $rightFixedHeader = $(
-                                    '#kt_table_airline_service thead th.dtfc-fixed-right')
-                                .first();
-
-                            if ($rightFixedHeader.length) {
-                                // Remove any existing arrow to avoid duplicates
-                                $rightFixedHeader.find('.scroll-indicator-arrow').remove();
-
-                                // Append the arrow with styles and tooltip
-                                $rightFixedHeader.css('position', 'relative').append(
-                                    '<span class="scroll-indicator-arrow" title="Scroll right for more" ' +
-                                    'style="position:absolute; right:5px; top:50%; transform: translateY(-50%); ' +
-                                    'font-size:18px; color:#666; cursor:pointer; user-select:none;">&#8594;</span>'
-                                );
-                            }
-                        } else {
-                            // Remove arrow if no horizontal scroll
-                            $('#kt_table_airline_service thead th.dtfc-fixed-right .scroll-indicator-arrow')
-                                .remove();
-                        }
-                    },
-
                     initComplete: function() {
                         const $tableWrapper = $('#kt_table_airline_service').closest(
                             '.dataTables_wrapper');

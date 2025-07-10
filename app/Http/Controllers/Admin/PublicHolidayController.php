@@ -19,9 +19,8 @@ class PublicHolidayController extends Controller
      */
     public function index()
     {
-        $publicHolidays = PublicHoliday::all();
+        $publicHolidays = PublicHoliday::orderBy('name', 'asc')->get();
         $airports = Airport::where('handling_airport', 1)->get();
-
         return view('pages.apps.public-holiday.publicholiday', compact('publicHolidays', 'airports'));
     }
 
@@ -52,6 +51,8 @@ class PublicHolidayController extends Controller
             $publicHoliday->date = $request->date;
             $publicHoliday->notes = $request->notes;
             $publicHoliday->user_id = \Auth::id();
+            $publicHoliday->created_by = \Auth::id();
+            $publicHoliday->created_by_time = now();
             $publicHoliday->save();
 
             // Save User Activity Here
@@ -182,6 +183,8 @@ class PublicHolidayController extends Controller
             $publicHoliday->station_id = json_encode($request->airline_ids);
             $publicHoliday->date = $request->date;
             $publicHoliday->notes = $request->notes;
+            $publicHoliday->updated_by = \Auth::id();
+            $publicHoliday->updated_by_time = now();
             $publicHoliday->save();
 
             // Redirect back with a success message

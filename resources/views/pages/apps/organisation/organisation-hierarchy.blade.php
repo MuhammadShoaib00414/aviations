@@ -1,7 +1,7 @@
 <x-default-layout>
 
     @section('title')
-    Organisation
+        Organisation
     @endsection
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
     <style>
@@ -51,6 +51,7 @@
     </div>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // $('#department-select').select2()
             document.querySelectorAll('.toggle-subordinates').forEach(button => {
                 button.addEventListener('click', function() {
                     const container = this.closest('.employee-container');
@@ -67,4 +68,11 @@
             });
         });
     </script>
+    @push('scripts')
+        <script>
+            $(document).ready(function() {
+                $('#department-select').select2();
+            })
+        </script>
+    @endpush
 </x-default-layout>

@@ -141,7 +141,7 @@
                                     data-service_id="{{ $rosterService->service->service_id }}">
                                 <label>{{ $rosterService->get_employee->first_name ?? '' }}
                                     {{ $rosterService->get_employee->last_name ?? '' }}</label>&nbsp;
-                                <button class="rounded deleteBtn removeRow mb-1 mt-1 h-15 fs-9">X</button>
+                                <button class="rounded deleteBtn removeRow mb-1 h-20px fs-9">X</button>
                             </div>
                         </div>
                     </div>

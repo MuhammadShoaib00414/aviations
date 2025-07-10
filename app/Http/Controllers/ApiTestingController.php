@@ -8,6 +8,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use App\Models\Admin\IMAPMsgs;
 use App\Models\Admin\Flight;
 use App\Models\Admin\Airport;
+use App\Models\Admin\Airline;
 use App\Models\Admin\FlightNumber;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
@@ -32,14 +33,14 @@ class ApiTestingController extends Controller
         // }
         // die();
 
-        $new_message = \App\Models\Admin\IMAPMsgs::where('id',60407)->first();
-        createFlightSchedule($new_message);
-        die();
+        // $new_message = \App\Models\Admin\IMAPMsgs::where('id',2560)->first();
+        // createFlightSchedule($new_message);
+        // die();
 
         $message_body = "MVT
-        VY1817/20.ECNLX.BCN
-        AA2047/2051
-        SI";
+EI0698/22.EINSC.DUS
+EA1826
+PX180";
         $message_id = 1;
         $message_source = "Test";
         if($message_body) {
@@ -76,8 +77,9 @@ class ApiTestingController extends Controller
 
     public function flightAware($flightId)
     {
-        updateFlightData12AM();
-        die();
+
+        // updateFlightData12AM();
+        // die();
         updateFlightByFlightAwareJob($flightId);
     }
 
@@ -85,7 +87,7 @@ class ApiTestingController extends Controller
     {
         // flightDiverted($flightId);
         $callFrom   =   'UpdateMissingData';
-        updateFlight($flightId,$callFrom);            
+        updateFlight($flightId,$callFrom);
     }
 
     public function flightSequences($date)
@@ -120,7 +122,7 @@ class ApiTestingController extends Controller
 
     public function readExcel(Request $request)
     {
-        
+
         $path = public_path('BA Delay Codes.xlsx'); // adjust the path
         $data = Excel::toArray([], $path);
         if (isset($data[0]) && count($data['0']) > 0) {
@@ -147,7 +149,7 @@ class ApiTestingController extends Controller
                             ]);
                         }
                     }
-                 } 
+                 }
             }
         }
 
@@ -155,40 +157,76 @@ class ApiTestingController extends Controller
 
     public function deleteRawFlights()
     {
-        /*$h_airports = Cache::remember('h_airports', 3600, function() {
-            return Airport::where('handling_airport', 1)->pluck('id')->toArray();
-        });
+        set_time_limit(180);
+        // syncAircraft();
+        /*
+        die();
+        $acts = \App\Models\Admin\AircraftType::whereNull('icao')->get();
+        foreach ($acts as $key => $act) {
+            $mat = \App\Models\Admin\MasterAircraftType::where('id',$act->aircraft_type_master_id)->first();
+            if (!empty($mat)) {
+                $act->update([
+                    'iata_name' =>  $mat->iata,
+                    'icao'      =>  $mat->icao,
+                ]);
+            }
+        }
+        die("Done");*/
+        // $h_airports = Cache::remember('h_airports', 3600, function() {
+        //     return Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        // });
 
-        $flight_numbers = FlightNumber::whereNotNull('departure_airport_id')
-            ->whereNotNull('arrival_airport_id')
-            ->where(function ($query) use ($h_airports) {
-                $query->whereNotIn('departure_airport_id', $h_airports)
-                    ->whereNotIn('arrival_airport_id', $h_airports);
-            })
-            ->get();
-        if (isset($flight_numbers) && count($flight_numbers) > 0) {
-            foreach ($flight_numbers as $key => $flight_number) {
-                $flights = Flight::where('master_id',$flight_number->id)->orderBy('id','DESC')->get();
-                if (isset($flights) && count($flights) > 0) {
-                    foreach ($flights as $key => $flight) {
-                        \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
-                        \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
-                        \App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->delete();
-                        $messages = \App\Models\Admin\Messages::where('flight_id',$flight->id)->get();
-                        if (isset($messages) && count($messages) > 0) {
-                            foreach ($messages as $key => $message) {
-                                \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
-                                $message->delete();
-                           }   
-                        }
-                        $flight->forceDelete();
+        $airlines = Airline::with('airlineHandlingAirports')->select('id','name')->get();
+        foreach ($airlines as $key => $airline) {
+            $h_airports = [];
+            if (isset($airline->airlineHandlingAirports) && count($airline->airlineHandlingAirports) > 0) {
+                foreach ($airline->airlineHandlingAirports as $key => $airlineHandlingAirport) {
+                    $exist = \App\Models\AirlineAirportTerminal::where('client_airport_airline_mapping_id',$airlineHandlingAirport->id)->exists();
+                    if ($exist) {
+                        $h_airports[] = $airlineHandlingAirport->airport_id;
+                    } else {
+                        $airlineHandlingAirport->delete();
                     }
                 }
-                $flight_number->delete();
             }
-        }*/
 
-        $flights =  Flight::where(function ($query)  {
+
+            $flight_numbers = FlightNumber::whereNotNull('departure_airport_id')
+                ->withTrashed()
+                ->where('airline_id',$airline->id)
+                ->where(function ($query) use ($h_airports) {
+                    $query->whereNotIn('departure_airport_id', $h_airports)
+                        ->whereNotIn('arrival_airport_id', $h_airports);
+                })
+                ->get();
+            if (isset($flight_numbers) && count($flight_numbers) > 0) {
+                foreach ($flight_numbers as $key => $flight_number) {
+                    $flights = Flight::where('master_id',$flight_number->id)->orderBy('id','DESC')->get();
+                    if (isset($flights) && count($flights) > 0) {
+                        foreach ($flights as $key => $flight) {
+                            \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
+                            \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
+                            \App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->delete();
+                            $messages = \App\Models\Admin\Messages::where('flight_id',$flight->id)->get();
+                            if (isset($messages) && count($messages) > 0) {
+                                foreach ($messages as $key => $message) {
+                                    \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
+                                    $message->delete();
+                               }
+                            }
+                            $flight->forceDelete();
+                        }
+                    }
+                    $flight_number->forceDelete();
+                }
+            }
+        }
+        die();
+
+
+        
+
+        /*$flights =  Flight::where(function ($query)  {
                         $query->whereIn('departure_airport_id', ['', 0, null])
                             ->orWhereIn('arrival_airport_id',['', 0, null]);
                     })
@@ -198,12 +236,52 @@ class ApiTestingController extends Controller
                 // \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
                 // \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
                 \App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->delete();
-                
+
                 $flight->delete();
             }
         } else {
             dd("Else");
-        }
+        }*/
+
+        /*$airline_ids = Airline::pluck('id')->toArray();
+        $flights =  Flight::where(function ($query) use ($airline_ids) {
+                $query->whereNotIn('airline_id', $airline_ids);
+            })->get();
+        if (isset($flights) && count($flights) > 0) {
+            foreach ($flights as $key => $flight) {
+                \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
+                \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
+                \App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->delete();
+                $messages = \App\Models\Admin\Messages::where('flight_id',$flight->id)->get();
+                if (isset($messages) && count($messages) > 0) {
+                    foreach ($messages as $key => $message) {
+                        \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
+                        $message->delete();
+                   }
+                }
+                $flight->forceDelete();
+            }
+        }*/
+
+
+        /*$flights =  Flight::whereIn('id', [124,149,183,230,245,267,309,373,359,394,399,410,412,415,420,424,428,438,442,512,1125,669,1092,678,1132,1151,1457,1466,1521,1522,1526,1080,1041,612,737,1175,1480,1495,1535,1311,1324,1481,1520,1116,1534,1192])->get();
+        if (isset($flights) && count($flights) > 0) {
+            foreach ($flights as $key => $flight) {
+                \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
+                \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
+                \App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->delete();
+                $messages = \App\Models\Admin\Messages::where('flight_id',$flight->id)->get();
+                if (isset($messages) && count($messages) > 0) {
+                    foreach ($messages as $key => $message) {
+                        \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
+                        $message->delete();
+                   }
+                }
+                $flight->forceDelete();
+            }
+        }*/
+
+
     }
 
 }

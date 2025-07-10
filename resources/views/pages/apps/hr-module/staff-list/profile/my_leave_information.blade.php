@@ -106,7 +106,7 @@
                             </div>
 
                         </div>
-                        <div class="col-lg-1 pt-5">
+                        <div class="col-lg-1 pt-14">
                             <div id="attachment-section" class="form-group"></div>
                         </div>
                     </div>
@@ -143,8 +143,6 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="submitButton submitButton-red"
-                        data-bs-dismiss="modal">{{ __('Close') }}</button>
                     <input type="submit" value="{{ __('Update') }}" class="submitButton" id="updateBtn">
                 </div>
             </div>
@@ -263,14 +261,14 @@
         </div>
     </div>
 </div>
-<div class="modal fade" id="viewDocument" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+<div class="modal fade" id="LeaveViewDocument" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-bold">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    <span id="ViewerTitle"></span>
+                    <span id="LeaveViewerTitle"></span>
                 </h5>
                 <button type="button"
                     class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -280,7 +278,7 @@
             </div>
             <div class="modal-body py-2">
                 <div class="row">
-                    <div class="col-sm-12 d-flex my-5" id="ViewerModalBody">
+                    <div class="col-sm-12 d-flex my-5" id="LeaveViewerModalBody">
 
                     </div>
                 </div>
@@ -406,7 +404,7 @@
         $(document).on("click", ".viewDocumentBtn", function() {
             let FileName = $(this).data("url");
             let FileNameTitle = $(this).data("name");
-            $("#ViewerTitle").text(FileNameTitle);
+            $("#LeaveViewerTitle").text(FileNameTitle);
             let ext = FileName.split('.').pop().toLowerCase();
             let html = "";
             let fileUrl = FileName ? `{{ asset('uploads/leave-attachment/${FileName}') }}` :
@@ -416,18 +414,18 @@
                 html = `<object class="pdfViewer" data="" type="application/pdf"
                  style="width: 100%; height: 550px;">
               </object>`;
-                $("#ViewerModalBody").html(html);
+                $("#LeaveViewerModalBody").html(html);
                 $('.pdfViewer').attr('data', fileUrl);
 
             } else if (ext == "jpg" || ext == "jpeg" || ext == "png" || ext == "gif") {
                 html =
                     `<img src="${fileUrl}" alt="Attachment File" style="width: 100%; height: 550px;">`;
-                $("#ViewerModalBody").html(html);
+                $("#LeaveViewerModalBody").html(html);
 
             } else if (ext == "txt") {
                 html =
                     `<div class="txt-preview-container" style="width: 100%; height: 550px; overflow: auto; white-space: pre-wrap; padding: 10px; background: #f8f9fa; border: 1px solid #ddd;"></div>`;
-                $("#ViewerModalBody").html(html);
+                $("#LeaveViewerModalBody").html(html);
 
                 $.ajax({
                     url: fileUrl,
@@ -445,7 +443,7 @@
                 ext == "pptx") {
                 html = `<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(fileUrl)}"
                 style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
-                $("#ViewerModalBody").html(html);
+                $("#LeaveViewerModalBody").html(html);
 
             } else if (ext == "csv") {
                 html = `<div class="csv-preview-container" style="max-height: 550px; overflow: auto;">
@@ -455,7 +453,7 @@
               </table>
               <div class="csv-info mt-2 text-muted small"></div>
             </div>`;
-                $("#ViewerModalBody").html(html);
+                $("#LeaveViewerModalBody").html(html);
 
                 $.ajax({
                     url: fileUrl,
@@ -513,10 +511,10 @@
                 html = `<div class="alert alert-warning" style="width: 100%; height: 550px; display: flex; align-items: center; justify-content: center;">
                   <h4>Preview not available for .${ext} files</h4>
                 </div>`;
-                $("#ViewerModalBody").html(html);
+                $("#LeaveViewerModalBody").html(html);
             }
 
-            $("#viewDocument").modal("show");
+            $("#LeaveViewDocument").modal("show");
         });
 
         // Edit button click event
@@ -553,7 +551,13 @@
                         </a>
                     `);
                     } else {
-                        $('#attachment-section').html('');
+                        $('#attachment-section').html(`
+                        <a>
+                            <i class="fa fa-download">
+                                <img alt="">
+                            </i>
+                        </a>
+                    `);
                     }
 
                     $('#editPositionModal').modal('show');

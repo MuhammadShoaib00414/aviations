@@ -205,7 +205,15 @@
                                             </div>
                                             <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="d-flex mt-n3">
-                                                    <div class="form-check d-flex ps-2">
+                                                    @foreach ($genders as $gender)
+                                                        <div class="form-check d-flex ps-2">
+                                                            <input type="radio" id="g_{{ strtolower($gender->name) }}" value="{{ $gender->id }}"
+                                                                name="gender" class="h-40px">
+                                                            <label class="form-check-label bg-transparent mt-4 fs-5"
+                                                                for="g_{{ strtolower($gender->name) }}">{{ __($gender->name) }}</label>
+                                                        </div>
+                                                    @endforeach
+                                                    {{-- <div class="form-check d-flex ps-2">
                                                         <input type="radio" id="g_male" value="Male"
                                                             name="gender" class="h-40px">
                                                         <label class="form-check-label bg-transparent mt-4 fs-5"
@@ -222,7 +230,7 @@
                                                             name="gender" class="h-40px">
                                                         <label class="form-check-label bg-transparent mt-4 fs-5"
                                                             for="g_diver">{{ __('Diver') }}</label>
-                                                    </div>
+                                                    </div> --}}
                                                 </div>
                                             </div>
                                         </div>

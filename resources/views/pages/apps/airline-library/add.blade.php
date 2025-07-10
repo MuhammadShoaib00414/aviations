@@ -194,7 +194,8 @@
                                     height="35px">
                                 Assign Document
                             </h5>
-                            <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            <button type="button"
+                                class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                 data-bs-dismiss="modal" aria-label="Close">
                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -204,8 +205,10 @@
 
                             <div class="col-12 d-flex mt-3">
                                 <label class="w-150px" for="departmentSelect">Department</label>
-                                <select class="input rounded" id="departmentSelect">
-                                    <option value="">Select Department</option>
+                                <select class="input rounded" id="departmentSelect" multiple
+                                    data-close-on-select="false" data-placeholder="Select Departments"
+                                    data-allow-clear="true">
+                                    <option value="select-all">Select All</option>
                                 </select>
                             </div>
 
@@ -225,6 +228,11 @@
                             <div class="col-12 d-flex mt-7">
                                 <label for="timeLimit"class="w-150px">Sign By</label>
                                 <input class="input rounded target-time-limit" id="timeLimit">
+                                {{--                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit"> --}}
+                            </div>
+                            <div class="col-12 d-flex mt-7">
+                                <label for="document"class="w-150px">Attachment</label>
+                                <input type="file" class="input rounded" id="document" name="document">
                                 {{--                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit"> --}}
                             </div>
                         </div>
@@ -368,41 +376,113 @@
                     var department_id = $('#departmentSelect').val();
                     var position_id = $('#positionSelect').val(); // This returns an array
                     var employee_id = $('#employeeSelect').val(); // This returns an array
+                    var attachment = $('#document')[0].files[0];
+
                 } else {
                     department_id = null;
                     position_id = null;
                     employee_id = null;
+                    attachment = null;
+
                 }
                 // Log the collected data
 
 
-                var data = {
-                    airline_id: airline_id,
-                    id: id,
-                    location: selectedLocations,
-                    name: name,
-                    abbr: abb,
-                    folder_id: folder_id,
-                    new_folder: new_folder,
-                    type: type,
-                    issue_date: issue_date,
-                    effective_date: effective_date,
-                    edition: edition,
-                    details: details,
-                    selectedUser: selectedUser,
-                    timeLimit: timeLimit,
-                    assigned_by: assignedBy,
-                    department_id: department_id,
-                    employee_id: employee_id,
-                    position_id: position_id,
-                    toggleInputButton: isChecked
+                // var data = {
+                //     airline_id: airline_id,
+                //     id: id,
+                //     location: selectedLocations,
+                //     name: name,
+                //     abbr: abb,
+                //     folder_id: folder_id,
+                //     new_folder: new_folder,
+                //     type: type,
+                //     issue_date: issue_date,
+                //     effective_date: effective_date,
+                //     edition: edition,
+                //     details: details,
+                //     selectedUser: selectedUser,
+                //     timeLimit: timeLimit,
+                //     assigned_by: assignedBy,
+                //     department_id: department_id,
+                //     employee_id: employee_id,
+                //     position_id: position_id,
+                //     toggleInputButton: isChecked
 
-                };
+                // };
+
+                var formData = new FormData();
+
+                if (id) {
+
+                    formData.append('id', id);
+                }
+                formData.append('name', name);
+                formData.append('airline_id', airline_id);
+                formData.append('abbr', abb);
+                formData.append('folder_id', folder_id);
+                formData.append('new_folder', new_folder);
+                formData.append('type', type);
+                formData.append('issue_date', issue_date);
+                formData.append('effective_date', effective_date);
+                formData.append('edition', edition);
+                formData.append('details', details);
+                formData.append('timeLimit', timeLimit);
+                formData.append('assigned_by', assignedBy);
+                formData.append('toggleInputButton', isChecked);
+
+                if (Array.isArray(selectedLocations)) {
+                    selectedLocations.forEach(loc => {
+                        formData.append('location[]', loc);
+                    });
+                } else {
+                    formData.append('location', selectedLocations);
+                }
+
+                if (Array.isArray(selectedUser)) {
+                    selectedUser.forEach((user, index) => {
+                        formData.append('selectedUser[]', user);
+                    });
+                } else {
+                    formData.append('selectedUser', selectedUser);
+                }
+
+                if (Array.isArray(department_id)) {
+                    department_id.forEach(id => {
+                        formData.append('department_id[]', id);
+                    });
+                } else {
+                    formData.append('department_id', department_id);
+                }
+
+                if (Array.isArray(employee_id)) {
+                    employee_id.forEach(id => {
+                        formData.append('employee_id[]', id);
+                    });
+                } else {
+                    formData.append('employee_id', employee_id);
+                }
+
+                if (Array.isArray(position_id)) {
+                    position_id.forEach(id => {
+                        formData.append('position_id[]', id);
+                    });
+                } else {
+                    formData.append('position_id', position_id);
+                }
+
+                if (attachment) {
+                    formData.append('document', attachment);
+                }
+
+
 
                 $.ajax({
                     type: 'POST',
                     url: '{{ route('admin.store-airline-library') }}',
-                    data: data,
+                    data: formData,
+                    processData: false,
+                    contentType: false,
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
@@ -463,13 +543,59 @@
                     success: function(departments) {
                         let departmentDropdown = $('#departmentSelect');
                         departmentDropdown.empty();
-                        departmentDropdown.append('<option value="">Select Department</option>');
+                        departmentDropdown.append('<option value="select-all">Select All</option>');
                         $.each(departments, function(key, department) {
                             departmentDropdown.append('<option value="' + department.id + '">' +
                                 department.name + '</option>');
                         });
                         departmentDropdown.select2({
+                            dropdownParent: $('#readAndsignModal'),
                             placeholder: 'Select Department'
+                        });
+                        $(departmentDropdown).on('select2:select', function(e) {
+                            const selectedValue = e.params.data.id;
+                            const $select = $(this);
+                            if (selectedValue === "select-all") {
+
+                                $select.find('option').not(':selected').not('[value="select-all"]')
+                                    .prop('selected',
+                                        true);
+                                $select.trigger('change');
+                                $select.select2("close");
+                            }
+                        });
+
+                        $(departmentDropdown).on('change', function() {
+                            const $select = $(this);
+                            const allOptions = $select.find('option:not([value="select-all"])');
+                            const selectedOptions = $select.find(
+                                'option:not([value="select-all"]):selected').length;
+                            const allSelected = selectedOptions === allOptions.length;
+                            console.log(selectedOptions);
+
+                            if (allSelected) {
+                                $select.find('option[value="select-all"]').prop('selected', true)
+                                    .text("Select All");
+                            } else {
+                                $select.find('option[value="select-all"]').prop('selected', false)
+                                    .text("Select All");
+                            }
+
+                            const anyOptionUnselected = allOptions.toArray().some(option => !option
+                                .selected);
+
+                            if (anyOptionUnselected) {
+                                $select.find('option[value="select-all"]').prop('selected', false)
+                                    .text("Select All");
+                            }
+
+                            if (selectedOptions > 0) {
+                                $select.next('span.select2').find('ul').html(
+                                    `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                                );
+                            } else {
+                                $select.next('span.select2').find('ul').html('');
+                            }
                         });
                     }
                 });

@@ -23,69 +23,50 @@ class GenericRoleAndPermissionSeeder extends Seeder
             'Admin' => [
                 'Airlines' => [
                     'Airline' => [
-                        'Create',
-                        'View',
-                        'Delete',
-                    ],
-                    'Airline Library' => [
-                        'Airline Library Attachments' => [
+                        'Airline Operator' => [
                             'Create',
                             'View',
+                            'Edit',
                             'Delete',
+                            'Export',
                         ],
-                        'Airline Library Read & Sign' => [
-                            'View',
-                        ]
-                    ],
 
-                    'Airline Operator' => [
-                        'Create',
-                        'View',
-                        'Edit',
-                        'Delete',
-                    ],
-                    'Airline Operator Export' => [
-                        'View',
-                    ],
-                    'Airline Operator Fillter' => [
-                        'View',
-                    ],
-                    'Airline Operator clipboard' => [
-                        'View',
-                    ],
-                    'Airline Info' => [
-                        'View',
-                        'Create',
-                    ],
-                    'Airline Service' => [
-                        'View'
-                    ],
-                    'Airline Handling Airport' => [
-                        'View',
-                        'Edit'
+                        'Airline Info' => [
+                            'View',
+                        ],
+                        'Airline Service' => [
+                            'View'
+                        ],
+                        'Airline Handling Airport' => [
+                            'View',
+                            'Edit'
+                        ],
                     ],
                     'Services' => [
-                        'Create',
-                        'View',
-                        'Edit',
-                        'Delete',
-                    ],
-                    'Services List' => [
+                        'Services List' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete',
+                            'Export'
 
-                        'View',
-
-                    ],
-                    'Services Log' => [
-
-                        'View',
-
-                    ],
-                    'Services Export' => [
-                        'View',
+                        ],
+                        'Services Log' => [
+                            'View',
+                        ],
                     ],
                     'Airline Reports' => [
                         'View'
                     ],
+                    'Airline Other Operator' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                        'Export'
+
+                    ],
+
                     'Airline Setting' => [
                         'Create'
                     ],
@@ -176,6 +157,17 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete'
                     ],
+                    'Airline Library' => [
+                        'Airline Library Attachments' => [
+                            'Create',
+                            'View',
+                            'Delete',
+                        ],
+                        'Airline Library Read & Sign' => [
+                            'View',
+                        ]
+                    ],
+
                     'Airline Detail Library Folder' => [
                         'Create',
                         'View',
@@ -254,6 +246,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Device Registration' => [
                     'Register Devices' => [
                         'View',
+                        'Edit',
                         'Delete',
                     ],
                     'Pending Devices' => [
@@ -520,7 +513,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Staff List' => [
                     'Add Staff' => [
                         'Create',
-                        'upload',
+                    ],
+                    'Upload Staff' => [
+                        'Create',
                     ],
                     'All Current Staff' => [
                         'View',
@@ -714,6 +709,20 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete'
                     ],
+                    'Leave Setting' => [
+                        'View',
+                        'Edit'
+                    ],
+                    'Attendance Setting' => [
+                        'View',
+                        'Edit'
+                    ],
+                    'Gender Setting' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ]
 
                 ],
                 'My Duties' => [
@@ -739,6 +748,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ],
                     'Staff Profile Read & Sign' => [
                         'View',
+                        'Edit',
                     ],
                     'Staff Profile Service' => [
                         'View',

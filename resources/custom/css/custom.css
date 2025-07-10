@@ -118,9 +118,9 @@ span.label.bg-color-pink {
 }
 span.label.bg-color-grayDark {
     font-size: 0.6rem;
-    height: 20px;
+    height: 15px;
     display: inline-block;
-    line-height: 20px;
+    line-height: 16px;
     margin: 2px;
     color: white;
     background: #6f6f6f;
@@ -1454,4 +1454,7 @@ a.active .filterBtn {
 }
 .text-success {
     color: green !important;
+}
+.select2-container--bootstrap5 .select2-selection__clear{
+        right: 1rem !important;
 }

@@ -134,6 +134,7 @@
                 <div class="modal-body py-2">
                     <div class="row">
 
+                        <input type="hidden" name="employee_id" id="EmployeeID">
                         <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Station</label>
                             <div class="input-group">
@@ -151,16 +152,16 @@
                         <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Date</label>
                             <div class="input-group">
-                                <input class="datetimepicker-input  rounded h-25px" id="date">
+                                <input class="datetimepicker-input w-100 rounded h-25px" id="date">
                             </div>
                         </div>
-                        <div class="col-sm-6 d-flex mt-4">
+                        <div class="col-sm-6 d-flex mt-7">
                             <label class="w-125px">Clock In</label>
                             <div class="input-group w-80px">
                                 <input class="input date_time  rounded h-25px input-field w-80px" id="clock_in">
                             </div>
                         </div>
-                        <div class="col-sm-6 d-flex mt-4">
+                        <div class="col-sm-6 d-flex mt-7">
                             <label class="w-150px text-end pe-10">Clock Out</label>
                             <div class="input-group w-80px">
                                 <input class="input  rounded h-25px input-field date_time w-80px" id="clock_out">
@@ -191,7 +192,7 @@
 </div>
 <div class="modal fade" id="deviceInfo" tabindex="-1" role="dialog" aria-labelledby="deviceInfoLabel"
     aria-hidden="true">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-bold">
@@ -579,7 +580,9 @@
 
                     // Populate modal fields
                     $('#attendance_id').val(response.id);
+
                     $('#att_station_id').val(response.station_id).trigger('change');
+                    $('#EmployeeID').val(response.employee_id)
                     $('#date').val(response.date);
                     $('#clock_in').val(response.clock_in);
                     $('#clock_out').val(response.clock_out);
@@ -597,6 +600,7 @@
 
         $(document).on('click', '.updateAttendance', function() {
             var id = $('#attendance_id').val();
+            var employee_id = $('#EmployeeID').val();
             var station_id = $('#att_station_id').val();
             var date = $('#date').val();
             var clock_in = $('#clock_in').val();
@@ -610,6 +614,7 @@
                 data: {
                     _token: '{{ csrf_token() }}',
                     id: id,
+                    employee_id: employee_id,
                     station_id: station_id,
                     date: date,
                     clock_in: clock_in,

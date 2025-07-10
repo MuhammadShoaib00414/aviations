@@ -82,53 +82,64 @@
                         class="btn btn-primary btn-sm text-nowrap ms-5">Authorize Access</button>
                 </div>
 
+
+
                 <div class="col-lg-7 col-sm-6 pe-0 d-flex justify-content-end align-items-center">
                     @can('Airline Detail Approved Staff Edit')
                         <div class="form-check form-switch d-flex align-items-center mt-3">
-                            <label class="form-check-label fw-medium me-20 text-dark" for="approvedStaffSwitch">Edit </label>
-                            <input class="form-check-input w-75px h-25px rounded" style="margin-bottom: 7px;" type="checkbox" role="switch"
-                                id="approvedStaffSwitch">
+                            <label class="form-check-label fw-medium me-20 text-dark" for="approvedStaffSwitch">Edit
+                            </label>
+                            <input class="form-check-input w-75px h-25px rounded" style="margin-bottom: 7px;"
+                                type="checkbox" role="switch" id="approvedStaffSwitch">
                         </div>
                     @endcan
                 </div>
-                <div class="col-lg-12 col-sm-6 pe-0 d-flex justify-content-end align-items-center">
+                <div class="col-sm-7 d-flex ps-10 align-items-center">
+                    <div class="w-90px d-flex align-items-center">
+                        <input class="border border-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
+                            type="checkbox" id="selectAllSTAFF" aria-label="Select All">
+                        <label class="mb-3" for="selectAllSTAFF">Select All</label>
+                    </div>
+                    <div class="ps-1">
+                        <button type="button" class="deleteBtn delStaffBTN rounded fs-7 py-1">Delete selected
+                            staff</button>
+                    </div>
+                </div>
+                <div class="col pe-0 d-flex justify-content-end align-items-center">
                     <button type="button" id="submitSelection"
                         class="submitButton mt-2 submitButton-green d-flex justify-content-between align-items-center me-0 w-75px h-25px d-none">Save
                         <i class="fa-save fa-solid"></i></button>
                     <div class="d-flex justify-content-end exportBtns ms-2">
-                        @can('Airline Operator Export')
-                            <button type="button" class="btn btn-primary btn-sm w-75px h-25px pt-1" data-kt-menu-trigger="click" style="background-color: #00bec1 !important;"
-                                data-kt-menu-placement="bottom-end">
-                                {{-- <i class="ki-duotone ki-exit-up fs-2">
+                        <button type="button" class="btn btn-primary btn-sm w-75px h-25px pt-1"
+                            data-kt-menu-trigger="click" style="background-color: #00bec1 !important;"
+                            data-kt-menu-placement="bottom-end">
+                            {{-- <i class="ki-duotone ki-exit-up fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i> --}}
-                                Export
-                            </button>
-                        @endCan
-                        @can('Airline Operator Clipboard')
-                            <div id="kt_datatable_export_menu"
-                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                data-kt-menu="true">
-                                <div class="menu-item px-3">
-                                    <button class="menu-link px-3 tableExportBtns copyToClipboardStaff">Copy to
-                                        Clipboard</button>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <button class="menu-link px-3 tableExportBtns exportExcelStaff">Export to Excel</button>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <button class="menu-link px-3 tableExportBtns exportCsvStaff">Export to CSV</button>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <button class="menu-link px-3 tableExportBtns exportPdfStaff">Export to PDF</button>
-                                </div>
+                            Export
+                        </button>
+                        <div id="kt_datatable_export_menu"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns copyToClipboardStaff">Copy to
+                                    Clipboard</button>
                             </div>
-                        @endCan
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportExcelStaff">Export to Excel</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportCsvStaff">Export to CSV</button>
+                            </div>
+                            <div class="menu-item px-3">
+                                <button class="menu-link px-3 tableExportBtns exportPdfStaff">Export to PDF</button>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
-
             @include('pages.apps.airlines.partials.airline.approved_staff_listing')
 
         </div>
@@ -370,5 +381,55 @@
                 let message = xhr.responseJSON?.message || 'An unexpected error occurred.';
                 toastr.error(message);
             }
+
+            // Bulk Delete Staff
+            $(document).on('change', '#selectAllSTAFF', function() {
+                $('.staff-checkbox').prop('checked', $(this).is(':checked'));
+            });
+
+            // Uncheck "Select All" if any single checkbox is unchecked
+            $(document).on('change', '.staff-checkbox', function() {
+                if (!$(this).is(':checked')) {
+                    $('#selectAllSTAFF').prop('checked', false);
+                }
+            });
+
+            $(document).on('click', '.delStaffBTN', function() {
+                let selectedStaff = [];
+
+                $('.staff-checkbox:checked').each(function() {
+                    selectedStaff.push({
+                        staff_id: $(this).val(),
+                        airline_id: $(this).data('airline-id')
+                    });
+                });
+
+                if (selectedStaff.length === 0) {
+                    alert('Please select at least one staff to delete.');
+                    return;
+                }
+
+                if (!confirm("Are you sure you want to delete selected staff?")) {
+                    return;
+                }
+
+                $.ajax({
+                    url: '/delete-bulk-approve-staff',
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        staff: selectedStaff // send array of objects
+                    },
+                    success: function(response) {
+                        $.get('/get-flash-message', function(flasherHtml) {
+                            $('#flash-message-container').html(flasherHtml);
+                        });
+                        view_airline_approved_staff();
+                    },
+                    error: function() {
+                        alert("Server error occurred.");
+                    }
+                });
+            });
         </script>
     @endpush

@@ -1,5 +1,5 @@
 @can('Aircraft Registration Create')
-    <div class="add-button px-0 col-sm-6 ms-0 col-lg-4 text-md-start">
+    <div class="add-button px-0 col-sm-6 ms-0 my-2 col-lg-4 text-md-start">
         <!-- <a href="{{ url('/add-aircraft_reg') }}"> -->
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
             data-bs-target="#addNewaircraftreg">
@@ -34,16 +34,16 @@
 <div class="tab-content mb-2">
     <div class="tab-pane fade show active" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="row mt-2">
-            <div class="col searchCol ps-5">
-                <div class="d-flex align-items-center position-relative my-1">
-                    <label>Search: <input type="text" data-kt-docs-table-filter="search" id="aircraftSearch"
-                            name="datatables-search" class="input rounded py-2 w-200px ps-4 h-35px"
-                            style="border-radius: 8px !important;">
-                    </label>
-                </div>
-            </div>
+{{--            <div class="col searchCol ps-5">--}}
+{{--                <div class="d-flex align-items-center position-relative my-1">--}}
+{{--                    <label>Search: <input type="text" data-kt-docs-table-filter="search" id="aircraftSearch"--}}
+{{--                            name="datatables-search" class="input rounded py-2 w-200px ps-4 h-35px"--}}
+{{--                            style="border-radius: 8px !important;">--}}
+{{--                    </label>--}}
+{{--                </div>--}}
+{{--            </div>--}}
 
-            <div class="col-lg-8 col-sm-6 mt-2">
+            <div class="col-lg-12 col-sm-6 mt-1 m-t-1">
 
                 <div class="d-flex justify-content-end exportBtns">
                     @can('Aircraft Registration Delete')
@@ -89,14 +89,7 @@
         </div>
 
         <div class="data-table table-responsive  ">
-            {{-- <div class="scroll-buttons">
-                        <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollLeft">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        <button type="button" class="btn btn-primary btn-sm w-95px" id="scrollRight">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
-                    </div> --}}
+            
             <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
                 id="kt_table_aircraft_registration">
                 <thead class="text-center h-20px">
@@ -145,7 +138,5 @@
     <div class="tab-pane fade" id="other_operator_tab" role="tabpanel" aria-labelledby="other_operator">
         @include('pages.apps.aircraft_registration.partials.aircraft_other_operator')
     </div>
-
-
 
 </div>

@@ -83,6 +83,7 @@ class AttendaceController extends Controller
 
         StaffAttendance::create([
             'employee_id' => $employee->id,
+            'station_id' => $employee->airport_id ? $employee->airport_id : null,
             'date' => $date,
             'time_in' => $time_in,
             'status' => 'time_in',
@@ -203,6 +204,7 @@ class AttendaceController extends Controller
 
         $attendance = new StaffAttendance();
         $attendance->employee_id = $employee->id;
+        $attendance->station_id = $employee->airport_id ? $employee->airport_id : null;
         $attendance->date = now()->format('Y-m-d');
         $attendance->time_in = Carbon::now()->format('H:i');
         $attendance->status = 'time_in';
@@ -336,6 +338,7 @@ class AttendaceController extends Controller
             'reason' => $request->reason,
             'remarks' => $request->remarks,
             'created_by' => Auth::user()->id,
+            'created_by_time' => now(),
         ]);
 
         Flasher::addSuccess('Attendance record updated');
@@ -394,7 +397,7 @@ class AttendaceController extends Controller
                 return $emp ? $emp->name : '';
             })
             ->addColumn('updated_at', function ($row) {
-                return $row->updated_at ? date('Y-m-d H:i:s', strtotime($row->updated_at)) : '';
+                return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('Y-m-d H:i') : '';
             })
 
             ->addColumn('attendance_info', function ($row) {
@@ -480,6 +483,7 @@ class AttendaceController extends Controller
         $attendance->reason = $request->reason;
         $attendance->remarks = $request->remarks;
         $attendance->updated_by = Auth::user()->id;
+        $attendance->updated_by_time = now();
         $attendance->save();
 
         Flasher::addSuccess('Attendance record updated');
@@ -504,7 +508,7 @@ class AttendaceController extends Controller
         }
 
         if ($request->has('airport_id') && $request->airport_id != '') {
-            $query->where('airport_id', $request->airport_id);
+            $query->where('station_id', $request->airport_id);
         }
 
         if ($request->has('from_date') && $request->from_date != '') {

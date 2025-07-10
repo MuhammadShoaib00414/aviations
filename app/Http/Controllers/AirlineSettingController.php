@@ -9,6 +9,7 @@ use App\Models\AirlineSetting;
 use App\Models\AirlineOtpSetting;
 use App\Models\Admin\AirlineSSRSetting;
 use App\Models\Admin\ClientAirportAirlineMapping;
+use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher; // Include the Flasher facade
 
 
@@ -55,10 +56,13 @@ class AirlineSettingController extends Controller
         $otpSetting = AirlineOtpSetting::where('airline_id', $id)->get();
 
         $airlineId = $airline->id;
-        $handling_airports = Airport::whereHas('clientMappings', function ($query) use ($airlineId) {
-                $query->where('airline_id', $airlineId);
-            })
-            ->get();
+        //        $handling_airports = Airport::whereHas('clientMappings', function ($query) use ($airlineId) {
+        //            $query->where('airline_id', $airlineId);
+        //        })
+        //            ->get();
+        $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code')->where('handling_airport', 1)->get();
+
+
 
         // dd($otpSetting);
 
@@ -185,12 +189,99 @@ class AirlineSettingController extends Controller
         $airlineId = $request->airline_id;
 
         $airline = \App\Models\Admin\Airline::find($airlineId);
+        $module = Module::where('name', 'Airline Setting')->first();
+
 
         if (!$airline) {
             return back()->with('error', 'Airline not found.');
         }
         $selectedAirports = $request->input('selected_airports');
         // dd($request->all());
+        // Save Airport Setting Updated User Activity
+
+
+        $oldSettings = AirlineSetting::where('airline_id', $airline->id)
+            ->whereIn('airport_id', $request->input('selected_airports', []))
+            ->get();
+
+        $oldOtpSettings = AirlineOtpSetting::where('airline_id', $airline->id)
+            ->whereIn('airport_id', $request->input('selected_airports', []))
+            ->get();
+
+        // Prepare new values
+
+
+        $newValues = [
+            'Delay Tolerance (In Minutes)' => $request->delay_tolerance ?: 'N/A',
+            'Airline Operations Type' => $request->airline_operations_type ?: 'N/A',
+            'OTP Data' => $request->otp_data ? '✅' : '❌',
+            'OTP Data of other Operators (Callsign)' => $request->other_Operators ? '✅' : '❌',
+            'SSR for billing' => !empty($request->input('ssr', [])) ? implode(' | ', array_values($request->input('ssr', []))) : 'N/A'
+        ];
+
+        // For each airport being updated
+        foreach ($request->input('selected_airports', []) as $airportId) {
+            $changedValues = [];
+
+            // Get old values for this specific airport
+
+            $oldAirportSetting = $oldSettings->where('airport_id', $airportId)->first();
+            $oldOtpSetting = $oldOtpSettings->where('airport_id', $airportId)->first();
+            $oldSSRSetting = AirlineSSRSetting::where('airline_id', $airline->id)->first();
+
+            // Prepare old values array
+            $oldValues = [
+                'Delay Tolerance (In Minutes)' => $oldAirportSetting ? ($oldAirportSetting->delay_tol ?: 'N/A') : 'N/A',
+                'Airline Operations Type' => $oldAirportSetting ? ($oldAirportSetting->airline_operations_type ?: 'N/A') : 'N/A',
+                'OTP Data' => $oldOtpSetting ? ($oldOtpSetting->otp_data ? '✅' : '❌') : '❌',
+                'OTP Data of other Operators (Callsign)' => $oldOtpSetting ? ($oldOtpSetting->call_sign_operator ? '✅' : '❌') : '❌',
+                'SSR for billing' => $oldSSRSetting ? (!empty(json_decode($oldSSRSetting->ssr_value, true)) ? implode(' | ', json_decode($oldSSRSetting->ssr_value, true)) : 'N/A') : 'N/A'
+            ];
+
+            // Compare each field
+            foreach ($newValues as $key => $newValue) {
+                $oldValue = $oldValues[$key] ?? 'N/A';
+
+                if ($oldValue != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValue,
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+            // Only save activity if there are changes
+            if (!empty($changedValues)) {
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                // Get airport IATA code for display
+                $airportCode = Airport::find($airportId)->iata_code ?? $airportId;
+
+                SaveUserActivity([
+                    'moduleId' => $module->id,
+                    'action' => 'Updated',
+                    'createdValue' => $previousValues,
+                    'updatedValue' => $updatedValues,
+                    'name' => "Airport Setting - $airportCode",
+                    'airlineId' => $airline->id,
+                ]);
+            }
+        }
+
         if ($selectedAirports) {
             foreach ($selectedAirports as $airportId) {
                 AirlineOtpSetting::updateOrCreate(
@@ -212,6 +303,264 @@ class AirlineSettingController extends Controller
             $selectedAirports = [$request->airport_id];
         }
 
+        // Save  User Activity
+
+
+        $UserActivitiesAirlineSetting = AirlineSetting::where('airline_id', $request->airline_id)->first();
+
+        if ($UserActivitiesAirlineSetting  != null) {
+
+            // Save Airline Updated User Activity Here
+
+            $oldValues = [
+                'Flight number' => $UserActivitiesAirlineSetting->flight_numbers ? $UserActivitiesAirlineSetting->flight_numbers : 'N/A',
+                'Delay code' => $UserActivitiesAirlineSetting->delay_codes ? $UserActivitiesAirlineSetting->delay_codes : 'N/A',
+                'Flight auto created by' => $UserActivitiesAirlineSetting->flight_auto_created_by ? $UserActivitiesAirlineSetting->flight_auto_created_by : 'N/A',
+            ];
+
+            $UpdatedCabinData = [];
+
+
+            foreach (['First Class', 'Business Class', 'Economy Class', 'Premium Economy'] as $cabinType) {
+                $UpdatedCabinData[$cabinType] = $UserActivitiesAirlineSetting->cabins()
+                    ->where('cabin_type', $cabinType)
+                    ->get(['category', 'symbol'])
+                    ->toArray();
+            }
+
+            if (!empty($UpdatedCabinData)) {
+                foreach ($UpdatedCabinData as $cabinType => $entries) {
+                    foreach ($entries as  $index => $entry) {
+                        $category = $entry['category'] ?? null;
+                        $symbol = $entry['symbol'] ?? null;
+
+                        if (!empty($category) && !empty($symbol)) {
+
+                            // Category value mapping
+                            $categoryValue = match ($category) {
+                                'L/H' => 'Long Haul',
+                                'S/H' => 'Short Haul',
+                                'M/H' => 'Mid Haul',
+                                default => 'N/A'
+                            };
+
+                            $oldValues[$cabinType . ' Category ' . ($index + 1)] = $categoryValue;
+                            $oldValues[$cabinType . ' Symbol ' . ($index + 1)] = $symbol;
+                        }
+                    }
+                }
+            }
+
+
+
+            $oldValues['Weight'] = $UserActivitiesAirlineSetting->weight ? $UserActivitiesAirlineSetting->weight : 'N/A';
+            $oldValues['Distance'] = $UserActivitiesAirlineSetting->distance ? $UserActivitiesAirlineSetting->distance : 'N/A';
+            $oldValues['Pressure'] = $UserActivitiesAirlineSetting->pressure ? $UserActivitiesAirlineSetting->pressure : 'N/A';
+            $oldValues['Capacity'] = $UserActivitiesAirlineSetting->capacity ? $UserActivitiesAirlineSetting->capacity : 'N/A';
+            $oldValues['Mass'] = $UserActivitiesAirlineSetting->mass ? $UserActivitiesAirlineSetting->mass : 'N/A';
+            $oldValues['Length'] = $UserActivitiesAirlineSetting->length ? $UserActivitiesAirlineSetting->length : 'N/A';
+            $oldValues['Time'] = $UserActivitiesAirlineSetting->time ? $UserActivitiesAirlineSetting->time : 'N/A';
+
+
+
+            $newValues = [
+                'Flight number' => $request->flight_numbers ? $request->flight_numbers : 'N/A',
+                'Delay code' => $request->delay_codes ? $request->delay_codes : 'N/A',
+                'Flight auto created by' => $request->flight_auto_created_by ? $request->flight_auto_created_by : 'N/A',
+            ];
+
+            $NewValueCabinTypes = ['first_class', 'business_class', 'economy_class', 'premium_economy'];
+
+            foreach ($NewValueCabinTypes as $cabinType) {
+                $NewValueCategories = $request->input("category_{$cabinType}", []);
+                $NewValueSymbols = $request->input("symbol_{$cabinType}", []);
+
+                foreach ($NewValueCategories as $index => $category) {
+                    if (!empty($category) && isset($NewValueSymbols[$index])) {
+
+                        $categoryValue = match ($category) {
+                            'L/H' => 'Long Haul',
+                            'S/H' => 'Short Haul',
+                            'M/H' => 'Mid Haul',
+                            default => 'N/A'
+                        };
+
+                        $newValues[ucwords(str_replace('_', ' ', $cabinType)) . ' Category ' . ($index + 1)] = $categoryValue;
+                        $newValues[ucwords(str_replace('_', ' ', $cabinType)) . ' Symbol ' . ($index + 1)] = $NewValueSymbols[$index];
+                    }
+                }
+            }
+
+            $newValues['Weight'] = $request->weight ? $request->weight : 'N/A';
+            $newValues['Distance'] = $request->distance ? $request->distance : 'N/A';
+            $newValues['Pressure'] = $request->pressure ? $request->pressure : 'N/A';
+            $newValues['Capacity'] = $request->capacity ? $request->capacity : 'N/A';
+            $newValues['Mass'] = $request->mass ? $request->mass : 'N/A';
+            $newValues['Length'] = $request->length ? $request->length : 'N/A';
+            $newValues['Time'] = $request->time ? $request->time : 'N/A';
+
+
+
+
+            $allKeys = array_unique(array_merge(array_keys($oldValues), array_keys($newValues)));
+            $changedValues = [];
+
+            foreach ($allKeys as $key) {
+                $oldValue = $oldValues[$key] ?? 'N/A';
+                $newValue = $newValues[$key] ?? 'N/A';
+
+                // Compare values
+                if ($oldValue != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValue,
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+
+            if (!empty($changedValues)) {
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => "Airline Setting",
+                        'airlineId' => $airline->id,
+                    ]
+                );
+            }
+        } else {
+
+            // Save Airline Created User Activity Here
+
+            $hasAirlineSettingData = false;
+
+            if ($request->filled('flight_numbers') || $request->filled('delay_codes') || $request->filled('flight_auto_created_by')) {
+                $hasAirlineSettingData = true;
+            }
+
+            $CheckUserActivitiesCabinTypes = ['first_class', 'business_class', 'economy_class', 'premium_economy'];
+            foreach ($CheckUserActivitiesCabinTypes as $cabinType) {
+                $categories = $request->input("category_{$cabinType}", []);
+                $symbols = $request->input("symbol_{$cabinType}", []);
+
+                if ((is_array($categories) && count(array_filter($categories)) > 0) ||
+                    (is_array($symbols) && count(array_filter($symbols)) > 0)
+                ) {
+                    $hasAirlineSettingData = true;
+                    break;
+                }
+            }
+
+            $measurementFields = ['weight', 'distance', 'pressure', 'capacity', 'mass', 'length', 'time'];
+            foreach ($measurementFields as $field) {
+                if ($request->filled($field)) {
+                    $hasAirlineSettingData = true;
+                    break;
+                }
+            }
+
+            if ($hasAirlineSettingData) {
+                $CreatedValue = [
+                    ['key' => 'Flight number', 'value' =>  $request->flight_numbers ? $request->flight_numbers : 'N/A'],
+                    ['key' => 'Delay code', 'value' =>  $request->delay_codes ? $request->delay_codes : 'N/A'],
+                    ['key' => 'Flight auto created by', 'value' =>  $request->flight_auto_created_by ? $request->flight_auto_created_by : 'N/A'],
+
+                ];
+
+                $UserActivitiesCabinTypes = ['first_class', 'business_class', 'economy_class', 'premium_economy'];
+
+                foreach ($UserActivitiesCabinTypes as $cabinType) {
+                    $UserActivitiesCategories = $request->input("category_{$cabinType}", []);
+                    $UserActivitiesSymbols = $request->input("symbol_{$cabinType}", []);
+
+                    foreach ($UserActivitiesCategories as $index => $category) {
+                        if (!empty($category) && isset($UserActivitiesSymbols[$index])) {
+                            $CreatedValue[] = ['key' => ucfirst(str_replace('_', ' ', $cabinType)), 'value' => ($category == 'L/H') ? 'Long Haul' : (($category == 'S/H') ? 'Short Haul' : (($category == 'M/H') ? 'Mid Haul' : 'N/A'))];
+                            $CreatedValue[] = ['key' => 'Symbol', 'value' => $UserActivitiesSymbols[$index]];
+                        }
+                    }
+                }
+
+                $CreatedValue[] = ['key' => 'Weight', 'value' => $request->weight ? $request->weight : 'N/A'];
+                $CreatedValue[] = ['key' => 'Distance', 'value' => $request->distance ? $request->distance : 'N/A'];
+                $CreatedValue[] = ['key' => 'Pressure', 'value' => $request->pressure ? $request->pressure : 'N/A'];
+                $CreatedValue[] = ['key' => 'Capacity', 'value' => $request->capacity ? $request->capacity : 'N/A'];
+                $CreatedValue[] = ['key' => 'Mass', 'value' => $request->mass ? $request->mass : 'N/A'];
+                $CreatedValue[] = ['key' => 'Length', 'value' => $request->length ? $request->length : 'N/A'];
+                $CreatedValue[] = ['key' => 'Time', 'value' => $request->time ? $request->time : 'N/A'];
+
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Created',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  "Airline Setting",
+                        'airlineId' => $airline->id,
+                    ]
+                );
+            }
+
+
+
+            // Save Airport Setting Created User Activity
+
+            $hasAirportSettingData = false;
+
+            if ($request->filled('delay_tolerance') || $request->filled('airline_operations_type') || $request->filled('otp_data') || $request->filled('other_Operators') || !empty($request->input('ssr', []))) {
+                $hasAirportSettingData = true;
+            }
+
+
+            if ($hasAirportSettingData) {
+                $AirUserActivityAirport = Airport::whereIn('id', $request->input('selected_airports'))->pluck('iata_code')->toArray();
+
+                $CreatedValue = [
+                    ['key' => 'Airports', 'value' =>  !empty($AirUserActivityAirport) ? implode(' | ', $AirUserActivityAirport) : 'N/A'],
+                    ['key' => 'Delay Tolerance (In Minutes)', 'value' =>  $request->delay_tolerance ? $request->delay_tolerance : 'N/A'],
+                    ['key' => 'Airline Operations Type', 'value' =>  $request->airline_operations_type ? $request->airline_operations_type : 'N/A'],
+                    ['key' => 'OTP Data', 'value' =>  $request->otp_data ? '✅'  : '❌'],
+                    ['key' => 'OTP Data of other Operators (Callsign)', 'value' =>  $request->other_Operators ? '✅'  : '❌'],
+                    ['key' => 'SSR for billing', 'value' =>  !empty($request->input('ssr', [])) ? implode(' | ', array_values($request->input('ssr', []))) : 'N/A'],
+
+                ];
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Created',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  "Airport Setting",
+                        'airlineId' => $airline->id,
+                    ]
+                );
+            }
+        }
+
+
         foreach ($selectedAirports as $airportId) {
             $airlineSetting = AirlineSetting::updateOrCreate(
                 [
@@ -224,6 +573,13 @@ class AirlineSettingController extends Controller
                     'delay_codes' => $request->delay_codes,
                     'airline_operations_type' => $request->airline_operations_type,
                     'flight_auto_created_by' => $request->flight_auto_created_by,
+                    'weight' => $request->weight,
+                    'pressure' => $request->pressure,
+                    'distance' => $request->distance,
+                    'capacity' => $request->capacity,
+                    'mass' => $request->mass,
+                    'length' => $request->length,
+                    'time' => $request->time,
                 ]
             );
 
@@ -272,9 +628,9 @@ class AirlineSettingController extends Controller
             ->where('airport_id', $request->airport_id)
             ->first();
 
-      $otpSetting = AirlineOtpSetting::where('airline_id', $request->airline_id)
-      ->where('airport_id', $request->airport_id)
-      ->first();
+        $otpSetting = AirlineOtpSetting::where('airline_id', $request->airline_id)
+            ->where('airport_id', $request->airport_id)
+            ->first();
         //  dd($otpSetting);
         // Initialize an array to hold cabin data
         $cabinData = [];

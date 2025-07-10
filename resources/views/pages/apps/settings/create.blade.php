@@ -5547,7 +5547,7 @@
             <div class="col-lg-3 col-sm-6">
                 <div class="d-flex">
                     <label class="w-115px text-end pe-3">Logout Time</label>
-                    <select name="logout_time" class="input rounded w-150px" required>
+                    <select name="logout_time" class="input rounded w-150px">
                         <option value="">Select Time</option>
                         <option value="15">15 Minutes</option>
                         <option value="30">30 Minutes</option>

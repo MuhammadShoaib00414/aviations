@@ -7,6 +7,8 @@ use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use Flasher\Laravel\Facade\Flasher;
 use App\Models\EmailNotificationFhr;
+use App\Models\Module;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -23,7 +25,9 @@ class EmailNotificationFhrController extends Controller
                 MAX(disabled) as disabled,
                 MAX(notes) as notes,
                 MAX(created_by) as created_by,
+                MAX(created_by_time) as created_by_time,
                 MAX(updated_by) as updated_by,
+                MAX(updated_by_time) as updated_by_time,
                 MAX(created_at) as created_at,
                 MAX(updated_at) as updated_at,
                 MAX(atd_minutes) as atd_minutes')  // Add this line
@@ -38,7 +42,7 @@ class EmailNotificationFhrController extends Controller
                     if ($row->airline && file_exists(public_path('storage/airline_img/' . $row->airline->picture))) {
                         return $row->airline && isset($row->airline->picture)
                             ? '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->airline_id]) . '">
-                            <img src="' . asset('storage/airline_img/' . $row->airline->picture) . '" width="100px" data-bs-toggle="tooltip" data-bs-placement="right"
+                            <img src="' . asset('storage/airline_img/' . $row->airline->picture) . '" style="max-width: 80px; max-height: 28px;" data-bs-toggle="tooltip" data-bs-placement="right"
                                         data-bs-custom-class="custom-tooltip" data-bs-title="' . $row->airline->name . '">
                           </a>'
                             : 'N/A';
@@ -76,21 +80,21 @@ class EmailNotificationFhrController extends Controller
                     }
                 })
                 ->addColumn('created_at_formatted', function ($row) {
-                    return $row->created_at ? $row->created_at->format('d M y H:i') : '';
+                    return $row->created_by_time ? Carbon::parse($row->created_by_time)->format('d M y H:i') : '';
                 })
                 ->addColumn('updated_at_formatted', function ($row) {
-                    return $row->updated_at ? $row->updated_at->format('d M y H:i') : '';
+                    return $row->updated_by_time ? Carbon::parse($row->updated_by_time)->format('d M y H:i') : '';
                 })
                 ->addColumn('actions', function ($row) {
                     $firstId = EmailNotificationFhr::where('name', $row->name)
                         ->where('airline_id', $row->airline_id)
                         ->first()->id;
                     $buttons = '';
-                    if(auth()->user()->can('FHR Edit')){
+                    if (auth()->user()->can('FHR Edit')) {
 
                         $buttons .= '<button type="button" class="editBtn w-45px rounded-start" data-id="' . $firstId . '">Edit</button>';
                     }
-                    if(auth()->user()->can('FHR Delete')){
+                    if (auth()->user()->can('FHR Delete')) {
 
                         $buttons .= '<button type="button" class="deleteBtn w-45px rounded-end" data-id="' . $firstId . '">Delete</button>';
                     }
@@ -101,7 +105,7 @@ class EmailNotificationFhrController extends Controller
         }
 
         $handling_airports = Airport::where('handling_airport', 1)->get();
-        $airlines = Airline::all();
+        $airlines = Airline::orderBy('name', 'asc')->get();
         return view('pages.apps.emailNotification.fhr', compact('airlines', 'handling_airports'));
     }
 
@@ -116,6 +120,7 @@ class EmailNotificationFhrController extends Controller
             'notes' => 'nullable|string',
             'atd_minutes' => 'nullable|integer',
         ]);
+
 
         if (!is_array($request->airpot_ids)) {
             return response()->json(['success' => false, 'message' => 'Invalid data format']);
@@ -141,9 +146,51 @@ class EmailNotificationFhrController extends Controller
                     'disabled' => $request->has('disabled'),
                     'notes' => $request->notes,
                     'created_by' => Auth::id(),
-                    'updated_by' => Auth::id()
+                    'created_by_time' => now(),
                 ]);
             }
+
+
+            $airline = $request->filled('airline_id') ? Airline::find($request->airline_id) : '';
+
+            $CreatedValue = [
+                ['key' => 'Name', 'value' =>  $request->filled('name') ? $request->name : 'N/A'],
+                ['key' => 'Airline', 'value' =>  $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A'],
+            ];
+
+            foreach ($request->airpot_ids as $item) {
+                if (!is_array($item)) continue;
+
+                $airport_id = key($item);
+                $email = current($item);
+
+                $airport = Airport::find($airport_id);
+
+                $CreatedValue[] = [
+                    'key' => $airport != null ? $airport->iata_code : '',
+                    'value' => $email,
+                ];
+            }
+
+            $CreatedValue[] = ['key' => 'ATA Minutes', 'value' => $request->filled('atd_minutes') ? $request->atd_minutes : 'N/A'];
+            $CreatedValue[] = ['key' => 'Notes', 'value' => $request->filled('notes') ? $request->notes : 'N/A'];
+            $CreatedValue[] = ['key' => 'Disabled', 'value' => $request->filled('disabled') && $request->disabled == 'on' ? '✅' : '❌'];
+
+
+
+
+            $module = Module::where('name', 'FHR')->first();
+
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  $request->filled('name') ? $request->name : 'N/A',
+                ]
+            );
         }
 
         Flasher::addSuccess('FHR created');
@@ -173,6 +220,101 @@ class EmailNotificationFhrController extends Controller
         $originalName = $originalFhr->name;
         $originalAirlineId = $originalFhr->airline_id;
 
+        // Save User Activity Here
+
+        $airline = $originalFhr->airline_id != null ? Airline::find($originalFhr->airline_id) : null;
+
+        $oldValues = [
+            'Name' => $originalFhr->name != null ? $originalFhr->name : 'N/A',
+            'Airline' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A',
+        ];
+
+        $oldEmailNotifications = EmailNotificationFhr::where('name', $originalName)
+            ->where('airline_id', $originalAirlineId)
+            ->get();
+
+        foreach ($oldEmailNotifications as $item) {
+            $oldAirport = $item->airport_id != null ? Airport::find($item->airport_id) : null;
+
+            $oldValues[($oldAirport != null) ? $oldAirport->iata_code : 'N/A'] =
+                $item->emails ? implode(', ', json_decode($item->emails, true)) : 'N/A';
+        }
+
+        $oldValues['ATD Minutes'] = $originalFhr->atd_minutes != null ? $originalFhr->atd_minutes : 'N/A';
+        $oldValues['Notes'] = $originalFhr->notes != null ? $originalFhr->notes : 'N/A';
+        $oldValues['Disabled'] = $originalFhr->disabled != null && $originalFhr->disabled  ? '✅' : '❌';
+
+
+        $newAirline = $request->filled('airline_id') ? Airline::find($request->airline_id) : '';
+
+        $newValues = [
+            'Name' => $originalFhr->name != null ? $originalFhr->name : 'N/A',
+            'Airline' => $newAirline != null ? ($newAirline->name != null ? ucwords($newAirline->name) : strtoupper($newAirline->icao) . ' (' . strtoupper($newAirline->iata) . ')')  : 'N/A',
+        ];
+
+        foreach ($request->airpot_ids as $item) {
+            if (!is_array($item)) continue;
+
+            $airport_id = key($item);
+            $email = current($item);
+
+            $airport = Airport::find($airport_id);
+            $newValues[$airport != null ? $airport->iata_code : ''] = $email;
+        }
+
+
+        $newValues['ATD Minutes'] = $request->atd_minutes != null ? $request->atd_minutes : 'N/A';
+        $newValues['Notes'] = $request->notes != null ? $request->notes : 'N/A';
+        $newValues['Disabled'] = $request->disabled != null && $request->disabled  ? '✅' : '❌';
+
+        $allKeys = array_unique(array_merge(array_keys($oldValues), array_keys($newValues)));
+        $changedValues = [];
+
+        foreach ($allKeys as $key) {
+            $oldValue = $oldValues[$key] ?? 'N/A';
+            $newValue = $newValues[$key] ?? 'N/A';
+
+            // Compare values
+            if ($oldValue != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValue,
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'FHR')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $request->filled('name') ? $request->name : 'N/A',
+                ]
+            );
+        }
+
         // Delete existing entries for this FHR group
         EmailNotificationFhr::where('name', $originalName)
             ->where('airline_id', $originalAirlineId)
@@ -201,7 +343,8 @@ class EmailNotificationFhrController extends Controller
                     'atd_minutes' => $request->atd_minutes,
                     'disabled' => $request->has('disabled'),
                     'notes' => $request->notes,
-                    'updated_by' => Auth::id()
+                    'updated_by' => Auth::id(),
+                    'updated_by_time' => now()
                 ]);
             }
         }
@@ -260,6 +403,18 @@ class EmailNotificationFhrController extends Controller
     public function destroy(int $id)
     {
         $fhr = EmailNotificationFhr::where('id', $id)->first();
+
+        // Save User Activity Here
+
+        $module = Module::where('name', 'FHR')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  $fhr->name != null ? $fhr->name : '',
+            ]
+        );
 
         try {
             $fhr->forceDelete();

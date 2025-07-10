@@ -57,7 +57,7 @@
                 <button class="rounded border-0 py-2 px-5 px-lg-4 text-nowrap fw-medium mt-md-1 mt-2"
                     id="addServicesToAirport">
                     <span class="rounded-2 me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add Services To All Airports
+                    Add SLA to Airport
                 </button>
                 @endcan
             </div>
@@ -187,7 +187,7 @@
                                     <option value="select-all">Select All</option>
                                     @foreach ($airport1 as $codes)
                                         <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
-                                            data-iata="{{ $codes->iata_code }}">
+                                            data-iata="{{ $codes->iata_code }}"  {{ count($airport1) === 1 ? 'selected' : '' }}>
                                             {{ $codes->icao_code }} | {{ $codes->iata_code }}
                                         </option>
                                     @endforeach
@@ -204,10 +204,11 @@
                                     data-close-on-select="false" data-placeholder="Select Service"
                                     data-allow-clear="true" multiple="multiple">
                                     <option value="select-all">Select All</option>
-                                    @foreach ($services as $service)
-                                        <option value="{{ $service->id }}" data-abbr="{{ $service->abbr }}">
-                                            {{ $service->abbr }}</option>
-                                    @endforeach
+{{--                                    @foreach ($services as $service)--}}
+{{--                                        <option value="{{ $service->id }}" data-abbr="{{ $service->abbr }}"--}}
+{{--                                            {{ in_array($service->id, $save_service ?? []) ? 'selected' : '' }}>--}}
+{{--                                            {{ $service->abbr }}</option>--}}
+{{--                                    @endforeach--}}
                                 </select>
                             </div>
                         </div>
@@ -830,14 +831,26 @@
 
 
                         <div class="col-lg-2 mt-3">
+{{--                            <div class="input-group">--}}
+{{--                                <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id"--}}
+{{--                                    class="select2 input rounded aircraft_type_id">--}}
+{{--                                    <option value="select-all">Select All</option>--}}
+{{--                                    @if (isset($aircraft_types) && count($aircraft_types) > 0)--}}
+{{--                                        @foreach ($aircraft_types as $aircraft_type)--}}
+{{--                                            <option value="{{ $aircraft_type->id }}">{{ $aircraft_type->name }}--}}
+{{--                                            </option>--}}
+{{--                                        @endforeach--}}
+{{--                                    @endif--}}
+{{--                                </select>--}}
+{{--                                <label class="user-label aircraft_type">A/C Type</label>--}}
+{{--                            </div>--}}
                             <div class="input-group">
                                 <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id"
-                                    class="select2 input rounded aircraft_type_id">
+                                        class="input rounded aircraft_type_data select2-aircraft">
                                     <option value="select-all">Select All</option>
                                     @if (isset($aircraft_types) && count($aircraft_types) > 0)
                                         @foreach ($aircraft_types as $aircraft_type)
-                                            <option value="{{ $aircraft_type->id }}">{{ $aircraft_type->name }}
-                                            </option>
+                                            <option value="{{ $aircraft_type->id }}">{{ $aircraft_type->name }}</option>
                                         @endforeach
                                     @endif
                                 </select>
@@ -1682,6 +1695,114 @@
 
 @push('scripts')
     <script>
+        $(document).ready(function () {
+            // $('.select2-aircraft').select2({
+            //     placeholder: "Select Aircraft Type",
+            //     allowClear: true,
+            //     width: '100%',
+            //     dropdownParent: $('#serviceSettingModal') // Replace this with your actual modal ID
+            // }).on('select2:select', function (e) {
+            //     const selected = e.params.data.id;
+            //     const $this = $(this);
+            //
+            //     if (selected === 'select-all') {
+            //         $this.find('option:not([value="select-all"])').prop('selected', true);
+            //         $this.trigger('change.select2');
+            //     }
+            // }).on('select2:unselect', function (e) {
+            //     const unselected = e.params.data.id;
+            //     const $this = $(this);
+            //
+            //     if (unselected !== 'select-all') {
+            //         $this.find('option[value="select-all"]').prop('selected', false);
+            //         $this.trigger('change.select2');
+            //     }
+            // });
+
+            // $('.select2-aircraft').select2({
+            //     placeholder: "Select A/C Type",
+            //     allowClear: true,
+            //     dropdownAutoWidth: true,
+            //     dropdownParent: $('#serviceSettingModal')
+            // });
+            //
+            // $('.select2-aircraft').on('select2:select', function(e) {
+            //     const selectedValue = e.params.data.id;
+            //     const $select = $(this);
+            //
+            //     if (selectedValue === 'select-all') {
+            //         $select.find('option:not([value="select-all"])').prop('selected', true);
+            //         $select.find('option[value="select-all"]').prop('selected', false);
+            //         $select.trigger('change');
+            //     }
+            // });
+
+            $('.select2-aircraft').select2({
+                placeholder: "Select A/C Type",
+                allowClear: true,
+                dropdownAutoWidth: true,
+                dropdownParent: $('#serviceSettingModal')
+            });
+
+            $('.select2-aircraft').on('change', function() {
+                const $select = $(this);
+                const selectedValues = $select.val() || [];
+
+                if (selectedValues.includes("select-all")) {
+                    $select.find('option').prop('selected', true);
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false);
+                }
+
+                $select.trigger('change.select2');
+            });
+
+            $('.select2-aircraft').on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                if (anyOptionUnselected) {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                // if (selectedOptions > 0) {
+                //     $select.next('span.select2').find('ul').html(
+                //         `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                //     );
+                // } else {
+                //     $select.next('span.select2').find('ul').html('');
+                // }
+
+                if (selectedOptions > 0) {
+                    const $selection = $select.next('span.select2').find('ul');
+
+                    if ($selection.length) {
+                        $selection.html(`<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                    }
+                } else {
+                    const $selection = $select.next('span.select2').find('ul');
+
+                    if ($selection.length) {
+                        $selection.html('');
+                    }
+                }
+            });
+        });
+    </script>
+
+
+
+    <script>
         {{-- Arrival Service Append Child --}}
         document.getElementById("arivalAddBtn").addEventListener("click", function() {
             let arrivalChildContainer = document.getElementById("arrivalChildContainer");
@@ -2269,7 +2390,8 @@
             $('.aircraft_type_ids').select2({
                 placeholder: "Select A/C Type",
                 allowClear: true,
-                dropdownAutoWidth: true
+                dropdownAutoWidth: true,
+                dropdownParent: $('#serviceSettingModal')
             });
 
             $('.aircraft_type_ids').on('change', function() {
@@ -2303,12 +2425,26 @@
                     $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
                 }
 
+                // if (selectedOptions > 0) {
+                //     $select.next('span.select2').find('ul').html(
+                //         `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                //     );
+                // } else {
+                //     $select.next('span.select2').find('ul').html('');
+                // }
+
                 if (selectedOptions > 0) {
-                    $select.next('span.select2').find('ul').html(
-                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
-                    );
+                    const $selection = $select.next('span.select2').find('ul');
+
+                    if ($selection.length) {
+                        $selection.html(`<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                    }
                 } else {
-                    $select.next('span.select2').find('ul').html('');
+                    const $selection = $select.next('span.select2').find('ul');
+
+                    if ($selection.length) {
+                        $selection.html('');
+                    }
                 }
             });
 
@@ -3313,6 +3449,11 @@
 
     <script>
         $(document).ready(function() {
+
+            if ($('#airportIds').val()?.length > 0) {
+                fetchServicesFromAirports();
+            }
+
             function initializeSelect2(selector, formatOption, formatSelection) {
                 $(selector).select2({
                     dropdownAutoWidth: true,
@@ -3337,7 +3478,7 @@
             function formatSelection(option, type) {
                 if (!option.id) return option.text;
                 return option.text === "Select All" ? "Select All" :
-                    `${option.element.dataset.icao ? option.element.dataset.icao + ' | ' : ''}${option.element.dataset.iata || option.text}`;
+                    `${option.element.dataset.iata ? option.element.dataset.iata + ' | ' : ''}${option.element.dataset.icao || option.text}`;
             }
 
             function handleSelectAll(selector) {
@@ -3383,6 +3524,64 @@
 
             updateSelectAllState('#airportIds');
             updateSelectAllState('#service_id');
+
+
+            function fetchServicesFromAirports() {
+                const selectedAirports = $('#airportIds').val();
+                const airline_id = "{{ $airline->id }}";
+
+                if (!selectedAirports || selectedAirports.length === 0) {
+                    $('#service_id').empty().trigger('change');
+                    return;
+                }
+
+                $.ajax({
+                    url: "{{ route('admin.sla.fetchServicesByAirport') }}",
+                    method: "GET",
+                    data: {
+                        airport_ids: selectedAirports,
+                        airline_id: airline_id,
+                    },
+                    success: function (response) {
+                        const services = response.services;
+                        const $serviceSelect = $('#service_id');
+
+                        // Remove old options
+                        $serviceSelect.empty();
+
+                        // Add "Select All" first
+                        $serviceSelect.append('<option value="select-all">Select All</option>');
+
+                        // Add new service options
+                        services.forEach(function (service) {
+                            $serviceSelect.append(
+                                `<option value="${service.id}" data-abbr="${service.abbr}">${service.abbr}</option>`
+                            );
+                        });
+
+                        // Destroy old Select2
+                        $serviceSelect.select2('destroy');
+
+                        // ✅ Reinitialize with formatting
+                        initializeSelect2('#service_id',
+                            option => formatOption(option, 'service'),
+                            option => formatSelection(option, 'service')
+                        );
+                        handleSelectAll('#service_id');
+                        updateSelectAllState('#service_id');
+                    },
+                    error: function (xhr) {
+                        console.error("Error fetching services:", xhr);
+                    }
+                });
+            }
+
+// 🔁 Trigger on change
+            $('#airportIds').on('change', fetchServicesFromAirports);
+   //
+   // // 🔁 Also trigger on opening dropdown (click)
+   //          $('#airportIds').on('select2:opening', fetchServicesFromAirports);
+
         });
         var airlineId = window.location.pathname.split('/').pop();
         var Slatables;
@@ -3694,8 +3893,8 @@
             // Airline Service Modal Hidden Work Here
             $('#addServicesToAirportModal').on('hidden.bs.modal' , function(){
                 $('#addServicesToAirportForm')[0].reset();
-                $('#airportIds').val('').trigger('change');
-                $('#service_id').val('').trigger('change');
+                // $('#airportIds').val('').trigger('change');
+                // $('#service_id').val('').trigger('change');
 
             })
 
@@ -4329,30 +4528,44 @@
                 $('input[type="text"][name="effective_to"]').val('');
             }
 
-            $('#kt_table_handling_airline_sla').on('click', '.deleteBtn-sla', function(e) {
-                e.preventDefault();
-                var deleteUrl = $(this).data('url');
-                var result = confirm("Are you sure you want to delete this record?");
 
-                if (result) {
-                    axios.delete(deleteUrl)
-                        .then(function(response) {
+            $('#kt_table_handling_airline_sla').on('click', '.deleteBtn-sla', function (e) {
+                e.preventDefault();
+
+                const deleteUrl = $(this).data('url'); // ✅ Correct route here
+                const rowData = Slatables.row($(this).closest('tr')).data();
+                const rowId = rowData.id;
+
+                const isParent = rowData.is_parent === true;
+                const deleteType = isParent ? 'parent' : 'child';
+
+                const confirmMessage = isParent
+                    ? 'Are you sure you want to delete this record?'
+                    : 'Are you sure you want to delete this record?';
+
+                if (confirm(confirmMessage)) {
+                    axios.delete(deleteUrl, {
+                        data: {
+                            delete_type: deleteType,
+                            row_id: rowId
+                        }
+                    })
+                        .then(response => {
                             if (response.data.success) {
                                 $('#flash-message-container').html(response.data.flasher);
-                                var $section = $('#airport-filter');
-                                $section.load(window.location.href + ' #airport-filter > *');
                                 Slatables.ajax.reload();
                             } else {
-                                $('#flash-message-container').html(response.data.flasher);
+                                alert("Deletion failed.");
                             }
                         })
-                        .catch(function(error) {
-                            console.error('Error deleting record:', error);
-                            $('#flash-message-container').html(
-                                '<div class="error">An error occurred while deleting.</div>');
+                        .catch(error => {
+                            console.error(error);
+                            alert("An error occurred during deletion.");
                         });
                 }
             });
+
+
 
             // When Click On Service Setting
             $(document).on('click', '.serviceSetting', function() {
@@ -4663,7 +4876,7 @@
                     $(".aircraftChildContainer, #wideBodyChildContainer, #narrowBodyChildContainer, .bookedLoadChildContainer")
                         .html('');
 
-                    // resetFields();
+                    resetFields();
                     $("#editservicesSla").modal("hide");
                     $("#airline_sla_service_id").val(airline_sla_service_id);
                     $("#serviceSettingModal").modal("show");
@@ -5551,6 +5764,7 @@
             });
 
             $(document).on('submit', '#serviceSettingForm', function(e) {
+                console.log('as');
                 e.preventDefault();
                 // Get Service Type
                 const serviceType = $('#current_service_type').val();
@@ -5932,6 +6146,10 @@
                     toastr.error("", "No radio button is selected.", '');
                 }
             });
+
+
+
+
 
         });
     </script>

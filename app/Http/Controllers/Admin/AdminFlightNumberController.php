@@ -12,6 +12,7 @@ use Spatie\Permission\Models\Role;
 use Yajra\DataTables\Facades\DataTables;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
+use App\Models\Module;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
@@ -26,7 +27,7 @@ class AdminFlightNumberController extends Controller
 
         try {
             if ($request->ajax()) {
-                $query = FlightNumber::with('airline:id,name,icao,iata', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'flightType:id,name,code');
+                $query = FlightNumber::orderBy('flight_info', 'asc')->with('airline:id,name,icao,iata', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'flightType:id,name,code');
 
                 if ($request->has('airline_id')) {
                     $query->whereIn('airline_id', $request->airline_id);
@@ -218,6 +219,35 @@ class AdminFlightNumberController extends Controller
                     // 'duration'              =>  $request->duration,
                     'distance'              =>  $request->distance,
                 ]);
+                // Save User Activity Here
+
+                $depAirport = $request->filled('departure_airport_id') ? Airport::find($request->departure_airport_id) : null;
+                $arrAirport = $request->filled('arrival_airport_id') ? Airport::find($request->arrival_airport_id) : null;
+                $flightType = $flight_type_id != null ? Flighttype::find($flight_type_id) : null;
+
+                $CreatedValue = [
+                    ['key' => 'Airline', 'value' => $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A'],
+                    ['key' => 'Flight Number', 'value' =>  $flight_info ? $flight_info : 'N/A'],
+                    ['key' => 'Direction', 'value' =>  $request->bound ? $request->bound : 'N/A'],
+                    ['key' => 'Departure Airport', 'value' =>  $depAirport ? ($depAirport->name != null ? ucwords($depAirport->name) : strtoupper($depAirport->iata_code) . ' (' . strtoupper($depAirport->icao_code) . ')') : 'N/A'],
+                    ['key' => 'Arrival Airport', 'value' =>  $arrAirport ? ($arrAirport->name != null ? ucwords($arrAirport->name) : strtoupper($arrAirport->iata_code) . ' (' . strtoupper($arrAirport->icao_code) . ')') : 'N/A'],
+                    ['key' => 'Distance', 'value' =>  $request->distance ? $request->distance . ' Km' : 'N/A'],
+                    ['key' => 'Flight type', 'value' =>  $flightType ? $flightType->code : 'N/A'],
+                ];
+
+                $module = Module::where('name', 'Flight Numbers')->first();
+
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Created',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  $flight_info ? $flight_info : 'N/A',
+                    ]
+                );
+
                 if (!empty($flight_number)) {
                     $reply  =   1;
                     Flasher::addSuccess('Flight number added.');

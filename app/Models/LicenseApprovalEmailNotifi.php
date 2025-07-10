@@ -38,12 +38,15 @@ class LicenseApprovalEmailNotifi extends Model
         static::creating(function ($model) {
             if (Auth::check()) {
                 $model->created_by = Auth::user()->name;
+                $model->created_by_time = now();
             }
         });
 
         static::updating(function ($model) {
             if (Auth::check()) {
                 $model->updated_by = Auth::user()->name;
+                $model->updated_by_time = now();
+
             }
         });
     }

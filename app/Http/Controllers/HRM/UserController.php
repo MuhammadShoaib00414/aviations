@@ -311,6 +311,7 @@ class UserController extends Controller
 
     public function editprofile(Request $request)
     {
+
         $employee = Employee::where('email', $request->email)->first();
         $employee->airport_id = $request->airports_id;
         $employee->shift_id = $request->shift_id;
@@ -319,6 +320,14 @@ class UserController extends Controller
         //        $id = $employee['id'];
         $userDetail = \Auth::user();
         $employeeUser = User::find($employee->user_id);
+        if($request->demail){
+            $employeeUser->email = $request->demail;
+        }else{
+            $employeeUser->email = $request->email;
+        }
+//        $employeeUser->email = $request->demail;
+        $employeeUser->save();
+
         $previousUrl = URL::previous();
 
         $name = $request->input('first_name') . ' ' . $request->input('last_name');
@@ -331,7 +340,6 @@ class UserController extends Controller
                     'name' => 'required',
 //                    'gender' => 'required',
 //                    'company_doj' => 'required',
-                    // 'email' => 'required|unique:users',
                     // 'password' => 'required',
 //                    'report_id' => 'required',
 //                    'airports_id' => 'required'
@@ -371,7 +379,7 @@ class UserController extends Controller
                 'company' => $request->contractor == 0 ? $request->input('company') : null,
                 'company_id' => $request->contractor == 1 ? $request->input('company_id') : null,
                 'contractor' => $request->input('contractor'),
-                'gender' => $request->input('gender'),
+                'gender_id' => $request->input('gender'),
                 'report_id' => $request->input('report_id'),
                 'alternate_report_to' => $request->input('alternate_report_to'),
                 'designated_approver' => $request->input('designated_approver'),
@@ -384,14 +392,6 @@ class UserController extends Controller
             ]);
 
 
-
-
-            // Sync the selected airports with the employee
-            // $employee->airports()->sync($selectedAirportIds);
-
-            // Optionally, you might want to add validation or error handling here
-            // If the update is successful, you can redirect the user back
-
             $user = User::find($employee->user_id);
 
             $role = Role::where('name', $request->position_role)->first();
@@ -403,7 +403,7 @@ class UserController extends Controller
 
             $user->update([
                 'airport_id' => $request->airports_id ?? null,
-                'type' => $role->name
+                'type' => $role->name,
             ]);
 
             $user->syncRoles([$newRole->name]);
@@ -413,6 +413,7 @@ class UserController extends Controller
         } elseif ($employee && $request->user_profile == 'profile_detail') {
 
             $employee->update([
+
                 'tax_code' => $request->tax_code,
                 'passport_no' => $request->passport_no,
                 'passport_doi' => $request->passport_doi,

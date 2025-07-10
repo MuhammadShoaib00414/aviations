@@ -2,21 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin\Aircraft;
-use App\Models\Admin\AircraftType;
+use Carbon\Carbon;
+use App\Models\Admin\Flight;
+use Illuminate\Http\Request;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Country;
-use App\Models\Admin\Flight;
-use App\Models\ClientConfiguration;
+use App\Models\Admin\Aircraft;
 use App\Models\FlightPosition;
-use Carbon\Carbon;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use App\Jobs\SyncFlightPositionDataJob;
-use App\Jobs\SyncAircraftDataJob;
 use App\Jobs\SyncFlightDataJob;
-use Illuminate\Support\Facades\Cache;
+use App\Jobs\SyncAircraftDataJob;
+use App\Models\Admin\AircraftType;
+use Illuminate\Support\Facades\DB;
+use App\Models\ClientConfiguration;
+use Illuminate\Support\Facades\Http;
 use App\Models\Admin\FlightSequences;
+use Illuminate\Support\Facades\Cache;
+use App\Jobs\SyncFlightPositionDataJob;
 
 class FlightPositionController extends Controller
 {
@@ -25,9 +26,9 @@ class FlightPositionController extends Controller
      */
 
 
-    public function index()
+    public function index(Request $request)
     {
-      
+        $flight_id = $request->get('flight_id');
         $now = Carbon::now();
         $date = $now->toDateString(); // e.g., '2025-05-15'
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
@@ -39,7 +40,7 @@ class FlightPositionController extends Controller
             ->whereDate('scheduled_arrival_time', $date)
             ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
             ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString())
-            ->where('airline_id', '=', 49)
+            // ->where('airline_id', '=', 49)
             ->select('id as flight_id', 'flight_info')
             // ->limit(1)
             ->where(function ($query) use ($h_airports) {
@@ -48,55 +49,15 @@ class FlightPositionController extends Controller
             })
             ->pluck('flight_id')->toArray();
 
-// dd($flights_id);
-        $timelineData = $this->getTimelineData(request(),$flights_id);
-        $loginLocations =json_decode($timelineData->getContent(), true)['jsonData'];
+        // dd($flights_id);
+        $timelineData = $this->getTimelineData(request(), $flights_id);
+        $loginLocations = json_decode($timelineData->getContent(), true)['jsonData'];
         // dd($loginLocations);
         $currentDate = Carbon::now();
         $today = $currentDate->format('l, d F Y');
-        // $loginLocations = DB::table('flight_positions')
-        //     ->leftJoin('flights', 'flight_positions.flight_id', '=', 'flights.id')
-        //     ->leftJoin('airline', 'flights.airline_id', '=', 'airline.id')
-        //     ->leftJoin('aircraft', 'flights.aircraft_id', '=', 'aircraft.id')
-        //     ->leftJoin('aircraft_types', 'aircraft_types.id', '=', 'flights.aircraft_type_id')
-        //     ->select(
-        //         'flight_positions.lat',
-        //         'flight_positions.lon',
-        //         'flight_positions.fr24_id',
-        //         'flight_positions.label',
-        //         'flight_positions.ac_type',
-        //         'flight_positions.route',
-        //         'flight_positions.reg',
-        //         'flight_positions.callsign',
-        //         'flight_positions.flight',
-        //         'flight_positions.operator',
-        //         'flight_positions.schd_from',
-        //         'flight_positions.schd_to',
-        //         'flight_positions.last_updated_date',
-        //         'flights.flight_info',
-        //         'flights.call_sign',
-        //         'flights.std',
-        //         'flights.sta',
-        //         'flights.flight_number_id',
-        //         'flights.scheduled_arrival_time',
-        //         'flights.scheduled_departure_time',
-        //         'airline.picture',
-        //         'aircraft.name',
-        //         'aircraft_types.icao'
-        //     )
-        //     ->whereIn('flight_positions.flight_id', $flights_id)
-        //     ->orderByDesc('flight_positions.created_at')
-        //     ->get();
-
-        // foreach ($loginLocations as $flight) {
-        //     $timingData = $this->processFlightTimings($flight, $h_airports);
-        //     dd($timingData);
-        //     $delayTime = $timingData['delayTime'];
-        //     $delay_color = $timingData['delay_color'];
-        //     $tooltip_timings = $timingData['tooltip_timings'];
-        // }
+       
         $airports = Airport::where('handling_airport', 1)->get();
-        
+
         // Get all airports with coordinates for map display
         $allAirports = Cache::remember('all_airports_map', 7200, function () {
             return Airport::whereNotNull('latitude')
@@ -104,7 +65,7 @@ class FlightPositionController extends Controller
                 ->whereNotNull('iata_code')
                 ->select(['id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude', 'city', 'country_id', 'handling_airport'])
                 ->with('country:id,name')
-                ->limit(500) // Move limit before get()
+                // ->limit(500) // Move limit before get()
                 ->get()
                 ->map(function ($airport) {
                     return [
@@ -120,23 +81,62 @@ class FlightPositionController extends Controller
                     ];
                 });
         });
-        
+
         $lastItem = end($loginLocations);
         $lastUpdatedTime = $lastItem['flight_position']['last_updated_date'] ?? null;
-        $lastUpdatedTime = Carbon::parse($lastUpdatedTime)->diffForHumans();
-        
+        $lastUpdatedTime = Carbon::parse($lastUpdatedTime)->setTimezone('UTC')->format('d-M-Y H:i:s \U\T\C'); 
+        $latlong = $this->getCountryCoordinates();
+        $code = ClientConfiguration::first()->value('country_code');
+
         // dd($loginLocations);
-        return view('pages.apps.airport-map-view.index', compact('loginLocations', 'today', 'airports','country_name','lastUpdatedTime', 'allAirports'));
+        return view('pages.apps.airport-map-view.index', compact('latlong','loginLocations', 'today', 'airports', 'country_name', 'lastUpdatedTime', 'allAirports','code'));
     }
 
-    public function getTimelineData(Request $request,$flights_id)
+    public function getCountryCoordinates()
     {
        
-        
+        $code = ClientConfiguration::first()->value('country_code') ?? 'DE';
+        if ($code == "GD") {
+            $zoom = 6;
+        } else {
+            $zoom = 5;
+        }
+
+        // Special case for ASG instance
+        $currentUrl = config('app.url');
+        if ($currentUrl === 'https://asg.avsysdev.com') {
+            return [
+                'lat' => 18.000760924692003,   
+                'lng' => -72.35256138572521,  
+                'zoom' => 5
+            ];
+        }
+
+        $response = Http::get("https://restcountries.com/v3.1/alpha/{$code}");
+        if ($response->successful() && isset($response[0]['latlng'])) {
+            $latlng = $response[0]['latlng'];
+            return [
+                'lat' => $latlng[0],
+                'lng' => $latlng[1],
+                'zoom' => $zoom
+            ];
+        }
+
+        return [
+            'lat' => 51.1657,
+            'lng' => 10.4515,
+            'zoom' => 5
+        ];
+    }
+
+    public function getTimelineData(Request $request, $flights_id)
+    {
+
+
         $h_airports = Cache::remember('h_airports', 3600, function () {
             return Airport::where('handling_airport', 1)->pluck('id')->toArray();
         });
-     
+
         // $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
         $currentDate = Carbon::now();
         $startOfDay = $currentDate->startOfDay();
@@ -144,30 +144,111 @@ class FlightPositionController extends Controller
         $startDate = Carbon::parse($request->get('start_date', $startOfDay));
         $endDate = Carbon::parse($request->get('end_date', $endOfDay));
         $airline_id = $request->get('airline');
-        $airport_id = $request->get('airport');
+        $airport_id = $request->get('airport_id');
 
-        
+        // Filter flights by selected airport if airport_id is provided
+        if ($airport_id && $airport_id != 'all') {
+            $flights_id = array_filter($flights_id, function($flightId) use ($airport_id) {
+                $flight = DB::table('flights')
+                    ->where('id', $flightId)
+                    ->where(function ($query) use ($airport_id) {
+                        $query->where('departure_airport_id', $airport_id)
+                              ->orWhere('arrival_airport_id', $airport_id);
+                    })
+                    ->first();
+                return $flight !== null;
+            });
+        }
+
+
 
         $flightSchedules = FlightSequences::with([
             'flight',
             'flight.flightdelays',
             'departureAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
             'arrivalAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
-            'airline:id,name,iata,icao,picture',
+            'airline:id,name,iata,icao,picture,mobile_logo',
             'aircraft:id,name,iata_code,icao_code,airline_id',
             'aircraft.aircraftType:id,icao',
-            'flightPosition:id,flight_id,lat,lon,fr24_id,label,ac_type,route,reg,callsign,flight,operator,schd_from,schd_to,last_updated_date'  
+            'flightPosition:id,flight_id,lat,lon,fr24_id,label,ac_type,route,reg,callsign,flight,operator,schd_from,schd_to,last_updated_date'
         ])
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
-            ->whereIn('flight_id', $flights_id) 
+              ->whereIn('flight_id', $flights_id)
+           
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
             //  ->limit(5)
             ->get();
+     
+        // Get all waypoints for each flight to draw complete roadmap
+        $flightTrajectories = [];
+        foreach ($flights_id as $flightId) {
+            $positions = DB::table('flight_positions')
+                ->where('flight_id', $flightId)
+                ->whereNotNull('lat')
+                ->whereNotNull('lon')
+                ->orderBy('created_at')
+                ->get(['lat', 'lon', 'created_at','schd_to','flight']);
+          
 
+            if ($positions->count() >= 1) {
+                // Store all waypoints for roadmap drawing
+                $waypoints = [];
+                foreach ($positions as $position) {
+                    $waypoints[] = [
+                        'lat' => (float) $position->lat,
+                        'lon' => (float) $position->lon,
+                        'flight' => $position->flight,
+                        'created_at' => Carbon::parse($position->created_at)->setTimezone('UTC')->format('H:i')
+                    ];
+                }
+                
+                
+                // Calculate aircraft rotation for the last waypoint
+                $aircraftRotation = 0;
+                if (count($waypoints) >= 2) {
+                    $secondLast = $waypoints[count($waypoints) - 2];
+                    $last = $waypoints[count($waypoints) - 1];
+                    $aircraftRotation = $this->calculateBearing(
+                        $secondLast['lat'], 
+                        $secondLast['lon'], 
+                        $last['lat'], 
+                        $last['lon']
+                    );
+                }
+
+                $schd_to = $positions->first()->schd_to;
+                
+                // If aircraftRotation is 0, use schd_to airport to calculate bearing
+                if ($aircraftRotation == 0 && !empty($schd_to)) {
+                    $destinationAirport = DB::table('airports')
+                        ->where('iata_code', $schd_to)
+                        ->select('latitude', 'longitude')
+                        ->first();
+                    
+                    if ($destinationAirport && !empty($destinationAirport->latitude) && !empty($destinationAirport->longitude)) {
+                        $currentPosition = $waypoints[count($waypoints) - 1];
+                        $aircraftRotation = $this->calculateBearing(
+                            $currentPosition['lat'],
+                            $currentPosition['lon'],
+                            (float) $destinationAirport->latitude,
+                            (float) $destinationAirport->longitude
+                        );
+                    }
+                }
+                $flightTrajectories[$flightId] = [
+                    'waypoints' => $waypoints,
+                    'aircraft_position' => $waypoints[count($waypoints) - 1], // Last waypoint for aircraft
+                    'aircraft_rotation' => $aircraftRotation,
+                    'first' => $waypoints[0],
+                    'latest' => $waypoints[count($waypoints) - 1]
+                ];
+            }
+        }
+        // dd($flightTrajectories);
         // Get airport coordinates for rotation calculation
         $airportCoordinates = Cache::remember('airport_coordinates', 7200, function () {
             return Airport::whereNotNull('latitude')
@@ -224,13 +305,14 @@ class FlightPositionController extends Controller
         foreach ($flightSchedules as $schedule) {
             $airline = $schedule->airline;
             $flight = $schedule->flight;
-
             // Early null checks
             if (!$airline || !$flight)
                 continue;
 
             $airline_picture = $airline->picture ?? '';
+            $airline_lata = $airline->iata ?? '';
             $airline_name = $airline->name ?? '';
+            $mobile_logo = $airline->mobile_logo ?? '';
 
             // Parse times once
             $departureTime = Carbon::parse($schedule->scheduled_departure_time);
@@ -293,7 +375,7 @@ class FlightPositionController extends Controller
 
             $last_updated_date = $schedule->flightPosition->last_updated_date;
             // Process timing information and delays
-            $timingData = $this->processFlightTimings($flight, $h_airports,$last_updated_date);
+            $timingData = $this->processFlightTimings($flight, $h_airports, $last_updated_date);
             $delayTime = $timingData['delayTime'];
             $delay_color = $timingData['delay_color'];
             $tooltip_timings = $timingData['tooltip_timings'];
@@ -322,7 +404,6 @@ class FlightPositionController extends Controller
                 'total_bags' => $total_bags
             ]);
 
-
             $tooltip_html_2 = $this->buildTooltipHtml2([
                 'tooltip_cross_class' => $tooltip_cross_class,
                 'airline_picture' => $airline_picture,
@@ -335,10 +416,13 @@ class FlightPositionController extends Controller
                 'tooltip_timings' => $tooltip_timings,
                 'delays_html' => $delays_html,
                 'pax_tooltip' => $pax_tooltip,
-                'total_bags' => $total_bags
+                'total_bags' => $total_bags,
+                'airline_lata' => $airline_lata,
+                'mobile_logo' => $mobile_logo,
+                'last_updated_date' => $last_updated_date
             ]);
 
-          
+
             // Determine content based on flight duration
             $differenceInMinutes = $departureTime->diffInMinutes($arrivalTime);
             $content = $this->buildFlightContent([
@@ -356,10 +440,11 @@ class FlightPositionController extends Controller
                 'aircraft_regisration' => $aircraft_regisration,
                 'aircraft_type_icao' => $aircraft_type_icao
             ]);
-// dd($tooltip_html_2);
+            // dd($tooltip_html_2);
             $data[] = [
                 'tooltip_html_2' => $tooltip_html_2,
                 'flight_position' => $schedule->flightPosition,
+                'flight_trajectory' => $flightTrajectories[$flight->id] ?? null,
                 'airport_coordinates' => $airportCoordinates,
                 'start_date' => $start_datetime,
                 'end_date' => $end_datetime,
@@ -388,7 +473,7 @@ class FlightPositionController extends Controller
     private function processDelayData($flight_delays_master, $delayTime, $delay_color)
     {
         $delays_html = "";
-        
+
         if ($flight_delays_master->isNotEmpty()) {
             $delay_code_array = [];
             if (count($flight_delays_master) > 1) {
@@ -399,23 +484,23 @@ class FlightPositionController extends Controller
                     }
                     if (!in_array($flight_delay->delay_code, $delay_code_array) && count($delay_code_array) < 3) {
                         $delay_code_array[] = $flight_delay->delay_code;
-                        $flight_delays .= '/'.$flight_delay->delay_code;
+                        $flight_delays .= '/' . $flight_delay->delay_code;
                     }
                 }
                 if (!empty($delayTime)) {
-                    $delayTime = '<span class="'.$delay_color.'"> '.$delayTime."</span>";
+                    $delayTime = '<span class="' . $delay_color . '"> ' . $delayTime . "</span>";
                 }
-                $delays_html .= '<div class="text-danger">'.$flight_delays.$delayTime.'</div>';
+                $delays_html .= '<div class="text-danger">' . $flight_delays . $delayTime . '</div>';
             } else {
                 if (!empty($delayTime)) {
-                    $delayTime = "<span> ".$delayTime."</span>";
+                    $delayTime = "<span> " . $delayTime . "</span>";
                 }
                 foreach ($flight_delays_master as $flight_delay) {
-                    $delays_html .= '<div class="text-danger">'.$flight_delay->delay_type.$flight_delay->delay_code.'/'.$flight_delay->delay_date.$delayTime.'</div>';
+                    $delays_html .= '<div class="text-danger">' . $flight_delay->delay_type . $flight_delay->delay_code . '/' . $flight_delay->delay_date . $delayTime . '</div>';
                 }
             }
         }
-        
+
         return $delays_html;
     }
 
@@ -448,13 +533,15 @@ class FlightPositionController extends Controller
         // Build PAX tooltip
         $pax_tooltip = '';
         if ($flight->airline?->flag_mvt_ldm == 1) {
-            $pax_tooltip = 'PAX: ' . $flight->pax_mvt_total . ' + ' . $flight->pax_inf_actual . 'INF';
+            $pax_tooltip = 'PAX: ' . $flight->pax_mvt_total . ' + ' . $flight->pax_inf_actual . ' INF';
         } else {
             if ($total_value > 0 || $total_value_inf > 0) {
                 $pax_tooltip = 'PAX: ' . $total_value;
-                $pax_tooltip .= $total_value_inf ? ' + ' . $total_value_inf . ' INF' : ' + 0 INF';
+                $pax_tooltip .= ' + ' . ($total_value_inf ?? 0) . ' INF';
             }
         }
+
+        $pax_tooltip = '<div class="pax-tooltip" style="font-size: 10px;">' . $pax_tooltip . '</div>';
 
         return [
             'pax_tooltip' => $pax_tooltip,
@@ -471,46 +558,64 @@ class FlightPositionController extends Controller
 
         $bags_info = !empty($data['total_bags']) ? 'BAGS: ' . $data['total_bags'] . ' PCs' : '';
 
-        return '<div class="fs-8 pt-0 '.$data['tooltip_cross_class'].'">
-                    <img src="' . asset('storage/airline_img/' . $data['airline_picture']) . '" class="w-0px mt-n1 mb-2" alt="" /><br>
-                    <div class="w-150px ms-2">' . $data['flight_info'] . ' | ' . $data['call_sign'] . '</div>
-                    <div class="w-150px ms-2"> ' . $data['departureAirport'] . '<img src="' . asset('assets/media/1.png') . '" class="w-20px mx-3" alt="" /> ' . $data['arrivalAirport'] . '</div>
-                    ' . $aircraft_info . '
-                    <br>' . $data['tooltip_timings'] . '<br>' . $data['delays_html'] . '
-                    <div class="text-nowrap">' . $data['pax_tooltip'] . '<br>' . $bags_info . '</div>
+        return '<div class="fs-8 py-0 ' . $data['tooltip_cross_class'] . '">
+                    <img src="' . asset('/storage/airline_img/' . $data['airline_picture']) . '" class="w-60px mt-n1 mb-2" alt="" /><br>
+                    <div class="fs-9 w-150px ms-2">' . $data['flight_info'] . ' | ' . $data['call_sign'] . '</div>
+                    <div class="fs-9 w-150px ms-2"> ' . $data['departureAirport'] . '<img src="' . asset('assets/media/1.png') . '" class="w-20px mx-3" alt="" /> ' . $data['arrivalAirport'] . '</div>
+                    <div class="fs-9 w-150px ms-2"> ' . $aircraft_info . '
+                    <br>' . $data['tooltip_timings'] . '<br>' . $data['delays_html'] . '</div>
+                    <div class="fs-9 text-nowrap">' . $data['pax_tooltip'] . '</div>
+                    <div class="fs-9 text-nowrap">' . $bags_info . '</div>
                     <!--PCL : 1WCHS | 1VIP | 1UMNR-->
                   </div>';
     }
     private function buildTooltipHtml2($data)
     {
-        // dd($data);
+       
         $aircraft_info = '';
         if (!empty($data['aircraft_regisration'])) {
             $aircraft_info .= $data['aircraft_regisration'] . " | ";
         }
         $aircraft_info .= str_replace(['(', ')'], ['', ''], $data['aircraft_type_icao']);
         $bags_info = !empty($data['total_bags']) ? 'BAGS: ' . $data['total_bags'] . ' PCs' : '';
-        $timings_html = '';
-
-        if (strpos($data['tooltip_timings'], 'ETA') !== false) {
-            // Extract only the ETA span
-            preg_match('/<span class="text-warning" style="position: relative; top: 23px;">ETA.*?<\/span>/', $data['tooltip_timings'], $matches);
         
-            if (!empty($matches[0])) {
-                $timings_html = $matches[0] . '<br>';
+        // Extract ETA time value for prominent display
+        $eta_display = '';
+        if (strpos($data['tooltip_timings'], 'ETA') !== false) {
+            // Extract the ETA time value without HTML tags
+            preg_match('/ETA\s*<span[^>]*>([^<]+)<\/span>/', $data['tooltip_timings'], $matches);
+            if (!empty($matches[1])) {
+                $eta_time = trim($matches[1]);
+                $eta_display = ' <span class="eta-badge text-red" style="font-size: 8px;">EA ' . $eta_time . '</span>';
             }
         }
-          // 
-        return '<div class="fs-8 pt-3 last_updated_date_class'.$data['tooltip_cross_class'].'">
-                    <div class="w150px ms-1" style="font-size: 8px;font-weight: 300;position: relative;top: -4px;">
-                     <img src="' . ('/storage/airline_img/airline_tumb.png') . '" class="w-20px mx-3" alt="" />
-                    
-                    ' . $data['flight_info'] . ' | ' . $data['departureAirport'] . '-' . $data['arrivalAirport'] . '</div>
-                    ' . $timings_html . $data['delays_html'] . '
+        $imageHtml = '';
+        if (!empty($data['mobile_logo'])) {
+            $imageHtml = "<img src=\"storage/airline_img/{$data['mobile_logo']}\" class=\"w-15px h-15px mt-n1 mx-1\" alt=\"\" style=\"flex-shrink: 0;\" />";
+        }
+ 
+        // Main flight info HTML
+        $flightInfoHtml = '<div class="fs-8 pt-1 ps-1 last_updated_date_class' . $data['tooltip_cross_class'] . '">
+                    <div class="flight-info-section d-flex align-items-center">
+                    ' . $imageHtml . '
+                    <div style="font-size: 8px; font-weight: 300; line-height: 1.1;">
+                    <div class="fs-9 text-start">'  . $data['flight_info'] .'</div>
+                            <div class="mb-0 text-start">' . $data['departureAirport'] . '-' . $data['arrivalAirport']  .  '</div>
+                            <div class="mb-0 text-start">' . $eta_display . '</div>
+                            <div class="mb-0 text-end fs-10"><i>Updated: ' . $data['last_updated_date']->format('H:i') . '</i></div>
+                        </div>
+                    </div>
                 </div>';
         
+        // dd($flightInfoHtml);
+        // Add baggage info as separate element if available
+        // if (!empty($bags_info)) {
+        //     $flightInfoHtml .= ' ' . $bags_info;
+        // }
+        
+        return $flightInfoHtml;
     }
-    
+
 
     private function buildFlightContent($data)
     {
@@ -526,7 +631,7 @@ class FlightPositionController extends Controller
             return "<div id='flight-{$data['flight_id']}' class='row fw-flight-item context-menu-one' role='button' tabindex='0' onclick='openModal({$data['flight_id']})' data-bs-toggle='tooltip' data-bs-html='true' title=\"" . e($data['tooltip_html']) . "\"><span class='flight_number_box_left {$data['departure_class']}'>{$data['departureAirport']}{$data['depBlueBlink']}</span><span class='flight_number_box_center'><div class='flight_info_top'>{$data['flight_info']}</div><div class='flight_info_bottom'>{$data['aircraft_regisration']}{$data['aircraft_type_icao']}</div></span><span class='flight_number_box_right {$data['arrival_class']}'>{$data['arrBlueBlink']}{$data['arrivalAirport']}</span></div>";
         }
     }
-    private function processFlightTimings($flight, $h_airports,$last_updated_date)
+    private function processFlightTimings($flight, $h_airports, $last_updated_date)
     {
         $delayTime = "";
         $delay_color = "";
@@ -614,13 +719,12 @@ class FlightPositionController extends Controller
                 if ($flight->sta && $flight->sta != "--") {
                     $tooltip_timings .= '| STA <span class="fixd_style" style="color: black; font-size: 10px">' . formatTimestamps($flight->sta)['day_time'] . '</span>';
                 }
-               
             }
         }
 
         // Append last update time to tooltip if available
         if ($last_updated_date && $last_updated_date != "--") {
-            $tooltip_timings .= '<br> Last Updated: <span class="last_updated_date"> <span style="color: black; font-size: 11px; margin-top: 5px;">  ' . ($last_updated_date)->format('d H:i') . '</span></span>';
+            // $tooltip_timings .= '<span style="position: absolute; bottom: -4px; right: 5px; font-size: 9px; color: grey; padding: 3px 6px; border-radius: 4px; z-index: 999;margin-top:5px">Last Updated: ' . $last_updated_date->format('H:i') . '</span>';
         }
 
         return [
@@ -719,7 +823,7 @@ class FlightPositionController extends Controller
         $date = $now->toDateString(); // e.g., '2025-05-27'
         // ->whereDate('flight_datetime', $date)
         $flights = DB::table('flights')->orderBy('id', 'asc')->get();
-    
+
         return response()->json([
             'flight_count' => count($flights),
             'flight' => $flights,
@@ -744,5 +848,23 @@ class FlightPositionController extends Controller
     {
         SyncFlightPositionDataJob::dispatch()->onQueue('update-flight-position');
         return response()->json(['message' => 'Flight Position sync job dispatched.']);
+    }
+
+    /**
+     * Calculate bearing between two geographical points
+     */
+    private function calculateBearing($lat1, $lon1, $lat2, $lon2)
+    {
+        $lat1 = deg2rad($lat1);
+        $lat2 = deg2rad($lat2);
+        $deltaLon = deg2rad($lon2 - $lon1);
+
+        $y = sin($deltaLon) * cos($lat2);
+        $x = cos($lat1) * sin($lat2) - sin($lat1) * cos($lat2) * cos($deltaLon);
+
+        $bearing = atan2($y, $x);
+        $bearing = rad2deg($bearing);
+        
+        return ($bearing + 360) % 360; // Normalize to 0-360 degrees
     }
 }

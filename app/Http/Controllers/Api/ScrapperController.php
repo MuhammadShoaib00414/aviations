@@ -1195,27 +1195,36 @@ class ScrapperController extends Controller
 
     public function prScrapperSave(Request $request)
     {
-        $flights = $request->all(); // Get all request data
+        $flights = $request->flights; // Get all request data
+        $chk_airline = $request->chk_airline;
 
         if (is_string($flights)) {
             $flights = json_decode($flights, true);
         }
+
         $insertCount = 0;
         $updateCount = 0;
         foreach ($flights as $flight) {
-            $flight_exist = Flight::where([
-                'flight_info'           =>  $flight['flight_info'],
-                'departure_airport_id'  =>  $flight['departure_airport_id'],
-                'arrival_airport_id'    =>  $flight['arrival_airport_id'],
-                'airline_id'            =>  $flight['airline_id'],
-            ])
-            ->whereDate('flight_datetime', $flight['flight_datetime'])
-            ->first();
+            $flight_info = $flight['flight_info'];
+            if (!empty($chk_airline) && (isset($flight['checked']) && $flight['checked'] == true) ) {
+                $e_flight_info = explode(" ", $flight_info);
+                $flight_info = $chk_airline.' '.$e_flight_info[1];
+            }
+          
+            $flight_exist = Flight::where(function ($query) use ($flight, $flight_info) {
+                    $query->where('flight_info', $flight['flight_info'])
+                          ->orWhere('flight_info', $flight_info);
+                })
+                ->where('departure_airport_id', $flight['departure_airport_id'])
+                ->where('arrival_airport_id', $flight['arrival_airport_id'])
+                ->where('airline_id', $flight['airline_id'])
+                ->whereDate('flight_datetime', $flight['flight_datetime'])
+                ->first();
 
             if (empty($flight_exist)) {
                 $flight_record = [
                     'master_id'             =>  $flight['master_id'],
-                    'flight_info'           =>  $flight['flight_info'],
+                    'flight_info'           =>  $flight_info,
                     'departure_airport_id'  =>  $flight['departure_airport_id'],
                     'arrival_airport_id'    =>  $flight['arrival_airport_id'],
                     'airline_id'            =>  $flight['airline_id'],
@@ -1249,7 +1258,7 @@ class ScrapperController extends Controller
             } else {
                 $flight_record = [
                     'master_id'                 =>  $flight['master_id'],
-                    'flight_info'               =>  $flight['flight_info'],
+                    'flight_info'               =>  $flight_info,
                     'departure_airport_id'      =>  $flight['departure_airport_id'],
                     'arrival_airport_id'        =>  $flight['arrival_airport_id'],
                     'airline_id'                =>  $flight['airline_id'],
@@ -1261,8 +1270,8 @@ class ScrapperController extends Controller
                     'std'                       =>  $flight['scheduled_departure_time'],
                     'sta'                       =>  $flight['scheduled_arrival_time'],
 
-                    'pr_std' => $flight['pr_scheduled_departure_time'],
-                    'pr_sta' => $flight['pr_scheduled_arrival_time'],
+                    'pr_std'                    =>  $flight['pr_scheduled_departure_time'],
+                    'pr_sta'                    =>  $flight['pr_scheduled_arrival_time'],
 
                     'updated_at'                =>  now(),
                 ];

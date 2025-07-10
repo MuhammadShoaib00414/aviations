@@ -80,10 +80,24 @@
     cursor: pointer;
 }
 </style>
+ @php
+      if (isset($employeeDetails->user) && !empty($employeeDetails->user->avatar)) {
+          $profileImage = asset('uploads/avatar/' . $employeeDetails->user->avatar);
+      } else {
+           // Check gender and set default image
+          if ($employeeDetails->gender != null && $employeeDetails->gender === 'Male') {
+               $profileImage = asset('uploads/avatar/male.jpg');
+           } elseif ($employeeDetails->gender != null && $employeeDetails->gender === 'Female') {
+               $profileImage = asset('uploads/avatar/female.jpg');
+           } else {
+               $profileImage = asset('uploads/avatar/male.jpg');
+          }
+      }
+@endphp
 <div class="row">
     <div class="col-2 d-flex justify-content-between flex-column align-items-center">
         <div class="staff-img d-flex align-items-start">
-            <img src="/storage/uploads/avatar/avatar.png" height="90px" class="align-self-start rounded">
+            <img src="{{$profileImage}}" height="90px" class="align-self-start rounded">
             <input type="hidden" class="airport_name" value="{{ $airport_name }}">
             <input type="hidden" class="employee_id" value="{{ $employeeDetails->id }}" data-department_id="{{ $department_id??0 }}">
             <input type="hidden" class="staff_id" value="{{ $employeeDetails->user->id }}">
@@ -98,16 +112,16 @@
         <div class="row">
             <div class="col-lg-7 col-sm-6 ps-2">
                 <div class="fs-7 fw-bold text-start text-wrap">
-                    <p class="mb-0">{{ $employee_name }}</p>
+                    <p class="mb-2">{{ $employee_name }}</p>
                     Weekly:
                     <span class="oceanText fw-bold">{{ $employeeDetails->max_hours/4 }}h</span><br>
-                    <p class="mb-0 text-start">{{ $employeeDetails->position->name??'' }}
+                    <p class="mb-1 mt-2 text-start">{{ $employeeDetails->position->name??'' }}
                     </p>
                 </div>
             </div>
             <div class="col-lg-5 col-sm-6">
                 <div class="d-flex flex-column align-items-end w-100">
-                    <div class="d-flex">
+                    <div class="d-flex mb-2">
                         <div class="w-115px fs-7 fw-bold me-3">
                             Max Monthly:
                             <span class="oceanText fw-bold">{{ $employeeDetails->max_hours??0 }}h</span>
@@ -119,7 +133,7 @@
                     </div>
                     <div class="d-flex align-items-center flex-column w-225px">
                         <div
-                            class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-225px mt-auto mb-2 fs-7 fw-bold">
+                            class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-225px mt-auto mb-4 fs-7 fw-bold">
                             <span>Monthly Progress</span>
 
                             <span> @php( $total = $actualMinuts > 0 && $employeeDetails->max_hours >0 ? ($actualMinuts/(($employeeDetails->max_hours)*60))*100 : 0 ) {{ round($total) }}%</span>
@@ -136,14 +150,16 @@
         </div>
         <div class="row mt-2 ">
             <div class="col-12 ps-2">
+                <label>Authorized Airline</label>
                 <input type="hidden" value="{{ $airport_id }}" class="airport_id">
-                <select class="form-select fs-8 h-25px input rounded airline"  data-close-on-select="true"  data-control="select2" data-placeholder="Select Airline">
-                    <option value="" selected disabled >Select Airline</option>
-                     @foreach ($groupedServices as $airlineId => $services)
-                        @if($airlineId)
+                <select class="form-select fs-8 h-25px pt-2 input rounded airline"  data-close-on-select="true"  data-placeholder="Select Airline">
+                    <option value="" selected disabled>Select Airline</option>
+                        @foreach ($groupedServices as $airlineId => $services)
                             @php($airline = $services->first()->airline)
-                            <option value="{{ $airline->id }}">{{ $airline->full_name }}</option>
-                        @endif
+                            <option value="{{ $airline->id }}" data-iata="{{ $airline->iata }}"
+                                    data-icao="{{ $airline->icao }}" data-name="{{ $airline->name }}">
+                                    {{ $airline->iata }}|{{ $airline->icao }}|{{ $airline->name }}
+                            </option>
                     @endforeach
                 </select>
             </div>
@@ -164,17 +180,18 @@
         @php($times=[])
         @foreach ($rosterServices as $rosterService)
         <div class="col-lg-3 col-sm-6 mt-3 text-center">
-            <div class="addSla" data-flight_id="{{ $rosterService->service->flight->id ?? ''}}" data-airline_id="{{ $rosterService->service->flight->airline_id ?? ''}}">
-                <h5 class="mb-0">{{dateTimeFormate($rosterService->sla_time_in,'H:i')}} - {{ dateTimeFormate($rosterService->sla_time_out,'H:i') }}</h5>
-                <div class="{{ $rosterService->service->sla_service->abbr ?? ''}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"  style="min-width: max-content;padding:0.25rem 0.5rem !important">
+            <div class="addSla" data-flight_id="{{ $rosterService->service->flight->id ?? $rosterService->flight_id ?? ''}}" data-airline_id="{{ $rosterService->service->flight->airline_id ?? ''}}">
+                <h5 class="mb-0">{{ dateTimeFormate($rosterService->sla_time_in ?? $rosterService->time_in, 'H:i') }} - {{ dateTimeFormate($rosterService->sla_time_out ?? $rosterService->time_out, 'H:i') }}</h5>
+                <div class="{{ $rosterService->service->sla_service->abbr ?? $rosterService->servicesairlinestaffwatch->abbr ?? ''}} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"  style="min-width: max-content;padding:0.25rem 0.5rem !important">
                     <span class="d-flex">
-                        <span class="IconCircle h-20px w-20px pt-0">@if($rosterService->dep_service > 0) D @elseif($rosterService->arr_service > 0) A @elseif($rosterService->turn_around_service > 0) T @else @endif</span>
+                        <span class="IconCircle h-20px w-20px pt-0.5">@if($rosterService->dep_service > 0) D @elseif($rosterService->arr_service > 0) A @elseif($rosterService->turn_around_service > 0) T @else O @endif</span>
                         <span class="ms-1" style="margin-top: 0.10rem">T-1</span>
                     </span>
-
-                    <span class="px-1">{{ $rosterService->service->flight->flight_info ?? ''}} - {{ $rosterService->service->sla_service->abbr ?? ''}}</span>
+                    <span class="px-1">{{ $rosterService->service->flight->flight_info ?? $rosterService->empflight->flight_info ?? ''}} - {{ $rosterService->service->sla_service->abbr ?? $rosterService->servicesairlinestaffwatch->abbr ?? ''}}</span>
                 </div>
-                @php($timeDiff=timeDiff($rosterService->sla_time_in,$rosterService->sla_time_out))
+                @php($timeIn = $rosterService->sla_time_in ?? $rosterService->time_in)
+                @php($timeOut = $rosterService->sla_time_out ?? $rosterService->time_out)
+                @php($timeDiff = timeDiff($timeIn, $timeOut))
                 <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
                 @php($times[]=$timeDiff)
             </div>
@@ -185,7 +202,7 @@
     @endif
 </div>
 <div class="row">
-    <div class="col-sm-12">
+    <div class="col-sm-12 mt-2">
         <div id='newStaffFormBody'></div>
     </div>
 </div>
@@ -216,6 +233,37 @@
 
 
 <script>
+        $(document).ready(function() {
+        $('.airline').select2({
+            dropdownAutoWidth: true,
+            templateResult: formatOption, // Customize option appearance
+            templateSelection: formatSelection // Customize selected item
+        });
+        // Format options with minimized spacing
+        function formatOption(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+            return $(
+                `<div style="display: grid; grid-template-columns: 20px 5px 30px 5px 2fr; gap: 3px;">
+                    <span>${iata}</span>
+                    <span>|</span>
+                    <span>${icao}</span>
+                    <span>|</span>
+                    <span>${name}</span>
+                </div>`
+            );
+        }
+        // Format the selected option
+        function formatSelection(option) {
+            if (!option.id) return option.text; // For placeholder
+            const iata = $(option.element).data('iata');
+            const icao = $(option.element).data('icao');
+            const name = $(option.element).data('name');
+            return `${iata} | ${icao} | ${name}`;
+        }
+    });
     $(document).ready(function () {
         $('.totaltime').html(@json($totaltime));
         function formatMinutes(minutes) {

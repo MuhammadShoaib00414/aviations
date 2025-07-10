@@ -78,7 +78,7 @@
                                 id="modulePermissionTable">
                                 <thead>
                                     <tr>
-                                        <th class="align-middle">No</th>
+                                        <th class="align-middle w-1">No</th>
                                         <th class="align-middle">Airline</th>
                                         <th class="align-middle">Airports</th>
                                         {{--                                    <th>Action</th> --}}

@@ -3,15 +3,226 @@
     @section('title')
         Flight Comms
     @endsection
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-
     @push('styles')
+        <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-          <link rel="stylesheet" href="{{ asset('assets/js/custom/staff-timeline/timeline.css') }}">
         <style>
-            .fweight500 {
-                font-weight: 500;
+            .day_off,
+            div.timeline-frame div.day_off {
+                background: #ffcfce;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .reported_sick,
+            div.timeline-frame div.reported_sick {
+                background: #ffe6cf;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .leave,
+            div.timeline-frame div.leave {
+                background: #656565;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .GTMP,
+            div.timeline-frame div.GTMP {
+                background: #6e823d;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .GDOC,
+            div.timeline-frame div.GDOC {
+                background: #a1644b;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .ACCS,
+            div.timeline-frame div.ACCS {
+                background: #2466a1;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .SPVR,
+            div.timeline-frame div.SPVR {
+                background: #000080b3;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .CKIN,
+            div.timeline-frame div.CKIN {
+                background: #369eac;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            /*Trainees*/
+            .CKIN-T,
+            .GATE-T,
+            .LOFO-T,
+            .TKTG-T,
+            .TRC-T,
+            div.timeline-frame div.CKIN-T,
+            div.timeline-frame div.GATE-T,
+            div.timeline-frame div.LOFO-T,
+            div.timeline-frame div.TKTG-T,
+            div.timeline-frame div.TRC-T {
+                background: #ce6db6;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            /*******/
+            .GATE,
+            .GATE2,
+            .GATE3,
+            div.timeline-frame div.GATE,
+            div.timeline-frame div.GATE2,
+            div.timeline-frame div.GATE3 {
+                background: #1f456e;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .TKTG,
+            div.timeline-frame div.TKTG {
+                background: #6b2222;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .TRC,
+            div.timeline-frame div.TRC {
+                background: #8f5e04d1;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .QHOST,
+            div.timeline-frame div.QHOST {
+                background: #d47a04;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .TRC2,
+            div.timeline-frame div.TRC2 {
+                background: #8f5e0494;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .WOUT,
+            div.timeline-frame div.WOUT {
+                background: #ee0045;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .LOFO,
+            div.timeline-frame div.LOFO {
+                background: #8f8c2b;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .SECS,
+            div.timeline-frame div.SECS {
+                background: #035503 !important;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .DOCC,
+            div.timeline-frame div.DOCC {
+                background: #c20960;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .ASVC,
+            div.timeline-frame div.ASVC {
+                background: #740000;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .MAAS,
+            div.timeline-frame div.MAAS {
+                background: #c852c8;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .ADMN,
+            div.timeline-frame div.ADMN {
+                background: #0047ab;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .AUX,
+            div.timeline-frame div.AUX {
+                background: #5c1da0;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .SECG,
+            div.timeline-frame div.SECG {
+                background: #435b61;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .CSD,
+            div.timeline-frame div.CSD {
+                background: #008376;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .FDOC,
+            div.timeline-frame div.FDOC {
+                background: rgb(0, 187, 255);
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .LDCL,
+            div.timeline-frame div.LDCL {
+                background: #cd6d00;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .OCC,
+            div.timeline-frame div.OCC {
+                background: mediumblue;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .GHBG,
+            div.timeline-frame div.GHBG {
+                background: orangered;
+                border-width: 0 !important;
+                padding: 0 !important;
+            }
+
+            .TURN,
+            div.timeline-frame div.TURN {
+                background: #d300b4;
+                border-width: 0 !important;
+                padding: 0 !important;
             }
 
             .gatePost {
@@ -49,8 +260,8 @@
             }
 
             /*.tab-pane {
-                                                animation: slideIn 0.5s ease-in-out;
-                                            }*/
+                                                        animation: slideIn 0.5s ease-in-out;
+                                                    }*/
             @keyframes slideIn {
                 from {
                     opacity: 0;
@@ -189,7 +400,7 @@
                 background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
-                                                min-width: 315px;*/
+                                                        min-width: 315px;*/
                 text-align: left !important
             }
 
@@ -285,16 +496,6 @@
             .message-text {
                 font-size: 12px !important;
             }
-
-            /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                                                content: "";
-                                                position: absolute;
-                                                width: 6px;
-                                                min-height: 46px;
-                                                background-color: #0040ff;
-                                                top: 0px;
-                                                left: 0px;
-                                            }*/
             .w-350px {
                 width: 370xp !important;
             }
@@ -881,13 +1082,6 @@
                 bottom: 0px;
                 top: 2px;
             }
-
-            /* Additional styling */
-            /*.scroll-y {
-                                                overflow-y: auto;
-                                            }*/
-
-            /* Make card-header sticky */
             .sticky {
                 position: -webkit-sticky;
                 position: sticky;
@@ -933,10 +1127,6 @@
                 background: white;
             }
 
-            /*.cfgHeading, .bkdHeading, .actHeading {
-                                                font-weight:700!important;
-                                                color: rgb(12, 175, 85)!important;
-                                            }*/
             .flatpickr-calendar {
                 width: 70px !important;
                 font-size: 0.9rem !important;
@@ -1106,14 +1296,11 @@
             .numInputWrapper span:after {
                 right: 1px !important;
             }
-        </style>
-        <style>
-            /* CSS for delete button hover effects */
             .delete-chat-btn {
                 opacity: 0;
                 transition: all 0.3s ease;
                 border: none !important;
-                box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
             }
 
             .answer:hover .delete-chat-btn {
@@ -1123,14 +1310,14 @@
             .delete-chat-btn:hover {
                 background-color: #dc3545 !important;
                 transform: scale(1.2);
-                box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+                box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
             }
 
-            /* Make sure the answer div has relative positioning for absolute positioning of delete button */
             .answer {
                 position: relative;
                 margin-bottom: 10px;
             }
+            .cross-background::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background-image:url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');pointer-events:none}
         </style>
     @endpush
     <audio id="sendMessageBeepSound" src=""></audio>
@@ -1191,7 +1378,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="w-100 position-relative nav nav-tabs justify-content-between" style="border-bottom:none;">
+                        <div class="w-100 position-relative nav nav-tabs justify-content-between"
+                            style="border-bottom:none;">
                             <a role="tab" id="all_flights" aria-selected="false" href="#AllFlightTab"
                                 data-bs-toggle="tab">
                                 <button type="button"
@@ -1223,8 +1411,8 @@
                                     class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
                                     Watch</button>
                             </a>
-                            <a role="tab" id="My_flights" aria-selected="false" href="#MyFlightTab" class="d-block w-100 "
-                                data-bs-toggle="tab">
+                            <a role="tab" id="My_flights" aria-selected="false" href="#MyFlightTab"
+                                class="d-block w-100 " data-bs-toggle="tab">
                                 <button type="button"
                                     class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom w-100 mt-2 fs-8 text-center d-flex justify-content-center oceanBg filterBtn text-ligt">My
                                     Flights</button>
@@ -1423,6 +1611,13 @@
             import {
                 initializeApp
             } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+            import {
+                getAuth,
+                onAuthStateChanged,
+                signInWithCustomToken
+            } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
             import {
                 getFirestore,
                 collectionGroup,
@@ -1432,27 +1627,30 @@
                 limit,
                 orderBy,
                 onSnapshot,
-                updateDoc, 
-                arrayUnion, 
+                updateDoc,
+                arrayUnion,
                 getDocs,
                 doc,
+                writeBatch,
                 where
             } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
             const firebaseConfig = {
-                apiKey: "AIzaSyBUOeOLYT_nbKCfj7yPJA23689_lkTkRGI",
-                authDomain: "gsrm-44069.firebaseapp.com",
-                projectId: "gsrm-44069",
-                storageBucket: "gsrm-44069.firebasestorage.app",
-                messagingSenderId: "773569883624",
-                appId: "1:773569883624:web:9450d280d2f7185b21085d"
+                apiKey: "{{ config('firebase.api_key') }}",
+                authDomain: "{{ config('firebase.auth_domain') }}",
+                projectId: "{{ config('firebase.project_id') }}",
+                storageBucket: "{{ config('firebase.storage_bucket') }}",
+                messagingSenderId: "{{ config('firebase.messaging_sender_id') }}",
+                appId: "{{ config('firebase.app_id') }}"
             };
-
             const app = initializeApp(firebaseConfig);
             const db = getFirestore(app);
+            const auth = getAuth(app);
 
             // ✅ Expose everything globally
+            window.getFirestore = getFirestore;
             window.db = db;
+            window.auth = auth;
             window.collection = collection;
             window.query = query;
             window.orderBy = orderBy;
@@ -1464,33 +1662,56 @@
             window.limit = limit;
             window.collectionGroup = collectionGroup;
             window.getDocs = getDocs;
+            window.writeBatch = writeBatch;
             window.where = where;
+            window.signInWithCustomToken = signInWithCustomToken;
+            window.onAuthStateChanged = onAuthStateChanged;
+
+            onAuthStateChanged(auth, async (user) => {
+                if (!user) {
+                    try {
+                        const res = await fetch("/firebase-token", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+                            },
+                            body: JSON.stringify({})
+                        });
+
+                        const data = await res.json();
+
+                        await signInWithCustomToken(auth, data.firebase_token);
+                        console.log("Signed in with Firebase");
+                    } catch (error) {
+                        console.error("Firebase sign-in failed", error);
+                    }
+                } else {
+                    console.log("Already signed in to Firebase");
+                }
+            });
+
+            //when new message begin
             let initialLoadDone = false;
             const db1 = getFirestore();
-            // Listen to ALL `messages` subcollections across flights, just the latest one
             const q = query(
-              collectionGroup(db1, "messages"),
-              orderBy("created_at", "desc"),
-              limit(1)
+                collectionGroup(db1, "messages"),
+                orderBy("created_at", "desc"),
+                limit(1)
             );
-
-            // This will trigger ONLY when the newest message changes
             onSnapshot(q, (snapshot) => {
                 if (!initialLoadDone) {
-                // Ignore initial snapshot
-                initialLoadDone = true;
-                return;
-              }
-              snapshot.docChanges().forEach(change => {
-              
-                if (change.type === "added") {
-                  const newMessage = change.doc.data();
-                  const path = change.doc.ref.path; // e.g., chats/1234/messages/msgid
-                  const flightId = path.split("/")[1];
-                  // 🎯 Trigger your handler here
-                  onNewMessageReceived(newMessage, flightId);
+                    initialLoadDone = true;
+                    return;
                 }
-              });
+                snapshot.docChanges().forEach(change => {
+                    if (change.type === "added") {
+                        const newMessage = change.doc.data();
+                        const path = change.doc.ref.path; // e.g., chats/1234/messages/msgid
+                        const flightId = path.split("/")[1];
+                        onNewMessageReceived(newMessage, flightId);
+                    }
+                });
             });
 
             async function onNewMessageReceived(message, flightId) {
@@ -1503,6 +1724,26 @@
                     $(".msg-count-" + flightId).html(counter_html);
                 }
             }
+
+            async function getUnreadCount(flight_id) {
+                const chatRef = window.collection(db, 'chats', String(flight_id), 'messages');
+                const q = query(chatRef); // Optional: Add filters if needed
+
+                const snapshot = await getDocs(q);
+                let unreadCount = 0;
+
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    if (!data.read_by?.includes(userId)) {
+                        unreadCount++;
+                    }
+                });
+
+                return unreadCount;
+            }
+            //when new message end
+
+
         </script>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
@@ -1512,12 +1753,13 @@
 
 
         <script>
+
             const userId = "{{ auth()->id() }}";
             const userName = "{{ auth()->user()->name }}";
-            
+
             @php
-                $allUsers = \Illuminate\Support\Facades\Cache::remember('allUsers', 3600, function() {
-                    return \App\Models\User::with('airport:id,iata_code,icao_code')->select('id', 'name', 'avatar','airport_id')->get();
+                $allUsers = \Illuminate\Support\Facades\Cache::remember('allUsers', 3600, function () {
+                    return \App\Models\User::with('airport:id,iata_code,icao_code')->select('id', 'name', 'avatar', 'airport_id')->get();
                 });
             @endphp
 
@@ -1830,38 +2072,44 @@
                     }
                 });
 
-                $(document).on('click', '.flightwatchTab', function() {
+
+
+                $(document).on('click', '.saveFlightCommsButton', function () {
                     var clickTab = $(this).attr('href');
+                    console.log(clickTab);
+
                     switch (clickTab) {
                         case '#chkin':
-                            $('#chatSaveChangesTop').attr('onclick', 'check_in_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'check_in_save()');
                             break;
                         case '#ssr':
-                            $('#chatSaveChangesTop').attr('onclick', 'ssr_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'ssr_save()');
                             break;
                         case '#arr':
-                            $('#chatSaveChangesTop').attr('onclick', 'arr_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'arr_save()');
                             break;
                         case '#pts':
-                            $('#chatSaveChangesTop').attr('onclick', 'pts_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'pts_save()');
                             break;
                         case '#dsr':
-                            $('#chatSaveChangesTop').attr('onclick', 'dsr_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'dsr_save()');
                             break;
                         case '#fhr':
-                            $('#chatSaveChangesTop').attr('onclick', 'fhr_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'fhr_save()');
                             break;
                         case '#staff':
-                            $('#chatSaveChangesTop').attr('onclick', '#');
+                            $('.chatSaveChangesTop').attr('onclick', 'staff_save()');
                             break;
                         case '#occ':
-                            $('#chatSaveChangesTop').attr('onclick', 'occ_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'occ_save()');
                             break;
                         default:
-                            $('#chatSaveChangesTop').attr('onclick', 'trc_save()');
+                            $('.chatSaveChangesTop').attr('onclick', 'trc_save()');
                             break;
                     }
                 });
+
+
 
             });
 
@@ -1943,88 +2191,142 @@
                         }
 
                         const flightIds = data.all_flights.map(f => String(f.flight_id));
-                        const unreadMap = await fetchUnreadCounts(userId, flightIds);
-
+                        const unreadMap = await fetchUnreadCountsOptimized2(userId, flightIds);
                         data.all_flights.forEach(flight => {
-                          const flightId = String(flight.flight_id);
-                          const count = unreadMap[flightId] || 0;
-
-                          if (count > 0) {
-                            const counter_html = `
+                            const flightId = String(flight.flight_id);
+                            const count = unreadMap[flightId] || 0;
+                            const totalCount = unreadMap[flight.flight_id+"_total"] || 0;
+                            if(totalCount > 0){
+                                $(".timeline-item"+flight.flight_id).addClass("leftPanelItem");
+                            }
+                            if (count > 0) {
+                                const counter_html = `
                               <div class="badge badge-success" style="font-size: 0.65rem; padding: 2px 4px; border-radius: 12px;">
                                 ${count}
                               </div>`;
-                            $(".msg-count-" + flightId).html(counter_html);
-                          } else {
-                            $(".msg-count-" + flightId).html("");
-                          }
+                                $(".msg-count-" + flightId).html(counter_html);
+                            } else {
+                                $(".msg-count-" + flightId).html("");
+                            }
                         });
+
                     }
                 });
             }
 
-            async function fetchUnreadCounts(userId, flightIds = []) {
-              const db = window.db;
+            // ✅ ALTERNATIVE: More optimized approach using array-contains
+            async function fetchUnreadCountsOptimized2(userId, flightIds = []) {
+                const db = window.db;
+                const unreadCountMap = {};
 
-              const unreadCountMap = {};
+                const promises = flightIds.map(async (flightId) => {
+                    const messagesRef = window.collection(db, "chats", String(flightId), "messages");
 
-              const promises = flightIds.map(async (flightId) => {
-                const messagesRef = window.collection(db, "chats", String(flightId), "messages");
+                    try {
+                        // ✅ First get messages that user has NOT read (more efficient)
+                        const unreadQuery = window.query(
+                            messagesRef,
+                            window.where("read_by", "not-in", [[userId]]), // Proper syntax for not-in
+                            window.orderBy("created_at", "desc"),
+                            window.limit(30)
+                        );
 
-                // Only fetch latest X messages to limit reads — optimize as needed
-                const q = window.query(messagesRef, window.orderBy("created_at", "desc"));
-                const snapshot = await window.getDocs(q);
+                        const unreadSnapshot = await window.getDocs(unreadQuery);
+                        let unreadCount = 0;
 
-                let unreadCount = 0;
+                        // Additional client-side filtering for safety
+                        unreadSnapshot.forEach(docSnap => {
+                            const data = docSnap.data();
+                            const read_by = data.read_by || [];
 
-                snapshot.forEach(docSnap => {
-                  const data = docSnap.data();
-                  const read_by = data.read_by || [];
-                  if (!read_by.includes(userId)) {
-                    unreadCount++;
-                  }
-                });
-
-                if (unreadCount > 0) {
-                  unreadCountMap[flightId] = unreadCount;
-                }
-              });
-
-              await Promise.all(promises);
-              return unreadCountMap;
-            }
-                        {{-- for (const flight of data.all_flights) {
-                            let count = await getUnreadCount(flight.flight_id);
-                            if (count > 0) {
-                                let counter_html = `
-                                    <div class="badge badge-success" style="font-size: 0.65rem; padding: 2px 4px; border-radius: 12px;">
-                                        ${count}
-                                    </div>`;
-                                $(".msg-count-" + flight.flight_id).html(counter_html);
+                            // Only count if user is sender AND not in read_by
+                            if (data.sender_id !== userId && !read_by.includes(userId)) {
+                                unreadCount++;
                             }
+                        });
+
+                        if (unreadCount > 0) {
+                            unreadCountMap[flightId] = unreadCount;
                         }
 
-                        if (data.newMessageAlert > 0) {
-                            var beepRec = new Audio("{{ asset('assets/media/receive_message.mp3') }}");
-                            beepRec.play();
-                        } --}}
+                        // Check if any messages exist
+                        const anyMessageQuery = window.query(
+                            messagesRef,
+                            window.limit(1)
+                        );
+                        const anySnapshot = await window.getDocs(anyMessageQuery);
+                        unreadCountMap[flightId + "_total"] = anySnapshot.empty ? 0 : 1;
 
-            async function getUnreadCount(flight_id) {
-                const chatRef = collection(db, 'chats', String(flight_id), 'messages');
-                const q = query(chatRef); // Optional: Add filters if needed
+                    } catch (error) {
+                        console.log(`Error fetching unread for ${flightId}:`, error);
 
-                const snapshot = await getDocs(q);
-                let unreadCount = 0;
+                        // Fallback to client-side filtering
+                        const allQuery = window.query(
+                            messagesRef,
+                            window.orderBy("created_at", "desc"),
+                            window.limit(30)
+                        );
 
-                snapshot.forEach(docSnap => {
-                    const data = docSnap.data();
-                    if (!data.read_by?.includes(userId)) {
-                        unreadCount++;
+                        const allSnapshot = await window.getDocs(allQuery);
+                        let unreadCount = 0;
+                        let hasMessages = false;
+
+                        allSnapshot.forEach(docSnap => {
+                            const data = docSnap.data();
+                            hasMessages = true;
+                            const read_by = data.read_by || [];
+
+                            if (data.sender_id !== userId && !read_by.includes(userId)) {
+                                unreadCount++;
+                            }
+                        });
+
+                        if (unreadCount > 0) {
+                            unreadCountMap[flightId] = unreadCount;
+                        }
+                        unreadCountMap[flightId + "_total"] = hasMessages ? 1 : 0;
                     }
                 });
 
-                return unreadCount;
+                await Promise.all(promises);
+                return unreadCountMap;
             }
+            {{-- async function fetchUnreadCounts(userId, flightIds = []) {
+                const db = window.db;
+
+                const unreadCountMap = {};
+
+                const promises = flightIds.map(async (flightId) => {
+                    const messagesRef = window.collection(db, "chats", String(flightId), "messages");
+
+                    // Only fetch latest X messages to limit reads — optimize as needed
+                    const q = window.query(messagesRef, window.orderBy("created_at", "desc"));
+                    const snapshot = await window.getDocs(q);
+
+                    let unreadCount = 0;
+                    let totalCount = 0;
+
+                    snapshot.forEach(docSnap => {
+                        const data = docSnap.data();
+                        totalCount++;
+                        const read_by = data.read_by || [];
+                        if (!read_by.includes(userId)) {
+                            unreadCount++;
+                        }
+                    });
+
+                    unreadCountMap[flightId+"_total"] = totalCount;
+                    if (unreadCount > 0) {
+                        unreadCountMap[flightId] = unreadCount;
+                    }
+                });
+
+                await Promise.all(promises);
+                return unreadCountMap;
+            } --}}
+
+
+
 
             function removeFlightFromUrl() {
                 let currentUrl = window.location.href;
@@ -2086,7 +2388,7 @@
 
             function hit_me(flight_id) {
                 $(".timeline-item").removeClass("leftPanelItemActive");
-                $("#" + flight_id).find('.timeline-item').addClass("leftPanelItemActive");
+                $(".timeline-item" + flight_id).addClass("leftPanelItemActive");
 
                 let currentUrl = window.location.href;
                 let url = new URL(currentUrl);
@@ -2112,11 +2414,6 @@
 
                         firstLoad = 0;
                         get_chat(flight_id);
-                        {{-- seenMessage(flight_id); --}}
-                        // get_attach(flight_id);
-                        {{-- loadChatsInterval = setInterval(function() {
-                            get_chat(flight_id);
-                        }, 10000); --}}
 
                     },
                     error: function() {
@@ -2128,7 +2425,6 @@
             function getUserById(id) {
                 return window.allUsers.find(user => user.id == id);
             }
-
         </script>
     @endpush
 </x-fullscreen-layout>

@@ -28,7 +28,7 @@ class AssetsInvController extends Controller
     {
 
 
-        $query = Asset::with(['assignment.department', 'assignment.position', 'assignment.employee', 'assetType']);
+        $query = Asset::latest()->with(['assignment.department', 'assignment.position', 'assignment.employee', 'assetType']);
 
         // Apply filters
         if ($request->asset_type) {

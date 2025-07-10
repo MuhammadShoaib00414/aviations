@@ -23,8 +23,8 @@
     @if ($mode === 'edit')
         <div class="row mt-2">
             <div class="col-sm-5 d-flex align-items-center ps-9">
-                <input class="FlightNumberAllChecked border border-1 ms-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
-                    type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
+                <input class="FlightNumberAllChecked border border-1 ms-1 border-black select-all-checkbox h-15px w-15px"
+                    flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
                 <label class="fs-5 mt-n2" for="selectAllFNCheckbox">Select All</label>
                 <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px" id="deleteAllCheckedFN">Delete
                     selected flight numbers</button>
@@ -220,7 +220,9 @@
 
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="submitButton submitButton-green">Update</button>
+                       <button type="submit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px">Save Changes
+                        <i class="fa-save fa-solid"></i></button>
                 </div>
             </form>
         </div>
@@ -494,39 +496,66 @@
             $('#deleteAllCheckedFN').on('click', function() {
                 var selectedIds = [];
 
-                $('input[class^="select-fn-checkbox"]:checked').each(function() {
+                // console.log($('input[class="FlightNumberCheckBox"]:checked'))
+                $('.FlightNumberCheckBox:checked').each(function() {
+
+                    // console.log($(this).val())
                     selectedIds.push($(this).val());
-                });
+                }).get();
 
                 if (selectedIds.length === 0) {
-                    toastr.error("", "Please select items to delete.", '');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'Please select items to delete.' // Message
+                    );
                     return;
                 }
 
-                $.ajax({
-                    url: "{{ route('admin.airline.flight-number.delete_selected') }}",
-                    type: 'DELETE',
-                    data: {
-                        ids: selectedIds,
-                    },
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    success: function(data) {
-                        if (data.status == false) {
-                            toastr.error("", "Failed to remove flight number", '');
-                        } else {
-                            toastr.success("", data.message, '');
-                            $("#selectAllFNCheckbox").prop('checked', false);
-                            FlightNumberTable.ajax.reload();
+                if (confirm('Are you sure you want to delete the selected items?')) {
+                    $.ajax({
+                        url: "{{ route('admin.airline.flight-number.delete_selected') }}",
+                        type: 'DELETE',
+                        data: {
+                            ids: selectedIds,
+                            airlineId:airlineId
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(data) {
+                            if (data.status == false) {
+                                renderFlasher(
+                                    'error', // Type (success/error/warning/info)
+                                    'Error', // Title
+                                    'Failed to remove flight number.' // Message
+                                );
+                                // toastr.error("", "Failed to remove flight number", '');
+                            } else {
+                                renderFlasher(
+                                    'success', // Type (success/error/warning/info)
+                                    'Success', // Title
+                                    'Flight number deleted.' // Message
+                                );
+                                // toastr.success("", data.message, '');
+                                $("#selectAllFNCheckbox").prop('checked', false);
+                                FlightNumberTable.ajax.reload();
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr
+                                .responseJSON.message : "Failed to remove flight number";
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                errorMessage // Message
+                            );
+                            // toastr.error("", errorMessage, '');
                         }
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to remove flight number";
-                        toastr.error("", errorMessage, '');
-                    }
-                });
+                    });
+                }
+
             });
 
             $(document).on('click', '.deleteFlightNumber', function() {
@@ -829,9 +858,15 @@
                     },
                     error: function(xhr, status, error) {
                         console.error(xhr.responseText);
-                        alert(
-                            'An error occurred while fetching data. Please check the console for more details.'
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            'An error occurred while fetching data. Please check the console for more details.' // Message
                         );
+
+                        // alert
+                        //     'An error occurred while fetching data. Please check the console for more details.'
+                        // );
                     }
                 });
             });
@@ -923,27 +958,52 @@
 
                 if (airline_id == "") {
                     flag = false;
-                    toastr.error("", "Airline is required.", '');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'Airline is required.' // Message
+                    );
+                    // toastr.error("", "Airline is required.", '');
                 }
 
                 if (flight_number == "") {
                     flag = false;
-                    toastr.error("", "Flight number is required.", '');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'Flight number is required.' // Message
+                    );
+                    // toastr.error("", "Flight number is required.", '');
                 }
 
                 if (direction == "") {
                     flag = false;
-                    toastr.error("", "Direction is required.", '');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'Direction is required.' // Message
+                    );
+                    // toastr.error("", "Direction is required.", '');
                 }
 
                 if (departure_airport == "") {
                     flag = false;
-                    toastr.error("", "Departure airport is required.", '');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'Departure airport is required.' // Message
+                    );
+                    // toastr.error("", "Departure airport is required.", '');
                 }
 
                 if (arrival_airport == "") {
                     flag = false;
-                    toastr.error("", "Arrival airport is required.", '');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'Arrival airport is required.' // Message
+                    );
+                    // toastr.error("", "Arrival airport is required.", '');
                 }
 
                 if (flag == true) {

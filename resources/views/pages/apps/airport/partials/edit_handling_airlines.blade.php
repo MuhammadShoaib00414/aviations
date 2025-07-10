@@ -40,12 +40,12 @@
 <div class="row mt-4">
     <div class="col-sm-12 mt-4 ">
         <div class="d-flex justify-content-end exportBtns">
-            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+            <button type="button" class="btn btn-primary btn-sm w-75px h-25px pt-1 mt-2" data-kt-menu-trigger="click" style="background-color: #00bec1 !important;"
                 data-kt-menu-placement="bottom-end">
-                <i class="ki-duotone ki-exit-up fs-2">
+                {{-- <i class="ki-duotone ki-exit-up fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
-                </i>
+                </i> --}}
                 Export
             </button>
             <div id="kt_datatable_export_menu"
@@ -198,7 +198,12 @@
                 },
                 success: function(data) {
                     if (data.status == false) {
-                        toastr.error("", data.message, '');
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            data.message // Message
+                        );
+                        // toastr.error("", data.message, '');
                     } else {
                         DataTable.ajax.reload();
                         // toastr.success("", data.message, '');
@@ -207,7 +212,12 @@
                 error: function(xhr, status, error) {
                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                         .responseJSON.message : "Failed to remove flight";
-                    toastr.error("", errorMessage, '');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        errorMessage // Message
+                    );
+                    // toastr.error("", errorMessage, '');
                 }
             });
         });

@@ -59,7 +59,8 @@
                     <label class="mb-3" for="selectAllFNCheckbox">Select All</label>
                 </div>
                 <div class="ps-1">
-                    <button type="button" class="deleteBtn rounded fs-7 py-1">Delete selected delay codes</button>
+                    <button type="button" id="DeleteDelayButton" class="deleteBtn rounded fs-7 py-1">Delete selected delay
+                        codes</button>
                 </div>
             </div>
         @endCan
@@ -74,7 +75,19 @@
                 </select>
                 <button type="button" class="ms-lg-2 btn btn-primary btn-sm apply-selected-btn">Apply</button>
             </div>
+
+            <br>
+            <div class="d-flex justify-content-end">
+                <label class="w-150px">Type</label>
+                <select name="group_type" class="w-150px input rounded h-30px ms-lg-2">
+                    <option value="" selected>Select</option>
+                    <option value="controllable_delays">Controllable Delays</option>
+                    <option value="uncontrollable_delays">Uncontrollable Delays</option>
+                </select>
+                <button type="button" class="ms-lg-2 btn btn-primary btn-sm apply-type-btn">Apply</button>
+            </div>
         </div>
+
     </div>
 @endif
 
@@ -90,6 +103,7 @@
                 <th class="px-3" scope="col" nowrap="nowrap">Code - Numeric Alpha</th>
                 <th class="px-3" scope="col" nowrap="nowrap">Code - Alpha</th>
                 <th class="px-3" scope="col" nowrap="nowrap">Email Notification Group</th>
+                <th class="px-3" scope="col" nowrap="nowrap">Group Type</th>
                 <th class="px-3" scope="col">Description</th>
                 <th class="px-3" scope="col" nowrap="nowrap">Description (Local)</th>
                 <th class="px-3" scope="col">Explanatiom</th>
@@ -560,6 +574,10 @@
                                         name: 'email_notification_group',
                                     },
                                     {
+                                        data: 'group_type',
+                                        name: 'group_type',
+                                    },
+                                    {
                                         data: 'description',
                                         class: 'text-nowrap',
                                         name: 'description',
@@ -687,7 +705,12 @@
 
                 error: function(xhr, status, error) {
                     console.error(xhr.responseText);
-                    toastr.error('An error occurred. Please try again.');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'An error occurred. Please try again.' // Message
+                    );
+                    // toastr.error('An error occurred. Please try again.');
                 }
             });
         });
@@ -732,20 +755,31 @@
                         // Now, open the modal
                         $('#Editnewdelaymodal').modal('show');
                     } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'Failed to load delay code data.',
-                        });
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            'Failed to load delay code data.' // Message
+                        );
+                        // Swal.fire({
+                        //     icon: 'error',
+                        //     title: 'Error',
+                        //     text: 'Failed to load delay code data.',
+                        // });
                     }
                 },
                 error: function(xhr, status, error) {
+
                     console.error(xhr.responseText);
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: 'An error occurred while fetching the data.',
-                    });
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'An error occurred while fetching the data.' // Message
+                    );
+                    // Swal.fire({
+                    //     icon: 'error',
+                    //     title: 'Error',
+                    //     text: 'An error occurred while fetching the data.',
+                    // });
                 }
             });
         });
@@ -791,7 +825,12 @@
                 },
                 error: function(xhr, status, error) {
                     console.error(xhr.responseText);
-                    toastr.error('An error occurred. Please try again.');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'An error occurred. Please try again.' // Message
+                    );
+                    // toastr.error('An error occurred. Please try again.');
                 }
             });
         });
@@ -812,6 +851,7 @@
         function resetForm() {
             $('#selectAllCheckbox').prop('checked', false);
             $('select[name="email_notification_group"]').val('');
+            $('select[name="group_type"]').val('');
         }
 
         $(document).on('change', '#selectAllCheckbox', function() {
@@ -846,46 +886,120 @@
 
                     error: function(xhr, status, error) {
                         console.error(xhr.responseText);
-                        alert(
-                            'An error occurred while updating delay codes. Please check the console for more details.'
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            'An error occurred while updating delay codes. Please check the console for more details.' // Message
                         );
+                        // alert(
+                        //     'An error occurred while updating delay codes. Please check the console for more details.'
+                        // );
                     }
                 });
             } else {
-                alert('Please select items and an email notification group to apply entries.');
+                renderFlasher(
+                    'error', // Type (success/error/warning/info)
+                    'Error', // Title
+                    'Please select items and an email notification group to apply entries.' // Message
+                );
+                // alert('Please select items and an email notification group to apply entries.');
             }
         });
-        $('.delete-selected-btn').click(function() {
+        $('#DeleteDelayButton').click(function() {
             var selectedIds = $('.select-checkbox:checked').map(function() {
                 return $(this).val();
             }).get();
 
             if (selectedIds.length > 0) {
-                $.ajax({
-                    url: "{{ route('admin.airline.delaycodes.destroy') }}",
-                    type: "DELETE",
-                    data: {
-                        ids: selectedIds,
-                        _token: "{{ csrf_token() }}"
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            delayTable.ajax.reload();
-                            $('#flash-message-container').html(response.flasher);
-                        }
-                    },
+                if (confirm('Are you sure you want to delete the selected items?')) {
+                    $.ajax({
+                        url: "{{ route('admin.airline.delaycodes.destroy') }}",
+                        type: "DELETE",
+                        data: {
+                            ids: selectedIds,
+                            airlineId: airlineId,
+                            _token: "{{ csrf_token() }}"
+                        },
+                        success: function(response) {
+                            if (response.success) {
+                                delayTable.ajax.reload();
+                                $('#flash-message-container').html(response.flasher);
+                            }
+                        },
 
-                    error: function(xhr, status, error) {
-                        console.error(xhr.responseText);
-                        alert(
-                            'An error occurred while deleting delay codes. Please check the console for more details.'
-                        );
-                    }
-                });
+                        error: function(xhr, status, error) {
+                            console.error(xhr.responseText);
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                'n error occurred while deleting delay codes. Please check the console for more details' // Message
+                            );
+                            // alert(
+                            //     'An error occurred while deleting delay codes. Please check the console for more details.'
+                            // );
+                        }
+                    });
+                }
+
             } else {
-                alert('Please select items to delete.');
+                // alert('Please select items to delete.');
+                renderFlasher(
+                    'error', // Type (success/error/warning/info)
+                    'Error', // Title
+                    'Please select items to delete' // Message
+                );
             }
         });
+
+        // Type Delay Button
+
+            $('.apply-type-btn').click(function() {
+                var selectedIds = $('.select-checkbox:checked').map(function() {
+                    return $(this).val();
+                }).get();
+
+                var group_type = $('select[name="group_type"]').val();
+                if (selectedIds.length > 0 && group_type) {
+                    $.ajax({
+                        url: "{{ route('admin.airline.delaycodes.updateType') }}",
+                        type: "POST",
+                        data: {
+                            ids: selectedIds,
+                            group_type: group_type,
+                            _token: "{{ csrf_token() }}"
+                        },
+
+                        success: function(response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                delayTable.ajax.reload();
+                                resetForm();
+
+                            }
+                        },
+
+
+                        error: function(xhr, status, error) {
+                            console.error(xhr.responseText);
+                            renderFlasher(
+                                'error', // Type (success/error/warning/info)
+                                'Error', // Title
+                                'An error occurred while updating delay codes. Please check the console for more details.' // Message
+                            );
+                            // alert(
+                            //     'An error occurred while updating delay codes. Please check the console for more details.'
+                            // );
+                        }
+                    });
+                } else {
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Error', // Title
+                        'Please select delay type and at least one item to apply changes.'
+                    );
+
+                }
+            });
 
 
         $(document).on('click', '[id^="delaydlt-btn_"]', function() {
@@ -897,6 +1011,7 @@
                 type: "DELETE",
                 data: {
                     ids: [selectedId],
+                    airlineId: airlineId,
                     _token: "{{ csrf_token() }}"
                 },
                 success: function(response) {

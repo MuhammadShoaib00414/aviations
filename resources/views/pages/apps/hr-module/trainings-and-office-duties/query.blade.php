@@ -191,10 +191,10 @@
                 <th class="px-5 align-middle text-center" nowrap="nowrap">ACT-Start Date Time</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap">PLN-Release Date Time</th>
                 <th class="px-5 align-middle text-center" nowrap="nowrap">ACT-Release Date Time</th>
-                <th class="px-5 align-middle text-center">Created_at</th>
-                <th class="px-5 align-middle text-center">Created_by</th>
-                <th class="px-5 align-middle text-center">Updated_at</th>
-                <th class="px-5 align-middle text-center">Updated_by</th>
+                <th class="px-5 align-middle text-center">Created at</th>
+                <th class="px-5 align-middle text-center">Created by</th>
+                <th class="px-5 align-middle text-center">Updated at</th>
+                <th class="px-5 align-middle text-center">Updated by</th>
                 <th class="px-5 align-middle text-center">Actions</th>
             </tr>
         </thead>
@@ -233,38 +233,38 @@
                             </div>
                         </div>
                         <!-- Condition Multi-select -->
-                        <div class="col-sm-12 d-flex mt-5">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Condition</label>
                             <select name="condition_ids" id="conditions_id" class=" input rounded h-25px">
                             </select>
                         </div>
                         <!-- SLA Multi-select -->
-                        <div class="col-sm-12 d-flex mt-5">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">SLA</label>
                             <select name="sla_ids" id="slas_id" class="input rounded h-25px">
                             </select>
                         </div>
                         <!-- Airline Multi-select -->
-                        <div class="col-sm-12 d-flex mt-5">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Airline</label>
                             <select name="airline_ids" id="airlines_id" class=" input rounded h-25px">
                             </select>
                         </div>
                         <!-- Shift Select -->
-                        <div class="col-sm-12 d-flex mt-5">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Shift</label>
                             <select name="shift_ids" id="shift_ids" class="shift_field_id input rounded h-25px">
                             </select>
                         </div>
                         <!-- Start and End Time Inputs -->
-                        <div class="col-sm-12 d-flex mt-5">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">Start</label>
                             <div class="input-group">
                                 <input id="start_time" type="text" autocomplete="off"
                                     class="input rounded datetimepicker-input" value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-5">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-175px">End</label>
                             <div class="input-group">
                                 <input id="end_time" type="text" autocomplete="off"
@@ -273,7 +273,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button type="submit" id="submitEdit"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
                         Changes<i class="fa-save fa-solid"></i></button>

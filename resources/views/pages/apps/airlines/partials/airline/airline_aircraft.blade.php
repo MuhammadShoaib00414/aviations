@@ -115,7 +115,7 @@
                 processing: true,
                 serverSide: false,
                 pageLength: 500,
-                // fixedHeader: true,
+                fixedHeader: true,
                 scrollX: true,
                 lengthMenu: [
                     [10, 25, 50, 100, 500, -1],
@@ -125,20 +125,58 @@
                 fixedColumns: {
                     leftColumns: 4
                 },
-                initComplete: function() {
-                    const $tableWrapper = $('#kt_table_handling_aircraft').closest(
-                        '.dataTables_wrapper');
-                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                        .first(); // Use first to avoid multiple matches
-                    enableHorizontalScrollOnDrag($scrollBody);
-                },
+                // initComplete: function() {
+                //     const $tableWrapper = $('#kt_table_handling_aircraft').closest(
+                //         '.dataTables_wrapper');
+                //     const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                //         .first(); // Use first to avoid multiple matches
+                //     enableHorizontalScrollOnDrag($scrollBody);
+                // },
                 ajax: "{{ route('admin.airport-aircraft.index', ['id' => $id]) }}",
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex',
-                        searchable: false,
+                      buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Aircraft-Type",
+                        filename: 'Aircraft-Type_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Aircraft-Type"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Aircraft-Type",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5', // Add Copy Button
+                        text: 'Copy to Clipboard', // Customize button text
+                        exportOptions: {
+                            columns: ':visible' // Export only visible columns
+                        }
+                    }
+                ],
+                columns: [
+                    {
+                        data: null,
+                        name: 'serial',
                         orderable: false,
-                        className: 'fw-bold text-center'
+                        render: function(data, type, row, meta) {
+                            return meta.row + 1;
+                        }
                     },
                     {
                         data: 'name',
@@ -149,6 +187,9 @@
                     },
                     {
                         data: 'icao'
+                    },
+                    {
+                        "data": "performance_data",
                     },
 
                     {
@@ -181,8 +222,19 @@
                         },
                     @endif
 
+
                     {
                         data: 'body_type',
+                    },
+                    {
+                        data: "flexi_config",
+                        class: "text-nowrap px-5",
+                        render: function (data, type, row) {
+                            var status = data === 1 ? 'Yes' : 'No';
+                            var badgeClass = data === 1 ? 'badge-light-success' : 'badge-light-danger';
+
+                            return '<span class="flexiConfigEdit badge ' + badgeClass + ' editable-flexi" data-id="' + row.id + '" data-value="' + data + '">' + status + '</span>';
+                        }
                     },
 
                     {
@@ -191,13 +243,63 @@
                     }
 
                 ],
+                order: [
+                    [1, 'asc']
+                ],
+                drawCallback: function(settings) {
+                    // Force renumbering after every draw (sorting, pagination, etc.)
+                    var api = this.api();
+                    api.column(0, {
+                        page: 'current'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                },
+
+                footerCallback: function(row, data, start, end, display) {
+                    var api = this.api();
+
+                    var total = api
+                        .column(5, { search: 'applied' })
+                        .data()
+                        .reduce(function(a, b) {
+                            // Extract number from HTML if it's a link
+                            var aValue = typeof a === 'string' ?
+                                (a.includes('<a') ? parseInt($(a).text()) || 0 : parseInt(a) || 0) :
+                                parseInt(a) || 0;
+
+                            var bValue = typeof b === 'string' ?
+                                (b.includes('<a') ? parseInt($(b).text()) || 0 : parseInt(b) || 0) :
+                                parseInt(b) || 0;
+
+                            return aValue + bValue;
+                        }, 0);
+
+                    // Use the specific ID to display the total
+                    $('#aircraft-total').html(total);
+                }
 
             });
-            // $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
-            //     var searchText = $(this).val();
-            //     aicraftTable.search(searchText).draw();
-            // });
-            // aicraftTable.fixedHeader.adjust();
+
+            // Export to CSV
+            $('.exportCsvAircraftType').on('click', function() {
+                aicraftTable.button('.buttons-csv').trigger(); // Trigger CSV export
+            });
+
+            // Export to Excel
+            $('.exportExcelAircraftType').on('click', function() {
+                aicraftTable.button('.buttons-excel').trigger(); // Trigger Excel export
+            });
+
+            // Export to PDF
+            $('.exportPdfAircraftType').on('click', function() {
+                aicraftTable.button('.buttons-pdf').trigger(); // Trigger PDF export
+            });
+
+            // Trigger Copy to Clipboard
+            $('.copyToClipboardAircraftType').on('click', function() {
+                aicraftTable.button('.buttons-copy').trigger();
+            });
         }
 
 
@@ -339,6 +441,38 @@
 
 
 
+        });
+
+        // Flex Config Change
+
+        $(document).on('click', '.flexiConfigEdit', function() {
+            var currentValue = parseInt($(this).data('value'));
+            var recordId = $(this).data('id');
+            var newValue = currentValue === 1 ? 0 : 1;
+
+
+            $.ajax({
+                url: "{{ route('admin.update-flexi-config') }}",
+                type: 'POST',
+                data: {
+                    id: recordId,
+                    flexi_config: newValue,
+                    aircraftType: 'aircraft_type',
+                    _token: '{{ csrf_token() }}',
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $('#kt_table_handling_aircraft').DataTable().ajax.reload();
+                        $('#flash-message-container').html(response.flasher);
+
+                    } else {
+                        alert("Failed to delete records.");
+                    }
+                },
+                error: function(xhr) {
+                    alert('Something went wrong!');
+                }
+            });
         });
 
 

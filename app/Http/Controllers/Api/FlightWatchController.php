@@ -190,6 +190,10 @@ class FlightWatchController extends Controller
                 $query->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
                       ->orWhereBetween('scheduled_departure_time', [$startDate, $endDate]);
             })
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
+            })
             ->when($airport_id, function ($query) use ($airport_id) {
                 $query->where(function ($subQuery) use ($airport_id) {
                     $subQuery->whereIn('departure_airport_id', $airport_id)
@@ -355,10 +359,28 @@ class FlightWatchController extends Controller
                 'aircraft_type_icao' => $aircraft_type_icao
             ]);
 
+            if (config("settings.FW_STATION")) {
+                if ($isDepartureHandling) {
+                    $group = "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='" . route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) . "'>
+                            <span class='groupIataCode'>{$schedule->departureAirport->iata_code}</span>
+                            <span class='groupCodeSeparator'>|</span>
+                            <span class='groupIcaoCode'>{$schedule->departureAirport->icao_code}</span>
+                        </a>";
+                } else {
+                    $group = "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='" . route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) . "'>
+                            <span class='groupIataCode'>{$schedule->arrivalAirport->iata_code}</span>
+                            <span class='groupCodeSeparator'>|</span>
+                            <span class='groupIcaoCode'>{$schedule->arrivalAirport->icao_code}</span>
+                        </a>";
+                }
+            } else {
+                $group = "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='".route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit'])."'><img class='flight-watch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>";
+            }
+
             $data[] = [
                 'start_date'    => $start_datetime,
                 'end_date'      => $end_datetime,
-                'group'         => "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='".route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit'])."'><img class='flight-watch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>",
+                'group'         => $group,
                 'className'     => $className,
                 'content'       => $content,
                 'std'           => formatTimestamps($flight->std),
@@ -708,6 +730,14 @@ class FlightWatchController extends Controller
             $arr_time = $this->calculateArrivalTime($schedule);
 
             $flt_info = $this->calculateFlightInfo($schedule);
+            
+
+            $gate = "";
+            if (in_array($schedule->departure_airport_id, $h_airports)) {
+                $gate = $schedule->flight?->gate;
+            } elseif (in_array($schedule->arrival_airport_id, $h_airports)) {
+                $gate = $schedule->flight?->gate_dep;
+            }
 
             $data = [
                 'flight_id' => $schedule->id,
@@ -720,7 +750,8 @@ class FlightWatchController extends Controller
                 'departure_date' => formatTimestamps($departureTime),
                 'arrival_date' => formatTimestamps($arrivalTime),
                 'pos' => ' ',
-                'gate' => $schedule->flight?->gate,
+                'gate' => $gate,
+                // 'gate' => $schedule->flight?->gate,
                 'ckin' => $schedule->flight?->ckin_num ? $schedule->flight?->ckin_num : ' ',
                 'pax_string' => $pax_string,
                 'pax_total' => $pax_total,
@@ -2679,7 +2710,7 @@ private function calculateFlightInfo($schedule)
                         $message_type = Str::before($message_body, "\n");
                     }
                     if (IMAPMsgs::where(['message' => $message_body])->whereDate('received_datetime', $my_time->format('Y-m-d'))->count() == 0) {
-                        $new_message    = IMAPMsgs::create([
+                        $data = [
                             'message_type'      => trim($message_type),
                             'message_no'        => $message_id,
                             'message'           => $message_body,
@@ -2688,13 +2719,16 @@ private function calculateFlightInfo($schedule)
                             'attachment'        => "",
                             'received_datetime' => $message_received,
                             'created_at'        => Carbon::now('UTC')->toDateTimeString(),
-                        ]);
+                        ];
+                        $new_message    = IMAPMsgs::create($data);
                         /*
                          * ==========================================
                          * Creating Flight Schedule for new Message
                          * ==========================================
                          * */
                         createFlightSchedule($new_message);
+                    } else {
+                        return response->message("Message already exist");
                     }
                 }
             }

@@ -41,13 +41,13 @@
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1 mt-3">
 
-                    @can('Delay Codes Create')
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                            data-bs-target="#addnewdelaymodal1" id="addNewDelayButton">
-                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                            Add New Delay
-                        </button>
-                    @endcan
+                @can('Delay Codes Create')
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                        data-bs-target="#addnewdelaymodal1" id="addNewDelayButton">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Delay
+                    </button>
+                @endcan
             </div>
         </div>
         <div class="col-sm-5 my-1">
@@ -86,7 +86,8 @@
                 <input class=" border border-1 border-black me-2 select-all-checkbox h-15px w-15px " type="checkbox"
                     id="selectAllCheckbox" aria-label="Select All">
                 <p class="mb-0">Select All</p>
-                <button type="button" class="deleteBtn rounded fs-7 py-1 ms-2 h-25px">Delete selected Delay Codes
+                <button type="button" class="DeleteMultipleDelayBtn deleteBtn rounded fs-7 py-1 ms-2 h-25px">Delete
+                    selected Delay Codes
                 </button>
             </div>
         @endcan
@@ -138,14 +139,15 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Delay
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">*Code (Numeric)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="numericCode" name="numeric_code"
@@ -153,7 +155,7 @@
 
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Code (Alpha)</label>
                             <div class="input-group">
                                 <input required="" id="alphaCode" name="alpha_code" name="numeric_code"
@@ -161,7 +163,7 @@
 
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Description</label>
                             <div class="input-group">
                                 <input required="" id="description" name="description" name="numeric_code"
@@ -169,7 +171,7 @@
 
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Description (Local)</label>
                             <div class="input-group">
                                 <input required="" id="descriptionLocal" name="description_local"
@@ -177,7 +179,7 @@
 
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Explanation</label>
                             <div class="input-group">
                                 <input required="" type="text" id="explanation" name="explanation"
@@ -185,7 +187,7 @@
 
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Explanation (Local)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="explanationLocal" name="explanation_local"
@@ -193,7 +195,7 @@
 
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Airline</label>
                             <div class="input-group">
                                 <select class="input rounded h-25px" id="airlines_delay" name="airlines_delay">
@@ -207,7 +209,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label style="width:217px">Delay Codes</label>
                             <div class="input-group d-flex delay">
                                 <select id="delayCodeGroupsDropdown" name="delay_code_group_id"
@@ -230,7 +232,7 @@
                                 </a>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class=" w-200px">Email Notification</label>
                             <div class="input-group">
                                 <select id="emailNotificationGroupsDropdown" name="email_notification_group_id"
@@ -264,14 +266,15 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Edit Delay
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">*Code (Numeric)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="editnumericCode" name="editnumeric_code"
@@ -279,7 +282,7 @@
                             </div>
                         </div>
                         <!-- Code (Alpha) Field -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Code (Alpha)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="editalphaCode" name="editalpha_code"
@@ -287,7 +290,7 @@
                             </div>
                         </div>
                         <!-- Description Field -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Description</label>
                             <div class="input-group">
                                 <input required="" type="text" id="editdescription" name="editdescription"
@@ -295,7 +298,7 @@
                             </div>
                         </div>
                         <!-- Description (Local) Field -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Description (Local)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="editdescriptionLocal"
@@ -303,7 +306,7 @@
                             </div>
                         </div>
                         <!-- Explanation Field -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Explanation</label>
                             <div class="input-group">
                                 <input required="" type="text" id="editexplanation" name="editexplanation"
@@ -311,24 +314,16 @@
                             </div>
                         </div>
                         <!-- Explanation (Local) Field -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Explanation (Local)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="editexplanationLocal"
                                     name="editexplanation_local" autocomplete="off" class="input rounded">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Airline</label>
                             <div class="input-group" class="input rounded h-25px">
-                                {{-- <input list="airlineDatalistdelay2" name="airlines_delay2" id="airlines_delay2"
-                                    class="input rounded" placeholder="Select Airline">
-                                <datalist id="airlineDatalistdelay2">
-                                    @foreach ($airlines as $airline)
-                                        <option data-id="{{ $airline->id }}">{{ $airline->iata }} |
-                                            {{ $airline->icao }} | {{ $airline->name }}</option>
-                                    @endforeach
-                                </datalist> --}}
                                 <select class="input rounded h-25px" id="airlines_delay2" name="airlines_delay2">
                                     <option value="" selected disabled>Select airline</option>
                                     @foreach ($airlines as $airline)
@@ -342,7 +337,7 @@
                         </div>
 
                         <!-- Delay Codes Dropdown -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label style="width:217px">Delay Codes</label>
                             <div class="input-group delay">
                                 <select id="editdelayCodeGroupsDropdown" name="editdelay_code_group"
@@ -366,7 +361,7 @@
                             </div>
                         </div>
                         <!-- Email Notification Group Dropdown -->
-                        <div class="col-sm-12 d-flex mt-2">
+                        <div class="col-sm-12 d-flex mt-7">
                             <label class="w-200px">Email Notification</label>
                             <div class="input-group">
                                 <select id="editemailNotificationGroupsDropdown"
@@ -398,8 +393,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Group
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -427,10 +423,11 @@
         <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script> --}}
         <script>
             $(document).ready(function() {
-                $('#delayCodeGroupsDropdown, #emailNotificationGroupsDropdown,#editdelayCodeGroupsDropdown, #editemailNotificationGroupsDropdown').select2({
-                dropdownAutoWidth: true,
-                width: '100%'
-            });
+                $('#delayCodeGroupsDropdown, #emailNotificationGroupsDropdown,#editdelayCodeGroupsDropdown, #editemailNotificationGroupsDropdown')
+                    .select2({
+                        dropdownAutoWidth: true,
+                        width: '100%'
+                    });
                 $('#airlines_delay').select2({
                     dropdownParent: $("#addnewdelaymodal1"),
                     parentDropdown: true,
@@ -535,10 +532,11 @@
                 $('#descriptionLocal').val('');
                 $('#explanation').val('');
                 $('#explanationLocal').val('');
-                $('#delayCodeGroupsDropdown').val('');
+                $('#delayCodeGroupsDropdown').val('').trigger('change');
                 $('#newGroup').val('');
                 $('#newGroupLocal').val('');
-                $('#emailNotificationGroupsDropdown').val('');
+                $('#airlines_delay').val('').trigger('change')
+                $('#emailNotificationGroupsDropdown').val('').trigger('change');
             }
 
 
@@ -735,7 +733,7 @@
                         const $tableWrapper = $('#kt_table_deley1').closest(
                             '.dataTables_wrapper');
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
+                            .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     }
                 });
@@ -1007,43 +1005,48 @@
                         alert('Please select items and an email notification group to apply entries.');
                     }
                 });
-                $('.delete-selected-btn').click(function() {
+                $('.DeleteMultipleDelayBtn').click(function() {
                     var selectedIds = $('.select-checkbox:checked').map(function() {
                         return $(this).val();
                     }).get();
 
                     if (selectedIds.length > 0) {
-                        $.ajax({
-                            url: "{{ route('admin.airline.delaycodes.destroy') }}",
-                            type: "DELETE",
-                            data: {
-                                ids: selectedIds,
-                                _token: "{{ csrf_token() }}"
-                            },
-                            success: function(data) {
-                                if (data.success) {
-                                    delayTable.ajax.reload();
-                                    resetForm();
+                        if (confirm('Are you sure you want to delete the selected items?')) {
+                            $.ajax({
+                                url: "{{ route('admin.airline.delaycodes.destroy') }}",
+                                type: "DELETE",
+                                data: {
+                                    ids: selectedIds,
+                                    _token: "{{ csrf_token() }}"
+                                },
+                                success: function(data) {
+                                    if (data.success) {
+                                        delayTable.ajax.reload();
+                                        resetForm();
 
-                                    // Render the Flasher message if it exists in the response
-                                    if (data.flasher) {
-                                        Flasher.render(data.flasher);
+                                        // Render the Flasher message if it exists in the response
+                                        if (data.flasher) {
+                                            // Flasher.render(data.flasher);
+                                            $('#flash-message-container').html(data.flasher);
+
+                                        } else {
+                                            alert(
+                                                "Delay codes deleted successfully!"
+                                            ); // Fallback message if Flasher isn't available
+                                        }
                                     } else {
-                                        alert(
-                                            "Delay codes deleted successfully!"
-                                        ); // Fallback message if Flasher isn't available
+                                        alert("Failed to delete delay codes.");
                                     }
-                                } else {
-                                    alert("Failed to delete delay codes.");
+                                },
+                                error: function(xhr, status, error) {
+                                    console.error(xhr.responseText);
+                                    alert(
+                                        'An error occurred while deleting delay codes. Please check the console for more details.'
+                                    );
                                 }
-                            },
-                            error: function(xhr, status, error) {
-                                console.error(xhr.responseText);
-                                alert(
-                                    'An error occurred while deleting delay codes. Please check the console for more details.'
-                                );
-                            }
-                        });
+                            });
+                        }
+
 
                     } else {
                         alert('Please select items to delete.');

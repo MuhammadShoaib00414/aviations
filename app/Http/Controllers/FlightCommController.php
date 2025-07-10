@@ -9,6 +9,7 @@ use App\Models\Arr;
 use App\Models\Dsr;
 use App\Models\Fhr;
 use App\Models\Occ;
+use Illuminate\Support\Facades\Log;
 use App\Models\Pts;
 use App\Models\TRC;
 use App\Models\Chat;
@@ -87,7 +88,6 @@ class FlightCommController extends Controller
     public function flightCommsDataNewFlightPosotion(Request $request)
     {
 
-
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
         $currentDate = Carbon::parse($request->date);
         $startDate = $currentDate->startOfDay();
@@ -159,42 +159,43 @@ class FlightCommController extends Controller
             'messages'
         ])
             ->withCount('messages')
-            ->withCount([
-                'chats',
-                'chats as unseen_chats_count' => function ($query) {
-                    $query->join('chat_recipients', 'chats.id', '=', 'chat_recipients.chat_id')
-                        ->where('chat_recipients.recipient_id', auth()->user()->id ?? 0)
-                        ->where('chat_recipients.is_seen', 0);
-                }
-            ])
+
             ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
             ->where('status', '<>', 'Removed')
             ->where(function ($query) use ($startDate, $endDate) {
-                $query->where('scheduled_arrival_time', '>=', $startDate)
-                    ->where('scheduled_departure_time', '<=', $endDate);
+                $query->where(function ($q) use ($startDate, $endDate) {
+                    // For departure flights - check departure time
+                    $q->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
+                })->orWhere(function ($q) use ($startDate, $endDate) {
+                    // For arrival flights - check arrival time
+                    $q->whereBetween('scheduled_arrival_time', [$startDate, $endDate]);
+                });
             });
+
             // ->where(function ($query) use ($now) {
             //    $query->whereTime('scheduled_departure_time', '>', $now->toTimeString())
             //    ->whereTime('scheduled_arrival_time', '>', $now->toTimeString());
             // });
 
-        // Filter by handling airports
-        $query->where(function ($query) use ($h_airports) {
-            $query->whereIn('departure_airport_id', $h_airports)
-                ->orWhereIn('arrival_airport_id', $h_airports);
-        });
-
+        // Filter flights based on airport
         if ($airport_id == 2738) {
+            // For airport 2738, show all handling airport flights
             $query->where(function ($query) use ($h_airports) {
                 $query->whereIn('departure_airport_id', $h_airports)
                     ->orWhereIn('arrival_airport_id', $h_airports);
             });
-        }
-        // Additional filter for specific airport if provided
-        if ($airport_id && $airport_id != 2738) {
-            $query->where(function ($query) use ($airport_id) {
-                $query->where('departure_airport_id', $airport_id)
-                    ->orWhere('arrival_airport_id', $airport_id);
+        } else if ($airport_id) {
+            // For specific airport, only show departure or arrival flights
+            $query->where(function ($q) use ($airport_id) {
+                $q->where('departure_airport_id', $airport_id)
+                  ->orWhere('arrival_airport_id', $airport_id);
+            });
+        
+        } else {
+            // Default case: show all handling airport flights
+            $query->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
             });
         }
         $flights = $query->orderByRaw("
@@ -203,6 +204,7 @@ class FlightCommController extends Controller
                 WHEN departure_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_departure_time
             END ASC
         ")->get();
+
 
         //DEPARTURE FLIGHTS
         $departure_flights = $flights->filter(function ($schedule) use ($h_airports) {
@@ -219,6 +221,7 @@ class FlightCommController extends Controller
                 'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render()
             ];
         })->filter()->values();
+
         //DEPARTURE FLIGHTS
 
         //ARRIVAL FLIGHTS
@@ -410,12 +413,28 @@ class FlightCommController extends Controller
                         ->where('chat_recipients.is_seen', 0);
                 }
             ])
-            ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
+            ->where(function ($q) {
+                $q->whereNotNull('departure_airport_id')
+                  ->where('departure_airport_id', '!=', '')
+                  ->where('departure_airport_id', '<>', 0);
+            })
+            ->where(function ($q) {
+                $q->whereNotNull('arrival_airport_id')
+                  ->where('arrival_airport_id', '!=', '')
+                  ->where('arrival_airport_id', '<>', 0);
+            })
+            ->where(function ($q) {
+                $q->whereNotNull('airline_id')
+                  ->where('airline_id', '!=', '')
+                  ->where('airline_id', '<>', 0);
+            })
+            // ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
             ->where('status', '<>', 'Removed')
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('scheduled_arrival_time', '>=', $startDate)
                     ->where('scheduled_departure_time', '<=', $endDate);
             });
+
 
         $query->where(function ($query) use ($h_airports) {
             $query->whereIn('departure_airport_id', $h_airports)
@@ -764,7 +783,6 @@ class FlightCommController extends Controller
 
         $flight_messages = collect($flight_messages->toArray());
 
-        $chat_flight = Chat::with('user')->where('flight_id', $flight_id)->orderBy('created_at')->get();
 
         $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id')
             ->orderBy('name', 'asc')
@@ -784,8 +802,6 @@ class FlightCommController extends Controller
         $airports = Airport::where('handling_airport', 1)->get();
 
 
-
-
         //Show Last TRC Data
         $lastTrc = TRC::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
 
@@ -803,9 +819,6 @@ class FlightCommController extends Controller
         $airport_name = Airport::where('id', $flightSchedules->departure_airport_id)->select('icao_code', 'iata_code')->first();
         $airportIataIcao = $airport_name->iata_code . "|" . $airport_name->icao_code;
         $flight_airline_id = $flightSchedules->airline_id;
-
-
-
 
 
         $handling_airport = "";
@@ -861,7 +874,6 @@ class FlightCommController extends Controller
         })->get();
 
 
-
         // Get SSR Airline Setting
         $ssrSetting = AirlineSSRSetting::where('airline_id', $flight_details['airline_id'])->first();
         $ssr = $ssrSetting ? json_decode($ssrSetting->ssr_value, true) : [];
@@ -873,7 +885,6 @@ class FlightCommController extends Controller
             compact(
                 'flight_details',
                 'flight_messages',
-                'chat_flight',
                 'aircraftTypes',
                 'aircrafts',
                 'flight_numbers',
@@ -896,14 +907,136 @@ class FlightCommController extends Controller
         );
     }
 
+    public function trc_save(Request $request, FlightChatNotifier $notifier)
+    {
+        $data = $request->all();
+
+        // ❌ Block processing if only flight_id is received
+        if (count($data) === 1 && $request->has('flight_id')) {
+            return response()->json([
+                'success' => false,
+            ]);
+        }
+
+        trc_save($request ,$notifier);
+
+        $aircraft_type_icao = optional(AircraftType::find($request->aircraft_type_id))->icao ?? '';
+
+        $aircraft_icao = Aircraft::find($request->aircraft_id)?->icao_code ?? '';
+
+
+
+
+        return response()->json([
+            'aircraft_type_icao' => $aircraft_type_icao,
+            'aircraft_icao' => $aircraft_icao,
+        ]);
+    }
+
+
     public function check_in_save(Request $request, FlightChatNotifier $notifier)
     {
-//        return $request->all();
+
+        $data = $request->all();
+
+        // ❌ Block processing if only flight_id and ckin_web are received (no actual check-in data)
+        if (count($data) === 2 && $request->has('flight_id') && $request->has('ckin_web')) {
+            return response()->json([
+                'success' => false,
+            ]);
+        }
+
         $flight_id = $request->flight_id;
 
         ckin_save($request ,$notifier );
 
-        return response()->json(['flight_id' => $flight_id]);
+        $aircraft_type_icao = optional(AircraftType::find($request->aircraft_type_id))->icao ?? '';
+        $aircraft_icao = Aircraft::find($request->aircraft_id)?->icao_code ?? '';
+
+        $flight = Flight::where('id', $flight_id)->first();
+        $flight_details = \App\Http\Resources\FlightWatchModalResource::make($flight)->toArray($request);
+
+
+        $capacity_f = !empty($flight_details['flight']['capacity_f']) ? 'F' : '';
+        $capacity_j = !empty($flight_details['flight']['capacity_j']) ? 'J' : '';
+        $capacity_c = !empty($flight_details['flight']['capacity_c']) ? 'C' : '';
+        $capacity_s = !empty($flight_details['flight']['capacity_s']) ? 'S' : '';
+        $capacity_w = !empty($flight_details['flight']['capacity_w']) ? 'W' : '';
+        $capacity_m = !empty($flight_details['flight']['capacity_m']) ? 'M' : '';
+        $capacity_y = !empty($flight_details['flight']['capacity_y']) ? 'Y' : '';
+
+        $dep_iata = $flight_details['departure_airport']['iata_code'];
+        $arr_iata = $flight_details['arrival_airport']['iata_code'];
+
+
+        $ckin_staff_names = [];
+        $gate_staff_names = [];
+        $gate_spvr_staff_names = [];
+        $spvr_names = [];
+
+
+        $ckin_staffs = $request->ckin_staff;
+        if (!empty($ckin_staffs)) {
+            $ckin_staffs = json_decode($ckin_staffs, true);
+            foreach ($ckin_staffs as $key => $ckin_staff) {
+                $ckin_staff_names[] = $ckin_staff['name'];
+            }
+        }
+
+        $gate_staffs = $request->gate_staff;
+        if (!empty($gate_staffs)) {
+            $gate_staffs = json_decode($gate_staffs, true);
+            foreach ($gate_staffs as $key => $gate_staff) {
+                $gate_staff_names[] = $gate_staff['name'];
+            }
+        }
+
+        $gate_spvrs = $request->gate_spvr;
+
+        if (!empty($gate_spvrs)) {
+            $gate_spvrs = json_decode($gate_spvrs, true);
+            foreach ($gate_spvrs as $key => $gate_spvr) {
+                $gate_spvr_staff_names[] = $gate_spvr['name'];
+            }
+        }
+
+
+        $spvrs = $request->spvr;
+        if (!empty($spvrs)) {
+            $spvrs = json_decode($spvrs, true);
+            foreach ($spvrs as $key => $spvr) {
+                $spvr_names[] = $spvr['name'];
+            }
+        }
+
+        $ckin_staff_names = implode(', ', $ckin_staff_names);
+        $gate_staff_names = implode(', ', $gate_staff_names);
+        $gate_spvr_staff_names = implode(', ', $gate_spvr_staff_names);
+        $spvr_names = implode(', ', $spvr_names);
+
+
+
+
+
+        return response()->json([
+            'flight_id' => $flight_id,
+            'aircraft_type_icao' => $aircraft_type_icao,
+            'aircraft_icao' => $aircraft_icao,
+            'capacity_f' => $capacity_f,
+            'capacity_j' => $capacity_j,
+            'capacity_c' => $capacity_c,
+            'capacity_s' => $capacity_s,
+            'capacity_w' => $capacity_w,
+            'capacity_m' => $capacity_m,
+            'capacity_y' => $capacity_y,
+            'dep_iata' => $dep_iata,
+            'arr_iata' => $arr_iata,
+            'ckin_staff_names' => $ckin_staff_names,
+            'gate_staff_names' => $gate_staff_names,
+            'gate_spvr_staff_names' => $gate_spvr_staff_names,
+            'spvr_names' => $spvr_names,
+
+        ]);
     }
 
     public function get_chat(Request $request, FlightChatNotifier $notifier)
@@ -960,6 +1093,7 @@ class FlightCommController extends Controller
     public function attach_send(Request $request, FlightChatNotifier $notifier)
     {
 
+
         if ($request->hasFile('file')) {
             $file = $request->file('file');
             $type = $request->type;
@@ -973,6 +1107,8 @@ class FlightCommController extends Controller
             $destinationPath = 'storage/attachment/';
             $file->move($destinationPath, $file_name);
 
+
+
             $chat = new Chat;
             $chat->flight_id = $request->flight_id;
             $chat->sender_id = Auth::user()->id;
@@ -982,7 +1118,16 @@ class FlightCommController extends Controller
             $chat->message = $request->message_attach;
             $chat->save();
 
-            $notifier->notify($chat);
+            return response()->json([
+                'type' => $type,
+                'file_path' => asset($destinationPath . $file_name),
+                'file_extension' => $file_extension,
+                'message_attach' => $request->message_attach,
+            ]);
+
+
+
+//            $notifier->notify($chat);
         }
         return response()->json(['message' => 'Chat sent',]);
     }
@@ -997,6 +1142,14 @@ class FlightCommController extends Controller
 
     public function ssr_save(Request $request, FlightChatNotifier $notifier)
     {
+        $data = $request->all();
+
+        // ❌ Block processing if only flight_id is received
+        if (count($data) === 1 && $request->has('flight_id')) {
+            return response()->json([
+                'success' => false,
+            ]);
+        }
 
         ssr_save($request ,$notifier );
         return response()->json(['status' => 'success']);
@@ -1020,6 +1173,14 @@ class FlightCommController extends Controller
 
     public function fhr_save(Request $request, FlightChatNotifier $notifier)
     {
+        $data = $request->all();
+
+        // ❌ Block processing if only flight_id is received
+        if (count($data) === 1 && $request->has('flight_id')) {
+            return response()->json([
+                'success' => false,
+            ]);
+        }
         fhr_save($request ,$notifier);
         return response()->json(['status' => 'success']);
     }
@@ -1027,18 +1188,28 @@ class FlightCommController extends Controller
     public function occ_save(Request $request, FlightChatNotifier $notifier)
     {
         $flight_id = $request->flight_id;
+        $flight_ids  = occ_save($request,$notifier);
 
-        $data = occ_save($request,$notifier);
+        return response()->json([
+            'status' => true,
+            'flight_ids' => $flight_ids,
+        ]);
 
-        return response()->json($flight_id);
     }
 
     public function pts_save(Request $request, FlightChatNotifier $notifier)
     {
+        $data = $request->all();
+
+        // ❌ Block processing if only flight_id is received
+        if (count($data) === 1 && $request->has('flight_id')) {
+            return response()->json([
+                'success' => false,
+            ]);
+        }
+
         $flight_id = $request->flight_id;
-
         pts_save($request ,$notifier);
-
         return response()->json($flight_id);
     }
 
@@ -1064,12 +1235,6 @@ class FlightCommController extends Controller
         return $highlighted;
     }
 
-    public function trc_save(Request $request, FlightChatNotifier $notifier)
-    {
-        trc_save($request ,$notifier);
-
-        return response()->json(['status' => 'success']);
-    }
 
     public function get_flight_departure(Request $request)
     {
@@ -1330,29 +1495,22 @@ class FlightCommController extends Controller
         return view('pages.apps.flight-comms.partials.pts_bottom', compact('airline_pts_fields', 'lastpts'));
     }
 
-    public function addNewStaffData(Request $request)
+    public function addStaffModel(Request $request)
     {
-        //        dd($request->all());
-        $flight = Flight::find($request->flight_id);
-        //        dd($flight);
+        $validated = $request->validate([
+            'flight_id'  => 'exists:flights,id',
+            'airport_id' => 'required|exists:airports,id',
+            'date'       => 'required',
+        ]);
 
-        $airport = Airport::where('id', $flight->departure_airport_id)->select('iata_code')->first();
-        $airport_name = $airport->iata_code;
-        $flight_airport_id = $flight->departure_airport_id;
-
-        $datetime = $flight->flight_datetime;
-
-        $date = \Illuminate\Support\Carbon::parse($datetime)->format('Y-m-d');
-
-
-        $flight_id = $request->flight_id;
-        $airport_id = $flight->departure_airport_id;
-        $airline_id = $flight->airline_id;
-        $airport_name = $airport_name;
-        $date = $request->date;
-        $date = \Illuminate\Support\Carbon::parse($date)->format('Y-m-d');
-        $startDate = \Carbon\Carbon::parse($date . ' 00:00:00');
-        $endDate = \Illuminate\Support\Carbon::parse($date . ' 11:59:59');
+        $flight_id    = $validated['flight_id'];
+        $airport_id   = $validated['airport_id'];
+        $airline_id   = $request->airline_id;
+        $airport_name = $request->airport_name;
+        $date         = $request->date;
+        $date         = \Illuminate\Support\Carbon::parse($date)->format('Y-m-d');
+        $startDate    = Carbon::parse($date . ' 00:00:00');
+        $endDate      = Carbon::parse($date . ' 11:59:59');
 
         $firstQuery = DB::table('flights')
             ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -1397,287 +1555,184 @@ class FlightCommController extends Controller
             ->first();
 
         $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
-            ->whereHas('staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
-                $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
+            ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
+                $query->where('airline_id', $airline_id)
+                    ->whereNotNull('service_id');
             })
-            ->wherehas('user', function ($query) use ($airport_id) {
-                $query->where('airport_id', $airport_id);
+
+            ->whereHas('staffAirports', function ($query) use ($airline_id) {
+                $query->where('airline_id', $airline_id);
             })
             ->where('is_active', 1)
             ->orderBy('first_name')
             ->get();
+        // dd($employees);
 
-        return response()->json([
-            'html' => view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate', 'flight_airport_id'))->render(),
-            'flight_airport_id' => $flight_airport_id,
-        ]);
+        return view('pages.apps.flight-comms.partials.add_staff_model', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
 
         //        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate','flight_airport_id'));
     }
 
-
-
-
-    public function staff_remove(Request $request)
+    public function flightCommStaffSave(Request $request)
     {
-        $rosterServiceEmp = RosterServiceClient::findOrFail($request->id);
+        try {
+            $validatedData = $request->validate([
+                'airport_id' => 'required|integer',
+                'date' => 'required|date',
+                'airline_id' => 'required|integer',
+                'flight_id' => 'required|integer',
+            ]);
+            $date = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
+            $airport_id = $request->airport_id;
+            $airline_id = $request->airline_id;
+            $flight_id = $request->flight_id;
+            $services = $request->services;
+            $serviceTimes = $request->serviceTimes;
 
-
-        $employee = Employee::find($rosterServiceEmp->employee_id);
-        $service = AirlineSlaService::find($rosterServiceEmp->sla_id);
-
-        // Record the removal action in the chat
-        $group = '<table class="table chat-table">
-                <thead>
-                    <tr>
-                        <th>Service</th>
-                        <th>Removed Employee</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-
-                        <td>' . $service->abbr . '</td>
-                        <td>' . $employee->first_name . ' ' . $employee->last_name . '</td>
-                    </tr>
-                </tbody>
-            </table>';
-
-        // Prepare data for the chat
-        $data = [
-            'flight_id' => $rosterServiceEmp->flight_id,
-            'sender_id' => Auth::user()->id,
-            'other' => "<div class='rounded'>$group</div>",
-            'message_from' => 'STAFF',
-        ];
-
-        // Save the chat record
-        $chat = Chat::create($data);
-
-        if (!empty($chat)) {
-            // Fetch all users except the sender
-            $users = User::where('id', '!=', Auth::user()->id)->pluck('id');
-
-            // Create chat recipients for each user
-            $recipients = $users->map(function ($user_id) use ($chat) {
-                return [
-                    'chat_id' => $chat->id,
-                    'recipient_id' => $user_id,
+            $roster = Roster::whereDate('from', $date)
+                ->whereDate('to', $date)
+                ->where('airport_id', $airport_id)
+                ->first();
+            if ($roster) {
+                $airline_ids = json_decode($roster['airline_id'], true);
+                if (!in_array($airline_id, $airline_ids)) {
+                    $airline_ids[] = $airline_id;
+                }
+                $roster->update(['airline_id' => json_encode($airline_ids), 'status' => 1]);
+            } else {
+                $roster = Roster::create([
+                    'airport_id' => $airport_id,
+                    'airline_id' => json_encode([$airline_id]),
+                    'from' => $date,
+                    'to' => $date,
+                    'airport_license' => 1,
+                    'airline_license' => 1,
+                    'status' => 1,
+                    'type' => 1,
                     'created_at' => now(),
                     'updated_at' => now(),
-                ];
-            });
-
-            // Insert all recipients in a single query
-            ChatRecipient::insert($recipients->toArray());
-        }
-
-        // Delete the roster service employee record
-        $rosterServiceEmp->delete();
-
-        return response()->json(['status' => 'success']);
-    }
-
-    public function staff_save(Request $request)
-    {
-
-        $roster_services = $request->services;
-        $serviceTimes = $request->serviceTimes;
-        $serviceEmployees = $request->serviceEmployees;
-
-        foreach ($roster_services as $service) {
-            if ($service['ischecked'] != 1) {
-                continue; // Skip unselected services
-            }
-
-            $roster_id = $service['roster_id'];
-            $service_id = $service['service_id'];
-            $airline_id = $service['airline_id'];
-            $flight_id = $service['flight_id'];
-
-            foreach ($serviceTimes as $serviceTime) {
-                $start_time_act = $serviceTime['startTimeAct'] ? Carbon::parse($serviceTime['startTimeAct'])->format('Y-m-d H:i') : null;
-                $release_time_act = $serviceTime['releaseTimeAct'] ? Carbon::parse($serviceTime['releaseTimeAct'])->format('Y-m-d H:i') : null;
-
-                $ros = RosterServiceClient::where('employee_id', $serviceTime['employee_id'])
-                    ->where('sla_id', $service_id)->where('flight_id', $flight_id)
-                    ->first();
-
-                if (!empty($ros)) {
-                    $ros->update([
-                        'actual_time_in' => $start_time_act,
-                        'actual_time_out' => $release_time_act,
-                        'updated_at' => now(),
-                    ]);
-                }
-            }
-
-            // Check if employees are assigned to this service
-            if (!isset($serviceEmployees[$service_id])) {
-                continue;
-            }
-            // Iterate over all employees assigned to this service
-            foreach ($serviceEmployees[$service_id] as $employee_id) {
-                // Find the matching service time for the current employee
-                $serviceTime = collect($serviceTimes)->firstWhere('employee_id', $employee_id);
-
-                if (!$serviceTime) {
-                    continue; // Skip if no matching service time is found
-                }
-
-                // Extract SLA, planned, and actual times
-                $startTimeSla = $serviceTime['startTimeSla'];
-                $releaseTimeSla = $serviceTime['releaseTimeSla'];
-                $startTimePln = $serviceTime['startTimePln'];
-                $releaseTimePln = $serviceTime['releaseTimePln'];
-                $startTimeAct = $serviceTime['startTimeAct'];
-                $releaseTimeAct = $serviceTime['releaseTimeAct'];
-
-                // Get the roster
-                $roster = Roster::where('id', $roster_id)->first();
-                if (!$roster) {
-                    continue; // Skip if roster not found
-                }
-
-                // Update or create the roster service
-                $rosterService = RosterService::updateOrCreate(
-                    [
-                        'roster_id' => $roster_id,
-                        'flight_id' => $flight_id,
-                        'service_id' => $service_id,
-                    ],
-                    [
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ]
-                );
-
-                // Convert times to the desired format
-                $formattedDate = Carbon::parse($startTimeSla)->format('Y-m-d');
-                $sla_time_in = Carbon::parse($startTimeSla)->format('Y-m-d H:i');
-                $sla_time_out = Carbon::parse($releaseTimeSla)->format('Y-m-d H:i');
-                $start_time_act = $startTimeAct ? Carbon::parse($startTimeAct)->format('Y-m-d H:i') : null;
-                $release_time_act = $releaseTimeAct ? Carbon::parse($releaseTimeAct)->format('Y-m-d H:i') : null;
-                $start_time_pln = $startTimePln ? Carbon::parse($startTimePln)->format('Y-m-d H:i') : null;
-                $release_time_pln = $releaseTimePln ? Carbon::parse($releaseTimePln)->format('Y-m-d H:i') : null;
-
-                // Get department ID from Employee
-                $employee = Employee::where('id', $employee_id)->select('department_id')->first();
-                if (!$employee) {
-                    continue; // Skip if employee not found
-                }
-
-                // Get dep, arr, and turnaround services
-                $rosterDate = RosterServiceClient::where('roster_id', $roster_id)
-                    ->select('dep_service', 'arr_service', 'turn_around_service')
-                    ->first();
-
-                if (!$rosterDate) {
-                    continue; // Skip if roster date not found
-                }
-
-                // Create a new roster service client
-                RosterServiceClient::create([
-                    'roster_id' => $roster->id,
-                    'roster_service_id' => $rosterService->id,
-                    'employee_id' => $employee_id,
-                    'department_id' => $employee->department_id,
-                    'airline_id' => $airline_id,
-                    'flight_id' => $flight_id,
-                    'airport_id' => $roster->airport_id,
-                    'roster_type_id' => 1,
-                    'sla_id' => $service_id,
-                    'is_active' => 1,
-                    'date' => $formattedDate,
-                    'time_in' => $start_time_pln,
-                    'time_out' => $release_time_pln,
-                    'actual_time_in' => $start_time_act,
-                    'actual_time_out' => $release_time_act,
-                    'dep_service' => $rosterDate->dep_service,
-                    'arr_service' => $rosterDate->arr_service,
-                    'turn_around_service' => $rosterDate->turn_around_service,
-                    'sla_time_in' => $sla_time_in,
-                    'sla_time_out' => $sla_time_out,
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                    'user_id' => Auth::user()->id,
-                    'last_modified_by_id' => Auth::user()->id,
-                    'user_ip' => $request->ip(),
                 ]);
             }
-        }
+            $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $flight_id)->pluck('id');
+            RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
+            if ($services) {
+                foreach ($services as $key => $service) {
+                    $employee_id = $service['employee_id'];
+                    $department_id = $service['department_id'];
+                    $service_id = $service['service_id'];
+                    $departure_service = $service['departure_service'];
+                    $arrival_service = $service['arrival_service'];
+                    $turnaround_service = $service['turnaround_service'];
+                    $startTimeSla = $serviceTimes[$key]['startTimeSla'];
+                    $releaseTimeSla = $serviceTimes[$key]['releaseTimeSla'];
+                    $startTimePln = $serviceTimes[$key]['startTimePln'];
+                    $releaseTimePln = $serviceTimes[$key]['releaseTimePln'];
+                    $startTimeAct = $serviceTimes[$key]['startTimeAct'];
+                    $releaseTimeAct = $serviceTimes[$key]['releaseTimeAct'];
 
+                    if ($employee_id) {
 
+                        $rosterService = RosterService::updateOrCreate(
+                            ['roster_id' => $roster->id, 'flight_id' => $flight_id, 'service_id' => $service_id],
+                            [
+                                'roster_id' => $roster->id,
+                                'flight_id' => $flight_id,
+                                'service_id' => $service_id,
+                                'created_at' => now(),
+                                'updated_at' => now(),
+                            ]
+                        );
 
+                        $formattedDate = Carbon::parse($startTimeSla)->format('Y-m-d');
 
-        if (!empty($serviceEmployees)) {
-            $group = '';
-            $group .= '<table class="table chat-table">
-             <thead>
-                <tr>
-                    <th>Service Name</th>
-                    <th>Employee Names</th>
-                </tr>
-            </thead>
-            <tbody>';
-
-            foreach ($serviceEmployees as $service_id => $employee_ids) {
-                // Fetch the service name from your service table (assuming you have a Service model)
-                $service = AirlineSlaService::find($service_id);
-
-
-                if ($service) {
-                    // Fetch the employee names from the Employee model
-                    $employeeNames = Employee::whereIn('id', $employee_ids)
-                        ->selectRaw('CONCAT(first_name, " ", last_name) as full_name')
-                        ->pluck('full_name')
-                        ->implode(', ');
-
-                    // Append the service and employee names to the table
-                    $group .= '<tr>
-                      <td>' . $service->abbr . '</td>
-                      <td>' . $employeeNames . '</td>
-                   </tr>';
+                        $sla_time_in = Carbon::parse($startTimeSla)->format('Y-m-d H:i');
+                        $sla_time_out = Carbon::parse($releaseTimeSla)->format('Y-m-d H:i');
+                        $start_time_act = null;
+                        $release_time_act = null;
+                        $start_time_pln = null;
+                        $release_time_pln = null;
+                        if ($startTimeAct) {
+                            $start_time_act = Carbon::parse($startTimeAct)->format('Y-m-d H:i');
+                        }
+                        if ($releaseTimeAct) {
+                            $release_time_act = Carbon::parse($releaseTimeAct)->format('Y-m-d H:i');
+                        }
+                        if ($startTimePln) {
+                            $start_time_pln = Carbon::parse($startTimePln)->format('Y-m-d H:i');
+                        }
+                        if ($releaseTimePln) {
+                            $release_time_pln = Carbon::parse($releaseTimePln)->format('Y-m-d H:i');
+                        }
+                        RosterServiceClient::create([
+                            'roster_id' => $roster->id,
+                            'roster_service_id' => $rosterService->id,
+                            'employee_id' => $employee_id,
+                            'airline_id' => $airline_id,
+                            'flight_id' => $flight_id,
+                            'airport_id' => $airport_id,
+                            'department_id' => $department_id,
+                            'roster_type_id' => 1,
+                            'sla_id' => $service_id,
+                            'is_active' => 1,
+                            'date' => $formattedDate,
+                            'time_in' => $start_time_pln ?? Null,
+                            'time_out' => $release_time_pln ?? Null,
+                            'actual_time_in' => $start_time_act ?? Null,
+                            'actual_time_out' => $release_time_act ?? Null,
+                            'dep_service' => $departure_service ?? 0,
+                            'arr_service' => $arrival_service ?? 0,
+                            'turn_around_service' => $turnaround_service,
+                            'last_modified_by_id' => \Illuminate\Support\Facades\Auth::user()->id,
+                            'user_ip' => request()->ip(),
+                            'sla_time_in' => $sla_time_in,
+                            'sla_time_out' => $sla_time_out,
+                            'user_id' => Auth::user()->id,
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]);
+                    }
                 }
             }
 
-            $group .= '</tbody></table>';
+            $responseServices = [];
 
-            // Clean up the HTML string
-            $group = trim(preg_replace('/\s+/', ' ', $group));
+                $grouped = collect($request->services)->groupBy('service_id');
 
-            // Prepare data for the chat
-            $data = [
-                'flight_id' => $request->flight_id,
-                'sender_id' => Auth::user()->id,
-                'other' => "<div class='rounded'>$group</div>",
-                'message_from' => 'STAFF',
-            ];
+                foreach ($grouped as $service_id => $entries) {
+                    $service = AirlineSlaService::find($service_id);
+                    $serviceAbbr = $service ? $service->abbr : 'Unknown';
 
-            // Save the chat record
-            $chat = Chat::create($data);
+                    $employeeNames = [];
 
-            if (!empty($chat)) {
-                // Fetch all users except the sender
-                $users = User::where('id', '!=', Auth::user()->id)->pluck('id');
+                    foreach ($entries as $entry) {
+                        $employee = Employee::find($entry['employee_id']);
+                        if ($employee) {
+                            $employeeNames[] = trim($employee->first_name . ' ' . $employee->last_name);
+                        }
+                    }
 
-                // Create chat recipients for each user
-                $recipients = $users->map(function ($user_id) use ($chat) {
-                    return [
-                        'chat_id' => $chat->id,
-                        'recipient_id' => $user_id,
-                        'created_at' => now(),
-                        'updated_at' => now(),
+                    $responseServices[] = [
+                        'service' => $serviceAbbr,
+                        'employeeNames' => implode(', ', $employeeNames),
                     ];
-                });
+                }
 
-                // Insert all recipients in a single query
-                ChatRecipient::insert($recipients->toArray());
-            }
+
+
+
+            return response()->json([
+                'services' => $responseServices,
+            ]);
+        } catch (\Exception $e) {
+
+            return response()->json([
+                'success' => false,
+                'message' => 'An error occurred while creating the roster: ' . $e->getMessage(),
+            ], 500);
         }
-
-        return response()->json(['status' => 'success']);
     }
+
+
 
     // Delete Chat Message
 

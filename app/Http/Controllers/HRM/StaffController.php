@@ -68,6 +68,7 @@ use PhpOffice\PhpSpreadsheet\Shared\Date;
 use App\Models\HRM\EmployeeNotAvailability;
 use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Http\Controllers\StaffModulePermissionController;
+use App\Models\Gender;
 use Spatie\Permission\Models\Role;
 
 class StaffController extends Controller
@@ -76,11 +77,11 @@ class StaffController extends Controller
     public function index(Request $request)
     {
         if (Auth::user()->type == 'employee') {
-            $employees = Employee::with('staffcompany')->where('user_id', '=', Auth::user()->id)->get();
+            $employees = Employee::with('staffcompany', 'gender')->where('user_id', '=', Auth::user()->id)->get();
             $airports = Airport::where('handling_airport', 1)->pluck('iata_code', 'id');
             $departments = Department::get()->pluck('abbr', 'id');
         } else {
-            $employees = Employee::with('staffcompany')->with(['branch', 'department', 'designation', 'user'])->get();
+            $employees = Employee::with('staffcompany')->with(['branch', 'department', 'designation', 'user', 'gender'])->get();
             $airports = Airport::where('handling_airport', 1)->pluck('iata_code', 'id');
             $departments = Department::get()->pluck('abbr', 'id');
         }
@@ -96,6 +97,7 @@ class StaffController extends Controller
             return response()->json(['error' => 'Role not found'], 403);
         }
 
+
         $roleLevel = $authUser->role->role_level;
         $airportId = $authUser->airport_id;
 
@@ -104,6 +106,7 @@ class StaffController extends Controller
             'id',
             'first_name',
             'last_name',
+            'name',
             'branch_id',
             'company',
             'company_doj',
@@ -116,7 +119,7 @@ class StaffController extends Controller
             'company_id',
             'department_id',
             'user_id',
-            'gender',
+            'gender_id',
             'address',
             'designation_id',
             'staff_no',
@@ -128,9 +131,11 @@ class StaffController extends Controller
                 'airport:id,iata_code',
                 'department:id,name',
                 'position:id,name',
+                'gender:id,name',
                 'user:id,email,avatar,is_active,is_disable',
                 'user.role:id,role_level'
-            ])->whereNull('deleted_at');
+            ])->whereNull('deleted_at')
+            ->orderBy('name', 'ASC');
 
         if ($roleLevel > 2) {
             $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {
@@ -180,12 +185,12 @@ class StaffController extends Controller
             $leave_data = "{$used_leave_days}/{$annual_leave}";
 
 
-            $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')));
+            $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender != null && $employee->gender->name === 'Female' ? 'female.jpg' : 'male.jpg')));
 
             $picture = "
             <span class='theme-avtar'>
                 <a href='{$editRoutes[$employee->id]}' class='text-white rounded-start ps-2 pe-1'>
-                    <img id='blah' width='35' src='{$profileImage}' />
+                    <img id='blah' width='35'  height='h-35px' class='rounded-circle' src='{$profileImage}' />
                 </a>
             </span>
         ";
@@ -231,7 +236,13 @@ class StaffController extends Controller
                 'last_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->last_name}</a>",
                 'branch_id' => $employee->branch_id ?? 'N/A',
                 'station' => $employee->airport?->iata_code ?? '',
-                'work_type' => $employee->work_type ?? '',
+                'work_type' => match ($employee->work_type) {
+                    'full_time' => 'F',
+                    'part_time' => 'P',
+                    'student' => 'S',
+                    'mini_jobber' => 'M',
+                    default => '',
+                },
                 'company' => $company = $employee->staffcompany?->name ?? $employee->company,
                 'department' => $employee->department?->name ?? '',
                 'position' => $employee->position?->name ?? '',
@@ -558,7 +569,7 @@ class StaffController extends Controller
             'company_id',
             'department_id',
             'user_id',
-            'gender',
+            'gender_id',
             'address',
             'designation_id'
         ])
@@ -566,6 +577,7 @@ class StaffController extends Controller
                 'staffcompany:id,name',
                 'airport:id,iata_code',
                 'department:id,name',
+                'gender:id,name',
                 'position:id,name',
                 'user:id,email,avatar,is_active,is_disable',
                 'user.role:id,role_level'
@@ -604,12 +616,12 @@ class StaffController extends Controller
         }
 
         $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit, $roleLevel, $request) {
-            $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')));
+            $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender != null && $employee->gender->name === 'Female' ? 'female.jpg' : 'male.jpg')));
 
             $picture = "
             <span class='theme-avtar'>
                 <a href='{$editRoutes[$employee->id]}' class='text-white rounded-start ps-2 pe-1'>
-                    <img id='blah' width='35' src='{$profileImage}' />
+                    <img id='blah' width='35' height='h-35px' class='rounded-circle' src='{$profileImage}' />
                 </a>
             </span>
         ";
@@ -1006,7 +1018,7 @@ class StaffController extends Controller
                 return "
                 <span class='theme-avtar'>
                     <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1'>
-                        <img id='blah' width='35' src='{$profileImage}' />
+                        <img id='blah' width='35' height='h-35px' class='rounded-circle'src='{$profileImage}' />
                     </a>
                 </span>
             ";
@@ -1118,7 +1130,7 @@ class StaffController extends Controller
                 return "
                 <span class='theme-avtar'>
                     <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1'>
-                        <img id='blah' width='35' src='{$profileImage}' />
+                        <img id='blah' width='35' height='h-35px' class='rounded-circle'src='{$profileImage}' />
                     </a>
                 </span>
             ";
@@ -1199,11 +1211,12 @@ class StaffController extends Controller
         $company_settings = Utility::settings();
         $documents = Document::where('created_by', \Auth::user()->id)->get();
         $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-        $departments = Department::get()->pluck('name', 'id');
+        $departments = Department::orderBy('name', 'asc')->get()->pluck('name', 'id');
+        $genders = Gender::where('deleted_at', null)->get();
 
         $shift = Shift::get();
         // $designations     = Designation::get()->pluck('name', 'id');
-        $designations = Position::get()->pluck('name', 'id');
+        $designations = Position::orderBy('name', 'asc')->get()->pluck('name', 'id');
 
         $employees = User::where('created_by', \Auth::user()->id)->get();
         $employeesId = \Auth::user()->employeeIdFormat($this->employeeNumber());
@@ -1215,7 +1228,7 @@ class StaffController extends Controller
         $airports = DB::table('airports')->where('handling_airport', 1)->orwhere('handling_airport', 2)->get();
         $companies = Company::where('status', 1)->get();
         $logo = ClientConfiguration::first();
-        return view('pages.apps.hr-module.staff-list.create', compact('logo', 'companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings','shift'));
+        return view('pages.apps.hr-module.staff-list.create', compact('logo', 'genders', 'companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings', 'shift'));
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
@@ -1308,6 +1321,7 @@ class StaffController extends Controller
         // } else {
         //     return redirect()->back()->with('error', __('Your employee limit is over, Please upgrade plan.'));
         // }
+        // dd($request['gender']);
 
 
         if (!empty($request->document) && !is_null($request->document)) {
@@ -1330,7 +1344,8 @@ class StaffController extends Controller
                 'id_card_expiry' => $request['id_card_expiry'],
                 'contractor' => $request['contractor'],
                 'dob' => $request['dob'],
-                'gender' => $request['gender'] ?? 'null',
+                'gender' => 'null',
+                'gender_id' => $request['gender'] ?? 0,
                 'phone' => $request->input('phone'),
                 'personal_mobile' => $request->input('personal_mobile'),
                 'mobile_company' => $request->input('mobile_company'),
@@ -1370,7 +1385,7 @@ class StaffController extends Controller
 
         $PositionById  = Position::find($request['designation_id']);
         $role = null;
-        if (!empty($PositionById)) {
+        if ($PositionById != null) {
             $role = Role::find($PositionById->role_id);
         } else {
             $role = Role::where('name', 'User')->first();
@@ -2738,7 +2753,7 @@ class StaffController extends Controller
     {
 
         // $selectedPosition = Position::where('department_id', $request->department_id)->get();
-        $selectedPosition = Position::with('role')
+        $selectedPosition = Position::orderBy('name', 'asc')->with('role')
             ->where('department_id', $request->department_id)
             ->get();
         return response()->json($selectedPosition);
@@ -3182,11 +3197,11 @@ class StaffController extends Controller
         $positionName = Department::get()->pluck('name', 'id');
         //        $employee = Employee::find($id);
         $shift = Shift::get();
-        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id')->where('id', $id)->with(['user:id,type'])->first();
+        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id', 'gender_id')->where('id', $id)->with(['user:id,type,avatar', 'gender:id,name'])->first();
         $role = Role::where('name', $employee->user->type)->select('id', 'name')->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);
-        $airlines = Airline::where('deleted_at', null)->select('id', 'name', 'iata', 'icao')->get();
+        $airlines = Airline::where('deleted_at', null)->orderBy('name', 'asc')->select('id', 'name', 'iata', 'icao')->get();
 
         // Get Attach License IDs against current Employee
 
@@ -3256,7 +3271,7 @@ class StaffController extends Controller
 
 
 
-        // Duties Fetch Here    
+        // Duties Fetch Here
 
         $todayDate = Carbon::now()->toDateString();
         $todayDayName = Carbon::parse($todayDate)->format('l');
@@ -3308,7 +3323,7 @@ class StaffController extends Controller
 
 
         // Get data for each week
-        for ($i = 0; $i < 4; $i++) {
+        for ($i = 0; $i < 5; $i++) {
             $weekStart = $today->copy()->addWeeks($i)->startOfWeek();
             $weekEnd = $weekStart->copy()->endOfWeek();
 
@@ -3399,10 +3414,12 @@ class StaffController extends Controller
             $weeksData[] = $weekData;
         }
 
+        $genders = Gender::where('deleted_at', null)->get();
 
         return view('pages.apps.hr-module.staff-list.staffprofile', array_merge(
             compact(
                 'positionName',
+                'genders',
                 'employeesReportingTo',
                 'employeeassets',
                 //                'users',
@@ -3831,8 +3848,18 @@ class StaffController extends Controller
             }
 
             $airline = $first->airline;
-            $airlineName =  $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
-            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . e($airlineName) . '</a>';
+            $airlineName = '
+                    <div class="airline-option" style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;">
+                        <span class="airline-option-iata">' . $airline->iata . '</span>
+                        <span>|</span>
+                        <span class="airline-option-icao">' . $airline->icao . '</span>
+                        <span>|</span>
+                        <span>' . $airline->name . '</span>
+                    </div>';
+
+            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airlineName . '</a>';
+            // $airlineName =  $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
+            // $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . e($airlineName) . '</a>';
 
             $airports = $group->map(function ($item) {
                 return $item->airport ? $item->airport->iata_code : null;
@@ -3940,10 +3967,10 @@ class StaffController extends Controller
             })
 
             ->addColumn('created', function ($row) {
-                return $row->created_at ? Carbon::parse($row->created_at)->format('d-M-Y H:i') : '-';
+                return $row->created_by ? Carbon::parse($row->created_by)->format('d-M-Y H:i') : '-';
             })
             ->addColumn('updated', function ($row) {
-                return $row->updated_at ? Carbon::parse($row->updated_at)->format('d-M-Y H:i') : '-';
+                return $row->updated_by ? Carbon::parse($row->updated_by)->format('d-M-Y H:i') : '-';
             })
             ->addColumn('history', function ($row) {
                 return url('hr/attach-licenses/history', $row->id);
@@ -4696,9 +4723,8 @@ class StaffController extends Controller
                 'dob' => $row[3],                   // Date of Birth
                 'doj' => $row[4],                   // Date of Joining
                 'airport_id' => Airport::where('iata_code', $row[6])->first()->id ?? null,  // Station (airport)
-                'position' => Position::where('name', $row[9])->first()->name ?? null,     // Position
                 'password' => Hash::make('123456'), // Default Papssword
-                'type' => 'employee',                // User Type
+                'type' => 'Admin',                // User Type
             ]);
 
             // Save Employee data
@@ -4708,9 +4734,11 @@ class StaffController extends Controller
                 'last_name' => $row[2],             // Last Name
                 'name' => $row[1] . ' ' . $row[2],  // Full Name
                 'dob' => $row[3],                   // Date of Birth
+                'airport_id' => Airport::where('iata_code', $row[6])->first()->id ?? null,
                 'gender' => $row[10],               // Gender
                 'email' => $row[7],                 // Email
                 'department_id' => Department::where('name', $row[8])->first()->id ?? null,  // Department
+                'designation_id' => Position::where('name', $row[9])->first()->id ?? null,     // Position
                 'password' => Hash::make('123456'), // Default Password for Employee
                 'created_by' => $user->id,          // Created by
             ]);
@@ -4895,6 +4923,43 @@ class StaffController extends Controller
     }
 
 
+    public function deleteBulkApprovedStaff(Request $request)
+    {
+        $staffRecords = $request->input('staff', []);
+
+        if (empty($staffRecords)) {
+            return response()->json(['error' => 'No staff selected for deletion'], 400);
+        }
+
+        foreach ($staffRecords as $staff) {
+            $employeeId = $staff['staff_id'] ?? null;
+            $airlineId = $staff['airline_id'] ?? null;
+
+            if (!$employeeId || !$airlineId) {
+                continue; // skip if any required field is missing
+            }
+
+            $user = Employee::find($employeeId);
+
+            if ($user) {
+                DB::table('staff_airport')
+                    ->where('employee_id', $employeeId)
+                    ->where('airline_id', $airlineId)
+                    ->delete();
+
+                DB::table('staff_airline_slas')
+                    ->where('airline_id', $airlineId)
+                    ->where('staff_id', $user->id)
+                    ->delete();
+            }
+        }
+
+        Flasher::addSuccess('Selected staff have been deleted.');
+        return response()->json(['success' => 'Selected staff deleted successfully.'], 200);
+    }
+
+
+
     public function MyDutiesReport()
     {
 
@@ -4950,7 +5015,7 @@ class StaffController extends Controller
 
 
         // Get data for each week
-        for ($i = 0; $i < 4; $i++) {
+        for ($i = 0; $i < 5; $i++) {
             $weekStart = $today->copy()->addWeeks($i)->startOfWeek();
             $weekEnd = $weekStart->copy()->endOfWeek();
 

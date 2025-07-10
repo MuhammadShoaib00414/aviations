@@ -141,7 +141,7 @@
             </div>
         </div>
     </div>
-    @can('Folder Structure Create')
+    @can('Airline Detail Library Folder Create')
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
             data-bs-target="#Create-Folder">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
@@ -154,7 +154,7 @@
                 <div class="accordion-header-container d-flex justify-content-between align-items-center">
                     <button class="step1 accordion-header rounded-start mb-4 d-flex h-35px"
                         onclick="toggleAccordion('folder-{{ $folder->id }}')">
-                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3 h-35px"
+                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3 h-35px mt-n2"
                             style="color: black !important;"></i> {{ $folder->name }}
                     </button>
                     <div class="step1 buttons1 rounded-end mb-4">
@@ -180,7 +180,7 @@
                                     class="accordion-header-container d-flex justify-content-between align-items-center">
                                     <button class="step2 accordion-header rounded-start mb-4 d-flex h-35px"
                                         onclick="toggleAccordion('subfolder-{{ $subfolder->id }}')">
-                                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3 h-35px"
+                                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3 h-35px mt-n2"
                                             style="color: rgb(0, 0, 0) !important;"></i>{{ $subfolder->name }}
                                     </button>
                                     <div class="step2 buttons1 rounded-end mb-4">
@@ -210,7 +210,7 @@
                                                     <button
                                                         class="step3 accordion-header rounded-start mb-4 d-flex h-35px"
                                                         onclick="toggleAccordion('subchild-{{ $subchild->id }}')">
-                                                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3 h-35px"
+                                                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3 h-35px mt-n2"
                                                             style="color: rgb(255, 255, 255) !important;"></i>{{ $subchild->name }}
                                                     </button>
                                                     <div class="step3 buttons1 rounded-end mb-4">
@@ -260,7 +260,7 @@
                             <label class="w-175px">Parent Folder</label>
                             <div class="input-group">
                                 <select required name="parent_id" id="create_parent_id" class="input rounded"
-                                    data-control="select2">
+                                    >
                                     <option value="">Select a parent Folder</option>
                                     @foreach ($folders as $folder)
                                         @if ($folder->parent_id === null)
@@ -315,6 +315,13 @@
     <script>
         $(document).ready(function() {
             $('.folder_select').select2({
+                dropdownParent : $('#Create-Folder2'),
+                placeholder: 'Select a parent folder',
+                width: '100%',
+
+            });
+            $('#create_parent_id').select2({
+                dropdownParent : $('#Create-Folder'),
                 placeholder: 'Select a parent folder',
                 width: '100%',
 

@@ -177,10 +177,10 @@
                                             class="input rounded" value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Department</label>
                                     <div class="input-group w-75">
-                                        <select name="department_id" class="input rounded">
+                                        <select name="department_id" id="EditDepartmentDrop" class="input rounded">
                                             <option value="">Select</option>
                                             @foreach ($departments as $department)
                                                 <option value="{{ $department->id }}">{{ $department->name }}
@@ -189,7 +189,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Type</label>
                                     <div class="input-group w-75">
                                         <select name="type" class="input rounded">
@@ -198,10 +198,10 @@
                                     </div>
                                 </div>
 
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Roles</label>
                                     <div class="input-group w-75">
-                                        <select class="input rounded h-25px" name="role_id">
+                                        <select class="input rounded h-25px" id="EditRole" name="role_id">
                                             <option value="">Select a role</option>
                                             @foreach ($roles as $role)
                                                 <option value="{{ $role->id }}"
@@ -212,7 +212,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-3">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Head of Department</label>
                                     <div class="input-group w-75 form-check">
                                         <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
@@ -220,7 +220,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="modal-footer pt-0 pe-0">
+                            <div class="modal-footer py-4 pe-0">
                                 <button type="submit"
                                     class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
                                     Changes<i class="fa-save fa-solid"></i></button>
@@ -257,10 +257,10 @@
                                             class="input rounded" value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Department</label>
                                     <div class="input-group w-75">
-                                        <select name="department" class="input rounded">
+                                        <select name="department" id ="AddDepartmentDrop" class="input rounded">
                                             <option value="">Select</option>
                                             <!-- Assuming you have a departments collection passed to the view -->
                                             @foreach ($departments as $department)
@@ -270,7 +270,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Type</label>
                                     <div class="input-group w-75">
                                         <select name="type" class="input rounded">
@@ -281,10 +281,10 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Roles</label>
                                     <div class="input-group w-75">
-                                        <select class="input rounded h-25px" name="role_id">
+                                        <select class="input rounded h-25px" id="AddRole" name="role_id">
                                             <option value="" selected>Select a role</option>
                                             @foreach ($roles as $role)
                                                 <option value="{{ $role->id }}">{{ $role->name }}</option>
@@ -292,7 +292,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-3">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-175px">Head of Department</label>
                                     <div class="input-group w-75 form-check">
                                         <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
@@ -302,7 +302,7 @@
 
 
                             </div>
-                            <div class="modal-footer py-2 pe-0">
+                            <div class="modal-footer py-4 pe-0">
                                 <button type="submit"
                                     class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                                     <i class="fa-save fa-solid"></i></button>
@@ -346,6 +346,27 @@
 </x-default-layout>
 <script>
     $(document).ready(function() {
+
+        $('#EditDepartmentDrop').select2({
+            dropdownParent: $('#editPositionModal'),
+        })
+        $('#EditRole').select2({
+            dropdownParent: $('#editPositionModal'),
+        })
+
+        $('#AddDepartmentDrop').select2({
+            dropdownParent: $('#addNewPosition'),
+        })
+        $('#AddRole').select2({
+            dropdownParent: $('#addNewPosition'),
+        })
+
+        $('#addNewPosition').on('hidden.bs.modal', function() {
+            $('#addNewPositionForm')[0].reset();
+            $('#AddRole').val('').trigger('change');
+            $('#AddDepartmentDrop').val('').trigger('change');
+        })
+
 
         var example2 = $('#example').DataTable({
             processing: true,
@@ -523,7 +544,8 @@
                 $('#editPositionForm').attr('action', '/department-positions/' + positionId);
                 $('#editPositionForm input[name="id"]').val(positionId);
                 $('#editPositionForm input[name="name"]').val(data.name);
-                $('#editPositionForm select[name="department_id"]').val(data.department_id);
+                $('#editPositionForm select[name="department_id"]').val(data.department_id)
+                    .trigger('change');
                 $('#editPositionForm select[name="type"]').val(data.type);
                 $('#editIsHead').prop('checked', data.is_head);
                 $('#editPositionModal').modal('show');

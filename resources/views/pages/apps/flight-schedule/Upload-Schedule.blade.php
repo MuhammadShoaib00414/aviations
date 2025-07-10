@@ -171,7 +171,7 @@
     </div>
     <div class="row tempHeader BlueBg text-Light w-100 mt-5">
         <div class="col-11">
-            <h5 class="text-light mt-2 ms-2">Type-Ariline-FLT No</h5>
+            <h5 class="text-light mt-2 ms-2">Type-Airline-FLT No</h5>
         </div>
         <div class="col-1 mt-1">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#fff"

@@ -11,6 +11,7 @@ use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 
 class GeneralController extends Controller
 {
@@ -19,30 +20,86 @@ class GeneralController extends Controller
         try {
             if ($request->isMethod('post')) {
 
-                $request->validate([
-                    'country_id' => 'nullable',
-                    'founded' => 'nullable',
-                    'commenced' => 'nullable',
-                    'hubs' => 'nullable',
-                    'group_name' => 'nullable',
-                    // 'frequent_flyer' => 'nullable',
-                    'fleet_size' => 'nullable',
-                    'destinations' => 'nullable',
-                    'slogans' => 'nullable',
-                    'parent_company' => 'nullable',
-                    'key_people' => 'nullable',
-                    'headquarters' => 'nullable',
-                    'websites' => 'nullable',
-                    'operation_base' => 'nullable',
-                    'phone_no' => 'nullable',
-                    'sita' => 'nullable',
-                    'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif',
+                // $request->validate([
+                //     'country_id' => 'nullable',
+                //     'founded' => 'nullable',
+                //     'commenced' => 'nullable',
+                //     'hubs' => 'nullable',
+                //     'group_name' => 'nullable',
+                //     // 'frequent_flyer' => 'nullable',
+                //     'fleet_size' => 'nullable',
+                //     'destinations' => 'nullable',
+                //     'slogans' => 'nullable',
+                //     'parent_company' => 'nullable',
+                //     'key_people' => 'nullable',
+                //     'headquarters' => 'nullable',
+                //     'websites' => 'nullable',
+                //     'operation_base' => 'nullable',
+                //     'phone_no' => 'nullable',
+                //     'sita' => 'nullable',
+                //     'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif',
+                // ]);
+
+                $validator = Validator::make($request->all(), [
+                    'icao' => [
+                        'required',
+                        'string',
+                        'size:3',
+                        'regex:/^[A-Z]+$/',
+                        'uppercase',
+                    ],
+                    'iata' => [
+                        'nullable',
+                        'string',
+                        'max:2',
+                        'uppercase',
+                        function ($attribute, $value, $fail) {
+                            if ($value && !preg_match('/^[A-Z0-9]+$/', $value)) {
+                                $fail('IATA must be alphanumeric and uppercase.');
+                            }
+                            if ($value && ctype_digit($value)) {
+                                $fail('IATA  cannot be entirely numeric.');
+                            }
+                        },
+                    ],
+                    'country_id' => ['nullable'],
+                    'founded' => ['nullable'],
+                    'commenced' => ['nullable'],
+                    'hubs' => ['nullable'],
+                    'group_name' => ['nullable'],
+                    // 'frequent_flyer' => ['nullable'],
+                    'fleet_size' => ['nullable'],
+                    'destinations' => ['nullable'],
+                    'alliance' => ['nullable'],
+                    'slogans' => ['nullable'],
+                    'parent_company' => ['nullable'],
+                    'key_people' => ['nullable'],
+                    'headquarters' => ['nullable'],
+                    'websites' => ['nullable'],
+                    'operation_base' => ['nullable'],
+                    'phone_no' => ['nullable'],
+                    'sita' => ['nullable'],
+                    'logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif'],
+                ], [
+                    'icao.required' => 'ICAO  is mandatory.',
+                    'icao.size' => 'ICAO  must be exactly 3 letters.',
+                    'icao.regex' => 'ICAO  must contain only uppercase letters (A-Z).',
+                    'icao.uppercase' => 'ICAO  must be in uppercase.',
+                    'iata.max' => 'IATA  cannot exceed 2 characters.',
+                    'iata.uppercase' => 'IATA  must be in uppercase.',
                 ]);
 
                 $airline = Airline::find($id);
 
+                if ($validator->fails()) {
+                    foreach ($validator->errors()->all() as $error) {
+                        Flasher::addError($error);
+                    }
+                    return response()->json(['success' => true]);
+                }
+
                 // Save User Activity Here
-                
+
                 $oldCountry = $airline->country_id ? Country::find($airline->country_id) : null;
 
                 $oldValues = [
@@ -57,6 +114,7 @@ class GeneralController extends Controller
                     'Fleet Size' => $airline->fleet_size ? $airline->fleet_size : 'N/A',
                     'Destinations' => $airline->destinations ? $airline->destinations : 'N/A',
                     'Key People' => $airline->key_people ? $airline->key_people : 'N/A',
+                    'Alliance' => $airline->alliance ? $airline->alliance : 'N/A',
                     'Headquarters' => $airline->headquarters ? $airline->headquarters : 'N/A',
                     'Employees' => $airline->employees ? $airline->employees : 'N/A',
                     'Hubs' => $airline->hubs ? $airline->hubs : 'N/A',
@@ -67,7 +125,7 @@ class GeneralController extends Controller
                 ];
 
 
-                $newCountry = $airline->country_id ? Country::find($request->country_id) : null;
+                $newCountry = $request->country_id ? Country::find($request->country_id) : null;
 
                 $newValues = [
                     'Airline' => $request->group_name ? ucwords($request->group_name) : 'N/A',
@@ -81,6 +139,7 @@ class GeneralController extends Controller
                     'Fleet Size' => $request->fleet_size ? $request->fleet_size : 'N/A',
                     'Destinations' => $request->destinations ? $request->destinations : 'N/A',
                     'Key People' => $request->key_people ? $request->key_people : 'N/A',
+                    'Alliance' => $request->alliance ? $request->alliance : 'N/A',
                     'Headquarters' => $request->headquarters ? $request->headquarters : 'N/A',
                     'Employees' => $request->employees ? $request->employees : 'N/A',
                     'Hubs' => $request->hubs ? $request->hubs : 'N/A',
@@ -129,6 +188,7 @@ class GeneralController extends Controller
                             'createdValue' =>  $previousValues,
                             'updatedValue' =>   $updatedValues,
                             'name' => $request->group_name ? ucwords($request->group_name) : ($request->icao && $request->iata ? strtoupper($request->icao) . ' (' . strtoupper($request->iata) . ')' : 'N/A'),
+                            'airlineId' => $airline->id,
                         ]
                     );
                 }
@@ -153,6 +213,7 @@ class GeneralController extends Controller
                 $airline->slogan = $request->input('slogans');
                 $airline->parent_company = $request->input('parent_company');
                 $airline->key_people = $request->input('key_people');
+                $airline->alliance = $request->input('alliance');
                 $airline->headquarters = $request->input('headquarters');
                 $airline->employees = $request->input('employees');
                 $airline->website = $request->input('websites');

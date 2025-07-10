@@ -54,6 +54,23 @@ class FlightWatchModalResource extends JsonResource
         }
         if(!empty($capacityString)) {
             $aircraft_aircraft_gate .= " | {$capacityString}";
+        } else {
+            $aircraft_config = "";
+            if ($this->aircraft?->aircraftType->config_a) {
+                $aircraft_config .= 'A'.$this->aircraft?->aircraftType?->config_a.' ';
+            }
+            if ($this->aircraft?->aircraftType?->config_c) {
+                $aircraft_config .= 'C'.$this->aircraft?->aircraftType?->config_c.' ';
+            }
+            if ($this->aircraft?->aircraftType?->config_w) {
+                $aircraft_config .= 'W'.$this->aircraft?->aircraftType?->config_w.' ';
+            }
+            if ($this->aircraft?->aircraftType?->config_y) {
+                $aircraft_config .= 'Y'.$this->aircraft?->aircraftType?->config_y.' ';
+            }
+            if (!empty($aircraft_config)) {
+                $aircraft_aircraft_gate .= " | {$aircraft_config}";
+            }
         }
 
         $std_offset     =   !empty($this->std_offset)?"UTC ".$this->std_offset:"";

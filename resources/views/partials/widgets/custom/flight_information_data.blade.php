@@ -222,9 +222,9 @@
                     @php
                         $gate = "";
                         if($flight_details['departure_airport']['handling_airport']){
-                            $gate = $flight_details['flight']['gate_dep'];
-                        }elseif($flight_details['arrival_airport']['handling_airport']){
                             $gate = $flight_details['flight']['gate'];
+                        }elseif($flight_details['arrival_airport']['handling_airport']){
+                            $gate = $flight_details['flight']['gate_dep'];
                         }
                     @endphp
                     <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" value="{{ $gate }}" id="gate" />

@@ -1083,7 +1083,7 @@
                                         Time</span></label>
                             </div>
                         </div>
-                        <div class="row mt-3">
+                        <div class="row mt-7">
                             <div class="col d-flex pe-0">
                                 <label class="w-100px">Start Time</label>
 
@@ -1107,7 +1107,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row mt-3">
+                        <div class="row mt-7 mb-4">
                             <div class="col d-flex pe-0">
                                 <label class="w-100px">Release Time</label>
                                 <div class="input-group w-125px">
@@ -1131,11 +1131,11 @@
                         </div>
 
                     </div>
-                    <div class="modal-footer pt-3">
+                    <div class="modal-footer py-4">
                         <button
                             class="submitButton storeRosterBtn h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">
                             Save
-                            Change<i class="fa-save fa-solid"></i></button>
+                            Changes<i class="fa-save fa-solid"></i></button>
                     </div>
                 </form>
             </div>
@@ -1160,7 +1160,7 @@
                     </div>
 
                     <div class="modal-body py-2 pe-2">
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex justify-content-between align-items-center my-4">
                             <div class="mb-2 d-flex align-items-center">
                                 <span id="ModalStartTime"
                                     class="label-warning-PlnStaff rounded fs-6 text-light px-1 py-0">Start
@@ -1183,7 +1183,7 @@
                         <input type="hidden" name="break_date" id="break_date" value="">
                         <div class="BreakTimeFieldContainer">
                             <div class="row">
-                                <div class="col-5 d-flex align-items-center pe-0 my-3">
+                                <div class="col-5 d-flex align-items-center pe-0 my-5">
                                     <label class="w-70px">Start Time</label>
                                     <div class="input-group w-125px">
                                         <input required type="text" name="break_times[0][start_time]"
@@ -1191,14 +1191,14 @@
                                             value="">
                                     </div>
                                 </div>
-                                <div class="col-5 d-flex align-items-center pe-0 my-3">
+                                <div class="col-5 d-flex align-items-center pe-0 my-5">
                                     <label class="w-70px">End Time</label>
                                     <div class="input-group w-125px">
                                         <input required type="text" name="break_times[0][end_time]" id="end_time"
                                             class="input TimePicker rounded h-25px w-125px" value="">
                                     </div>
                                 </div>
-                                <div class="col-2 my-3">
+                                <div class="col-2 my-5">
                                     <div class="d-flex align-items-center">
                                         <a class="AddBreakFieldButton  button me-1 border-0 bg-transparent">
                                             <button type="button" class="button border-0 bg-transparent px-0">

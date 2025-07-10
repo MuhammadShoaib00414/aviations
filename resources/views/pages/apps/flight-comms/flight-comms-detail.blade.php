@@ -122,6 +122,11 @@
     }
 @endphp
 <div class="card" id="kt_chat_messenger">
+    @php
+        $flight = \App\Models\Admin\Flight::where('id', $flight_details['flight']['id'])->select('status')->first();
+        $status = $flight->status ?? '';
+
+    @endphp
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row w-100 inline-flex">
             <input type="hidden" id="flight_airport_id" value="{{ $flight_airport }}">
@@ -129,17 +134,37 @@
             <input type="hidden" id="flight_airline_id" value="{{ $flight_airline_id }}">
 
 
-            <div class="col-lg-9 ps-5">
-                <div>
-                    <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
-                        href="#">{{ $flight_details['flight']['flight_info'] }} |
-                        {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
-                    <a class="gatePost ps-3">GATE: {{ $flight_details['flight']['gate'] }} | POS:
-                        {{ $flight_details['flight']['pos'] }}</a>
+
+            <div class="col-lg-9 ps-5 d-flex">
+                <div class="w-100">
+                    @php
+                            $gate = $flight_details['flight']['gate'] ?? null;
+                            $pos = $flight_details['flight']['pos'] ?? null;
+                        @endphp
+                        <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
+                            href="#">{{ $flight_details['flight']['flight_info'] }} |
+                            {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}</a>
+                        <a class="gatePost ps-3">
+                            @if ($gate)
+                                GATE: {{ $gate }}
+                            @endif
+
+                            @if ($gate && $pos)
+                                &nbsp;|&nbsp;
+                            @endif
+
+                            @if ($pos)
+                                POS: {{ $pos }}
+                            @endif
+                        </a>
+                    </div>
+                    <div class="d-flex w-100">
+                    @if ($status == 'Cancelled')
+                        <span class="badge badge-danger fs-6 mb-2">FLIGHT CANCELLED</span>
+                    @endif
                 </div>
             </div>
-
-            <div class="col-lg-3">
+            <div class="col">
                 <div class="d-flex justify-content-end mt-2">
                     @if (!empty($inbound_pairing_flight))
                         <a href="{{ url('/flight-comms?date=' . \Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y') . '&flight_id=' . $inbound_pairing_flight->flight_id . '&tab=arrival') }}"
@@ -165,24 +190,6 @@
                     <span style="margin-left: 10px;"> {{ $date_time }}</span>
                     <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span>
 
-                    {{-- &nbsp;|&nbsp;<span>{{$flight_details['aircraft']['name']}}</span>
-
-                    @if ($flight_details['flight']['capacity_j'] == null)
-                        &nbsp;|&nbsp;<span>C{{ $flight_details['flight']['capacity_c'] }}</span>
-                    @else
-                        &nbsp;|&nbsp;<span>C{{ $flight_details['flight']['capacity_j'] }}</span>
-                    @endif
-
-                    @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
-                        &nbsp;|&nbsp;<span>Y{{ $flight_details['flight']['capacity_y'] }}</span>
-                    @else
-                        @if ($flight_details['flight']['capacity_m'] == null)
-                            &nbsp;|&nbsp;<span>Y{{ $flight_details['flight']['capacity_y'] }}</span>
-                        @else
-                            &nbsp;|&nbsp;<span>Y{{ $flight_details['flight']['capacity_m'] }}</span>
-                        @endif
-                    @endif
-                    --}}
                 </div>
             </div>
         </div>
@@ -311,62 +318,9 @@
                                     <div class=" decor-default">
                                         <div class="chat-body" id="chat-body">
 
-                                            {{-- @foreach ($chat_flight as $sub)
-                                            @if ($sub->sender_id == '1')
-
-                                            <div class="answer right float-end">
-                                                <div class="avatar h-40px w-40px">
-                                                    <img src="https://bootdey.com/img/Content/avatar/avatar2.png"
-                                                        class="rounded-circle" alt="User name">
-                                                    <div class="status offline"></div>
-                                                </div>
-                                                <div class="text text-dark ">
-                                                    <div class="name text-end">Alexander Herthic - FRA
-                                                    </div>
-                                                    {{$sub->message}}
-                                                    <div class="time text-end">07 NOV, 2023 22:00</div>
-                                                </div>
-                                            </div>
-                                            @else
-                                            <div>
-                                                <div class="answer left text-start float-start">
-                                                    <div class="avatar h-40px w-40px">
-                                                        <img src="https://bootdey.com/img/Content/avatar/avatar1.png"
-                                                            class="rounded-circle" alt="User name">
-                                                        <div class="status online"></div>
-                                                    </div>
-                                                    <div class="text text-dark">
-                                                        <div class="name">Alexander Herthic - HAM</div>
-                                                        {{$sub->message}}
-                                                        <div class="time">07 NOV, 2023 22:00</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            @endif
-                                            @endforeach --}}
-
-
-
 
                                         </div>
 
-                                        {{-- <div class="appendme ">
-                                            <div id="appendTemplate" style="display: none">
-                                                <div class="answer right float-end ">
-                                                    <div class="avatar h-40px w-40px">
-                                                        <img src="https://bootdey.com/img/Content/avatar/avatar2.png"
-                                                            class="rounded-circle" alt="User name">
-                                                        <div class="status offline"></div>
-                                                    </div>
-                                                    <div class="text text-dark check">
-                                                        <div class="name text-end">Alexander Herthic - FRA
-                                                        </div>
-                                                        <div id="chat_message_show"></div>
-                                                        <div class="time text-end">07 NOV, 2023 22:00</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div> --}}
                                     </div>
 
                                 </div>
@@ -406,7 +360,7 @@
                                 @can('TRC View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#trc" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 active"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0 active"
                                             tabindex="-1">TRC</a>
                                     </li>
                                 @endcan
@@ -414,7 +368,7 @@
                                 @can('CHECK IN View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#chkin" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1">CHECK
                                             IN</a>
                                     </li>
@@ -423,7 +377,7 @@
                                 @can('SSR View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#ssr" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1">SSR</a>
                                     </li>
                                 @endcan
@@ -431,7 +385,7 @@
                                 @can('ARR View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="true" href="#arr" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1">ARR</a>
                                     </li>
                                 @endcan
@@ -440,7 +394,7 @@
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#pts" data-bs-toggle="tab"
                                             id="ptsTab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1">PTS</a>
                                     </li>
                                 @endcan
@@ -448,7 +402,7 @@
                                 @can('DSR View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#dsr" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1">DSR</a>
                                     </li>
                                 @endcan
@@ -456,7 +410,7 @@
                                 @can('Flight Comms FHR View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#fhr" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             id="fhrTab" tabindex="-1">FHR</a>
                                     </li>
                                 @endcan
@@ -464,7 +418,7 @@
                                 @can('Flight Comms STAFF View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1" id="staffTab">STAFF</a>
                                     </li>
                                 @endcan
@@ -472,7 +426,7 @@
                                 @can('Flight Comms OCC View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#occ" data-bs-toggle="tab"
-                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                                            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 saveFlightCommsButton lightwatchTab ms-2 text-dark rounded border-0"
                                             tabindex="-1">OCC</a>
                                     </li>
                                 @endcan
@@ -482,9 +436,11 @@
                     </div>
                     <div class="col-lg-2 col-sm-6 pe-0">
                         <div class="d-flex  float-end">
-                            <button id="chatSaveChangesTop" onclick="trc_save()"
-                                class="submitButton saveChangesBtn saveChangesBtn submitButton-green w-100px">Save
-                                Changes</button>
+                            <button id="chatSaveChangesTop"
+                                class="submitButton chatSaveChangesTop saveChangesBtn submitButton-green w-100px ">Save
+                                Changes
+                            </button>
+
                         </div>
                     </div>
                 </div>
@@ -649,15 +605,7 @@
                                 </div>
                             @empty
                             @endforelse
-                            {{-- MVT<br>
-                            AY1482/09.OHLZL.MUC<br>
-                            AD8932/8945 EA1151 HEL<br>
-                            DL81/8882<br>
-                            <br>
-                            <br>
-                            --b1_a61d13d5c12304c1488982eeebdcc3d7--<br>
-                            Source: MUC Operations /MUC.Operations@swissportlosch.com/<br>
-                            Received: 09-Nov-23 10:21:04 --}}
+
                         </div>
                     </div>
                 </div>
@@ -678,12 +626,6 @@
                             @empty
                             @endforelse
 
-                            {{-- MVT<br>
-                            AY1482/09.OHLZL.MUC<br>
-                            AD8932/8945 EA1151 HEL<br>
-                            <br>
-                            Source: MUC Operations /MUC.Operations@swissportlosch.com/<br>
-                            Received: 09-Nov-23 10:21:04 --}}
                         </div>
                     </div>
                 </div>
@@ -704,19 +646,7 @@
                 @empty
                     <div class="popupYellowBody ldm-body p-3 mb-2">No LDM data available</div>
                 @endforelse
-                {{-- [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171 --}}
+
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_7">
@@ -833,19 +763,7 @@
                 @empty
                     <div class="popupYellowBody psm-body p-3 mb-2">No PSM data available</div>
                 @endforelse
-                {{-- [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171 --}}
+
             </div>
         </div>
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_13">
@@ -862,19 +780,7 @@
                 @empty
                     <div class="popupYellowBody ptm-body p-3 mb-2">No PTM data available</div>
                 @endforelse
-                {{-- [message_type] => MVT<br>
-                [flight_info] => PC993/08<br>
-                [aircraft_registration] => TCCPE [destination] => SAW<br>
-                [actual_departure] => e8e6<br>
-                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
-                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
-                [estimated_arrival_seconds] => 56<br>
-                [final_destination] => FRA<br>
-                [delay_code] => 87<br>
-                [delay_cause_code] => 89<br>
-                [delay_duration] => 8014<br>
-                [delay_effect] => 8027<br>
-                [number_of_passengers] => 171 --}}
+
             </div>
         </div>
         <div class="upperLdm tab-pane" id="kt_tab_pane_14">
@@ -916,13 +822,13 @@
                         <option value="Mics">MICS</option>
                         <option value="Ramp">RAMP</option>
                     </select>
-                    <input id="file" name="file" type="file" class="input rounded mt-4" />
-                    <div class="input-group mt-4">
+                    <input id="file" name="file" type="file" class="input rounded mt-7" />
+                    <div class="input-group mt-7">
                         <textarea class="input rounded " id="message_attach"> </textarea>
                         <label class="user-label">Message</label>
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button class="submitButton  w-80px submitButton-green attachSendBtn"
                         onclick="attach_send()">Attach</button>
                 </div>
@@ -1707,8 +1613,6 @@
     });
 
 
-
-
     $(document).on('click', '.viewAttachmentBtn', function() {
         const filePath = $(this).attr('file-path');
         const uniqueKey = new Date().getTime(); // Generate a unique timestamp
@@ -1808,729 +1712,99 @@
 
     }
 
-    // Save SSR data
-    function ssr_save() {
-        var flight_id = document.getElementById('c_flight_id').value;
+    // Save TRC data
 
-        var ssrData = {};
-        $('.ssr_field input').each(function() {
-            var fieldId = $(this).attr('id');
-            var fieldValue = $(this).val();
-            ssrData[fieldId] = fieldValue;
-        });
+    var trcFieldsArray = [];
+    $(document).ready(function() {
 
-        const db = window.db;
-        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+        $(document).on("change",
+            "#aircraft_type_id_trc,#uplifted,#altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
+            function() {
+                const fieldName = $(this).attr('name');
+                const fieldValue = $(this).val();
 
-        $.ajax({
-            type: 'POST',
-            url: 'flight-comm/ssr_save',
-            data: {
-                flight_id: flight_id,
-                ssr_fields: ssrData,
-            },
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            beforeSend: function() {
-                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
-            },
-            success: function(response) {
-                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+                const existingFieldIndex = trcFieldsArray.findIndex(field => field.name === fieldName);
 
-                (async () => {
-                    try {
-                        await addDoc(chatRef, {
-
-                            message: ssrData,
-                            message_type: 'ssr',
-                            sender_id: userId,
-                            created_at: new Date(),
-                            read_by: [userId]
-                        });
-
-                        toggleTabButton();
-                        // playSendMessageBeep(); // Firebase save successful
-                    } catch (error) {
-                        console.error("Firebase Error:", error);
-                        alert("Firebase save failed.");
-                    }
-                })();
-
-                // playSendMessageBeep();
-
-            },
-            error: function() {
-                alert('error occured .');
-            },
-        });
-    }
-
-    // Save ARR data
-    function arr_save() {
-        var flight_id = document.getElementById('c_flight_id').value;
-        var lofo = document.getElementById('lofo').value;
-        var lofo_remarks = document.getElementById('lofo_remarks').value;
-        var start_time = document.getElementById('start_time').value;
-        var end_time = document.getElementById('end_time').value;
-        var mhb_ahl = document.getElementById('mhb_ahl').value;
-        var ohd = document.getElementById('ohd').value;
-        var dpr = document.getElementById('dpr').value;
-
-        const db = window.db;
-        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
-
-        $.ajax({
-            type: 'POST',
-            url: 'flight-comm/arr_save',
-            data: {
-                flight_id: flight_id,
-                lofo: lofo,
-                lofo_remarks: lofo_remarks,
-                start_time: start_time,
-                end_time: end_time,
-                mhb_ahl: mhb_ahl,
-                ohd: ohd,
-                dpr: dpr,
-            },
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            beforeSend: function() {
-                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
-            },
-            success: function(response) {
-                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-
-                (async () => {
-                    try {
-                        await addDoc(chatRef, {
-
-                            message: {
-                                lofo: lofo,
-                                lofo_remarks: lofo_remarks,
-                                start_time: start_time,
-                                end_time: end_time,
-                                mhb_ahl: mhb_ahl,
-                                ohd: ohd,
-                                dpr: dpr
-                            },
-                            message_type: 'arr',
-                            sender_id: userId,
-                            created_at: new Date(),
-                            read_by: [userId]
-                        });
-
-                        toggleTabButton();
-                        // playSendMessageBeep(); // Firebase save successful
-                    } catch (error) {
-                        console.error("Firebase Error:", error);
-                        alert("Firebase save failed.");
-                    }
-                })();
-
-            },
-            error: function() {
-                alert('error occured .');
-            },
-        });
-    }
-
-    // Save DSR data
-    function dsr_save() {
-        var flight_id = document.getElementById('c_flight_id').value;
-        var flight_no = document.getElementById('flight_no').value;
-        var doi = document.getElementById('doi').value;
-        var date = document.getElementById('date').value;
-        var pax_name = document.getElementById('pax_name').value;
-        var currency = document.getElementById('currency').value;
-        var amount = document.getElementById('amount').value;
-        var pnr = document.getElementById('pnr').value;
-        var fop = document.getElementById('fop').value;
-        var service_type = document.getElementById('service_type').value;
-
-        const db = window.db;
-        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
-
-        $.ajax({
-            type: 'POST',
-            url: 'flight-comm/dsr_save',
-            data: {
-                flight_id: flight_id,
-                flight_no: flight_no,
-                doi: doi,
-                date: date,
-                pax_name: pax_name,
-                currency: currency,
-                amount: amount,
-                pnr: pnr,
-                fop: fop,
-                service_type: service_type,
-            },
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            beforeSend: function() {
-                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
-            },
-            success: function(response) {
-
-                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                const flightInfo = response.flight_info;
-
-                (async () => {
-                    try {
-                        await addDoc(chatRef, {
-
-                            message: {
-                                flight_no: flightInfo,
-                                doi: doi,
-                                date: date,
-                                pax_name: pax_name,
-                                currency: currency,
-                                amount: amount,
-                                pnr: pnr,
-                                fop: fop,
-                                service_type: service_type
-                            },
-                            message_type: 'dsr',
-                            sender_id: userId,
-                            created_at: new Date(),
-                            read_by: [userId]
-                        });
-
-                        toggleTabButton();
-                        // playSendMessageBeep(); // Firebase save successful
-                    } catch (error) {
-                        console.error("Firebase Error:", error);
-                        alert("Firebase save failed.");
-                    }
-                })();
-
-
-                // Clear all form fields
-
-                $('#flight_no').val('').trigger('change');
-                document.getElementById('doi').value = '';
-                document.getElementById('date').value = '';
-                document.getElementById('pax_name').value = '';
-                $('#currency').val('').trigger('change');
-                document.getElementById('amount').value = '';
-                document.getElementById('pnr').value = '';
-                $('#fop').val('').trigger('change');
-                $('#service_type').val('').trigger('change');
-            },
-            error: function() {
-                alert('error occured .');
-            },
-        });
-    }
-
-    function attach_send() {
-        var flight_id = document.getElementById('attach_flight_id').value;
-        var type = document.getElementById('type').value;
-        var message_attach = document.getElementById('message_attach').value;
-        var file_data = $('#file').prop('files')[0];
-        var form_data = new FormData();
-        form_data.append('file', file_data);
-        form_data.append('type', type);
-        form_data.append('message_attach', message_attach);
-        form_data.append('flight_id', flight_id);
-
-        $.ajax({
-            type: 'POST',
-            url: 'flight-comm/attach_send',
-            contentType: 'multipart/form-data',
-            data: form_data,
-            contentType: false,
-            cache: false,
-            processData: false,
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            beforeSend: function() {
-                $('.attachSendBtn').prop('disabled', true).text('Wait...');
-            },
-            success: function(response) {
-                $('#attchmentModal').modal('hide');
-
-                $('.attachSendBtn').prop('disabled', false).text('Attach');
-                if (loadChatsInterval) {
-                    clearInterval(loadChatsInterval);
-                }
-                firstLoad = 0;
-                get_chat(flight_id);
-                playSendMessageBeep();
-                // toggleTabButton();
-                seenMessage(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
-            },
-            error: function() {
-                alert('An error occurred while sending chat.');
-            },
-        });
-    }
-
-    async function markMessagesAsRead(flight_id, user_id) {
-        const chatRef = collection(db, 'chats', flight_id, 'messages');
-
-        onSnapshot(chatRef, (snapshot) => {
-            snapshot.forEach(async (docSnap) => {
-                const data = docSnap.data();
-                if (!data.read_by?.includes(user_id)) {
-                    const msgRef = doc(db, 'chats', flight_id, 'messages', docSnap.id);
-                    await updateDoc(msgRef, {
-                        read_by: arrayUnion(user_id)
+                if (existingFieldIndex > -1) {
+                    trcFieldsArray[existingFieldIndex].value = fieldValue;
+                } else {
+                    trcFieldsArray.push({
+                        name: fieldName,
+                        value: fieldValue
                     });
                 }
             });
+    });
+
+    function trc_save() {
+
+        trcFieldsArray.push({
+            name: 'flight_id',
+            value: flight_id
         });
 
-        $(".msg-count-" + flight_id).html("");
-
-        {{-- let count = await getUnreadCount(flight_id);
-        if (count > 0) {
-            let counter_html = `
-                <div class="badge badge-success" style="font-size: 0.75rem; padding: 3px 6px; border-radius: 12px;">
-                    ${count}
-                </div>`;
-            $(".msg-count-" + flight_id).html(counter_html);
-        } else {
-            $(".msg-count-" + flight_id).html("");
-        } --}}
-    }
-
-
-
-    function get_chat(flight_id = "") {
-        if (flight_id == "") {
-            flight_id = $('#c_flight_id').val();
-        }
         const db = window.db;
         const chatRef = collection(db, 'chats', String(flight_id), 'messages');
-        const q = query(chatRef, orderBy('created_at'));
-        var chatBox = document.getElementById("chat-body");
-
-        onSnapshot(q, (snapshot) => {
-            chatBox.innerHTML = '';
-            let lastSenderId = null; // 🔑 Track last sender here
-
-            snapshot.forEach(doc => {
-                const msg = doc.data();
-                if (msg.message_type == "simple") {
-                    const html = simpleMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id; // 🔄 Update after rendering
-                } else if (msg.message_type == "ssr") {
-                    const html = ssrMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id;
-                } else if (msg.message_type == "arr") {
-                    const html = arrMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id;
-                } else if (msg.message_type == "dsr") {
-                    const html = dsrMessageView(msg, lastSenderId);
-                    chatBox.innerHTML += html;
-                    lastSenderId = msg.sender_id;
-                }
-            });
-
-            scrollToBottom();
-        });
-
-        markMessagesAsRead(String(flight_id), userId);
-    }
-
-    // Simple Message view
-    function simpleMessageView(msg, lastSenderId) {
-        var html = "";
-
-        var date = new Date(msg.created_at.seconds * 1000);
-        var options = {
-            day: '2-digit',
-            month: 'short',
-            year: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false
-        };
-
-        const sender = getUserById(msg.sender_id);
-
-        var initials = sender.name
-            .split(' ')
-            .map(word => word.charAt(0).toUpperCase())
-            .join('');
-
-        var profile = initials;
-        if (sender.avatar != null) {
-            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
-        }
-
-        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
-
-        // ✅ Only show name/airport if different from last message sender
-        let nameHtml = '';
-        if (lastSenderId !== msg.sender_id) {
-            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
-        }
-
-        if (msg.sender_id == userId) {
-            html = `<div class="answer right float-end">
-                <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
-                <div class="chat-message text text-dark">
-                    ${nameHtml}
-                    <div class="message-text p-1 rounded">${msg.message}</div>
-                    <div class="text-end chat-datetime">${formattedTime}</div>
-                </div>
-            </div>`;
-        } else {
-            html = `<div class="answer left text-start float-start">
-                <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
-                <div class="chat-message text text-dark">
-                    ${nameHtml}
-                    <div class="message-text p-1 rounded">${msg.message}</div>
-                    <div class="text-end chat-datetime">${formattedTime}</div>
-                </div>
-            </div>`;
-        }
-
-        return html;
-    }
-
-    // SSR Message View
-    function ssrMessageView(msg, lastSenderId) {
-        var html = "";
-
-        var date = new Date(msg.created_at.seconds * 1000);
-        var options = {
-            day: '2-digit',
-            month: 'short',
-            year: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false
-        };
-
-        const sender = getUserById(msg.sender_id);
-
-        var initials = sender.name
-            .split(' ')
-            .map(word => word.charAt(0).toUpperCase())
-            .join('');
-
-        var profile = initials;
-        if (sender.avatar != null) {
-            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
-        }
-
-        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
-
-        let nameHtml = '';
-        if (lastSenderId !== msg.sender_id) {
-            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
-        }
-
-        const m = msg.message;
-
-        // SSR Table Format: Name / Value
-        let tableRows = '';
-        for (let key in m) {
-            tableRows += `<tr><td style="text-transform: capitalize;">${key.replace(/_/g, ' ')}</td><td>${m[key]}</td></tr>`;
-        }
-
-        const ssrTable = `
-    <div class="table-responsive">
-        <table class="table chat-table m-0" style="font-size: 13px;">
-            <thead>
-                <tr>
-                    <th>SSR Name</th>
-                    <th>SSR Value</th>
-                </tr>
-            </thead>
-            <tbody>
-                ${tableRows}
-            </tbody>
-        </table>
-    </div>`;
-
-        if (msg.sender_id == userId) {
-            html = `<div class="answer right float-end">
-            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
-            <div class="chat-message text text-dark w-100">
-                <span class="messageFromRight">SSR</span>
-                ${nameHtml}
-                ${ssrTable}
-                <div class="text-end chat-datetime">${formattedTime}</div>
-            </div>
-        </div>`;
-        } else {
-            html = `<div class="answer left text-start float-start">
-            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
-            <div class="chat-message text text-dark w-100">
-                <span class="messageFromRight">SSR</span>
-                ${nameHtml}
-                ${ssrTable}
-                <div class="text-end chat-datetime">${formattedTime}</div>
-            </div>
-        </div>`;
-        }
-
-        return html;
-    }
-
-
-    // Arr Message View
-    function arrMessageView(msg, lastSenderId) {
-        var html = "";
-
-        var date = new Date(msg.created_at.seconds * 1000);
-        var options = {
-            day: '2-digit',
-            month: 'short',
-            year: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false
-        };
-
-        const sender = getUserById(msg.sender_id);
-
-        var initials = sender.name
-            .split(' ')
-            .map(word => word.charAt(0).toUpperCase())
-            .join('');
-
-        var profile = initials;
-        if (sender.avatar != null) {
-            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
-        }
-
-        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
-
-        let nameHtml = '';
-        if (lastSenderId !== msg.sender_id) {
-            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
-        }
-
-        const m = msg.message;
-
-
-        const lofoTable = `
-        <div class="table-responsive">
-            <table class="table chat-table m-0" style="font-size: 13px;">
-                <thead class="">
-                    <tr>
-                        <th>Lofo Staff</th>
-                        <th>Lofo Remarks</th>
-                        <th>Start Time</th>
-                        <th>End Time</th>
-                        <th>MHB AHL</th>
-                        <th>OHD</th>
-                        <th>DPR</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>${m.lofo}</td>
-                        <td>${m.lofo_remarks}</td>
-                        <td>${m.start_time}</td>
-                        <td>${m.end_time}</td>
-                        <td>${m.mhb_ahl}</td>
-                        <td>${m.ohd}</td>
-                        <td>${m.dpr}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>`;
-
-        if (msg.sender_id == userId) {
-            html = `<div class="answer right float-end">
-            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
-            <div class="chat-message text text-dark w-100">
-                <span class="messageFromRight">ARR</span>
-                ${nameHtml}
-                ${lofoTable}
-                <div class="text-end chat-datetime">${formattedTime}</div>
-            </div>
-        </div>`;
-        } else {
-            html = `<div class="answer left text-start float-start">
-            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
-            <div class="chat-message text text-dark w-100">
-                <span class="messageFromRight">ARR</span>
-                ${nameHtml}
-                ${lofoTable}
-                <div class="text-end chat-datetime">${formattedTime}</div>
-            </div>
-        </div>`;
-        }
-
-        return html;
-    }
-
-    // DSR Message View
-
-    function dsrMessageView(msg, lastSenderId) {
-        var html = "";
-
-        var date = new Date(msg.created_at.seconds * 1000);
-        var options = {
-            day: '2-digit',
-            month: 'short',
-            year: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false
-        };
-
-        const sender = getUserById(msg.sender_id);
-
-        var initials = sender.name
-            .split(' ')
-            .map(word => word.charAt(0).toUpperCase())
-            .join('');
-
-        var profile = initials;
-        if (sender.avatar != null) {
-            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
-        }
-
-        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
-
-        let nameHtml = '';
-        if (lastSenderId !== msg.sender_id) {
-            nameHtml = `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
-        }
-
-        const dsr = msg.message;
-
-        const dsrTable = `
-        <div class="table-responsive">
-            <table class="table chat-table m-0" style="font-size: 13px;">
-                <thead class="">
-                    <tr>
-                        <th>Flight No</th>
-                        <th>Date of Issue</th>
-                        <th>Date</th>
-                        <th>Pax Name</th>
-                        <th>Currency</th>
-                        <th>Amount</th>
-                        <th>PNR</th>
-                        <th>FOP</th>
-                        <th>Service</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>${dsr.flight_no || '-'}</td>
-                        <td>${dsr.doi || '-'}</td>
-                        <td>${dsr.date || '-'}</td>
-                        <td>${dsr.pax_name || '-'}</td>
-                        <td>${dsr.currency || '-'}</td>
-                        <td>${dsr.amount || '-'}</td>
-                        <td>${dsr.pnr || '-'}</td>
-                        <td>${dsr.fop || '-'}</td>
-                        <td>${dsr.service_type || '-'}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>`;
-
-        if (msg.sender_id == userId) {
-            html = `<div class="answer right float-end">
-            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
-            <div class="chat-message text text-dark w-100">
-                 <span class="messageFromRight">DSR</span>
-                ${nameHtml}
-                ${dsrTable}
-                <div class="text-end chat-datetime">${formattedTime}</div>
-            </div>
-        </div>`;
-        } else {
-            html = `<div class="answer left text-start float-start">
-            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
-            <div class="chat-message text text-dark w-100">
-                 <span class="messageFromRight">DSR</span>
-                ${nameHtml}
-                ${dsrTable}
-                <div class="text-end chat-datetime">${formattedTime}</div>
-            </div>
-        </div>`;
-        }
-
-        return html;
-    }
-
-
-
-
-
-
-
-    {{-- function get_chat(flight_id = "") {
-        if (flight_id == "") {
-            flight_id = $('#c_flight_id').val();
-        }
 
         $.ajax({
-            type: 'GET',
-            url: 'flight-comm/get_chat',
-            data: {
-                flight_id: flight_id
-            },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            type: 'POST',
+            url: 'flight-comm/trc_save',
+            data: trcFieldsArray,
+
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
-                $('.chat-body').html(response);
-                if (firstLoad == 0) {
-                    setTimeout(function() {
-                        scrollToBottom();
-                    }, 50);
-                    firstLoad = 1;
+
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+
+                if (response.success === false) {
+                    return;
                 }
+
+                trcFieldsArray.push({
+                    name: 'aircraft_type_icao',
+                    value: response.aircraft_type_icao ?? ''
+                }, {
+                    name: 'aircraft_icao',
+                    value: response.aircraft_icao ?? ''
+                });
+
+
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
+
+                            message: trcFieldsArray,
+                            message_type: 'trc',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
+
+                        toggleTabButton();
+                        trcFieldsArray = [];
+
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+
             },
             error: function() {
-                console.log("error in getting chat");
+                alert('Error occurred.');
             },
         });
-
-        return "get_chat";
-    } --}}
-
-    function seenMessage(flight_id) {
-        if (flight_id == "") {
-            flight_id = $('#c_flight_id').val();
-        }
-
-        var msgCount = $("#msg-count-" + flight_id).text();
-        if (msgCount && !isNaN(parseInt(msgCount)) && parseInt(msgCount) > 0) {
-            $("#msg-count-" + flight_id).html("");
-            // Mark chat as seen in the background
-            $.ajax({
-                type: 'POST',
-                url: "{{ route('flight.comms.mark_chat_seen') }}",
-                data: {
-                    flight_id: flight_id
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function(response) {
-                    console.log('Chat marked as seen');
-                },
-                error: function() {
-                    console.log("error in marking chat as seen");
-                },
-            });
-        }
     }
 
-    // Save Check In
+    // End TRC data
+
+    // Save Check-in data
 
     var checkInFieldsArray = [];
     $(document).ready(function() {
@@ -2629,7 +1903,7 @@
         });
 
         $(document).on("change",
-            "#cfg_capacity_a_ci, #pax_type_jmp, #baggage_ckin_pcs, #baggage_ckin_wt, #baggage_gate_pcs, #baggage_gate_wt,  #cfg_capacity_c_ci, #cfg_capacity_j_ci, #cfg_capacity_w_ci, #cfg_capacity_s_ci, #cfg_capacity_y_ci, #cfg_capacity_m_ci, #aircraft_config_a, #aircraft_config_c, #aircraft_config_w, #aircraft_config_y1,#aircraft_config_y2, #gate_c_in, #stand_ci, #baggage_belt_ci, #ckin_secured, #secured_gate, #ckin_desk_no, #ckin_desk_used, #ckin_opened, #ckin_closed, #bdg_gate_opened, #bdg_gate_started, #bdg_gate_completed, #bdg_gate_closed, #spvr_remarks, #pax_a_booked, #pax_c_booked, #pax_w_booked, #pax_y_booked, #pax_inf_booked, #pax_a_actual, #pax_c_actual, #pax_w_actual, #pax_y_actual, #pax_inf_actual, #pax_jmp_actual, #pax_adults_actual, #pax_f_actual, #pax_ch_actual, #pax_inf_actual_pax, #oa, #ob, #oc, #od, #oe, #cargo_pcs, #cargo, #baggage_pcs, #baggage, #mail_pcs, #mail, #eic_pcs, #eic, #transit_pcs, #transit,#flight_special,#flight_booking_status,#flight_schedule_info,#flight_docs_check,#flight_ramp,#flight_other, #pax_m_actual",
+            "#aircraft_type_id_ckin, #aircraft_id_ckin, #cfg_capacity_a_ci, #pax_type_jmp, #baggage_ckin_pcs, #baggage_ckin_wt, #baggage_gate_pcs, #baggage_gate_wt,  #cfg_capacity_c_ci, #cfg_capacity_j_ci, #cfg_capacity_w_ci, #cfg_capacity_s_ci, #cfg_capacity_y_ci, #cfg_capacity_m_ci, #aircraft_config_a, #aircraft_config_c, #aircraft_config_w, #aircraft_config_y1,#aircraft_config_y2, #gate_c_in, #stand_ci, #baggage_belt_ci, #ckin_secured, #secured_gate, #ckin_desk_no, #ckin_desk_used, #ckin_opened, #ckin_closed, #bdg_gate_opened, #bdg_gate_started, #bdg_gate_completed, #bdg_gate_closed, #spvr_remarks, #pax_a_booked, #pax_c_booked, #pax_w_booked, #pax_y_booked, #pax_inf_booked, #pax_a_actual, #pax_c_actual, #pax_w_actual, #pax_y_actual, #pax_inf_actual, #pax_jmp_actual, #pax_adults_actual, #pax_f_actual, #pax_ch_actual, #pax_inf_actual_pax, #oa, #ob, #oc, #od, #oe, #cargo_pcs, #cargo, #baggage_pcs, #baggage, #mail_pcs, #mail, #eic_pcs, #eic, #transit_pcs, #transit,#flight_special,#flight_booking_status,#flight_schedule_info,#flight_docs_check,#flight_ramp,#flight_other, #pax_m_actual",
             function() {
                 const fieldName = $(this).attr('name');
                 const fieldValue = $(this).val() || "";
@@ -2650,23 +1924,17 @@
 
     function check_in_save() {
 
-        // checkInFieldsArray.push({
-        //     name: 'flight_id',
-        //     value: flight_id,
-        //
-        // });
 
-        checkInFieldsArray.push(
-            {
-                name: 'flight_id',
-                value: flight_id,
-            },
-            {
-                name: 'ckin_web',
-                value: ckin_web,
-            }
-        );
+        checkInFieldsArray.push({
+            name: 'flight_id',
+            value: flight_id,
+        }, {
+            name: 'ckin_web',
+            value: ckin_web,
+        });
 
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
 
         $.ajax({
             type: 'POST',
@@ -2680,19 +1948,86 @@
                 $('.saveChangesBtn').prop('disabled', true).text('Wait...');
             },
             success: function(response) {
-                checkInFieldsArray = [];
+
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                if (loadChatsInterval) {
-                    clearInterval(loadChatsInterval);
+
+                if (response.success === false) {
+                    return;
                 }
-                firstLoad = 0;
-                get_chat(flight_id);
-                playSendMessageBeep();
-                toggleTabButton();
-                seenMessage(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
+
+                checkInFieldsArray.push({
+                        name: 'aircraft_type_icao',
+                        value: response.aircraft_type_icao ?? ''
+                    }, {
+                        name: 'aircraft_icao',
+                        value: response.aircraft_icao ?? ''
+                    }, {
+                        name: 'capacity_f',
+                        value: response.capacity_f
+                    }, {
+                        name: 'capacity_j',
+                        value: response.capacity_j
+                    }, {
+                        name: 'capacity_c',
+                        value: response.capacity_c
+                    }, {
+                        name: 'capacity_s',
+                        value: response.capacity_s
+                    }, {
+                        name: 'capacity_w',
+                        value: response.capacity_w
+                    }, {
+                        name: 'capacity_m',
+                        value: response.capacity_m
+                    }, {
+                        name: 'capacity_y',
+                        value: response.capacity_y
+                    }, {
+                        name: 'dep_iata',
+                        value: response.dep_iata
+                    }, {
+                        name: 'arr_iata',
+                        value: response.arr_iata
+                    }, {
+                        name: 'ckin_staff_names',
+                        value: response.ckin_staff_names
+                    }, {
+                        name: 'gate_staff_names',
+                        value: response.gate_staff_names
+                    }, {
+                        name: 'gate_spvr_staff_names',
+                        value: response.gate_spvr_staff_names
+                    }, {
+                        name: 'spvr_names',
+                        value: response.spvr_names
+                    }
+
+
+                );
+
+                console.log(checkInFieldsArray);
+
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
+
+                            message: checkInFieldsArray,
+                            message_type: 'ckin',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
+
+                        toggleTabButton();
+                        checkInFieldsArray = [];
+
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+
             },
             error: function() {
                 alert('error occured .');
@@ -2701,99 +2036,26 @@
     }
 
 
-
-
-
-
-
-
-    function fhr_save() {
-        var fhrFieldArray = [];
-        var fhrFormFieldArray = [];
-
-        // fhrFieldArray.push({ name: 'flight_id', value: flight_id });
-
-        var fhrFormFieldArray = [];
-        $('.fhr_fields').each(function() {
-            var fieldName = $(this).attr('name');
-            var fieldValue = $(this).val() ?? '';
-            if (fieldValue != '') {
-                fhrFormFieldArray.push({
-                    name: fieldName,
-                    value: fieldValue
-                });
-            }
-        });
-        fhrFieldArray = {
-            'flight_id': flight_id,
-            'records': fhrFormFieldArray
-        }
-
-
-        $.ajax({
-            type: 'POST',
-            url: 'flight-comm/fhr_save',
-            data: fhrFieldArray,
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            beforeSend: function() {
-                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
-            },
-            success: function(response) {
-
-                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                if (loadChatsInterval) {
-                    clearInterval(loadChatsInterval);
-                }
-                firstLoad = 0;
-                get_chat(flight_id);
-                playSendMessageBeep();
-                toggleTabButton();
-                seenMessage(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
-            },
-            error: function() {
-                alert('error occured .');
-            },
-        });
-    }
-
-    function occ_save() {
-
+    // Save SSR data
+    function ssr_save() {
         var flight_id = document.getElementById('c_flight_id').value;
-        var occ_web  = document.getElementById('occ_web').value;
-        var from = document.getElementById('occ_from').value;
-        var to = document.getElementById('occ_to').value;
-        var airline_id = document.getElementById('occ_airline_id').value;
 
-        var flightNoSelect = document.getElementById('occ_flight_no_id');
-        var selectedflightNo = Array.from(flightNoSelect.selectedOptions).map(option => option.value);
+        var ssrData = {};
+        $('.ssr_field input').each(function() {
+            var fieldId = $(this).attr('id');
+            var fieldValue = $(this).val();
+            ssrData[fieldId] = fieldValue;
+        });
 
-        var airportSelect = document.getElementById('occ_airport_id');
-        var selectedAirports = Array.from(airportSelect.selectedOptions).map(option => option.value);
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
 
-        var type_departure_arrival = document.getElementById('occ_type').value;
-
-        var broadcast_message = document.getElementById('broadcast_message').value;
-
-        // AJAX Request
         $.ajax({
             type: 'POST',
-            url: 'flight-comm/occ_save',
+            url: 'flight-comm/ssr_save',
             data: {
                 flight_id: flight_id,
-                // date: date,
-                from: from,
-                to: to,
-                airline: airline_id, // Corrected
-                airport: selectedAirports, // Corrected
-                type: type_departure_arrival,
-                flight_no: selectedflightNo,
-                broadcast_message: broadcast_message,
-                web : occ_web
+                ssr_fields: ssrData,
             },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -2802,35 +2064,117 @@
                 $('.saveChangesBtn').prop('disabled', true).text('Wait...');
             },
             success: function(response) {
-                // document.getElementById('occ_date').value ='';
-                document.getElementById('occ_from').value = '';
-                document.getElementById('occ_to').value = '';
-                $('#occ_airline_id').val('').trigger('change');
-                $('#occ_flight_no_id').multiselect('reset');
-                $('#occ_airport_id').multiselect('reset');
-                $('#occ_type').val('').trigger('change');
-                document.getElementById('broadcast_message').value = '';
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                if (loadChatsInterval) {
-                    clearInterval(loadChatsInterval);
+
+                if (response.success === false) {
+                    return;
                 }
-                firstLoad = 0;
-                get_chat(flight_id);
-                playSendMessageBeep();
-                toggleTabButton();
-                seenMessage(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
+
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
+
+                            message: ssrData,
+                            message_type: 'ssr',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
+
+                        toggleTabButton();
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+
+                // playSendMessageBeep();
+
             },
-            error: function(xhr, status, error) {
-                console.error('Error:', error);
-                alert('An error occurred while saving.');
+            error: function() {
+                alert('error occured .');
             },
         });
     }
 
+    // Save ARR data
+    function arr_save() {
+        var flight_id = document.getElementById('c_flight_id').value;
+        var lofo = document.getElementById('lofo').value;
+        var lofo_remarks = document.getElementById('lofo_remarks').value;
+        var start_time = document.getElementById('start_time').value;
+        var end_time = document.getElementById('end_time').value;
+        var mhb_ahl = document.getElementById('mhb_ahl').value;
+        var ohd = document.getElementById('ohd').value;
+        var dpr = document.getElementById('dpr').value;
 
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+        var hasData = lofo || lofo_remarks || start_time || end_time || mhb_ahl || ohd || dpr;
+
+        if (!hasData) {
+            return;
+        }
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/arr_save',
+            data: {
+                flight_id: flight_id,
+                lofo: lofo,
+                lofo_remarks: lofo_remarks,
+                start_time: start_time,
+                end_time: end_time,
+                mhb_ahl: mhb_ahl,
+                ohd: ohd,
+                dpr: dpr,
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
+            success: function(response) {
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
+
+                            message: {
+                                lofo: lofo,
+                                lofo_remarks: lofo_remarks,
+                                start_time: start_time,
+                                end_time: end_time,
+                                mhb_ahl: mhb_ahl,
+                                ohd: ohd,
+                                dpr: dpr
+                            },
+                            message_type: 'arr',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
+
+                        toggleTabButton();
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+
+            },
+            error: function() {
+                alert('error occured .');
+            },
+        });
+    }
+
+    // Save PTS Data in Firebase
 
     var ptsFieldsArray = [];
     $(document).ready(function() {
@@ -2881,6 +2225,17 @@
             value: flight_id
         });
 
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+        // 🔁 Convert array to object for Firebase
+        let ptsData = {};
+        ptsFieldsArray.forEach(item => {
+            if (item.name !== 'flight_id') {
+                ptsData[item.name] = item.value;
+            }
+        });
+
         $.ajax({
             type: 'POST',
             url: 'flight-comm/pts_save',
@@ -2893,222 +2248,2596 @@
                 $('.saveChangesBtn').prop('disabled', true).text('Wait...');
             },
             success: function(response) {
-                ptsFieldsArray = [];
+
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                if (loadChatsInterval) {
-                    clearInterval(loadChatsInterval);
+
+                if (response.success === false) {
+                    return;
                 }
-                firstLoad = 0;
-                get_chat(flight_id);
-                playSendMessageBeep();
-                toggleTabButton();
-                seenMessage(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
+
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
+
+                            message: ptsData,
+                            message_type: 'pts',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
+
+                        toggleTabButton();
+                        ptsFieldsArray = [];
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+
             },
             error: function() {
                 alert('Error occurred.');
+            },
+        });
+    }
+
+    // Save DSR data
+    function dsr_save() {
+        var flight_id = document.getElementById('c_flight_id').value;
+        var flight_no = document.getElementById('flight_no').value;
+        var doi = document.getElementById('doi').value;
+        var date = document.getElementById('date').value;
+        var pax_name = document.getElementById('pax_name').value;
+        var currency = document.getElementById('currency').value;
+        var amount = document.getElementById('amount').value;
+        var pnr = document.getElementById('pnr').value;
+        var fop = document.getElementById('fop').value;
+        var service_type = document.getElementById('service_type').value;
+
+        var hasData = flight_no || doi || date || pax_name || currency || amount || pnr || fop || service_type;
+
+        if (!hasData) {
+            return;
+        }
+
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/dsr_save',
+            data: {
+                flight_id: flight_id,
+                flight_no: flight_no,
+                doi: doi,
+                date: date,
+                pax_name: pax_name,
+                currency: currency,
+                amount: amount,
+                pnr: pnr,
+                fop: fop,
+                service_type: service_type,
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
+            success: function(response) {
+
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+                const flightInfo = response.flight_info;
+
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
+
+                            message: {
+                                flight_no: flightInfo,
+                                doi: doi,
+                                date: date,
+                                pax_name: pax_name,
+                                currency: currency,
+                                amount: amount,
+                                pnr: pnr,
+                                fop: fop,
+                                service_type: service_type
+                            },
+                            message_type: 'dsr',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
+
+                        toggleTabButton();
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+
+
+                // Clear all form fields
+
+                $('#flight_no').val('').trigger('change');
+                document.getElementById('doi').value = '';
+                document.getElementById('date').value = '';
+                document.getElementById('pax_name').value = '';
+                $('#currency').val('').trigger('change');
+                document.getElementById('amount').value = '';
+                document.getElementById('pnr').value = '';
+                $('#fop').val('').trigger('change');
+                $('#service_type').val('').trigger('change');
+            },
+            error: function() {
+                alert('error occured .');
+            },
+        });
+    }
+
+    // Save FHR Data
+    function fhr_save() {
+        var fhrFieldArray = [];
+        var fhrFormFieldArray = [];
+
+        // fhrFieldArray.push({ name: 'flight_id', value: flight_id });
+
+        var fhrFormFieldArray = [];
+        $('.fhr_fields').each(function() {
+            var fieldName = $(this).attr('name');
+            var fieldValue = $(this).val() ?? '';
+            if (fieldValue != '') {
+                fhrFormFieldArray.push({
+                    name: fieldName,
+                    value: fieldValue
+                });
+            }
+        });
+        fhrFieldArray = {
+            'flight_id': flight_id,
+            'records': fhrFormFieldArray
+        }
+
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/fhr_save',
+            data: fhrFieldArray,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
+            success: function(response) {
+
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+
+                if (response.success === false) {
+                    return;
+                }
+
+
+                let fhrMessageData = {};
+                fhrFormFieldArray.forEach(item => {
+                    fhrMessageData[item.name] = item.value;
+                });
+
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
+
+                            message: fhrMessageData,
+                            message_type: 'fhr',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
+
+                        toggleTabButton();
+
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+
+            },
+            error: function() {
+                alert('error occured .');
             },
         });
     }
 
     // Staff Save Button
 
-
-    function staff_save() {
-        // var employeeSelect = document.getElementById('staff_employees');
-        // var selectedEmployees = Array.from(employeeSelect.selectedOptions).map(option => option.value);
-
-        var services = $('input[name="service_id[]"]').map(function() {
-            if ($(this).is(':checked')) {
-                var ischecked = 1;
-            } else {
-                var ischecked = 0;
-            }
+    $(document).on('click', '#saveReportButton', function() {
+        event.preventDefault();
+        var services = $('input[name="employee_id[]"]').map(function() {
             return {
-                roster_id: $(this).data('roster_id'),
                 service_id: $(this).data('service_id'),
-                airline_id: $(this).data('airline_id'),
-                flight_id: $(this).data('flight_id'),
-                ischecked: ischecked,
+                departure_service: $(this).data('departure_service'),
+                arrival_service: $(this).data('arrival_service'),
+                turnaround_service: $(this).data('turnaround_service'),
+                employee_id: $(this).val(),
+                department_id: $(this).data('department_id')
             };
         }).get();
 
-        var serviceEmployees = {};
-        $('input[name="service_id[]"]:checked').each(function() {
-            var serviceId = $(this).data('service_id');
-            var selectedEmployees = $(`.staff_${serviceId}`).val();
-            serviceEmployees[serviceId] = selectedEmployees || [];
-        });
-
-        console.log(serviceEmployees);
-
-
-
         var serviceTimes = [];
-        $('input[name="start_time_sla[]"]').each(function(index) {
-            var employeeId = $(this).data('emp-id');
+        var totalElements = $('input[name="start_time_sla[]"]').length;
+        for (var i = 0; i < totalElements; i++) {
+            var startTimeSla = $('input[name="start_time_sla[]"]').eq(i).val();
+            var startTimeAct = $('input[name="start_time_act[]"]').eq(i).val();
+            var startTimePln = $('input[name="start_time_pln[]"]').eq(i).val();
+            var releaseTimeSla = $('input[name="release_time_sla[]"]').eq(i).val();
+            var releaseTimePln = $('input[name="release_time_pln[]"]').eq(i).val();
+            var releaseTimeAct = $('input[name="release_time_act[]"]').eq(i).val();
 
-            // Push the data for this specific employee and their times
             serviceTimes.push({
-                employee_id: employeeId,
-                startTimeSla: $(this).val(),
-                startTimePln: $('input[name="start_time_pln[]"]').eq(index).val(),
-                startTimeAct: $('input[name="start_time_act[]"]').eq(index).val(),
-                releaseTimeSla: $('input[name="release_time_sla[]"]').eq(index).val(),
-                releaseTimePln: $('input[name="release_time_pln[]"]').eq(index).val(),
-                releaseTimeAct: $('input[name="release_time_act[]"]').eq(index).val(),
+                startTimeSla: startTimeSla,
+                startTimeAct: startTimeAct,
+                startTimePln: startTimePln,
+                releaseTimeSla: releaseTimeSla,
+                releaseTimePln: releaseTimePln,
+                releaseTimeAct: releaseTimeAct,
             });
-        });
-
-        if (services != '') {
-            $.ajax({
-                type: 'POST',
-                url: 'flight-comm/staff_save',
-                data: {
-                    flight_id: flight_id,
-                    serviceEmployees: serviceEmployees,
-                    services: services,
-                    serviceTimes: serviceTimes,
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                beforeSend: function() {
-                    $('.saveChangesBtn').prop('disabled', true).text('Wait...');
-                },
-                success: function(response) {
-                    $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                    $("#addNewStaffModalMain").modal('hide');
-
-
-                    if (loadChatsInterval) {
-                        clearInterval(loadChatsInterval);
-                    }
-                    firstLoad = 0;
-                    get_chat(flight_id);
-                    playSendMessageBeep();
-                    toggleTabButton();
-                    seenMessage(flight_id);
-                    loadChatsInterval = setInterval(function() {
-                        get_chat(flight_id);
-                    }, 5000);
-
-
-                },
-                error: function() {
-                    alert('Error occurred.');
-                },
-            });
-
         }
-    }
-
-    // Remove Staff
-    function staff_remove(button) {
-        const employeeId = $(button).data('id');
-
-        // Confirm before removal
-        if (!confirm("Are you sure you want to remove this employee from the roster?")) {
-            return;
-        }
-
+        $('#loader').show()
         $.ajax({
-            url: 'flight-comm/staff_remove',
+            url: '{{ route('flight_comm_staff_save') }}',
             type: 'POST',
-            data: {
-                _token: '{{ csrf_token() }}',
-                id: employeeId
-            },
-            success: function(response) {
-                $("#addNewStaffModalMain").modal('hide');
-                if (loadChatsInterval) {
-                    clearInterval(loadChatsInterval);
-                }
-                firstLoad = 0;
-                get_chat(flight_id);
-                playSendMessageBeep();
-                toggleTabButton();
-                seenMessage(flight_id);
-                // get_attach(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
-            },
-            error: function(xhr) {
-                alert('An error occurred. Please try again.');
-
-            }
-        });
-
-    }
-    /*
-    FOR TRC
-    */
-    var trcFieldsArray = [];
-    $(document).ready(function() {
-
-        $(document).on("change",
-            "#aircraft_type_id_trc,#uplifted,#altn, #before_arrival, #before_departure, #after_departure, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",
-            function() {
-                const fieldName = $(this).attr('name');
-                const fieldValue = $(this).val();
-
-                const existingFieldIndex = trcFieldsArray.findIndex(field => field.name === fieldName);
-
-                if (existingFieldIndex > -1) {
-                    trcFieldsArray[existingFieldIndex].value = fieldValue;
-                } else {
-                    trcFieldsArray.push({
-                        name: fieldName,
-                        value: fieldValue
-                    });
-                }
-            });
-    });
-
-    function trc_save() {
-        trcFieldsArray.push({
-            name: 'flight_id',
-            value: flight_id
-        });
-        $.ajax({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            data: {
+                _token: '{{ csrf_token() }}',
+                airport_id: $('#airport').find(":selected").val(),
+                date: $('.dateFilter').val(),
+                airline_id: $('.airline_id').val(),
+                flight_id: $('.flight_id').val(),
+                flight_scheduled_arrival_time: $('.flight_scheduled_arrival_time').val(),
+                flight_scheduled_departure_time: $('.flight_scheduled_departure_time')
+                    .val(),
+                services: services,
+                serviceTimes: serviceTimes,
+                sendChat: $('#sendChat').val(),
+
+            },
+            success: function(response) {
+                toggleTabButton();
+                saveStaffDataToFirebase(response, flight_id);
+
+                $("#addNewStaffModalMain").modal('hide');
+                var inputDate = $(".dateFilter").val();
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
+                customMethod(inputDate, airlines, airport);
+
+            },
+            error: function(xhr) {
+                $('#loader').hide();
+                // Handle error
+                if (xhr.status === 422) {
+                    let errors = JSON.parse(xhr.responseText).errors;
+                    let errorMessage = '';
+                    for (let key in errors) {
+                        errorMessage += errors[key].join('<br>');
+                    }
+                    $('#reportResult').html('<div class="alert alert-danger">' +
+                        errorMessage + '</div>');
+                } else {
+                    console.log(xhr.responseText);
+                    alert('An error occurred. Please try again.');
+                }
+            }
+        });
+    });
+
+    function saveStaffDataToFirebase(servicesData, flight_id) {
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+
+
+        (async () => {
+            try {
+                await addDoc(chatRef, {
+                    message: {
+                        servicesData
+                    },
+                    message_type: 'staff',
+                    sender_id: userId,
+                    created_at: new Date(),
+                    read_by: [userId]
+
+                });
+
+            } catch (error) {
+                console.error("Firebase Error:", error);
+                alert("Firebase save failed.");
+            }
+        })();
+    }
+
+    // Save OCC Data
+
+    function occ_save() {
+
+        var flight_id = document.getElementById('c_flight_id').value;
+        var occ_web = document.getElementById('occ_web').value;
+        var from = document.getElementById('occ_from').value;
+        var to = document.getElementById('occ_to').value;
+        var airline_id = document.getElementById('occ_airline_id').value;
+
+        var flightNoSelect = document.getElementById('occ_flight_no_id');
+        var selectedflightNo = Array.from(flightNoSelect.selectedOptions).map(option => option.value);
+
+        var airportSelect = document.getElementById('occ_airport_id');
+        var selectedAirports = Array.from(airportSelect.selectedOptions).map(option => option.value);
+
+        var type_departure_arrival = document.getElementById('occ_type').value;
+
+        var broadcast_message = document.getElementById('broadcast_message').value;
+
+        const message = broadcast_message.trim();
+
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+
+        // AJAX Request
+        $.ajax({
             type: 'POST',
-            url: 'flight-comm/trc_save',
-            data: trcFieldsArray,
+            url: 'flight-comm/occ_save',
+            data: {
+                flight_id: flight_id,
+                // date: date,
+                from: from,
+                to: to,
+                airline: airline_id, // Corrected
+                airport: selectedAirports, // Corrected
+                type: type_departure_arrival,
+                flight_no: selectedflightNo,
+                broadcast_message: broadcast_message,
+                web: occ_web
+            },
+
+
+
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
             beforeSend: function() {
                 $('.saveChangesBtn').prop('disabled', true).text('Wait...');
             },
             success: function(response) {
-                trcFieldsArray = [];
+                // document.getElementById('occ_date').value ='';
+
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
-                if (response.status == 'success') {
-                    if (loadChatsInterval) {
-                        clearInterval(loadChatsInterval);
-                    }
-                    firstLoad = 0;
-                    get_chat(flight_id);
-                    playSendMessageBeep();
+
+                if (response.status) {
+
+                    (async () => {
+                        try {
+                            await addDoc(chatRef, {
+
+                                message: message,
+                                message_type: 'occ',
+                                sender_id: userId,
+                                created_at: new Date(),
+                                read_by: [userId]
+                            });
+
+                        } catch (error) {
+                            console.error("Firebase Error:", error);
+                            alert("Firebase save failed.");
+                        }
+                    })();
+
+
+                    const flight_ids = response.flight_ids;
+
+
+                    // 🧨 Now fire Firebase save loop for each flight_id
+                    saveOccToFirebase(flight_ids, message);
+
                     toggleTabButton();
-                    seenMessage(flight_id);
-                    // get_attach(flight_id);
-                    loadChatsInterval = setInterval(function() {
-                        get_chat(flight_id);
-                    }, 5000);
+
+                    document.getElementById('occ_from').value = '';
+                    document.getElementById('occ_to').value = '';
+                    $('#occ_airline_id').val('').trigger('change');
+                    $('#occ_flight_no_id').multiselect('reset');
+                    $('#occ_airport_id').multiselect('reset');
+                    $('#occ_type').val('').trigger('change');
+                    document.getElementById('broadcast_message').value = '';
+
+
+                } else {
+                    alert('No matching flights found.');
                 }
+
+
             },
-            error: function() {
-                alert('Error occurred.');
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+                alert('An error occurred while saving.');
             },
         });
     }
-    /*
-    FOR TRC
-    */
+
+    function saveOccToFirebase(flight_ids, message) {
+        const occData = {
+            message: message
+        };
+
+        flight_ids.forEach(async (flight_id) => {
+            const db = window.db
+            const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+            try {
+                await addDoc(chatRef, {
+                    message: message,
+                    message_type: 'occ',
+                    sender_id: userId,
+                    created_at: new Date(),
+                    read_by: [userId],
+                    occ_data: occData
+                });
+            } catch (err) {
+                console.error('Firebase error for flight:', flight_id, err);
+            }
+        });
+    }
+
+    function attach_send() {
+        var flight_id = document.getElementById('attach_flight_id').value;
+        var type = document.getElementById('type').value;
+        var message_attach = document.getElementById('message_attach').value;
+        var file_data = $('#file').prop('files')[0];
+        var form_data = new FormData();
+        form_data.append('file', file_data);
+        form_data.append('type', type);
+        form_data.append('message_attach', message_attach);
+        form_data.append('flight_id', flight_id);
+
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/attach_send',
+            contentType: 'multipart/form-data',
+            data: form_data,
+            contentType: false,
+            cache: false,
+            processData: false,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            beforeSend: function() {
+                $('.attachSendBtn').prop('disabled', true).text('Wait...');
+            },
+            success: function(response) {
+                $('#attchmentModal').modal('hide');
+
+                $('.attachSendBtn').prop('disabled', false).text('Attach');
+
+                (async () => {
+                    try {
+                        await addDoc(chatRef, {
+
+                            message: {
+                                type: response.type,
+                                file_path: response.file_path,
+                                file_extension: response.file_extension,
+                                message_attach: response.message_attach
+                            },
+                            message_type: 'attachment',
+                            sender_id: userId,
+                            created_at: new Date(),
+                            read_by: [userId]
+                        });
+
+                        toggleTabButton();
+                        // playSendMessageBeep(); // Firebase save successful
+                    } catch (error) {
+                        console.error("Firebase Error:", error);
+                        alert("Firebase save failed.");
+                    }
+                })();
+                // if (loadChatsInterval) {
+                //     clearInterval(loadChatsInterval);
+                // }
+                // firstLoad = 0;
+                // get_chat(flight_id);
+                // playSendMessageBeep();
+                // // toggleTabButton();
+                // seenMessage(flight_id);
+                // loadChatsInterval = setInterval(function() {
+                //     get_chat(flight_id);
+                // }, 5000);
+            },
+            error: function() {
+                alert('An error occurred while sending chat.');
+            },
+        });
+    }
+
+
+
+    // let markedChats = new Set();
+    window.markedChats = window.markedChats || new Set();
+    var readThrottleTimeout = null;
+
+    async function get_chat(flight_id = "") {
+        if (flight_id === "") {
+            flight_id = $('#c_flight_id').val();
+        }
+
+        const db = window.db;
+        const chatRef = collection(db, 'chats', String(flight_id), 'messages');
+        const q = query(chatRef, orderBy('created_at'));
+        const chatBox = document.getElementById("chat-body");
+
+        onSnapshot(q, (snapshot) => {
+            chatBox.innerHTML = '';
+            let lastSenderId = null;
+
+            snapshot.forEach(doc => {
+                const msg = doc.data();
+                const msg_id = doc.id;
+
+                let html = '';
+                switch (msg.message_type) {
+                    case "simple":
+                        html = simpleMessageView(msg, lastSenderId, msg_id, flight_id);
+                        break;
+                    case "attachment":
+                        html = attachmentMessageView(msg, lastSenderId);
+                        break;
+                    case "trc":
+                        html = trcMessageView(msg, lastSenderId, msg_id, flight_id);
+                        break;
+                    case "ckin":
+                        html = ckinMessageView(msg, lastSenderId);
+                        break;
+                    case "ssr":
+                        html = ssrMessageView(msg, lastSenderId);
+                        break;
+                    case "arr":
+                        html = arrMessageView(msg, lastSenderId);
+                        break;
+                    case "pts":
+                        html = ptsMessageView(msg, lastSenderId);
+                        break;
+                    case "dsr":
+                        html = dsrMessageView(msg, lastSenderId);
+                        break;
+                    case "fhr":
+                        html = fhrMessageView(msg, lastSenderId);
+                        break;
+                    case "staff":
+                        html = staffMessageView(msg, lastSenderId);
+                        break;
+                    case "occ":
+                        html = occMessageView(msg, lastSenderId);
+                        break;
+                }
+
+                chatBox.innerHTML += html;
+                lastSenderId = msg.sender_id;
+            });
+
+            scrollToBottom();
+
+            // ✅ Debounce the read marking to avoid spam writes
+            clearTimeout(readThrottleTimeout);
+            readThrottleTimeout = setTimeout(() => {
+                markMessagesAsRead(String(flight_id), userId);
+            }, 1200);
+        });
+    }
+
+    async function markMessagesAsRead(flight_id, user_id) {
+        if (markedChats.has(flight_id)) return;
+        markedChats.add(flight_id);
+
+        const db = window.db;
+        const chatRef = collection(db, 'chats', flight_id, 'messages');
+        const q = query(chatRef, orderBy("created_at", "desc"), limit(20));
+        const snapshot = await getDocs(q);
+        const batch = writeBatch(db);
+
+        let updates = 0;
+
+        snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            const msgRef = doc(db, 'chats', flight_id, 'messages', docSnap.id);
+
+            if (
+                data.sender_id !== user_id &&
+                Array.isArray(data.read_by) &&
+                !data.read_by.includes(user_id)
+            ) {
+                batch.update(msgRef, {
+                    read_by: arrayUnion(user_id)
+                });
+                updates++;
+            }
+        });
+
+        if (updates > 0) {
+            await batch.commit();
+            console.log(`[Firestore] ✅ ${updates} messages marked as read.`);
+        } else {
+            console.log(`[Firestore] 💤 No unread messages found. Skipping write.`);
+        }
+
+        $(".msg-count-" + flight_id).html("");
+    }
+
+
+    // Simple Message view load From Firebase
+    function simpleMessageView(msg, lastSenderId, msg_id, flight_id) {
+
+        var html = "";
+
+        var date = new Date(msg.created_at.seconds * 1000);
+        var options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+
+
+
+        var initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        // ✅ Only show name/airport if different from last message sender
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        let deleteBtn = '';
+        const userType = "{{ auth()->user()->type }}";
+
+
+        if (msg.sender_id == userId && msg_id) {
+            // 🔁 Deleted message check
+            const isDeleted = msg.is_deleted;
+            const deletedByMe = msg.deleted_by === userId;
+
+            let messageContent = '';
+            if (isDeleted) {
+                messageContent = '<em>You deleted this message</em>';
+            } else {
+                messageContent = msg.message; // Show actual content
+            }
+
+            deleteBtn = !isDeleted ? `<button class="btn btn-danger btn-sm delete-chat-btn position-absolute"
+                             data-id="${msg_id}" data-flight="${flight_id}"
+                             style="bottom: 5px; left: 5px; z-index: 10; padding: 3px 5px; font-size: 10px; border-radius: 50%; width: 20px; height: 20px;"
+                             title="Delete Message">
+                             <i class="fas fa-trash" style="font-size: 8px;"></i>
+                        </button>` : '';
+
+            html = `<div class="answer right float-end">
+                        <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                             style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">
+                             ${profile} ${deleteBtn}
+                        </div>
+                        <div class="chat-message text text-dark">
+                            ${nameHtml}
+                            <div class="message-text p-1 rounded">${messageContent}</div>
+                            <div class="text-end chat-datetime">${formattedTime}</div>
+                        </div>
+                    </div>`;
+
+        } else {
+            // 🛡️ Super admin sees all deleted messages
+            let messageContent = '';
+
+            if (msg.is_deleted) {
+                if (userType === "super admin") {
+                    messageContent = `<em>(Deleted)</em> ${msg.message}`;
+                } else {
+                    messageContent = '<em>This message was deleted</em>';
+                }
+            } else {
+                messageContent = msg.message;
+            }
+
+            html = `<div class="answer left text-start float-start">
+                        <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                             style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">
+                             ${profile}
+                        </div>
+                        <div class="chat-message text text-dark">
+                            ${nameHtml}
+                            <div class="message-text p-1 rounded">${messageContent}</div>
+                            <div class="text-end chat-datetime">${formattedTime}</div>
+                        </div>
+                    </div>`;
+        }
+
+        return html;
+    }
+
+
+    $(document).on('click', '.delete-chat-btn', async function() {
+        const messageId = $(this).data('id');
+        const flightId = $(this).data('flight');
+
+
+        const confirmDelete = confirm('Are you sure you want to delete this message?');
+        if (!confirmDelete) return;
+
+        try {
+            const db = window.db;
+            const messageRef = doc(db, 'chats', String(flightId), 'messages', String(messageId));
+
+            await updateDoc(messageRef, {
+                is_deleted: true,
+                deleted_by: userId, // Make sure this is globally available
+                deleted_at: new Date()
+            });
+
+            // Refresh chat
+            if (typeof get_chat === 'function') {
+                get_chat(flightId);
+            }
+
+        } catch (err) {
+            alert('Failed to delete message');
+        }
+    });
+
+    // Attahment View
+
+    function attachmentMessageView(msg, lastSenderId) {
+        var html = "";
+
+        var date = new Date(msg.created_at.seconds * 1000);
+        var options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+
+        var initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        // ✅ Only show name/airport if different from last message sender
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        // Get file extension
+        const fileExtension = msg.message.file_extension.toLowerCase();
+        let attachmentHtml = '';
+
+        // Create image-box HTML based on file extension
+        if (['jpg', 'jpeg', 'png'].includes(fileExtension)) {
+            // Image files - show actual image
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="javascript:void(0);" file-path="${msg.message.file_path}" class="viewAttachmentBtn">
+                    <img src="${msg.message.file_path}" alt="${msg.message.type}" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        } else if (fileExtension === 'pdf') {
+            // PDF files
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="javascript:void(0);" file-path="${msg.message.file_path}" class="viewAttachmentBtn">
+                    <img src="/assets/media/logo/icon/pdf.png" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        } else if (fileExtension === 'csv') {
+            // CSV files - direct link
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="${msg.message.file_path}" target="_blank">
+                    <img src="/assets/media/logo/icon/csv.png" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        } else if (fileExtension === 'xlsx') {
+            // Excel files
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="javascript:void(0);" file-path="${msg.message.file_path}" class="viewAttachmentBtn">
+                    <img src="/assets/media/logo/icon/excel.png" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        } else if (['doc', 'docx'].includes(fileExtension)) {
+            // Word documents
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="javascript:void(0);" file-path="${msg.message.file_path}" class="viewAttachmentBtn">
+                    <img src="/assets/media/logo/icon/doc.png" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        } else if (fileExtension === 'txt') {
+            // Text files
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="javascript:void(0);" file-path="${msg.message.file_path}" class="viewAttachmentBtn">
+                    <img src="/assets/media/logo/icon/text.png" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        } else {
+            // Default for other file types
+            attachmentHtml = `
+            <div class="image-box">
+                <a href="${msg.message.file_path}" target="_blank">
+                    <img src="/assets/media/logo/icon/file.png" class="image-content">
+                </a>
+                <div class="image-caption">${msg.message.type}</div>
+            </div>`;
+        }
+
+        if (msg.sender_id == userId) {
+            html = `<div class="answer right float-end">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark">
+                ${nameHtml}
+                <div class="message-text p-1 rounded">
+                    ${attachmentHtml}
+                     ${msg.message.message_attach ? `<div class="attachment-caption">${msg.message.message_attach}</div>` : ''}
+                </div>
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        } else {
+            html = `<div class="answer left text-start float-start">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark">
+                ${nameHtml}
+                <div class="message-text p-1 rounded">
+                    ${attachmentHtml}
+                    ${msg.message.message_attach ? `<div class="attachment-caption">${msg.message.message_attach}</div>` : ''}
+                </div>
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        }
+
+        return html;
+    }
+
+
+
+    // TRC Message View load From Firebase
+
+    function trcMessageView(msg, lastSenderId, msg_id, flight_id) {
+        let html = '';
+
+        let date = new Date();
+        if (msg.created_at?.seconds) {
+            date = new Date(msg.created_at.seconds * 1000);
+        } else if (msg.created_at) {
+            date = new Date(msg.created_at);
+        }
+
+        const formattedTime = new Intl.DateTimeFormat('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        }).format(date).replace(',', '');
+
+        const sender = getUserById(msg.sender_id);
+        const initials = sender.name.split(' ').map(w => w.charAt(0).toUpperCase()).join('');
+        const profile = sender.avatar ?
+            `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">` :
+            initials;
+
+        const nameHtml = lastSenderId !== msg.sender_id ?
+            `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding:3px 0; font-size: 11px;">${sender.name} - ${sender.airport?.iata_code}</div>` :
+            '';
+
+        const messageArray = Array.isArray(msg.message) ? msg.message : [];
+        let messageData = {};
+        messageArray.forEach(field => {
+            if (field?.name && field.value !== undefined && field.value !== null && field.value !== '') {
+                messageData[field.name.toLowerCase()] = String(field.value).trim();
+            }
+        });
+
+        // Group 1: Aircraft Info
+        const group1Data = {
+            aircraft_type_id: messageData.aircraft_type_icao || '',
+            aircraft_id: messageData.aircraft_icao || '',
+            gate_trc: messageData.gate_trc || '',
+            stand: messageData.stand || '',
+            baggage_belt_trc: messageData.baggage_belt_trc || ''
+        };
+
+        let group_1 = '';
+        if (Object.values(group1Data).some(val => val !== '')) {
+            group_1 += `
+                <table class="table chat-table">
+                    <thead>
+                        <tr>
+                            <td>AIRCRAFT TYPE</td>
+                            <td>AIRCRAFT REGN</td>
+                            <td>GATE</td>
+                            <td>STAND</td>
+                            <td>BAGGAGE BELT</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>${group1Data.aircraft_type_id}</td>
+                            <td>${group1Data.aircraft_id}</td>
+                            <td>${group1Data.gate_trc}</td>
+                            <td>${group1Data.stand}</td>
+                            <td>${group1Data.baggage_belt_trc}</td>
+                        </tr>
+                    </tbody>
+                </table>`;
+        }
+
+        // Group 2: Contact Info
+        const group2Data = {
+            name: messageData.name || '',
+            mobile: messageData.mobile || '',
+            remarks: messageData.remarks || ''
+        };
+
+        let group_2 = '';
+        if (Object.values(group2Data).some(val => val !== '')) {
+            group_2 += `
+        <table class="table chat-table">
+            <tbody>
+                <tr>
+                    <td>Name</td>
+                    <td>${group2Data.name}</td>
+                    <td>Mobile</td>
+                    <td>${group2Data.mobile}</td>
+                </tr>
+                <tr>
+                    <td>Remarks</td>
+                    <td colspan="3">${group2Data.remarks}</td>
+                </tr>
+            </tbody>
+        </table>`;
+        }
+
+        // Group 3: A/C Data
+        const group3Data = {
+            crew: messageData.crew || '',
+            pantry: messageData.pantry || '',
+            captain: messageData.captain || '',
+            dow: messageData.dow || '',
+            doi_trc: messageData.doi_trc || '',
+            mtow: messageData.mtow || '',
+            rtow: messageData.rtow || ''
+        };
+
+        let group_3 = '';
+        if (Object.values(group3Data).some(val => val !== '')) {
+            group_3 += `
+        <table class="table chat-table">
+            <thead>
+                <tr>
+                    <th colspan="8">A/C Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>CREW</td>
+                    <td>${group3Data.crew}</td>
+                    <td>PANTRY</td>
+                    <td>${group3Data.pantry}</td>
+                    <td>CAPTAIN</td>
+                    <td colspan="3">${group3Data.captain}</td>
+                </tr>
+                <tr>
+                    <td>DOW</td>
+                    <td>${group3Data.dow}</td>
+                    <td>DOI</td>
+                    <td>${group3Data.doi_trc}</td>
+                    <td>MTOW</td>
+                    <td>${group3Data.mtow}</td>
+                    <td>RTOW</td>
+                    <td>${group3Data.rtow}</td>
+                </tr>
+            </tbody>
+        </table>`;
+        }
+
+        const group4Data = {
+            before_arrival: messageData.before_arrival || '',
+            before_departure: messageData.before_departure || '',
+            after_departure: messageData.after_departure || ''
+        };
+
+        let group_4 = '';
+        if (Object.values(group4Data).some(val => val !== '')) {
+            group_4 += `
+        <table class="table chat-table">
+            <thead>
+                <tr>
+                    <th colspan="8">F.O.D.</th>
+                </tr>
+            </thead>
+            <tbody>`;
+
+            if (group4Data.before_arrival) {
+                group_4 += `
+            <tr>
+                <td>Before Arrival</td>
+                <th>${group4Data.before_arrival}</th>
+            </tr>`;
+            }
+
+            if (group4Data.before_departure) {
+                group_4 += `
+            <tr>
+                <td>Before Departure</td>
+                <th>${group4Data.before_departure}</th>
+            </tr>`;
+            }
+
+            if (group4Data.after_departure) {
+                group_4 += `
+            <tr>
+                <td>After Departure</td>
+                <th>${group4Data.after_departure}</th>
+            </tr>`;
+            }
+
+            group_4 += `</tbody></table>`;
+        }
+
+        // Group 5: Fuel Data
+        const fuelData = {
+            taxi: messageData.taxi || '',
+            block: messageData.block || '',
+            trip: messageData.trip || '',
+            eet: messageData.eet || '',
+            tof_fuel: messageData.tof_fuel || '',
+            uplifted: messageData.uplifted || '',
+            altn: messageData.altn || ''
+        };
+
+        let group_5 = '';
+        const hasFuelData = Object.values(fuelData).some(val => val !== '');
+
+        if (hasFuelData) {
+            group_5 += `
+            <table class="table chat-table">
+                <thead>
+                    <tr>
+                        <th colspan="8">Fuel Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TAXI</td>
+                        <td>${fuelData.taxi}</td>
+                        <td>BLOCK FUEL</td>
+                        <td>${fuelData.block}</td>
+                        <td>TRIP</td>
+                        <td>${fuelData.trip}</td>
+                        <td>E.E.T.</td>
+                        <td>${fuelData.eet}</td>
+                    </tr>
+                    <tr>
+                        <td>TOF</td>
+                        <td>${fuelData.tof_fuel}</td>
+                        <td>UPLIFTED</td>
+                        <td>${fuelData.uplifted}</td>
+                        <td>ALTN</td>
+                        <td>${fuelData.altn}</td>
+                    </tr>
+                </tbody>
+            </table>`;
+        }
+
+
+
+        const tablesHtml = group_1 + group_2 + group_3 + group_4 + group_5;
+
+        // if (msg.sender_id == userId) {
+        //     html = `
+        //         <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
+        //             <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+        //                 style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+        //                 ${profile}
+        //             </div>
+        //             <div class="chat-message text text-dark w-100">
+        //                 <span class="messageFromRight">TRC</span>
+        //                 ${nameHtml}
+        //                 ${tablesHtml}
+        //                 <div class="text-end chat-datetime">${formattedTime}</div>
+        //             </div>
+        //         </div>`;
+        // } else {
+        //     html = `
+        //         <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
+        //             <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+        //                 style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+        //                 ${profile}
+        //             </div>
+        //             <div class="chat-message text text-dark w-100">
+        //                 <span class="messageFromRight">TRC</span>
+        //                 ${nameHtml}
+        //                 ${tablesHtml}
+        //                 <div class="text-end chat-datetime">${formattedTime}</div>
+        //             </div>
+        //         </div>`;
+        // }
+
+        let deleteBtn = '';
+        const userType = "{{ auth()->user()->type }}";
+
+
+        if (msg.sender_id == userId && msg_id) {
+            // 🔁 Deleted message check
+            const isDeleted = msg.is_deleted;
+            const deletedByMe = msg.deleted_by === userId;
+
+            let messageContent = '';
+            if (isDeleted) {
+                messageContent = '<em>You deleted this message</em>';
+            } else {
+                messageContent = tablesHtml; // Show actual content
+            }
+
+            deleteBtn = !isDeleted ? `<button class="btn btn-danger btn-sm delete-chat-btn position-absolute"
+                             data-id="${msg_id}" data-flight="${flight_id}"
+                             style="bottom: 5px; left: 5px; z-index: 10; padding: 3px 5px; font-size: 10px; border-radius: 50%; width: 20px; height: 20px;"
+                             title="Delete Message">
+                             <i class="fas fa-trash" style="font-size: 8px;"></i>
+                        </button>` : '';
+
+            html = `<div class="answer right float-end">
+                        <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                             style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">
+                             ${profile} ${deleteBtn}
+                        </div>
+                        <div class="chat-message text text-dark">
+                            ${nameHtml}
+                            <div class="message-text p-1 rounded">${messageContent}</div>
+                            <div class="text-end chat-datetime">${formattedTime}</div>
+                        </div>
+                    </div>`;
+
+        } else {
+            // 🛡️ Super admin sees all deleted messages
+            let messageContent = '';
+
+            if (msg.is_deleted) {
+                if (userType === "super admin") {
+                    messageContent = `<em>(Deleted)</em> ${msg.message}`;
+                } else {
+                    messageContent = '<em>This message was deleted</em>';
+                }
+            } else {
+                messageContent = tablesHtml;
+            }
+
+            html = `<div class="answer left text-start float-start">
+                        <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                             style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">
+                             ${profile}
+                        </div>
+                        <div class="chat-message text text-dark">
+                            ${nameHtml}
+                            <div class="message-text p-1 rounded">${messageContent}</div>
+                            <div class="text-end chat-datetime">${formattedTime}</div>
+                        </div>
+                    </div>`;
+        }
+
+
+
+
+        return html;
+    }
+
+    // Checkin Message View load From Firebase
+
+    function ckinMessageView(msg, lastSenderId) {
+        let html = '';
+
+        let date = new Date();
+        if (msg.created_at?.seconds) {
+            date = new Date(msg.created_at.seconds * 1000);
+        } else if (msg.created_at) {
+            date = new Date(msg.created_at);
+        }
+
+        const formattedTime = new Intl.DateTimeFormat('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        }).format(date).replace(',', '');
+
+        const sender = getUserById(msg.sender_id);
+        const initials = sender.name.split(' ').map(w => w.charAt(0).toUpperCase()).join('');
+        const profile = sender.avatar ?
+            `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">` :
+            initials;
+
+        const nameHtml = lastSenderId !== msg.sender_id ?
+            `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding:3px 0; font-size: 11px;">${sender.name} - ${sender.airport?.iata_code}</div>` :
+            '';
+
+        const messageArray = Array.isArray(msg.message) ? msg.message : [];
+        let messageData = {};
+        messageArray.forEach(field => {
+            if (field?.name && field.value !== undefined && field.value !== null && field.value !== '') {
+                messageData[field.name.toLowerCase()] = String(field.value).trim();
+            }
+        });
+
+        // Group 1: Aircraft Info
+        const groupFirstData = {
+            aircraft_type_icao: messageData.aircraft_type_icao || '',
+            gate_trc: messageData.gate || '',
+            stand: messageData.stand_ci || '',
+            baggage_belt_trc: messageData.baggage_belt_ci || '',
+            aircraft_icao: messageData.aircraft_icao || '',
+            capacity_f: messageData.cfg_capacity_a || '',
+            capacity_j: messageData.cfg_capacity_j || '',
+            capacity_c: messageData.cfg_capacity_c || '',
+            capacity_s: messageData.cfg_capacity_s || '',
+            capacity_w: messageData.cfg_capacity_w || '',
+            capacity_y: messageData.cfg_capacity_y || '',
+            capacity_m: messageData.cfg_capacity_m || ''
+        };
+
+        let group_first = '';
+        if (Object.values(groupFirstData).some(val => val !== '')) {
+            group_first += `
+            <table class="table chat-table ">
+                <thead>
+                    <tr>
+                    <td>A/C</td>
+                    <td>TYPE</td>
+                    <td>GATE</td>
+                    <td>STAND</td>
+                    <td>BAGGAGE BELT</td>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+
+                    <td>${groupFirstData.aircraft_icao}</td>
+                    <td>${groupFirstData.aircraft_type_icao}</td>
+                    <td>${groupFirstData.gate_trc}</td>
+                    <td>${groupFirstData.stand}</td>
+                    <td>${groupFirstData.baggage_belt_trc}</td>
+
+
+                    </tr>
+                    <tr>
+                        <td></td>
+                        ${groupFirstData.capacity_f ? '<td>F</td>' : ''}
+                        ${groupFirstData.capacity_j ? '<td>J</td>' : (groupFirstData.capacity_c ? '<td>C</td>' : '')}
+                        ${groupFirstData.capacity_s ? '<td>S</td>' : (groupFirstData.capacity_w ? '<td>W</td>' : '')}
+                        ${groupFirstData.capacity_m ? '<td>M</td>' : (groupFirstData.capacity_y ? '<td>Y</td>' : '')}
+                    </tr>
+                    <tr>
+                        <td>CFG</td>
+                        ${groupFirstData.capacity_f ? `<td>${groupFirstData.capacity_f}</td>` : ''}
+                        ${groupFirstData.capacity_j ? `<td>${groupFirstData.capacity_j}</td>` :
+                        (groupFirstData.capacity_c ? `<td>${groupFirstData.capacity_c}</td>` : '')}
+                        ${groupFirstData.capacity_s ? `<td>${groupFirstData.capacity_s}</td>` :
+                        (groupFirstData.capacity_w ? `<td>${groupFirstData.capacity_w}</td>` : '')}
+                        ${groupFirstData.capacity_m ? `<td>${groupFirstData.capacity_m}</td>` :
+                        (groupFirstData.capacity_y ? `<td>${groupFirstData.capacity_y}</td>` : '')}
+                    </tr>
+                </tbody>
+            </table>`;
+        }
+
+        // Group 2: PAX Info
+
+        const paxData = {
+            pax_a_booked: messageData.pax_a_booked || '',
+            pax_c_booked: messageData.pax_c_booked || '',
+            pax_w_booked: messageData.pax_w_booked || '',
+            pax_y_booked: messageData.pax_y_booked || '',
+            pax_inf_booked: messageData.pax_inf_booked || '',
+            dep_iata: messageData.dep_iata || '',
+            arr_iata: messageData.arr_iata || '',
+            capacity_f: messageData.capacity_f || '',
+            capacity_j: messageData.capacity_j || '',
+            capacity_c: messageData.capacity_c || '',
+            capacity_s: messageData.capacity_s || '',
+            capacity_w: messageData.capacity_w || '',
+            capacity_m: messageData.capacity_m || '',
+            capacity_y: messageData.capacity_y || '',
+
+        };
+
+        let second_group = '';
+        if (paxData.pax_a_booked || paxData.pax_c_booked || paxData.pax_w_booked ||
+            paxData.pax_y_booked || paxData.pax_inf_booked) {
+            second_group += `
+            <table class="table chat-table inline-table me-4" style="width:47%">
+                <thead>
+                    <tr>
+                        <th colspan="7">Booked Pax</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th></th>`;
+
+            if (paxData.capacity_f) second_group += '<td>F</td>';
+            if (paxData.capacity_j) second_group += '<td>J</td>';
+            else if (paxData.capacity_c) second_group += '<td>C</td>';
+
+            if (paxData.capacity_s) second_group += '<td>S</td>';
+            else if (paxData.capacity_w) second_group += '<td>W</td>';
+
+            if (paxData.capacity_m) second_group += '<td>M</td>';
+            else if (paxData.capacity_y || paxData.flag_mvt_ldm) second_group += '<td>Y</td>';
+
+            second_group += '<td>Total</td><td>INF</td></tr>';
+
+            second_group += `<tr>
+                <td class="text-nowrap">${paxData.dep_iata}-${paxData.arr_iata}</td>`;
+
+            if (paxData.capacity_f) second_group += `<td>${paxData.pax_a_booked}</td>`;
+            if (paxData.capacity_j || paxData.capacity_c) second_group += `<td>${paxData.pax_c_booked}</td>`;
+            if (paxData.capacity_s || paxData.capacity_w) second_group += `<td>${paxData.pax_w_booked}</td>`;
+            if (paxData.capacity_m || paxData.capacity_y || paxData.flag_mvt_ldm) second_group +=
+                `<td>${paxData.pax_y_booked}</td>`;
+
+            const total =
+                (parseInt(paxData.pax_a_booked) || 0) +
+                (parseInt(paxData.pax_c_booked) || 0) +
+                (parseInt(paxData.pax_w_booked) || 0) +
+                (parseInt(paxData.pax_y_booked) || 0);
+
+            second_group += `<td>${total}</td><td>${paxData.pax_inf_booked}</td></tr>
+                </tbody>
+            </table>`;
+        }
+
+        const actualPaxData = {
+            pax_a_actual: messageData.pax_a_actual || '',
+            pax_c_actual: messageData.pax_c_actual || '',
+            pax_w_actual: messageData.pax_w_actual || '',
+            pax_y_actual: messageData.pax_y_actual || '',
+            pax_inf_actual: messageData.pax_inf_actual || '',
+            pax_jmp_actual: messageData.pax_jmp_actual || '',
+            dep_iata: messageData.dep_iata || '',
+            arr_iata: messageData.arr_iata || '',
+            capacity_f: messageData.capacity_f || '',
+            capacity_j: messageData.capacity_j || '',
+            capacity_c: messageData.capacity_c || '',
+            capacity_s: messageData.capacity_s || '',
+            capacity_w: messageData.capacity_w || '',
+            capacity_m: messageData.capacity_m || '',
+            capacity_y: messageData.capacity_y || '',
+        };
+
+        let group_3 = '';
+        if (
+            actualPaxData.pax_a_actual || actualPaxData.pax_c_actual ||
+            actualPaxData.pax_w_actual || actualPaxData.pax_y_actual ||
+            actualPaxData.pax_inf_actual || actualPaxData.pax_jmp_actual
+        ) {
+            group_3 += `
+                <table class="table chat-table inline-table" style="width:47%">
+                    <thead>
+                        <tr><th colspan="8">Actual Pax</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th></th>`;
+
+            if (actualPaxData.capacity_f) group_3 += '<td>F</td>';
+            if (actualPaxData.capacity_j) group_3 += '<td>J</td>';
+            else if (actualPaxData.capacity_c) group_3 += '<td>C</td>';
+
+            if (actualPaxData.capacity_s) group_3 += '<td>S</td>';
+            else if (actualPaxData.capacity_w) group_3 += '<td>W</td>';
+
+            if (actualPaxData.capacity_m) group_3 += '<td>M</td>';
+            else if (actualPaxData.capacity_y || actualPaxData.flag_mvt_ldm) group_3 += '<td>Y</td>';
+
+            group_3 += '<td>Total</td><td>INF</td><td>JMP</td></tr>';
+
+            group_3 += `<tr>
+                    <td class="text-nowrap">${actualPaxData.dep_iata}-${actualPaxData.arr_iata}</td>`;
+
+            if (actualPaxData.capacity_f) group_3 += `<td>${actualPaxData.pax_a_actual}</td>`;
+            if (actualPaxData.capacity_j || actualPaxData.capacity_c) group_3 +=
+                `<td>${actualPaxData.pax_c_actual}</td>`;
+            if (actualPaxData.capacity_s || actualPaxData.capacity_w) group_3 +=
+                `<td>${actualPaxData.pax_w_actual}</td>`;
+            if (actualPaxData.capacity_m || actualPaxData.capacity_y || actualPaxData.flag_mvt_ldm) group_3 +=
+                `<td>${actualPaxData.pax_y_actual}</td>`;
+
+            const paxTotal =
+                (parseInt(actualPaxData.pax_a_actual) || 0) +
+                (parseInt(actualPaxData.pax_c_actual) || 0) +
+                (parseInt(actualPaxData.pax_w_actual) || 0) +
+                (parseInt(actualPaxData.pax_y_actual) || 0);
+
+            group_3 += `<td>${paxTotal}</td><td>${actualPaxData.pax_inf_actual}</td><td>${actualPaxData.pax_jmp_actual}</td>
+                        </tr>
+                    </tbody>
+                </table>`;
+        }
+
+        const group4Data = {
+            ckin_staff_names: messageData.ckin_staff_names || '',
+            gate_staff_names: messageData.gate_staff_names || '',
+            gate_spvr_staff_names: messageData.gate_spvr_staff_names || '',
+            spvr_names: messageData.spvr_names || '',
+            spvr_remarks: messageData.spvr_remarks || '',
+        };
+
+        let group_4 = '';
+        if (
+            group4Data.ckin_staff_names || group4Data.gate_staff_names ||
+            group4Data.gate_spvr_staff_names || group4Data.spvr_names || group4Data.spvr_remarks
+        ) {
+            group_4 += '<table class="table chat-table"><tbody>';
+
+            if (group4Data.ckin_staff_names) {
+                group_4 += `<tr><td>CKIN:</td><td>${group4Data.ckin_staff_names}</td></tr>`;
+            }
+
+            if (group4Data.gate_staff_names) {
+                group_4 += `<tr><td>GATE:</td><td>${group4Data.gate_staff_names}</td></tr>`;
+            }
+
+            if (group4Data.gate_spvr_staff_names) {
+                group_4 += `<tr><td>GATE SPVR:</td><td>${group4Data.gate_spvr_staff_names}</td></tr>`;
+            }
+
+            if (group4Data.spvr_names) {
+                group_4 += `<tr><td>SPVR:</td><td>${group4Data.spvr_names}</td></tr>`;
+            }
+
+            if (group4Data.spvr_remarks) {
+                group_4 += `<tr><td>SPVR Remarks:</td><td>${group4Data.spvr_remarks}</td></tr>`;
+            }
+
+            group_4 += '</tbody></table>';
+        }
+
+        const group5Data = {
+            ckin_secured: messageData.ckin_secured || '',
+            secured_gate: messageData.secured_gate || '',
+            ckin_desk_no: messageData.ckin_desk_no || '',
+            ckin_desk_used: messageData.ckin_desk_used || '',
+            ckin_opened: messageData.ckin_opened || '',
+            ckin_closed: messageData.ckin_closed || '',
+            bdg_gate_opened: messageData.bdg_gate_opened || '',
+            bdg_gate_started: messageData.bdg_gate_started || '',
+            bdg_gate_completed: messageData.bdg_gate_completed || '',
+            bdg_gate_closed: messageData.bdg_gate_closed || '',
+        };
+
+        let group_5 = '';
+        if (
+            group5Data.ckin_secured || group5Data.secured_gate || group5Data.ckin_desk_no ||
+            group5Data.ckin_desk_used || group5Data.ckin_opened || group5Data.ckin_closed ||
+            group5Data.bdg_gate_opened || group5Data.bdg_gate_started || group5Data.bdg_gate_completed ||
+            group5Data.bdg_gate_closed
+        ) {
+            group_5 += `<table class="table chat-table"><tbody>`;
+
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">ALL MATERIAL SECURED AT CKIN:</td><td class="fs-9">${group5Data.ckin_secured}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">CKIN DESKS NO:</td><td class="fs-9">${group5Data.ckin_desk_no}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">CKIN OPENED:</td><td class="fs-9">${group5Data.ckin_opened}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">CKIN CLOSED:</td><td class="fs-9">${group5Data.ckin_closed}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">BDG GATE OPENED:</td><td class="fs-9">${group5Data.bdg_gate_opened}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">ALL MATERIAL SECURED AT GATE:</td><td class="fs-9">${group5Data.secured_gate}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">NO OF CKIN DESKS USED:</td><td class="fs-9">${group5Data.ckin_desk_used}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">BDG STARTED:</td><td class="fs-9">${group5Data.bdg_gate_started}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">BDG COMPLETED:</td><td class="fs-9">${group5Data.bdg_gate_completed}</td></tr>`;
+            group_5 +=
+                `<tr><td class="fs-9 w-200px">BDG GATE CLOSED:</td><td class="fs-9">${group5Data.bdg_gate_closed}</td></tr>`;
+
+            group_5 += `</tbody></table>`;
+        }
+
+
+        const group6Data = {
+            flight_special: messageData.flight_special || '',
+            flight_booking_status: messageData.flight_booking_status || '',
+            flight_schedule_info: messageData.flight_schedule_info || '',
+            flight_docs_check: messageData.flight_docs_check || '',
+            flight_ramp: messageData.flight_ramp || '',
+            flight_other: messageData.flight_other || '',
+        };
+
+        let group_6 = '';
+
+        if (
+            group6Data.flight_special ||
+            group6Data.flight_booking_status ||
+            group6Data.flight_schedule_info ||
+            group6Data.flight_docs_check ||
+            group6Data.flight_ramp ||
+            group6Data.flight_other
+        ) {
+            group_6 += `<table class="table chat-table">
+        <thead>
+            <tr><th>Flight Briefing</th></tr>
+        </thead>
+        <tbody>`;
+
+            if (group6Data.flight_special) {
+                group_6 += `
+            <tr><td>SPECIALS:</td></tr>
+            <tr><td><div class="border">${group6Data.flight_special}</div></td></tr>`;
+            }
+
+            if (group6Data.flight_booking_status) {
+                group_6 += `
+            <tr><td>BOOKING STATUS:</td></tr>
+            <tr><td><div class="border">${group6Data.flight_booking_status}</div></td></tr>`;
+            }
+
+            if (group6Data.flight_schedule_info) {
+                group_6 += `
+            <tr><td>SCHEDULE INFO:</td></tr>
+            <tr><td><div class="border">${group6Data.flight_schedule_info}</div></td></tr>`;
+            }
+
+            if (group6Data.flight_docs_check) {
+                group_6 += `
+            <tr><td>DOCS CHECK:</td></tr>
+            <tr><td><div class="border">${group6Data.flight_docs_check}</div></td></tr>`;
+            }
+
+            if (group6Data.flight_ramp) {
+                group_6 += `
+            <tr><td>RAMP (SPECIAL):</td></tr>
+            <tr><td><div class="border">${group6Data.flight_ramp}</div></td></tr>`;
+            }
+
+            if (group6Data.flight_other) {
+                group_6 += `
+            <tr><td>OTHERS:</td></tr>
+            <tr><td><div class="border">${group6Data.flight_other}</div></td></tr>`;
+            }
+
+            group_6 += `</tbody></table>`;
+        }
+
+
+        const group7Data = {
+            pax_adults_actual: messageData.pax_adults_actual || '',
+            pax_m_actual: messageData.pax_m_actual || '',
+            pax_f_actual: messageData.pax_f_actual || '',
+            pax_ch_actual: messageData.pax_ch_actual || '',
+            pax_inf_actual_pax: messageData.pax_inf_actual_pax || '',
+            pax_type_jmp: messageData.pax_type_jmp || '',
+        };
+
+        let group_7 = '';
+
+        if (
+            group7Data.pax_adults_actual ||
+            group7Data.pax_m_actual ||
+            group7Data.pax_f_actual ||
+            group7Data.pax_ch_actual ||
+            group7Data.pax_type_jmp
+        ) {
+            const totalPax =
+                parseFloat(group7Data.pax_adults_actual || 0) +
+                parseFloat(group7Data.pax_m_actual || 0) +
+                parseFloat(group7Data.pax_f_actual || 0) +
+                parseFloat(group7Data.pax_ch_actual || 0);
+
+            group_7 += `<table class="table chat-table me-3 inline-table mb-3" style="width:48%">
+                            <thead>
+                                <tr><th colspan="8">Pax Type</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td></td>
+                                    <td>A</td>
+                                    <td>M</td>
+                                    <td>F</td>
+                                    <td>C</td>
+                                    <td>Total</td>
+                                    <td>INF</td>
+                                    <td>JMP</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-nowrap">${messageData.dep_iata || '-'}-${messageData.arr_iata || '-'}</td>
+                                    <td>${group7Data.pax_adults_actual}</td>
+                                    <td>${group7Data.pax_m_actual}</td>
+                                    <td>${group7Data.pax_f_actual}</td>
+                                    <td>${group7Data.pax_ch_actual}</td>
+                                    <td>${totalPax}</td>
+                                    <td>${group7Data.pax_inf_actual_pax}</td>
+                                    <td>${group7Data.pax_type_jmp}</td>
+                                </tr>
+                            </tbody>
+                        </table>`;
+        }
+
+
+        const group8Data = {
+            oa: messageData.oa || '',
+            ob: messageData.ob || '',
+            oc: messageData.oc || '',
+            od: messageData.od || '',
+            oe: messageData.oe || '',
+            dep_iata: messageData.dep_iata || '-',
+            arr_iata: messageData.arr_iata || '-',
+        };
+
+        let group_8 = '';
+
+        if (group8Data.oa || group8Data.ob || group8Data.oc || group8Data.od || group8Data.oe) {
+            const totalZone =
+                parseFloat(group8Data.oa || 0) +
+                parseFloat(group8Data.ob || 0) +
+                parseFloat(group8Data.oc || 0) +
+                parseFloat(group8Data.od || 0) +
+                parseFloat(group8Data.oe || 0);
+
+            group_8 += `<table class="table chat-table inline-table me-3 mb-3" style="width:48%">
+                            <thead>
+                                <tr>
+                                    <th colspan="7">Zone Seating</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ps-0"></td>
+                                    <td class="ps-0">OA</td>
+                                    <td class="ps-0">OB</td>
+                                    <td class="ps-0">OC</td>
+                                    <td class="ps-0">OD</td>
+                                    <td class="ps-0">OE</td>
+                                    <td class="ps-0">Total</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-0 text-nowrap">${group8Data.dep_iata}-${group8Data.arr_iata}</td>
+                                    <td class="ps-0">${group8Data.oa}</td>
+                                    <td class="ps-0">${group8Data.ob}</td>
+                                    <td class="ps-0">${group8Data.oc}</td>
+                                    <td class="ps-0">${group8Data.od}</td>
+                                    <td class="ps-0">${group8Data.oe}</td>
+                                    <td class="ps-0">${totalZone}</td>
+                                </tr>
+                            </tbody>
+                        </table>`;
+        }
+
+        const group9Data = {
+            cargo: messageData.cargo || '',
+            cargo_pcs: messageData.cargo_pcs || '',
+            baggage: messageData.baggage || '',
+            baggage_pcs: messageData.baggage_pcs || '',
+            mail: messageData.mail || '',
+            mail_pcs: messageData.mail_pcs || '',
+            eic: messageData.eic || '',
+            eic_pcs: messageData.eic_pcs || '',
+            transit: messageData.transit || '',
+            transit_pcs: messageData.transit_pcs || '',
+            dep_iata: messageData.dep_iata || '-',
+            arr_iata: messageData.arr_iata || '-',
+        };
+
+        let group_9 = '';
+
+        if (
+            group9Data.cargo || group9Data.cargo_pcs ||
+            group9Data.baggage || group9Data.baggage_pcs ||
+            group9Data.mail || group9Data.mail_pcs ||
+            group9Data.eic || group9Data.eic_pcs ||
+            group9Data.transit || group9Data.transit_pcs
+        ) {
+            const total = (
+                parseFloat(group9Data.cargo_pcs || 0) +
+                parseFloat(group9Data.cargo || 0) +
+                parseFloat(group9Data.baggage_pcs || 0) +
+                parseFloat(group9Data.baggage || 0) +
+                parseFloat(group9Data.mail_pcs || 0) +
+                parseFloat(group9Data.mail || 0) +
+                parseFloat(group9Data.eic_pcs || 0) +
+                parseFloat(group9Data.eic || 0) +
+                parseFloat(group9Data.transit_pcs || 0) +
+                parseFloat(group9Data.transit || 0)
+            );
+
+            const formattedTotal = Number(total).toLocaleString();
+
+            group_9 += `<table class="table chat-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Payload</th>
+                                <th colspan="2" class="text-center">CARGO</th>
+                                <th colspan="2" class="text-center">BAG</th>
+                                <th colspan="2" class="text-center">MAIL</th>
+                                <th colspan="2" class="text-center">EIC</th>
+                                <th colspan="2" class="text-center">TRANSIT</th>
+                                <th>TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td></td>
+                                <td>PCS</td>
+                                <td>WT</td>
+                                <td>PCS</td>
+                                <td>WT</td>
+                                <td>PCS</td>
+                                <td>WT</td>
+                                <td>PCS</td>
+                                <td>WT</td>
+                                <td>PCS</td>
+                                <td>WT</td>
+                                <td>Total</td>
+                            </tr>
+                            <tr>
+                                <td class="text-nowrap">${group9Data.dep_iata}-${group9Data.arr_iata}</td>
+                                <td>${group9Data.cargo_pcs}</td>
+                                <td>${group9Data.cargo}</td>
+                                <td>${group9Data.baggage_pcs}</td>
+                                <td>${group9Data.baggage}</td>
+                                <td>${group9Data.mail_pcs}</td>
+                                <td>${group9Data.mail}</td>
+                                <td>${group9Data.eic_pcs}</td>
+                                <td>${group9Data.eic}</td>
+                                <td>${group9Data.transit_pcs}</td>
+                                <td>${group9Data.transit}</td>
+                                <td>${formattedTotal}</td>
+                            </tr>
+                        </tbody>
+                    </table>`;
+        }
+
+
+        const group10Data = {
+            baggage_ckin_pcs: messageData.baggage_ckin_pcs || '',
+            baggage_ckin_wt: messageData.baggage_ckin_wt || '',
+            baggage_gate_pcs: messageData.baggage_gate_pcs || '',
+            baggage_gate_wt: messageData.baggage_gate_wt || '',
+        };
+
+        let group_10 = '';
+
+        if (
+            group10Data.baggage_ckin_pcs || group10Data.baggage_ckin_wt ||
+            group10Data.baggage_gate_pcs || group10Data.baggage_gate_wt
+        ) {
+            group_10 += `<table class="table chat-table inline-table w-25 me-3 mb-3">
+                            <thead>
+                                <tr>
+                                    <th colspan="2" class="text-center text-nowrap">BAGGAGE AT CKIN</th>
+                                    <th colspan="2" class="text-center text-nowrap">BAGGAGE AT GATE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PCS</td>
+                                    <td>WT</td>
+                                    <td>PCS</td>
+                                    <td>WT</td>
+                                </tr>
+                                <tr>
+                                    <td>${group10Data.baggage_ckin_pcs}</td>
+                                    <td>${group10Data.baggage_ckin_wt}</td>
+                                    <td>${group10Data.baggage_gate_pcs}</td>
+                                    <td>${group10Data.baggage_gate_wt}</td>
+                                </tr>
+                            </tbody>
+                        </table>`;
+        }
+
+
+        const group11Data = {
+            std_meal_c: messageData.std_meal_c || '',
+            std_meal_f: messageData.std_meal_f || '',
+            std_meal_w: messageData.std_meal_w || '',
+            std_meal_y: messageData.std_meal_y || '',
+            std_meal_inf: messageData.std_meal_inf || '',
+
+            spcl_meal_c: messageData.spcl_meal_c || '',
+            spcl_meal_f: messageData.spcl_meal_f || '',
+            spcl_meal_w: messageData.spcl_meal_w || '',
+            spcl_meal_y: messageData.spcl_meal_y || '',
+            spcl_meal_inf: messageData.spcl_meal_inf || '',
+
+            capacity_f: messageData.capacity_f || null,
+            capacity_j: messageData.capacity_j || null,
+            capacity_c: messageData.capacity_c || null,
+            capacity_s: messageData.capacity_s || null,
+            capacity_w: messageData.capacity_w || null,
+            capacity_m: messageData.capacity_m || null,
+            capacity_y: messageData.capacity_y || null,
+            flag_mvt_ldm: messageData.flag_mvt_ldm || null,
+        };
+
+        let group_11 = '';
+
+        const hasStd = group11Data.std_meal_c || group11Data.std_meal_f || group11Data.std_meal_w || group11Data
+            .std_meal_y || group11Data.std_meal_inf;
+        const hasSpcl = group11Data.spcl_meal_c || group11Data.spcl_meal_f || group11Data.spcl_meal_w || group11Data
+            .spcl_meal_y || group11Data.spcl_meal_inf;
+
+        if (hasStd || hasSpcl) {
+            group_11 += `<table class="table chat-table">
+        <thead>
+            <tr><th colspan="7">CATERING</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th></th>`;
+
+            group_11 += `<td>${group11Data.capacity_f ? 'F' : ''}</td>`;
+            group_11 += `<td>${group11Data.capacity_j ? 'J' : (group11Data.capacity_c ? 'C' : '')}</td>`;
+            group_11 += `<td>${group11Data.capacity_s ? 'S' : (group11Data.capacity_w ? 'W' : '')}</td>`;
+            group_11 +=
+                `<td>${group11Data.capacity_m || group11Data.capacity_y || group11Data.flag_mvt_ldm == 1 ? 'Y' : ''}</td>`;
+            group_11 += `<td>Total</td>`;
+            group_11 += `<td>INF</td>
+            </tr>`;
+
+            // STD Meal Row
+            const stdTotal = (
+                parseFloat(group11Data.std_meal_c || 0) +
+                parseFloat(group11Data.std_meal_f || 0) +
+                parseFloat(group11Data.std_meal_w || 0) +
+                parseFloat(group11Data.std_meal_y || 0)
+            );
+
+            group_11 += `<tr>
+                <td>STD MEAL</td>
+                <td>${group11Data.std_meal_f}</td>
+                <td>${group11Data.std_meal_c}</td>
+                <td>${group11Data.std_meal_w}</td>
+                <td>${group11Data.std_meal_y}</td>
+                <td>${stdTotal > 0 ? stdTotal : ''}</td>
+                <td>${group11Data.std_meal_inf}</td>
+            </tr>`;
+
+            // SPCL Meal Row
+            const spclTotal = (
+                parseFloat(group11Data.spcl_meal_c || 0) +
+                parseFloat(group11Data.spcl_meal_f || 0) +
+                parseFloat(group11Data.spcl_meal_w || 0) +
+                parseFloat(group11Data.spcl_meal_y || 0)
+            );
+
+            group_11 += `<tr>
+                    <td>SPCL MEAL</td>
+                    <td>${group11Data.spcl_meal_f}</td>
+                    <td>${group11Data.spcl_meal_c}</td>
+                    <td>${group11Data.spcl_meal_w}</td>
+                    <td>${group11Data.spcl_meal_y}</td>
+                    <td>${spclTotal > 0 ? spclTotal : ''}</td>
+                    <td>${group11Data.spcl_meal_inf}</td>
+                </tr>`;
+
+            group_11 += `</tbody></table>`;
+        }
+
+
+
+
+
+
+        const tablesHtml = group_first + second_group + group_3 + group_4 + group_5 + group_6 + group_7 + group_8 +
+            group_9 + group_10 + group_11;
+
+
+        if (msg.sender_id == userId) {
+            html = `
+                <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
+                    <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                        style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+                        ${profile}
+                    </div>
+                    <div class="chat-message text text-dark w-100">
+                        <span class="messageFromRight">CKIN</span>
+                        ${nameHtml}
+                        ${tablesHtml}
+                        <div class="text-end chat-datetime">${formattedTime}</div>
+                    </div>
+                </div>`;
+        } else {
+            html = `
+                <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
+                    <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                        style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+                        ${profile}
+                    </div>
+                    <div class="chat-message text text-dark w-100">
+                        <span class="messageFromRight">CKIN</span>
+                        ${nameHtml}
+                        ${tablesHtml}
+                        <div class="text-end chat-datetime">${formattedTime}</div>
+                    </div>
+                </div>`;
+        }
+
+
+
+
+        return html;
+    }
+
+
+    // SSR Message View load From Firebase
+    function ssrMessageView(msg, lastSenderId) {
+        var html = "";
+
+        var date = new Date(msg.created_at.seconds * 1000);
+        var options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+
+        var initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        const m = msg.message;
+
+        // SSR Table Format: Name / Value
+        let tableRows = '';
+        for (let key in m) {
+            tableRows +=
+                `<tr><td style="text-transform: capitalize;">${key.replace(/_/g, ' ')}</td><td>${m[key]}</td></tr>`;
+        }
+
+        const ssrTable = `
+    <div class="table-responsive">
+        <table class="table chat-table m-0" style="font-size: 13px;">
+            <thead>
+                <tr>
+                    <th>SSR Name</th>
+                    <th>SSR Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${tableRows}
+            </tbody>
+        </table>
+    </div>`;
+
+        if (msg.sender_id == userId) {
+            html = `<div class="answer right float-end">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">SSR</span>
+                ${nameHtml}
+                ${ssrTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        } else {
+            html = `<div class="answer left text-start float-start">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">SSR</span>
+                ${nameHtml}
+                ${ssrTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        }
+
+        return html;
+    }
+
+    // Arr Message View load From Firebase
+    function arrMessageView(msg, lastSenderId) {
+        var html = "";
+
+        var date = new Date(msg.created_at.seconds * 1000);
+        var options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+
+        var initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        const m = msg.message;
+
+
+        const lofoTable = `
+        <div class="table-responsive">
+            <table class="table chat-table m-0" style="font-size: 13px;">
+                <thead class="">
+                    <tr>
+                        <th>Lofo Staff</th>
+                        <th>Lofo Remarks</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>MHB AHL</th>
+                        <th>OHD</th>
+                        <th>DPR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>${m.lofo}</td>
+                        <td>${m.lofo_remarks}</td>
+                        <td>${m.start_time}</td>
+                        <td>${m.end_time}</td>
+                        <td>${m.mhb_ahl}</td>
+                        <td>${m.ohd}</td>
+                        <td>${m.dpr}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>`;
+
+        if (msg.sender_id == userId) {
+            html = `<div class="answer right float-end">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">ARR</span>
+                ${nameHtml}
+                ${lofoTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        } else {
+            html = `<div class="answer left text-start float-start">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">ARR</span>
+                ${nameHtml}
+                ${lofoTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        }
+
+        return html;
+    }
+
+    // PTS Message View load From Firebase
+    function ptsMessageView(msg, lastSenderId) {
+        let html = "";
+
+        // Handle different timestamp formats
+        let date;
+        if (msg.created_at && msg.created_at.seconds) {
+            date = new Date(msg.created_at.seconds * 1000);
+        } else if (msg.created_at) {
+            date = new Date(msg.created_at);
+        } else {
+            date = new Date();
+        }
+
+        const options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+        const initials = sender.name.split(' ').map(w => w.charAt(0).toUpperCase()).join('');
+
+        let profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        const formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        const m = msg.message || {}; // Just the request-saved data
+
+        // ✅ Just render whatever is saved
+        let rows = '';
+        Object.entries(m).forEach(([key, value]) => {
+            if (value !== '' && value !== null) {
+                rows += `<tr><td>${key.replace(/_/g, ' ').toUpperCase()}</td><td>${value}</td></tr>`;
+            }
+        });
+
+        const ptsTable = `
+        <div class="table-responsive">
+            <table class="table chat-table m-0" style="font-size: 13px;">
+
+                <tbody>
+                    ${rows}
+                </tbody>
+            </table>
+        </div>`;
+
+        if (msg.sender_id == userId) {
+            html = `<div class="answer right float-end">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437; border: 1px solid #FFD699; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">PTS</span>
+                ${nameHtml}
+                ${ptsTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        } else {
+            html = `<div class="answer left text-start float-start">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437; border: 1px solid #FFD699; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">PTS</span>
+                ${nameHtml}
+                ${ptsTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        }
+
+        return html;
+    }
+
+    // DSR Message View load From Firebase
+    function dsrMessageView(msg, lastSenderId) {
+        var html = "";
+
+        var date = new Date(msg.created_at.seconds * 1000);
+        var options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+
+        var initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        var formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        const dsr = msg.message;
+
+        const dsrTable = `
+        <div class="table-responsive">
+            <table class="table chat-table m-0" style="font-size: 13px;">
+                <thead class="">
+                    <tr>
+                        <th>Flight No</th>
+                        <th>Date of Issue</th>
+                        <th>Date</th>
+                        <th>Pax Name</th>
+                        <th>Currency</th>
+                        <th>Amount</th>
+                        <th>PNR</th>
+                        <th>FOP</th>
+                        <th>Service</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>${dsr.flight_no || '-'}</td>
+                        <td>${dsr.doi || '-'}</td>
+                        <td>${dsr.date || '-'}</td>
+                        <td>${dsr.pax_name || '-'}</td>
+                        <td>${dsr.currency || '-'}</td>
+                        <td>${dsr.amount || '-'}</td>
+                        <td>${dsr.pnr || '-'}</td>
+                        <td>${dsr.fop || '-'}</td>
+                        <td>${dsr.service_type || '-'}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>`;
+
+        if (msg.sender_id == userId) {
+            html = `<div class="answer right float-end">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437;border: 1px solid #93BAF9; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                 <span class="messageFromRight">DSR</span>
+                ${nameHtml}
+                ${dsrTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        } else {
+            html = `<div class="answer left text-start float-start">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                 <span class="messageFromRight">DSR</span>
+                ${nameHtml}
+                ${dsrTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        }
+
+        return html;
+    }
+
+
+    // FHR Message View load From Firebase
+
+    function fhrMessageView(msg, lastSenderId) {
+        var html = "";
+
+        // Handle created_at format
+        let date;
+        if (msg.created_at && msg.created_at.seconds) {
+            date = new Date(msg.created_at.seconds * 1000);
+        } else if (msg.created_at) {
+            date = new Date(msg.created_at);
+        } else {
+            date = new Date();
+        }
+
+        const options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+        const initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        const formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        const m = msg.message || {};
+
+        let rows = '';
+        for (const key in m) {
+            if (m.hasOwnProperty(key) && m[key] !== '' && m[key] !== null) {
+                rows += `
+                <tr>
+                            <td>${key.replace(/_/g, ' ').toUpperCase()}</td>
+                </tr>
+                <tr>
+                    <td><div class="border">${m[key]}</div></td>
+                </tr>`;
+
+            }
+        }
+
+        const fhrTable = `
+        <div class="table-responsive">
+            <table class="table chat-table m-0" style="font-size: 13px;">
+
+                <tbody>
+                    ${rows}
+                </tbody>
+            </table>
+        </div>`;
+
+        if (msg.sender_id == userId) {
+            html = `<div class="answer right float-end">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437; border: 1px solid #FFD699; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">FHR</span>
+                ${nameHtml}
+                ${fhrTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        } else {
+            html = `<div class="answer left text-start float-start">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437; border: 1px solid #FFD699; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">FHR</span>
+                ${nameHtml}
+                ${fhrTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        }
+
+        return html;
+    }
+
+    // Staff Message View load From Firebase
+    function staffMessageView(msg, lastSenderId) {
+        let html = '';
+
+        // Format created_at timestamp
+        let date;
+        if (msg.created_at && msg.created_at.seconds) {
+            date = new Date(msg.created_at.seconds * 1000);
+        } else if (msg.created_at) {
+            date = new Date(msg.created_at);
+        } else {
+            date = new Date();
+        }
+
+        const options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+        const formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        // Get sender info
+        const sender = getUserById(msg.sender_id);
+        const initials = sender.name.split(' ').map(w => w.charAt(0).toUpperCase()).join('');
+        const profile = sender.avatar ?
+            `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">` :
+            initials;
+
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        // Extract the services array safely
+        const services = msg.message?.servicesData?.services ?? [];
+
+        // Build rows
+        let rows = '';
+        services.forEach(service => {
+            const serviceName = service.service || '';
+            const employees = service.employeeNames || '';
+            rows += `<tr><td>${serviceName}</td><td>${employees}</td></tr>`;
+        });
+
+        const staffTable = `
+        <div class="table-responsive">
+            <table class="table chat-table m-0" style="font-size: 13px;">
+                <thead>
+                    <tr>
+                        <th>Service Name</th>
+                        <th>Employee Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows}
+                </tbody>
+            </table>
+        </div>`;
+
+        // Final chat HTML
+        html = `
+        <div class="answer ${msg.sender_id == userId ? 'right float-end' : 'left float-start'}">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle"
+                style="background-color: ${msg.sender_id == userId ? '#E6F6FE' : '#FFF4E8'}; color: #071437; border: 1px solid #FFD699; font-weight: bold;">
+                ${profile}
+            </div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">STAFF</span>
+                ${nameHtml}
+                ${staffTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+
+        return html;
+    }
+
+
+    // OCC Message View load From Firebase
+
+    function occMessageView(msg, lastSenderId) {
+        var html = "";
+
+        // Format date
+        let date;
+        if (msg.created_at && msg.created_at.seconds) {
+            date = new Date(msg.created_at.seconds * 1000);
+        } else if (msg.created_at) {
+            date = new Date(msg.created_at);
+        } else {
+            date = new Date();
+        }
+
+        const options = {
+            day: '2-digit',
+            month: 'short',
+            year: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        };
+
+        const sender = getUserById(msg.sender_id);
+        const initials = sender.name
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase())
+            .join('');
+
+        var profile = initials;
+        if (sender.avatar != null) {
+            profile = `<img src="/uploads/avatar/${sender.avatar}" class="rounded-circle" alt="${sender.name}">`;
+        }
+
+        const formattedTime = new Intl.DateTimeFormat('en-GB', options).format(date).replace(',', '');
+
+        let nameHtml = '';
+        if (lastSenderId !== msg.sender_id) {
+            nameHtml =
+                `<div class="name ${msg.sender_id == userId ? 'text-end' : 'text-start'}" style="border-bottom:1px solid #FFD699; padding-top: 3px; padding-bottom:3px; font-size: 11px!important;">${sender.name} - ${sender.airport?.iata_code}</div>`;
+        }
+
+        const broadcastMessage = msg.message ?? '';
+
+        const occTable = `
+        <div class="table-responsive">
+            <table class="table chat-table m-0" style="font-size: 13px;">
+                <tbody>
+                    <tr>
+                        <th>${broadcastMessage}</th>
+                    </tr>
+                </tbody>
+            </table>
+        </div>`;
+
+        if (msg.sender_id == userId) {
+            html = `<div class="answer right float-end">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #E6F6FE; color: #071437; border: 1px solid #FFD699; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">OCC</span>
+                ${nameHtml}
+                ${occTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        } else {
+            html = `<div class="answer left text-start float-start">
+            <div class="avatar h-35px w-35px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437; border: 1px solid #FFD699; font-weight: bold;">${profile}</div>
+            <div class="chat-message text text-dark w-100">
+                <span class="messageFromRight">OCC</span>
+                ${nameHtml}
+                ${occTable}
+                <div class="text-end chat-datetime">${formattedTime}</div>
+            </div>
+        </div>`;
+        }
+
+        return html;
+    }
+
+
 
     $(".kt_datepicker_8").flatpickr({
         enableTime: true,
@@ -3321,7 +5050,7 @@
             var airport_name = $('#airportIataIcao').val();
 
             $.ajax({
-                url: "{{ url('api/staff-watch/add-new-form-popup') }}",
+                url: "{{ url('fligh-comm/add-staff_model') }}",
                 method: 'GET',
                 data: {
                     'flight_id': flight_id,
@@ -3358,56 +5087,10 @@
                 }
             });
 
-            {{-- $.ajax({ --}}
-            {{--    type: 'GET', --}}
-            {{--    url: "{{url('api/staff-watch/add-new-form-popup')}}", --}}
-
-            {{--    data: { --}}
-            {{--        flight_id: flightId, --}}
-            {{--        date : date, --}}
-            {{--        airport_id : airport_id, --}}
-            {{--        airline_id : airline_id, --}}
-            {{--        airport_name : airport_name, --}}
-
-            {{--    }, --}}
-
-
-            {{--    success: function(response) { --}}
-            {{--        $("#addNewStaffFormBody").html(response); // Populate the modal body --}}
-            {{--        $("#addNewStaffModalMain").modal('show'); // Show the modal --}}
-            {{--        $('select[data-control="select2"]').each(function () { --}}
-            {{--            $(this).select2({ --}}
-            {{--                dropdownParent: $('.addNewStaffModalMain'), --}}
-            {{--                closeOnSelect: $(this).data('close-on-select') === true, --}}
-            {{--                placeholder: $(this).data('placeholder'), --}}
-            {{--                allowClear: $(this).data('allow-clear') === true --}}
-            {{--            }); --}}
-            {{--        }); --}}
-            {{--        $('.dmyDatepicker').datetimepicker({ --}}
-            {{--            format: 'd-M-Y', --}}
-            {{--            timepicker: false --}}
-            {{--        }); --}}
-
-            {{--        initDateTimePicker(); --}}
-
-            {{--        // $('.staff_employees').multiselect({ --}}
-            {{--        //     columns: 1, --}}
-            {{--        //     texts: { --}}
-            {{--        //         placeholder: 'Select', --}}
-            {{--        //         search: 'Search' --}}
-            {{--        //     }, --}}
-            {{--        //     width: '100%', --}}
-            {{--        //     search: true, // Enable search --}}
-            {{--        //     selectAll: true // Enable "Select All" option --}}
-            {{--        // }); --}}
-            {{--    }, --}}
-            {{--    error: function(xhr, status, error) { --}}
-            {{--        alert("Failed to fetch staff data. Please try again."); --}}
-            {{--    } --}}
-
-            {{-- }); --}}
 
         });
+
+
 
         function initDateTimePicker() {
             $(".datetimepicker-input").datetimepicker({
@@ -3452,6 +5135,7 @@
 
         });
     });
+
 
     // Display number Format
     function formatNumber(input) {

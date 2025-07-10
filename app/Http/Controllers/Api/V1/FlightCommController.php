@@ -38,6 +38,8 @@ use Validator;
 class FlightCommController extends Controller
 {
 
+
+
     // Get Flights in Flight Comm
     /**
      * @OA\Post(
@@ -144,10 +146,10 @@ class FlightCommController extends Controller
 
         $query = Flight::select('id', 'flight_info', 'airline_id', 'departure_airport_id',
             'arrival_airport_id', 'scheduled_departure_time', 'scheduled_arrival_time', 'status',
-            'aircraft_id', 'std', 'atd', 'sta', 'ata')
+            'aircraft_id','aircraft_type_id', 'std', 'atd', 'sta', 'ata','eta','etd')
             ->with([
-                'airline:id,picture', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'aircraft:id,name,aircraft_type_id',
-                'aircraft.aircraftType:id,icao', 'flightDelays:id,flight_id,delay_type,delay_code,delay_date'
+                'airline:id,picture,mobile_logo', 'departureAirport:id,iata_code', 'arrivalAirport:id,iata_code', 'aircraft:id,name,aircraft_type_id',
+                'aircraftType:id,icao', 'flightDelays:id,flight_id,delay_type,delay_code,delay_date'
             ])
             ->withCount([
                 'chats',
@@ -192,26 +194,68 @@ class FlightCommController extends Controller
             try {
                 $std = $item->std ? Carbon::parse($item->std) : null;
                 $atd = $item->atd ? Carbon::parse($item->atd) : null;
+                $etd = $item->etd ? Carbon::parse($item->etd) : null;
                 $sta = $item->sta ? Carbon::parse($item->sta) : null;
-                $ata = $item->ata ? Carbon::parse($item->ata) : null;
 
-                if ($std && $atd) {
-                    $depDiff = $atd->diffInMinutes($std, false);
-                    $item->departure_delay_minutes = $depDiff;
-                    $item->departure_delay_color = $depDiff < 0 ? 'red' : 'green';
+
+
+                if ($std) {
+                    $item->std_title = 'STD';
+                    $item->std_day_time = $std->format('d-M H:i');
+                    $item->std_time = $std->format('H:i');
                 }
 
-                if ($sta && $ata) {
-                    $arrDiff = $ata->diffInMinutes($sta, false);
-                    $item->arrival_delay_minutes = $arrDiff;
-                    $item->arrival_delay_color = $arrDiff < 0 ? 'red' : 'green';
+                if ($atd) {
+                    $item->departure_title = 'ATD';
+                    $item->departure_day_time = $atd->format('d-M H:i');
+                    $item->departure_time = $atd->format('H:i');
+
+                    if ($std) {
+                        $diff = $atd->diff($std)->format('%H:%I');
+                        $item->departure_delay = $diff;
+
+                        if ($atd->greaterThan($std)) {
+                            $item->departure_delay_title = 'DL';
+                            $item->departure_delay_color = 'text-danger';
+                            $item->departure_color = 'redBtn';
+                        } elseif ($diff != '00:00') {
+                            $item->departure_delay_title = 'ED';
+                            $item->departure_delay_color = 'text-success';
+                            $item->departure_color = 'greenBtn';
+                        } else {
+                            $item->departure_color = 'greenBtn';
+                        }
+                    }
+
+                } elseif ($etd) {
+
+                    $item->departure_title = 'ETD';
+                    $item->departure_day_time = $etd->format('d-M H:i');
+                    $item->departure_time = $etd->format('H:i');
+                    $item->departure_color = 'yellowBtn';
+
+                    if ($std) {
+                        $diff = $etd->diff($std)->format('%H:%I');
+                        $item->departure_delay = $diff;
+
+                        if ($etd->greaterThan($std)) {
+                            $item->departure_delay_title = 'DL';
+                            $item->departure_delay_color = 'text-danger';
+                        } elseif ($diff != '00:00') {
+                            $item->departure_delay_title = 'ED';
+                            $item->departure_delay_color = 'text-success';
+                        }
+                    }
                 }
+
+
             } catch (\Exception $e) {
-                $item->departure_delay_minutes = null;
-                $item->arrival_delay_minutes = null;
+                $item->departure_delay = null;
+                $item->departure_delay_title = null;
                 $item->departure_delay_color = null;
-                $item->arrival_delay_color = null;
+                $item->departure_color = null;
             }
+
 
 
             return $item;
@@ -230,29 +274,77 @@ class FlightCommController extends Controller
             }
             $item->is_favorite = in_array($item->id, $favFlightIds);
 
+
+
             try {
                 $std = $item->std ? Carbon::parse($item->std) : null;
                 $atd = $item->atd ? Carbon::parse($item->atd) : null;
                 $sta = $item->sta ? Carbon::parse($item->sta) : null;
                 $ata = $item->ata ? Carbon::parse($item->ata) : null;
+                $eta = $item->eta ? Carbon::parse($item->eta) : null;
 
-                if ($std && $atd) {
-                    $depDiff = $atd->diffInMinutes($std, false);
-                    $item->departure_delay_minutes = $depDiff;
-                    $item->departure_delay_color = $depDiff < 0 ? 'red' : 'green';
+                // === RETURN STA if exists ===
+                if ($sta) {
+                    $item->sta_title = 'STA';
+                    $item->sta_day_time = $sta->format('d-M H:i');
+                    $item->sta_time = $sta->format('H:i');
                 }
 
-                if ($sta && $ata) {
-                    $arrDiff = $ata->diffInMinutes($sta, false);
-                    $item->arrival_delay_minutes = $arrDiff;
-                    $item->arrival_delay_color = $arrDiff < 0 ? 'red' : 'green';
+                // === Return ATA if exists ===
+                if ($ata) {
+                    $item->arrival_title = 'ATA';
+                    $item->arrival_time = $ata->format('H:i');
+                    $item->arrival_day_time = $ata->format('d-M H:i');
+
+                    if ($sta) {
+                        $diff = $ata->diff($sta)->format('%H:%I');
+                        $item->arrival_delay = $diff;
+
+                        if ($ata->greaterThan($sta)) {
+                            $item->arrival_delay_title = 'LIB';
+                            $item->arrival_delay_color = 'text-danger';
+                            $item->arrival_color = 'redBtn';
+                        } elseif ($diff != '00:00') {
+                            $item->arrival_delay_title = 'EIB';
+                            $item->arrival_delay_color = 'text-success';
+                            $item->arrival_color = 'greenBtn';
+                        } else {
+                            $item->arrival_delay_title = '';
+                            $item->arrival_delay_color = '';
+                            $item->arrival_color = 'greenBtn';
+                        }
+                    }
+                } elseif ($eta) {
+
+                    $item->arrival_title = 'ETA';
+                    $item->arrival_time = $eta->format('H:i');
+                    $item->arrival_day_time = $eta->format('d-M H:i');
+
+                    if ($sta) {
+                        $diff = $eta->diff($sta)->format('%H:%I');
+                        $item->arrival_delay = $diff;
+
+                        if ($eta->greaterThan($sta)) {
+                            $item->arrival_delay_title = 'LIB';
+                            $item->arrival_delay_color = 'text-danger';
+                        } elseif ($diff != '00:00') {
+                            $item->arrival_delay_title = 'EIB';
+                            $item->arrival_delay_color = 'text-success';
+                        } else {
+                            $item->arrival_delay_title = '';
+                            $item->arrival_delay_color = '';
+                        }
+                    }
+
+                    $item->arrival_color = 'yellowBtn';
                 }
+
             } catch (\Exception $e) {
-                $item->departure_delay_minutes = null;
-                $item->arrival_delay_minutes = null;
-                $item->departure_delay_color = null;
+                // fallback on exception
+                $item->arrival_delay = null;
                 $item->arrival_delay_color = null;
             }
+
 
             return $item;
         })->filter()->values();
@@ -265,28 +357,119 @@ class FlightCommController extends Controller
             }
             $item->is_favorite = in_array($item->id, $favFlightIds); // inject favorite flag
 
+
             try {
                 $std = $item->std ? Carbon::parse($item->std) : null;
                 $atd = $item->atd ? Carbon::parse($item->atd) : null;
+                $etd = $item->etd ? Carbon::parse($item->etd) : null;
+
                 $sta = $item->sta ? Carbon::parse($item->sta) : null;
                 $ata = $item->ata ? Carbon::parse($item->ata) : null;
+                $eta = $item->eta ? Carbon::parse($item->eta) : null;
 
-                if ($std && $atd) {
-                    $depDiff = $atd->diffInMinutes($std, false);
-                    $item->departure_delay_minutes = $depDiff;
-                    $item->departure_delay_color = $depDiff < 0 ? 'red' : 'green';
+                // STD Label
+                if ($std) {
+                    $item->std_title = 'STD';
+                    $item->std_time = $std->format('H:i');
+                    $item->std_day_time = $std->format('d-M H:i');
                 }
 
-                if ($sta && $ata) {
-                    $arrDiff = $ata->diffInMinutes($sta, false);
-                    $item->arrival_delay_minutes = $arrDiff;
-                    $item->arrival_delay_color = $arrDiff < 0 ? 'red' : 'green';
+                // ATD or ETD logic
+                if ($atd) {
+                    $item->departure_title = 'ATD';
+                    $item->departure_time = $atd->format('H:i');
+                    $item->departure_day_time = $atd->format('d-M H:i');
+                    $diff = $std ? $atd->diff($std)->format('%H:%I') : '';
+                    $item->departure_delay = $diff;
+
+                    if ($std) {
+                        if ($atd->greaterThan($std)) {
+                            $item->departure_delay_title = 'DL';
+                            $item->departure_delay_color = 'text-danger';
+                            $item->departure_color = 'redBtn';
+                        } elseif ($diff != '00:00') {
+                            $item->departure_delay_title = 'ED';
+                            $item->departure_delay_color = 'text-success';
+                            $item->departure_color = 'greenBtn';
+                        } else {
+                            $item->departure_color = 'greenBtn';
+                        }
+                    }
+
+                } elseif ($etd) {
+                    $item->departure_title = 'ETD';
+                    $item->departure_time = $etd->format('H:i');
+                    $item->departure_day_time = $etd->format('d-M H:i');
+                    $item->departure_color = 'yellowBtn';
+
+                    if ($std) {
+                        $diff = $etd->diff($std)->format('%H:%I');
+                        $item->departure_delay = $diff;
+                        if ($etd->greaterThan($std)) {
+                            $item->departure_delay_title = 'DL';
+                            $item->departure_delay_color = 'text-danger';
+                        } elseif ($diff != '00:00') {
+                            $item->departure_delay_title = 'ED';
+                            $item->departure_delay_color = 'text-success';
+                        }
+                    }
                 }
+
+                // STA Label
+                if ($sta) {
+                    $item->sta_title = 'STA';
+                    $item->sta_time = $sta->format('H:i');
+                    $item->sta_day_time = $sta->format('d-M H:i');
+                }
+
+                // ATA or ETA logic
+                if ($ata) {
+                    $item->arrival_title = 'ATA';
+                    $item->arrival_time = $ata->format('H:i');
+                    $item->arrival_day_time = $ata->format('d-M H:i');
+                    $diff = $sta ? $ata->diff($sta)->format('%H:%I') : '';
+                    $item->arrival_delay = $diff;
+
+                    if ($sta) {
+                        if ($ata->greaterThan($sta)) {
+                            $item->arrival_delay_title = 'LIB';
+                            $item->arrival_delay_color = 'text-danger';
+                            $item->arrival_color = 'redBtn';
+                        } elseif ($diff != '00:00') {
+                            $item->arrival_delay_title = 'EIB';
+                            $item->arrival_delay_color = 'text-success';
+                            $item->arrival_color = 'greenBtn';
+                        } else {
+                            $item->arrival_color = 'greenBtn';
+                        }
+                    }
+
+                } elseif ($eta) {
+                    $item->arrival_title = 'ETA';
+                    $item->arrival_time = $eta->format('H:i');
+                    $item->arrival_day_time = $eta->format('d-M H:i');
+                    $item->arrival_color = 'yellowBtn';
+
+                    if ($sta) {
+                        $diff = $eta->diff($sta)->format('%H:%I');
+                        $item->arrival_delay = $diff;
+                        if ($eta->greaterThan($sta)) {
+                            $item->arrival_delay_title = 'LIB';
+                            $item->arrival_delay_color = 'text-danger';
+                        } elseif ($diff != '00:00') {
+                            $item->arrival_delay_title = 'EIB';
+                            $item->arrival_delay_color = 'text-success';
+                        }
+                    }
+                }
+
             } catch (\Exception $e) {
-                $item->departure_delay_minutes = null;
-                $item->arrival_delay_minutes = null;
-                $item->departure_delay_color = null;
-                $item->arrival_delay_color = null;
+                $item->departure_delay = null;
+                $item->arrival_delay = null;
+                $item->departure_delay_title = null;
+                $item->arrival_delay_title = null;
+                $item->departure_color = null;
+                $item->arrival_color = null;
             }
 
             return $item;
@@ -301,25 +484,115 @@ class FlightCommController extends Controller
             try {
                 $std = $item->std ? Carbon::parse($item->std) : null;
                 $atd = $item->atd ? Carbon::parse($item->atd) : null;
+                $etd = $item->etd ? Carbon::parse($item->etd) : null;
+
                 $sta = $item->sta ? Carbon::parse($item->sta) : null;
                 $ata = $item->ata ? Carbon::parse($item->ata) : null;
+                $eta = $item->eta ? Carbon::parse($item->eta) : null;
 
-                if ($std && $atd) {
-                    $depDiff = $atd->diffInMinutes($std, false);
-                    $item->departure_delay_minutes = $depDiff;
-                    $item->departure_delay_color = $depDiff < 0 ? 'red' : 'green';
+                // STD Label
+                if ($std) {
+                    $item->std_title = 'STD';
+                    $item->std_time = $std->format('H:i');
+                    $item->std_day_time = $std->format('d-M H:i');
                 }
 
-                if ($sta && $ata) {
-                    $arrDiff = $ata->diffInMinutes($sta, false);
-                    $item->arrival_delay_minutes = $arrDiff;
-                    $item->arrival_delay_color = $arrDiff < 0 ? 'red' : 'green';
+                // ATD or ETD logic
+                if ($atd) {
+                    $item->departure_title = 'ATD';
+                    $item->departure_time = $atd->format('H:i');
+                    $item->departure_day_time = $atd->format('d-M H:i');
+                    $diff = $std ? $atd->diff($std)->format('%H:%I') : '';
+                    $item->departure_delay = $diff;
+
+                    if ($std) {
+                        if ($atd->greaterThan($std)) {
+                            $item->departure_delay_title = 'DL';
+                            $item->departure_delay_color = 'text-danger';
+                            $item->departure_color = 'redBtn';
+                        } elseif ($diff != '00:00') {
+                            $item->departure_delay_title = 'ED';
+                            $item->departure_delay_color = 'text-success';
+                            $item->departure_color = 'greenBtn';
+                        } else {
+                            $item->departure_color = 'greenBtn';
+                        }
+                    }
+
+                } elseif ($etd) {
+                    $item->departure_title = 'ETD';
+                    $item->departure_time = $etd->format('H:i');
+                    $item->departure_day_time = $etd->format('d-M H:i');
+                    $item->departure_color = 'yellowBtn';
+
+                    if ($std) {
+                        $diff = $etd->diff($std)->format('%H:%I');
+                        $item->departure_delay = $diff;
+                        if ($etd->greaterThan($std)) {
+                            $item->departure_delay_title = 'DL';
+                            $item->departure_delay_color = 'text-danger';
+                        } elseif ($diff != '00:00') {
+                            $item->departure_delay_title = 'ED';
+                            $item->departure_delay_color = 'text-success';
+                        }
+                    }
                 }
+
+                // STA Label
+                if ($sta) {
+                    $item->sta_title = 'STA';
+                    $item->sta_time = $sta->format('H:i');
+                    $item->sta_day_time = $sta->format('d-M H:i');
+                }
+
+                // ATA or ETA logic
+                if ($ata) {
+                    $item->arrival_title = 'ATA';
+                    $item->arrival_time = $ata->format('H:i');
+                    $item->arrival_day_time = $ata->format('d-M H:i');
+                    $diff = $sta ? $ata->diff($sta)->format('%H:%I') : '';
+                    $item->arrival_delay = $diff;
+
+                    if ($sta) {
+                        if ($ata->greaterThan($sta)) {
+                            $item->arrival_delay_title = 'LIB';
+                            $item->arrival_delay_color = 'text-danger';
+                            $item->arrival_color = 'redBtn';
+                        } elseif ($diff != '00:00') {
+                            $item->arrival_delay_title = 'EIB';
+                            $item->arrival_delay_color = 'text-success';
+                            $item->arrival_color = 'greenBtn';
+                        } else {
+                            $item->arrival_color = 'greenBtn';
+                        }
+                    }
+
+                } elseif ($eta) {
+                    $item->arrival_title = 'ETA';
+                    $item->arrival_time = $eta->format('H:i');
+                    $item->arrival_day_time = $eta->format('d-M H:i');
+                    $item->arrival_color = 'yellowBtn';
+
+                    if ($sta) {
+                        $diff = $eta->diff($sta)->format('%H:%I');
+                        $item->arrival_delay = $diff;
+                        if ($eta->greaterThan($sta)) {
+                            $item->arrival_delay_title = 'LIB';
+                            $item->arrival_delay_color = 'text-danger';
+                        } elseif ($diff != '00:00') {
+                            $item->arrival_delay_title = 'EIB';
+                            $item->arrival_delay_color = 'text-success';
+                        }
+                    }
+                }
+
             } catch (\Exception $e) {
-                $item->departure_delay_minutes = null;
-                $item->arrival_delay_minutes = null;
-                $item->departure_delay_color = null;
-                $item->arrival_delay_color = null;
+                $item->departure_delay = null;
+                $item->arrival_delay = null;
+                $item->departure_delay_title = null;
+                $item->arrival_delay_title = null;
+                $item->departure_color = null;
+                $item->arrival_color = null;
             }
 
             return $item;
@@ -332,25 +605,115 @@ class FlightCommController extends Controller
             try {
                 $std = $item->std ? Carbon::parse($item->std) : null;
                 $atd = $item->atd ? Carbon::parse($item->atd) : null;
+                $etd = $item->etd ? Carbon::parse($item->etd) : null;
+
                 $sta = $item->sta ? Carbon::parse($item->sta) : null;
                 $ata = $item->ata ? Carbon::parse($item->ata) : null;
+                $eta = $item->eta ? Carbon::parse($item->eta) : null;
 
-                if ($std && $atd) {
-                    $depDiff = $atd->diffInMinutes($std, false);
-                    $item->departure_delay_minutes = $depDiff;
-                    $item->departure_delay_color = $depDiff < 0 ? 'red' : 'green';
+                // STD Label
+                if ($std) {
+                    $item->std_title = 'STD';
+                    $item->std_time = $std->format('H:i');
+                    $item->std_day_time = $std->format('d-M H:i');
                 }
 
-                if ($sta && $ata) {
-                    $arrDiff = $ata->diffInMinutes($sta, false);
-                    $item->arrival_delay_minutes = $arrDiff;
-                    $item->arrival_delay_color = $arrDiff < 0 ? 'red' : 'green';
+                // ATD or ETD logic
+                if ($atd) {
+                    $item->departure_title = 'ATD';
+                    $item->departure_time = $atd->format('H:i');
+                    $item->departure_day_time = $atd->format('d-M H:i');
+                    $diff = $std ? $atd->diff($std)->format('%H:%I') : '';
+                    $item->departure_delay = $diff;
+
+                    if ($std) {
+                        if ($atd->greaterThan($std)) {
+                            $item->departure_delay_title = 'DL';
+                            $item->departure_delay_color = 'text-danger';
+                            $item->departure_color = 'redBtn';
+                        } elseif ($diff != '00:00') {
+                            $item->departure_delay_title = 'ED';
+                            $item->departure_delay_color = 'text-success';
+                            $item->departure_color = 'greenBtn';
+                        } else {
+                            $item->departure_color = 'greenBtn';
+                        }
+                    }
+
+                } elseif ($etd) {
+                    $item->departure_title = 'ETD';
+                    $item->departure_time = $etd->format('H:i');
+                    $item->departure_day_time = $etd->format('d-M H:i');
+                    $item->departure_color = 'yellowBtn';
+
+                    if ($std) {
+                        $diff = $etd->diff($std)->format('%H:%I');
+                        $item->departure_delay = $diff;
+                        if ($etd->greaterThan($std)) {
+                            $item->departure_delay_title = 'DL';
+                            $item->departure_delay_color = 'text-danger';
+                        } elseif ($diff != '00:00') {
+                            $item->departure_delay_title = 'ED';
+                            $item->departure_delay_color = 'text-success';
+                        }
+                    }
                 }
+
+                // STA Label
+                if ($sta) {
+                    $item->sta_title = 'STA';
+                    $item->sta_time = $sta->format('H:i');
+                    $item->sta_day_time = $sta->format('d-M H:i');
+                }
+
+                // ATA or ETA logic
+                if ($ata) {
+                    $item->arrival_title = 'ATA';
+                    $item->arrival_time = $ata->format('H:i');
+                    $item->arrival_day_time = $ata->format('d-M H:i');
+                    $diff = $sta ? $ata->diff($sta)->format('%H:%I') : '';
+                    $item->arrival_delay = $diff;
+
+                    if ($sta) {
+                        if ($ata->greaterThan($sta)) {
+                            $item->arrival_delay_title = 'LIB';
+                            $item->arrival_delay_color = 'text-danger';
+                            $item->arrival_color = 'redBtn';
+                        } elseif ($diff != '00:00') {
+                            $item->arrival_delay_title = 'EIB';
+                            $item->arrival_delay_color = 'text-success';
+                            $item->arrival_color = 'greenBtn';
+                        } else {
+                            $item->arrival_color = 'greenBtn';
+                        }
+                    }
+
+                } elseif ($eta) {
+                    $item->arrival_title = 'ETA';
+                    $item->arrival_time = $eta->format('H:i');
+                    $item->arrival_day_time = $eta->format('d-M H:i');
+                    $item->arrival_color = 'yellowBtn';
+
+                    if ($sta) {
+                        $diff = $eta->diff($sta)->format('%H:%I');
+                        $item->arrival_delay = $diff;
+                        if ($eta->greaterThan($sta)) {
+                            $item->arrival_delay_title = 'LIB';
+                            $item->arrival_delay_color = 'text-danger';
+                        } elseif ($diff != '00:00') {
+                            $item->arrival_delay_title = 'EIB';
+                            $item->arrival_delay_color = 'text-success';
+                        }
+                    }
+                }
+
             } catch (\Exception $e) {
-                $item->departure_delay_minutes = null;
-                $item->arrival_delay_minutes = null;
-                $item->departure_delay_color = null;
-                $item->arrival_delay_color = null;
+                $item->departure_delay = null;
+                $item->arrival_delay = null;
+                $item->departure_delay_title = null;
+                $item->arrival_delay_title = null;
+                $item->departure_color = null;
+                $item->arrival_color = null;
             }
 
 
@@ -3125,12 +3488,90 @@ class FlightCommController extends Controller
          }
 
 
-         $chat  = $this->sendChat($request);
+//         $chat  = $this->sendChat($request);
 
 
          return RESTAPIHelper::response('Staff data sent successfully!', true, 'staff_data_sent');
      }
 
+
+//    public function sendChat($request)
+//    {
+//        if (!empty($request->services)) {
+//            $group = '';
+//            $staff_data = [];
+//
+//            $group .= '<table class="table chat-table">
+//            <thead>
+//                <tr>
+//                    <th>Service Name</th>
+//                    <th>Employee Name</th>
+//                </tr>
+//            </thead>
+//            <tbody>';
+//
+//            $grouped = collect($request->services)->groupBy('service_id');
+//
+//            foreach ($grouped as $service_id => $serviceGroup) {
+//                $service = AirlineSlaService::find($service_id);
+//                $serviceName = $service ? $service->abbr : 'Unknown';
+//
+//                $isFirstRow = true;
+//                $employees = [];
+//
+//                foreach ($serviceGroup as $entry) {
+//                    $employee = Employee::find($entry['employee_id']);
+//                    $employeeName = $employee ? $employee->first_name . ' ' . $employee->last_name : 'Unknown';
+//                    $employees[] = $employeeName;
+//
+//                    $group .= '<tr>';
+//                    $group .= $isFirstRow ? '<td>' . $serviceName . '</td>' : '<td></td>';
+//                    $group .= '<td>' . $employeeName . '</td>';
+//                    $group .= '</tr>';
+//
+//                    $isFirstRow = false;
+//                }
+//
+//                $staff_data[] = [
+//                    'Service Name' => $serviceName,
+//                    'Employee Name' =>$employees,
+//                ];
+//            }
+//
+//            $group .= '</tbody></table>';
+//
+//            $group = trim(preg_replace('/\s+/', ' ', $group));
+//
+//            $data = [
+//                'flight_id' => $request->flight_id,
+//                'sender_id' => \Illuminate\Support\Facades\Auth::user()->id,
+//                'other' => "<div class='rounded'>{$group}</div>",
+//                'message_from' => 'STAFF',
+//                'json_chat'  => json_encode($staff_data),
+//            ];
+//
+//            $chat = Chat::create($data);
+//
+//            if (!empty($chat)) {
+//                $users = User::where('id', '!=', Auth::user()->id)->pluck('id');
+//
+//                $recipients = $users->map(function ($user_id) use ($chat) {
+//                    return [
+//                        'chat_id' => $chat->id,
+//                        'recipient_id' => $user_id,
+//                        'created_at' => now(),
+//                        'updated_at' => now(),
+//                    ];
+//                });
+//
+//                ChatRecipient::insert($recipients->toArray());
+//            }
+//
+//            return $chat;
+//        }
+//
+//        return null;
+//    }
 
     // End Staff
 
@@ -3669,83 +4110,127 @@ class FlightCommController extends Controller
     }
 
 
-    public function sendChat($request)
+
+
+
+    // Get All Airlines
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/upload-logo",
+     *     operationId="uploadLogo",
+     *     tags={"Flight Comm"},
+     *     summary="Upload Logo",
+     *     description="Upload Logo for Airline",
+     *     security={{ "bearerAuth": {} }},
+
+     *     @OA\Response(
+     *          response=200,
+     *          description="Upload Successfully",
+     *          @OA\JsonContent()
+     *      ),
+     *          @OA\Response(
+     *          response=201,
+     *          description="Upload Successfully",
+     *          @OA\JsonContent()
+     *      ),
+     *      @OA\Response(
+     *          response=422,
+     *          description="Unprocessable Entity",
+     *          @OA\JsonContent()
+     *      ),
+     *
+     *      @OA\Response(response=400, description="Bad request"),
+     *      @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+
+
+    // Upload Logo for Airline
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/upload-logo",
+     *     operationId="uploadLogo",
+     *     tags={"Flight Comm"},
+     *     summary="Upload Logo",
+     *     description="Upload Logo for Airline",
+     *     security={{ "bearerAuth": {} }},
+     *
+     *     @OA\RequestBody(
+     *
+     *         @OA\MediaType(
+     *             mediaType="multipart/form-data",
+     *             @OA\Schema(
+
+     *                 @OA\Property(
+     *                      property="airline_id",
+     *                      type="number",
+     *                      format="int",
+     *                      example="2"
+     *                  ),
+     *                 @OA\Property(
+     *                     property="file",
+     *                     type="string",
+     *                     format="binary",
+     *                     description="File to upload"
+     *                 )
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *          response=200,
+     *          description="Upload Successfully",
+     *          @OA\JsonContent()
+     *      ),
+     *          @OA\Response(
+     *          response=201,
+     *          description="Upload Successfully",
+     *          @OA\JsonContent()
+     *      ),
+     *      @OA\Response(
+     *          response=422,
+     *          description="Unprocessable Entity",
+     *          @OA\JsonContent()
+     *      ),
+     *
+     *      @OA\Response(response=400, description="Bad request"),
+     *      @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function uploadLogo(Request $request)
     {
-        if (!empty($request->services)) {
-            $group = '';
-            $staff_data = [];
 
-            $group .= '<table class="table chat-table">
-            <thead>
-                <tr>
-                    <th>Service Name</th>
-                    <th>Employee Name</th>
-                </tr>
-            </thead>
-            <tbody>';
-
-            $grouped = collect($request->services)->groupBy('service_id');
-
-            foreach ($grouped as $service_id => $serviceGroup) {
-                $service = AirlineSlaService::find($service_id);
-                $serviceName = $service ? $service->abbr : 'Unknown';
-
-                $isFirstRow = true;
-                $employees = [];
-
-                foreach ($serviceGroup as $entry) {
-                    $employee = Employee::find($entry['employee_id']);
-                    $employeeName = $employee ? $employee->first_name . ' ' . $employee->last_name : 'Unknown';
-                    $employees[] = $employeeName;
-
-                    $group .= '<tr>';
-                    $group .= $isFirstRow ? '<td>' . $serviceName . '</td>' : '<td></td>';
-                    $group .= '<td>' . $employeeName . '</td>';
-                    $group .= '</tr>';
-
-                    $isFirstRow = false;
-                }
-
-                $staff_data[] = [
-                    'Service Name' => $serviceName,
-                    'Employee Name' =>$employees,
-                ];
-            }
-
-            $group .= '</tbody></table>';
-
-            $group = trim(preg_replace('/\s+/', ' ', $group));
-
-            $data = [
-                'flight_id' => $request->flight_id,
-                'sender_id' => \Illuminate\Support\Facades\Auth::user()->id,
-                'other' => "<div class='rounded'>{$group}</div>",
-                'message_from' => 'STAFF',
-                'json_chat'  => json_encode($staff_data),
-            ];
-
-            $chat = Chat::create($data);
-
-            if (!empty($chat)) {
-                $users = User::where('id', '!=', Auth::user()->id)->pluck('id');
-
-                $recipients = $users->map(function ($user_id) use ($chat) {
-                    return [
-                        'chat_id' => $chat->id,
-                        'recipient_id' => $user_id,
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ];
-                });
-
-                ChatRecipient::insert($recipients->toArray());
-            }
-
-            return $chat;
+        $airline = Airline::where('id', $request->airline_id)->first();
+        if (!$airline) {
+            return RESTAPIHelper::response('Airline not found.', false, 'not_found');
         }
 
-        return null;
+        if ($request->hasFile('file')) {
+            $file = $request->file('file');
+            $fileName = time() . '_' . $file->getClientOriginalName();
+            $destinationPath = public_path('storage/airline_img/');
+            $file->move($destinationPath, $fileName);
+
+            // Update logo path
+            $airline->mobile_logo =  $fileName;
+            $airline->save();
+        }
+
+        $data = [
+            'id' => $airline->id,
+            'name' => $airline->name,
+            'logo' => $airline->mobile_logo ? asset('storage/airline_img/' . $airline->mobile_logo ) : null,
+        ];
+
+
+        return RESTAPIHelper::response($data, true, 'Image Uploaded successfully!');
+
     }
+
+
 }
 
 

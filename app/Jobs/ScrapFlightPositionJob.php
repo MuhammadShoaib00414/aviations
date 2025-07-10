@@ -40,6 +40,7 @@ class ScrapFlightPositionJob implements ShouldQueue
 
     public function handle()
     {
+        // dd($this->name);
         $curl = curl_init();
         curl_setopt_array($curl, [
             CURLOPT_URL => "https://flightradar24-com.p.rapidapi.com/v2/flights/search?query={$this->name}",
@@ -57,13 +58,7 @@ class ScrapFlightPositionJob implements ShouldQueue
                 // "x-rapidapi-key: d55f1e3125msh941df03a21296c3p155fd1jsn93fb7c1fdf12"
             ],
         ]);
-        // free keys
-        // 7caae90581mshb323103b2bfa87dp176409jsncc9d6bd28316
-        // end key
-        // curl --request GET \
-        // --url 'https://flightradar24-com.p.rapidapi.com/v2/flights/get-playback?flightId=35cc7a02&timestamp=1719059208' \
-        // --header 'x-rapidapi-host: flightradar24-com.p.rapidapi.com' \
-        // --header 'x-rapidapi-key: 550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488'
+       
         $response = curl_exec($curl);
         $err = curl_error($curl);
         curl_close($curl);
@@ -72,7 +67,7 @@ class ScrapFlightPositionJob implements ShouldQueue
             return;
         }
         $data = json_decode($response, true);
-        dd($data);
+    
         if (!isset($data['results']) || !is_array($data['results'])) {
             Log::warning("Unexpected API response for {$this->name}: " . $response);
             return;
@@ -84,35 +79,34 @@ class ScrapFlightPositionJob implements ShouldQueue
 
         foreach ($liveFlights as $flight) {
             $detail = $flight['detail'] ?? null;
-            if (!$detail) {
-                Log::info("Missing detail data for flight.");
-                continue;
-            }
-            FlightPosition::updateOrCreate(
-                [
-                    'flight_id' => $this->flightId,
-                    // 'fr24_id' => $flight['id'],
-                ],
-                [
-                    'label' => $flight['label'] ?? null,
-                    'fr24_id' => $flight['id'] ?? null,
-                    'type' => $flight['type'] ?? 'live',
-                    'match' => $flight['match'] ?? null,
-                    'lat' => $detail['lat'] ?? null,
-                    'lon' => $detail['lon'] ?? null,
-                    'schd_from' => $detail['schd_from'] ?? null,
-                    'schd_to' => $detail['schd_to'] ?? null,
-                    'ac_type' => $detail['ac_type'] ?? null,
-                    'route' => $detail['route'] ?? null,
-                    'logo' => $detail['logo'] ?? null,
-                    'reg' => $detail['reg'] ?? null,
-                    'callsign' => $detail['callsign'] ?? null,
-                    'flight' => $detail['flight'] ?? null,
-                    'operator' => $detail['operator'] ?? null,
-                    'operator_id' => $detail['operator_id'] ?? null,
-                    'last_updated_date' => now(),
-                ]
-            );
+            // if (!$detail) {
+            //     Log::info("Missing detail data for flight.");
+            //     continue;
+            // }
+         if (isset($detail) && ($detail['flight'] == $this->name)) {
+
+            FlightPosition::create([
+                'flight_id' => $this->flightId,
+                'label' => $flight['label'] ?? null,
+                'fr24_id' => $flight['id'] ?? null,
+                'type' => $flight['type'] ?? 'live',
+                'match' => $flight['match'] ?? null,
+                'lat' => $detail['lat'] ?? null,
+                'lon' => $detail['lon'] ?? null,
+                'schd_from' => $detail['schd_from'] ?? null,
+                'schd_to' => $detail['schd_to'] ?? null,
+                'ac_type' => $detail['ac_type'] ?? null,
+                'route' => $detail['route'] ?? null,
+                'logo' => $detail['logo'] ?? null,
+                'reg' => $detail['reg'] ?? null,
+                'callsign' => $detail['callsign'] ?? null,
+                'flight' => $detail['flight'] ?? null,
+                'operator' => $detail['operator'] ?? null,
+                'operator_id' => $detail['operator_id'] ?? null,
+                'last_updated_date' => now(),
+            ]);
+        }
+            
         }
         // dd($this->name);
         // set_time_limit(0);

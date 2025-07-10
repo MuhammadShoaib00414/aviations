@@ -237,6 +237,11 @@
                                     <input class="input rounded target-time-limit" id="timeLimit"
                                         value="{{ $library->readAndSign->first()->time_limit ?? '' }}">
                                 </div>
+                                <div class="col-12 d-flex mt-7">
+                                    <label for="document"class="w-150px">Attachment</label>
+                                    <input type="file" class="input rounded" id="document" name="document">
+                                    {{--                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit"> --}}
+                                </div>
                             </div>
                             <div class="modal-footer px-0 py-4">
                                 <button type="submit" class="submitButton me-0">Assign</button>
@@ -263,92 +268,92 @@
                     placeholder: "Select Deparment",
                 });
 
-            $('#departmentSelect').on('change', function() {
-                const $select = $(this);
-                const allOptions = $select.find('option:not([value="select-all"])');
-                const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
-                const allSelected = selectedOptions === allOptions.length;
-                console.log(selectedOptions);
+                $('#departmentSelect').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+                    console.log(selectedOptions);
 
-                if (allSelected) {
-                    $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
-                } else {
-                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
-                }
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
 
-                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
 
-                if (anyOptionUnselected) {
-                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
-                }
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                    }
 
-                if (selectedOptions > 0) {
-                    $select.next('span.select2').find('ul').html(
-                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
-                    );
-                } else {
-                    $select.next('span.select2').find('ul').html('');
-                }
-            });
-            $('#folder_id').select2({
-                placeholder: "Select Folder",
-            });
-
-            var selectAllCheckbox = document.getElementById('selectAll');
-            var locationCheckboxes = document.querySelectorAll('.dropdown-item:not(#selectAll)');
-            var locationInput = document.getElementById('location');
-            var folderSelect = document.getElementById('folder_id');
-
-            // Function to update the input field with selected locations
-            function updateLocationInput() {
-                var selectedLocations = [];
-                locationCheckboxes.forEach(function(checkbox) {
-                    if (checkbox.checked) {
-                        var label = checkbox.nextElementSibling.textContent;
-                        selectedLocations.push(label);
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
                     }
                 });
-                locationInput.value = selectedLocations.join(', ');
-            }
-
-            // Function to set the selected folder in the dropdown
-            function updateFolderSelect() {
-                // Set the folder dropdown to the selected folder
-                var selectedFolderId = "{{ $library->folder_id ?? '' }}";
-                if (selectedFolderId) {
-                    folderSelect.value = selectedFolderId;
-                }
-            }
-
-            // Initialize the input field with selected locations
-            updateLocationInput();
-
-            // Initialize the folder select with the selected folder
-            updateFolderSelect();
-
-            selectAllCheckbox.addEventListener('change', function() {
-                locationCheckboxes.forEach(function(checkbox) {
-                    checkbox.checked = selectAllCheckbox.checked;
+                $('#folder_id').select2({
+                    placeholder: "Select Folder",
                 });
-                updateLocationInput(); // Update the input field when "Select All" is toggled
-            });
 
-            locationCheckboxes.forEach(function(checkbox) {
-            checkbox.addEventListener('change', function() {
-                if (!this.checked) {
-                    selectAllCheckbox.checked = false;
-                } else {
-                    var allChecked = true;
-                    locationCheckboxes.forEach(function(locationCheckbox) {
-                        if (!locationCheckbox.checked) {
-                            allChecked = false;
+                var selectAllCheckbox = document.getElementById('selectAll');
+                var locationCheckboxes = document.querySelectorAll('.dropdown-item:not(#selectAll)');
+                var locationInput = document.getElementById('location');
+                var folderSelect = document.getElementById('folder_id');
+
+                // Function to update the input field with selected locations
+                function updateLocationInput() {
+                    var selectedLocations = [];
+                    locationCheckboxes.forEach(function(checkbox) {
+                        if (checkbox.checked) {
+                            var label = checkbox.nextElementSibling.textContent;
+                            selectedLocations.push(label);
                         }
                     });
-                    selectAllCheckbox.checked = allChecked;
+                    locationInput.value = selectedLocations.join(', ');
                 }
-                updateLocationInput(); // Update the input field when any checkbox is toggled
-            });
-            });
+
+                // Function to set the selected folder in the dropdown
+                function updateFolderSelect() {
+                    // Set the folder dropdown to the selected folder
+                    var selectedFolderId = "{{ $library->folder_id ?? '' }}";
+                    if (selectedFolderId) {
+                        folderSelect.value = selectedFolderId;
+                    }
+                }
+
+                // Initialize the input field with selected locations
+                updateLocationInput();
+
+                // Initialize the folder select with the selected folder
+                updateFolderSelect();
+
+                selectAllCheckbox.addEventListener('change', function() {
+                    locationCheckboxes.forEach(function(checkbox) {
+                        checkbox.checked = selectAllCheckbox.checked;
+                    });
+                    updateLocationInput(); // Update the input field when "Select All" is toggled
+                });
+
+                locationCheckboxes.forEach(function(checkbox) {
+                    checkbox.addEventListener('change', function() {
+                        if (!this.checked) {
+                            selectAllCheckbox.checked = false;
+                        } else {
+                            var allChecked = true;
+                            locationCheckboxes.forEach(function(locationCheckbox) {
+                                if (!locationCheckbox.checked) {
+                                    allChecked = false;
+                                }
+                            });
+                            selectAllCheckbox.checked = allChecked;
+                        }
+                        updateLocationInput(); // Update the input field when any checkbox is toggled
+                    });
+                });
             });
 
             $('#toggleInputButton').change(function() {
@@ -391,11 +396,14 @@
                 if (isChecked === true) {
                     var department_id = $('#departmentSelect').val();
                     var position_id = $('#positionSelect').val(); // This returns an array
-                    var employee_id = $('#employeeSelect').val(); // This returns an array
+                    var employee_id = $('#employeeSelect').val();
+                    attachment = $('#document')[0].files[0];
+                    // This returns an array
                 } else {
                     department_id = null;
                     position_id = null;
                     employee_id = null;
+                    attachment = null;
                 }
                 // // Inside modal fields
                 // var department_id = $('#departmentSelect').val();
@@ -404,31 +412,94 @@
 
                 console.log('The selected locations are', selectedLocations);
 
-                var data = {
-                    id: id,
-                    location: selectedLocations,
-                    name: name,
-                    abbr: abb,
-                    folder_id: folder_id,
-                    new_folder: new_folder,
-                    type: type,
-                    issue_date: issue_date,
-                    effective_date: effective_date,
-                    edition: edition,
-                    details: details,
-                    selectedUser: selectedUser,
-                    timeLimit: timeLimit,
-                    assigned_by: assignedBy,
-                    department_id: department_id,
-                    position_id: position_id,
-                    employee_id: employee_id,
-                    toggleInputButton: isChecked
-                };
+                // var data = {
+                //     id: id,
+                //     location: selectedLocations,
+                //     name: name,
+                //     abbr: abb,
+                //     folder_id: folder_id,
+                //     new_folder: new_folder,
+                //     type: type,
+                //     issue_date: issue_date,
+                //     effective_date: effective_date,
+                //     edition: edition,
+                //     details: details,
+                //     selectedUser: selectedUser,
+                //     timeLimit: timeLimit,
+                //     assigned_by: assignedBy,
+                //     department_id: department_id,
+                //     position_id: position_id,
+                //     employee_id: employee_id,
+                //     toggleInputButton: isChecked
+                // };
+
+                var formData = new FormData();
+
+
+                formData.append('id', id);
+                formData.append('name', name);
+                formData.append('abbr', abb);
+                formData.append('folder_id', folder_id);
+                formData.append('new_folder', new_folder);
+                formData.append('type', type);
+                formData.append('issue_date', issue_date);
+                formData.append('effective_date', effective_date);
+                formData.append('edition', edition);
+                formData.append('details', details);
+                formData.append('timeLimit', timeLimit);
+                formData.append('assigned_by', assignedBy);
+                formData.append('toggleInputButton', isChecked);
+
+                if (Array.isArray(selectedLocations)) {
+                    selectedLocations.forEach(loc => {
+                        formData.append('location[]', loc);
+                    });
+                } else {
+                    formData.append('location', selectedLocations);
+                }
+
+                if (Array.isArray(selectedUser)) {
+                    selectedUser.forEach((user, index) => {
+                        formData.append('selectedUser[]', user);
+                    });
+                } else {
+                    formData.append('selectedUser', selectedUser);
+                }
+
+                if (Array.isArray(department_id)) {
+                    department_id.forEach(id => {
+                        formData.append('department_id[]', id);
+                    });
+                } else {
+                    formData.append('department_id', department_id);
+                }
+
+                if (Array.isArray(employee_id)) {
+                    employee_id.forEach(id => {
+                        formData.append('employee_id[]', id);
+                    });
+                } else {
+                    formData.append('employee_id', employee_id);
+                }
+
+                if (Array.isArray(position_id)) {
+                    position_id.forEach(id => {
+                        formData.append('position_id[]', id);
+                    });
+                } else {
+                    formData.append('position_id', position_id);
+                }
+
+                if (attachment) {
+                    formData.append('document', attachment);
+                }
 
                 $.ajax({
                     type: 'POST',
                     url: '{{ route('admin.store_library') }}', // Ensure this route exists
-                    data: data,
+                    data: formData,
+                    processData: false,
+                    contentType: false,
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },

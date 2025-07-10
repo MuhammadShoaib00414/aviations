@@ -10,7 +10,7 @@ class Sla extends Model
     use HasFactory;
 
     protected $table = "airline_sla";
-    
+
     protected $fillable = [
         'id',
         'airport_id',

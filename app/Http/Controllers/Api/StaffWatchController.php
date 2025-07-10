@@ -108,10 +108,10 @@ class StaffWatchController extends Controller
                 $query->where('airport_id', $airportId_id);
             })
             ->where('is_active', 1)
+            ->orderBy('name')
             ->get();
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
-        $a = 0;
         $i = 0;
         $lastEmpId = null;
         foreach ($employees as $key => $employee) {
@@ -188,13 +188,17 @@ class StaffWatchController extends Controller
                             $displayStdSta      = "";
                             $service_type       = '';
                             if ($roster_service_data->roster_type_id == 2) {
-                                $service_type   = 'F';
-                                $service        = $roster_service_data->empService;
+                                $service_type   = 'O';
+                                // $service        = $roster_service_data->empService;
+                                $service        = $roster_service_data->servicesairlinestaffwatch;
                                 $roster_flight  = $roster_service_data->empflight;
                                 $condition      = $roster_service_data->empCondition->name ?? '';
                                 $remark         = $roster_service_data->remark ?? '';
+                                $time_in        =  Carbon::parse($roster_service_data->time_in)->format('H:i');
+                                $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
 
-                                $displayStdSta = "<b>{$condition}<br>{$remark}</b>";
+                                $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
+                                $condition_name = "<b>{$condition} {$remark}</b>";
                             }
                             if ($roster_service_data->dep_service > 0) {
                                 $displayStdSta = "<b>{$displayDepartureTime}</b>";
@@ -215,15 +219,13 @@ class StaffWatchController extends Controller
                             $teminal_name = $roaster_flight->teminal_name ?? '';
                             $is_break = $roaster_flight->is_break ?? 0;
                             if ($employee->id !== $lastEmpId) {
-                                $i++;
-                                $numb = $i;
                                 $lastEmpId = $employee->id;
                             }
                             $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $teminal_name, $is_break);
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
-                                "group" => "<a data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$numb} {$employee_name}</a>",
+                                "group" => "<a data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
                                 'className' => $abbr,
                                 'content' => "<div id='employee-{$employee->id}' data-item='employee' data-airline_id='{$airline_id}' data-department_id='{$department_id}' data-name='{$employee_name}' data-roster_service_client_id='{$roster_service_data->id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'>{$display}</div>"
                             ];
@@ -237,9 +239,7 @@ class StaffWatchController extends Controller
             if ($employee->notAvailable->count() > 0) {
                 if (isset($roster_services) && $roster_services->count() > 0) {
                     $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
-                    //$i=$i-1;
                 } else {
-                    $numb = $a = $a + 1;
                     $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
                 }
                 foreach ($employee->notAvailable as $not_avilable) {
@@ -251,7 +251,7 @@ class StaffWatchController extends Controller
                     $jsonData[] = [
                         'start_date' => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
                         'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
-                        "group" => "<a {$group} class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$numb} {$employee_name}</a>",
+                        "group" => "<a {$group} class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
                         'className' => "leave",
                         'content' => "<div id='employee-{$employee->id}' data-item='employee' data-location='{$airport_name}' data-department_id='{$department_id}' data-name='{$employee_name}' data-leave='NOT AVAILABLE' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline='' class='row fw-flight-item' onclick='openModal(this)'>
                                         <div class='col-12 flightStandard'>
@@ -266,7 +266,13 @@ class StaffWatchController extends Controller
 
             // Add employee to the timeline
             if ($is_unassigned === true) {
-                $conut = $a + 1;
+                
+                $end_datetimenew= Carbon::parse($request->get('end_date'));;
+                if ($end_datetimenew->hour < 12) {
+                    $end_datetimenew=  $end_datetimenew->addHours(12);
+                }
+                $end_datetimenew           = [(string)$end_datetimenew->year, $end_datetimenew->month - 1, (string)$end_datetimenew->day, (string)$end_datetimenew->hour, $endDate->minute, 0];
+                
                 $jsonData[] = [
                     'start_date'    => $start_datetime,
                     'end_date'      => $end_datetime,
@@ -278,7 +284,6 @@ class StaffWatchController extends Controller
                                     </div>
                                 </div>"
                 ];
-                $a++;
             }
         }
 
@@ -692,7 +697,7 @@ class StaffWatchController extends Controller
             ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, actual_time_in, actual_time_out)) AS total_difference_in_minutes'))
             ->value('total_difference_in_minutes');
         $employeeDetails = Employee::with('staffAirlineServices.airline')->where('id', $employee_id)->first();
-        $groupedServices = $employeeDetails->user->staffAirlineServices->groupBy(function ($service) {
+        $groupedServices = $employeeDetails->staffAirlineServices->groupBy(function ($service) {
             return $service->airline ? $service->airline->id : null;
         });
         return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices', 'actualMinuts', 'employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date'));

@@ -41,6 +41,42 @@
         background: #f8f9fa;
         border-top: 1px solid #dee2e6;
     }
+
+    #addNewAsset .select2-container .select2-selection--single {
+        width: 284px !important
+    }
+
+    #UnassignStaff .select2-container .select2-selection--single {
+        width: 293px !important
+    }
+
+    #EditAsset .select2-container .select2-selection--single {
+        width: 284px !important
+    }
+
+    #EditallocateStaff .select2-container .select2-selection--single {
+        width: 293px !important
+    }
+
+    #AddallocateStaff .select2-container .select2-selection--single {
+        width: 293px !important
+    }
+
+    #AddAllocateEquipmentStaff .select2-container .select2-selection--single {
+        width: 293px !important
+    }
+
+    #EditAllocateEquipmentStaff .select2-container .select2-selection--single {
+        width: 293px !important
+    }
+
+    #addNewEquipment .select2-container .select2-selection--single {
+        width: 194px !important
+    }
+
+    #ditEquipment .select2-container .select2-selection--single {
+        width: 194px !important
+    }
 </style>
 <div class="row">
     @can('Asset List Create')
@@ -715,7 +751,7 @@
                             </div>
                         </div> --}}
                         </div>
-                        <div class="d-flex mt-3">
+                        <div class="d-flex mt-7">
                             <input class="h-15px w-15px" type="checkbox" name="flexCheckstaff" id="flexCheckDefault2"
                                 value="">
                             <label class="form-check-label bg-transparent mt-0 fs-5 text-dark" for="flexCheckDefault">
@@ -1145,8 +1181,9 @@
                         <div class="col-sm-12 d-flex mt-7">
                             <label class="w-250px">Returned From</label>
                             <div class="input-group">
+                                
                                 <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="" name="returned_from" readonly="">
+                                    value="" name="returned_from" readonly="" id="ReturnedForm">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-7">
@@ -1791,7 +1828,8 @@
                             '<div class="airport-option">' +
                             '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') +
                             '</span> | ' +
-                            '<span class="airport-option-icao">' + (option.element.dataset.position || ' ') +
+                            '<span class="airport-option-position">' + (option.element.dataset.position ||
+                                ' ') +
                             '</span> | ' +
                             '<span class="airport-option-name">' + option.element.dataset.name + '</span>' +
                             '</div>'
@@ -1859,6 +1897,7 @@
             AssetInitializeMultiSelect('#AssetAssigEmployeeId', '#AddallocateStaff');
             AssetInitializeMultiSelect('#EditAssetAssigEmployeeId', '#EditallocateStaff');
             AssetInitializeMultiSelect('#SpecificAssetAssigEmployeeId', '#SpecificallocateStaff')
+            
 
             // Grab Horizontally Scroll Function Here
             function enableHorizontalScrollOnDrag($wrapper) {
@@ -2607,7 +2646,7 @@
 
                 $('#EditassetForm :input').not(
                         '[name="asset_type"], [name="asset_name"], [name="asset"], [name="manually_asset_id"]'
-                        )
+                    )
                     .each(
                         function() {
                             let name = $(this).attr('name');
@@ -2855,7 +2894,8 @@
 
 
                 $('#UnassignStaff').find('input[name="asset_name"]').val(rowData.asset_name);
-                $('#UnassignStaff').find('input[name="returned_from"]').val(rowData.employee);
+                $('#UnassignStaff').find('#ReturnedForm').val(rowData.staff_name)
+                    .trigger('change');
                 $('#UnassignStaff').find('input[name="asset_id"]').val(rowData.id);
 
             });

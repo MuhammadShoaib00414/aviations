@@ -92,7 +92,7 @@
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-ligh">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Apply for Leave {{ $employee->name }} {{ $airport_iata }}
+                    Apply for Leave 
 
                 </h5>
                 {{--                {{dd($employee)}} --}}

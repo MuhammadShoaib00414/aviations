@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\FlightDelays;
 use App\Models\ClientConfiguration;
 use Carbon\Carbon;
 use App\Models\User;
@@ -22,10 +23,34 @@ use App\Models\Admin\ReadAndSign;
 use App\Models\HRM\AttachLicense;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\StaffAttendance;
+use App\Models\Admin\DelayCode;
 use Spatie\Permission\Models\Role as ModelsRole;
+
+use Kreait\Firebase\Factory;
 
 class DashboardController extends Controller
 {
+    public function firebaseToken(Request $request)
+    {
+        $user = auth()->user();
+
+        if (!$user) {
+            return response()->json(['error' => 'Unauthenticated'], 401);
+        }
+
+        $uid = $user->id;
+        $name = $user->name;
+
+        $factory = (new Factory)->withServiceAccount(storage_path(config('firebase.fireabse_credentials')));
+        $auth = $factory->createAuth();
+
+        $customToken = $auth->createCustomToken($uid, ['name' => $name]);
+
+        return response()->json([
+            'firebase_token' => $customToken->toString()
+        ]);
+    }
+
     public function index(Request $request)
     {
 
@@ -38,8 +63,7 @@ class DashboardController extends Controller
 
 
         //            $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)->get();
-        $publicHolidays = PublicHoliday::where('user_id', \Auth::user()->id)
-            ->whereDate('date', '>=', $today)
+        $publicHolidays = PublicHoliday::whereDate('date', '>=', $today)
             ->orderBy('date', 'asc') // Optional: upcoming holidays first
             ->get();
 
@@ -49,13 +73,14 @@ class DashboardController extends Controller
             ->get()
             ->filter(function ($license) use ($today, $cutoffDate) {
                 try {
-                    $dex = Carbon::createFromFormat('d-M-Y', $license->dex);
+                    $dex = Carbon::createFromFormat('Y-m-d', $license->dex);
                     return $dex->between($today, $cutoffDate);
                 } catch (\Exception $e) {
                     return false; // skip if date is invalid
                 }
             });
 
+        //        dd($licenceAproval);
 
         $leaves = Leave::with('leaveType')->where('employee_id', $employee->id)->get();
 
@@ -564,6 +589,223 @@ class DashboardController extends Controller
             'endDate'
         ));
     }
+
+
+    public function fetchTotalFlights(Request $request)
+    {
+
+        $startDate = Carbon::parse($request->start_date)->startOfDay();
+        $endDate = Carbon::parse($request->end_date)->endOfDay();
+
+
+        // Handling airports
+        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+
+
+        $flights = Flight::with([
+            'flightDelays',
+        ])->where('status', 'Active')
+            ->whereNotNull('airline_id')
+            ->whereNull('deleted_at')
+            ->whereBetween('flight_datetime', [$startDate, $endDate])
+            ->where(function ($query) use ($handlingAirportIds) {
+                $query->whereIn('departure_airport_id', $handlingAirportIds)
+                    ->orWhereIn('arrival_airport_id', $handlingAirportIds);
+            })
+            ->whereExists(function ($subQuery) {
+                $subQuery->selectRaw(1)
+                    ->from('airline_otp_settings')
+                    ->whereColumn('airline_otp_settings.airline_id', 'flights.airline_id')
+                    ->where(function ($inner) {
+                        $inner->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
+                            ->orWhereColumn('airline_otp_settings.airport_id', 'flights.arrival_airport_id');
+                    })
+                    ->where(function ($inner) {
+                        $inner->where('airline_otp_settings.call_sign_operator', true)
+                            ->orWhere(function ($q) {
+                                $q->where('airline_otp_settings.call_sign_operator', true)
+                                    ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
+                            });
+                    });
+            })
+
+            ->get(['id', 'departure_airport_id', 'arrival_airport_id', 'airline_id', 'atd', 'std', 'ata', 'sta']);
+
+
+        // - Arrival
+
+        $arrivalTotal = 0;
+        $arrivalOnTime = 0;
+        $totalArrDelayedFlights = 0;
+        $arrControllableDelayCount = 0;
+        $arrUncontrollableDelayCount = 0;
+        $totalArrDelayMinutes = 0;
+
+        foreach ($flights as $flight) {
+            if (in_array($flight->arrival_airport_id, $handlingAirportIds)) {
+
+                $arrivalTotal++;
+                if ($flight->ata && $flight->sta) {
+                    $actual = Carbon::parse($flight->ata);
+                    $scheduled = Carbon::parse($flight->sta);
+
+                    $differenceInMinutes = $actual->diffInMinutes($scheduled, true);
+
+                    if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
+                        $arrivalOnTime++;
+                    }
+                }
+
+
+                foreach ($flight->flightDelays as $delay) {
+                    $data = DelayCode::where('flight_delay_id', $delay->id)
+                        ->select('id', 'group_type')->first();
+
+                    if ($data) {
+                        if ($data->group_type === 'controllable_delays') {
+                            $arrControllableDelayCount++;
+                        } elseif ($data->group_type === 'uncontrollable_delays') {
+                            $arrUncontrollableDelayCount++;
+                        }
+                    }
+
+                    // sum of delay min
+                    if (!empty($delay->delay_date)) {
+                        $minutes = $this->convertDelayToMinutes($delay->delay_date);
+                        $totalArrDelayMinutes += $minutes;
+                    }
+
+                    // Count Data
+                    $totalArrDelayedFlights++;
+                }
+            }
+        }
+
+
+        $arrAverageDelayMin = $totalArrDelayedFlights > 0 ? round($totalArrDelayMinutes / $totalArrDelayedFlights, 2) : 0;
+        $onTimeArrAverage = $arrivalTotal > 0 ? round(($arrivalOnTime / $arrivalTotal) * 100, 2) : 0;
+        $controllableArrDelayPercentage = $arrivalTotal > 0 ? round(($arrControllableDelayCount / $arrivalTotal) * 100, 2) : 0;
+        $uncontrollableArrDelayPercentage = $arrivalTotal > 0 ? round(($arrUncontrollableDelayCount / $arrivalTotal) * 100, 2) : 0;
+
+        // Departure
+        // === DEPARTURE STATS ===
+        $departureTotal = 0;
+        $departureOnTime = 0;
+        $totalDepDelayedFlights = 0;
+        $depControllableDelayCount = 0;
+        $depUncontrollableDelayCount = 0;
+        $totalDepDelayMinutes = 0;
+
+        foreach ($flights as $flight) {
+            if (in_array($flight->departure_airport_id, $handlingAirportIds)) {
+
+
+                if ($flight->atd && $flight->std) {
+                    $actual = Carbon::parse($flight->atd);
+                    $scheduled = Carbon::parse($flight->std);
+
+
+                    $differenceInMinutes = $actual->diffInMinutes($scheduled, true);
+
+                    if ($differenceInMinutes === 0 || $differenceInMinutes < 0) {
+                        $departureOnTime++;
+                    }
+
+                    $departureTotal++;
+
+
+                    foreach ($flight->flightDelays as $delay) {
+                        $data = DelayCode::where('flight_delay_id', $delay->id)
+                            ->select('id', 'group_type')->first();
+
+                        if ($data) {
+                            if ($data->group_type === 'controllable_delays') {
+                                $depControllableDelayCount++;
+                            } elseif ($data->group_type === 'uncontrollable_delays') {
+                                $depUncontrollableDelayCount++;
+                            }
+                        }
+
+                        // sum of delay min
+                        if (!empty($delay->delay_date)) {
+                            $minutes = $this->convertDelayToMinutes($delay->delay_date);
+                            $totalDepDelayMinutes += $minutes;
+                        }
+
+                        $totalDepDelayedFlights++;
+                    }
+                }
+            }
+        }
+
+
+        $depAverageDelayMin = $totalDepDelayedFlights > 0 ? round($totalDepDelayMinutes / $totalDepDelayedFlights, 2) : 0;
+        $onTimeDepAverage = $departureTotal > 0 ? round(($departureOnTime / $departureTotal) * 100, 2) : 0;
+        $controllableDepDelayPercentage = $departureTotal > 0 ? round(($depControllableDelayCount / $departureTotal) * 100, 2) : 0;
+        $uncontrollableDepDelayPercentage = $departureTotal > 0 ? round(($depUncontrollableDelayCount / $departureTotal) * 100, 2) : 0;
+
+
+        $tableView = view(
+            ' pages.dashboards.partials.totalFlight',
+            compact(
+                'arrivalTotal',
+                'arrAverageDelayMin',
+                'onTimeArrAverage',
+                'controllableArrDelayPercentage',
+                'uncontrollableArrDelayPercentage',
+                'totalArrDelayedFlights',
+                'departureTotal',
+                'depAverageDelayMin',
+                'onTimeDepAverage',
+                'controllableDepDelayPercentage',
+                'uncontrollableDepDelayPercentage',
+                'totalDepDelayedFlights',
+                'startDate',
+                'endDate'
+            )
+        )->render();
+
+        return response()->json([
+            'data' => $tableView,
+            'arrivalTotal' => $arrivalTotal,
+            'arrAverageDelayMin' => $arrAverageDelayMin,
+            'onTimeArrAverage' => $onTimeArrAverage,
+            'controllableArrDelayPercentage' => $controllableArrDelayPercentage,
+            'uncontrollableArrDelayPercentage' => $uncontrollableArrDelayPercentage,
+            'totalArrDelayedFlights' => $totalArrDelayedFlights,
+            'departureTotal' => $departureTotal,
+            'depAverageDelayMin' => $depAverageDelayMin,
+            'onTimeDepAverage' => $onTimeDepAverage,
+            'controllableDepDelayPercentage' => $controllableDepDelayPercentage,
+            'uncontrollableDepDelayPercentage' => $uncontrollableDepDelayPercentage,
+            'totalDepDelayedFlights' => $totalDepDelayedFlights,
+        ]);
+
+
+        //        return view('pages.dashboards.partials.totalFlight', compact(
+        //        'arrivalTotal',  'arrAverageDelayMin', 'onTimeArrAverage', 'controllableArrDelayPercentage',
+        //         'uncontrollableArrDelayPercentage',  'totalArrDelayedFlights',
+        //        'departureTotal', 'depAverageDelayMin','onTimeDepAverage', 'controllableDepDelayPercentage',
+        //         'uncontrollableDepDelayPercentage', 'totalDepDelayedFlights', 'startDate', 'endDate'
+        //        ));
+    }
+
+
+    function convertDelayToMinutes($value)
+    {
+        $value = trim($value);
+
+        // If length is 4 and all digits: assume HHMM
+        if (ctype_digit($value) && strlen($value) === 4) {
+            $hours = intval(substr($value, 0, 2));
+            $minutes = intval(substr($value, 2, 2));
+            return ($hours * 60) + $minutes;
+        }
+
+        // Otherwise, treat as raw minutes
+        return is_numeric($value) ? intval($value) : 0;
+    }
+
 
     // Fetch Attendance
     public function fetchAttendance(Request $request)

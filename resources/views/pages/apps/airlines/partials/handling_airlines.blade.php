@@ -1,4 +1,4 @@
-@can('Airline Create')
+@can('Airline Operator Create')
     <div class="add-button  col-11  col-lg-2  text-md-start">
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
             data-bs-target="#addairline">
@@ -102,16 +102,16 @@
                 <div class="modal-body py-2">
                     <div class="row">
                         <div class="col-sm-12 d-flex mt-5">
-                            <label class="w-175px">Enter ICAO Code</label>
+                            <label class="w-175px">Enter ICAO Code <strong style="color: red">*</strong></label>
                             <div class="input-group">
-                                <input required="" type="text" name="icao" autocomplete="off"
-                                    class="input rounded" value="">
+                                <input required="" type="text" name="icao" id="ICAOCode"
+                                    autocomplete="off" class="input rounded" value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-7 mb-3">
                             <label class="w-175px">Enter IATA Code</label>
                             <div class="input-group">
-                                <input required="" type="text" name="iata" autocomplete="off"
+                                <input type="text" name="iata" id="IATACode" autocomplete="off"
                                     class="input rounded" value="">
                             </div>
                         </div>
@@ -130,7 +130,20 @@
 
 @push('scripts')
     <script>
+        $('#ICAOCode').on('input', function() {
+            let cleanVal = $(this).val().replace(/[^A-Za-z]/g, '').toUpperCase();
+            $(this).val(cleanVal.substring(0, 3));
+        });
+
+        $('#IATACode').on('input', function() {
+            let cleanVal = $(this).val().replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+            $(this).val(cleanVal.substring(0, 2));
+        });
+
         $(document).on('change', '#ahaSwitch', function() {
+
+
+
             if ($(this).is(':checked')) {
                 edit_airline_handling_airports();
                 $("#edit_airline_handling_airports").click();
@@ -148,7 +161,7 @@
 
                 setTimeout(function() {
                     $('#kt_table_handling_airline_listing').DataTable().columns.adjust().responsive
-                .recalc();
+                        .recalc();
                 }, 500);
             }
         });

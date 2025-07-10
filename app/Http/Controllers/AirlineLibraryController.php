@@ -56,6 +56,7 @@ class AirlineLibraryController extends Controller
 
         if ($request->ajax()) {
             $libraries = DB::table('library')
+                ->latest()
                 ->leftJoin('read_and_sign', 'library.id', '=', 'read_and_sign.library_id')
                 ->select(
                     'library.id',
@@ -112,6 +113,15 @@ class AirlineLibraryController extends Controller
                 ->addIndexColumn()
                 ->addColumn('location', function ($row) {
                     return $row->location;
+                })
+                ->addColumn('created_at', function ($row) {
+                    return $row->created_at != null ? Carbon::parse($row->created_at)->format('Y-m-d H:i') : '';
+                })
+                ->addColumn('updated_at', function ($row) {
+                    return $row->updated_at != null ? Carbon::parse($row->updated_at)->format('Y-m-d H:i') : '';
+                })
+                ->addColumn('uploaded_at', function ($row) {
+                    return $row->uploaded_at != null ? Carbon::parse($row->uploaded_at)->format('Y-m-d H:i') : '';
                 })
                 ->addColumn('actions', function ($row) {
                     $editUrl = route('admin.edit-airline-library', $row->id);
@@ -176,7 +186,7 @@ class AirlineLibraryController extends Controller
             'effective_date' => 'nullable|date',
             'edition' => 'nullable|string',
             'details' => 'nullable|string',
-            'department_id' => 'nullable|integer',
+            'department_id' => 'nullable|array',
             'position_id' => 'nullable|array',
             'employee_id' => 'nullable|array',
             'id' => 'nullable|integer',
@@ -220,7 +230,6 @@ class AirlineLibraryController extends Controller
             $library = Library::findOrFail($request->input('id'));
 
             // Save User Activity Here
-
             $oldLocation = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->ToArray();
             $oldairports = Airport::whereIn('id', $oldLocation)->pluck('iata_code')->toArray();
             $oldFolder = $library->folder_id != null ? LibraryClosure::find($library->folder_id) : null;
@@ -232,7 +241,7 @@ class AirlineLibraryController extends Controller
             $positionIds = $oldReadAndSign->pluck('position_id')->unique()->toArray();
             $employeeIds = $oldReadAndSign->pluck('employee_id')->unique()->toArray();
 
-            $olddepartments = Department::whereIn('id', $departmentIds)->first();
+            $olddepartments = Department::whereIn('id', $departmentIds)->pluck('name')->toArray();
             $oldpositions = Position::whereIn('id', $positionIds)->pluck('name')->toArray();
             $oldemployees = Employee::whereIn('id', $employeeIds)->pluck('name')->toArray();
 
@@ -250,17 +259,20 @@ class AirlineLibraryController extends Controller
                 'Type' => $library->type ? $library->type : '',
                 'Issue Date' => $library->issue_date ? Carbon::parse($library->issue_date)->format('Y-m-d') : '',
                 'Effective Date' => $library->effective_date ? Carbon::parse($library->effective_date)->format('Y-m-d') : '',
-                'Read & Sign' => $olddepartments ? ucwords($olddepartments->name) : '',
+                'Read & Sign' => !empty($olddepartments) ? implode(',', $olddepartments) : '',
                 'Position' => $oldpositions ? implode(',', $oldpositions) : '',
                 'Employee' => $oldemployees ? implode(',', $oldemployees) : '',
-                'Sign By' => $oldReadAndSign != null && $oldReadAndSign[0]['time_limit'] != null  ? Carbon::parse($oldReadAndSign[0]['time_limit'])->format('Y-m-d') : '',
+                'Sign By' => !empty($oldReadAndSign) ?
+                    ((isset($oldReadAndSign[0]['time_limit']) && $oldReadAndSign[0]['time_limit'] != null) ?
+                        Carbon::parse($oldReadAndSign[0]['time_limit'])->format('Y-m-d') : '') : '',
+                'Attachment' => $library->document != null ? '✅' : '❌',
                 'Edition No' => $library->edition_no ? $library->edition_no : '',
                 'Details/Notes' => $library->details ? ucwords($library->details) : ''
             ];
 
             $newairport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
             $newlibraryClosure = LibraryClosure::find($OldFolderID);
-            $newdepartment = !empty($request->department_id) ? Department::find($request->department_id) : null;
+            $newdepartment = !empty($request->department_id) ? Department::whereIn('id', $request->department_id)->pluck('name')->toArray() : null;
             $newposition = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
             $newReademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
 
@@ -274,10 +286,11 @@ class AirlineLibraryController extends Controller
                 'Type' => $validatedData['type'] ? $validatedData['type'] : '',
                 'Issue Date' => $validatedData['issue_date'] ?  Carbon::parse($validatedData['issue_date'])->format('Y-m-d') : '',
                 'Effective Date' => $request->effective_date ? Carbon::parse($request->effective_date)->format('Y-m-d') : '',
-                'Read & Sign' => $newdepartment ? ucwords($newdepartment->name) : '',
+                'Read & Sign' => !empty($newdepartment) ? implode(', ', $newdepartment) : '',
                 'Position' => $newposition ? implode(',', $newposition) : '',
                 'Employee' => $newReademployee ? implode(',', $newReademployee) : '',
                 'Sign By' => $request->filled('timeLimit') ? Carbon::parse($request->timeLimit)->format('Y-m-d') : '',
+                'Attachment' => $request->hasFile('document') ? '✅' : '❌',
                 'Edition No' => $validatedData['edition'] ? $validatedData['edition'] : '',
                 'Details/Notes' => $validatedData['details'] ? $validatedData['details'] : '',
             ];
@@ -319,7 +332,8 @@ class AirlineLibraryController extends Controller
                         'action' =>  'Updated',
                         'createdValue' =>  $previousValues,
                         'updatedValue' =>   $updatedValues,
-                        'name' => ucwords($request->name)
+                        'name' => ucwords($request->name),
+                        'airlineId' => $request->input('airline_id'),
                     ]
                 );
             }
@@ -327,14 +341,33 @@ class AirlineLibraryController extends Controller
 
 
             $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
+            if ($request->hasFile('document')) {
+                $file = $request->file('document');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('storage/attachment'), $filename);
+                $library->document = $filename;
+                $library->uploaded_at = now();
+                $library->uploaded_by_user = $name;
+                $library->save();
+            }
         } else {
             $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
+
+            if ($request->hasFile('document')) {
+                $file = $request->file('document');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('storage/attachment'), $filename);
+                $library->document = $filename;
+                $library->uploaded_at = now();
+                $library->uploaded_by_user = $name;
+                $library->save();
+            }
 
             // Save User Activity Here
 
             $airport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
             $libraryClosure = LibraryClosure::find($OldFolderID);
-            $department = !empty($request->department_id) ? Department::find($request->department_id) : null;
+            $department = !empty($request->department_id) ? Department::whereIn('id', $request->department_id)->pluck('name')->toArray() : null;
             $position = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
             $Reademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
 
@@ -347,10 +380,11 @@ class AirlineLibraryController extends Controller
                 ['key' => 'Type', 'value' => $validatedData['type'] ? $validatedData['type'] : ''],
                 ['key' => 'Issue Date', 'value' =>  $validatedData['issue_date'] ?  Carbon::parse($validatedData['issue_date'])->format('Y-m-d') : ''],
                 ['key' => 'Effective Date', 'value' => $validatedData['effective_date'] ?  Carbon::parse($validatedData['effective_date'])->format('Y-m-d') : ''],
-                ['key' => 'Read & Sign', 'value' => $department ? ucwords($department->name) : ''],
+                ['key' => 'Read & Sign', 'value' => !empty($department) ? implode(', ', $department) : ''],
                 ['key' => 'Position', 'value' => $position ? implode(', ', $position) : ''],
                 ['key' => 'Employee', 'value' => $Reademployee ? implode(', ', $Reademployee) : ''],
                 ['key' => 'Sign by', 'value' => $request->timeLimit ? Carbon::parse($request->timeLimit)->format('Y-m-d') : ''],
+                ['key' => 'Attachment', 'value' => $request->hasFile('document') ? '✅' : '❌'],
                 ['key' => 'Edition No', 'value' => $validatedData['edition'] ? $validatedData['edition'] : ''],
                 ['key' => 'Details/Notes', 'value' => $validatedData['details'] ? $validatedData['details'] : ''],
 
@@ -365,7 +399,8 @@ class AirlineLibraryController extends Controller
                     'moduleId' =>  $module->id,
                     'action' =>  'Created',
                     'createdValue' =>  $CreatedValue,
-                    'name' => ucwords($request->name)
+                    'name' => ucwords($request->name),
+                    'airlineId' => $request->input('airline_id'),
                 ]
             );
 
@@ -381,7 +416,7 @@ class AirlineLibraryController extends Controller
                 'url' => url('/airline-library-index/' . $request->airline_id),
                 'document' => null,
             ]);
-            $employees = HRMEmployee::whereIn('id', $request->employee_id)->get();
+            $employees = !empty($request->employee_id) ? HRMEmployee::whereIn('id', $request->employee_id)->get() : [];
 
             foreach ($employees as $employee) {
                 $Nuser = User::where('id', $employee->user_id)->first();
@@ -419,10 +454,12 @@ class AirlineLibraryController extends Controller
             ]);
         }
 
+
         // Handle Read and Sign assignments based on the conditions
         $library->readAndSign()->delete(); // Clear existing assignments
 
         $employees = collect();
+
 
         if (!empty($validatedData['department_id'])) {
             // Scenario 1: Only Department Selected
@@ -446,6 +483,8 @@ class AirlineLibraryController extends Controller
             }
 
 
+
+
             if ($request->toggleInputButton == "true") {
                 // dd($request->toggleInputButton);
                 foreach ($employees as $employee) {
@@ -454,7 +493,7 @@ class AirlineLibraryController extends Controller
                         'user_id' => $employee->user_id,
                         'time_limit' => $time_limit,
                         'assigned_by' => $request->input('assigned_by'),
-                        'department_id' => $validatedData['department_id'],
+                        'department_id' => $employee->department_id,
                         'employee_id' => $employee->id,
                         'position_id' => $employee->designation_id,
                     ]);
@@ -569,7 +608,7 @@ class AirlineLibraryController extends Controller
                     return $row->created_by_user ?? '-';
                 })
                 ->addColumn('created_at', function ($row) {
-                    return $row->created_at;  // Show the creation date/time
+                    return Carbon::parse($row->created_at)->format('Y-m-d H:i');  // Show the creation date/time
                 })
                 ->rawColumns(['staff'])
                 ->make(true);
@@ -653,53 +692,53 @@ class AirlineLibraryController extends Controller
 
 
 
-//    public function airline_folder_save(Request $request)
-//    {
-//
-//        $validatedData = $request->validate([
-//            'id' => 'nullable',
-//            'airline_id' => 'required|exists:airline,id',
-//            'name' => 'required|string|max:255',
-//            'description' => 'nullable',
-//            'parent_id' => 'nullable|exists:libraries_folders,id',
-//        ]);
-//
-//        try {
-//            if ($request->id !== null) {
-//                // Update the existing folder
-//                $folder = LibraryClosure::findOrFail($request->id);
-//                $oldParentId = $folder->parent_id;
-//                $folder->update($validatedData);
-//
-//                if ($oldParentId !== $validatedData['parent_id']) {
-//                    // Update subfolders if the parent folder is changed
-//                    $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
-//                }
-//
-//                $message = 'Folder updated';
-//            } else {
-//                // Create a new folder
-//                $folder = LibraryClosure::create($validatedData);
-//                $message = $request->filled('parent_id') ? 'Subfoldercreated' : 'Foldercreated';
-//            }
-//
-//            Flasher::addSuccess($message);
-//
-//            return response()->json([
-//                'success' => true,
-//                'message' => $message,
-//                'folder' => $folder,
-//            ], 201);
-//        } catch (\Exception $e) {
-//            Flasher::addError('Error saving folder: ' . $e->getMessage());
-//
-//            return response()->json([
-//                'success' => false,
-//                'message' => 'Error saving folder',
-//                'error' => $e->getMessage(),
-//            ], 500);
-//        }
-//    }
+    //    public function airline_folder_save(Request $request)
+    //    {
+    //
+    //        $validatedData = $request->validate([
+    //            'id' => 'nullable',
+    //            'airline_id' => 'required|exists:airline,id',
+    //            'name' => 'required|string|max:255',
+    //            'description' => 'nullable',
+    //            'parent_id' => 'nullable|exists:libraries_folders,id',
+    //        ]);
+    //
+    //        try {
+    //            if ($request->id !== null) {
+    //                // Update the existing folder
+    //                $folder = LibraryClosure::findOrFail($request->id);
+    //                $oldParentId = $folder->parent_id;
+    //                $folder->update($validatedData);
+    //
+    //                if ($oldParentId !== $validatedData['parent_id']) {
+    //                    // Update subfolders if the parent folder is changed
+    //                    $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
+    //                }
+    //
+    //                $message = 'Folder updated';
+    //            } else {
+    //                // Create a new folder
+    //                $folder = LibraryClosure::create($validatedData);
+    //                $message = $request->filled('parent_id') ? 'Subfoldercreated' : 'Foldercreated';
+    //            }
+    //
+    //            Flasher::addSuccess($message);
+    //
+    //            return response()->json([
+    //                'success' => true,
+    //                'message' => $message,
+    //                'folder' => $folder,
+    //            ], 201);
+    //        } catch (\Exception $e) {
+    //            Flasher::addError('Error saving folder: ' . $e->getMessage());
+    //
+    //            return response()->json([
+    //                'success' => false,
+    //                'message' => 'Error saving folder',
+    //                'error' => $e->getMessage(),
+    //            ], 500);
+    //        }
+    //    }
 
     public function airline_folder_save(Request $request)
     {
@@ -711,6 +750,7 @@ class AirlineLibraryController extends Controller
             'parent_id' => 'nullable|exists:libraries_folders,id',
         ]);
 
+        $airline = Airline::find($request->airline_id);
         try {
             if ($request->id !== null) {
                 // Update the existing folder
@@ -720,14 +760,103 @@ class AirlineLibraryController extends Controller
 
                 if ($oldParentId !== $validatedData['parent_id']) {
                     // Update subfolders if the parent folder is changed
+
+                    // Save User Activity Here
+
+                    $oldParentFolder = $oldParentId ? LibraryClosure::find($oldParentId) : null;
+
+                    $oldValues = [
+                        'Parent Folder' => $oldParentFolder ? $oldParentFolder->name : 'N/A',
+                        'Name' => $folder->name ? $folder->name : 'N/A',
+                        'Description' => $folder->description ? $folder->description : 'N/A',
+                    ];
+
+                    $newParentFolder = $request->parent_id ? LibraryClosure::find($request->parent_id) : null;
+
+                    $newValues = [
+                        'Parent Folder' => $newParentFolder ? $newParentFolder->name : 'N/A',
+                        'Name' => $request->name ? $request->name : 'N/A',
+                        'Description' => $request->description ? $request->description : 'N/A',
+                    ];
+
+
+                    $changedValues = [];
+                    foreach ($newValues as $key => $newValue) {
+                        if ($oldValues[$key] != $newValue) {
+                            $changedValues[] = [
+                                'key' => $key,
+                                'old_value' => $oldValues[$key],
+                                'new_value' => $newValue
+                            ];
+                        }
+                    }
+
+
+                    if (!empty($changedValues)) {
+                        $module = Module::where('name', 'Airline Detail Library Folder')->first();
+
+
+                        $previousValues = [];
+                        $updatedValues = [];
+
+                        foreach ($changedValues as $change) {
+                            $previousValues[] = [
+                                'key' => $change['key'],
+                                'value' => $change['old_value']
+                            ];
+
+                            $updatedValues[] = [
+                                'key' => $change['key'],
+                                'value' => $change['new_value']
+                            ];
+                        }
+
+                        SaveUserActivity(
+                            [
+                                'moduleId' =>  $module->id,
+                                'action' =>  'Updated',
+                                'createdValue' =>  $previousValues,
+                                'updatedValue' =>   $updatedValues,
+                                'name' => $folder->name ? $folder->name : 'N/A',
+                                'airlineId' => $airline->id,
+                            ]
+                        );
+                    }
                     $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
                 }
 
-                $message = 'Folder updated';
+                $message = $request->filled('parent_id') ? 'Sub folder updated' : 'Folder updated';
             } else {
                 // Create a new folder
                 $folder = LibraryClosure::create($validatedData);
-                $message = $request->filled('parent_id') ? 'Subfoldercreated' : 'Foldercreated';
+
+                // Save User Activity Here
+
+
+                $ParentFolder = $request->filled('parent_id') ? LibraryClosure::find($request->parent_id) : null;
+
+                $CreatedValue = [
+                    ['key' => 'Parent Folder', 'value' =>  $ParentFolder ? $ParentFolder->name : 'N/A'],
+                    ['key' => 'Folder Name', 'value' =>  $request->name ? $request->name : 'N/A'],
+                    ['key' => 'Description', 'value' =>  $request->description ? $request->description : 'N/A'],
+                ];
+
+                $module = Module::where('name', 'Airline Detail Library Folder')->first();
+
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Created',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  $request->name ? $request->name : '',
+                        'airlineId' => $airline->id,
+                    ]
+                );
+
+
+                $message = $request->filled('parent_id') ? 'Sub folder created' : 'Folder created';
             }
 
             Flasher::addSuccess($message);

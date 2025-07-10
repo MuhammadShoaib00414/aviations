@@ -21,7 +21,7 @@
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-4">
+    <div class="col-sm-12 d-flex mt-7">
         <label class="w-125px" for="e_flight_number">Flight Number</label>
         <div class="input-group w-325px">
             @php
@@ -37,10 +37,10 @@
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-4">
+    <div class="col-sm-12 d-flex mt-7">
         <label class="w-125px" for="e_direction">Direction</label>
         <div class="input-group w-325px">
-            <select name="direction" id="e_direction" class="input rounded" required>
+            <select name="direction" id="e_direction" class="input rounded" >
                 <option value="">Select Direction</option>
                 <option {{ $flight_number->bound == 'In Bound' ? 'selected' : '' }} value="In Bound">In-Bound</option>
                 <option {{ $flight_number->bound == 'Out Bound' ? 'selected' : '' }} value="Out Bound">Out-Bound
@@ -51,11 +51,11 @@
 
     @if ($flight_number->bound == 'In Bound')
         <!-- Departure Airport Dropdown -->
-        <div class="col-sm-12 d-flex mt-4">
+        <div class="col-sm-12 d-flex mt-7">
             <label class="w-125px" for="e_departure_airport">Departure Airport</label>
             <div class="input-group w-325px">
                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true"
-                    data-placeholder="Select" id="e_departure_airport" name="departure_airport" required>
+                    data-placeholder="Select" id="e_departure_airport" name="departure_airport" >
                     <option value="">Select</option>
                     {{-- @foreach ($airports as $airport)
                         <option {{($flight_number->departure_airport_id == $airport->id)?"selected":""}} value="{{$airport->id}}">{{$airport->icao_code}} | {{$airport->iata_code}} | {{$airport->name}}</option>
@@ -72,11 +72,11 @@
         </div>
 
         <!-- Arrival Airport Dropdown -->
-        <div class="col-sm-12 d-flex mt-4">
+        <div class="col-sm-12 d-flex mt-7">
             <label class="w-125px" for="e_arrival_airport">Arrival Airport</label>
             <div class="input-group w-325px">
                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true"
-                    data-placeholder="Select" id="e_arrival_airport" name="arrival_airport" required>
+                    data-placeholder="Select" id="e_arrival_airport" name="arrival_airport" >
                     <option value="">Select</option>
                     {{-- @foreach ($handling_airports as $airport)
                         <option {{($flight_number->arrival_airport_id == $airport->id)?"selected":""}} value="{{$airport->id}}">{{$airport->icao_code}} | {{$airport->iata_code}} | {{$airport->name}}</option>
@@ -93,11 +93,11 @@
         </div>
     @else
         <!-- Departure Airport Dropdown -->
-        <div class="col-sm-12 d-flex mt-4">
+        <div class="col-sm-12 d-flex mt-7">
             <label class="w-125px" for="e_departure_airport">Departure Airport</label>
             <div class="input-group w-325px">
                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true"
-                    data-placeholder="Select" id="e_departure_airport" name="departure_airport" required>
+                    data-placeholder="Select" id="e_departure_airport" name="departure_airport" >
                     <option value="">Select</option>
                     {{-- @foreach ($handling_airports as $airport)
                         <option {{($flight_number->departure_airport_id == $airport->id)?"selected":""}} value="{{$airport->id}}">{{$airport->icao_code}} | {{$airport->iata_code}} | {{$airport->name}}</option>
@@ -114,11 +114,11 @@
         </div>
 
         <!-- Arrival Airport Dropdown -->
-        <div class="col-sm-12 d-flex mt-4">
+        <div class="col-sm-12 d-flex mt-7">
             <label class="w-125px" for="e_arrival_airport">Arrival Airport</label>
             <div class="input-group w-325px">
                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true"
-                    data-placeholder="Select" id="e_arrival_airport" name="arrival_airport" required>
+                    data-placeholder="Select" id="e_arrival_airport" name="arrival_airport" >
                     <option value="">Select</option>
                     {{-- @foreach ($airports as $airport)
                         <option {{($flight_number->arrival_airport_id == $airport->id)?"selected":""}} value="{{$airport->id}}">{{$airport->icao_code}} | {{$airport->iata_code}} | {{$airport->name}}</option>
@@ -135,7 +135,7 @@
         </div>
     @endif
 
-    <div class="col-sm-12 d-flex mt-4">
+    <div class="col-sm-12 d-flex mt-7">
         <label class="w-125px" for="e_distance">Distance (km)</label>
         <div class="input-group w-325px">
             <input type="number" name="distance" id="e_distance" value="{{ $flight_number->distance }}"
@@ -143,7 +143,7 @@
         </div>
     </div>
 
-    <div class="col-sm-12 d-flex mt-4">
+    <div class="col-sm-12 d-flex mt-7">
         <label class="w-125px" for="e_flight_type_id">Flight Type</label>
         <div class="input-group w-325px">
             <select class=" fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true"
@@ -171,7 +171,7 @@
     $(document).ready(function() {
         $('#e_departure_airport').select2({
             dropdownAutoWidth: true,
-            dropdownAutoWidth: true,
+            dropdownParent: $('#editFlightNumberModal'),
             templateResult: formatOption, // Customize option appearance
             templateSelection: formatSelection // Customize selected item
         });
@@ -210,6 +210,8 @@
         $('#e_arrival_airport').select2({
             dropdownAutoWidth: true,
             dropdownAutoWidth: true,
+            dropdownParent: $('#editFlightNumberModal'),
+
             templateResult: formatOption, // Customize option appearance
             templateSelection: formatSelection // Customize selected item
         });
