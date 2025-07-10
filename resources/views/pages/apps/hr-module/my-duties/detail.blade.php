@@ -486,6 +486,7 @@
 
                             // Get Condition Data
                             $condition_id = $duty->condition_id;
+
                             $condition = \App\Models\HRM\Condition::where('id', $condition_id)->first();
                             if ($condition) {
                                 $condition_name = $condition->abbr;
@@ -493,6 +494,8 @@
                                 $condition_name = '-';
                             }
                             $cardClass = '';
+                            $Color = '';
+
                             $ActualTimeIn = $duty->actual_time_in;
                             $ActualTimeOut = $duty->actual_time_out;
 
@@ -504,6 +507,12 @@
                             $slaService = $rosterService ? $rosterService->slaService : null;
 
                             if ($slaService) {
+                                $AirlineSlaService = \App\Models\Admin\Sla::where(
+                                    'id',
+                                    $slaService->airline_sla_id,
+                                )->first();
+                                $DutyService = $AirlineSlaService != null ? $AirlineSlaService->services : null;
+                                $Color = $DutyService != null ? ($DutyService->color ? $DutyService->color : '') : '';
                                 $cardClass = $slaService->abbr;
                                 $turnaround_service = $slaService->turnaround_service ?? null;
                                 $departure_service = $slaService->departure_service ?? null;
@@ -537,11 +546,12 @@
                             if ($ActualTimeIn !== null && $ActualTimeOut !== null) {
                                 $cardClass = 'markedDuties';
                             }
+
                         @endphp
                         <!-- Duty Card -->
                         <div class="col-lg-2 col-sm-6 my-5">
-                            <div
-                                class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                            <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? ' ' . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? '' : 'officeDuties') }}"
+                                style="background-color: {{ $Color }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
                                         class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n1' }} {{ $duty->roster_type_id == 2 ? 'px-1' : '' }}">
@@ -641,44 +651,11 @@
                         class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
                 </div>
                 <div class="col-sm-12 d-flex flex-wrap">
-                    <span
-                        class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">ADMN</span>
-                    <span
-                        class="color_item flight_color w-65px CKIN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">CKIN</span>
-                    <span
-                        class="color_item flight_color w-65px GATE h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">GATE</span>
-                    <span
-                        class="color_item flight_color w-65px TRC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">TRC</span>
-                    <span
-                        class="color_item flight_color w-65px LOFO h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">LOFO</span>
-                    <span
-                        class="color_item flight_color w-65px SPVR h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">SPVR</span>
-                    <span
-                        class="color_item flight_color w-65px SECS h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">SECS</span>
-                    <span
-                        class="color_item flight_color w-65px TKTG h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">TKTG</span>
-                    <span
-                        class="color_item flight_color w-65px TURN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">TURN</span>
-                    <span
-                        class="color_item flight_color w-65px LDCL h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">LDCL</span>
-                    <span
-                        class="color_item flight_color w-65px DOCC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">DOCC</span>
-                    <span
-                        class="color_item flight_color w-65px AUX h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">AUX</span>
-                    <span
-                        class="color_item flight_color w-65px MAAS h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">MAAS</span>
-                    <span
-                        class="color_item flight_color w-65px SECG h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">SECG</span>
-                    <span
-                        class="color_item flight_color w-65px CSD h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">CSD</span>
-                    <span
-                        class="color_item flight_color w-65px FDOC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">FDOC</span>
-                    <span
-                        class="color_item flight_color w-65px OCC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">OCC</span>
-                    <span
-                        class="color_item flight_color w-65px ASVC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">ASVC</span>
-                    <span
-                        class="color_item flight_color w-65px WOUT h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">WOUT</span>
+                    @foreach ($services as $service)
+                        <span
+                            class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center"
+                            style="background-color: {{ $service->color }}">{{ $service->abbr }}</span>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -816,6 +793,7 @@
                                         }
 
                                         $cardClass = '';
+                                        $Color = '';
                                         $ActualTimeIn = $duty->actual_time_in;
                                         $ActualTimeOut = $duty->actual_time_out;
 
@@ -827,6 +805,18 @@
                                         $slaService = $rosterService ? $rosterService->slaService : null;
 
                                         if ($slaService) {
+                                            $AirlineSlaService = \App\Models\Admin\Sla::where(
+                                                'id',
+                                                $slaService->airline_sla_id,
+                                            )->first();
+                                            $DutyService =
+                                                $AirlineSlaService != null ? $AirlineSlaService->services : null;
+                                            $Color =
+                                                $DutyService != null
+                                                    ? ($DutyService->color
+                                                        ? $DutyService->color
+                                                        : '')
+                                                    : '';
                                             $cardClass = $slaService->abbr;
                                             $turnaround_service = $slaService->turnaround_service ?? null;
                                             $departure_service = $slaService->departure_service ?? null;
@@ -865,8 +855,8 @@
                                         }
                                     @endphp
                                     <div class="col-lg-2 col-sm-6 my-5">
-                                        <div
-                                            class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                                        <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? '' . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? '' : 'officeDuties') }}"
+                                            style="background-color: {{ $Color }}">
                                             <div class="card-details h-100 d-grid">
                                                 <div
                                                     class="d-flex justify-content-between align-items-center min-w-140px min-w-135px
@@ -968,44 +958,13 @@
                         class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
                 </div>
                 <div class="col-sm-12 d-flex flex-wrap">
-                    <span
-                        class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">ADMN</span>
-                    <span
-                        class="color_item flight_color w-65px CKIN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">CKIN</span>
-                    <span
-                        class="color_item flight_color w-65px GATE h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">GATE</span>
-                    <span
-                        class="color_item flight_color w-65px TRC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">TRC</span>
-                    <span
-                        class="color_item flight_color w-65px LOFO h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">LOFO</span>
-                    <span
-                        class="color_item flight_color w-65px SPVR h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">SPVR</span>
-                    <span
-                        class="color_item flight_color w-65px SECS h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">SECS</span>
-                    <span
-                        class="color_item flight_color w-65px TKTG h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">TKTG</span>
-                    <span
-                        class="color_item flight_color w-65px TURN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">TURN</span>
-                    <span
-                        class="color_item flight_color w-65px LDCL h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">LDCL</span>
-                    <span
-                        class="color_item flight_color w-65px DOCC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">DOCC</span>
-                    <span
-                        class="color_item flight_color w-65px AUX h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">AUX</span>
-                    <span
-                        class="color_item flight_color w-65px MAAS h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">MAAS</span>
-                    <span
-                        class="color_item flight_color w-65px SECG h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">SECG</span>
-                    <span
-                        class="color_item flight_color w-65px CSD h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">CSD</span>
-                    <span
-                        class="color_item flight_color w-65px FDOC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">FDOC</span>
-                    <span
-                        class="color_item flight_color w-65px OCC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">OCC</span>
-                    <span
-                        class="color_item flight_color w-65px ASVC h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">ASVC</span>
-                    <span
-                        class="color_item flight_color w-65px WOUT h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center">WOUT</span>
+                    @foreach ($services as $service)
+                        <span
+                            class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center"
+                            style="background-color: {{ $service->color }}">{{ $service->abbr }}</span>
+                    @endforeach
+
+                   
                 </div>
             </div>
         </div>

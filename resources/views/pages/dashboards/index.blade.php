@@ -1985,13 +1985,15 @@
                         colors: [labelColor]
                     },
                     formatter: function(val, opts) {
-                        const index = opts.dataPointIndex;
-                        const total = totalFlights[index] ?? 0;
+                        // const index = opts.dataPointIndex;
+                        // const total = totalFlights[index] ?? 0;
 
-                        if (total === 0) return '0%';
+                        // if (total === 0) return '0%';
 
-                        const percentage = Math.round((val / total) * 100); // round to whole number
-                        return `${percentage}%`;
+                        // const percentage = Math.round((val / total) * 100); // round to whole number
+                        // return `${percentage}%`;
+
+                         return val;
                     }
                 },
                 stroke: {
@@ -2062,8 +2064,15 @@
                         fontSize: '12px'
                     },
                     y: {
-                        formatter: function(val) {
-                            return val;
+                        formatter: function(val,opts) {
+                            const index = opts.dataPointIndex;
+                            const total = totalFlights[index] ?? 0;
+
+                            if (total === 0) return '0%';
+
+                            const percentage = Math.round((val / total) * 100); // round to whole number
+                            return `${percentage}%`;
+
                         }
                     }
                 },
@@ -2123,25 +2132,26 @@
                         }
                     }
                 },
-   dataLabels: {
-    enabled: true,
-    offsetY: -25, // Moves label above the bar
-    formatter: function(val) {
-        const totalFlights = data[4]; // Assuming index 4 is total
+                dataLabels: {
+                    enabled: true,
+                    offsetY: -25, // Moves label above the bar
+                    formatter: function(val) {
+                        // const totalFlights = data[4]; // Assuming index 4 is total
 
-        if (!totalFlights || totalFlights === 0) {
-            return `${val}%`;
-        }
+                        // if (!totalFlights || totalFlights === 0) {
+                        //     return `${val}%`;
+                        // }
 
-        const percent = Math.round((val / totalFlights) * 100); // Rounded value
-        return `${percent}%`;
-    },
-    style: {
-        colors: ['#000'], // Use dark color if label is above bars
-        fontSize: '12px',
-        fontWeight: '600'
-    }
-},
+                        // const percent = Math.round((val / totalFlights) * 100); // Rounded value
+                        // return `${percent}%`;
+                        return val;
+                    },
+                    style: {
+                        colors: ['#000'], // Use dark color if label is above bars
+                        fontSize: '12px',
+                        fontWeight: '600'
+                    }
+                },
 
                 legend: {
                     show: false
@@ -2192,8 +2202,15 @@
                     },
                     y: {
                         formatter: function(val, opts) {
+                            const totalFlights = data[4]; // Assuming index 4 is total
 
-                            return val;
+                            if (!totalFlights || totalFlights === 0) {
+                                return `${val}%`;
+                            }
+
+                            const percent = Math.round((val / totalFlights) * 100); // Rounded value
+                            return `${percent}%`;
+
 
                         }
                     }
