@@ -157,7 +157,7 @@ PX180";
 
     public function deleteRawFlights()
     {
-        set_time_limit(180);
+        set_time_limit(300);
         // syncAircraft();
         /*
         die();
@@ -175,6 +175,25 @@ PX180";
         // $h_airports = Cache::remember('h_airports', 3600, function() {
         //     return Airport::where('handling_airport', 1)->pluck('id')->toArray();
         // });
+
+        // $flights = Flight::select("*")->withTrashed()->get();
+        // if (isset($flights) && count($flights) > 0) {
+        //     foreach ($flights as $key => $flight) {
+        //         \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
+        //         \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
+        //         \App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->delete();
+        //         $messages = \App\Models\Admin\Messages::where('flight_id',$flight->id)->get();
+        //         if (isset($messages) && count($messages) > 0) {
+        //             foreach ($messages as $key => $message) {
+        //                 \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
+        //                 $message->delete();
+        //            }
+        //         }
+        //         $flight->forceDelete();
+        //     }
+        // }
+        // // flightCreateByFlightInfo();
+        // die();
 
         $airlines = Airline::with('airlineHandlingAirports')->select('id','name')->get();
         foreach ($airlines as $key => $airline) {
@@ -203,6 +222,7 @@ PX180";
                 foreach ($flight_numbers as $key => $flight_number) {
                     $flights = Flight::where('master_id',$flight_number->id)->orderBy('id','DESC')->get();
                     if (isset($flights) && count($flights) > 0) {
+                        dd($flights);
                         foreach ($flights as $key => $flight) {
                             \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
                             \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
