@@ -38,6 +38,12 @@
                             <label class="user-label">Name*</label>
                         </div>
                     </div>
+                    <div class="col-3">
+                        <div class="input-group">
+                            <input type="color" name="color" id="color" value="{{ $service->color }}">
+                            <label class="user-label" for="color">Color*</label>
+                        </div>
+                    </div>
                     <div class="col d-flex align-items-center pt-2">
                         <label class="text-danger ps-2">Include all Station</label>
                         <div class="form-check form-check-inline h-20px ms-5 mt-1">
