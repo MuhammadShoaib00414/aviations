@@ -1029,28 +1029,28 @@ class StaffWatchController extends Controller
         // Checking Next And Previous Slas
         $nextSla     = $this->findNextSla($roster_services, $roster_service);
         $previousSla = $this->findPreviousSla($roster_services, $roster_service);
-            // 👉 Check overlap with NEXT SLA
-    if ($nextSla) {
-        $nextStart = Carbon::parse($nextSla->sla_time_in)->addSeconds(45);
-        $overlap   = $flight_end->diffInMinutes($nextStart, false); // returns negative if overlapping
+        // 👉 Check overlap with NEXT SLA
+        if ($nextSla) {
+            $nextStart = Carbon::parse($nextSla->sla_time_in);
+            $overlap   = $flight_end->diffInMinutes($nextStart, false); // returns negative if overlapping
 
-        if ($overlap < 0 && abs($overlap) <= 5) {
-            $adjust = abs($overlap) + 1;
-            $flight_end = $flight_end->subMinutes($adjust)->subSeconds(60); // adjust end of current
+            if ($overlap < 0 && abs($overlap) <= 5) {
+                $adjust = abs($overlap) + 1;
+                $flight_end = $flight_end->subMinutes($adjust)->subSeconds(60); // adjust end of current
+            }
         }
-    }
 
-    // // 👉 Check overlap with PREVIOUS SLA (only if different terminal)
-    // if ($previousSla && $previousSla->terminal_name !== $roster_service->terminal_name) {
-    //     $prevEnd = Carbon::parse($previousSla->sla_time_out)->subSeconds(45);
-    //     $overlap = $flight_start->diffInMinutes($prevEnd, false); // returns negative if overlapping
+        // // 👉 Check overlap with PREVIOUS SLA (only if different terminal)
+        // if ($previousSla && $previousSla->terminal_name !== $roster_service->terminal_name) {
+        //     $prevEnd = Carbon::parse($previousSla->sla_time_out)->subSeconds(45);
+        //     $overlap = $flight_start->diffInMinutes($prevEnd, false); // returns negative if overlapping
 
-    //     if ($overlap < 0 && abs($overlap) <= 5) {
-    //         $adjust = abs($overlap) / 2;
-    //         $flight_start = $flight_start->addMinutes($adjust)->addSeconds(60); // adjust start of current
-    //         $prevEnd = $prevEnd->subMinutes($adjust); // (optional: use to draw previous adjusted)
-    //     }
-    // }
+        //     if ($overlap < 0 && abs($overlap) <= 5) {
+        //         $adjust = abs($overlap) / 2;
+        //         $flight_start = $flight_start->addMinutes($adjust)->addSeconds(60); // adjust start of current
+        //         $prevEnd = $prevEnd->subMinutes($adjust); // (optional: use to draw previous adjusted)
+        //     }
+        // }
         // if ($roster_service->is_travel && $roster_service->is_travel == true) {
         //     // Now Getting there Time
         //     $beforeBreakSlaEndingnTime = Carbon::parse($previousSla->sla_time_out);
@@ -1260,7 +1260,7 @@ class StaffWatchController extends Controller
 
 
                             $flight_info = $roster_flight->flight_info ?? '';
-
+                            if($roster_service->sla_id != null){
                             $jsonDataEmp[] = [
                                 'date'                => $date,
                                 'employee_id'          => $roster_service_data->employee_id,
@@ -1277,7 +1277,8 @@ class StaffWatchController extends Controller
                                 'is_active'           => 1,
                                 'created_at'          => now(),
                                 'updated_at'          => now(),
-                            ];
+                            ];                                                     
+                            }
                         }
                     }
                 }
@@ -1341,7 +1342,7 @@ class StaffWatchController extends Controller
                     // dd($terminal_name,$terminal_id);
                     // $instance = Airline::query()->orderBy('name', 'asc');
                     // $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
-
+                    if($sla_flight->service_id !== null){
                     for ($i = 1; $i <= $loop_count; $i++) {
                         $jsonData[] = [
                             'date'                => $date,
@@ -1362,6 +1363,7 @@ class StaffWatchController extends Controller
                             'updated_at'          => now(),
                         ];
                     }
+                }
                 }
             }
         }
@@ -3252,11 +3254,10 @@ class StaffWatchController extends Controller
         // Any remaining unassigned sequences go to shift_id = 11
         $remainingUnassigned = $unassignedSequences->filter(fn($s) => !in_array($s->id, $assignedSequenceIds));
         foreach ($remainingUnassigned as $sequence) {
-            $sequence->shift_id = 11;
+        //     $sequence->shift_id = 11;
             $sequence->row = 501;
             $sequence->save();
         }
-
         return response()->json([
             'message' => 'SLAs grouped by flight and assigned to fixed shifts',
             'total_assigned' => count($assignedSequenceIds),
@@ -3371,9 +3372,10 @@ class StaffWatchController extends Controller
 
                 $assignedFlightIds[] = $flightId;
             } else {
+
                 // No matching shift → assign to shift_id = 11
                 foreach ($sorted as $sequence) {
-                    $sequence->shift_id = 11;
+                //     $sequence->shift_id = 11;
                     $sequence->row = 501;
                     $sequence->save();
                 }
@@ -5339,7 +5341,7 @@ class StaffWatchController extends Controller
         // Step 2: Determine a new row (excluding 499 and 300)
         $maxRow = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
-            ->whereNotIn('row', [499, 300])
+            ->whereNotIn('row', [499, 300,501])
             ->max('row');
 
         $newRow = $maxRow ? $maxRow + 1 : 1;
