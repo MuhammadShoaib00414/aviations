@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Gender;
 use App\Models\HRM\Employee;
+use App\Models\Module;
 use Carbon\Carbon;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
@@ -75,6 +76,24 @@ class GenderController extends Controller
         $gender->created_at_time = now();
         $gender->save();
 
+        // Save User Activity Here
+
+        $CreatedValue = [
+            ['key' => 'Name', 'value' =>  $request->filled('name') ? $request->input('name') : 'N/A']
+        ];
+
+        $module = Module::where('name', 'Gender Setting')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $request->filled('name') ? $request->input('name') : '',
+            ]
+        );
+
         Flasher::addSuccess('Gender created');
 
         return response()->json([
@@ -124,6 +143,61 @@ class GenderController extends Controller
             ], 404);
         }
 
+        // Save User Activity Here
+
+
+        $oldValues = [
+            'Name' => $gender->name ? $gender->name : 'N/A',
+        ];
+
+
+        $newValues = [
+            'Name' => $request->filled('name') ? $request->name : 'N/A',
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Gender Setting')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $request->filled('name') ? $request->name : '',
+                ]
+            );
+        }
+
         $gender->name = $request->name;
         $gender->updated_by = auth()->user()->id;
         $gender->updated_at_time = now();
@@ -151,7 +225,17 @@ class GenderController extends Controller
                 'message' => 'Gender not found',
             ], 404);
         }
+        // Save User Activity Here
 
+        $module = Module::where('name', 'Gender Setting')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  $gender != null ? $gender->name : '',
+            ]
+        );
         $gender->delete();
         Flasher::addSuccess('Gender deleted');
 

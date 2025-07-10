@@ -33,6 +33,12 @@
                     </div>
                     <div class="col-3">
                         <div class="input-group">
+                            <input type="color" name="color" id="color" value="">
+                            <label class="user-label" for="color">Color*</label>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="input-group">
                             <input type="text" name="name" id="name" autocomplete="off" class="input rounded"
                                 value="" oninput="capitalizeInput(this)">
                             <label class="user-label" for="name">Name*</label>

@@ -310,11 +310,126 @@ class PositionController extends Controller
 
         // Update report_to field
         if ($request->has('report_to')) {
+
+            // Save User Activity Here
+
+
+            $oldValues = [
+                'Position' => $position->name ? $position->name : 'N/A',
+                'Report To' => $position->report_to != null ? $position->report_to : 'N/A',
+            ];
+
+
+            $newValues = [
+                'Position' => $position->name ? $position->name : 'N/A',
+                'Report To' => $request->filled('report_to') ? $request->input('report_to') : 'N/A',
+            ];
+
+
+            $changedValues = [];
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'Department Position')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => $position->name ? $position->name : '',
+                    ]
+                );
+            }
+
             $position->report_to = $request->report_to ?: null;
         }
 
         // Update alternate_report_to field
         if ($request->has('alternate_report_to')) {
+            // Save User Activity Here
+
+
+
+            $oldValues = [
+                'Position' => $position->name ? $position->name : 'N/A',
+                'Alternate Report To' => $position->alternate_report_to != null ? $position->alternate_report_to : 'N/A',
+            ];
+
+
+            $newValues = [
+                'Position' => $position->name ? $position->name : 'N/A',
+                'Alternate Report To' => $request->filled('alternate_report_to') != null ? $request->input('alternate_report_to') : 'N/A',
+            ];
+
+            $changedValues = [];
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'Department Position')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => $position->name ? $position->name : '',
+                    ]
+                );
+            }
+
             $position->alternate_report_to = $request->alternate_report_to ?: null;
         }
 

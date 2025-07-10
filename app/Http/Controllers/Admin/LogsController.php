@@ -26,7 +26,7 @@ class LogsController extends Controller
     public function LogData(Request $request)
     {
 
-        $query = UserActivity::with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent'])->latest();
+        $query = UserActivity::latest()->with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent']);
 
         // if ($request->has('module_id')) {
         //     $query->whereIn('module_id', $request->module_id);

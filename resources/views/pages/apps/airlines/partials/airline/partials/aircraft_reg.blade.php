@@ -124,7 +124,7 @@
 
     <div class="tab-content mb-2">
         <div class="tab-pane fade show active" id="tabactype2" role="tabpanel" aria-labelledby="flightsTab-tab">
-            @can('Aircraft Registration Create')
+            @can('Airline Detail A/C Registrations Create')
                 <div class="add-button px-0 col-sm-6 ms-0 my-2 col-lg-4 text-md-start">
                     <!-- <a href="{{ url('/add-aircraft_reg') }}"> -->
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"

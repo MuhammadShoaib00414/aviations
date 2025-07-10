@@ -28,26 +28,28 @@ class FlightPositionController extends Controller
 
     public function index(Request $request)
     {
+      
         $flight_id = $request->get('flight_id');
-        $now = Carbon::now();
+        $now = $request->date ? Carbon::parse($request->date) : Carbon::now();
         $date = $now->toDateString(); // e.g., '2025-05-15'
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-
+        
         $default_map = ClientConfiguration::first();
         $country_name = $default_map->country_name;
         $flights_id = DB::table('flights')
-            ->whereDate('scheduled_departure_time', $date)
-            ->whereDate('scheduled_arrival_time', $date)
-            ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
-            ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString())
-            // ->where('airline_id', '=', 49)
-            ->select('id as flight_id', 'flight_info')
-            // ->limit(1)
-            ->where(function ($query) use ($h_airports) {
-                $query->whereIn('departure_airport_id', $h_airports)
-                    ->orWhereIn('arrival_airport_id', $h_airports);
-            })
-            ->pluck('flight_id')->toArray();
+                ->whereDate('scheduled_departure_time', $date)
+                ->whereDate('scheduled_arrival_time', $date)
+                ->when(empty($request->date), function ($query) use ($now) {
+                    $query->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
+                        ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString());
+                })
+                ->where(function ($query) use ($h_airports) {
+                    $query->whereIn('departure_airport_id', $h_airports)
+                        ->orWhereIn('arrival_airport_id', $h_airports);
+                })
+                ->select('id as flight_id', 'flight_info')
+                ->pluck('flight_id')
+                ->toArray();
 
         // dd($flights_id);
         $timelineData = $this->getTimelineData(request(), $flights_id);
@@ -175,7 +177,8 @@ class FlightPositionController extends Controller
             ->whereHas('flight')
             ->whereHas('airline')
             ->whereHas('flightPosition')
-              ->whereIn('flight_id', $flights_id)
+            ->whereIn('flight_id', $flights_id)
+            // ->whereIn('flight_id', ['3386','3497'])
            
             ->orderBy('airline_id')
             ->orderBy('row')
