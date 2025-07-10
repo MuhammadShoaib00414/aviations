@@ -3397,7 +3397,7 @@ class StaffWatchController extends Controller
       
                 $tempShift = Shift::where('status', 1)
                    ->where('shift_name', 'Temp_shift')
-                   ->get();
+                   ->first();
                 // No matching shift → assign to shift_id = TempShift
                 foreach ($sorted as $sequence) {
                     $sequence->shift_id = $tempShift->id;
