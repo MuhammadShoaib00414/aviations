@@ -5574,7 +5574,7 @@ class AirlineController extends Controller
                     }
                     $row = [
                         'DT_RowIndex' => '',
-                        'id' => null,
+                        'id'   => $airline->id,
                         'name' => $airline->name,
                         'iata' => $airline->iata,
                         'icao' => $airline->icao,
@@ -5682,7 +5682,6 @@ class AirlineController extends Controller
         }
 
 
-        // dd($records);
         $tableHtml = view('pages.apps.airlines.table.airline_service', compact('services', 'records'))->render();
         return response()->json(['html' => $tableHtml]);
         // return response()->json($data);
