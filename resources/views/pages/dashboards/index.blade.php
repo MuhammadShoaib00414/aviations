@@ -193,6 +193,19 @@
             text-overflow: ellipsis;
             white-space: nowrap;
         }
+
+        .textWrap3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-height: 37.5px
+        }
+
+        .min-h-37px {
+            min-height: 37.5px
+        }
     </style>
     <script>
         const sections = @json($sections);
@@ -294,7 +307,7 @@
                         <!--begin::Item-->
                         <div class="d-flex flex-stack">
                             <!--begin::Section-->
-                            <a href="#" class="text-dark fs-6=7 me-2">
+                            <a href="#" class="text-dark fs-7 textWrap3 me-2">
                                 {{ $item->description }}
                             </a>
                             <!--end::Section-->
@@ -341,7 +354,7 @@
             <div class="separator separator-dashed my-3 mx-5"></div>
 
             <!--begin::Body-->
-            <div class="card-body py-0 px-4 max-height-scrool" id="readAndSignContainer">
+            <div class="card-body py-1 px-4 max-height-scrool" id="readAndSignContainer">
 
             </div>
 
@@ -454,7 +467,7 @@
                     <!--end::Title-->
                 </div>
                 <!--end::Header-->
-                            <div class="separator separator-dashed my-3 mx-5"></div>
+                <div class="separator separator-dashed my-3 mx-5"></div>
 
                 <!--begin::Body-->
                 <div class="card-body px-6 py-1 max-height-scrool">
@@ -486,7 +499,7 @@
                     <!--end::Title-->
                 </div>
                 <!--end::Header-->
-            <div class="separator separator-dashed my-3 mx-5"></div>
+                <div class="separator separator-dashed my-3 mx-5"></div>
 
                 <!--begin::Body-->
                 <div class="card-body pt-0 max-height-scrool px-5">
@@ -554,7 +567,7 @@
                 <!--end::Title-->
             </div>
             <!--end::Header-->
-                        <div class="separator separator-dashed my-3 mx-5"></div>
+            <div class="separator separator-dashed my-3 mx-5"></div>
 
             <div class="card-body px-5 py-1 max-height-scrool">
                 @can('Staff Watch')
@@ -1655,8 +1668,8 @@
     {{-- Time Out Model --}}
 
 
-        <script src="/assets/plugins/global/plugins.bundle.js"></script>
-        <script src="/assets/js/scripts.bundle.js"></script>
+    <script src="/assets/plugins/global/plugins.bundle.js"></script>
+    <script src="/assets/js/scripts.bundle.js"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
@@ -1959,7 +1972,14 @@
                 },
                 dataLabels: {
                     enabled: true,
-                    offsetY: -28,
+                    offsetY: function({
+                        seriesIndex,
+                        dataPointIndex,
+                        w
+                    }) {
+                        const val = w.config.series[seriesIndex].data[dataPointIndex];
+                        return val >= 20 ? -40 : -28; // Move label higher if bar is tall
+                    },
                     style: {
                         fontSize: '11px',
                         colors: [labelColor]
@@ -1970,7 +1990,7 @@
 
                         if (total === 0) return '0%';
 
-                        const percentage = ((val / total) * 100).toFixed(2);
+                        const percentage = Math.round((val / total) * 100); // round to whole number
                         return `${percentage}%`;
                     }
                 },
@@ -2206,7 +2226,7 @@
         }
 
         // Fetch Total Flights
-        function fetchTotalFlightsData(startDate, endDate){
+        function fetchTotalFlightsData(startDate, endDate) {
             $.ajax({
                 url: '/fetch-total-flights',
                 method: 'GET',
@@ -2263,10 +2283,12 @@
                 options: {
                     cutout: '70%',
                     plugins: {
-                        legend: { display: false },
+                        legend: {
+                            display: false
+                        },
                         tooltip: {
                             callbacks: {
-                                label: function (tooltipItem) {
+                                label: function(tooltipItem) {
                                     return `${tooltipItem.label}: ${tooltipItem.raw}%`;
                                 }
                             }
@@ -2278,6 +2300,7 @@
 
         // Render Arrival Delay Pie Chart
         let arrDelayChart = null;
+
         function renderArrDelayPieChart(onTime, controllable, uncontrollable) {
             const ctx = document.getElementById('kt_card_widget_19001_chart').getContext('2d');
 
@@ -2299,10 +2322,12 @@
                 options: {
                     cutout: '70%',
                     plugins: {
-                        legend: { display: false },
+                        legend: {
+                            display: false
+                        },
                         tooltip: {
                             callbacks: {
-                                label: function (tooltipItem) {
+                                label: function(tooltipItem) {
                                     return `${tooltipItem.label}: ${tooltipItem.raw}%`;
                                 }
                             }
