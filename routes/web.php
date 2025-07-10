@@ -1452,17 +1452,17 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/airline-sub-fleets', [AircraftTypeController::class, 'airlineSubFleets'])->name('airlineSubFleets');
             Route::get('/master-aircraft-type-details', [AircraftTypeController::class, 'masterAircraftTypeDetails'])->name('masterAircraftTypeDetails');
             Route::post('/sub-fleet-save', [AircraftTypeController::class, 'subFleetSave'])->name('subFleetSave');
-            Route::post('/aircraft-type/add', [AircraftTypeController::class, 'save'])->name('aircraft-type.save')->middleware('can:Aircraft Type Create');
-            Route::get('/aircraft-type/edit/{id}', [AircraftTypeController::class, 'edit'])->name('aircraft-type-edit')->middleware('can:Aircraft Type Edit');
-            Route::post('/aircraft-type/update/{id}', [AircraftTypeController::class, 'update'])->name('aircraft-type-update')->middleware('can:Aircraft Type Edit');
-            Route::delete('/aircraft-type/delete/{id}', [AircraftTypeController::class, 'delete'])->name('aircraft-type.delete')->middleware('can:Aircraft Type Delete');
+            Route::post('/aircraft-type/add', [AircraftTypeController::class, 'save'])->name('aircraft-type.save');
+            Route::get('/aircraft-type/edit/{id}', [AircraftTypeController::class, 'edit'])->name('aircraft-type-edit');
+            Route::post('/aircraft-type/update/{id}', [AircraftTypeController::class, 'update'])->name('aircraft-type-update');
+            Route::delete('/aircraft-type/delete/{id}', [AircraftTypeController::class, 'delete'])->name('aircraft-type.delete');
 
             // Aircraft Registration
             //
             Route::any('/admin/aircraft_registration', [AircraftController::class, 'Aircraft_reg_index'])->name('Aircraft_reg_index')->middleware('can:Aircraft Registrations');
-            Route::post('/aircraft_registration/add', [AircraftController::class, 'Aircraftreg_save'])->name('Aircraftreg_save')->middleware('can:Aircraft Registration Create');
-            Route::get('/aircraft_registration/edit/{id}', [AircraftController::class, 'AircraftReg_edit'])->name('AircraftReg_edit')->middleware('can:Aircraft Registration Edit');
-            Route::put('/aircraft_registration/update/{id}', [AircraftController::class, 'Aircraftreg_update'])->name('Aircrafttype_update')->middleware('can:Aircraft Registration Edit');
+            Route::post('/aircraft_registration/add', [AircraftController::class, 'Aircraftreg_save'])->name('Aircraftreg_save');
+            Route::get('/aircraft_registration/edit/{id}', [AircraftController::class, 'AircraftReg_edit'])->name('AircraftReg_edit');
+            Route::put('/aircraft_registration/update/{id}', [AircraftController::class, 'Aircraftreg_update'])->name('Aircrafttype_update');
             Route::post('update-flexi-config', [AircraftController::class, 'updateFlexiConfig'])->name('update-flexi-config');
             Route::post('update-airframe-status', [AircraftController::class, 'updateAirframeStatus'])->name('update-aircraftReg-status');
 
@@ -1470,10 +1470,10 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
             // For BulkChange
-            Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change')->middleware('can:Bulk Change Create');
-            Route::get('/aircraft-bulk-delete', [AircraftController::class, 'aircraftBulkDelete'])->name('bulk-change-delete')->middleware('can:Bulk Change View');
-            Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete')->middleware('can:Aircraft Registration Delete');
-            Route::delete('/airline-aircraft/delete/{id}', [AirlineController::class, 'airlineAircraftDelete'])->middleware('can:Aircraft Registration Delete');
+            Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change');
+            Route::get('/aircraft-bulk-delete', [AircraftController::class, 'aircraftBulkDelete'])->name('bulk-change-delete');
+            Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete');
+            Route::delete('/airline-aircraft/delete/{id}', [AirlineController::class, 'airlineAircraftDelete']);
 
             // Show Flight
             Route::get('/admin/aircraft_registration/show-flight/{id}', [AircraftController::class, 'aircraftShowFlight'])->name('aircraftShowFlight')->middleware('can:Show Flight View');

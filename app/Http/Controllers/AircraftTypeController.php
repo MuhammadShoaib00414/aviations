@@ -559,7 +559,13 @@ class AircraftTypeController extends Controller
 
 
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Aircraft Type not found');
+            Flasher::addError('Erorr occur');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ];
+            return response()->json($response);
+
         }
     }
 
@@ -618,7 +624,7 @@ class AircraftTypeController extends Controller
                     }
 
                     return '<p class="w-35px mb-0 d-inline-flex"> '.$icao .'</p>
-                   
+
                 ';
                 })
 
