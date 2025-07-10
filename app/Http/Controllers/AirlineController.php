@@ -5118,8 +5118,8 @@ class AirlineController extends Controller
 
                     // Save User Activity Here
                     $CreatedAirport = Airport::where('id', $request->airport_id)->first();
-                    $CreatedTerminal = AirportTerminal::where('id',$request->terminal)->first();
-                    $CreatedAirline = Airline::where('id',$request->airline_id)->first();
+                    $CreatedTerminal = AirportTerminal::where('id', $request->terminal)->first();
+                    $CreatedAirline = Airline::where('id', $request->airline_id)->first();
 
                     $createdValue = [
                         ['key' => 'Airline', 'value' => $CreatedAirline != null ? ($CreatedAirline->name != null ? ucwords($CreatedAirline->name) : strtoupper($CreatedAirline->icao) . ' (' . strtoupper($CreatedAirline->iata) . ')')  : 'N/A'],
@@ -5140,7 +5140,6 @@ class AirlineController extends Controller
                             'airlineId' => $request->airline_id,
                         ]
                     );
-
                 } else {
                     if (!empty($caam)) {
                         AirlineAirportTerminal::where([
@@ -5156,29 +5155,29 @@ class AirlineController extends Controller
                         $reply = 1;
                         $msg = "Terminal remove.";
                         // Save User Activity Here
-                    $DeletedAirport = Airport::where('id', $request->airport_id)->first();
-                    $DeletedTerminal = AirportTerminal::where('id',$request->terminal)->first();
-                    $DeletedAirline = Airline::where('id',$request->airline_id)->first();
+                        $DeletedAirport = Airport::where('id', $request->airport_id)->first();
+                        $DeletedTerminal = AirportTerminal::where('id', $request->terminal)->first();
+                        $DeletedAirline = Airline::where('id', $request->airline_id)->first();
 
-                    $DeletedValue = [
-                        ['key' => 'Airline', 'value' => $DeletedAirline != null ? ($DeletedAirline->name != null ? ucwords($DeletedAirline->name) : strtoupper($DeletedAirline->icao) . ' (' . strtoupper($DeletedAirline->iata) . ')')  : 'N/A'],
-                        ['key' => 'Airport', 'value' => isset($DeletedAirport->name) && $DeletedAirport->name != null ? $DeletedAirport->name : 'N/A'],
-                        ['key' => 'Terminal', 'value' => isset($DeletedTerminal->terminal_name) && $DeletedTerminal->terminal_name != null ? $DeletedTerminal->terminal_name : 'N/A'],
-                        ['key' => 'Message', 'value' =>  'This terminal has been removed from the Airline at the specified Airport'],
+                        $DeletedValue = [
+                            ['key' => 'Airline', 'value' => $DeletedAirline != null ? ($DeletedAirline->name != null ? ucwords($DeletedAirline->name) : strtoupper($DeletedAirline->icao) . ' (' . strtoupper($DeletedAirline->iata) . ')')  : 'N/A'],
+                            ['key' => 'Airport', 'value' => isset($DeletedAirport->name) && $DeletedAirport->name != null ? $DeletedAirport->name : 'N/A'],
+                            ['key' => 'Terminal', 'value' => isset($DeletedTerminal->terminal_name) && $DeletedTerminal->terminal_name != null ? $DeletedTerminal->terminal_name : 'N/A'],
+                            ['key' => 'Message', 'value' =>  'This terminal has been removed from the Airline at the specified Airport'],
 
-                    ];
+                        ];
 
-                    $module = Module::where('name', 'Hanling Airlines')->first();
+                        $module = Module::where('name', 'Hanling Airlines')->first();
 
-                    SaveUserActivity(
-                        [
-                            'moduleId' =>  $module->id,
-                            'action' =>  'Deleted',
-                            'createdValue' =>  $DeletedValue,
-                            'name' => '',
-                            'airlineId' => $request->airline_id,
-                        ]
-                    );
+                        SaveUserActivity(
+                            [
+                                'moduleId' =>  $module->id,
+                                'action' =>  'Deleted',
+                                'createdValue' =>  $DeletedValue,
+                                'name' => '',
+                                'airlineId' => $request->airline_id,
+                            ]
+                        );
                     }
                 }
             }
@@ -5348,9 +5347,9 @@ class AirlineController extends Controller
 
             // Get Save Serives in Sla
 
-//            $save_service = Sla::where('airline_id', $id)
-//                ->pluck('service_id')
-//                ->toArray();
+            //            $save_service = Sla::where('airline_id', $id)
+            //                ->pluck('service_id')
+            //                ->toArray();
 
             return view(
                 'pages.apps.airlines.partials.list',
@@ -5390,7 +5389,7 @@ class AirlineController extends Controller
                     'other_operators' => $other_operators,
                     'engines' => $engines,
                     'master_aircraft_types' => $master_aircraft_types,
-//                    'save_service' => $save_service,
+                    //                    'save_service' => $save_service,
                 ]
             );
         } else {
@@ -5544,14 +5543,16 @@ class AirlineController extends Controller
         $selectedServices = ['CKIN', 'GATE', 'ADMN', 'CSD', 'QHOST', 'LOFO', 'TKTG', 'TRC', 'SPVR', 'AUX', 'OCC',  'SECS', 'ASVC', 'SECG', 'ACCS'];
 
         $orderByCase = "CASE ";
-        foreach ($selectedServices as $index => $service) {
-            $orderByCase .= "WHEN abbr = '$service' THEN $index ";
+        foreach ($selectedServices as $index => $abbr) {
+            $orderByCase .= "WHEN abbr = '$abbr' THEN $index ";
         }
-        $orderByCase .= "END";
+        $orderByCase .= "ELSE 999 END"; // other services go to the end
 
-        $services = Service::whereIn('abbr', $selectedServices)
-            ->orderByRaw($orderByCase)
-            ->get();
+        $services = Service::orderByRaw($orderByCase)->get();
+
+        // $services = Service::whereIn('abbr', $selectedServices)
+        //     ->orderByRaw($orderByCase)
+        //     ->get();
         $airports = Airport::where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
         // dd($services);
         $direction = 'airline';
