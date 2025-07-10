@@ -84,6 +84,9 @@
     #kt_table_handling_airline_service .checkbox-container:has(> input:disabled:checked)::after {
         line-height: 15px !important
     }
+    .custom-tooltip {
+        background-color: transparent !important;
+    }
 </style>
 @php
     $services = \App\Models\Admin\Service::select('id', 'abbr')->get();

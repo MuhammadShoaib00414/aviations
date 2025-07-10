@@ -170,16 +170,16 @@ class StaffServiceController extends Controller
         $employeeId = $employee->id;
         $allSlas = Sla::all();
         $selectedServices = ['CKIN', 'GATE', 'ADMN', 'CSD', 'QHOST', 'LOFO', 'TKTG', 'TRC', 'SPVR', 'AUX', 'OCC', 'SECS', 'ASVC', 'SECG', 'ACCS'];
+
         $orderByCase = "CASE ";
         foreach ($selectedServices as $index => $abbr) {
             $orderByCase .= "WHEN abbr = '$abbr' THEN $index ";
         }
-        $orderByCase .= "END";
+        $orderByCase .= "ELSE 999 END"; // other services go to the end
 
-        $services = Service::whereIn('abbr', $selectedServices)
-            ->orderByRaw($orderByCase)
-            ->get();
+        $services = Service::orderByRaw($orderByCase)->get();
 
+        // dd($services);
         // Get all assigned rows for this employee
         $staffAirports = StaffAirport::with(['airport', 'airline'])
             ->where('employee_id', $employeeId)

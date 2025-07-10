@@ -195,8 +195,10 @@
                                 <input type="hidden" id="airline_id" value="{{ $airline->airline_id }}">
                                 <div class="col-12 d-flex mt-3">
                                     <label class="w-150px" for="departmentSelect">Department</label>
-                                    <select class="input rounded" id="departmentSelect">
-                                        <option value="">Select Department</option>
+                                    <select class="input rounded" id="departmentSelect" multiple
+                                        data-close-on-select="false" data-placeholder="Select Departments"
+                                        data-allow-clear="true">
+                                        <option value="select-all">Select All</option>
                                         @foreach ($departments as $department)
                                             <option value="{{ $department->id }}"
                                                 {{ isset($library->readAndSign->first()->department_id) && $library->readAndSign->first()->department_id == $department->id ? 'selected' : '' }}>
@@ -279,9 +281,54 @@
                 $('#departmentSelect').select2({
                     dropdownAutoWidth: true,
                     dropdownParent: $('#readAndsignModal'),
-
                     closeOnSelect: false
                 });
+                $('#departmentSelect').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]')
+                            .prop('selected',
+                                true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#departmentSelect').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find(
+                        'option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+                    console.log(selectedOptions);
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true)
+                            .text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option
+                        .selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+
                 $('#locations').select2({
                     dropdownAutoWidth: true,
                     templateResult: formatAirportOption,
