@@ -2119,27 +2119,30 @@
                         distributed: true, // Unique color per bar
                         barHeight: 20,
                         dataLabels: {
-                            position: 'bottom' // Consistent with KTChartsWidget6
+                            position: 'top' // Consistent with KTChartsWidget6
                         }
                     }
                 },
-                dataLabels: {
-                    enabled: true,
-                    formatter: function(val) {
-                        const totalFlights = data[4]; // This is now the sum of all flights
+   dataLabels: {
+    enabled: true,
+    offsetY: -25, // Moves label above the bar
+    formatter: function(val) {
+        const totalFlights = data[4]; // Assuming index 4 is total
 
+        if (!totalFlights || totalFlights === 0) {
+            return `${val}%`;
+        }
 
-                        if (!totalFlights || totalFlights === 0) {
-                            return `${val} Flights (0%)`;
-                        }
+        const percent = Math.round((val / totalFlights) * 100); // Rounded value
+        return `${percent}%`;
+    },
+    style: {
+        colors: ['#000'], // Use dark color if label is above bars
+        fontSize: '12px',
+        fontWeight: '600'
+    }
+},
 
-                        const percent = ((val / totalFlights) * 100).toFixed(2);
-                        return `${percent}%`;
-                    },
-                    style: {
-                        colors: ['#fff']
-                    }
-                },
                 legend: {
                     show: false
                 },
