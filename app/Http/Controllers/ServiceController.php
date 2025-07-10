@@ -278,6 +278,7 @@ class ServiceController extends Controller
         $request->validate([
             'abbr' => 'required',
             'name' => 'required',
+            'color' => 'required',
             'include_all_stations' => 'nullable',
             'arrival_service' => 'nullable',
             'arr_staff_req' => 'nullable',
@@ -311,6 +312,7 @@ class ServiceController extends Controller
         $data = [
             'abbr' => $request->abbr,
             'name' => $request->name,
+            'color' => $request->color,
             'include_all_stations' => ($request->input('include_all_stations') == "yes") ? 1 : 0,
             // 'effective_from' =>   !empty($request->effective_from)?$effective_from:null;
             // 'effective_to' =>   !empty($request->effective_to)?$effective_to:null;
@@ -347,6 +349,7 @@ class ServiceController extends Controller
                 $oldValues = [
                     'ABBR' => $service->abbr,
                     'Name' => $service->name,
+                    'Color' => $service->color,
                     'INCLUDE_ALL_STATIONS' => $service->include_all_stations ? "True" : "False",
 
                     'DEPARTURE_SERVICE' => (bool)$service->departure_service,
@@ -371,6 +374,7 @@ class ServiceController extends Controller
                 $newValues = [
                     'ABBR' => $request->abbr,
                     'Name' => $request->name,
+                    'Color' => $request->color,
                     'INCLUDE_ALL_STATIONS' => ($request->input('include_all_stations') == "yes") ? "True" : "False",
 
                     'DEPARTURE_SERVICE' => (bool)$request->input('departure_service'),
@@ -444,6 +448,7 @@ class ServiceController extends Controller
                 $CreatedValue = [
                     ['key' => 'ABBR', 'value' => $request->abbr],
                     ['key' => 'Name', 'value' => $request->name],
+                    ['key' => 'Color', 'value' => $request->color],
                     ['key' => 'INCLUDE_ALL_STATIONS', 'value' => ($request->input('include_all_stations') == 'yes') ? "True" : 'False'],
 
                     ['key' => 'DEPARTURE_SERVICE', 'value' => (bool) $request->input('departure_service')],

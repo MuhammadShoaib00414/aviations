@@ -3276,6 +3276,8 @@ class StaffController extends Controller
         $todayDate = Carbon::now()->toDateString();
         $todayDayName = Carbon::parse($todayDate)->format('l');
         $EmployeeId = $employee->id;
+        $services = Service::orderBy('name','asc')->get();
+
 
 
         // Today Duties Fetch Here
@@ -3453,7 +3455,8 @@ class StaffController extends Controller
                 "isonLeave",
                 "EmployeeDayOff",
                 "weeksData",
-                'shift'
+                'shift',
+                "services"
             )
             //
 
@@ -4968,6 +4971,8 @@ class StaffController extends Controller
         $todayDate = Carbon::now()->toDateString();
         $todayDayName = Carbon::parse($todayDate)->format('l');
         $EmployeeId = $employee->id;
+        $services = Service::orderBy('name','asc')->get();
+
 
 
         // Today Duties Fetch Here
@@ -5106,7 +5111,7 @@ class StaffController extends Controller
             $weeksData[] = $weekData;
         }
 
-        return view('pages.apps.hr-module.my-duties.detail', compact("EmployeeId", "todayDate", "todayStartTime", "todayEndTime", "todayDuties", "isonLeave", "EmployeeDayOff", "weeksData"));
+        return view('pages.apps.hr-module.my-duties.detail', compact("EmployeeId", "todayDate", "todayStartTime", "todayEndTime", "todayDuties", "isonLeave", "EmployeeDayOff", "weeksData","services"));
     }
 
     public function CustomRangeDuties(Request $request)
