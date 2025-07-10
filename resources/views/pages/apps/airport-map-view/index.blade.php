@@ -633,31 +633,49 @@
                 z-index: 1000 !important;
                 width: 35px !important;
                 height: 35px !important;
-                background-color: transparent !important
+                background-color: rgba(0, 119, 182, 0.9) !important;
+                border: 2px solid rgba(255, 255, 255, 0.8) !important;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
             }
+
+            .collapsed .collapse-btn:hover {
+                background-color: rgba(0, 119, 182, 1) !important;
+                transform: translateY(-50%) scale(1.1) !important;
+            }
+
             .collapsed .darkbluebgs {
                 display: none;
             }
 
             .collapse-btn {
                 transition: all 0.3s ease;
+                opacity: 0.8;
                 width: 35px;
                 height: 35px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 border-radius: 50%;
-                background-color: transparent !important
+                background-color: rgba(0, 119, 182, 0.9) !important;
+                border: 2px solid rgba(255, 255, 255, 0.8) !important;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+            }
+
+            .collapse-btn:hover {
+                opacity: 1;
+                    background-color: rgba(0, 119, 182, 1) !important;
+                border: 2px solid rgba(255, 255, 255, 0.8) !important;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+                transform: translateY(-50%) scale(1.1);
             }
 
             .collapse-btn:focus {
                 outline: none;
+                box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
             }
 
             .collapse-btn i {
                 transition: transform 0.3s ease;
-                font-size: 2rem !important;
-                color: #3b557c !important
             }
 
             /* Responsive adjustments */
@@ -677,6 +695,17 @@
             .map {
                 transition: all 0.3s ease-in-out;
             }
+
+            .current-date-today{
+                background: rgba(255, 255, 255, 0.3) !important;
+                border: 1px solid rgba(255, 255, 255, 0.4);
+            }
+
+            .timeline-item.leftPanelItemActive{
+                background: rgba(2, 91, 255, 0.3) !important;
+                border: 1px solid rgba(2, 91, 255, 0.4);
+            }
+            
         </style>
     @endpush
 
@@ -761,72 +790,78 @@
                             class="airport-link text-light {{ request()->airport_id == 'TGPY' ? 'fw-bold text-primary' : '' }}"
                             data-airport-id="TGPY">| TGPY</a>
                     @endif
-
+                    <div class="current-date-display">
+                        @php
+                            $currentDate = !empty(Request::get('date')) ? 
+                                \Carbon\Carbon::createFromFormat('d-M-Y', Request::get('date')) : 
+                                \Carbon\Carbon::now();
+                        @endphp
+                        <h4 class="mb-0">{{ $currentDate->format('l, d-M-Y') }} <span class="timeNow" id="timeNow"></span></h4>
+                    </div>
                 </div>
                 <!-- <p class="mb-1">Last updated {{ $lastUpdatedTime }} </p> -->
                 <div
                     class="midHead text-light d-flex justify-content-between w-100 align-items-center position-relative">
                     <!-- Left Side - Date Navigation -->
                     <div class="d-flex align-items-center gap-3">
-                        <!-- Previous Date Button -->
-                        <div class="date-nav-button" id="prevDate" title="Previous Day">
-                            <div class="calendar-box">
-                                @php
-                                    $prevDate = !empty(Request::get('date')) ? 
-                                        \Carbon\Carbon::createFromFormat('d-M-Y', Request::get('date'))->subDay() : 
-                                        \Carbon\Carbon::now()->subDay();
-                                @endphp
-                                <div class="date-number">{{ $prevDate->format('d') }} {{ $prevDate->format('M') }} {{ $prevDate->format('y') }}</div>
-                            </div>
+                        <!-- Date Navigation -->
+                        <div class="d-flex align-items-center gap-1">
+                            @php
+                                $selectedDate = \Carbon\Carbon::now();
+                                
+                                $today = \Carbon\Carbon::now();
+                                
+                                $dates = [];
+                                for ($i = -3; $i <= 3; $i++) {
+                                    $date = clone $today;
+                                    $dates[] = $date->addDays($i);
+                                }
+                            @endphp
+
+                            @foreach($dates as $date)
+                                <div class="date-nav-button {{ $selectedDate->format('Y-m-d') === $date->format('Y-m-d') ? 'current-date-today' : '' }}" 
+                                     data-date="{{ $date->format('d-M-Y') }}" 
+                                     title="{{ $date->format('l, d M Y') }}">
+                                    <div class="calendar-box">
+                                        <div class="date-number">{{ $date->format('d M y') }} </div>
+                                    </div>
+                                </div>
+                            @endforeach
                         </div>
 
-                        <!-- Current Date Display -->
-                        <div class="position-relative cursor-pointer" id="datePickerContainer">
-                            <div class="current-date-display">
-                                @php
-                                    $currentDate = !empty(Request::get('date')) ? 
-                                        \Carbon\Carbon::createFromFormat('d-M-Y', Request::get('date')) : 
-                                        \Carbon\Carbon::now();
-                                @endphp
-                                <h4 class="mb-0">{{ $currentDate->format('l, d-M-Y') }} <span class="timeNow" id="timeNow"></span></h4>
-                            </div>
-                            <input type="text" class="form-control d-none" id="datePicker" 
-                                value="{{ !empty(Request::get('date')) ? Request::get('date') : date('d-M-Y') }}">
-                        </div>
-
-                        <!-- Next Date Button -->
-                        <div class="date-nav-button" id="nextDate" title="Next Day">
-                            <div class="calendar-box">
-                                @php
-                                    $nextDate = !empty(Request::get('date')) ? 
-                                        \Carbon\Carbon::createFromFormat('d-M-Y', Request::get('date'))->addDay() : 
-                                        \Carbon\Carbon::now()->addDay();
-                                @endphp
-                                <div class="date-number">{{ $nextDate->format('d') }} {{ $nextDate->format('M') }} {{ $nextDate->format('y') }}</div>
-                            </div>
-                        </div>
+                        <!-- Hidden Date Picker Input -->
+                        <input type="text" id="datePicker" class="d-none" />
                     </div>
 
                     <style>
                         .date-nav-button {
                             cursor: pointer;
-                            padding: 5px;
+                            padding: 3px;
                             border-radius: 8px;
                             background: rgba(255, 255, 255, 0.1);
                             transition: all 0.3s ease;
+                            min-width: 75px;
                         }
                         .date-nav-button:hover {
                             background: rgba(255, 255, 255, 0.2);
                         }
+                        .date-nav-button.current-date {
+                            background: rgba(255, 255, 255, 0.3);
+                            border: 1px solid rgba(255, 255, 255, 0.4);
+                        }
                         .calendar-box {
                             text-align: center;
                             color: white;
-                            padding: 5px 10px;
                         }
                         .date-number {
-                            font-size: 14px;
+                            font-size: 12px;
                             font-weight: 500;
                             white-space: nowrap;
+                        }
+                        .date-label {
+                            font-size: 10px;
+                            color: #6ee7b7;
+                            margin-bottom: 2px;
                         }
                         .current-date-display {
                             background: rgba(255, 255, 255, 0.1);
@@ -836,7 +871,7 @@
                         }
                         .current-date-display h4 {
                             color: white;
-                            font-size: 18px;
+                            font-size: 11px;
                             font-weight: 500;
                         }
                     </style>
@@ -845,10 +880,14 @@
                     document.addEventListener('DOMContentLoaded', function() {
                         // Initialize date picker
                         const datePicker = document.getElementById('datePicker');
-                        const datePickerContainer = document.getElementById('datePickerContainer');
-                        const dateDisplay = datePickerContainer.querySelector('h4');
-                        const prevDateBtn = document.getElementById('prevDate');
-                        const nextDateBtn = document.getElementById('nextDate');
+                        
+                        // Add click event listeners to all date navigation buttons
+                        document.querySelectorAll('.date-nav-button').forEach(button => {
+                            button.addEventListener('click', function() {
+                                const date = this.dataset.date;
+                                navigateToDate(date);
+                            });
+                        });
 
                         // Initialize date picker with jQuery datetimepicker
                         if (datePicker) {
@@ -862,38 +901,8 @@
                                 closeOnDateSelect: true,
                                 onSelectDate: function(ct) {
                                     const formattedDate = moment(ct).format('DD-MMM-YYYY');
-                                    const displayDate = moment(ct).format('dddd, DD-MMM-YYYY');
-                                    dateDisplay.textContent = displayDate;
                                     navigateToDate(formattedDate);
                                 }
-                            });
-                        }
-
-                        // Show date picker on container click
-                        if (datePickerContainer) {
-                            datePickerContainer.addEventListener('click', function() {
-                                datePicker.classList.remove('d-none');
-                                $(datePicker).datetimepicker('show');
-                            });
-                        }
-
-                        // Previous date button
-                        if (prevDateBtn) {
-                            prevDateBtn.addEventListener('click', function() {
-                                const currentDate = datePicker.value;
-                                const prevDate = moment(currentDate, 'DD-MMM-YYYY');
-                                const formattedDate = prevDate.subtract(1, 'days').format('DD-MMM-YYYY');
-                                navigateToDate(formattedDate);
-                            });
-                        }
-
-                        // Next date button
-                        if (nextDateBtn) {
-                            nextDateBtn.addEventListener('click', function() {
-                                const currentDate = datePicker.value;
-                                const nextDate = moment(currentDate, 'DD-MMM-YYYY');
-                                const formattedDate = nextDate.add(1, 'days').format('DD-MMM-YYYY');
-                                navigateToDate(formattedDate);
                             });
                         }
 
@@ -972,7 +981,6 @@
                         // Initialize date picker
                         const datePicker = document.getElementById('datePicker');
                         const datePickerContainer = document.getElementById('datePickerContainer');
-                        const dateDisplay = datePickerContainer.querySelector('.date-display');
                         const prevDateBtn = document.getElementById('prevDate');
                         const nextDateBtn = document.getElementById('nextDate');
                         const prevFlightBtn = document.getElementById('prevFlight');
@@ -1820,7 +1828,8 @@
                 let url = new URL(currentUrl);
                 url.searchParams.set('flight_id', flight_id);
                 window.history.replaceState(null, null, url);
-
+                console.log(markersForMap,flight_id);
+                
                 // Find the marker for this flight
                 if (markersForMap[flight_id]) {
                     // Get the aircraft marker (first layer in the group)
@@ -1863,9 +1872,6 @@
                             map.addLayer(t.line);
                         }
                     });
-
-                    // Open popup
-                    aircraftMarker.openPopup();
                 }
             }
         </script>
@@ -2597,19 +2603,19 @@
                                 if (wpIndex === 0) {
                                     markerColor = '#28a745';
                                     markerWeight = 2;
-                                    markerTooltip = ` ${waypoint.flight ?  waypoint.flight : ''} - Waypoint ${wpIndex + 1}<br/>
-                                        Lat/Lng: ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'}, ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
-                                        ${waypoint.created_at ? '<br/>Updated: ' + waypoint.created_at : ''}
+                                    markerTooltip = ` ${waypoint.flight ?  waypoint.flight : ''} - Start Point<br/>
+                                        LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
                                         ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
-                                        ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}`;
+                                        ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
+                                        ${waypoint.created_at ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.created_at + '</div>' : ''}`;
                                 } else {
                                     markerColor = '#ffc107';
                                     markerWeight = 0.25;
                                     markerTooltip = ` ${waypoint.flight ?  waypoint.flight : ''} - Waypoint ${wpIndex + 1}<br/>
-                                        Lat/Lng: ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'}, ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
-                                        ${waypoint.created_at ? '<br/>Updated: ' + waypoint.created_at : ''}
-                                        ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
-                                        ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}`;
+                                        LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
+                                            ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
+                                        ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
+                                        ${waypoint.created_at ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.created_at + '</div>' : ''}`;
                                 }
 
                                 const waypointMarker = L.circleMarker([waypoint.lat, waypoint
