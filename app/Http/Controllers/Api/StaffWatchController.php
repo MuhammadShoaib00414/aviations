@@ -1029,103 +1029,126 @@ class StaffWatchController extends Controller
         // Checking Next And Previous Slas
         $nextSla     = $this->findNextSla($roster_services, $roster_service);
         $previousSla = $this->findPreviousSla($roster_services, $roster_service);
-        
-        if ($roster_service->is_travel && $roster_service->is_travel == true) {
-            // Now Getting there Time
-            $beforeBreakSlaEndingnTime = Carbon::parse($previousSla->sla_time_out);
-            $afterBreakSlaStartingTime = Carbon::parse($nextSla->sla_time_in);
-            // Now Getting Time Difference Between Before Break Sla And After Break Sla
-            $gap = $afterBreakSlaStartingTime->diffInMinutes($beforeBreakSlaEndingnTime);
-            // Now Checking Both Sla Terminals Are Same
-            // $sameTerminal = $nextSla->terminal_name === $previousSla->terminal_name;
-            // Checking If Same Terminals Then Add Required 30 mins If Different then 40 minutes
-            // $requiredGap = $sameTerminal ? 30 : 0;
-            // Add Condition To Check If Gap is Less Then Required Gap
-            // if ($gap <= $requiredGap) {
-            // Now Subtracting Gap From Required Gap
-            // $shortfall = $requiredGap - $gap;
-            $shortfall = 6;
+            // 👉 Check overlap with NEXT SLA
+    if ($nextSla) {
+        $nextStart = Carbon::parse($nextSla->sla_time_in)->addSeconds(45);
+        $overlap   = $flight_end->diffInMinutes($nextStart, false); // returns negative if overlapping
 
-            // Now Dividing By 2 To Get Half Of Shortfall
-            $adjustment = intdiv($shortfall, 2); // floor divide for minutes
-            // Getting Current Sla Start Time And End Time
-            $currentSlaEndingTime = Carbon::parse($roster_service->sla_time_out);
-            $currentSlaStartingTime = Carbon::parse($roster_service->sla_time_in);
-            // Now Adding Adjustment To Current Sla End Time And Start Time
-            $flight_start = $currentSlaStartingTime->copy()->subMinutes($adjustment);
-            $flight_end = $currentSlaEndingTime->copy()->subMinutes($adjustment);
-            // }
+        if ($overlap < 0 && abs($overlap) <= 5) {
+            $adjust = abs($overlap) + 1;
+            $flight_end = $flight_end->subMinutes($adjust)->subSeconds(60); // adjust end of current
         }
-        if (!empty($nextSla->is_break) && $nextSla->is_break == true) {
-            // Now Checking After Break Sla
-            $afterBreakSla    = $this->findNextSla($roster_services, $nextSla);
-            // Now Getting Start Time Of After Break Sla
-            $afterBreakSlaStartingTime = Carbon::parse($afterBreakSla->sla_time_in);
-            // Now Getting End Time Of Current Sla
-            $currentSlaEndingTime = Carbon::parse($roster_service->sla_time_out);
-            // Now Getting Time Difference Between After Break Sla And Current Sla
-            $gap = $currentSlaEndingTime->diffInMinutes($afterBreakSlaStartingTime);
-            // Now Checking Both Sla Terminals Are Same
-            $sameTerminal = $roster_service->terminal_name === $afterBreakSla->terminal_name;
-            // Checking If Same Terminals Then Add Required 30 mins If Different then 40 minutes
-            $requiredGap = $sameTerminal ? 30 : 0;
-            // Add Condition To Check If Gap is Less Then Required Gap
-            if ($gap <= $requiredGap) {
-                // Now Subtracting Gap From Required Gap
-                $shortfall = $requiredGap - $gap;
-                // Now Dividing By 2 To Get Half Of Shortfall
-                $adjustment = intdiv($shortfall, 2); // floor divide for minutes
-                // Now Adding Adjustment To Current Sla End Time
-                $flight_start = Carbon::parse($roster_service->sla_time_in)->addSeconds(45);
-                $flight_end = $currentSlaEndingTime->copy()->subMinutes($adjustment)->subSeconds(120);
-            }
-        } elseif (!empty($previousSla->is_break) && $previousSla->is_break == true) {
-            // Now Checking Before Break Sla
-            $beforeBreakSla    = $this->findPreviousSla($roster_services, $previousSla);
-            // Now Getting End Time Of Before Break Sla
-            $beforeBreakSlaEndingnTime = Carbon::parse($beforeBreakSla->sla_time_out);
-            // Now Getting Start Time Of Current Sla
-            $currentSlaStartingTime = Carbon::parse($roster_service->sla_time_in);
-            // Now Getting Time Difference Between Before Break Sla And Current Sla
-            $gap = $currentSlaStartingTime->diffInMinutes($beforeBreakSlaEndingnTime);
-            // Now Checking Both Sla Terminals Are Same
-            $sameTerminal = $roster_service->terminal_name === $beforeBreakSla->terminal_name;
-            // Checking If Same Terminals Then Add Required 30 mins If Different then 40 minutes
-            $requiredGap = $sameTerminal ? 30 : 0;
-            // Add Condition To Check If Gap is Less Then Required Gap
-            if ($gap <= $requiredGap) {
-                // Now Subtracting Gap From Required Gap
-                $shortfall = $requiredGap - $gap;
-                // Now Dividing By 2 To Get Half Of Shortfall
-                $adjustment = intdiv($shortfall, 2); // floor divide for minutes
-                // Now Adding Adjustment To Current Sla End Time
-                $flight_start = $currentSlaStartingTime->copy()->addMinutes($adjustment)->addSeconds(120);
-                $flight_end   = Carbon::parse($roster_service->sla_time_out)->subSeconds(45);
-            }
-        } elseif ($roster_service->is_break && $roster_service->is_break == true) {
-            // Now Getting there Time
-            $beforeBreakSlaEndingnTime = Carbon::parse($previousSla->sla_time_out);
-            $afterBreakSlaStartingTime = Carbon::parse($nextSla->sla_time_in);
-            // Now Getting Time Difference Between Before Break Sla And After Break Sla
-            $gap = $afterBreakSlaStartingTime->diffInMinutes($beforeBreakSlaEndingnTime);
-            // Now Checking Both Sla Terminals Are Same
-            $sameTerminal = $nextSla->terminal_name === $previousSla->terminal_name;
-            // Checking If Same Terminals Then Add Required 30 mins If Different then 40 minutes
-            $requiredGap = $sameTerminal ? 30 : 0;
-            // Add Condition To Check If Gap is Less Then Required Gap
-            if ($gap <= $requiredGap) {
-                // Now Subtracting Gap From Required Gap
-                $shortfall = $requiredGap - $gap;
-                // Now Dividing By 2 To Get Half Of Shortfall
-                $adjustment = intdiv($shortfall, 2); // floor divide for minutes
-                // Getting Current Sla Start Time And End Time
-                $currentSlaEndingTime = Carbon::parse($roster_service->sla_time_out);
-                $currentSlaStartingTime = Carbon::parse($roster_service->sla_time_in);
-                // Now Adding Adjustment To Current Sla End Time And Start Time
-                $flight_start = $currentSlaStartingTime->copy()->addMinutes($adjustment);
-                $flight_end = $currentSlaEndingTime->copy()->addMinutes($adjustment);
-            }
-        }
+    }
+
+    // // 👉 Check overlap with PREVIOUS SLA (only if different terminal)
+    // if ($previousSla && $previousSla->terminal_name !== $roster_service->terminal_name) {
+    //     $prevEnd = Carbon::parse($previousSla->sla_time_out)->subSeconds(45);
+    //     $overlap = $flight_start->diffInMinutes($prevEnd, false); // returns negative if overlapping
+
+    //     if ($overlap < 0 && abs($overlap) <= 5) {
+    //         $adjust = abs($overlap) / 2;
+    //         $flight_start = $flight_start->addMinutes($adjust)->addSeconds(60); // adjust start of current
+    //         $prevEnd = $prevEnd->subMinutes($adjust); // (optional: use to draw previous adjusted)
+    //     }
+    // }
+        // if ($roster_service->is_travel && $roster_service->is_travel == true) {
+        //     // Now Getting there Time
+        //     $beforeBreakSlaEndingnTime = Carbon::parse($previousSla->sla_time_out);
+        //     $afterBreakSlaStartingTime = Carbon::parse($nextSla->sla_time_in);
+        //     // Now Getting Time Difference Between Before Break Sla And After Break Sla
+        //     $gap = $afterBreakSlaStartingTime->diffInMinutes($beforeBreakSlaEndingnTime);
+        //     // Now Checking Both Sla Terminals Are Same
+        //     // $sameTerminal = $nextSla->terminal_name === $previousSla->terminal_name;
+        //     // Checking If Same Terminals Then Add Required 30 mins If Different then 40 minutes
+        //     // $requiredGap = $sameTerminal ? 30 : 0;
+        //     // Add Condition To Check If Gap is Less Then Required Gap
+        //     // if ($gap <= $requiredGap) {
+        //     // Now Subtracting Gap From Required Gap
+        //     // $shortfall = $requiredGap - $gap;
+        //     $shortfall = 6;
+
+        //     // Now Dividing By 2 To Get Half Of Shortfall
+        //     $adjustment = intdiv($shortfall, 2); // floor divide for minutes
+        //     // Getting Current Sla Start Time And End Time
+        //     $currentSlaEndingTime = Carbon::parse($roster_service->sla_time_out);
+        //     $currentSlaStartingTime = Carbon::parse($roster_service->sla_time_in);
+        //     // Now Adding Adjustment To Current Sla End Time And Start Time
+        //     $flight_start = $currentSlaStartingTime->copy()->subMinutes($adjustment);
+        //     $flight_end = $currentSlaEndingTime->copy()->subMinutes($adjustment);
+        //     // }
+        // }
+        // if (!empty($nextSla->is_break) && $nextSla->is_break == true) {
+        //     // Now Checking After Break Sla
+        //     $afterBreakSla    = $this->findNextSla($roster_services, $nextSla);
+        //     // Now Getting Start Time Of After Break Sla
+        //     $afterBreakSlaStartingTime = Carbon::parse($afterBreakSla->sla_time_in);
+        //     // Now Getting End Time Of Current Sla
+        //     $currentSlaEndingTime = Carbon::parse($roster_service->sla_time_out);
+        //     // Now Getting Time Difference Between After Break Sla And Current Sla
+        //     $gap = $currentSlaEndingTime->diffInMinutes($afterBreakSlaStartingTime);
+        //     // Now Checking Both Sla Terminals Are Same
+        //     $sameTerminal = $roster_service->terminal_name === $afterBreakSla->terminal_name;
+        //     // Checking If Same Terminals Then Add Required 30 mins If Different then 40 minutes
+        //     $requiredGap = $sameTerminal ? 30 : 0;
+        //     // Add Condition To Check If Gap is Less Then Required Gap
+        //     if ($gap <= $requiredGap) {
+        //         // Now Subtracting Gap From Required Gap
+        //         $shortfall = $requiredGap - $gap;
+        //         // Now Dividing By 2 To Get Half Of Shortfall
+        //         $adjustment = intdiv($shortfall, 2); // floor divide for minutes
+        //         // Now Adding Adjustment To Current Sla End Time
+        //         $flight_start = Carbon::parse($roster_service->sla_time_in)->addSeconds(45);
+        //         $flight_end = $currentSlaEndingTime->copy()->subMinutes($adjustment)->subSeconds(120);
+        //     }
+        // } elseif (!empty($previousSla->is_break) && $previousSla->is_break == true) {
+        //     // Now Checking Before Break Sla
+        //     $beforeBreakSla    = $this->findPreviousSla($roster_services, $previousSla);
+        //     // Now Getting End Time Of Before Break Sla
+        //     $beforeBreakSlaEndingnTime = Carbon::parse($beforeBreakSla->sla_time_out);
+        //     // Now Getting Start Time Of Current Sla
+        //     $currentSlaStartingTime = Carbon::parse($roster_service->sla_time_in);
+        //     // Now Getting Time Difference Between Before Break Sla And Current Sla
+        //     $gap = $currentSlaStartingTime->diffInMinutes($beforeBreakSlaEndingnTime);
+        //     // Now Checking Both Sla Terminals Are Same
+        //     $sameTerminal = $roster_service->terminal_name === $beforeBreakSla->terminal_name;
+        //     // Checking If Same Terminals Then Add Required 30 mins If Different then 40 minutes
+        //     $requiredGap = $sameTerminal ? 30 : 0;
+        //     // Add Condition To Check If Gap is Less Then Required Gap
+        //     if ($gap <= $requiredGap) {
+        //         // Now Subtracting Gap From Required Gap
+        //         $shortfall = $requiredGap - $gap;
+        //         // Now Dividing By 2 To Get Half Of Shortfall
+        //         $adjustment = intdiv($shortfall, 2); // floor divide for minutes
+        //         // Now Adding Adjustment To Current Sla End Time
+        //         $flight_start = $currentSlaStartingTime->copy()->addMinutes($adjustment)->addSeconds(120);
+        //         $flight_end   = Carbon::parse($roster_service->sla_time_out)->subSeconds(45);
+        //     }
+        // } elseif ($roster_service->is_break && $roster_service->is_break == true) {
+        //     // Now Getting there Time
+        //     $beforeBreakSlaEndingnTime = Carbon::parse($previousSla->sla_time_out);
+        //     $afterBreakSlaStartingTime = Carbon::parse($nextSla->sla_time_in);
+        //     // Now Getting Time Difference Between Before Break Sla And After Break Sla
+        //     $gap = $afterBreakSlaStartingTime->diffInMinutes($beforeBreakSlaEndingnTime);
+        //     // Now Checking Both Sla Terminals Are Same
+        //     $sameTerminal = $nextSla->terminal_name === $previousSla->terminal_name;
+        //     // Checking If Same Terminals Then Add Required 30 mins If Different then 40 minutes
+        //     $requiredGap = $sameTerminal ? 30 : 0;
+        //     // Add Condition To Check If Gap is Less Then Required Gap
+        //     if ($gap <= $requiredGap) {
+        //         // Now Subtracting Gap From Required Gap
+        //         $shortfall = $requiredGap - $gap;
+        //         // Now Dividing By 2 To Get Half Of Shortfall
+        //         $adjustment = intdiv($shortfall, 2); // floor divide for minutes
+        //         // Getting Current Sla Start Time And End Time
+        //         $currentSlaEndingTime = Carbon::parse($roster_service->sla_time_out);
+        //         $currentSlaStartingTime = Carbon::parse($roster_service->sla_time_in);
+        //         // Now Adding Adjustment To Current Sla End Time And Start Time
+        //         $flight_start = $currentSlaStartingTime->copy()->addMinutes($adjustment);
+        //         $flight_end = $currentSlaEndingTime->copy()->addMinutes($adjustment);
+        //     }
+        // }
+
+
         return [$flight_start, $flight_end];
     }
 
