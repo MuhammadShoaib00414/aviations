@@ -266,13 +266,13 @@ class StaffWatchController extends Controller
 
             // Add employee to the timeline
             if ($is_unassigned === true) {
-                
-                $end_datetimenew= Carbon::parse($request->get('end_date'));;
+
+                $end_datetimenew = Carbon::parse($request->get('end_date'));;
                 if ($end_datetimenew->hour < 12) {
-                    $end_datetimenew=  $end_datetimenew->addHours(12);
+                    $end_datetimenew =  $end_datetimenew->addHours(12);
                 }
                 $end_datetimenew           = [(string)$end_datetimenew->year, $end_datetimenew->month - 1, (string)$end_datetimenew->day, (string)$end_datetimenew->hour, $endDate->minute, 0];
-                
+
                 $jsonData[] = [
                     'start_date'    => $start_datetime,
                     'end_date'      => $end_datetime,
@@ -1265,24 +1265,24 @@ class StaffWatchController extends Controller
 
 
                             $flight_info = $roster_flight->flight_info ?? '';
-                            if($roster_service->sla_id != null){
-                            $jsonDataEmp[] = [
-                                'date'                => $date,
-                                'employee_id'          => $roster_service_data->employee_id,
-                                'sla_time_in'         => $roster_service_data->sla_time_in,
-                                'sla_time_out'        => $roster_service_data->sla_time_out,
-                                'sla_id'              => $roster_service_data->sla_id,
-                                'airline_id'          => $roster_service_data->airline_id,
-                                'flight_no'           => $flight_info,
-                                'flight_id'           => $roster_service_data->flight_id,
-                                'airport_id'          => $airport_id,
-                                'dep_service'         => $roster_service_data->dep_service ?? 0,
-                                'arr_service'         => $roster_service_data->arr_service ?? 0,
-                                'turn_around_service' => $roster_service_data->turn_around_service ?? 0,
-                                'is_active'           => 1,
-                                'created_at'          => now(),
-                                'updated_at'          => now(),
-                            ];                                                     
+                            if ($roster_service->sla_id != null) {
+                                $jsonDataEmp[] = [
+                                    'date'                => $date,
+                                    'employee_id'          => $roster_service_data->employee_id,
+                                    'sla_time_in'         => $roster_service_data->sla_time_in,
+                                    'sla_time_out'        => $roster_service_data->sla_time_out,
+                                    'sla_id'              => $roster_service_data->sla_id,
+                                    'airline_id'          => $roster_service_data->airline_id,
+                                    'flight_no'           => $flight_info,
+                                    'flight_id'           => $roster_service_data->flight_id,
+                                    'airport_id'          => $airport_id,
+                                    'dep_service'         => $roster_service_data->dep_service ?? 0,
+                                    'arr_service'         => $roster_service_data->arr_service ?? 0,
+                                    'turn_around_service' => $roster_service_data->turn_around_service ?? 0,
+                                    'is_active'           => 1,
+                                    'created_at'          => now(),
+                                    'updated_at'          => now(),
+                                ];
                             }
                         }
                     }
@@ -1347,28 +1347,28 @@ class StaffWatchController extends Controller
                     // dd($terminal_name,$terminal_id);
                     // $instance = Airline::query()->orderBy('name', 'asc');
                     // $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
-                    if($sla_flight->service_id !== null){
-                    for ($i = 1; $i <= $loop_count; $i++) {
-                        $jsonData[] = [
-                            'date'                => $date,
-                            'sla_time_in'         => Carbon::parse($departureTime)->format('Y-m-d H:i'),
-                            'sla_time_out'        => Carbon::parse($arrivalTime)->format('Y-m-d H:i'),
-                            'sla_id'              => $sla_flight->service_id,
-                            'airline_id'          => $sla_flight->airline_id,
-                            'flight_no'           => $sla_flight->flight_info,
-                            'flight_id'           => $sla_flight->flight_id,
-                            'airport_id'          => $airport_id,
-                            'terminal_name'       => $terminal_name,
-                            'loop_count'          => $i,
-                            'dep_service'         => $sla_flight->departure_service ?? 0,
-                            'arr_service'         => $sla_flight->arrival_service ?? 0,
-                            'turn_around_service' => $sla_flight->turnaround_service ?? 0,
-                            'is_active'           => 1,
-                            'created_at'          => now(),
-                            'updated_at'          => now(),
-                        ];
+                    if ($sla_flight->service_id !== null) {
+                        for ($i = 1; $i <= $loop_count; $i++) {
+                            $jsonData[] = [
+                                'date'                => $date,
+                                'sla_time_in'         => Carbon::parse($departureTime)->format('Y-m-d H:i'),
+                                'sla_time_out'        => Carbon::parse($arrivalTime)->format('Y-m-d H:i'),
+                                'sla_id'              => $sla_flight->service_id,
+                                'airline_id'          => $sla_flight->airline_id,
+                                'flight_no'           => $sla_flight->flight_info,
+                                'flight_id'           => $sla_flight->flight_id,
+                                'airport_id'          => $airport_id,
+                                'terminal_name'       => $terminal_name,
+                                'loop_count'          => $i,
+                                'dep_service'         => $sla_flight->departure_service ?? 0,
+                                'arr_service'         => $sla_flight->arrival_service ?? 0,
+                                'turn_around_service' => $sla_flight->turnaround_service ?? 0,
+                                'is_active'           => 1,
+                                'created_at'          => now(),
+                                'updated_at'          => now(),
+                            ];
+                        }
                     }
-                }
                 }
             }
         }
@@ -3182,6 +3182,23 @@ class StaffWatchController extends Controller
     {
         $shifts = Shift::where('status', 1)->get();
 
+        $tempShift = $shifts->firstWhere('shift_name', 'Temp_shift');
+
+        if (!$tempShift) {
+            $newShift = Shift::create([
+                'shift_name' => 'Temp_shift',
+                'start_time' => '00:00:00',
+                'end_time' => '23:59:59',
+                'shift_type' => 'Operation Roster',
+                'user_name' => 'Temp_shift',
+                'status' => 1,
+            ]);
+
+            // Append the new shift to the collection
+            $shifts->push($newShift);
+            $tempShift = $newShift;
+        }
+
         $unassignedSequences = StaffSequence::with(['slaService.airlineSla.services', 'flight'])
             ->whereNull('employee_id')
             ->where('airport_id', $airportId)
@@ -3259,7 +3276,7 @@ class StaffWatchController extends Controller
         // Any remaining unassigned sequences go to shift_id = 11
         $remainingUnassigned = $unassignedSequences->filter(fn($s) => !in_array($s->id, $assignedSequenceIds));
         foreach ($remainingUnassigned as $sequence) {
-        //     $sequence->shift_id = 11;
+            $sequence->shift_id = $tempShift->id;
             $sequence->row = 501;
             $sequence->save();
         }
@@ -3308,7 +3325,7 @@ class StaffWatchController extends Controller
     {
         // Step 1: Get all active shifts
         $shifts = Shift::where('status', 1)
-            ->whereNot('id', 11)
+            ->whereNot('shift_name', 'Temp_shift')
             ->get();
 
         // Step 2: Group all sequences by flight and calculate their full window
@@ -3377,10 +3394,13 @@ class StaffWatchController extends Controller
 
                 $assignedFlightIds[] = $flightId;
             } else {
-
-                // No matching shift → assign to shift_id = 11
+      
+                $tempShift = Shift::where('status', 1)
+                   ->where('shift_name', 'Temp_shift')
+                   ->get();
+                // No matching shift → assign to shift_id = TempShift
                 foreach ($sorted as $sequence) {
-                //     $sequence->shift_id = 11;
+                    $sequence->shift_id = $tempShift->id;
                     $sequence->row = 501;
                     $sequence->save();
                 }
@@ -5346,7 +5366,7 @@ class StaffWatchController extends Controller
         // Step 2: Determine a new row (excluding 499 and 300)
         $maxRow = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
-            ->whereNotIn('row', [499, 300,501])
+            ->whereNotIn('row', [499, 300, 501])
             ->max('row');
 
         $newRow = $maxRow ? $maxRow + 1 : 1;
