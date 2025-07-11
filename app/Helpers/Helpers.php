@@ -4307,21 +4307,22 @@ if (!function_exists('ACDMHandler')) {
 
         $callsign = $parsedMessage['callsign'] ?? [];
         $flight_exist = Flight::where('call_sign', $callsign)->orderby('id', 'DESC')->first();
+        if (!empty($flight_exist)) {
+            $attribute_message_new = [
+                'flight_id' => $flight_exist->id,
+                'message_type' => $parsedMessage['message_type'] ?? '',
+                'message_id' => $message->id,
+                'message' => $raw_msg,
+                'is_arrival' => 0,
+                'subject' => $message->subject ?? '',
+                'source' => $message->source ?? '',
+                'received_datetime' => $message->received_datetime,
+                'created_at' => Carbon::now()->toDateTimeString(),
+                'updated_at' => Carbon::now()->toDateTimeString()
+            ];
+            Messages::create($attribute_message_new);
+        }
 
-        $attribute_message_new = [
-            'flight_id' => $flight_exist->id,
-            'message_type' => $parsedMessage['message_type'] ?? '',
-            'message_id' => $message->id,
-            'message' => $raw_msg,
-            'is_arrival' => 0,
-            'subject' => $message->subject ?? '',
-            'source' => $message->source ?? '',
-            'received_datetime' => $message->received_datetime,
-            'created_at' => Carbon::now()->toDateTimeString(),
-            'updated_at' => Carbon::now()->toDateTimeString()
-        ];
-
-        Messages::create($attribute_message_new);
         return true;
     }
 }
