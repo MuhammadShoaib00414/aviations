@@ -375,7 +375,7 @@ class StaffWatchController extends Controller
         $response['jsonData']                   = $jsonData;
         $response['flights']                    = $flights;
         $response['colorMap']                   = $colorMap ?? 'bg-#0a8566';
-        $response['style']                      = $css;
+        $response['styles']                      = $css;
         $response['success']                    = true;
 
         return response()->json($response);
