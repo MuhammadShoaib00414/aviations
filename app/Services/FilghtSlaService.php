@@ -101,11 +101,12 @@ class FilghtSlaService
                 'flights.std',
                 'flights.sta',
                 'available_staff.staff_count',
-                'aircraft_types.icao as aircraft_type_name'
+                'aircraft_types.icao as aircraft_type_name', 'services.color'
             )
             ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
             ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
             ->join('aircraft_types', 'flights.aircraft_type_id', '=', 'aircraft_types.id')
+            ->join('services', 'airline_sla.service_id', '=', 'services.id')
             ->leftJoin(
                 DB::raw(
                     '
@@ -173,11 +174,12 @@ class FilghtSlaService
                 'flights.std',
                 'flights.sta',
                 'available_staff.staff_count',
-                'aircraft_types.icao as aircraft_type_name'
+                'aircraft_types.icao as aircraft_type_name', 'services.color'
             )
             ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
             ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
             ->join('aircraft_types', 'flights.aircraft_type_id', '=', 'aircraft_types.id')
+            ->join('services', 'airline_sla.service_id', '=', 'services.id')
             ->leftJoin(
                 DB::raw(
                     '
@@ -246,11 +248,13 @@ class FilghtSlaService
                 'flights.std',
                 'flights.sta',
                 'available_staff.staff_count',
-                'aircraft_types.icao as aircraft_type_name'
+                'aircraft_types.icao as aircraft_type_name', 'services.color'
+                
             )
             ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
             ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
             ->join('aircraft_types', 'flights.aircraft_type_id', '=', 'aircraft_types.id')
+            ->join('services', 'airline_sla.service_id', '=', 'services.id')
             ->leftJoin(
                 DB::raw(
                     '
