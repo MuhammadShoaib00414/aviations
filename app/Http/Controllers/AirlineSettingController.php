@@ -56,11 +56,11 @@ class AirlineSettingController extends Controller
         $otpSetting = AirlineOtpSetting::where('airline_id', $id)->get();
 
         $airlineId = $airline->id;
-        //        $handling_airports = Airport::whereHas('clientMappings', function ($query) use ($airlineId) {
-        //            $query->where('airline_id', $airlineId);
-        //        })
-        //            ->get();
-        $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code')->where('handling_airport', 1)->get();
+               $handling_airports = Airport::whereHas('clientMappings', function ($query) use ($airlineId) {
+                   $query->where('airline_id', $airlineId);
+               })
+                   ->get();
+        // $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code')->where('handling_airport', 1)->get();
 
 
 
@@ -117,8 +117,7 @@ class AirlineSettingController extends Controller
 
 
 
-        return view(
-            'pages.apps.airlines.partials.airline.airline_setting',
+        return view('pages.apps.airlines.partials.airline.airline_setting',
             compact(
                 'airlineSetting',
                 'airline',

@@ -633,49 +633,36 @@
                 z-index: 1000 !important;
                 width: 35px !important;
                 height: 35px !important;
-                background-color: rgba(0, 119, 182, 0.9) !important;
-                border: 2px solid rgba(255, 255, 255, 0.8) !important;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+              background-color: transparent !important
             }
-
-            .collapsed .collapse-btn:hover {
-                background-color: rgba(0, 119, 182, 1) !important;
-                transform: translateY(-50%) scale(1.1) !important;
-            }
-
+            
             .collapsed .darkbluebgs {
                 display: none;
             }
 
             .collapse-btn {
                 transition: all 0.3s ease;
-                opacity: 0.8;
                 width: 35px;
                 height: 35px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 border-radius: 50%;
-                background-color: rgba(0, 119, 182, 0.9) !important;
-                border: 2px solid rgba(255, 255, 255, 0.8) !important;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+                background-color: transparent !important
             }
 
             .collapse-btn:hover {
-                opacity: 1;
-                    background-color: rgba(0, 119, 182, 1) !important;
-                border: 2px solid rgba(255, 255, 255, 0.8) !important;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
-                transform: translateY(-50%) scale(1.1);
+     background-color: transparent !important
             }
 
             .collapse-btn:focus {
                 outline: none;
-                box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
             }
 
             .collapse-btn i {
                 transition: transform 0.3s ease;
+                  font-size: 2.2rem !important;
+                color: #3b557c !important
             }
 
             /* Responsive adjustments */
@@ -702,7 +689,7 @@
             }
 
             .timeline-item.leftPanelItemActive{
-                background: rgba(2, 91, 255, 0.3) !important;
+                background: rgba(2, 91, 255, 0.15) !important;
                 border: 1px solid rgba(2, 91, 255, 0.4);
             }
             
@@ -796,16 +783,16 @@
                                 \Carbon\Carbon::createFromFormat('d-M-Y', Request::get('date')) : 
                                 \Carbon\Carbon::now();
                         @endphp
-                        <h4 class="mb-0">{{ $currentDate->format('l, d-M-Y') }} <span class="timeNow" id="timeNow"></span></h4>
+                        <h4 class="mb-0">{{ $currentDate->format('l, d-M-Y') }} <span class="timeNow inline-flex w-80px" id="timeNow"></span></h4>
                     </div>
                 </div>
                 <!-- <p class="mb-1">Last updated {{ $lastUpdatedTime }} </p> -->
                 <div
                     class="midHead text-light d-flex justify-content-between w-100 align-items-center position-relative">
                     <!-- Left Side - Date Navigation -->
-                    <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-3 mx-auto">
                         <!-- Date Navigation -->
-                        <div class="d-flex align-items-center gap-1">
+                        <div class="d-flex align-items-center gap-1 me-n20">
                             @php
                                 $selectedDate = \Carbon\Carbon::now();
                                 
@@ -1439,55 +1426,56 @@
                     // If neither collapsed, map returns to normal width (no class needed)
                 }
 
-                // Handle arrivals section toggle
-                $('#arrivals-toggle').on('click', function() {
-                    const arrivalsSection = $('#arrivals-section');
-                    const arrivalsIcon = $('#arrivals-icon');
-                    
-                    arrivalsCollapsed = !arrivalsCollapsed;
-                    
-                    if (arrivalsCollapsed) {
-                        arrivalsSection.addClass('collapsed');
-                        arrivalsIcon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
-                    } else {
-                        arrivalsSection.removeClass('collapsed');
-                        arrivalsIcon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
-                    }
-                    
-                    updateMapWidth();
-                    
-                    // Trigger map resize after animation
-                    setTimeout(() => {
-                        if (typeof map !== 'undefined') {
-                            map.invalidateSize();
-                        }
-                    }, 350);
-                });
+$('#arrivals-toggle').on('click', function () {
+    const arrivalsSection = $('#arrivals-section');
+    const arrivalsIcon = $('#arrivals-icon');
 
-                // Handle departures section toggle
-                $('#departures-toggle').on('click', function() {
-                    const departuresSection = $('#departures-section');
-                    const departuresIcon = $('#departures-icon');
-                    
-                    departuresCollapsed = !departuresCollapsed;
-                    
-                    if (departuresCollapsed) {
-                        departuresSection.addClass('collapsed');
-                        departuresIcon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
-                    } else {
-                        departuresSection.removeClass('collapsed');
-                        departuresIcon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
-                    }
-                    
-                    updateMapWidth();
-                    
-                    // Trigger map resize after animation
-                    setTimeout(() => {
-                        if (typeof map !== 'undefined') {
-                            map.invalidateSize();
-                        }
-                    }, 350);
-                });
+    arrivalsCollapsed = !arrivalsCollapsed;
+
+    if (arrivalsCollapsed) {
+        arrivalsSection.addClass('collapsed');
+        arrivalsIcon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
+        $('#departures-toggle').hide(); // Hide departures-toggle
+    } else {
+        arrivalsSection.removeClass('collapsed');
+        arrivalsIcon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
+        $('#departures-toggle').show(); // Show departures-toggle
+    }
+
+    updateMapWidth();
+
+    setTimeout(() => {
+        if (typeof map !== 'undefined') {
+            map.invalidateSize();
+        }
+    }, 350);
+});
+
+$('#departures-toggle').on('click', function () {
+    const departuresSection = $('#departures-section');
+    const departuresIcon = $('#departures-icon');
+
+    departuresCollapsed = !departuresCollapsed;
+
+    if (departuresCollapsed) {
+        departuresSection.addClass('collapsed');
+        departuresIcon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
+        $('#arrivals-toggle').hide(); // Hide arrivals-toggle
+    } else {
+        departuresSection.removeClass('collapsed');
+        departuresIcon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
+        $('#arrivals-toggle').show(); // Show arrivals-toggle
+    }
+
+    updateMapWidth();
+
+    setTimeout(() => {
+        if (typeof map !== 'undefined') {
+            map.invalidateSize();
+        }
+    }, 350);
+});
+
 
                 // Handle ESC key to expand all sections
                 $(document).on('keydown', function(e) {
