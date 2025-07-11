@@ -13,16 +13,16 @@
     <div class="card-body pt-0 px-5 max-height-scrool">
         <table class="table p-2 border-0">
             <thead class="h-20px">
-                <th class= "text-center align-middle px-2 pt-0">
+                <th class= "text-center text-dark fs-7 align-middle px-2 pt-0">
                     Date
                 </th>
-                <th class= "text-center align-middle px-2 pt-0">
+                <th class= "text-center text-dark fs-7 align-middle px-2 pt-0">
                     IN
                 </th>
-                <th class= "text-center align-middle px-2 pt-0">
+                <th class= "text-center text-dark fs-7 align-middle px-2 pt-0">
                     OUT
                 </th>
-                <th class= "text-center align-middle px-2 pt-0">
+                <th class= "text-center text-dark fs-7 align-middle px-2 pt-0">
                     Total
                 </th>
             </thead>
