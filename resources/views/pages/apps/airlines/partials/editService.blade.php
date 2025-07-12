@@ -38,12 +38,6 @@
                             <label class="user-label">Name*</label>
                         </div>
                     </div>
-                    <div class="col-3">
-                        <div class="input-group">
-                            <input type="color" name="color" id="color" value="{{ $service->color }}">
-                            <label class="user-label" for="color">Color*</label>
-                        </div>
-                    </div>
                     <div class="col d-flex align-items-center pt-2">
                         <label class="text-danger ps-2">Include all Station</label>
                         <div class="form-check form-check-inline h-20px ms-5 mt-1">
@@ -56,9 +50,15 @@
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" {{ $service->include_all_stations == 0 ? 'checked' : '' }}
                                 id="no" value="no">
-                            <label class="form-check-label serviceLabel" for="no">No</label>
+                                <label class="form-check-label serviceLabel" for="no">No</label>
+                            </div>
                         </div>
-                    </div>
+                        <div class="col-3">
+                            <div class="input-group align-items-center">
+                                <label class="w-60px" for="color">Color*</label>
+                                <input type="color" name="color" id="color" value="{{ $service->color }}">
+                            </div>
+                        </div>
                     <div class="col-1 pe-0">
                         <button
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-0 btnsla"
