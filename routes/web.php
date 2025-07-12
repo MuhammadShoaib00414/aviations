@@ -234,6 +234,7 @@ Route::get('sync-aircraft-types', [ApiTestingController::class, 'syncAircraftTyp
 Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('readExcel');
 Route::get('imap-message-parse', [ApiTestingController::class, 'imapMessageParse'])->name('imapMessageParse');
 Route::get('delete-raw-flights', [ApiTestingController::class, 'deleteRawFlights'])->name('deleteRawFlights');
+Route::get('auto-schedule', [ApiTestingController::class, 'autoSchedule'])->name('autoSchedule');
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
 //     $cutoffTime = Carbon::now()->addMinutes(15);
