@@ -136,7 +136,7 @@ class DepartmentController extends Controller
             'ABBR' => $department->abbr ? $department->abbr : 'N/A',
             'Library' => $department->library ? '✅' : '❌',
             'Sub Department' => $department->sub_department ? '✅' : '❌',
-            'Sub Department Name' => $oldSubDepartment ? $oldSubDepartment->name : 'N/A' ,
+            'Sub Department Name' => $oldSubDepartment ? $oldSubDepartment->name : 'N/A',
         ];
 
 
@@ -228,7 +228,7 @@ class DepartmentController extends Controller
     public function destroy($id)
     {
         $department = Department::findOrFail($id);
-        
+
         // Save User Activity Here
 
         $module = Module::where('name', 'Department')->first();
@@ -694,6 +694,63 @@ class DepartmentController extends Controller
         }
 
 
+        $ClientConfig = ClientConfiguration::first();
+
+
+
+        $oldValues = [
+            'Leave Type' => $ClientConfig != null && $ClientConfig->leave_type  ? str_replace('_', ' ', ucwords($ClientConfig->leave_type)) : 'N/A',
+        ];
+
+
+        $newValues = [
+            'Leave Type' => $request->filled('leave_type')  ? str_replace('_', ' ', ucwords($request->leave_type)) : 'N/A',
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Leave Setting')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => 'Leave Setting',
+                ]
+            );
+        }
+
+
         $config = ClientConfiguration::firstOrNew();
         $config->leave_type = $request->leave_type;
         $config->save();
@@ -716,6 +773,66 @@ class DepartmentController extends Controller
 
     public function attendance_settings_update(Request $request)
     {
+
+        $ClientConfig = ClientConfiguration::first();
+
+
+
+        $oldValues = [
+            'Attendance on Proxy' => $ClientConfig != null && $ClientConfig->attendance_proxy  ? str_replace('_', ' ', ucwords($ClientConfig->attendance_proxy))  : 'N/A',
+            'Location Required' => $ClientConfig != null && $ClientConfig->location_required  ? ucwords($ClientConfig->location_required) : 'N/A',
+            'IP Required' => $ClientConfig != null && $ClientConfig->ip_require  ? ucwords($ClientConfig->ip_require) : 'N/A',
+        ];
+
+
+        $newValues = [
+            'Attendance on Proxy' => $request->filled('attendance_proxy')  ? str_replace('_', ' ', ucwords($request->attendance_proxy))  : 'N/A',
+            'Location Required' => $request->filled('location_required')  ? ucwords($request->location_required) : 'N/A',
+            'IP Required' => $request->filled('ip_require')  ? ucwords($request->ip_require) : 'N/A',
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Attendance Setting')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => 'Attendance Setting',
+                ]
+            );
+        }
 
         $config = ClientConfiguration::firstOrNew();
         $config->attendance_proxy = $request->attendance_proxy;
