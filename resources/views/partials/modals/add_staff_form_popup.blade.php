@@ -58,7 +58,6 @@
                                 class="text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center">
                                 {{ $flight->abbr }}-{{ ($flight->dep_staff_req ?? 0) + ($flight->arr_staff_req ?? 0) + ($flight->turn_staff_req ?? 0) }}
                             </div>
-                            {{-- @php (dd($flight)) --}}
                         </div>
                     </div>
                     <div class="row justify-content-center mb-1">

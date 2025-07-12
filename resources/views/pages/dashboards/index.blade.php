@@ -206,6 +206,17 @@
         .min-h-37px {
             min-height: 37.5px
         }
+        .IconCircle {
+    border: 1px solid white;
+    border-radius: 50%;
+    display: flex
+;
+    justify-content: center;
+    align-items: center;
+    width: 14px;
+    height: 13px;
+    padding-top: 2px;
+}
     </style>
     <script>
         const sections = @json($sections);
@@ -526,7 +537,7 @@
                                     </span>
                                 </div>
 
-                                <a class="text-dark fw-semibold fs-6 me-2 textWrap">
+                                <a class="text-dark fw-semibold fs-7 me-2 textWrap">
                                     {{ $announcement->announcement }}
                                 </a>
                             </div>
@@ -681,7 +692,7 @@
                 <div class="card-header px-5 pt-0 min-h-25px">
                     <!--begin::Title-->
                     <div class="card-title d-flex flex-column mb-0 mt-1">
-                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">Today Tasks</span>
+                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">My Duties</span>
                     </div>
                     <!--end::Title-->
                 </div>
@@ -691,10 +702,9 @@
                     <!--begin::Item-->
                     <div class="d-flex justify-content-between align-item-center">
                         <!--begin::Section-->
-                        <a class="text-dark fs-6 me-2">No.</a>
-                        <a class="text-dark fs-6 me-2">Subject</a>
-                        {{-- <a class="text-dark fs-6 me-2">Info</a> --}}
-                        <a class="text-dark fs-6 me-2">Detail</a>
+                        <a class="text-dark fs-6 me-2 w-30px">No.</a>
+                        <a class="text-dark fs-6 me-2">Details</a>
+                        <a class="text-dark fs-6 me-2"></a>
                         <!--end::Section-->
                     </div>
                     <!--end::Item-->
@@ -703,18 +713,29 @@
                     <!--end::Separator-->
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
-                        <a class="text-dark fs-6 me-2 w-30px">1.</a>
-                        <div class="d-flex flex-column">
-                            <a class="text-dark fs-6 me-2 w-200px">Loading and unloading bags</a>
-                            <span class="text-gray-600 fw-semibold w-150px mt-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
-                                    <path
-                                        d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0" />
-                                </svg>27 DEC 2023
+                        <a class="text-dark fs-6 me-2 w-30px text-center">1.</a>
+                        <div class="d-flex align-items-center">
+                            <div class="text-center me-3">
+                                <div class="px-2 py-0 fs-8 text-white text-center rounded d-flex justify-content-between align-items-center"
+                                    style="min-width: max-content;padding:0.25rem 0.5rem !important;background: #0047ab;">
+                                    <span class="d-flex me-2">
+                                        <span class="IconCircle h-20px w-20px pt-0.5"> D </span>
+                                        <span class="ms-1" style="margin-top: 0.10rem">T-1</span>
+                                    </span>
+                                    <span class="px-1">BA 901 - ADMN</span>
+                                </div>
+                                <p class="mb-0 fs-8">15m</p>
+                            </div>
+                            <div>
+                            <h6 class="mb-0 fs-7">04:10 - 04:25</h6>
+                            <span class="text-gray-600 fw-semibold fs-8 mt-1">27 Jul 2025
                             </span>
+                            </div>
                         </div>
-                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
+                         <a target="_blank"
+                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                    class="path2"></span></i></a>
                     </div>
                     <!--end::Item-->
                     <!--begin::Separator-->
@@ -723,18 +744,29 @@
                     <!--end::Separator-->
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
-                        <a class="text-dark fs-6 me-2 w-30px">2.</a>
-                        <div class="d-flex flex-column">
-                            <a class="text-dark fs-6 me-2 w-200px">Directing passengers through security</a>
-                            <span class="text-gray-600 fw-semibold w-150px mt-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
-                                    <path
-                                        d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0" />
-                                </svg>27 DEC 2023
+                        <a class="text-dark fs-6 me-2 text-center w-30px">2.</a>
+                      <div class="d-flex align-items-center">
+                            <div class="text-center me-3">
+                                <div class="px-2 py-0 fs-8 text-white text-center rounded d-flex justify-content-between align-items-center"
+                                    style="min-width: max-content;padding:0.25rem 0.5rem !important;background: #369eac;">
+                                    <span class="d-flex me-2">
+                                        <span class="IconCircle h-20px w-20px pt-0.5"> D </span>
+                                        <span class="ms-1" style="margin-top: 0.10rem">T-1</span>
+                                    </span>
+                                    <span class="px-1">BA 903 - CKIN</span>
+                                </div>
+                                <p class="mb-0 fs-8">1h 40m</p>
+                            </div>
+                            <div>
+                            <h6 class="mb-0 fs-7">06:10 - 07:40</h6>
+                            <span class="text-gray-600 fw-semibold fs-8 mt-1">27 Jul 2025
                             </span>
+                            </div>
                         </div>
-                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
+                         <a target="_blank"
+                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                    class="path2"></span></i></a>
 
                     </div>
                     <!--end::Item-->
@@ -743,44 +775,40 @@
                     <!--end::Separator-->
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
-                        <a class="text-dark fs-6 me-2 w-30px">3.</a>
-                        <div class="d-flex flex-column">
-                            <a class="text-dark fs-6 me-2 w-200px">Directing passengers to departure gates</a>
-                            <span class="text-gray-600 fw-semibold w-150px mt-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
-                                    <path
-                                        d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0" />
-                                </svg>27 DEC 2023
+                        <a class="text-dark fs-6 me-2 text-center w-30px">3.</a>
+                           <div class="d-flex align-items-center">
+                            <div class="text-center me-3">
+                                <div class="px-2 py-0 fs-8 text-white text-center rounded d-flex justify-content-between align-items-center"
+                                    style="min-width: max-content;padding:0.25rem 0.5rem !important;background: #1f456e;">
+                                    <span class="d-flex me-2">
+                                        <span class="IconCircle h-20px w-20px pt-0.5"> D </span>
+                                        <span class="ms-1" style="margin-top: 0.10rem">T-1</span>
+                                    </span>
+                                    <span class="px-1">IB 1332 - GATE</span>
+                                </div>
+                                <p class="mb-0 fs-8">45m</p>
+                            </div>
+                            <div>
+                            <h6 class="mb-0 fs-7">03:45 - 04:30</h6>
+                            <span class="text-gray-600 fw-semibold fs-8 mt-1">27 Jul 2025
                             </span>
+                            </div>
                         </div>
-                        {{-- <a class="text-dark fs-6 me-2 w-80px">Wednesday</a> --}}
-                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
+                         <a target="_blank"
+                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                    class="path2"></span></i></a>
                     </div>
-                    <!--end::Item-->
-                    <div class="separator separator-dashed my-3"></div>
-
-                    <div class="d-flex flex-stack">
-                        <a class="text-dark fs-6 me-2 w-30px">1.</a>
-                        <div class="d-flex flex-column">
-                            <a class="text-dark fs-6 me-2 w-200px">Loading and unloading bags</a>
-                            <span class="text-gray-600 fw-semibold w-150px mt-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
-                                    <path
-                                        d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0" />
-                                </svg>27 DEC 2023
-                            </span>
-                        </div>
-                        <a class="btn btn-sm bg-success px-2 py-2">View</a>
-                    </div>
-                    <!--end::Item-->
-                    <!--begin::Separator-->
-                    <!--begin::Separator-->
-
                     <!--end::Item-->
                 </div>
                 <!--end::Body-->
+                      <div class="card-footer py-4">
+                    <div class="d-flex justify-content-center">
+                        <a target="_blank">
+                            <button class="submitButton submitButton-info">View All</button>
+                        </a>
+                    </div>
+                </div>
             </div>
             <!--end::Card widget 17-->
             <!--begin::Col-->
@@ -805,10 +833,10 @@
                 <div class="card-body pt-0 px-3 max-height-scrool">
                     <div class="d-flex justify-content-around align-item-center">
                         <!--begin::Section-->
-                        <a class="text-dark text-center w-75px fs-6 me-2">Leave Type</a>
-                        <a class="text-dark text-center w-80px fs-6 me-2">Entitlement (Days)</a>
-                        <a class="text-dark text-center w-75px fs-6 me-2">Used (Days)</a>
-                        <a class="text-dark text-center w-75px fs-6 me-2">Balance (Days)</a>
+                        <a class="text-dark text-center w-75px fs-7 me-2">Leave Type</a>
+                        <a class="text-dark text-center w-80px fs-7 me-2">Entitlement (Days)</a>
+                        <a class="text-dark text-center w-75px fs-7 me-2">Used (Days)</a>
+                        <a class="text-dark text-center w-75px fs-7 me-2">Balance (Days)</a>
                         <!--end::Section-->
                     </div>
 
@@ -817,11 +845,11 @@
                         @foreach ($leaves as $leave)
                             <!--begin::Item-->
                             <div class="d-flex flex-stack">
-                                <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
+                                <a href="#" class="text-dark text-center w-75px fw-semibold fs-7 me-2">
                                     {{ $leave->leaveType?->title ?? ' ' }}</a>
                                 <a href="#"
-                                    class="text-dark text-center w-80px fw-semibold fs-6 me-2">{{ $leave->leaveType->days ?? '' }}</a>
-                                <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
+                                    class="text-dark text-center w-80px fw-semibold fs-7 me-2">{{ $leave->leaveType->days ?? '' }}</a>
+                                <a href="#" class="text-dark text-center w-75px fw-semibold fs-7 me-2">
                                     @if ($leave->status == 'Approved')
                                         <td>{{ $leave->total_leave_days }}</td>
                                     @else
@@ -1567,7 +1595,7 @@
                 <div class="card-header px-5 pb-0 pt-2 min-h-30px">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">Upcoming Holidays</span>
+                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">Upcoming Holidays (2025)</span>
                     </h3>
                     <!--end::Title-->
                 </div>
@@ -1575,11 +1603,11 @@
                 <!--begin::Body-->
                 <div class="card-body px-5 pt-0">
                     <!--begin::Header-->
-                    <div class="d-flex justify-content-around align-item-center mt-n2">
+                    <div class="d-flex justify-content-between align-item-center mt-n2">
                         <!--begin::Section-->
-                        <a class="text-dark fs-6 me-2">Title</a>
-                        <a class="text-dark fs-6 me-2">Date</a>
-                        <a class="text-dark fs-6 me-2">Day</a>
+                        <a class="text-dark text-center fs-7 me-2 w-150px">Title</a>
+                        <a class="text-dark text-center fs-7 me-2 w-60px">Date</a>
+                        <a class="text-dark text-center fs-7 me-2 w-80px">Day</a>
                         <!--end::Section-->
                     </div>
                     <!--end::Header-->
@@ -1591,11 +1619,11 @@
                         @foreach ($publicHolidays as $holiday)
                             <!--begin::Item-->
                             <div class="d-flex flex-stack">
-                                <a class="text-dark fs-6 me-2 w-85px">{{ $holiday->name }}</a>
+                                <a class="text-dark fs-7 me-2 w-150px">{{ $holiday->name }}</a>
                                 <a
-                                    class="text-dark fs-6 me-2 w-100px">{{ \Carbon\Carbon::parse($holiday->date)->format('d M, Y') }}</a>
+                                    class="text-dark fs-7 me-2 w-60px text-center">{{ \Carbon\Carbon::parse($holiday->date)->format('d, M') }}</a>
                                 <a
-                                    class="text-dark fs-6 me-2 w-80px">{{ \Carbon\Carbon::parse($holiday->date)->format('l') }}</a>
+                                    class="text-dark fs-7 me-2 w-80px">{{ \Carbon\Carbon::parse($holiday->date)->format('l') }}</a>
                             </div>
                             <!--end::Item-->
 
@@ -1993,7 +2021,7 @@
                         // const percentage = Math.round((val / total) * 100); // round to whole number
                         // return `${percentage}%`;
 
-                         return val;
+                        return val;
                     }
                 },
                 stroke: {
@@ -2064,7 +2092,7 @@
                         fontSize: '12px'
                     },
                     y: {
-                        formatter: function(val,opts) {
+                        formatter: function(val, opts) {
                             const index = opts.dataPointIndex;
                             const total = totalFlights[index] ?? 0;
 
