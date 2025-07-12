@@ -1405,12 +1405,12 @@ class StaffController extends Controller
 
         // Save User Activity Here
         $Gender = $request->filled('gender') ? Gender::find($request->gender) : null;
-        $Shift = $request->filled('shift_id') ? Shift::find($request->shift_id) : null ;
-        $Department = $request->filled('department_id') ? Department::find($request->department_id) : null ;
-        $Position = $request->filled('designation_id') ? Position::find($request->designation_id) : null ;
-        $ReportToPosition = $request->filled('report_id') ? Position::find($request->report_id) : null ;
-        $ALternateReportToPosition = $request->filled('alternate_report_to') ? Position::find($request->alternate_report_to) : null ;
-        $Station = $request->filled('airports_id') ? Airport::find($request->airports_id) : null ;
+        $Shift = $request->filled('shift_id') ? Shift::find($request->shift_id) : null;
+        $Department = $request->filled('department_id') ? Department::find($request->department_id) : null;
+        $Position = $request->filled('designation_id') ? Position::find($request->designation_id) : null;
+        $ReportToPosition = $request->filled('report_id') ? Position::find($request->report_id) : null;
+        $ALternateReportToPosition = $request->filled('alternate_report_to') ? Position::find($request->alternate_report_to) : null;
+        $Station = $request->filled('airports_id') ? Airport::find($request->airports_id) : null;
 
         $CreatedValue = [
             ['key' => 'First Name', 'value' =>  $request->filled('first_name') ? $request->input('first_name') : 'N/A'],
@@ -3960,6 +3960,29 @@ class StaffController extends Controller
         $readAndSign->signed_at = now();
         $readAndSign->save();
 
+        // Save User Activity Here
+
+
+        $CreatedValue = [
+            ['key' => 'Document Last Viewed At', 'value' =>  $readAndSign?->viewed_at != null ? Carbon::parse($readAndSign?->viewed_at)->format('Y m d') : 'N/A'],
+            ['key' => 'Viewed And Signed At', 'value' =>  $readAndSign?->signed_at  != null ? Carbon::parse($readAndSign?->signed_at)->format('Y m d') : 'N/A'],
+            ['key' => 'Status', 'value' =>  '✅ Confirmed'],
+
+        ];
+
+        $module = Module::where('name', 'Staff Profile Read & Sign')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  'Read & Sign',
+                'staffId' => $readAndSign?->employee_id,
+            ]
+        );
+
         Flasher::addSuccess('Document Signed');
         $response = [
             'flasher' => Flasher::render(),
@@ -4122,6 +4145,31 @@ class StaffController extends Controller
         $attachLicenseHistory->date = now();
         $attachLicenseHistory->save();
 
+        // Save User Activity Here
+
+
+
+        $CreatedValue = [
+            ['key' => 'Staff', 'value' =>  $employee != null ? $employee->name : 'N/A'],
+            ['key' => 'License', 'value' =>  $licenseName  != null ? $licenseName : 'N/A'],
+            ['key' => 'DOI', 'value' =>  $request->filled('doi') ? Carbon::parse($request->doi)->format('Y m d') : 'N/A'],
+            ['key' => 'DEX', 'value' =>  $request->filled('dex')  ? Carbon::parse($request->dex)->format('Y m d') : 'N/A'],
+
+        ];
+
+        $module = Module::where('name', 'Staff Profile License Approvals')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  'Attach License',
+                'staffId' => $employee->id,
+            ]
+        );
+
         Flasher::addSuccess('License attached');
         $response = [
             'flasher' => Flasher::render(),
@@ -4155,6 +4203,31 @@ class StaffController extends Controller
             $history->created_by = $attachLicense->employee_id;
             $history->date = now();
             $history->save();
+
+
+            // Save User Activity Here
+            $getLicenseName = $attachLicense->license_id != null ? LicenseApproval::where('id', $attachLicense->license_id)->first() : null;
+
+
+            $CreatedValue = [
+                ['key' => 'Staff', 'value' =>  $employee != null ? $employee->name : 'N/A'],
+                ['key' => 'License', 'value' =>  $getLicenseName  != null ? $getLicenseName->name : 'N/A'],
+                ['key' => 'Document', 'value' =>  $request->hasFile('document')  != null ? 'Attached' : 'N/A'],
+
+            ];
+
+            $module = Module::where('name', 'Staff Profile License Approvals')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  'Attach Document',
+                    'staffId' => $employee->id,
+                ]
+            );
 
             Flasher::addSuccess('Document uploaded');
             $response = [
@@ -4193,6 +4266,29 @@ class StaffController extends Controller
             $history->date = now();
             $history->save();
 
+            $getLicenseName = $attachLicense->license_id != null ? LicenseApproval::where('id', $attachLicense->license_id)->first() : null;
+
+
+            $CreatedValue = [
+                ['key' => 'Staff', 'value' =>  $employee != null ? $employee->name : 'N/A'],
+                ['key' => 'License', 'value' =>  $getLicenseName  != null ? $getLicenseName->name : 'N/A'],
+                ['key' => 'Document', 'value' =>  'Removed'],
+
+            ];
+
+            $module = Module::where('name', 'Staff Profile License Approvals')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Deleted',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  'Removed Document',
+                    'staffId' => $employee->id,
+                ]
+            );
+
             Flasher::addSuccess('Document removed');
             $response = [
                 'flasher' => Flasher::render(),
@@ -4211,6 +4307,23 @@ class StaffController extends Controller
         if (!$attachLicense) {
             return redirect()->back()->with('error', 'License not found');
         }
+        // Save User Activity
+
+        $employee = $attachLicense->employee_id != null ? Employee::where('id', $attachLicense->employee_id)->first() : null;
+        $getLicenseName = $attachLicense->license_id != null ? LicenseApproval::where('id', $attachLicense->license_id)->first() : null;
+
+        $module = Module::where('name', 'Staff Profile License Approvals')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  $getLicenseName != null ? $getLicenseName->name : '',
+                'staffId' => $employee->id,
+            ]
+        );
+
         $attachLicense->delete();
 
         // Optionally add logic to track the deletion in history
