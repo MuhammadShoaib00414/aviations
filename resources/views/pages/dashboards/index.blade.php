@@ -687,50 +687,37 @@
         <!--begin::Col-->
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4" id="today_tasks">
             <!--begin::Card widget 17-->
-            <div class="card card-flush  h-md-100">
+            <div class="card card-flush h-lg-100">
                 <!--begin::Header-->
-                <div class="card-header px-5 pt-0 min-h-25px">
+                <div class="card-header px-5 pb-0 pt-2 min-h-30px">
                     <!--begin::Title-->
-                    <div class="card-title d-flex flex-column mb-0 mt-1">
-                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark me-0">My Duties</span>
-                    </div>
+                    <h3 class="card-title align-items-start flex-column">
+                        <span class="card-label fs-xxl-4 fs-lg-6 fw-bold text-dark">My Duties</span>
+                    </h3>
                     <!--end::Title-->
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body pt-0 px-5 max-height-scrool">
-                    <!--begin::Item-->
-                    <div class="d-flex justify-content-between align-item-center">
+                <div class="card-body px-5 pt-0">
+                    <!--begin::Header-->
+                    <div class="d-flex justify-content-between align-item-center mt-n2">
                         <!--begin::Section-->
-                        <a class="text-dark fs-6 me-2 w-30px">No.</a>
-                        <a class="text-dark fs-6 me-2">Details</a>
-                        <a class="text-dark fs-6 me-2"></a>
+                        <a class="text-dark text-center fs-7 me-2 w-30px">No.</a>
+                        <a class="text-dark text-center fs-7 me-2 w-125px">Duty</a>
+                        <a class="text-dark text-center fs-7 me-2"></a>
                         <!--end::Section-->
                     </div>
                     <!--end::Item-->
                     <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
+                    <div class="separator separator-dashed mb-3 mt-2"></div>
                     <!--end::Separator-->
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
                         <a class="text-dark fs-6 me-2 w-30px text-center">1.</a>
-                        <div class="d-flex align-items-center">
-                            <div class="text-center me-3">
-                                <div class="px-2 py-0 fs-8 text-white text-center rounded d-flex justify-content-between align-items-center"
-                                    style="min-width: max-content;padding:0.25rem 0.5rem !important;background: #0047ab;">
-                                    <span class="d-flex me-2">
-                                        <span class="IconCircle h-20px w-20px pt-0.5"> D </span>
-                                        <span class="ms-1" style="margin-top: 0.10rem">T-1</span>
-                                    </span>
-                                    <span class="px-1">BA 901 - ADMN</span>
-                                </div>
-                                <p class="mb-0 fs-8">15m</p>
-                            </div>
-                            <div>
-                            <h6 class="mb-0 fs-7">04:10 - 04:25</h6>
-                            <span class="text-gray-600 fw-semibold fs-8 mt-1">27 Jul 2025
+                        <div class="d-flex align-items-center justify-content-between w-100">
+                            <p class="mb-0 fs-7">04:10 - 04:25</p>
+                            <span class="text-gray-600 fw-semibold fs-8">27 Jul 2025
                             </span>
-                            </div>
                         </div>
                          <a target="_blank"
                             class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
@@ -745,23 +732,10 @@
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
                         <a class="text-dark fs-6 me-2 text-center w-30px">2.</a>
-                      <div class="d-flex align-items-center">
-                            <div class="text-center me-3">
-                                <div class="px-2 py-0 fs-8 text-white text-center rounded d-flex justify-content-between align-items-center"
-                                    style="min-width: max-content;padding:0.25rem 0.5rem !important;background: #369eac;">
-                                    <span class="d-flex me-2">
-                                        <span class="IconCircle h-20px w-20px pt-0.5"> D </span>
-                                        <span class="ms-1" style="margin-top: 0.10rem">T-1</span>
-                                    </span>
-                                    <span class="px-1">BA 903 - CKIN</span>
-                                </div>
-                                <p class="mb-0 fs-8">1h 40m</p>
-                            </div>
-                            <div>
-                            <h6 class="mb-0 fs-7">06:10 - 07:40</h6>
-                            <span class="text-gray-600 fw-semibold fs-8 mt-1">27 Jul 2025
+                   <div class="d-flex align-items-center justify-content-between w-100">
+                            <p class="mb-0 fs-7">09:10 - 17:25</p>
+                            <span class="text-gray-600 fw-semibold fs-8">28 Jul 2025
                             </span>
-                            </div>
                         </div>
                          <a target="_blank"
                             class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
@@ -776,23 +750,10 @@
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
                         <a class="text-dark fs-6 me-2 text-center w-30px">3.</a>
-                           <div class="d-flex align-items-center">
-                            <div class="text-center me-3">
-                                <div class="px-2 py-0 fs-8 text-white text-center rounded d-flex justify-content-between align-items-center"
-                                    style="min-width: max-content;padding:0.25rem 0.5rem !important;background: #1f456e;">
-                                    <span class="d-flex me-2">
-                                        <span class="IconCircle h-20px w-20px pt-0.5"> D </span>
-                                        <span class="ms-1" style="margin-top: 0.10rem">T-1</span>
-                                    </span>
-                                    <span class="px-1">IB 1332 - GATE</span>
-                                </div>
-                                <p class="mb-0 fs-8">45m</p>
-                            </div>
-                            <div>
-                            <h6 class="mb-0 fs-7">03:45 - 04:30</h6>
-                            <span class="text-gray-600 fw-semibold fs-8 mt-1">27 Jul 2025
+                        <div class="d-flex align-items-center justify-content-between w-100">
+                            <p class="mb-0 fs-7">10:10 - 16:50</p>
+                            <span class="text-gray-600 fw-semibold fs-8">29 Jul 2025
                             </span>
-                            </div>
                         </div>
                          <a target="_blank"
                             class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
@@ -1605,8 +1566,8 @@
                     <!--begin::Header-->
                     <div class="d-flex justify-content-between align-item-center mt-n2">
                         <!--begin::Section-->
-                        <a class="text-dark text-center fs-7 me-2 w-150px">Title</a>
-                        <a class="text-dark text-center fs-7 me-2 w-60px">Date</a>
+                        <a class="text-dark text-center fs-7 me-2 w-200px">Title</a>
+                        <a class="text-dark text-center fs-7 me-2 w-125px">Date</a>
                         <!--end::Section-->
                     </div>
                     <!--end::Header-->
@@ -1617,10 +1578,10 @@
                     @if ($publicHolidays && $publicHolidays->isNotEmpty())
                         @foreach ($publicHolidays as $holiday)
                             <!--begin::Item-->
-                            <div class="d-flex flex-stack">
-                                <a class="text-dark fs-7 me-2 w-150px">{{ $holiday->name }}</a>
+                            <div class="d-flex min-h-20px">
+                                <a class="text-dark fs-7 me-2 w-200px">{{ $holiday->name }}</a>
                                 <a
-                                    class="text-dark fs-7 me-2 w-60px text-center">{{ \Carbon\Carbon::parse($holiday->date)->format('D, d M Y') }}</a>
+                                    class="text-dark fs-7 me-2 w-125px">{{ \Carbon\Carbon::parse($holiday->date)->format('D, d M Y') }}</a>
                             </div>
                             <!--end::Item-->
 
