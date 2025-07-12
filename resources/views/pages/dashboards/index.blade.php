@@ -1607,7 +1607,6 @@
                         <!--begin::Section-->
                         <a class="text-dark text-center fs-7 me-2 w-150px">Title</a>
                         <a class="text-dark text-center fs-7 me-2 w-60px">Date</a>
-                        <a class="text-dark text-center fs-7 me-2 w-80px">Day</a>
                         <!--end::Section-->
                     </div>
                     <!--end::Header-->
@@ -1621,9 +1620,7 @@
                             <div class="d-flex flex-stack">
                                 <a class="text-dark fs-7 me-2 w-150px">{{ $holiday->name }}</a>
                                 <a
-                                    class="text-dark fs-7 me-2 w-60px text-center">{{ \Carbon\Carbon::parse($holiday->date)->format('d, M') }}</a>
-                                <a
-                                    class="text-dark fs-7 me-2 w-80px">{{ \Carbon\Carbon::parse($holiday->date)->format('l') }}</a>
+                                    class="text-dark fs-7 me-2 w-60px text-center">{{ \Carbon\Carbon::parse($holiday->date)->format('D, d M Y') }}</a>
                             </div>
                             <!--end::Item-->
 
