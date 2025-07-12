@@ -550,8 +550,9 @@
                         @endphp
                         <!-- Duty Card -->
                         <div class="col-lg-2 col-sm-6 my-5">
-                            <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? ' ' . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? '' : 'officeDuties') }}"
                                 style="background-color: {{ $Color }}">
+                            <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}"
+                                style="background-color: {{ $cardClass == 'markedDuties' ? '' : $Color }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
                                         class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n1' }} {{ $duty->roster_type_id == 2 ? 'px-1' : '' }}">
@@ -855,8 +856,8 @@
                                         }
                                     @endphp
                                     <div class="col-lg-2 col-sm-6 my-5">
-                                        <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? '' . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? '' : 'officeDuties') }}"
-                                            style="background-color: {{ $Color }}">
+                                        <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}"
+                                            style="background-color: {{ $cardClass == 'markedDuties' ? '' : $Color }}">
                                             <div class="card-details h-100 d-grid">
                                                 <div
                                                     class="d-flex justify-content-between align-items-center min-w-140px min-w-135px
@@ -963,8 +964,6 @@
                             class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center"
                             style="background-color: {{ $service->color }}">{{ $service->abbr }}</span>
                     @endforeach
-
-                   
                 </div>
             </div>
         </div>

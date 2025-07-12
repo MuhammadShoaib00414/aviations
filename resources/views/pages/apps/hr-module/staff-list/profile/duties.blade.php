@@ -585,8 +585,8 @@
                     @endphp
                     <!-- Duty Card -->
                     <div class="col-lg-2 col-sm-6 my-5">
-                        <div class="card card-duty position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? '' . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? '' : 'officeDuties') }}"
-                            style="background-color: {{ $Color }}">
+                        <div class="card card-duty position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}"
+                            style="background-color: {{ $cardClass == 'markedDuties' ? '' : $Color }}">
                             <div class="card-details h-100 d-grid">
                                 <div
                                     class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n1' }} {{ $duty->roster_type_id == 2 ? 'px-1' : '' }}">
@@ -891,8 +891,8 @@
                                     }
                                 @endphp
                                 <div class="col-lg-2 col-sm-6 my-5">
-                                    <div class="card card-duty position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? '' . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? '' : 'officeDuties') }}"
-                                        style="background-color: {{ $Color }}">
+                                    <div class="card card-duty position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}"
+                                        style="background-color: {{ $cardClass == 'markedDuties' ? '' : $Color }}">
                                         <div class="card-details h-100 d-grid">
                                             <div
                                                 class="d-flex justify-content-between align-items-center min-w-140px min-w-135px
