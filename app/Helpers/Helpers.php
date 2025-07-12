@@ -1845,6 +1845,11 @@ if (!function_exists('MVTHandler')) {
                 $flight = $flight_exist;
             }
         } else {
+            $isValid = airlineHandlingAirport($airline_id,$destination_airport_id,$final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight: ".$flight_info_new);
+                return false;
+            }
             $flightData = [
                 'flight_info' => $flight_info_new,
                 'flight_day' => $flightDay,
@@ -4302,21 +4307,22 @@ if (!function_exists('ACDMHandler')) {
 
         $callsign = $parsedMessage['callsign'] ?? [];
         $flight_exist = Flight::where('call_sign', $callsign)->orderby('id', 'DESC')->first();
+        if (!empty($flight_exist)) {
+            $attribute_message_new = [
+                'flight_id' => $flight_exist->id,
+                'message_type' => $parsedMessage['message_type'] ?? '',
+                'message_id' => $message->id,
+                'message' => $raw_msg,
+                'is_arrival' => 0,
+                'subject' => $message->subject ?? '',
+                'source' => $message->source ?? '',
+                'received_datetime' => $message->received_datetime,
+                'created_at' => Carbon::now()->toDateTimeString(),
+                'updated_at' => Carbon::now()->toDateTimeString()
+            ];
+            Messages::create($attribute_message_new);
+        }
 
-        $attribute_message_new = [
-            'flight_id' => $flight_exist->id,
-            'message_type' => $parsedMessage['message_type'] ?? '',
-            'message_id' => $message->id,
-            'message' => $raw_msg,
-            'is_arrival' => 0,
-            'subject' => $message->subject ?? '',
-            'source' => $message->source ?? '',
-            'received_datetime' => $message->received_datetime,
-            'created_at' => Carbon::now()->toDateTimeString(),
-            'updated_at' => Carbon::now()->toDateTimeString()
-        ];
-
-        Messages::create($attribute_message_new);
         return true;
     }
 }
@@ -12662,10 +12668,27 @@ if (!function_exists('formatMinutes')) {
     }
 }
 
+if (!function_exists("airlineHandlingAirport")) {
+    function airlineHandlingAirport($airline_id, $departure_airport_id, $arrival_airport_id): bool
+    {
+        $airportIds = Airline::where('id', $airline_id)
+            ->with(['airlineHandlingAirports:id,airport_id,airline_id']) // Only select necessary columns
+            ->first()
+            ?->airlineHandlingAirports
+            ->pluck('airport_id')
+            ->toArray();
+
+        if (empty($airportIds)) {
+            return false;
+        }
+
+        return in_array($departure_airport_id, $airportIds) || in_array($arrival_airport_id, $airportIds);
+    }
+}
+
 if (!function_exists('insertCRFFlight')) {
     function insertCRFFlight($flight_identifier, $message, $raw_msg)
     {
-
         $is_single = false;
         $my_date = Carbon::now()->format('d');
         $flight_identifier = explode('/', $flight_identifier);
@@ -12769,9 +12792,6 @@ if (!function_exists('insertCRFFlight')) {
 
                 if ($data) {
                     foreach ($data as $k => $datum) {
-                        // if ($k != 5) {
-                        //     continue;
-                        // }
                         $departure_airport_id = 0;
                         $arrival_airport_id = 0;
                         $da_timezone = "";
@@ -12785,6 +12805,7 @@ if (!function_exists('insertCRFFlight')) {
                             $departure_airport_id = $departure_airport->id;
                             $da_timezone = $departure_airport->timezone;
                         }
+
                         $arrival_airport = Airport::where('iata_code', $datum['to'])
                             ->orWhere('icao_code', $datum['to'])
                             ->first();
@@ -12808,6 +12829,11 @@ if (!function_exists('insertCRFFlight')) {
                         $airline_id = $airline->id ?? 0;
 
                         if (empty($is_exist)) {
+                            $isValid = airlineHandlingAirport($airline_id,$departure_airport_id,$arrival_airport_id);
+                            if (!$isValid) {
+                                \Log::info("Not handling flight: ".$flight_info);
+                                return false;
+                            }
 
                             $update_data = [
                                 'std' => $std ?? null,
