@@ -10,9 +10,18 @@
         </li>
 
         <li class="nav-item-inner ms-2" role="presentation">
-            <a class="nav-link bg-transparent subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative "
+            <a class="nav-link bg-transparent subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
                 role="tab" aria-selected="true" href="#manualCreatedTabMain" data-bs-toggle="tab"
                 tabindex="-1"> Manually Create
+                <span class="underline"></span>
+            </a>
+        </li>
+
+        <li class="nav-item-inner ms-2" role="presentation">
+            <a class="nav-link bg-transparent subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                role="tab" aria-selected="false" href="#autoScheduleTabMain" data-bs-toggle="tab"
+                tabindex="-1">
+                Auto Schedule
                 <span class="underline"></span>
             </a>
         </li>
@@ -51,6 +60,7 @@
         </div>
         <!-- Auto Create End -->
 
+        <!-- Manually Create Begin -->
         <div class="tab-pane fade show  bg-color-white editable_div w-100" id="manualCreatedTabMain">
             <form id="manualCreatedFormMain">
                 <div class=" w-100 m-0 pt-0" id="manualCreatedTabMainDiv">
@@ -223,6 +233,33 @@
                 </div>
             </form>
         </div>
+        <!-- Manually Create Begin -->
 
+        <!-- Auto Schedule Begin -->
+        <div class="tab-pane fade show bg-color-white editable_div" id="autoScheduleTabMain">
+            <div class="row">
+                <div class="col-md-12 px-5">
+                    <form accept-charset="UTF-8" class="form-horizontal" id="modalAutoScheduleForm">
+                        @csrf
+                        <div class="form-group mb-2">
+                            {{-- CRF --}}
+                            <div class="col-sm-12">
+                                <textarea class="form-control input rounded" rows="10" placeholder="" required="required" name="auto_schedule_field" id="auto_schedule_field"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-sm-12" style="text-align: right;">
+                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center float-end me-0" id="auto_schedule_submit_btn">
+                                    <span class="indicator-label">Submit</span>
+                                    <i class="fa-save fa-solid"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- Auto Schedule End -->
     </div>
 </div>

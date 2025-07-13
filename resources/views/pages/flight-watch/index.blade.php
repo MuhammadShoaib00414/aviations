@@ -1476,6 +1476,65 @@
                 $(this).html('Submit');
             });
 
+            $(document).on("submit","#modalAutoScheduleForm",function(e){
+                e.preventDefault();
+                $("#auto_schedule_submit_btn").attr('disabled', true);
+                $("#auto_schedule_submit_btn").text('Wait...');
+                var auto_schedule = $("#auto_schedule_field").val();
+                if(auto_schedule){
+                    $.ajax({
+                        type: 'POST',
+                        url: "{{ route('flight-watch.autoSchedule') }}",
+                        data: {
+                            auto_schedule: auto_schedule,
+                        },
+                        success: function(data) {
+                            if (data.status == false) {
+                                if (data.error_code == "error_exception") {
+                                    if (typeof renderFlasher === 'function') {
+                                        renderFlasher('error', 'Failed', data.message);
+                                    } else {
+                                        toastr.error("", data.message, "");
+                                    }
+                                } else {
+                                    $("#error_" + data.error_code).html(data.message);
+                                }
+                            } else {
+                                $("#addNewFlightModalMain").modal('hide');
+                                $("#modalAutoScheduleForm")[0].reset();
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('success', 'Success', data.message);
+                                } else {
+                                    toastr.success("", data.message, "");
+                                }
+                            }
+                            $("#auto_schedule_submit_btn").removeAttr("disabled");
+                            $("#auto_schedule_submit_btn").text('Submit');
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr
+                                .responseJSON.message : "Failed to add Flight No ";
+                                if (typeof renderFlasher === 'function') {
+                                    renderFlasher('error', 'Failed', errorMessage);
+                                } else {
+                                    toastr.error("", errorMessage, "");
+                                }
+                            $("#auto_schedule_submit_btn").removeAttr("disabled");
+                            $("#auto_schedule_submit_btn").text('Submit');
+                        }
+                    });
+                } else {
+                    if (typeof renderFlasher === 'function') {
+                        renderFlasher('error', 'Failed', "Please provide flights!");
+                    } else {
+                        toastr.error("", "Please provide flights!", "");
+                    }
+                    $("#auto_schedule_submit_btn").removeAttr("disabled");
+                    $("#auto_schedule_submit_btn").text('Submit');
+                }
+            });
+
             $(document).on('submit','#manualCreatedFormMain',function(e){
                 e.preventDefault();
                 $(".manualCreatedMainSubmitBtn").attr('disabled', true);
