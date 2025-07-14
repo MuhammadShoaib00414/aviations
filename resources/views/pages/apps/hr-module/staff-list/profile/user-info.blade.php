@@ -494,17 +494,17 @@
                 success: function(response) {
                     if (response.role) {
                         $('#position_role').val(response.role
-                            .name); // Changed from .text() to .val()
+                            .name); 
                     } else {
-                        $('#position_role').val('N/A'); // Changed from .text() to .val()
+                        $('#position_role').val(''); 
                     }
                 },
                 error: function() {
-                    $('#position_role').val('N/A'); // Changed from .text() to .val()
+                    $('#position_role').val(''); 
                 }
             });
         } else {
-            $('#position_role').val('N/A'); // Changed from .text() to .val()
+            $('#position_role').val(''); 
         }
     });
 

@@ -550,8 +550,8 @@
                         @endphp
                         <!-- Duty Card -->
                         <div class="col-lg-2 col-sm-6 my-5">
-                            <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? ' ' . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? '' : 'officeDuties') }}"
-                                style="background-color: {{ $Color }}">
+                            <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}"
+                                style="background-color: {{ $cardClass == 'markedDuties' ? '' : $Color }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
                                         class="d-flex justify-content-between align-items-center min-w-140px min-w-135px {{ $cardClass == 'markedDuties' ? 'mt-1' : 'mt-n1' }} {{ $duty->roster_type_id == 2 ? 'px-1' : '' }}">
@@ -599,14 +599,15 @@
                                         class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
                                         data-bs-toggle="modal" data-bs-target="#inputTime"
                                         data-roster-id="{{ $duty->id }}"
-                                        @if ($roster->type == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
-                                data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
-                                data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
-                                data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
-                                @elseif($roster->type == 2)
-                                    data-condition-name="{{ $condition_name }}"
-                                data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
-                                        data-roster-type="{{ $roster->type }}"
+                                        @if ($duty->roster_type_id == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                        data-services-color="{{ $Color ? $Color : '' }}"
+                                        data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
+                                        data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
+                                        data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
+                                @elseif($duty->roster_type_id == 2)
+                                        data-condition-name="{{ $condition_name }}"
+                                        data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
+                                        data-roster-type="{{ $duty->roster_type_id }}"
                                         data-planned-start="{{ $duty->time_in }}" data-roster="{{ $roster }}"
                                         data-service="{{ $slaService }}"
                                         data-planned-end="{{ $duty->time_out }}">Mark
@@ -855,8 +856,8 @@
                                         }
                                     @endphp
                                     <div class="col-lg-2 col-sm-6 my-5">
-                                        <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? '' . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? '' : 'officeDuties') }}"
-                                            style="background-color: {{ $Color }}">
+                                        <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}"
+                                            style="background-color: {{ $cardClass == 'markedDuties' ? '' : $Color }}">
                                             <div class="card-details h-100 d-grid">
                                                 <div
                                                     class="d-flex justify-content-between align-items-center min-w-140px min-w-135px
@@ -916,14 +917,15 @@
                                                     class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
                                                     data-bs-toggle="modal" data-bs-target="#inputTime"
                                                     data-roster-id="{{ $duty->id }}"
-                                                    @if ($roster->type == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
-                                            data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
-                                            data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
-                                            data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
-                                            @elseif($roster->type == 2)
-                                                data-condition-name="{{ $condition_name }}"
-                                            data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
-                                                    data-roster-type="{{ $roster->type }}"
+                                                    @if ($duty->roster_type_id == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                                        data-services-color="{{ $Color ? $Color : '' }}"
+                                                        data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
+                                                        data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
+                                                        data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
+                                                    @elseif($duty->roster_type_id == 2)
+                                                        data-condition-name="{{ $condition_name }}"
+                                                        data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
+                                                    data-roster-type="{{ $duty->roster_type_id }}"
                                                     data-planned-start="{{ $duty->time_in }}"
                                                     data-roster="{{ $roster }}"
                                                     data-service="{{ $slaService }}"
@@ -963,8 +965,6 @@
                             class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-6 rounded mt-4 d-flex justify-content-center align-items-center"
                             style="background-color: {{ $service->color }}">{{ $service->abbr }}</span>
                     @endforeach
-
-                   
                 </div>
             </div>
         </div>
@@ -1565,6 +1565,7 @@
                     // Get data from the clicked row
                     let rosterId = $(this).data('roster-id');
                     let serviceName = $(this).data('service-name');
+                    let serviceColor = $(this).data('services-color');
                     let flightInfo = $(this).data('flight-info');
                     let departureAirport = $(this).data('departure-airport');
                     let arrivalAirport = $(this).data('arrival-airport');
@@ -1592,10 +1593,10 @@
 
                     }
 
-                    if (roster.type == 1) {
+                    if (rosterType == 1) {
 
-                        ModalTitle = `<div class="${servesName} p-2 text-white text-center rounded d-flex justify-content-between w-150px"
-                            style="padding:0.25rem 0.5rem !important;">
+                        ModalTitle = `<div class=" p-2 text-white text-center rounded d-flex justify-content-between w-150px"
+                            style="padding:0.25rem 0.5rem !important; background-color:${serviceColor};">
                             <span class="d-flex">
                                 <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7" style="margin-top:2px">${flightTypeData}</span>
                                 <span class="ms-1">T-1</span>
@@ -1603,7 +1604,7 @@
 
                             <span>${servesName}</span>
                         </div>`
-                    } else if (roster.type == 2) {
+                    } else if (rosterType == 2) {
 
                         ModalTitle = `<div class="officeDuties py-1 px-2 text-dark text-center rounded d-flex justify-content-start w-150px">
 

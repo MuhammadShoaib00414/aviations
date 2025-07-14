@@ -31,6 +31,7 @@ use App\Models\HRM\Employee as HRMEmployee;
 use App\Services\EmployeeServiceTransection;
 use Spatie\GoogleCalendar\Event as GoogleEvent;
 use App\Models\EmployeeServiceTransection as EmployeeServiceTransections;
+use App\Models\Module;
 use Carbon\Carbon;
 use DatePeriod;
 use Illuminate\Support\Str;
@@ -304,6 +305,36 @@ class LeaveController extends Controller
             }
 
             $leave->save();
+
+            // Save User Activity Here
+
+            $LeaveType = $request->filled('leave_type_id') ? LeaveType::where('id', $request->leave_type_id)->first() : null;
+
+
+            $CreatedValue = [
+                ['key' => 'Leave Type', 'value' =>  $LeaveType  != null ? $LeaveType->title : 'N/A'],
+                ['key' => 'Document', 'value' =>  $request->hasFile('profile') ? 'Attached' : 'Unattached'],
+                ['key' => 'Applied Date', 'value' =>  date('Y-m-d')],
+                ['key' => 'Start Date', 'value' =>  $request->filled('start_dates')  ? Carbon::parse($request->start_dates)->format('Y m d') : 'N/A'],
+                ['key' => 'End Date', 'value' =>  $request->filled('end_dates')  ? Carbon::parse($request->end_dates)->format('Y m d') : 'N/A'],
+                ['key' => 'Total Days', 'value' =>  $request->filled('total_leave_days')  ? $total_leave_days . ' Days' : 'N/A'],
+                ['key' => 'Reason', 'value' =>  $request->filled('leave_reason')  ? $request->leave_reason : 'N/A'],
+
+            ];
+
+            $module = Module::where('name', 'Leave Information Request Leave')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  $LeaveType  != null ? $LeaveType->title : '',
+                    'staffId' => $request->employee_id,
+                ]
+            );
+
 
             $leaveApproved = LeaveHierarchy::where('position_id', $request->designation_id)->first();
             if ($leaveApproved) {
