@@ -871,7 +871,7 @@ class StaffWatchController extends Controller
                 $is_break = $roster_service->is_break ?? 0;
                 $is_travel = $roster_service->is_travel ?? 0;
                 if($is_travel){
-                    $displayStdSta = "{$roster_service->terminal_name}".' '."{$previousSla->terminal_name}";
+                    $displayStdSta = "{$roster_service->terminal_name}".'→'."{$previousSla->terminal_name}";
                 // dd($displayStdSta);
                
                 }
@@ -915,7 +915,7 @@ class StaffWatchController extends Controller
                             </span>
                             ",
                     'className'  => $abbr,
-                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_terminal='{$roster_service->is_travel}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
             }
         }
@@ -2670,97 +2670,169 @@ class StaffWatchController extends Controller
             return response()->json(['error' => false, 'message' => 'something went wrong. ']);
         }
     }
-public function addbreak(Request $request)
+
+ public function addTerminalGap(Request $request)
 {
-    $request->validate([
+ $request->validate([
         'staff_sequences_id' => 'required',
         'row'                => 'required',
         'date'               => 'required',
         'airport_id'         => 'required',
-    ]);
+        ]);
+    
+        $date              = Carbon::parse($request->get('date'))->format('Y-m-d');
+        $airport_id        = $request->get('airport_id');
+        $row               = $request->get('row');
+        $staff_sequence_id = $request->get('staff_sequences_id');
 
-    $date              = Carbon::parse($request->get('date'))->format('Y-m-d');
-    $airport_id        = $request->get('airport_id');
-    $row               = $request->get('row');
-    $staff_sequence_id = $request->get('staff_sequences_id');
-
-    // Get current sequence
-    $current = StaffSequence::where('is_active', 1)
-        ->where('id', $staff_sequence_id)
-        ->first();
+    $current = StaffSequence::find($staff_sequence_id);
 
     if (!$current) {
-        return response()->json(['error' => 'Staff sequence not found'], 404);
+        return response()->json(['success' => false, 'message' => 'Staff sequence not found.'], 404);
     }
 
-    // Fetch all sequences for that day/row to use with findNextSla
-    $allSequences = StaffSequence::where('is_active', 1)
-        ->where('date', $date)
-        ->where('airport_id', $airport_id)
-        ->where('row', $row)
-        ->get();
+    // Fetch all sequences on the same day and row to help find next
+        $allSequences = StaffSequence::where('is_active', 1)
+              ->where('date', $date)
+              ->where('airport_id', $airport_id)
+              ->where('row', $row)
+              ->get();
+// dd($allSequences,$current);
+    // Get the next SLA (on same row & date)
+    $next = $this->findNextSla($allSequences, $current);
 
-    // Use your helper to find the next SLA
-    $nextSla = $this->findNextSla($allSequences, $current);
+    if (!$next) {
+        return response()->json(['success' => false, 'message' => 'No next SLA found for terminal gap.']);
+    }
 
-    // Break timing: starts after current
-    $breakStart = Carbon::parse($current->sla_time_out);
-    $breakEnd   = $breakStart->copy()->addMinutes(30); // Or configurable
+    if ($current->terminal_name === $next->terminal_name) {
+        return response()->json(['success' => false, 'message' => 'Both SLAs are in the same terminal, no gap needed.']);
+    }
 
-    // Use nextSla if available, otherwise fallback to current
-    $source = $nextSla ?? $current;
+    // $gapStart = Carbon::parse($current->sla_time_out);
+    $gapStart = Carbon::parse($next->sla_time_in)->copy()->subMinutes(20);
+    $gapEnd   = Carbon::parse($next->sla_time_in);
+    $gapMins  = $gapStart->diffInMinutes($gapEnd);
 
-    $breakSequence = StaffSequence::create([
+    // if ($gapMins < 20) {
+    //     return response()->json(['success' => false, 'message' => 'Gap is less than 20 minutes, not valid for terminal gap.']);
+    // }
+
+    $terminalGap = StaffSequence::create([
         'row'           => $row,
-        'shift_id'      => $source->shift_id,
+        'shift_id'      => $current->shift_id,
         'airport_id'    => $airport_id,
-        'airline_id'    => $source->airline_id,
+        'airline_id'    => $next->airline_id ?? $current->airline_id,
         'date'          => $date,
-        'flight_no'     => $source->flight_no,
-        'flight_id'     => $source->flight_id,
-        'is_break'      => true,
-        'sla_time_in'   => $breakStart,
-        'sla_time_out'  => $breakEnd,
-        'terminal_name' => $source->terminal_name,
+        'flight_no'     => $next->flight_no ?? $current->flight_no,
+        'flight_id'     => $next->flight_id ?? $current->flight_id,
+        'is_break'      => false,
+        'is_travel'     => true,
+        'sla_time_in'   => $gapStart,
+        'sla_time_out'  => $gapEnd,
+        // 'terminal_name' => $current->terminal_name . ' → ' . $next->terminal_name,
+        'terminal_name' => $next->terminal_name,
         'is_active'     => true,
         'loop_count'    => 1,
     ]);
 
     return response()->json([
-        'message' => 'Break sequence added successfully.',
-        'break' => $breakSequence,
-    ]);
-}
-
-public function removeBreak(Request $request)
-{
-    $request->validate([
-        'staff_sequences_id' => 'required|integer',
-    ]);
-
-    $sequence = StaffSequence::find($request->get('staff_sequences_id'));
-
-    if (!$sequence) {
-        return response()->json([
-            'success' => false,
-            'message' => 'Staff sequence not found.',
-        ], 404);
-    }
-
-    if (!$sequence->is_break) {
-        return response()->json([
-            'success' => false,
-            'message' => 'Selected sequence is not a break.',
-        ], 400);
-    }
-
-    $sequence->delete();
-
-    return response()->json([
         'success' => true,
-        'message' => 'Break removed successfully.',
+        'message' => 'Terminal gap added successfully.',
+        'gap'     => $terminalGap,
     ]);
 }
+
+
+    public function addbreak(Request $request)
+    {
+        $request->validate([
+        'staff_sequences_id' => 'required',
+        'row'                => 'required',
+        'date'               => 'required',
+        'airport_id'         => 'required',
+        ]);
+    
+        $date              = Carbon::parse($request->get('date'))->format('Y-m-d');
+        $airport_id        = $request->get('airport_id');
+        $row               = $request->get('row');
+        $staff_sequence_id = $request->get('staff_sequences_id');
+
+        // Get current sequence
+        $current = StaffSequence::where('is_active', 1)
+            ->where('id', $staff_sequence_id)
+            ->first();
+
+           if (!$current) {
+               return response()->json(['error' => 'Staff sequence not found'], 404);
+           }
+
+          // Fetch all sequences for that day/row to use with findNextSla
+        $allSequences = StaffSequence::where('is_active', 1)
+              ->where('date', $date)
+              ->where('airport_id', $airport_id)
+              ->where('row', $row)
+              ->get();
+         // Use your helper to find the next SLA
+        $nextSla = $this->findNextSla($allSequences, $current);
+
+        // Break timing: starts after current
+        $breakStart = Carbon::parse($current->sla_time_out);
+        $breakEnd   = $breakStart->copy()->addMinutes(30); // Or configurable
+      
+         // Use nextSla if available, otherwise fallback to current
+        $source = $nextSla ?? $current;
+      
+        $breakSequence = StaffSequence::create([
+             'row'           => $row,
+             'shift_id'      => $source->shift_id,
+             'airport_id'    => $airport_id,
+             'airline_id'    => $source->airline_id,
+             'date'          => $date,
+             'flight_no'     => $source->flight_no,
+             'flight_id'     => $source->flight_id,
+             'is_break'      => true,
+             'sla_time_in'   => $breakStart,
+             'sla_time_out'  => $breakEnd,
+             'terminal_name' => $source->terminal_name,
+             'is_active'     => true,
+             'loop_count'    => 1,
+         ]);
+
+         return response()->json([
+             'message' => 'Break sequence added successfully.',
+              'break' => $breakSequence,
+          ]);
+    }
+
+    public function removeBreak(Request $request)
+    {
+        $request->validate([
+            'staff_sequences_id' => 'required|integer',
+        ]);
+
+        $sequenceId = $request->get('staff_sequences_id');
+
+        $sequence = StaffSequence::find($sequenceId);
+    
+        if (!$sequence || !$sequence->is_active) {
+            return response()->json(['success' => false, 'message' => 'Sequence not found or already inactive.'], 404);
+        }
+
+        // Ensure it's either a break or terminal gap
+        if (!$sequence->is_break && !$sequence->is_travel) {
+                return response()->json(['success' => false, 'message' => 'This sequence is not a break or terminal gap.'], 400);
+        }
+
+        $sequence->is_active = 0;
+        $sequence->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => ($sequence->is_terminal_gap ? 'Terminal gap' : 'Break') . ' removed successfully.',
+        ]);
+    }
+
 
     public function swapRow(Request $request)
     {

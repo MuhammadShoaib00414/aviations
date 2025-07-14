@@ -742,6 +742,35 @@
                                 }
                             });
                         }
+
+                        if (key === "terminal") {
+                            let staff_sequences_id = $(this).attr('data-staff_sequences');
+                            let row = $(this).attr('id');
+                            let date = $('.dateFilter').val();
+                            let airport_id = $('#airport').find(":selected").val();
+                            let airport_name = $('#airport').find(":selected").text();
+
+                            $.ajax({
+                                url: "{{url('api/staff-sequence/add-terminal')}}",
+                                method: 'GET',
+                                data: {
+                                    'staff_sequences_id': staff_sequences_id,
+                                    'row': row,
+                                    'date': date,
+                                    'airport_id': airport_id,
+                                },
+                                success: function (data) {
+                                    resetSequenceClipboard();
+                                    $('#loader').hide();
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
+
                         if (key === "break") {
                             let staff_sequences_id = $(this).attr('data-staff_sequences');
                             let row = $(this).attr('id');
@@ -797,6 +826,35 @@
                                 }
                             });
                         }
+
+                        if (key === "remove_terminal") {
+                            let staff_sequences_id = $(this).attr('data-staff_sequences');
+                            let row = $(this).attr('id');
+                            let date = $('.dateFilter').val();
+                            let airport_id = $('#airport').find(":selected").val();
+                            let airport_name = $('#airport').find(":selected").text();
+
+                            $.ajax({
+                                url: "{{url('api/staff-sequence/remove-break')}}",
+                                method: 'GET',
+                                data: {
+                                    'staff_sequences_id': staff_sequences_id,
+                                    'row': row,
+                                    'date': date,
+                                    'airport_id': airport_id,
+                                },
+                                success: function (data) {
+                                    resetSequenceClipboard();
+                                    $('#loader').hide();
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
+
                         if (key === "add") {
                             let staff_sequences_id = $(this).attr('data-staff_sequences');
                             let row = $(this).attr('id');

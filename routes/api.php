@@ -110,6 +110,7 @@ Route::get('/staff-watch/ajax-get-range', [StaffWatchController::class, 'getTime
 Route::get('/staff-watch/ajax-sequence-flag', [FlightWatchController::class, 'ajaxSequenceFlag'])->name('ajaxSequenceFlag');
 
 // Route::get('/staff-watch/ajax-load-timelines', [FlightWatchController::class, 'ajaxSequenceFlag'])->name('ajaxSequenceFlag');
+Route::get('/staff-sequence/add-terminal', [StaffWatchController::class, 'addTerminalGap'])->name('addtravel');
 Route::get('/staff-sequence/remove-break', [StaffWatchController::class, 'removebreak'])->name('removebreak');
 Route::get('/staff-sequence/add-break', [StaffWatchController::class, 'addbreak'])->name('addbreak');
 Route::get('/staff-sequence/ajax-get-range', [StaffWatchController::class, 'getSequenceTimelineData']);
