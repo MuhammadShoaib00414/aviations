@@ -28,9 +28,18 @@ class FlightPositionController extends Controller
 
     public function index(Request $request)
     {
-      
+  
         $flight_id = $request->get('flight_id');
-        $now = $request->date ? Carbon::parse($request->date) : Carbon::now();
+        $dateParam = $request->date;
+        $today = Carbon::today()->toDateString();
+
+
+        if (empty($dateParam) || Carbon::parse($dateParam)->toDateString() === $today) {
+            $now = Carbon::now();
+        } else {
+            $now = Carbon::parse($dateParam);
+        }
+     
         $date = $now->toDateString(); // e.g., '2025-05-15'
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
         
@@ -39,7 +48,8 @@ class FlightPositionController extends Controller
         $flights_id = DB::table('flights')
                 ->whereDate('scheduled_departure_time', $date)
                 ->whereDate('scheduled_arrival_time', $date)
-                ->when(empty($request->date), function ($query) use ($now) {
+                ->when((Carbon::parse($dateParam)->toDateString() === $today), function ($query) use ($now) {
+                    
                     $query->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
                         ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString());
                 })
@@ -50,8 +60,7 @@ class FlightPositionController extends Controller
                 ->select('id as flight_id', 'flight_info')
                 ->pluck('flight_id')
                 ->toArray();
-
-        // dd($flights_id);
+       
         $timelineData = $this->getTimelineData(request(), $flights_id);
         $loginLocations = json_decode($timelineData->getContent(), true)['jsonData'];
         // dd($loginLocations);
