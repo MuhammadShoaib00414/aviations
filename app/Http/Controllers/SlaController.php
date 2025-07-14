@@ -612,6 +612,7 @@ class SlaController extends Controller
 
     public function delete(Request $request, $id)
     {
+//        dd($request->all());
 
         $deleteType = $request->input('delete_type');
         $rowId = $request->input('row_id');
@@ -642,6 +643,8 @@ class SlaController extends Controller
             $airlineSlaService->has_child = 0;
             $airlineSlaService->child_service_data = null;
             $airlineSlaService->save();
+
+
 
         } elseif ($deleteType === 'parent')
         {

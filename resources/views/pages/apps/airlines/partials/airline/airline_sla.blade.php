@@ -185,12 +185,20 @@
                                     data-close-on-select="false" data-placeholder="Select Airport"
                                     data-allow-clear="true" multiple="multiple">
                                     <option value="select-all">Select All</option>
-                                    @foreach ($airport1 as $codes)
-                                        <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
-                                            data-iata="{{ $codes->iata_code }}"  {{ count($airport1) === 1 ? 'selected' : '' }}>
-                                            {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                                    @foreach ($mapping_airline_airports as $mapping)
+                                        <option value="{{ $mapping->airport->id }}" data-icao="{{ $mapping->airport->icao_code }}"
+                                                data-iata="{{ $mapping->airport->iata_code }}" {{ count($mapping_airline_airports) === 1 ? 'selected' : '' }}>
+                                            {{ $mapping->airport->icao_code }} | {{ $mapping->airport->iata_code }}
                                         </option>
                                     @endforeach
+
+
+{{--                                    @foreach ($airport1 as $codes)--}}
+{{--                                        <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"--}}
+{{--                                            data-iata="{{ $codes->iata_code }}"  {{ count($airport1) === 1 ? 'selected' : '' }}>--}}
+{{--                                            {{ $codes->icao_code }} | {{ $codes->iata_code }}--}}
+{{--                                        </option>--}}
+{{--                                    @endforeach--}}
                                 </select>
                             </div>
                         </div>
@@ -4597,6 +4605,10 @@
                 var airline_sla_service_id = $(this).attr('airline_sla_service_id');
                 var airline_sla_service_type = $(this).attr('airline_sla_service_type');
 
+
+
+                resetFields();
+
                 if (airline_sla_service_type != 'Default') {
                     $.ajax({
                         url: "{{ route('admin.airline.sla-service.editConfig') }}",
@@ -4607,7 +4619,7 @@
                         success: function(response) {
                             $("#editservicesSla").modal("hide");
 
-                            resetFields();
+
 
                             $("#update_service").val('update');
 
@@ -4806,7 +4818,7 @@
                                         .airlineSlaServiceConfigs.map(config => config
                                             .aircraft_type_id);
                                     // Set aircraft_type_id in the select field
-                                    $('.aircraft_type_id').val(selectedAircraftTypes).trigger(
+                                    $('.aircraft_type_data').val(selectedAircraftTypes).trigger(
                                         'change');
 
                                     function updateAircraftFields(data, type) {
@@ -4876,7 +4888,7 @@
                     $(".aircraftChildContainer, #wideBodyChildContainer, #narrowBodyChildContainer, .bookedLoadChildContainer")
                         .html('');
 
-                    resetFields();
+                    // resetFields();
                     $("#editservicesSla").modal("hide");
                     $("#airline_sla_service_id").val(airline_sla_service_id);
                     $("#serviceSettingModal").modal("show");
@@ -4884,7 +4896,8 @@
             });
 
             function resetFields() {
-                $('.multiselect').val(null);
+                // $('.aircraft_type_data').val(null);
+                $('.aircraft_type_data').val(null).trigger('change');
                 $('#update_service').val('');
                 // $("input[type='text'], input[type='number']").val("");
                 $("input[type='radio']").prop("checked", false);
