@@ -13386,6 +13386,146 @@ function SaveUserActivity(array $params)
     ]);
 }
 
+//For Auto scheduler begin
+if (!function_exists('getAirlineId')) {
+    function getAirlineId($airlineCode){
+        $airline_id = 0;
+        $airline = Airline::select('id')->where('iata', $airlineCode)->orWhere('icao', $airlineCode)->first();
+        if (!empty($airline)) {
+            $airline_id = $airline->id;
+        } else {
+            $airline_iata = null;
+            $airline_icao = null;
+            if (strlen($airlineCode) == 2) {
+                $airline_iata = $airlineCode;
+            } else {
+                $airline_icao = $airlineCode;
+            }
+            $airline_id = Airline::create([
+                'iata' => $airline_iata,
+                'icao' => $airline_icao,
+            ])->id ?? 0;
+        }
+
+        return $airline_id;
+    }
+}
+
+if (!function_exists('getAirportDetail')) {
+    function getAirportDetail($airportCode){
+        
+        $airport = Airport::where('iata_code', $airportCode)->orWhere('icao_code', $airportCode)->first();
+        if (empty($airport)) {
+            $lastAirport = Airport::select('openflight_id')->orderBy('id','DESC')->first();
+
+            $iata_code = null;
+            $icao_code = null;
+            if (strlen($airportCode) == 3) {
+                $iata_code = $airportCode;
+            } else {
+                $icao_code = $airportCode;
+            }
+            $airport = Airport::create([
+                'openflight_id' =>  !empty($lastAirport)?($lastAirport->openflight_id + 1):0,
+                'iata_code' => $iata_code,
+                'icao_code' => $icao_code,
+            ]);
+        }
+
+        return $airport;
+    }
+}
+
+if (!function_exists('getAircraftTypeId')) {
+    function getAircraftTypeId($atCode,$airlineId,$source = null){
+        $aircraft_type_id = null;
+        $aircraft_type = AircraftType::where('airline_id', $airlineId)
+            ->where(function ($query) use ($atCode) {
+                $query->where('icao', $atCode)
+                    ->orWhere('iata_name', $atCode);
+            })
+            ->first();
+
+        if (!empty($aircraft_type)) {
+            $aircraft_type_id   =   $aircraft_type->id;
+        } else {
+            $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($atCode) {
+                    $q->where('icao', $atCode)
+                        ->orWhere('iata', $atCode);
+                })->first();
+            if (!empty($mat)) {
+                $aircraft_type = AircraftType::create([
+                    'airline_id' => $airlineId,
+                    'aircraft_type_master_id' => $mat->id,
+                    'name' => $mat->name,
+                    'icao' => $mat->icao,
+                    'iata_name' => $mat->iata,
+                    'creation_source'   =>  $source,
+                ]);
+                if (!empty($aircraft_type)) {
+                    $aircraft_type_id   =   $aircraft_type->id;
+                }
+            } else {
+                $icao = null;
+                $iata = null;
+                if (strlen($atCode) == 3) {
+                    $iata = $atCode;
+                } else {
+                    $icao = $atCode;
+                }
+                $mat = \App\Models\Admin\MasterAircraftType::create([
+                    'icao' => $icao,
+                    'iata' => $iata,
+                ]);
+
+                if (!empty($mat)) {
+                    $aircraft_type = AircraftType::create([
+                        'airline_id' => $airlineId,
+                        'aircraft_type_master_id' => $mat->id,
+                        'icao' => $mat->icao,
+                        'iata' => $mat->iata,
+                        'creation_source'   =>  $source,
+                    ]);
+                    if (!empty($aircraft_type)) {
+                       $aircraft_type_id   =   $aircraft_type->id;
+                    } 
+                }
+            }
+        }
+
+        return $aircraft_type_id;
+    }
+}
+
+if (!function_exists('getFlightNumber')) {
+    function getFlightNumber($flight_info,$airlineId,$departureAirport,$arrivalAirport){
+        $master_id  =   null;
+
+        $flight_number  =   FlightNumber::where([
+            'flight_info'               =>  $flight_info,
+            'airline_id'                =>  $airlineId,
+            'departure_airport_id'      =>  $departureAirport,
+            'arrival_airport_id'        =>  $arrivalAirport,
+        ])->first();
+
+        if (!empty($flight_number)) {
+            $master_id  =   $flight_number->id;
+        } else {
+            $flight_number     =   FlightNumber::create([
+                'flight_info'           =>  $flight_info,
+                'airline_id'            =>  $airlineId,
+                'departure_airport_id'  =>  $departureAirport,
+                'arrival_airport_id'    =>  $arrivalAirport,
+            ]);
+            if (empty($flight_number)) {
+                $master_id  =   $flight_number->id;
+            }
+        }
+
+        return $master_id;
+    }
+}
+//For Auto scheduler end
 
 if (!function_exists('syncAircraft')) {
     function syncAircraft()
