@@ -206,17 +206,17 @@
         .min-h-37px {
             min-height: 37.5px
         }
+
         .IconCircle {
-    border: 1px solid white;
-    border-radius: 50%;
-    display: flex
-;
-    justify-content: center;
-    align-items: center;
-    width: 14px;
-    height: 13px;
-    padding-top: 2px;
-}
+            border: 1px solid white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 14px;
+            height: 13px;
+            padding-top: 2px;
+        }
     </style>
     <script>
         const sections = @json($sections);
@@ -712,60 +712,33 @@
                     <div class="separator separator-dashed mb-3 mt-2"></div>
                     <!--end::Separator-->
                     <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <a class="text-dark fs-6 me-2 w-30px text-center">1.</a>
-                        <div class="d-flex align-items-center justify-content-between w-100">
-                            <p class="mb-0 fs-7">04:10 - 04:25</p>
-                            <span class="text-gray-600 fw-semibold fs-8">27 Jul 2025
-                            </span>
-                        </div>
-                         <a target="_blank"
-                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i></a>
-                    </div>
-                    <!--end::Item-->
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
+                    @if (!empty($duties))
+                        @foreach ($duties as $duty)
+                            <div class="d-flex flex-stack">
+                                <a class="text-dark fs-6 me-2 w-30px text-center">{{ $loop->index + 1 }}.</a>
+                                <div class="d-flex align-items-center justify-content-between w-100">
+                                    <p class="mb-0 fs-7">
+                                        {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }} - {{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
+                                    </p>
+                                    <span
+                                        class="text-gray-600 fw-semibold fs-8">{{ \Carbon\Carbon::parse($duty->date)->format('d m Y') }}
+                                    </span>
+                                </div>
+                                <a target="_blank" href="{{ url('/My-duties#FourWeeks') }}"
+                                    class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
+                                    <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
+                                            class="path2"></span></i></a>
+                            </div>
+                            <div class="separator separator-dashed my-3"></div>
+                        @endforeach
+                    @endif
 
-                    <!--end::Separator-->
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <a class="text-dark fs-6 me-2 text-center w-30px">2.</a>
-                   <div class="d-flex align-items-center justify-content-between w-100">
-                            <p class="mb-0 fs-7">09:10 - 17:25</p>
-                            <span class="text-gray-600 fw-semibold fs-8">28 Jul 2025
-                            </span>
-                        </div>
-                         <a target="_blank"
-                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i></a>
 
-                    </div>
-                    <!--end::Item-->
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
-                    <!--begin::Item-->
-                    <div class="d-flex flex-stack">
-                        <a class="text-dark fs-6 me-2 text-center w-30px">3.</a>
-                        <div class="d-flex align-items-center justify-content-between w-100">
-                            <p class="mb-0 fs-7">10:10 - 16:50</p>
-                            <span class="text-gray-600 fw-semibold fs-8">29 Jul 2025
-                            </span>
-                        </div>
-                         <a target="_blank"
-                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                    class="path2"></span></i></a>
-                    </div>
-                    <!--end::Item-->
                 </div>
                 <!--end::Body-->
-                      <div class="card-footer py-4">
+                <div class="card-footer py-4">
                     <div class="d-flex justify-content-center">
-                        <a target="_blank">
+                        <a target="_blank" href="{{ url('/My-duties#FourWeeks') }}">
                             <button class="submitButton submitButton-info">View All</button>
                         </a>
                     </div>
