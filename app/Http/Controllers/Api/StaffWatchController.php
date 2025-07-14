@@ -369,7 +369,7 @@ class StaffWatchController extends Controller
     public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference, $terminal_name, $is_break, $is_travel = 0)
     {
         $display = "<span></span><span style='text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
-        $displayName = $is_break ?? $is_travel ? 'Break' : 'Travel';
+        $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
         if ($is_break || $is_travel) {
             $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
         } elseif ($minutesDifference > 60) {
@@ -838,8 +838,8 @@ class StaffWatchController extends Controller
                 $flight_start         = Carbon::parse($flight_start)->addSeconds(45);
                 $flight_end           = Carbon::parse($carbonDateOut);
                 $flight_end           = Carbon::parse($flight_end)->subSeconds(45);
-                $displayArrivalTime   = Carbon::parse($roster_flight->scheduled_arrival_time ?? 0)->format('H:i');
-                $displayDepartureTime = Carbon::parse($roster_flight->scheduled_departure_time ?? 0)->format('H:i');
+                $displayArrivalTime   = Carbon::parse($roster_service->sla_time_in ?? 0)->format('H:i');
+                $displayDepartureTime = Carbon::parse($roster_service->sla_time_out ?? 0)->format('H:i');
                 $minutesDifference    = $carbonDateIn->diffInMinutes($carbonDateOut);
                 $displayStdSta        = "";
                 $service_type         = '';
@@ -847,14 +847,14 @@ class StaffWatchController extends Controller
                 [$flight_start, $flight_end] = $this->calculateAdjustedFlightTimes($roster_services, $roster_service);
 
                 if ($roster_service->dep_service > 0) {
-                    $displayStdSta  = "<b>{$displayDepartureTime}</b>";
+                    $displayStdSta  = "<b>{$displayArrivalTime}" . ' - ' . "{$displayDepartureTime}</b>";
                     $service_type   = 'D';
                 } elseif ($roster_service->arr_service > 0) {
                     $service_type   = 'A';
-                    $displayStdSta  = "<b> {$displayArrivalTime}</b>";
+                    $displayStdSta  = "<b>{$displayArrivalTime}" . ' - ' . "{$displayDepartureTime}</b>";
                 } elseif ($roster_service->turn_around_service > 0) {
                     $service_type   = 'T';
-                    $displayStdSta  = "<b>{$displayDepartureTime}" . '-' . "{$displayArrivalTime}</b>";
+                    $displayStdSta  = "<b>{$displayArrivalTime}" . ' - ' . "{$displayDepartureTime}</b>";
                 }
                 $flight_info   = $roster_flight->flight_info ?? '';
                 $aircraft_type = $roster_flight->aircraftType->icao ?? '';
@@ -865,10 +865,16 @@ class StaffWatchController extends Controller
                 } else {
                     $abbr = $service->abbr ?? '';
                 }
+                $previousSla = $this->findNextSla($roster_services, $roster_service);
+
                 $terminal_name = $roster_terminal ?? '';
                 $is_break = $roster_service->is_break ?? 0;
                 $is_travel = $roster_service->is_travel ?? 0;
-
+                if($is_travel){
+                    $displayStdSta = "{$roster_service->terminal_name}".' '."{$previousSla->terminal_name}";
+                // dd($displayStdSta);
+               
+                }
                 if (isset($flight_info) && $flight_info != '') {
                     $display  = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $is_break ?? 0, $is_travel ?? 0);
                 } else {
