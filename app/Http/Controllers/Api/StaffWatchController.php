@@ -915,7 +915,7 @@ class StaffWatchController extends Controller
                             </span>
                             ",
                     'className'  => $abbr,
-                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
             }
         }
@@ -2670,6 +2670,97 @@ class StaffWatchController extends Controller
             return response()->json(['error' => false, 'message' => 'something went wrong. ']);
         }
     }
+public function addbreak(Request $request)
+{
+    $request->validate([
+        'staff_sequences_id' => 'required',
+        'row'                => 'required',
+        'date'               => 'required',
+        'airport_id'         => 'required',
+    ]);
+
+    $date              = Carbon::parse($request->get('date'))->format('Y-m-d');
+    $airport_id        = $request->get('airport_id');
+    $row               = $request->get('row');
+    $staff_sequence_id = $request->get('staff_sequences_id');
+
+    // Get current sequence
+    $current = StaffSequence::where('is_active', 1)
+        ->where('id', $staff_sequence_id)
+        ->first();
+
+    if (!$current) {
+        return response()->json(['error' => 'Staff sequence not found'], 404);
+    }
+
+    // Fetch all sequences for that day/row to use with findNextSla
+    $allSequences = StaffSequence::where('is_active', 1)
+        ->where('date', $date)
+        ->where('airport_id', $airport_id)
+        ->where('row', $row)
+        ->get();
+
+    // Use your helper to find the next SLA
+    $nextSla = $this->findNextSla($allSequences, $current);
+
+    // Break timing: starts after current
+    $breakStart = Carbon::parse($current->sla_time_out);
+    $breakEnd   = $breakStart->copy()->addMinutes(30); // Or configurable
+
+    // Use nextSla if available, otherwise fallback to current
+    $source = $nextSla ?? $current;
+
+    $breakSequence = StaffSequence::create([
+        'row'           => $row,
+        'shift_id'      => $source->shift_id,
+        'airport_id'    => $airport_id,
+        'airline_id'    => $source->airline_id,
+        'date'          => $date,
+        'flight_no'     => $source->flight_no,
+        'flight_id'     => $source->flight_id,
+        'is_break'      => true,
+        'sla_time_in'   => $breakStart,
+        'sla_time_out'  => $breakEnd,
+        'terminal_name' => $source->terminal_name,
+        'is_active'     => true,
+        'loop_count'    => 1,
+    ]);
+
+    return response()->json([
+        'message' => 'Break sequence added successfully.',
+        'break' => $breakSequence,
+    ]);
+}
+
+public function removeBreak(Request $request)
+{
+    $request->validate([
+        'staff_sequences_id' => 'required|integer',
+    ]);
+
+    $sequence = StaffSequence::find($request->get('staff_sequences_id'));
+
+    if (!$sequence) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Staff sequence not found.',
+        ], 404);
+    }
+
+    if (!$sequence->is_break) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Selected sequence is not a break.',
+        ], 400);
+    }
+
+    $sequence->delete();
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Break removed successfully.',
+    ]);
+}
 
     public function swapRow(Request $request)
     {
