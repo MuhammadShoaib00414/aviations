@@ -5345,6 +5345,13 @@ class AirlineController extends Controller
 
             $master_aircraft_types = MasterAircraftType::select('id', 'name', 'iata', 'icao')->get();
 
+            $mapping_airline_airports = ClientAirportAirlineMapping::with([
+                'airport:id,icao_code,iata_code'
+            ])
+                ->where('airline_id', $id)
+                ->get();
+
+
             // Get Save Serives in Sla
 
             //            $save_service = Sla::where('airline_id', $id)
@@ -5389,6 +5396,7 @@ class AirlineController extends Controller
                     'other_operators' => $other_operators,
                     'engines' => $engines,
                     'master_aircraft_types' => $master_aircraft_types,
+                    'mapping_airline_airports' => $mapping_airline_airports,
                     //                    'save_service' => $save_service,
                 ]
             );
