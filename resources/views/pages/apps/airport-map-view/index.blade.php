@@ -2654,6 +2654,8 @@ $('#departures-toggle').on('click', function () {
 
                     if (dateParam && dateParamISO === today) {
                         markerGroup.addTo(map);
+                    }else{
+                         markerGroup.addTo(map);
                     }
 
                     if (flightId) {
