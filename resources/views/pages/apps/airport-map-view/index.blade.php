@@ -863,7 +863,7 @@
                         }
                     </style>
 
-                    <script>
+                    <script>    
                     document.addEventListener('DOMContentLoaded', function() {
                         // Initialize date picker
                         const datePicker = document.getElementById('datePicker');
@@ -1113,6 +1113,12 @@
 
         <script>
             // Global variables for map functionality
+            // const todayDate = moment().format('DD-MMM-YYYY');
+            // const urlNew = new URL(window.location);
+            
+            // urlNew.searchParams.set('date', todayDate);
+            // window.history.pushState({}, '', urlNew.toString());
+
             var map;
             var markersForMap = {};
             var airportMarkers = {};
@@ -2646,22 +2652,30 @@ $('#departures-toggle').on('click', function () {
                     }
 
                     const forDateParam = new URLSearchParams(window.location.search);
-                    const dateParam = forDateParam.get('date');
+                    let dateParam = forDateParam.get('date');
 
-                    const today = moment().format('YYYY-MM-DD');
-                    const dateParamISO = moment(dateParam, 'DD-MMM-YYYY').format('YYYY-MM-DD');
-                    const markerGroup = createMarkerWithLabel(point, iconColor, index);
-
-                    if (dateParam && dateParamISO === today) {
-                        markerGroup.addTo(map);
-                    }else{
-                         markerGroup.addTo(map);
+                    if (!dateParam) {
+                        dateParam = moment.utc().format('DD-MMM-YYYY');
                     }
 
-                    if (flightId) {
-                        markersForMap[flightId] = markerGroup;
-                    }
+                    const today = moment.utc().format('DD-MMM-YYYY');
+                    const parsedDate = moment.utc(dateParam, 'DD-MMM-YYYY', true);
 
+                    if (parsedDate.isValid()) {
+                        const formattedDate = parsedDate.format('DD-MMM-YYYY');
+
+                        const markerGroup = createMarkerWithLabel(point, iconColor, index);
+
+                        if (formattedDate === today) {
+                            markerGroup.addTo(map);
+                        }
+
+                        if (flightId) {
+                            markersForMap[flightId] = markerGroup;
+                        }
+                    } else {
+                        console.error('Invalid or unrecognized date format:', dateParam);
+                    }
                 }
             });
 
