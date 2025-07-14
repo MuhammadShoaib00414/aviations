@@ -1822,6 +1822,10 @@ $('#departures-toggle').on('click', function () {
                 if (markersForMap[flight_id]) {
                     // Get the aircraft marker (first layer in the group)
                     const markerGroup = markersForMap[flight_id];
+                    if (!map.hasLayer(markerGroup)) {
+                        markerGroup.addTo(map);
+                    }
+
                     const aircraftMarker = markerGroup.getLayers()[0];
                     
                     // Get saved map state from localStorage
@@ -2381,7 +2385,7 @@ $('#departures-toggle').on('click', function () {
                 } else {
                     image = '/aircraft.png';
                 }
-
+                
                 // Create aircraft marker with stable positioning
                 const aircraftIcon = createAircraftIcon(image);
                 const aircraftPosition = L.latLng(aircraftLat, aircraftLon);
@@ -2641,13 +2645,21 @@ $('#departures-toggle').on('click', function () {
                         });
                     }
 
-                    const markerGroup = createMarkerWithLabel(point, iconColor, index);
-                    markerGroup.addTo(map);
+                    const forDateParam = new URLSearchParams(window.location.search);
+                    const dateParam = forDateParam.get('date');
 
-                    // Store the marker with the flight ID as the key
+                    const today = moment().format('YYYY-MM-DD');
+                    const dateParamISO = moment(dateParam, 'DD-MMM-YYYY').format('YYYY-MM-DD');
+                    const markerGroup = createMarkerWithLabel(point, iconColor, index);
+
+                    if (dateParam && dateParamISO === today) {
+                        markerGroup.addTo(map);
+                    }
+
                     if (flightId) {
                         markersForMap[flightId] = markerGroup;
                     }
+
                 }
             });
 
