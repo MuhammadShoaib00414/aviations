@@ -6,6 +6,7 @@ use App\Models\Role;
 use Illuminate\Http\Request;
 use App\Models\SettingsTemplate;
 use App\Models\ClientConfiguration;
+use App\Models\Module;
 use Spatie\Permission\Models\Role as ModelsRole;
 
 class SettingsTemplateController extends Controller
@@ -92,6 +93,47 @@ class SettingsTemplateController extends Controller
             'logout_time' => $validatedData['logout_time']
         ]);
 
+        // Save User Activity Here
+        $Role = $validatedData['role_id'] ? ModelsRole::where('id', $validatedData['role_id'])->first() : null;
+
+        $CreatedValue = [
+            ['key' => 'Template Name', 'value' =>  $validatedData['template_name'] ? $validatedData['template_name'] : 'N/A'],
+            ['key' => 'Role', 'value' =>  $Role != null ? ucwords($Role->name)  : 'N/A'],
+        ];
+
+        $sections = $request->input('sections', []);
+        foreach ($sections as $section) {
+            $statusValue = 'No';
+
+            if (isset($section['status']) && $section['status'] == '1') {
+                $statusValue = 'Yes';
+            }
+
+            $CreatedValue[] = [
+                'key' => ucwords($section['title']),
+                'value' => $statusValue
+            ];
+        }
+
+        $CreatedValue[] = ['key' => 'Logout Time', 'value' => $validatedData['logout_time'] ? $validatedData['logout_time'] . ' Min'  : 'N/A'];
+
+
+
+
+        $module = Module::where('name', 'Main Dashboard')->first();
+
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $validatedData['template_name'] ? $validatedData['template_name'] : '',
+            ]
+        );
+
+
         return redirect()->route('admin.settings.index')
             ->with('success', 'Template created');
     }
@@ -149,6 +191,19 @@ class SettingsTemplateController extends Controller
     public function destroy($id)
     {
         $template = SettingsTemplate::findOrFail($id);
+
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Main Dashboard')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  $template != null ? ucwords($template->template_name) : '',
+            ]
+        );
+
         $template->delete();
 
         return redirect()->route('admin.settings.index')->with('success', 'Template deleted');
@@ -173,6 +228,102 @@ class SettingsTemplateController extends Controller
                 'position' => $section['position'] ?? null
             ];
         })->toArray();
+
+        // Save User Activity Here
+
+
+        $OldRole = $template != null ? ModelsRole::where('id', $template->role_id)->first() : null;
+        $oldValues = [
+            'Template Name' => $template != null ? ucwords($template->template_name) : 'N/A',
+            'Role' => $OldRole != null ? ucwords($OldRole->name)  : 'N/A',
+        ];
+
+
+
+        foreach ($template->template_sections as $section) {
+            $statusValue = 'No';
+
+            if (isset($section['status']) && $section['status'] == '1') {
+                $statusValue = 'Yes';
+            }
+
+
+
+            $oldValues[ucwords($section['title'])] =
+                $statusValue;
+        }
+
+        $oldValues['Logout Time'] = $template != null ? $template->logout_time . ' Min' : 'N/A';
+
+
+
+        $NewRole = $validatedData['role_id'] ? ModelsRole::where('id', $validatedData['role_id'])->first() : null;
+        $newValues = [
+            'Template Name' => $validatedData['template_name']  ? ucwords($validatedData['template_name']) : 'N/A',
+            'Role' => $NewRole != null ? ucwords($NewRole->name)  : 'N/A',
+        ];
+
+        $sections = $request->input('sections', []);
+        foreach ($sections as $section) {
+            $statusValue = 'No';
+
+            if (isset($section['status']) && $section['status'] == '1') {
+                $statusValue = 'Yes';
+            }
+
+            $newValues[ucwords($section['title'])] = $statusValue;
+        }
+
+
+        $newValues['Logout Time'] = $validatedData['logout_time'] ? $validatedData['logout_time'] . ' Min' : 'N/A';
+
+        $allKeys = array_unique(array_merge(array_keys($oldValues), array_keys($newValues)));
+        $changedValues = [];
+
+        foreach ($allKeys as $key) {
+            $oldValue = $oldValues[$key] ?? 'N/A';
+            $newValue = $newValues[$key] ?? 'N/A';
+
+            // Compare values
+            if ($oldValue != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValue,
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Main Dashboard')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $validatedData['template_name']  ? ucwords($validatedData['template_name']) : '',
+                ]
+            );
+        }
 
         $template->update([
             'template_name' => $validatedData['template_name'],
