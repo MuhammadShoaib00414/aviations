@@ -1129,7 +1129,7 @@
             var trajectoryVisibilityForMap = {}; 
             var allTrajectoryLines = []; // Array to store all trajectory lines
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
-
+          
             var firstLoad = 0;
 
             // var depFlightsTable = $('#departure_all').DataTable();
@@ -2529,7 +2529,7 @@ $('#departures-toggle').on('click', function () {
 
                 return group;
             }
-            console.log('check:',flightData);
+           
             // Add aircraft markers with labels and trajectory lines to map
             flightData.forEach(function (point, index) {
                 if (point.flight_position?.lat && point.flight_position?.lon) {
@@ -2681,6 +2681,7 @@ $('#departures-toggle').on('click', function () {
                     }
 
                     const today = moment.utc().format('DD-MMM-YYYY');
+                    const todayDate = moment.utc().format('YYYY-MM-DD HH:mm:ss');
                     const parsedDate = moment.utc(dateParam, 'DD-MMM-YYYY', true);
 
                     if (parsedDate.isValid()) {
@@ -2688,7 +2689,7 @@ $('#departures-toggle').on('click', function () {
 
                         const markerGroup = createMarkerWithLabel(point, iconColor, index);
 
-                        if (formattedDate === today) {
+                        if (formattedDate === today && point.flight_departure_time <= todayDate && point.flight_arrival_time >= todayDate) {
                             markerGroup.addTo(map);
                         }
 
