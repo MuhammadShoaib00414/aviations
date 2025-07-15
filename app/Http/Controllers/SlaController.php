@@ -680,7 +680,7 @@ class SlaController extends Controller
 
     public function delete(Request $request, $id)
     {
-
+//        dd($request->all());
 
         $deleteType = $request->input('delete_type');
         $rowId = $request->input('row_id');
@@ -726,10 +726,16 @@ class SlaController extends Controller
             }
 
             try {
-                $airlineSlaService->delete();
 
-                $sla->is_deleted = true;
-                $sla->save();
+                // Check Type
+                if($airlineSlaService->type === 'A/C Type' || $airlineSlaService->type === 'Body Type' || $airlineSlaService->type === 'Booked Load') {
+                    $airlineSlaService->delete();
+                }else{
+                    $sla->is_deleted = true;
+                    $sla->save();
+                }
+
+
 
 //                if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
 //                    \DB::table('staff_airline_slas')->where(['service_id'=> $sla->service_id,'airport_id'=>$sla->airport_id])->delete();
@@ -1202,7 +1208,7 @@ class SlaController extends Controller
 
     public function configSubmit(Request $request)
     {
-//                dd($request->all());
+
 
         $validator = Validator::make($request->all(), [
             'type'        =>  ['required'],
@@ -1227,10 +1233,20 @@ class SlaController extends Controller
 
                 $type   =   $request->type;
 
-
-                AirlineSlaService::where('airline_sla_id', $ass->airline_sla_id)
+                $existing = AirlineSlaService::where('airline_sla_id', $ass->airline_sla_id)
                     ->where('type', '!=', 'Default')
-                    ->update(['status' => 'Inactive']);
+                    ->get();
+
+                foreach ($existing as $entry) {
+                    if ($entry->type != $type) {
+                        $entry->update(['status' => 'Inactive']);
+
+                    }
+                }
+
+//                   AirlineSlaService::where('airline_sla_id', $ass->airline_sla_id)
+//                    ->where('type', '!=', 'Default')
+//                    ->update(['status' => 'Inactive']);
 
 
 
@@ -1354,15 +1370,6 @@ class SlaController extends Controller
                     }
                 }
                 elseif ($type == "Body Type") {
-
-                    //                    if ($request->input('update_service') == 'update') {
-                    //                        $ass->where('type', '!=', 'Default')->update(['status' => 'Inactive']);
-                    //                    }
-
-                    //                    if ($ass && $request->input('update_service') == 'update' && $ass->type != 'Default') {
-                    //                        $ass->update(['status' => 'Inactive']);
-                    //                    }
-                    //                    $ass->update(['status'=>'Inactive']);
 
                     $staff_required     =   0;
                     $staff_minimum      =   0;
@@ -1511,6 +1518,8 @@ class SlaController extends Controller
                     AirlineSlaServiceConfig::create($data);
                 }
                 elseif ($type == "Booked Load") {
+
+
 
                     if (isset($request->passengers) && count($request->passengers) > 0) {
 
