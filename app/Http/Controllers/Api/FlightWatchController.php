@@ -5133,8 +5133,17 @@ private function calculateFlightInfo($schedule)
                 $toDate = $this->parseShortDate($l_end_date);
                 $period = CarbonPeriod::create($fromDate, $toDate);
 
-                $isExclusion = str_starts_with($columns["l_operation_days"], 'X');
-                $dayList = $isExclusion ? str_split(substr($columns["l_operation_days"], 1)) : str_split($columns["l_operation_days"]);
+                $operationDays = strtoupper($columns["l_operation_days"]);
+
+                if ($operationDays === 'D') {
+                    $isExclusion = false;
+                    $dayList = ['1', '2', '3', '4', '5', '6', '7']; // All days
+                } else {
+                    $isExclusion = str_starts_with($operationDays, 'X');
+                    $dayList = $isExclusion ? str_split(substr($operationDays, 1)) : str_split($operationDays);
+                }
+                /*$isExclusion = str_starts_with($columns["l_operation_days"], 'X');
+                $dayList = $isExclusion ? str_split(substr($columns["l_operation_days"], 1)) : str_split($columns["l_operation_days"]);*/
 
                 foreach ($period as $date) {
                     $dayOfWeek = $date->dayOfWeekIso;

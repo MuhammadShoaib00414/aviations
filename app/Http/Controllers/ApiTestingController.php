@@ -22,7 +22,7 @@ class ApiTestingController extends Controller
         // ✅ Simulate form input data
         $fakeInput = [
                     'data' => <<<EOD
-                1   AI2026  X14  FRA 1 DEL 3  1210    0110+1 0 28JUN25 31AUG25 789  9:30
+                3   AI2030  D    FRA 1 DEL 3  2115    1015+1 0 16JUL25 31AUG25 789 9:30
             EOD
         ];
 
@@ -53,7 +53,7 @@ class ApiTestingController extends Controller
             if (count($columns) === 0 || empty($columns["l_start_date"]) || empty($columns["l_end_date"])) {
                 continue;
             }
-            
+            dd($columns);
 
             // Cache airline lookup
             $airlineKey = $columns["l_airline_code"];
