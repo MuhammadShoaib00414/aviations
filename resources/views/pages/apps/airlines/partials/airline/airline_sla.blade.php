@@ -1,9 +1,5 @@
 @push('styles')
     <style>
-        .user-label.aircraft_type {
-            z-index: 9999;
-        }
-
         .editBtn-sla {
             background-color: rgb(240, 160, 11);
             color: white;
