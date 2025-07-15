@@ -5401,6 +5401,9 @@ private function calculateFlightInfo($schedule)
 
         $columns = preg_split('/\s+/', trim($line));
         if (count($columns) ==  15) {
+            if ($columns[10] != 0) {
+                return $result;
+            }
             $result     =   [
                 "l_airline_code"     =>   $columns[1],
                 "l_flight_num"       =>   $columns[2],
@@ -5416,6 +5419,131 @@ private function calculateFlightInfo($schedule)
                 "l_end_date"         =>   $columns[12],
                 "l_aircraft_type"    =>   $columns[13],
             ];
+        } elseif (count($columns) ==  14) {      
+            
+            if (strlen($columns[1]) == 2) {
+                if ($columns[9] != 0) {
+                    return $result;
+                }
+                if (strlen($columns[5]) != 1) {
+                    $result     =   [
+                        "l_airline_code"     =>   $columns[1],
+                        "l_flight_num"       =>   $columns[2],
+                        "l_operation_days"   =>   $columns[3],
+                        "l_dep_code"         =>   $columns[4],
+                        "l_dep_terminal"     =>   null,
+                        "l_arr_code"         =>   $columns[5],
+                        "l_arr_terminal"     =>   $columns[6],
+                        
+                        "l_std_local"        =>   $columns[7],
+                        "l_sta_local"        =>   $columns[8],
+                        "l_no_stops"         =>   $columns[9],
+                        "l_start_date"       =>   $columns[10],
+                        "l_end_date"         =>   $columns[11],
+                        "l_aircraft_type"    =>   $columns[12],
+                    ];
+                } elseif (strlen($columns[7]) != 1) {
+                    $result     =   [
+                        "l_airline_code"     =>   $columns[1],
+                        "l_flight_num"       =>   $columns[2],
+                        "l_operation_days"   =>   $columns[3],
+                        "l_dep_code"         =>   $columns[4],
+                        "l_dep_terminal"     =>   $columns[5],
+                        "l_arr_code"         =>   $columns[6],
+                        "l_arr_terminal"     =>   null,
+                        
+                        "l_std_local"        =>   $columns[7],
+                        "l_sta_local"        =>   $columns[8],
+                        "l_no_stops"         =>   $columns[9],
+                        "l_start_date"       =>   $columns[10],
+                        "l_end_date"         =>   $columns[11],
+                        "l_aircraft_type"    =>   $columns[12],
+                    ];
+                }
+            } elseif(strlen($columns[1]) == 6){
+                if ($columns[9] != 0) {
+                    return $result;
+                }
+                $l_airline_code = substr($columns[1], 0, 2); // "AI"
+                $l_flight_num = substr($columns[1], 2);   // "2029"
+                $result     =   [
+                    "l_airline_code"     =>   $l_airline_code,
+                    "l_flight_num"       =>   $l_flight_num,
+                    "l_operation_days"   =>   $columns[2],
+                    "l_dep_code"         =>   $columns[3],
+                    "l_dep_terminal"     =>   $columns[4],
+                    "l_arr_code"         =>   $columns[5],
+                    "l_arr_terminal"     =>   $columns[6],
+                    "l_std_local"        =>   $columns[7],
+                    "l_sta_local"        =>   $columns[8],
+                    "l_no_stops"         =>   $columns[9],
+                    "l_start_date"       =>   $columns[10],
+                    "l_end_date"         =>   $columns[11],
+                    "l_aircraft_type"    =>   $columns[12],
+                ];
+            }
+
+        } elseif (count($columns) == 13) {
+            if (strlen($columns[1]) == 2) {
+                if ($columns[8] != 0) {
+                    return $result;
+                }
+                $result     =   [
+                    "l_airline_code"     =>   $columns[1],
+                    "l_flight_num"       =>   $columns[2],
+                    "l_operation_days"   =>   $columns[3],
+                    "l_dep_code"         =>   $columns[4],
+                    "l_dep_terminal"     =>   null,
+                    "l_arr_code"         =>   $columns[5],
+                    "l_arr_terminal"     =>   null,
+                    
+                    "l_std_local"        =>   $columns[6],
+                    "l_sta_local"        =>   $columns[7],
+                    "l_no_stops"         =>   $columns[8],
+                    "l_start_date"       =>   $columns[9],
+                    "l_end_date"         =>   $columns[10],
+                    "l_aircraft_type"    =>   $columns[11],
+                ];
+            } elseif(strlen($columns[1]) != 2){
+                if ($columns[8] != 0) {
+                    return $result;
+                }
+                $l_airline_code = substr($columns[1], 0, 2); // "AI"
+                $l_flight_num = substr($columns[1], 2);   // "2029"
+                if (strlen($columns[4]) != 1) {
+                    $result     =   [
+                        "l_airline_code"     =>   $l_airline_code,
+                        "l_flight_num"       =>   $l_flight_num,
+                        "l_operation_days"   =>   $columns[2],
+                        "l_dep_code"         =>   $columns[3],
+                        "l_dep_terminal"     =>   null,
+                        "l_arr_code"         =>   $columns[4],
+                        "l_arr_terminal"     =>   $columns[5],
+                        "l_std_local"        =>   $columns[6],
+                        "l_sta_local"        =>   $columns[7],
+                        "l_no_stops"         =>   $columns[8],
+                        "l_start_date"       =>   $columns[9],
+                        "l_end_date"         =>   $columns[10],
+                        "l_aircraft_type"    =>   $columns[11],
+                    ];
+                } elseif (strlen($columns[6]) != 1) {
+                    $result     =   [
+                        "l_airline_code"     =>   $l_airline_code,
+                        "l_flight_num"       =>   $l_flight_num,
+                        "l_operation_days"   =>   $columns[2],
+                        "l_dep_code"         =>   $columns[3],
+                        "l_dep_terminal"     =>   $columns[4],
+                        "l_arr_code"         =>   $columns[5],
+                        "l_arr_terminal"     =>   null,
+                        "l_std_local"        =>   $columns[6],
+                        "l_sta_local"        =>   $columns[7],
+                        "l_no_stops"         =>   $columns[8],
+                        "l_start_date"       =>   $columns[9],
+                        "l_end_date"         =>   $columns[10],
+                        "l_aircraft_type"    =>   $columns[11],
+                    ];
+                }
+            }
         }
         return $result;
     }
