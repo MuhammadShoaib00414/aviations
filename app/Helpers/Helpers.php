@@ -11788,14 +11788,15 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
         // dd($last_date_flight);
         set_time_limit(500);
         $last_date_flight = Flight::select("flight_datetime")->orderBy('flight_datetime', 'DESC')->first();
-        \App\Models\Admin\SequenceFlag::where('id', 1)->update(['sequence_flag' => 0]);
+        // \App\Models\Admin\SequenceFlag::where('id', 1)->update(['sequence_flag' => 0]);
         $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
         $endDate = Carbon::parse($last_date_flight->flight_datetime)->format('Y-m-d');
         // $endDate = Carbon::now()->addDays(2 + 30)->format('Y-m-d');
+        
         /**********************************
             Delete Duplicate Flights Begin
          ***********************************/
-        $d_flights = Flight::select(
+        /*$d_flights = Flight::select(
             DB::raw('ANY_VALUE(id) as id'),
             'flight_info',
             DB::raw('ANY_VALUE(airline_id) as airline_id'),
@@ -11825,7 +11826,7 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
                     $e_d_flight->delete();
                 }
             }
-        }
+        }*/
         /*******************************
             Delete Duplicate Flights End
          *******************************/

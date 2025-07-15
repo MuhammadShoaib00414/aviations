@@ -29,7 +29,7 @@ class FutureFlightSequences extends Command
      */
     public function handle()
     {
-        $last_flight = Flight::select("updated_at")
+        /*$last_flight = Flight::select("updated_at")
             ->whereNotNull("updated_at")
             ->where('updated_at', '>', now()->addDay())
             ->orderBy('id', 'desc')
@@ -53,8 +53,8 @@ class FutureFlightSequences extends Command
             }
         } else {
             Log::info("No flight found in the database.");
-        }
-        // futureFlightSequenceByFlightNumber();
+        }*/
+        futureFlightSequenceByFlightNumber();
 
         return Command::SUCCESS;
     }
