@@ -451,7 +451,7 @@
                     updateFlightTracker(data);
 
                     if (data.styles){
-                        colsole.log(data.styles);
+                        // colsole.log(data.styles);
                         var styleTag = document.createElement('style');
                         styleTag.innerHTML = data.styles;
                         document.head.appendChild(styleTag);

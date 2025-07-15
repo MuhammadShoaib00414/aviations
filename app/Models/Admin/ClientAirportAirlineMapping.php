@@ -30,4 +30,9 @@ class ClientAirportAirlineMapping extends Model
         return $this->belongsTo(Airline::class, 'airline_id', 'id');
     }
 
+    public function airport()
+    {
+        return $this->belongsTo(Airport::class, 'airport_id', 'id');
+    }
+
 }
