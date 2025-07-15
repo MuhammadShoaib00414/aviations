@@ -5370,7 +5370,35 @@ private function calculateFlightInfo($schedule)
         }
     }
 
-    public function dateTimeToUtc($time,$date,$airport)
+    public function dateTimeToUtc($time, $date, $airport)
+    {
+        $addDay = false;
+
+        // Check if time contains +1 (e.g., "0110+1")
+        if (strpos($time, '+1') !== false) {
+            $addDay = true;
+            $time = str_replace('+1', '', $time); // Remove +1 for parsing
+        }
+
+        $hours   = substr($time, 0, 2);
+        $minutes = substr($time, 2, 2);
+
+        $localDateTime = Carbon::parse($date)->setTime($hours, $minutes);
+
+        // Add one day if needed
+        if ($addDay) {
+            $localDateTime->addDay();
+        }
+
+        // Convert to UTC if timezone exists
+        if ($airport && isset($airport->tz_database_time_zone)) {
+            $localDateTime = convertTimezone($localDateTime, $airport->tz_database_time_zone, "UTC");
+            $localDateTime = Carbon::parse($localDateTime);
+        }
+
+        return $localDateTime->format('Y-m-d H:i:s');
+    }
+    /*public function dateTimeToUtc($time,$date,$airport)
     {
         $hours   = substr($time, 0, 2);
         $minutes = substr($time, 2, 2);
@@ -5382,7 +5410,7 @@ private function calculateFlightInfo($schedule)
         }
 
         return $localDateTime->format('Y-m-d H:i:s');
-    }
+    }*/
 
     function parseShortDate($dateStr)
     {
