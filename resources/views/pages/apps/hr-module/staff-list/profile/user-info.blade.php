@@ -462,7 +462,7 @@
                                 value="{{ $gender->name }}" name="gender" class="h-40px"
                                 {{ $userDetail->gender == $gender->name ? 'checked' : '' }}>
                             <label class="form-check-label bg-transparent mt-n2 fs-5 ms-2"
-                                for="g_{{ strtolower($gender->name) }}">{{ __($gender->name) }}</label>
+                                for="g_{{ strtolower($gender->name) }}">{{ ucfirst($gender->name) }}</label>
                         </div>
                     @endforeach
                 </div>

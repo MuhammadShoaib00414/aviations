@@ -16,6 +16,7 @@ class Sla extends Model
         'airport_id',
         'airline_id',
         'service_id',
+        'is_deleted',
     ];
 
     public function services()
