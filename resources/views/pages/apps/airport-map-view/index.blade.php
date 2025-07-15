@@ -926,9 +926,9 @@
                             </button>
                         </div>
                         <div class="ms-auto d-flex align-items-center gap-2">
-                            <button class="btn btn-sm btn-icon btn-light-primary me-2" id="reset-button" title="Undo View">
+                            <!-- <button class="btn btn-sm btn-icon btn-light-primary me-2" id="reset-button" title="Undo View">
                                 <i class="fas fa-undo"></i>
-                            </button>
+                            </button> -->
                             <label class="me-2">Search</label>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor" class="size-6 h-20px searchFlight cursor-pointer">
@@ -1776,7 +1776,7 @@ $('#departures-toggle').on('click', function () {
             }
 
             let flightID = getQueryParam('flight_id');
-            if (flightID) {
+            if (flightID) { 
                 hit_me(flightID);
             }
 
@@ -2529,7 +2529,7 @@ $('#departures-toggle').on('click', function () {
 
                 return group;
             }
-
+            console.log('check:',flightData);
             // Add aircraft markers with labels and trajectory lines to map
             flightData.forEach(function (point, index) {
                 if (point.flight_position?.lat && point.flight_position?.lon) {
@@ -2672,18 +2672,33 @@ $('#departures-toggle').on('click', function () {
                             }
                         });
                     }
-
+                    const markerGroup = createMarkerWithLabel(point, iconColor, index);
                     const forDateParam = new URLSearchParams(window.location.search);
                     let dateParam = forDateParam.get('date');
-                    const markerGroup = createMarkerWithLabel(point, iconColor, index);
 
                     if (!dateParam) {
-                        markerGroup.addTo(map);
+                        dateParam = moment.utc().format('DD-MMM-YYYY');
                     }
 
+                    const today = moment.utc().format('DD-MMM-YYYY');
+                    const parsedDate = moment.utc(dateParam, 'DD-MMM-YYYY', true);
+
+                    if (parsedDate.isValid()) {
+                        const formattedDate = parsedDate.format('DD-MMM-YYYY');
+
+                        const markerGroup = createMarkerWithLabel(point, iconColor, index);
+
+                        if (formattedDate === today) {
+                            markerGroup.addTo(map);
+                        }
+
+                    } else {
+                        console.error('Invalid or unrecognized date format:', dateParam);
+                    }
+                    
                     if (flightId) {
                         markersForMap[flightId] = markerGroup;
-                    }
+                    }
 
                 }
             });
