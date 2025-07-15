@@ -5362,6 +5362,7 @@ private function calculateFlightInfo($schedule)
 
         if ($reply == 1) {
             DB::commit();
+            dispatch(new \App\Jobs\UpdateFutureFlightJob())->onQueue('update-future-flights');
             return ajax_form_response("", true, $msg);
         } else {
             DB::rollback();
