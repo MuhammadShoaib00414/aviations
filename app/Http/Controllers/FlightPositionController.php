@@ -48,11 +48,11 @@ class FlightPositionController extends Controller
         $flights_id = DB::table('flights')
                 ->whereDate('scheduled_departure_time', $date)
                 ->whereDate('scheduled_arrival_time', $date)
-                ->when((Carbon::parse($dateParam)->toDateString() === $today), function ($query) use ($now) {
+                // ->when((Carbon::parse($dateParam)->toDateString() === $today), function ($query) use ($now) {
                     
-                    $query->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
-                        ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString());
-                })
+                //     $query->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
+                //         ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString());
+                // })
                 ->where(function ($query) use ($h_airports) {
                     $query->whereIn('departure_airport_id', $h_airports)
                         ->orWhereIn('arrival_airport_id', $h_airports);
@@ -174,7 +174,7 @@ class FlightPositionController extends Controller
 
 
         $flightSchedules = FlightSequences::with([
-            'flight',
+            'flight:id,scheduled_departure_time,scheduled_arrival_time',
             'flight.flightdelays',
             'departureAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
             'arrivalAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
@@ -192,7 +192,7 @@ class FlightPositionController extends Controller
             ->orderBy('airline_id')
             ->orderBy('row')
             ->orderBy('column')
-            //  ->limit(5)
+            //  ->limit(1)
             ->get();
      
         // Get all waypoints for each flight to draw complete roadmap
@@ -315,6 +315,10 @@ class FlightPositionController extends Controller
         $data = [];
 
         foreach ($flightSchedules as $schedule) {
+
+           $flight_departure_time = $schedule->flight->scheduled_departure_time;
+           $flight_arrival_time = $schedule->flight->scheduled_arrival_time;
+
             $airline = $schedule->airline;
             $flight = $schedule->flight;
             // Early null checks
@@ -463,6 +467,8 @@ class FlightPositionController extends Controller
                 'group' => "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='" . route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit']) . "'><img class='flight-watch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>",
                 'className' => $className,
                 'content' => $content,
+                'flight_departure_time' => $flight_departure_time,
+                'flight_arrival_time' => $flight_arrival_time,
                 'std' => formatTimestamps($flight->std),
                 'ptd' => formatTimestamps($flight->ptd),
                 'etd' => formatTimestamps($flight->etd),
