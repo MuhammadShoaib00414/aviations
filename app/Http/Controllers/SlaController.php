@@ -503,12 +503,75 @@ class SlaController extends Controller
 
             foreach ($validatedData['airport_ids'] as $key => $airport_id) {
                 foreach ($validatedData['service_ids'] as $serviceId) {
+//                    $exist = Sla::where([
+//                        'airport_id' => $airport_id,
+//                        'airline_id' => $validatedData['airline_id'],
+//                        'service_id' => $serviceId,
+//                    ])->first();
+//
+//
+//                    if (empty($exist)) {
+//                        $sla = Sla::create([
+//                            'airport_id' => $airport_id,
+//                            'airline_id' => $validatedData['airline_id'],
+//                            'service_id' => $serviceId,
+//                        ]);
+//
+//                    } else {
+//                        $exist->is_deleted = false;
+//                        $exist->save();
+//                    }
+//
+//                    $airlineSlaService = AirlineSlaService::where('airline_sla_id', $exist->id)->first();
+//                    if ($airlineSlaService) {
+//                        $airlineSlaService->status = 'Active';
+//                        $airlineSlaService->save();
+//                    }else{
+//                        $servicedata = Service::find($serviceId);
+//
+//                        AirlineSlaService::create([
+//                            'airline_sla_id' => $sla->id,
+//                            'effective_from' => $request->effective_from ? $request->effective_from : Carbon::now()->format('Y-m-d'),
+//                            'effective_to' => $request->effective_to ? $request->effective_to : null,
+//                            'name' => $servicedata->name,
+//                            'abbr' => $servicedata->abbr,
+//                            'enabled' => $servicedata->enabled ?? null,
+//                            'position'  =>  $servicedata->position ?? null,
+//
+//                            'include_all_stations' => $servicedata->include_all_stations,
+//
+//                            'turnaround_service'        => $servicedata->turnaround_service ?? null,
+//                            'turn_staff_req'            => $servicedata->turn_staff_req ?? null,
+//                            'turn_staff_min'            => $servicedata->turn_staff_min ?? null,
+//                            'turn_report_time'          => $servicedata->turn_report_time ?? null,
+//                            'turn_report_type'          => $servicedata->turn_report_type ?? null,
+//                            'turn_release_time'         => $servicedata->turn_release_time ?? null,
+//                            'turn_release_type'         => $servicedata->turn_release_type ?? null,
+//
+//                            'departure_service' => $servicedata->departure_service ?? null,
+//                            'dep_staff_req' => $servicedata->dep_staff_req ?? null,
+//                            'dep_staff_min' => $servicedata->dep_staff_min ?? null,
+//                            'dep_report_time' => $servicedata->dep_report_time ?? null,
+//                            'dep_report_type' => $servicedata->dep_report_type ?? null,
+//                            'dep_release_time' => $servicedata->dep_release_time ?? null,
+//                            'dep_release_type' => $servicedata->dep_release_type ?? null,
+//
+//                            'arrival_service' => $servicedata->arrival_service ?? null,
+//                            'arr_staff_req' => $servicedata->arr_staff_req ?? null,
+//                            'arr_staff_min' => $servicedata->arr_staff_min ?? null,
+//                            'arr_report_time' => $servicedata->arr_report_time ?? null,
+//                            'arr_report_type' => $servicedata->arr_report_type ?? null,
+//                            'arr_release_time' => $servicedata->arr_release_time ?? null,
+//                            'arr_release_type' => $servicedata->arr_release_type ?? null,
+//
+//                        ]);
+//                    }
+
                     $exist = Sla::where([
                         'airport_id' => $airport_id,
                         'airline_id' => $validatedData['airline_id'],
                         'service_id' => $serviceId,
                     ])->first();
-
 
                     if (empty($exist)) {
                         $sla = Sla::create([
@@ -516,17 +579,28 @@ class SlaController extends Controller
                             'airline_id' => $validatedData['airline_id'],
                             'service_id' => $serviceId,
                         ]);
+                    } else {
+                        $exist->is_deleted = false;
+                        $exist->save();
+                        $sla = $exist;
+                    }
 
+                    $airlineSlaService = AirlineSlaService::where('airline_sla_id', $sla->id)->first();
+
+                    if ($airlineSlaService) {
+                        $airlineSlaService->status = 'Active';
+                        $airlineSlaService->save();
+                    } else {
                         $servicedata = Service::find($serviceId);
 
                         AirlineSlaService::create([
                             'airline_sla_id' => $sla->id,
-                            'effective_from' => $request->effective_from ? $request->effective_from : Carbon::now()->format('Y-m-d'),
-                            'effective_to' => $request->effective_to ? $request->effective_to : null,
+                            'effective_from' => $request->effective_from ?? Carbon::now()->format('Y-m-d'),
+                            'effective_to' => $request->effective_to ?? null,
                             'name' => $servicedata->name,
                             'abbr' => $servicedata->abbr,
                             'enabled' => $servicedata->enabled ?? null,
-                            'position'  =>  $servicedata->position ?? null,
+                            'position'  => $servicedata->position ?? null,
 
                             'include_all_stations' => $servicedata->include_all_stations,
 
@@ -553,15 +627,9 @@ class SlaController extends Controller
                             'arr_report_type' => $servicedata->arr_report_type ?? null,
                             'arr_release_time' => $servicedata->arr_release_time ?? null,
                             'arr_release_type' => $servicedata->arr_release_type ?? null,
-
                         ]);
-                    } else {
-                        $airlineSlaService = AirlineSlaService::where('airline_sla_id', $exist->id)->first();
-                        if ($airlineSlaService) {
-                            $airlineSlaService->status = 'Active';
-                            $airlineSlaService->save();
-                        }
                     }
+
                 }
             }
 
@@ -612,7 +680,7 @@ class SlaController extends Controller
 
     public function delete(Request $request, $id)
     {
-//        dd($request->all());
+
 
         $deleteType = $request->input('delete_type');
         $rowId = $request->input('row_id');
@@ -660,10 +728,13 @@ class SlaController extends Controller
             try {
                 $airlineSlaService->delete();
 
-                if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
-                    \DB::table('staff_airline_slas')->where(['service_id'=> $sla->service_id,'airport_id'=>$sla->airport_id])->delete();
-                    $sla->delete();
-                }
+                $sla->is_deleted = true;
+                $sla->save();
+
+//                if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
+//                    \DB::table('staff_airline_slas')->where(['service_id'=> $sla->service_id,'airport_id'=>$sla->airport_id])->delete();
+//                    $sla->delete();
+//                }
 
             } catch (\Exception $e) {
                 Flasher::addError('Failed to delete AirlineSlaService');
@@ -1131,7 +1202,7 @@ class SlaController extends Controller
 
     public function configSubmit(Request $request)
     {
-        //        dd($request->all());
+//                dd($request->all());
 
         $validator = Validator::make($request->all(), [
             'type'        =>  ['required'],
@@ -1281,7 +1352,8 @@ class SlaController extends Controller
                             }
                         }
                     }
-                } elseif ($type == "Body Type") {
+                }
+                elseif ($type == "Body Type") {
 
                     //                    if ($request->input('update_service') == 'update') {
                     //                        $ass->where('type', '!=', 'Default')->update(['status' => 'Inactive']);
@@ -1437,13 +1509,11 @@ class SlaController extends Controller
                     ];
 
                     AirlineSlaServiceConfig::create($data);
-                } elseif ($type == "Booked Load") {
+                }
+                elseif ($type == "Booked Load") {
 
                     if (isset($request->passengers) && count($request->passengers) > 0) {
 
-                        //                        if ($ass && $request->input('update_service') == 'update' && $ass->type != 'Default') {
-                        //                            $ass->update(['status' => 'Inactive']);
-                        //                        }
 
                         for ($i = 0; $i < count($request->passengers); $i++) {
 
@@ -1547,7 +1617,7 @@ class SlaController extends Controller
 
                 $reply = 1;
                 Flasher::addSuccess('Config added');
-                //                $msg = "Config added.";
+
             }
         } catch (\Exception $e) {
             DB::rollback();
@@ -1841,27 +1911,7 @@ class SlaController extends Controller
         }
     }
 
-//    public function fetchServicesByAirport(Request $request)
-//    {
-//        $airportIds = $request->airport_ids;
-//
-//        if (in_array('select-all', $airportIds)) {
-//            // Return all services
-//            $services = Service::select('id', 'abbr')->get();
-//        } else {
-//            // Get all services linked to selected airports
-//            $services = Sla::whereIn('airport_id', $airportIds)
-//                ->pluck('service_id')
-//                ->unique()
-//                ->values();
-//
-//            $services = Service::whereIn('id', $services)->select('id', 'abbr')->get();
-//        }
-//
-//        return response()->json([
-//            'services' => $services
-//        ]);
-//    }
+
 
     public function fetchServicesByAirport(Request $request)
     {
@@ -1870,10 +1920,13 @@ class SlaController extends Controller
 
         if (in_array('select-all', $airportIds)) {
             // Show services NOT assigned to any SLA at all
-            $usedServiceIds = Sla::where('airline_id',$airline_id)->pluck('service_id')->unique();
+            $usedServiceIds = Sla::where('airline_id',$airline_id)
+                ->where('is_deleted', 0)
+                ->pluck('service_id')->unique();
         } else {
             // Show services NOT assigned to selected airports
             $usedServiceIds = Sla::whereIn('airport_id', $airportIds)->where('airline_id',$airline_id)
+                ->where('is_deleted', 0)
                 ->pluck('service_id')
                 ->unique();
         }
