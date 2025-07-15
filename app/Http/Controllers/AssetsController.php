@@ -53,7 +53,7 @@ class AssetsController extends Controller
         $departments = Department::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $positions = Position::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $employees = Employee::where('deleted_at', null)->orderBy('name', 'asc')->with(['airport:id,name,iata_code', 'position:id,name'])->get();
-        $handling = airport::select('id', 'iata_code')->where('handling_airport', 1)->get();
+        $handling = Airport::select('id', 'iata_code')->where('handling_airport', 1)->get();
         return view('pages.apps.assets.index', compact('assetTypes', 'departments', 'positions', 'employees', 'handling'));
     }
 
@@ -364,6 +364,47 @@ class AssetsController extends Controller
                 ]);
             }
 
+
+            // Save User Activity Here
+
+            $AuthorisedBy = $request->filled('authorised_by') ? HRMEmployee::where('id', $request->input('authorised_by'))->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $OrderedBy = $request->filled('order_by') ? HRMEmployee::where('id', $request->input('order_by'))->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $ReceivedBy = $request->filled('receive_by') ? HRMEmployee::where('id', $request->input('receive_by'))->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+
+
+            $CreatedValue = [
+                ['key' => 'Asset Type', 'value' =>  $assetType != null ? ucwords($assetType->name) : 'N/A'],
+                ['key' => 'Asset ID', 'value' =>  $asset_id ? $asset_id : 'N/A'],
+                ['key' => 'Manually Asset ID', 'value' =>  $request->filled('manually_asset_id') ? $request->input('manually_asset_id') : 'N/A'],
+                ['key' => 'Asset Name', 'value' =>  $request->filled('asset_name') ? $request->input('asset_name') : 'N/A'],
+                ['key' => 'Brand', 'value' =>  $request->filled('brand') ? $request->input('brand') : 'N/A'],
+                ['key' => 'Model', 'value' =>  $request->filled('model') ? $request->input('model') : 'N/A'],
+                ['key' => 'Serial Number', 'value' =>  $request->filled('serial_number') ? $request->input('serial_number') : 'N/A'],
+                ['key' => 'Details', 'value' =>  $request->filled('details') ? $request->input('details') : 'N/A'],
+                ['key' => 'Purchase Date', 'value' =>  $request->filled('purchase_date') ? Carbon::parse($request->input('purchase_date'))->format('Y m d') : 'N/A'],
+                ['key' => 'Warranty Date', 'value' =>  $request->filled('warranty_expiry_date') ? Carbon::parse($request->input('warranty_expiry_date'))->format('Y m d') : 'N/A'],
+                ['key' => 'Purchase Cost', 'value' =>  $request->filled('purchase_cost') ? $request->input('purchase_cost') : 'N/A'],
+                ['key' => 'Condition', 'value' =>  $request->filled('condition') ? $request->input('condition') : 'N/A'],
+                ['key' => 'Current Location', 'value' =>  $request->filled('current_location')  ? $request->input('current_location') : 'N/A'],
+                ['key' => 'Authorised By', 'value' =>  $AuthorisedBy != null ? ($AuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($AuthorisedBy->position?->name ?? '') . ' | ' . $AuthorisedBy->name : 'N/A'],
+                ['key' => 'Ordered By', 'value' =>  $OrderedBy != null ? ($OrderedBy->airport?->iata_code ?? '') . ' | ' . ($OrderedBy->position?->name ?? '') . ' | ' . $OrderedBy->name : 'N/A'],
+                ['key' => 'Received By', 'value' =>  $ReceivedBy != null ? ($ReceivedBy->airport?->iata_code ?? '') . ' | ' . ($ReceivedBy->position?->name ?? '') . ' | ' . $ReceivedBy->name : 'N/A'],
+                ['key' => 'Do you want to allocate?', 'value' =>  $request->filled('allocate_now') && $request->input('allocate_now') ? 'Yes' : 'No'],
+
+            ];
+
+            $module = Module::where('name', 'Asset')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  $request->filled('asset_name') ? $request->input('asset_name') : '',
+                ]
+            );
+
             Flasher::addSuccess('Asset added');
             // If not allocating, return a success message
             return response()->json([
@@ -398,6 +439,8 @@ class AssetsController extends Controller
             ], 404);
         }
 
+
+
         // dd($request->all());
 
         // Validate only fields that are present in the request
@@ -421,6 +464,101 @@ class AssetsController extends Controller
             'allocate_now' => 'nullable|boolean',
         ]);
         // Update the asset with validated data
+
+        // Save User Activity Here
+
+        $OldAssetType = $asset->asset_type != null ? AssetType::find($asset->asset_type) : null;
+        $OldAuthorisedBy = $asset->authorised_by ? HRMEmployee::where('id', $asset->authorised_by)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+        $OldOrderedBy = $asset->order_by ? HRMEmployee::where('id', $asset->order_by)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+        $OldReceivedBy = $asset->receive_by ? HRMEmployee::where('id', $asset->receive_by)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+
+
+        $oldValues = [
+            'Asset Type' => $OldAssetType != null ? $OldAssetType->name : 'N/A',
+            'Asset Id' => $asset->asset_id ? $asset->asset_id : 'N/A',
+            'Manually Asset Id' => $asset->manual_asset_id ? $asset->manual_asset_id : 'N/A',
+            'Asset Name' => $asset->asset_name ? $asset->asset_name : 'N/A',
+            'Brand' => $asset->brand ? $asset->brand : 'N/A',
+            'Model' => $asset->model ? $asset->model : 'N/A',
+            'Serial Number' => $asset->serial_number ? $asset->serial_number : 'N/A',
+            'Details' => $asset->details ? $asset->details : 'N/A',
+            'Purchase Date' => $asset->purchase_date ? Carbon::parse($asset->purchase_date)->format('Y m d') : 'N/A',
+            'Warranty Date' => $asset->warranty_expiry_date ? Carbon::parse($asset->warranty_expiry_date)->format('Y m d') : 'N/A',
+            'Purchase Cost' => $asset->purchase_cost ? $asset->purchase_cost : 'N/A',
+            'Condition' => $asset->condition ? $asset->condition : 'N/A',
+            'Current Location' => $asset->current_location ? $asset->current_location : 'N/A',
+            'Authorised By' => $OldAuthorisedBy != null ? ($OldAuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($OldAuthorisedBy->position?->name ?? '') . ' | ' . $OldAuthorisedBy->name : 'N/A',
+            'Ordered By' => $OldOrderedBy != null ? ($OldOrderedBy->airport?->iata_code ?? '') . ' | ' . ($OldOrderedBy->position?->name ?? '') . ' | ' . $OldOrderedBy->name : 'N/A',
+            'Received By' => $OldReceivedBy != null ? ($OldReceivedBy->airport?->iata_code ?? '') . ' | ' . ($OldReceivedBy->position?->name ?? '') . ' | ' . $OldReceivedBy->name : 'N/A',
+        ];
+
+        $NewAssetType = $validatedData['asset_type'] != null ? AssetType::find($validatedData['asset_type']) : null;
+        $NewAuthorisedBy = $validatedData['authorised_by'] ? HRMEmployee::where('id', $validatedData['authorised_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+        $NewOrderedBy = $validatedData['order_by'] ? HRMEmployee::where('id', $validatedData['order_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+        $NewReceivedBy = $validatedData['receive_by'] ? HRMEmployee::where('id', $validatedData['receive_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+
+
+        $newValues = [
+            'Asset Type' => $NewAssetType != null ? $NewAssetType->name : 'N/A',
+            'Asset Id' => $validatedData['asset'] ? $validatedData['asset'] : 'N/A',
+            'Manually Asset Id' => $validatedData['manually_asset_id'] ? $validatedData['manually_asset_id'] : 'N/A',
+            'Asset Name' => $validatedData['asset_name'] ? $validatedData['asset_name'] : 'N/A',
+            'Brand' => $validatedData['brand'] ? $validatedData['brand'] : 'N/A',
+            'Model' => $validatedData['model'] ? $validatedData['model'] : 'N/A',
+            'Serial Number' => $validatedData['serial_number'] ? $validatedData['serial_number'] : 'N/A',
+            'Details' => $validatedData['details'] ? $validatedData['details'] : 'N/A',
+            'Purchase Date' => $validatedData['purchase_date'] ? Carbon::parse($validatedData['purchase_date'])->format('Y m d') : 'N/A',
+            'Warranty Date' => $validatedData['warranty_expiry_date'] ? Carbon::parse($validatedData['warranty_expiry_date'])->format('Y m d') : 'N/A',
+            'Purchase Cost' => $validatedData['purchase_cost'] ? $validatedData['purchase_cost'] : 'N/A',
+            'Condition' => $validatedData['condition'] ? $validatedData['condition'] : 'N/A',
+            'Current Location' => $validatedData['current_location'] ? $validatedData['current_location'] : 'N/A',
+            'Authorised By' => $NewAuthorisedBy != null ? ($NewAuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($NewAuthorisedBy->position?->name ?? '') . ' | ' . $NewAuthorisedBy->name : 'N/A',
+            'Ordered By' => $NewOrderedBy != null ? ($NewOrderedBy->airport?->iata_code ?? '') . ' | ' . ($NewOrderedBy->position?->name ?? '') . ' | ' . $NewOrderedBy->name : 'N/A',
+            'Received By' => $NewReceivedBy != null ? ($NewReceivedBy->airport?->iata_code ?? '') . ' | ' . ($NewReceivedBy->position?->name ?? '') . ' | ' . $NewReceivedBy->name : 'N/A',
+        ];
+
+        $changedValues = [];
+
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Asset')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $validatedData['asset_name'] ? $validatedData['asset_name'] : ''
+                ]
+            );
+        }
+
         $asset->update([
             'asset_id' => $validatedData['asset'],
             'manual_asset_id' => $validatedData['manually_asset_id'],
@@ -693,6 +831,65 @@ class AssetsController extends Controller
                 // Update asset status
                 Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to staff']);
             }
+
+            // Save User Activity Here
+
+            $AuthorisedBy = $assetData['authorised_by'] ? HRMEmployee::where('id', $assetData['authorised_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $OrderedBy = $assetData['order_by'] ? HRMEmployee::where('id', $assetData['order_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $ReceivedBy = $assetData['receive_by'] ? HRMEmployee::where('id', $assetData['receive_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $AccStaff = $validated['staff_id'] ? HRMEmployee::where('id', $validated['staff_id'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $Employees = $validated['employee_id']
+                ? HRMEmployee::whereIn('id', $validated['employee_id'])
+                ->with(['airport:id,name,iata_code', 'position:id,name'])
+                ->get()
+                ->map(function ($emp) {
+                    return ($emp->airport?->iata_code ?? '') . ' | ' . ($emp->position?->name ?? '') . ' | ' . $emp->name;
+                })
+                ->toArray()
+                : null;
+
+
+            $CreatedValue = [
+                ['key' => 'Asset Type', 'value' =>  $assetType != null ? ucwords($assetType->name) : 'N/A'],
+                ['key' => 'Asset ID', 'value' =>  $assetType_id ? $assetType_id : 'N/A'],
+                ['key' => 'Manually Asset ID', 'value' =>  $assetValidated['manually_asset_id'] ? $assetValidated['manually_asset_id'] : 'N/A'],
+                ['key' => 'Asset Name', 'value' =>  $assetValidated['asset_name'] ? $assetValidated['asset_name'] : 'N/A'],
+                ['key' => 'Brand', 'value' =>  $assetValidated['brand'] ? $assetValidated['brand'] : 'N/A'],
+                ['key' => 'Model', 'value' =>  $assetValidated['model'] ? $assetValidated['model'] : 'N/A'],
+                ['key' => 'Serial Number', 'value' =>  $assetValidated['serial_number'] ? $assetValidated['serial_number'] : 'N/A'],
+                ['key' => 'Details', 'value' =>  $assetData['details'] ? $assetData['details'] : 'N/A'],
+                ['key' => 'Purchase Date', 'value' =>  $assetValidated['purchase_date'] ? Carbon::parse($assetValidated['purchase_date'])->format('Y m d') : 'N/A'],
+                ['key' => 'Warranty Date', 'value' =>  $assetValidated['warranty_expiry_date'] ? Carbon::parse($assetValidated['warranty_expiry_date'])->format('Y m d') : 'N/A'],
+                ['key' => 'Purchase Cost', 'value' =>  $assetValidated['purchase_cost'] ? $assetValidated['purchase_cost'] : 'N/A'],
+                ['key' => 'Condition', 'value' =>  $assetValidated['condition'] ? $assetValidated['condition'] : 'N/A'],
+                ['key' => 'Current Location', 'value' =>  $assetData['current_location']  ? $assetData['current_location'] : 'N/A'],
+                ['key' => 'Authorised By', 'value' =>  $AuthorisedBy != null ? ($AuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($AuthorisedBy->position?->name ?? '') . ' | ' . $AuthorisedBy->name : 'N/A'],
+                ['key' => 'Ordered By', 'value' =>  $OrderedBy != null ? ($OrderedBy->airport?->iata_code ?? '') . ' | ' . ($OrderedBy->position?->name ?? '') . ' | ' . $OrderedBy->name : 'N/A'],
+                ['key' => 'Received By', 'value' =>  $ReceivedBy != null ? ($ReceivedBy->airport?->iata_code ?? '') . ' | ' . ($ReceivedBy->position?->name ?? '') . ' | ' . $ReceivedBy->name : 'N/A'],
+                ['key' => 'Do you want to allocate?', 'value' =>  $assetData['allocate_now'] ? 'Yes' : 'No'],
+                ['key' => 'Asset Accountability', 'value' =>  $request->filled('flexCheckAccountability') && $request->flexCheckAccountability ? '✅' : '❌'],
+                ['key' => 'Document', 'value' => $request->flexCheckAccountability &&  $request->hasFile('attachmentD') ? 'Attached' : 'Unattached'],
+                ['key' => 'Accountable (Staff)', 'value' => $request->flexCheckAccountability &&  $AccStaff != null ? ($AccStaff->airport?->iata_code ?? '') . ' | ' . ($AccStaff->position?->name ?? '') . ' | ' . $AccStaff->name : 'N/A'],
+                ['key' => 'Asset assign to staff', 'value' =>  $request->filled('flexCheckstaff') && $request->flexCheckstaff ? '✅' : '❌'],
+                ['key' => 'Document', 'value' => $request->flexCheckstaff &&  $request->hasFile('attachmentE') ? 'Attached' : 'Unattached'],
+                ['key' => 'Employees', 'value' => $request->flexCheckstaff && $Employees ? implode(', ', $Employees) : 'N/A'],
+                ['key' => 'Assigning Date', 'value' => $request->flexCheckstaff && $validated['assigning_date'] ? Carbon::parse($validated['assigning_date'])->format('Y m d') : 'N/A'],
+                ['key' => 'Review Date', 'value' => $request->flexCheckstaff && $validated['review_date'] ? Carbon::parse($validated['review_date'])->format('Y m d') : 'N/A'],
+                ['key' => 'Usage Purpose', 'value' => $request->flexCheckstaff && $validated['usage_purpose'] ? $validated['usage_purpose'] : 'N/A'],
+            ];
+
+            $module = Module::where('name', 'Asset')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  $assetValidated['asset_name'] ? $assetValidated['asset_name'] : '',
+                ]
+            );
+
             Flasher::addSuccess('Asset assigned');
 
             return response()->json([
@@ -766,6 +963,144 @@ class AssetsController extends Controller
 
             $AssetFindID = $validated['asset_id'] ? $validated['asset_id'] : $assetValidated['assetId'];
             $asset = Asset::find($AssetFindID);
+
+            // Save User Activity Here
+
+            $OldAssetType = $asset->asset_type != null ? AssetType::find($asset->asset_type) : null;
+            $OldAuthorisedBy = $asset->authorised_by ? HRMEmployee::where('id', $asset->authorised_by)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $OldOrderedBy = $asset->order_by ? HRMEmployee::where('id', $asset->order_by)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $OldReceivedBy = $asset->receive_by ? HRMEmployee::where('id', $asset->receive_by)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $OldAssetAssign = AssetAssignment::where('asset_id', $asset->id)->first();
+            $OldAccStaff = $OldAssetAssign != null &&  $OldAssetAssign->staff_id ? HRMEmployee::where('id', $OldAssetAssign->staff_id)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $OldEmployees = $OldAssetAssign != null &&  $OldAssetAssign->employee_id
+                ? HRMEmployee::whereIn('id', json_decode($OldAssetAssign->employee_id))
+                ->with(['airport:id,name,iata_code', 'position:id,name'])
+                ->get()
+                ->map(function ($emp) {
+                    return ($emp->airport?->iata_code ?? '') . ' | ' . ($emp->position?->name ?? '') . ' | ' . $emp->name;
+                })
+                ->toArray()
+                : null;
+
+
+
+            $oldValues = [
+                'Asset Type' => $OldAssetType != null ? $OldAssetType->name : 'N/A',
+                'Asset Id' => $asset->asset_id ? $asset->asset_id : 'N/A',
+                'Manually Asset Id' => $asset->manual_asset_id ? $asset->manual_asset_id : 'N/A',
+                'Asset Name' => $asset->asset_name ? $asset->asset_name : 'N/A',
+                'Brand' => $asset->brand ? $asset->brand : 'N/A',
+                'Model' => $asset->model ? $asset->model : 'N/A',
+                'Serial Number' => $asset->serial_number ? $asset->serial_number : 'N/A',
+                'Details' => $asset->details ? $asset->details : 'N/A',
+                'Purchase Date' => $asset->purchase_date ? Carbon::parse($asset->purchase_date)->format('Y m d') : 'N/A',
+                'Warranty Date' => $asset->warranty_expiry_date ? Carbon::parse($asset->warranty_expiry_date)->format('Y m d') : 'N/A',
+                'Purchase Cost' => $asset->purchase_cost ? $asset->purchase_cost : 'N/A',
+                'Condition' => $asset->condition ? $asset->condition : 'N/A',
+                'Current Location' => $asset->current_location ? $asset->current_location : 'N/A',
+                'Authorised By' => $OldAuthorisedBy != null ? ($OldAuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($OldAuthorisedBy->position?->name ?? '') . ' | ' . $OldAuthorisedBy->name : 'N/A',
+                'Ordered By' => $OldOrderedBy != null ? ($OldOrderedBy->airport?->iata_code ?? '') . ' | ' . ($OldOrderedBy->position?->name ?? '') . ' | ' . $OldOrderedBy->name : 'N/A',
+                'Received By' => $OldReceivedBy != null ? ($OldReceivedBy->airport?->iata_code ?? '') . ' | ' . ($OldReceivedBy->position?->name ?? '') . ' | ' . $OldReceivedBy->name : 'N/A',
+                'Received By' => $OldReceivedBy != null ? ($OldReceivedBy->airport?->iata_code ?? '') . ' | ' . ($OldReceivedBy->position?->name ?? '') . ' | ' . $OldReceivedBy->name : 'N/A',
+                'Do you want to allocate?' => $OldAssetAssign != null ? 'Yes' : 'No',
+                'Asset Accountability' => $OldAssetAssign != null && $OldAssetAssign->staff_id != null ? '✅' : '❌',
+                'Accountable Document' => $OldAssetAssign != null && $OldAssetAssign->attachmentD != null ? 'Attached' : 'Unattached',
+                'Accountable (Staff)' => $OldAccStaff != null ? ($OldAccStaff->airport?->iata_code ?? '') . ' | ' . ($OldAccStaff->position?->name ?? '') . ' | ' . $OldAccStaff->name : 'N/A',
+                'Asset assign to staff' => $OldAssetAssign != null && $OldAssetAssign->is_assigned  ? '✅' : '❌',
+                'Assigned Document' => $OldAssetAssign != null && $OldAssetAssign->attachmentE != null ? 'Attached' : 'Unattached',
+                'Employees' => !empty($OldEmployees) ? implode(' , ', $OldEmployees) : 'N/A',
+                'Assigning Date' => $OldAssetAssign != null && $OldAssetAssign->assigning_date != null ? Carbon::parse($OldAssetAssign->assigning_date)->format('Y m d') : 'N/A',
+                'Review Date' => $OldAssetAssign != null && $OldAssetAssign->review_date != null ? Carbon::parse($OldAssetAssign->review_date)->format('Y m d') : 'N/A',
+                'Usage Purpose' => $OldAssetAssign != null && $OldAssetAssign->usage_purpose != null ? $OldAssetAssign->usage_purpose : 'N/A',
+            ];
+
+            $NewAssetType = $assetValidated['asset_type'] != null ? AssetType::find($assetValidated['asset_type']) : null;
+            $NewAuthorisedBy = $assetValidated['authorised_by'] ? HRMEmployee::where('id', $assetValidated['authorised_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $NewOrderedBy = $assetValidated['order_by'] ? HRMEmployee::where('id', $assetValidated['order_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $NewReceivedBy = $assetValidated['receive_by'] ? HRMEmployee::where('id', $assetValidated['receive_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $NewAccStaff = $validated['staff_id'] ? HRMEmployee::where('id', $validated['staff_id'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $NewEmployees = $validated['employee_id']
+                ? HRMEmployee::whereIn('id', $validated['employee_id'])
+                ->with(['airport:id,name,iata_code', 'position:id,name'])
+                ->get()
+                ->map(function ($emp) {
+                    return ($emp->airport?->iata_code ?? '') . ' | ' . ($emp->position?->name ?? '') . ' | ' . $emp->name;
+                })
+                ->toArray()
+                : null;
+
+
+            $newValues = [
+                'Asset Type' => $NewAssetType != null ? $NewAssetType->name : 'N/A',
+                'Asset Id' => $assetValidated['asset'] ? $assetValidated['asset'] : 'N/A',
+                'Manually Asset Id' => $assetValidated['manually_asset_id'] ? $assetValidated['manually_asset_id'] : 'N/A',
+                'Asset Name' => $assetValidated['asset_name'] ? $assetValidated['asset_name'] : 'N/A',
+                'Brand' => $assetValidated['brand'] ? $assetValidated['brand'] : 'N/A',
+                'Model' => $assetValidated['model'] ? $assetValidated['model'] : 'N/A',
+                'Serial Number' => $assetValidated['serial_number'] ? $assetValidated['serial_number'] : 'N/A',
+                'Details' => $assetValidated['details'] ? $assetValidated['details'] : 'N/A',
+                'Purchase Date' => $assetValidated['purchase_date'] ? Carbon::parse($assetValidated['purchase_date'])->format('Y m d') : 'N/A',
+                'Warranty Date' => $assetValidated['warranty_expiry_date'] ? Carbon::parse($assetValidated['warranty_expiry_date'])->format('Y m d') : 'N/A',
+                'Purchase Cost' => $assetValidated['purchase_cost'] ? $assetValidated['purchase_cost'] : 'N/A',
+                'Condition' => $assetValidated['condition'] ? $assetValidated['condition'] : 'N/A',
+                'Current Location' => $assetValidated['current_location'] ? $assetValidated['current_location'] : 'N/A',
+                'Authorised By' => $NewAuthorisedBy != null ? ($NewAuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($NewAuthorisedBy->position?->name ?? '') . ' | ' . $NewAuthorisedBy->name : 'N/A',
+                'Ordered By' => $NewOrderedBy != null ? ($NewOrderedBy->airport?->iata_code ?? '') . ' | ' . ($NewOrderedBy->position?->name ?? '') . ' | ' . $NewOrderedBy->name : 'N/A',
+                'Received By' => $NewReceivedBy != null ? ($NewReceivedBy->airport?->iata_code ?? '') . ' | ' . ($NewReceivedBy->position?->name ?? '') . ' | ' . $NewReceivedBy->name : 'N/A',
+                'Do you want to allocate?' => $assetValidated['allocate_now'] ? 'Yes' : 'No',
+                'Asset Accountability' => $request->filled('flexCheckAccountability') && $request->flexCheckAccountability != null ? '✅' : '❌',
+                'Accountable Document' => $request->flexCheckAccountability && $request->hasFile('attachmentD') ? 'Attached' : 'Unattached',
+                'Accountable (Staff)' => $request->flexCheckAccountability && $NewAccStaff != null ? ($NewAccStaff->airport?->iata_code ?? '') . ' | ' . ($NewAccStaff->position?->name ?? '') . ' | ' . $NewAccStaff->name : 'N/A',
+                'Asset assign to staff' => $request->filled('flexCheckstaff') && $request->flexCheckstaff != null  ? '✅' : '❌',
+                'Assigned Document' => $request->flexCheckstaff && $request->hasFile('attachmentE') ? 'Attached' : 'Unattached',
+                'Employees' =>  $request->flexCheckstaff && !empty($NewEmployees) ? implode(' , ', $NewEmployees) : 'N/A',
+                'Assigning Date' => $request->flexCheckstaff && $validated['assigning_date'] ? Carbon::parse($validated['assigning_date'])->format('Y m d') : 'N/A',
+                'Review Date' => $request->flexCheckstaff && $validated['review_date'] ? Carbon::parse($validated['review_date'])->format('Y m d') : 'N/A',
+                'Usage Purpose' => $request->flexCheckstaff && $validated['usage_purpose'] ? $validated['usage_purpose'] : 'N/A',
+            ];
+
+            $changedValues = [];
+
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'Asset')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => $assetValidated['asset_name'] ? $assetValidated['asset_name'] : ''
+                    ]
+                );
+            }
+
 
             $asset->update(
                 [
@@ -1033,6 +1368,46 @@ class AssetsController extends Controller
                 // Update asset status
                 Asset::findOrFail($asset_id)->update(['asset_status' => 'Assigned to staff']);
             }
+
+            // Save User Activity Here
+
+
+            $AccStaff = $validated['staff_id'] ? HRMEmployee::where('id', $validated['staff_id'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $Employees = $validated['employee_id']
+                ? HRMEmployee::whereIn('id', $validated['employee_id'])
+                ->with(['airport:id,name,iata_code', 'position:id,name'])
+                ->get()
+                ->map(function ($emp) {
+                    return ($emp->airport?->iata_code ?? '') . ' | ' . ($emp->position?->name ?? '') . ' | ' . $emp->name;
+                })
+                ->toArray()
+                : null;
+
+
+            $CreatedValue = [
+                ['key' => 'Asset Accountability', 'value' =>  $request->filled('flexCheckAccountability') && $request->flexCheckAccountability ? '✅' : '❌'],
+                ['key' => 'Document', 'value' => $request->flexCheckAccountability && $request->hasFile('attachmentD') ? 'Attached' : 'Unattached'],
+                ['key' => 'Accountable (Staff)', 'value' => $request->flexCheckAccountability && $AccStaff != null ? ($AccStaff->airport?->iata_code ?? '') . ' | ' . ($AccStaff->position?->name ?? '') . ' | ' . $AccStaff->name : 'N/A'],
+                ['key' => 'Asset assign to staff', 'value' =>  $request->filled('flexCheckstaff') && $request->flexCheckstaff ? '✅' : '❌'],
+                ['key' => 'Document', 'value' =>  $request->flexCheckstaff && $request->hasFile('attachmentE') ? 'Attached' : 'Unattached'],
+                ['key' => 'Employees', 'value' => $request->flexCheckstaff &&  $Employees ? implode(', ', $Employees) : 'N/A'],
+                ['key' => 'Assigning Date', 'value' => $request->flexCheckstaff && $validated['assigning_date'] ? Carbon::parse($validated['assigning_date'])->format('Y m d') : 'N/A'],
+                ['key' => 'Review Date', 'value' => $request->flexCheckstaff && $validated['review_date'] ? Carbon::parse($validated['review_date'])->format('Y m d') : 'N/A'],
+                ['key' => 'Usage Purpose', 'value' => $request->flexCheckstaff && $validated['usage_purpose'] ? $validated['usage_purpose'] : 'N/A'],
+            ];
+
+            $module = Module::where('name', 'Asset')->first();
+            $asset = $asset_id ? Asset::find($asset_id) : null;
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  'Assign ' . ($asset != null ? $asset->asset_name  : '') . ' Asset',
+                ]
+            );
+
             Flasher::addSuccess('Asset assigned');
 
             return response()->json([
@@ -1148,6 +1523,26 @@ class AssetsController extends Controller
         }
 
         // Save the updated assignment
+
+        // Save User Activity Here
+
+        $asset = $validated['assignment_id'] ? Asset::find($validated['assignment_id']) : null;
+        $CreatedValue = [
+            ['key' => 'Message', 'value' =>  'Accountable Document Updated'],
+        ];
+
+        $module = Module::where('name', 'Asset')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Updated',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $asset ? $asset->asset_name : '',
+            ]
+        );
+
         $assignment->save();
         Flasher::addSuccess('Document updated');
 
@@ -1171,6 +1566,26 @@ class AssetsController extends Controller
                 unlink($filePath);
                 $assignment->attachmentD = null; // Remove the file reference in the database
                 $assignment->save();
+
+                // Save User Activity Here
+
+                $asset = $id ? Asset::find($id) : null;
+                $CreatedValue = [
+                    ['key' => 'Message', 'value' =>  'Accountable Document Deleted'],
+                ];
+
+                $module = Module::where('name', 'Asset')->first();
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Deleted',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  $asset ? $asset->asset_name : '',
+                    ]
+                );
+
                 Flasher::addSuccess('Document deleted');
 
                 return response()->json([
@@ -1184,6 +1599,8 @@ class AssetsController extends Controller
                 ], 404);
             }
         }
+
+
         Flasher::addSuccess('No document found to delete');
 
         return response()->json([
@@ -1211,6 +1628,24 @@ class AssetsController extends Controller
             $assignment->attachmentD = $filename;
             $assignment->save();
         }
+        // Save User Activity Here
+
+        $asset = $validated['assignment_id'] ? Asset::find($validated['assignment_id']) : null;
+        $CreatedValue = [
+            ['key' => 'Message', 'value' =>  'Accountable Document Uploaded'],
+        ];
+
+        $module = Module::where('name', 'Asset')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $asset ? $asset->asset_name : '',
+            ]
+        );
         Flasher::addSuccess('Document uploaded');
         return response()->json([
             'flasher' => Flasher::render(),
@@ -1240,6 +1675,25 @@ class AssetsController extends Controller
         }
 
         // Save the updated assignment
+        // Save User Activity Here
+
+        $asset = $assignment ? Asset::find($assignment->asset_id) : null;
+        $CreatedValue = [
+            ['key' => 'Message', 'value' =>  'Assigned Document Updated'],
+        ];
+
+        $module = Module::where('name', 'Asset')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Updated',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $asset ? $asset->asset_name : '',
+            ]
+        );
+
         $assignment->save();
         Flasher::addSuccess('Document updated');
 
@@ -1267,7 +1721,24 @@ class AssetsController extends Controller
                 unlink($filePath);
                 $assignment->attachmentE = null; // Remove the file reference in the database
                 $assignment->save();
+                // Save User Activity Here
 
+                $asset = $assignment ? Asset::find($assignment->asset_id) : null;
+                $CreatedValue = [
+                    ['key' => 'Message', 'value' =>  'Assigned Document Deleted'],
+                ];
+
+                $module = Module::where('name', 'Asset')->first();
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Deleted',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  $asset ? $asset->asset_name : '',
+                    ]
+                );
                 Flasher::addSuccess('Document deleted');
 
                 return response()->json([
@@ -1311,6 +1782,24 @@ class AssetsController extends Controller
             $assignment->attachmentE = $filename;
             $assignment->save();
         }
+        // Save User Activity Here
+
+        $asset = $assignment ? Asset::find($assignment->asset_id) : null;
+        $CreatedValue = [
+            ['key' => 'Message', 'value' =>  'Assigned Document Uploaded'],
+        ];
+
+        $module = Module::where('name', 'Asset')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $asset ? $asset->asset_name : '',
+            ]
+        );
         Flasher::addSuccess('Document uploaded');
 
         return response()->json([
@@ -1405,6 +1894,8 @@ class AssetsController extends Controller
         ]);
 
         $Assignment = AssetAssignment::where('asset_id', $validated['asset_id'])->firstOrFail();
+        $ReturnFrom = $Assignment?->staff_id != null ? HRMEmployee::where('id', $Assignment?->staff_id)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+
         $Assignment->update([
             'attachmentD' => null,
             'department_id' => null,
@@ -1423,6 +1914,33 @@ class AssetsController extends Controller
         $asset->update([
             'asset_status' => 'In Hand',
         ]);
+
+
+        // Save User Activity Here
+
+        $ReturnTo = $validated['employee_id'] ? HRMEmployee::where('id', $validated['employee_id'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+
+
+        $CreatedValue = [
+            ['key' => 'Asset Name', 'value' =>  $asset != null ? $asset->asset_name : 'N/A'],
+            ['key' => 'Return Form', 'value' =>  $ReturnFrom != null ? ($ReturnFrom->airport?->iata_code ?? '') . ' | ' . ($ReturnFrom->position?->name ?? '') . ' | ' . $ReturnFrom->name : 'N/A'],
+            ['key' => 'Document', 'value' =>  $request->hasFile('return_attachment') ? 'Attached' : 'Unattached'],
+            ['key' => 'Employee Return To', 'value' =>  $ReturnTo != null ? ($ReturnTo->airport?->iata_code ?? '') . ' | ' . ($ReturnTo->position?->name ?? '') . ' | ' . $ReturnTo->name : 'N/A'],
+            ['key' => 'Return Date', 'value' =>  $request->filled('Return_Date') ? Carbon::parse($request->Return_Date)->format('Y m d') : 'N/A'],
+            ['key' => 'Reason Of Return', 'value' =>  $request->filled('Return_Reason') ? $request->Return_Reason : 'N/A'],
+        ];
+
+        $module = Module::where('name', 'Asset')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Updated',
+                'createdValue' =>  $CreatedValue,
+                'name' => 'Unassign ' . ($asset != null ? $asset->asset_name  : '') . ' Asset',
+            ]
+        );
 
         Flasher::addSuccess('Document Unassigned');
 

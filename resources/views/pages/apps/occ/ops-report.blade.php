@@ -251,16 +251,16 @@
                         </div>
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3 radio-filter" type="radio"
-                                name="filterOption" id="datepickerRadio" data-target="#fromDate,#toDate">
-                            <input value="{{ old('fromDate') }}" id="fromDate" name="fromDate"
-                                class="datepicker input rounded h-25px ms-2" disabled>
+                                name="filterOption" id="datepickerRadio" data-target="#fromDate,#toDate" checked>
+                            <input value="{{ $yesterday ? $yesterday : old('fromDate') }}" id="fromDate" name="fromDate"
+                                class="datepicker input rounded h-25px ms-2" >
                         </div>
                     </div>
                     <div class="col mx-4 mt-4">
                         <label class="my-0 ms-2">To </label>
-                        <input id="toDate" name="toDate"
+                        <input id="toDate" name="toDate" value="{{ $yesterday ? $yesterday : '' }}"
                             class="datepicker
-                      input  rounded h-25px" disabled>
+                      input  rounded h-25px" >
                     </div>
 
                 </div>
@@ -351,7 +351,7 @@
                     <th rowspan="2" class="px-4 align-middle">ATA</th>
                     <th rowspan="2" class="px-4 align-middle">TDN</th>
                     <th rowspan="2" class="px-4 align-middle">DEP</th>
-                    <th rowspan="2" class="px-4 align-middle">REM.FUEL</th>
+                    
                 </tr>
                 <tr>
                     <th class="px-4 align-middle">Code</th>
@@ -918,10 +918,7 @@ ${year}
                         data: 'dep',
                         name: 'dep'
                     },
-                    {
-                        data: 'rem_fuel',
-                        name: 'rem_fuel'
-                    },
+                    
                 ],
                 order: [
                     [0, 'desc']

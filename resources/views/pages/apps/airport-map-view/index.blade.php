@@ -863,7 +863,7 @@
                         }
                     </style>
 
-                    <script>
+                    <script>    
                     document.addEventListener('DOMContentLoaded', function() {
                         // Initialize date picker
                         const datePicker = document.getElementById('datePicker');
@@ -926,12 +926,15 @@
                             </button>
                         </div>
                         <div class="ms-auto d-flex align-items-center gap-2">
-                        <label class="me-2">Search</label>
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="size-6 h-20px searchFlight cursor-pointer">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                        </svg>
+                            <!-- <button class="btn btn-sm btn-icon btn-light-primary me-2" id="reset-button" title="Undo View">
+                                <i class="fas fa-undo"></i>
+                            </button> -->
+                            <label class="me-2">Search</label>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-6 h-20px searchFlight cursor-pointer">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                            </svg>
                         </div>
                     </div>
                 </div>
@@ -1113,6 +1116,12 @@
 
         <script>
             // Global variables for map functionality
+            // const todayDate = moment().format('DD-MMM-YYYY');
+            // const urlNew = new URL(window.location);
+            
+            // urlNew.searchParams.set('date', todayDate);
+            // window.history.pushState({}, '', urlNew.toString());
+
             var map;
             var markersForMap = {};
             var airportMarkers = {};
@@ -1120,7 +1129,7 @@
             var trajectoryVisibilityForMap = {}; 
             var allTrajectoryLines = []; // Array to store all trajectory lines
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
-
+          
             var firstLoad = 0;
 
             // var depFlightsTable = $('#departure_all').DataTable();
@@ -1640,6 +1649,17 @@ $('#departures-toggle').on('click', function () {
                     }, 5000000);
                 });
 
+                // Reset button functionality
+                $(document).on('click', '#reset-button', function () {
+                    let currentUrl = window.location.href;
+                    let url = new URL(currentUrl);
+
+                    url.searchParams.delete('date');
+                    url.searchParams.delete('flight_id');
+
+                    window.location.href = url.toString();
+                });
+
             });
 
             function playSendMessageBeep() {
@@ -1756,7 +1776,7 @@ $('#departures-toggle').on('click', function () {
             }
 
             let flightID = getQueryParam('flight_id');
-            if (flightID) {
+            if (flightID) { 
                 hit_me(flightID);
             }
 
@@ -1797,6 +1817,7 @@ $('#departures-toggle').on('click', function () {
             //Today UTC Time
 
             function hit_me(flight_id) {
+               
                 // Remove active class from all timeline items
                 document.querySelectorAll('.timeline-item').forEach(item => {
                     item.classList.remove('leftPanelItemActive');
@@ -1822,6 +1843,17 @@ $('#departures-toggle').on('click', function () {
                 if (markersForMap[flight_id]) {
                     // Get the aircraft marker (first layer in the group)
                     const markerGroup = markersForMap[flight_id];
+
+                    Object.keys(markersForMap).forEach(id => {
+                        const group = markersForMap[id];
+                        if (map.hasLayer(group)) {
+                            map.removeLayer(group);
+                        }
+                    });
+
+                    // Add the selected flight marker
+                    markerGroup.addTo(map);
+
                     const aircraftMarker = markerGroup.getLayers()[0];
                     
                     // Get saved map state from localStorage
@@ -2381,7 +2413,7 @@ $('#departures-toggle').on('click', function () {
                 } else {
                     image = '/aircraft.png';
                 }
-
+                
                 // Create aircraft marker with stable positioning
                 const aircraftIcon = createAircraftIcon(image);
                 const aircraftPosition = L.latLng(aircraftLat, aircraftLon);
@@ -2497,7 +2529,7 @@ $('#departures-toggle').on('click', function () {
 
                 return group;
             }
-
+           
             // Add aircraft markers with labels and trajectory lines to map
             flightData.forEach(function (point, index) {
                 if (point.flight_position?.lat && point.flight_position?.lon) {
@@ -2640,14 +2672,35 @@ $('#departures-toggle').on('click', function () {
                             }
                         });
                     }
-
                     const markerGroup = createMarkerWithLabel(point, iconColor, index);
-                    markerGroup.addTo(map);
+                    const forDateParam = new URLSearchParams(window.location.search);
+                    let dateParam = forDateParam.get('date');
 
-                    // Store the marker with the flight ID as the key
+                    if (!dateParam) {
+                        dateParam = moment.utc().format('DD-MMM-YYYY');
+                    }
+
+                    const today = moment.utc().format('DD-MMM-YYYY');
+                    const todayDate = moment.utc().format('YYYY-MM-DD HH:mm:ss');
+                    const parsedDate = moment.utc(dateParam, 'DD-MMM-YYYY', true);
+
+                    if (parsedDate.isValid()) {
+                        const formattedDate = parsedDate.format('DD-MMM-YYYY');
+
+                        const markerGroup = createMarkerWithLabel(point, iconColor, index);
+
+                        if (formattedDate === today && point.flight_departure_time <= todayDate && point.flight_arrival_time >= todayDate) {
+                            markerGroup.addTo(map);
+                        }
+
+                    } else {
+                        console.error('Invalid or unrecognized date format:', dateParam);
+                    }
+                    
                     if (flightId) {
                         markersForMap[flightId] = markerGroup;
-                    }
+                    }
+
                 }
             });
 

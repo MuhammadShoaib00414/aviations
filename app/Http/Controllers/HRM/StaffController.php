@@ -4802,7 +4802,7 @@ class StaffController extends Controller
     public function storeMyDuties(Request $request)
     {
 
-        $rosterEmployee = RosterServiceClient::find($request->roster_id);
+        $rosterEmployee = RosterServiceClient::with(['rosterService.flight', 'rosterService.slaService'])->find($request->roster_id);
 
         if ($rosterEmployee) {
             // Update the roster service client details
@@ -4810,6 +4810,49 @@ class StaffController extends Controller
             $rosterEmployee->actual_time_out = $request->actual_end ?? $rosterEmployee->actual_time_out;
             $rosterEmployee->remark = $request->remark ?? $rosterEmployee->remark;
             $rosterEmployee->save();
+
+
+
+            // Save User Activity Here
+            $Name = 'N/A';
+            $condition_id = $rosterEmployee->condition_id;
+            $condition = Condition::where('id', $condition_id)->first();
+            if ($condition) {
+                $condition_name = $condition->abbr;
+            } else {
+                $condition_name = '-';
+            }
+            $rosterService = $rosterEmployee?->rosterService;
+            $slaService = $rosterService ? $rosterService->slaService : null;
+
+            if ($rosterEmployee->roster_type_id == 1) {
+                $Name = $slaService && $slaService->abbr ? $slaService->abbr : 'N/A';
+            } else if ($rosterEmployee->roster_type_id == 2) {
+                $Name = $condition_name ? $condition_name : 'N/A';
+            }
+
+            $CreatedValue = [
+                ['key' => 'Condition', 'value' =>  $Name],
+                ['key' => 'Plan Start Time', 'value' =>  $rosterEmployee?->time_in != null ? Carbon::parse($rosterEmployee?->time_in)->format('Y-m-d (H:i)')  : 'N/A'],
+                ['key' => 'ACT Start Time', 'value' =>  $rosterEmployee?->actual_time_in != null ? Carbon::parse($rosterEmployee?->actual_time_in)->format('Y-m-d (H:i)')  : 'N/A'],
+                ['key' => 'Plan End Time', 'value' =>  $rosterEmployee?->time_out != null ? Carbon::parse($rosterEmployee?->time_out)->format('Y-m-d (H:i)')  : 'N/A'],
+                ['key' => 'ACT End Time', 'value' =>  $rosterEmployee?->actual_time_out != null ? Carbon::parse($rosterEmployee?->actual_time_out)->format('Y-m-d (H:i)')  : 'N/A'],
+            ];
+
+
+            $module = Module::where('name', 'My Duties')->first();
+
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  $Name,
+                    'staffId' => $rosterEmployee?->employee_id
+                ]
+            );
 
             // Save break details if both "from" and "to" times are provided
             if (!empty($request->from) && !empty($request->to)) {
@@ -5522,14 +5565,88 @@ class StaffController extends Controller
             }
         }
 
+
+        // Save User Activity Here
+
+        $OldStaffBreaks = StaffBreak::where('employee_id', $employeeId)
+            ->whereDate('date', $date)
+            ->get();
+
+        $existingBreaksCount = count($OldStaffBreaks);
+
+        $oldValues = [];
+
+        if (!empty($OldStaffBreaks)) {
+            foreach ($OldStaffBreaks as $index => $break) {
+                $oldValues['Break ' . ($index + 1) . ' Start Time'] = $break?->from != null ? Carbon::parse($break?->from)->format('H:i') : 'N/A';
+                $oldValues['Break ' . ($index + 1) . ' End Time'] = $break?->to != null ? Carbon::parse($break?->to)->format('H:i') : 'N/A';
+            }
+        }
+
+        $newValues = [];
+
+
         // 3. Save all breaks if validation passes
-        foreach ($breakTimes as $break) {
+        foreach ($breakTimes as $index => $break) {
             StaffBreak::create([
                 'employee_id' => $employeeId,
                 'date' => $date,
                 'from' => $break['start_time'],
                 'to' => $break['end_time']
             ]);
+
+            $breakNumber = $existingBreaksCount + $index + 1;
+            $newValues['Break ' . $breakNumber . ' Start Time'] = $break['start_time'] != null ? Carbon::parse($break['start_time'])->format('H:i') : 'N/A';
+            $newValues['Break ' . $breakNumber . ' End Time'] = $break['end_time'] != null ? Carbon::parse($break['end_time'])->format('H:i') : 'N/A';
+        }
+
+        $allKeys = array_unique(array_merge(array_keys($oldValues), array_keys($newValues)));
+        $changedValues = [];
+
+        foreach ($allKeys as $key) {
+            $oldValue = $oldValues[$key] ?? 'N/A';
+            $newValue = $newValues[$key] ?? 'Same Time';
+
+            // Compare values
+            if ($oldValue != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValue,
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+        if (!empty($changedValues)) {
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            $module = Module::where('name', 'My Duties')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => "Staff Break " . ($date ? Carbon::parse($date)->format('Y m d') : 'N/A'),
+                    'staffId' => $employeeId,
+                ]
+            );
         }
 
         Flasher::addSuccess('All breaks added');

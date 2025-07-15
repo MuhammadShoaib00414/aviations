@@ -20,6 +20,8 @@ class PaxReportController extends Controller
         $airlines = Airline::select('id', 'name', 'icao', 'iata')->get();
         $flightno = FlightNumber::select('id', 'flight_info')->get();
         $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
+        $currentYear = Carbon::now()->year;
+        $currentMonth = Carbon::now()->month;
 
         $itineraries = Flight::whereNotNull('itinerary')->distinct()->pluck('itinerary');
 
@@ -28,6 +30,8 @@ class PaxReportController extends Controller
             'handling' => $handling,
             'flightno' => $flightno,
             'airlines' => $airlines,
+            'currentYear' => $currentYear,
+            'currentMonth' > $currentMonth
         ]);
     }
 
