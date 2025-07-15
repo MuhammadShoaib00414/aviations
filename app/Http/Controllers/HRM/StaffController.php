@@ -5563,16 +5563,90 @@ class StaffController extends Controller
                     }
                 }
             }
-        }  
+        }
+
+
+        // Save User Activity Here
+
+        $OldStaffBreaks = StaffBreak::where('employee_id', $employeeId)
+            ->whereDate('date', $date)
+            ->get();
+
+        $existingBreaksCount = count($OldStaffBreaks);
+
+        $oldValues = [];
+
+        if (!empty($OldStaffBreaks)) {
+            foreach ($OldStaffBreaks as $index => $break) {
+                $oldValues['Break ' . ($index + 1) . ' Start Time'] = $break?->from != null ? Carbon::parse($break?->from)->format('H:i') : 'N/A';
+                $oldValues['Break ' . ($index + 1) . ' End Time'] = $break?->to != null ? Carbon::parse($break?->to)->format('H:i') : 'N/A';
+            }
+        }
+
+        $newValues = [];
+
 
         // 3. Save all breaks if validation passes
-        foreach ($breakTimes as $break) {
+        foreach ($breakTimes as $index => $break) {
             StaffBreak::create([
                 'employee_id' => $employeeId,
                 'date' => $date,
                 'from' => $break['start_time'],
                 'to' => $break['end_time']
             ]);
+
+            $breakNumber = $existingBreaksCount + $index + 1;
+            $newValues['Break ' . $breakNumber . ' Start Time'] = $break['start_time'] != null ? Carbon::parse($break['start_time'])->format('H:i') : 'N/A';
+            $newValues['Break ' . $breakNumber . ' End Time'] = $break['end_time'] != null ? Carbon::parse($break['end_time'])->format('H:i') : 'N/A';
+        }
+
+        $allKeys = array_unique(array_merge(array_keys($oldValues), array_keys($newValues)));
+        $changedValues = [];
+
+        foreach ($allKeys as $key) {
+            $oldValue = $oldValues[$key] ?? 'N/A';
+            $newValue = $newValues[$key] ?? 'Same Time';
+
+            // Compare values
+            if ($oldValue != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValue,
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+        if (!empty($changedValues)) {
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            $module = Module::where('name', 'My Duties')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => "Staff Break " . ($date ? Carbon::parse($date)->format('Y m d') : 'N/A'),
+                    'staffId' => $employeeId,
+                ]
+            );
         }
 
         Flasher::addSuccess('All breaks added');
