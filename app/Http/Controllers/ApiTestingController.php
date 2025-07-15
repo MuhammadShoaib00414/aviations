@@ -22,10 +22,7 @@ class ApiTestingController extends Controller
         // ✅ Simulate form input data
         $fakeInput = [
                     'data' => <<<EOD
-                3   TU 745  4    FRA 2 TUN M  1330    1450   0 03JUL25 03JUL25 32N  2:20
-                4   TU 649  5    FRA 2 TUN    2120    2240   0 27JUN25 27JUN25 32N  2:20
-                1   PC993  2    SAW   FRA  M  1120    1340   0 22JUL25 29JUL25 321  3:20
-                4   AI2029  6    DEL 3 FRA 1  1340    1925   0 07JUN25 30AUG25 789  9:15
+                1   AI2026  X14  FRA 1 DEL 3  1210    0110+1 0 28JUN25 31AUG25 789  9:30
             EOD
         ];
 
@@ -56,9 +53,7 @@ class ApiTestingController extends Controller
             if (count($columns) === 0 || empty($columns["l_start_date"]) || empty($columns["l_end_date"])) {
                 continue;
             }
-            echo "<pre>";
-            print_r($columns);
-            continue;
+            
 
             // Cache airline lookup
             $airlineKey = $columns["l_airline_code"];
@@ -129,7 +124,7 @@ class ApiTestingController extends Controller
                 
                     $scheduled_departure_time = $this->dateTimeToUtc($columns["l_std_local"], $flightDate, $departure_airport);
                     $scheduled_arrival_time = $this->dateTimeToUtc($columns["l_sta_local"], $flightDate, $arrival_airport);
-
+                    
                     $sdt = Carbon::parse($scheduled_departure_time);
                     $flightDate = $sdt->format("Y-m-d");
                     $flight_day = $sdt->day;
@@ -494,7 +489,35 @@ class ApiTestingController extends Controller
         // }
     }
 
-    public function dateTimeToUtc($time,$date,$airport)
+    public function dateTimeToUtc($time, $date, $airport)
+    {
+        $addDay = false;
+
+        // Check if time contains +1 (e.g., "0110+1")
+        if (strpos($time, '+1') !== false) {
+            $addDay = true;
+            $time = str_replace('+1', '', $time); // Remove +1 for parsing
+        }
+
+        $hours   = substr($time, 0, 2);
+        $minutes = substr($time, 2, 2);
+
+        $localDateTime = Carbon::parse($date)->setTime($hours, $minutes);
+
+        // Add one day if needed
+        if ($addDay) {
+            $localDateTime->addDay();
+        }
+
+        // Convert to UTC if timezone exists
+        if ($airport && isset($airport->tz_database_time_zone)) {
+            $localDateTime = convertTimezone($localDateTime, $airport->tz_database_time_zone, "UTC");
+            $localDateTime = Carbon::parse($localDateTime);
+        }
+
+        return $localDateTime->format('Y-m-d H:i:s');
+    }
+    /*public function dateTimeToUtc($time,$date,$airport)
     {
         $hours   = substr($time, 0, 2);
         $minutes = substr($time, 2, 2);
@@ -506,7 +529,7 @@ class ApiTestingController extends Controller
         }
 
         return $localDateTime->format('Y-m-d H:i:s');
-    }
+    }*/
 
     function parseShortDate($dateStr)
     {
