@@ -670,7 +670,7 @@ class LicenseApprovalController extends Controller
                     }
                     return '-';
                 })
-                ->addColumn('action', function ($row) use ($mode) {
+                ->addColumn('action', function ($row) use ($mode, $id) {
                     $editBtnId = 'editBtn_' . $row->id;
                     $deleteBtnId = 'deleteBtn_' . $row->id;
                     if ($mode === 'edit') {
@@ -680,7 +680,7 @@ class LicenseApprovalController extends Controller
                         // Check if the user has permission to edit
                         if (auth()->user()->can('Airline Detail Licence Approval Edit')) {
                             $editButton = '<button id="' . $editBtnId . '" class="px-2 py-1 w-125px rounded-start editLicenseBtn editBtn" ' .
-                                'data-id="' . $row->services?->id . '" data-service-id="' . $row->services?->id . '">Edit/Attach Licenses</button>';
+                                'data-id="' . $row->services?->id . '" data-airline="' . $id . '" data-service-id="' . $row->services?->id . '">Edit/Attach Licenses</button>';
                         }
 
                         // Check if the user has permission to delete
@@ -700,13 +700,18 @@ class LicenseApprovalController extends Controller
 
 
 
-    public function fetchLicense($service_id)
+    public function fetchLicense(Request $request, $service_id)
     {
         $service = Service::find($service_id);
         $licenses = LicenseApproval::orderBy('name', 'asc')->get();
+
+        $attachLicense =  $request->airlineId ? AirlineLicense::where('airline_id', $request->airlineId)->where('service_id', $service_id)->first() : null;
+        $attachLiceses = $attachLicense != null && $attachLicense->license_id ? json_decode($attachLicense->license_id) : null;
+
         return response()->json([
             'service' => $service,
-            'licenses' => $licenses
+            'licenses' => $licenses,
+            'attachLiceses' => $attachLiceses,
         ]);
     }
 

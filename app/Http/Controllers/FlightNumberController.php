@@ -24,8 +24,15 @@ class FlightNumberController extends Controller
             if ($request->ajax()) {
                 $airlineId = $request->input('airline_id');
                 $data = FlightNumber::with('airline', 'departureAirport', 'arrivalAirport', 'flightType')
-                    ->where('airline_id', $airlineId)
-                    ->get();
+                    ->where('airline_id', $airlineId);
+                    
+
+                if ($request->filled('FlightType')) {
+                    $data->whereIn('flight_type_id', $request->FlightType);
+                }
+
+                $data = $data->get();
+
                 return DataTables::of($data)
                     ->addColumn('sel', function ($row) {
                         return '<input type="checkbox" class="FlightNumberCheckBox select-fn-checkbox" value="' . $row->id . '">';
