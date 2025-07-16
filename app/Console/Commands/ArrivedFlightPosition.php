@@ -73,6 +73,7 @@ class ArrivedFlightPosition extends Command
         } else {
             $airlineIds = []; // fallback
         }
+        Log::info("ArrivedFlightPosition: Running for date {$date}, target arrival minute {$targetMinute}, current instance {$currentUrl}");
         $flights = DB::table('flights')
             ->whereDate('scheduled_departure_time', $date)
             ->whereDate('scheduled_arrival_time', $date)
@@ -88,21 +89,15 @@ class ArrivedFlightPosition extends Command
             ->when(!empty($airlineIds), function ($query) use ($airlineIds) {
                 $query->whereIn('airline_id', $airlineIds);
             })
-
             ->get()->toArray();
-   
+        Log::info("ArrivedFlightPosition: Found " . json_encode($flights) . " flights for target minute {$targetMinute}");
         foreach ($flights as $flight) {    
             if (!$flight || empty($flight->flight_info)) {
                 $this->warn("Skipping flight ID {$flight->flight_id} — ICAO code is missing.");
                 continue;
             }
-
             $icaoCode = preg_replace('/\s+/', '', $flight->flight_info);
-
             $this->info("Dispatching Flight Position scraping job for flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
-
-            Log::info("Dispatching Flight Position scraping job for flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
-
             dispatch(new ScrapFlightPositionJob($icaoCode, $flight->flight_id))
                 ->onQueue(queue: 'flight-position-scraping');
         }
