@@ -1368,6 +1368,7 @@ class LibraryController extends Controller
 
             return response()->json([
                 'success' => true,
+                'view_at' => date('d M y H:i', strtotime(now())),
             ]);
         } else if ($library) {
             $library->doc_view = 'view';
@@ -1375,6 +1376,7 @@ class LibraryController extends Controller
 
             return response()->json([
                 'success' => true,
+                
             ]);
         }
     }
