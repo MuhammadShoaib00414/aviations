@@ -495,17 +495,17 @@
                 success: function(response) {
                     if (response.role) {
                         $('#position_role').val(response.role
-                            .name); 
+                            .name);
                     } else {
-                        $('#position_role').val(''); 
+                        $('#position_role').val('');
                     }
                 },
                 error: function() {
-                    $('#position_role').val(''); 
+                    $('#position_role').val('');
                 }
             });
         } else {
-            $('#position_role').val(''); 
+            $('#position_role').val('');
         }
     });
 

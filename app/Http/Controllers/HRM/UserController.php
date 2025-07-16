@@ -322,8 +322,6 @@ class UserController extends Controller
         $employeeUser = User::find($employee->user_id);
         if ($request->demail) {
             $employeeUser->email = $request->demail;
-        } else {
-            $employeeUser->email = $request->email;
         }
         //        $employeeUser->email = $request->demail;
         $employeeUser->save();
@@ -379,7 +377,7 @@ class UserController extends Controller
                 'company' => $request->contractor == 0 ? $request->input('company') : null,
                 'company_id' => $request->contractor == 1 ? $request->input('company_id') : null,
                 'contractor' => $request->input('contractor'),
-                'gender_id' => $request->input('gender'),
+                'gender' => $request->input('gender'),
                 'report_id' => $request->input('report_id'),
                 'alternate_report_to' => $request->input('alternate_report_to'),
                 'designated_approver' => $request->input('designated_approver'),

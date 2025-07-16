@@ -174,7 +174,7 @@ class FlightPositionController extends Controller
 
 
         $flightSchedules = FlightSequences::with([
-            'flight:id,scheduled_departure_time,scheduled_arrival_time',
+            'flight',
             'flight.flightdelays',
             'departureAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
             'arrivalAirport:id,icao_code,iata_code,handling_airport,latitude,longitude',
@@ -568,6 +568,7 @@ class FlightPositionController extends Controller
     }
     private function buildTooltipHtml($data)
     {
+       
         $aircraft_info = '';
         if ($data['aircraft_regisration']) {
             $aircraft_info .= $data['aircraft_regisration'] . " | ";
@@ -576,7 +577,7 @@ class FlightPositionController extends Controller
 
         $bags_info = !empty($data['total_bags']) ? 'BAGS: ' . $data['total_bags'] . ' PCs' : '';
 
-        return '<div class="fs-8 py-0 ' . $data['tooltip_cross_class'] . '">
+       $aircraft_info_data = '<div class="fs-8 py-0 ' . $data['tooltip_cross_class'] . '">
                     <img src="' . asset('/storage/airline_img/' . $data['airline_picture']) . '" class="w-60px mt-n1 mb-2" alt="" /><br>
                     <div class="fs-9 w-150px ms-2">' . $data['flight_info'] . ' | ' . $data['call_sign'] . '</div>
                     <div class="fs-9 w-150px ms-2"> ' . $data['departureAirport'] . '<img src="' . asset('assets/media/1.png') . '" class="w-20px mx-3" alt="" /> ' . $data['arrivalAirport'] . '</div>
@@ -586,6 +587,8 @@ class FlightPositionController extends Controller
                     <div class="fs-9 text-nowrap">' . $bags_info . '</div>
                     <!--PCL : 1WCHS | 1VIP | 1UMNR-->
                   </div>';
+                 
+                  return $aircraft_info_data;
     }
     private function buildTooltipHtml2($data)
     {

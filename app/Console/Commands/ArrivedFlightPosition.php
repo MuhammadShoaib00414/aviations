@@ -1,0 +1,135 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Jobs\ScrapFlightPositionJob;
+use App\Models\Admin\AircraftType;
+use App\Models\Admin\Airline;
+use App\Models\Admin\Aircraft;
+use App\Models\Admin\MasterAircraftType;
+use Illuminate\Console\Command;
+use Laravel\Dusk\Browser;
+use Laravel\Dusk\Chrome\SupportsChrome;
+use Facebook\WebDriver\Chrome\ChromeOptions;
+use Facebook\WebDriver\Remote\DesiredCapabilities;
+use Laravel\Dusk\Chrome\ChromeProcess;
+use Facebook\WebDriver\Remote\RemoteWebDriver;
+use Illuminate\Support\Facades\Log;
+use App\Jobs\ScrapeAircraftDataJob;
+use App\Models\Admin\Airport;
+use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+
+class ArrivedFlightPosition extends Command
+{
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'flight:arrived-flight-position';
+
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Command description';
+
+    public function handle()
+    {
+        // Check if this command should run on the current instance
+        $allowedInstances = [
+            'https://asg.avsysdev.com',
+            'https://global.avsysdev.com',
+            'https://dhs.avsysdev.com'
+        ];
+
+        $currentUrl = config('app.url');
+        
+        if (!in_array($currentUrl, $allowedInstances)) {
+            $this->warn("This command is not allowed to run on this instance: {$currentUrl}");
+            $this->warn("Allowed instances: " . implode(', ', $allowedInstances));
+            return Command::FAILURE;
+        }
+        set_time_limit(0);
+        $now = Carbon::now();
+        $date = $now->toDateString(); // e.g., '2025-05-15'
+        $targetMinute = $now->copy()->addMinute()->format('H:i');
+        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $airlineCodesByInstance = [
+            'https://global.avsysdev.com' => ['ALL'],//['BA', 'AI'], // British Airways and Air India
+            'https://dhs.avsysdev.com'    => ['ALL'],//['X3','PC'],       // TUIfly
+            'https://asg.avsysdev.com'    => ['ALL'],        // All airlines
+        ];
+
+        $airlineCodes = $airlineCodesByInstance[$currentUrl] ?? [];
+
+        if ($airlineCodes === 'ALL') {
+            $airlineIds = Airline::pluck('id')->toArray();
+        } elseif (!empty($airlineCodes)) {
+            $airlineIds = Airline::whereIn('iata', $airlineCodes)->pluck('id')->toArray();
+        } else {
+            $airlineIds = []; // fallback
+        }
+        Log::info("ArrivedFlightPosition: Running for date {$date}, target arrival minute {$targetMinute}, current instance {$currentUrl}");
+        $flights = DB::table('flights')
+            ->whereDate('scheduled_departure_time', $date)
+            ->whereDate('scheduled_arrival_time', $date)
+            ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
+            ->whereRaw("DATE_FORMAT(scheduled_arrival_time, '%H:%i') = ?", [$targetMinute])
+           
+            ->select('id as flight_id', 'flight_info')
+            
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
+            })
+            ->when(!empty($airlineIds), function ($query) use ($airlineIds) {
+                $query->whereIn('airline_id', $airlineIds);
+            })
+            ->get()->toArray();
+        Log::info("ArrivedFlightPosition: Found " . json_encode($flights) . " flights for target minute {$targetMinute}");
+        foreach ($flights as $flight) {    
+            if (!$flight || empty($flight->flight_info)) {
+                $this->warn("Skipping flight ID {$flight->flight_id} — ICAO code is missing.");
+                continue;
+            }
+            $icaoCode = preg_replace('/\s+/', '', $flight->flight_info);
+            $this->info("Dispatching Flight Position scraping job for flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
+            dispatch(new ScrapFlightPositionJob($icaoCode, $flight->flight_id))
+                ->onQueue(queue: 'flight-position-scraping');
+        }
+
+        $this->info("Dispatched Flights scraping jobs successfully.");
+
+        return Command::SUCCESS;
+    }
+
+
+    protected function emptyScreenshotFolder()
+    {
+        $screenshotDir = public_path("flight-position-screenshot");
+
+        // Create the directory if it doesn't exist
+        if (!file_exists($screenshotDir)) {
+            mkdir($screenshotDir, 0755, true);
+            // $this->info("Created screenshot directory: {$screenshotDir}");
+            return;
+        }
+
+        // Delete existing screenshots
+        $files = glob("{$screenshotDir}/*");
+        $count = 0;
+
+        foreach ($files as $file) {
+            if (is_file($file)) {
+                unlink($file);
+                $count++;
+            }
+        }
+
+        //$this->info("Cleared {$count} existing screenshots from: {$screenshotDir}");
+    }
+}
