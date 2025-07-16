@@ -633,9 +633,9 @@
                 z-index: 1000 !important;
                 width: 35px !important;
                 height: 35px !important;
-              background-color: transparent !important
+                background-color: transparent !important
             }
-            
+
             .collapsed .darkbluebgs {
                 display: none;
             }
@@ -652,7 +652,7 @@
             }
 
             .collapse-btn:hover {
-     background-color: transparent !important
+                background-color: transparent !important
             }
 
             .collapse-btn:focus {
@@ -661,7 +661,7 @@
 
             .collapse-btn i {
                 transition: transform 0.3s ease;
-                  font-size: 2.2rem !important;
+                font-size: 2.2rem !important;
                 color: #3b557c !important
             }
 
@@ -670,7 +670,7 @@
                 .collapsed {
                     display: none !important;
                 }
-                
+
                 .expanded-map-one,
                 .expanded-map-both {
                     width: 100% !important;
@@ -683,27 +683,49 @@
                 transition: all 0.3s ease-in-out;
             }
 
-            .current-date-today{
+            .current-date-today {
                 background: rgba(255, 255, 255, 0.3) !important;
                 border: 1px solid rgba(255, 255, 255, 0.4);
             }
 
-            .timeline-item.leftPanelItemActive{
+            .timeline-item.leftPanelItemActive {
                 background: rgba(2, 91, 255, 0.15) !important;
                 border: 1px solid rgba(2, 91, 255, 0.4);
             }
-            
+
+            .loading-spinner-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                /* background: rgba(255,255,255,0.7); */
+                z-index: 10000;
+            }
+
+            .loading-spinner {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 60px;
+                width: 60px;
+            }
         </style>
     @endpush
 
     <input class="form-control py-0 px-1 h-30px dateFilter" id="input_date" name="go_to_date"
         value="{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}"
         style="margin:0px;text-align: center;font-size: 14px;display: none;" type="text">
-                <div class="row">
-         <div class="col-lg-3 col-sm-6 px-0 transition-all" id="arrivals-section">
+    <div class="row">
+        <div class="col-lg-3 col-sm-6 px-0 transition-all" id="arrivals-section">
             <div class="acheduleDiv position-relative">
-                <!-- Collapse/Expand Icon for Arrivals -->
-                <button class="collapse-btn position-fixed justify-content-end pe-2" id="arrivals-toggle" title="Collapse/Expand Arrivals Panel" style="left: -12px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 10;">
+
+                <button class="collapse-btn position-fixed justify-content-end pe-2" id="arrivals-toggle"
+                    title="Collapse/Expand Arrivals Panel"
+                    style="left: -12px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 10;">
                     <i class="fas fa-chevron-left" id="arrivals-icon"></i>
                 </button>
                 <div
@@ -712,13 +734,28 @@
                         ARRIVALS
                     </div>
                     <div class="selected-airport mt-6">
-                     ALL
+                        ALL
                     </div>
                 </div>
 
-                <div class="tab-pane bg-color-white w-100 arrivalFlightTab collapsible-content" id="ArrivalsFlightTab">
+                <div class="tab-pane bg-color-white w-100 arrivalFlightTab collapsible-content h-800px"
+                    id="ArrivalsFlightTab">
 
-
+                    <!-- Spinner overlay -->
+                    <div class="loading-spinner-overlay" id="arrivals-loading-spinner">
+                        <div class="loading-spinner">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="24" cy="24" r="20" stroke="#0077b6" stroke-width="4" opacity="0.2" />
+                                <path d="M44 24c0-11.046-8.954-20-20-20" stroke="#0077b6" stroke-width="4"
+                                    stroke-linecap="round">
+                                    <animateTransform attributeName="transform" type="rotate" from="0 24 24"
+                                        to="360 24 24" dur="1s" repeatCount="indefinite" />
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Collapse/Expand Icon for Arrivals -->
                     <div class="card-body p-1 " id="kt_chat_contacts_body">
                         <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
                             data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
@@ -779,11 +816,12 @@
                     @endif
                     <div class="current-date-display">
                         @php
-                            $currentDate = !empty(Request::get('date')) ? 
-                                \Carbon\Carbon::createFromFormat('d-M-Y', Request::get('date')) : 
+                            $currentDate = !empty(Request::get('date')) ?
+                                \Carbon\Carbon::createFromFormat('d-M-Y', Request::get('date')) :
                                 \Carbon\Carbon::now();
                         @endphp
-                        <h4 class="mb-0">{{ $currentDate->format('l, d-M-Y') }} <span class="timeNow inline-flex w-80px" id="timeNow"></span></h4>
+                        <h4 class="mb-0">{{ $currentDate->format('l, d-M-Y') }} <span class="timeNow inline-flex w-80px"
+                                id="timeNow"></span></h4>
                     </div>
                 </div>
                 <!-- <p class="mb-1">Last updated {{ $lastUpdatedTime }} </p> -->
@@ -795,9 +833,9 @@
                         <div class="d-flex align-items-center gap-1 me-n20">
                             @php
                                 $selectedDate = \Carbon\Carbon::now();
-                                
+
                                 $today = \Carbon\Carbon::now();
-                                
+
                                 $dates = [];
                                 for ($i = -3; $i <= 3; $i++) {
                                     $date = clone $today;
@@ -806,9 +844,8 @@
                             @endphp
 
                             @foreach($dates as $date)
-                                <div class="date-nav-button {{ $selectedDate->format('Y-m-d') === $date->format('Y-m-d') ? 'current-date-today' : '' }}" 
-                                     data-date="{{ $date->format('d-M-Y') }}" 
-                                     title="{{ $date->format('l, d M Y') }}">
+                                <div class="date-nav-button {{ $selectedDate->format('Y-m-d') === $date->format('Y-m-d') ? 'current-date-today' : '' }}"
+                                    data-date="{{ $date->format('d-M-Y') }}" title="{{ $date->format('l, d M Y') }}">
                                     <div class="calendar-box">
                                         <div class="date-number">{{ $date->format('d M y') }} </div>
                                     </div>
@@ -829,33 +866,40 @@
                             transition: all 0.3s ease;
                             min-width: 75px;
                         }
+
                         .date-nav-button:hover {
                             background: rgba(255, 255, 255, 0.2);
                         }
+
                         .date-nav-button.current-date {
                             background: rgba(255, 255, 255, 0.3);
                             border: 1px solid rgba(255, 255, 255, 0.4);
                         }
+
                         .calendar-box {
                             text-align: center;
                             color: white;
                         }
+
                         .date-number {
                             font-size: 12px;
                             font-weight: 500;
                             white-space: nowrap;
                         }
+
                         .date-label {
                             font-size: 10px;
                             color: #6ee7b7;
                             margin-bottom: 2px;
                         }
+
                         .current-date-display {
                             background: rgba(255, 255, 255, 0.1);
                             padding: 8px 20px;
                             border-radius: 8px;
                             text-align: center;
                         }
+
                         .current-date-display h4 {
                             color: white;
                             font-size: 11px;
@@ -863,62 +907,63 @@
                         }
                     </style>
 
-                    <script>    
-                    document.addEventListener('DOMContentLoaded', function() {
-                        // Initialize date picker
-                        const datePicker = document.getElementById('datePicker');
-                        
-                        // Add click event listeners to all date navigation buttons
-                        document.querySelectorAll('.date-nav-button').forEach(button => {
-                            button.addEventListener('click', function() {
-                                const date = this.dataset.date;
-                                navigateToDate(date);
-                            });
-                        });
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            // Initialize date picker
+                            const datePicker = document.getElementById('datePicker');
 
-                        // Initialize date picker with jQuery datetimepicker
-                        if (datePicker) {
-                            $(datePicker).datetimepicker({
-                                format: 'd-M-Y',
-                                timepicker: false,
-                                dayOfWeekStart: 1,
-                                scrollMonth: false,
-                                scrollTime: false,
-                                scrollInput: false,
-                                closeOnDateSelect: true,
-                                onSelectDate: function(ct) {
-                                    const formattedDate = moment(ct).format('DD-MMM-YYYY');
-                                    navigateToDate(formattedDate);
-                                }
+                            // Add click event listeners to all date navigation buttons
+                            document.querySelectorAll('.date-nav-button').forEach(button => {
+                                button.addEventListener('click', function () {
+                                    const date = this.dataset.date;
+                                    navigateToDate(date);
+                                });
                             });
-                        }
 
-                        function navigateToDate(date) {
-                            let currentUrl = window.location.href;
-                            let url = new URL(currentUrl);
-                            const flight_id = url.searchParams.get('flight_id');
-                            
-                            // Build new URL with required parameters
-                            url.search = '';
-                            url.searchParams.set('date', date);
-                            if (flight_id) {
-                                url.searchParams.set('flight_id', flight_id);
+                            // Initialize date picker with jQuery datetimepicker
+                            if (datePicker) {
+                                $(datePicker).datetimepicker({
+                                    format: 'd-M-Y',
+                                    timepicker: false,
+                                    dayOfWeekStart: 1,
+                                    scrollMonth: false,
+                                    scrollTime: false,
+                                    scrollInput: false,
+                                    closeOnDateSelect: true,
+                                    onSelectDate: function (ct) {
+                                        const formattedDate = moment(ct).format('DD-MMM-YYYY');
+                                        navigateToDate(formattedDate);
+                                    }
+                                });
                             }
-                            
-                            window.location.href = url.toString();
-                        }
-                    });
+
+                            function navigateToDate(date) {
+                                let currentUrl = window.location.href;
+                                let url = new URL(currentUrl);
+                                const flight_id = url.searchParams.get('flight_id');
+
+                                // Build new URL with required parameters
+                                url.search = '';
+                                url.searchParams.set('date', date);
+                                if (flight_id) {
+                                    url.searchParams.set('flight_id', flight_id);
+                                }
+
+                                window.location.href = url.toString();
+                            }
+                        });
                     </script>
 
                     <!-- Center - Time -->
                     <div class="position-absolute start-50 translate-middle-x">
-                        
+
                     </div>
 
                     <!-- Right Side - Flight Navigation and Search -->
                     <div class="d-flex align-items-center gap-2">
                         <div class="flight-navigation d-none">
-                            <button class="btn btn-sm btn-icon btn-light-primary" id="prevFlight" title="Previous Flight">
+                            <button class="btn btn-sm btn-icon btn-light-primary" id="prevFlight"
+                                title="Previous Flight">
                                 <i class="fas fa-angle-left"></i>
                             </button>
                             <button class="btn btn-sm btn-icon btn-light-primary" id="nextFlight" title="Next Flight">
@@ -945,21 +990,26 @@
                         background-color: rgba(255, 255, 255, 0.1);
                         border: 1px solid rgba(255, 255, 255, 0.2);
                     }
+
                     .btn-light-primary:hover {
                         background-color: rgba(255, 255, 255, 0.2);
                         color: #ffffff;
                     }
+
                     #datePickerContainer {
                         padding: 0.25rem 0.5rem;
                         border-radius: 0.475rem;
                         transition: all 0.2s ease;
                     }
+
                     #datePickerContainer:hover {
                         background-color: rgba(255, 255, 255, 0.1);
                     }
+
                     .flight-navigation.d-none {
                         display: none !important;
                     }
+
                     .gap-2 {
                         gap: 0.5rem !important;
                     }
@@ -967,7 +1017,7 @@
 
                 <script>
                     // Date navigation functionality
-                    document.addEventListener('DOMContentLoaded', function() {
+                    document.addEventListener('DOMContentLoaded', function () {
                         // Initialize date picker
                         const datePicker = document.getElementById('datePicker');
                         const datePickerContainer = document.getElementById('datePickerContainer');
@@ -987,7 +1037,7 @@
                                 scrollTime: false,
                                 scrollInput: false,
                                 closeOnDateSelect: true,
-                                onSelectDate: function(ct) {
+                                onSelectDate: function (ct) {
                                     const formattedDate = moment(ct).format('DD-MMM-YYYY');
                                     const displayDate = moment(ct).format('dddd, DD-MMM-YYYY');
                                     dateDisplay.textContent = displayDate;
@@ -998,7 +1048,7 @@
 
                         // Show date picker on container click
                         if (datePickerContainer) {
-                            datePickerContainer.addEventListener('click', function() {
+                            datePickerContainer.addEventListener('click', function () {
                                 datePicker.classList.remove('d-none');
                                 $(datePicker).datetimepicker('show');
                             });
@@ -1006,7 +1056,7 @@
 
                         // Previous date button
                         if (prevDateBtn) {
-                            prevDateBtn.addEventListener('click', function() {
+                            prevDateBtn.addEventListener('click', function () {
                                 const currentDate = datePicker.value;
                                 const prevDate = moment(currentDate, 'DD-MMM-YYYY');
                                 const formattedDate = prevDate.subtract(1, 'days').format('DD-MMM-YYYY');
@@ -1018,7 +1068,7 @@
 
                         // Next date button
                         if (nextDateBtn) {
-                            nextDateBtn.addEventListener('click', function() {
+                            nextDateBtn.addEventListener('click', function () {
                                 const currentDate = datePicker.value;
                                 const nextDate = moment(currentDate, 'DD-MMM-YYYY');
                                 const formattedDate = nextDate.add(1, 'days').format('DD-MMM-YYYY');
@@ -1032,14 +1082,14 @@
                             let currentUrl = window.location.href;
                             let url = new URL(currentUrl);
                             const flight_id = url.searchParams.get('flight_id');
-                            
+
                             // Build new URL with required parameters
                             url.search = '';
                             url.searchParams.set('date', date);
                             if (flight_id) {
                                 url.searchParams.set('flight_id', flight_id);
                             }
-                            
+
                             window.location.href = url.toString();
                         }
                     });
@@ -1063,8 +1113,10 @@
         <div class="col-lg-3 col-sm-6 px-0 transition-all" id="departures-section">
             <div class="">
                 <div class="scheduleDiv position-relative">
-                    <!-- Collapse/Expand Icon for Departures -->
-                    <button class="collapse-btn position-fixed justify-content-start ps-2" id="departures-toggle" title="Collapse/Expand Departures Panel" style="right: -12px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 10;">
+
+                    <button class="collapse-btn position-fixed justify-content-start ps-2" id="departures-toggle"
+                        title="Collapse/Expand Departures Panel"
+                        style="right: -12px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 10;">
                         <i class="fas fa-chevron-right" id="departures-icon"></i>
                     </button>
                     <div
@@ -1073,11 +1125,27 @@
                             DEPARTURES
                         </div>
                         <div class="selected-airport mt-6">
-                            ALL 
+                            ALL
                         </div>
                     </div>
 
-                    <div class="tab-pane active bg-color-white w-100 departureFlightTab collapsible-content" id="DeparturesFlightTab">
+                    <div class="tab-pane active bg-color-white w-100 departureFlightTab collapsible-content h-800px"
+                        id="DeparturesFlightTab">
+                        <!-- Spinner overlay -->
+                        <div class="loading-spinner-overlay" id="departures-loading-spinner">
+                            <div class="loading-spinner">
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="24" cy="24" r="20" stroke="#0077b6" stroke-width="4" opacity="0.2" />
+                                    <path d="M44 24c0-11.046-8.954-20-20-20" stroke="#0077b6" stroke-width="4"
+                                        stroke-linecap="round">
+                                        <animateTransform attributeName="transform" type="rotate" from="0 24 24"
+                                            to="360 24 24" dur="1s" repeatCount="indefinite" />
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <!-- Collapse/Expand Icon for Departures -->
                         <div class="card-body p-1 " id="kt_chat_contacts_body">
                             <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
                                 data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
@@ -1118,18 +1186,18 @@
             // Global variables for map functionality
             // const todayDate = moment().format('DD-MMM-YYYY');
             // const urlNew = new URL(window.location);
-            
+
             // urlNew.searchParams.set('date', todayDate);
             // window.history.pushState({}, '', urlNew.toString());
 
             var map;
             var markersForMap = {};
             var airportMarkers = {};
-            var trajectoryLinesForMap = {}; 
-            var trajectoryVisibilityForMap = {}; 
+            var trajectoryLinesForMap = {};
+            var trajectoryVisibilityForMap = {};
             var allTrajectoryLines = []; // Array to store all trajectory lines
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
-          
+
             var firstLoad = 0;
 
             // var depFlightsTable = $('#departure_all').DataTable();
@@ -1148,6 +1216,8 @@
 
             //DEPARTURE
             function initializeDeparureDataTable(data) {
+                // Hide spinner when data is loaded
+                $('#departures-loading-spinner').hide();
                 depTotalRecords = data.length;
                 depFlightsTable = $('#allDeparturesFlightTable').DataTable({
                     processing: true,
@@ -1241,6 +1311,8 @@
 
             //ARRIVAL
             function initializeArrivalDataTable(data) {
+                // Hide spinner when data is loaded
+                $('#arrivals-loading-spinner').hide();
                 arrTotalRecords = data.length;
                 arrFlightsTable = $('#allArrivalsFlightTable').DataTable({
                     processing: true,
@@ -1421,10 +1493,10 @@
 
                 function updateMapWidth() {
                     const mapSection = $('#map-section');
-                    
+
                     // Remove all expansion classes first
                     mapSection.removeClass('expanded-map-one expanded-map-both');
-                    
+
                     if (arrivalsCollapsed && departuresCollapsed) {
                         // Both panels collapsed - map takes almost full width
                         mapSection.addClass('expanded-map-both');
@@ -1435,59 +1507,59 @@
                     // If neither collapsed, map returns to normal width (no class needed)
                 }
 
-$('#arrivals-toggle').on('click', function () {
-    const arrivalsSection = $('#arrivals-section');
-    const arrivalsIcon = $('#arrivals-icon');
+                $('#arrivals-toggle').on('click', function () {
+                    const arrivalsSection = $('#arrivals-section');
+                    const arrivalsIcon = $('#arrivals-icon');
 
-    arrivalsCollapsed = !arrivalsCollapsed;
+                    arrivalsCollapsed = !arrivalsCollapsed;
 
-    if (arrivalsCollapsed) {
-        arrivalsSection.addClass('collapsed');
-        arrivalsIcon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
-        $('#departures-toggle').hide(); // Hide departures-toggle
-    } else {
-        arrivalsSection.removeClass('collapsed');
-        arrivalsIcon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
-        $('#departures-toggle').show(); // Show departures-toggle
-    }
+                    if (arrivalsCollapsed) {
+                        arrivalsSection.addClass('collapsed');
+                        arrivalsIcon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
+                        $('#departures-toggle').hide(); // Hide departures-toggle
+                    } else {
+                        arrivalsSection.removeClass('collapsed');
+                        arrivalsIcon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
+                        $('#departures-toggle').show(); // Show departures-toggle
+                    }
 
-    updateMapWidth();
+                    updateMapWidth();
 
-    setTimeout(() => {
-        if (typeof map !== 'undefined') {
-            map.invalidateSize();
-        }
-    }, 350);
-});
+                    setTimeout(() => {
+                        if (typeof map !== 'undefined') {
+                            map.invalidateSize();
+                        }
+                    }, 350);
+                });
 
-$('#departures-toggle').on('click', function () {
-    const departuresSection = $('#departures-section');
-    const departuresIcon = $('#departures-icon');
+                $('#departures-toggle').on('click', function () {
+                    const departuresSection = $('#departures-section');
+                    const departuresIcon = $('#departures-icon');
 
-    departuresCollapsed = !departuresCollapsed;
+                    departuresCollapsed = !departuresCollapsed;
 
-    if (departuresCollapsed) {
-        departuresSection.addClass('collapsed');
-        departuresIcon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
-        $('#arrivals-toggle').hide(); // Hide arrivals-toggle
-    } else {
-        departuresSection.removeClass('collapsed');
-        departuresIcon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
-        $('#arrivals-toggle').show(); // Show arrivals-toggle
-    }
+                    if (departuresCollapsed) {
+                        departuresSection.addClass('collapsed');
+                        departuresIcon.removeClass('fa-chevron-right').addClass('fa-chevron-left');
+                        $('#arrivals-toggle').hide(); // Hide arrivals-toggle
+                    } else {
+                        departuresSection.removeClass('collapsed');
+                        departuresIcon.removeClass('fa-chevron-left').addClass('fa-chevron-right');
+                        $('#arrivals-toggle').show(); // Show arrivals-toggle
+                    }
 
-    updateMapWidth();
+                    updateMapWidth();
 
-    setTimeout(() => {
-        if (typeof map !== 'undefined') {
-            map.invalidateSize();
-        }
-    }, 350);
-});
+                    setTimeout(() => {
+                        if (typeof map !== 'undefined') {
+                            map.invalidateSize();
+                        }
+                    }, 350);
+                });
 
 
                 // Handle ESC key to expand all sections
-                $(document).on('keydown', function(e) {
+                $(document).on('keydown', function (e) {
                     if (e.key === 'Escape' && (arrivalsCollapsed || departuresCollapsed)) {
                         if (arrivalsCollapsed) {
                             $('#arrivals-toggle').trigger('click');
@@ -1613,7 +1685,7 @@ $('#departures-toggle').on('click', function () {
                 // Modify the airport link click handler
                 $(document).on('click', '.airport-link', function (e) {
                     e.preventDefault();
-                    
+
                     let airportId = $(this).data('airport-id');
                     let airportText = airportId === 'all' ? 'ALL' : $(this).text();
 
@@ -1723,6 +1795,9 @@ $('#departures-toggle').on('click', function () {
             }
 
             function loadFlights(updateOnly = false) {
+                // Show both spinners before loading
+                $('#arrivals-loading-spinner').show();
+                $('#departures-loading-spinner').show();
                 var date = "{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}";
                 // alert(date);
                 var flight_id = getQueryParam('flight_id');
@@ -1742,6 +1817,9 @@ $('#departures-toggle').on('click', function () {
                         airport_id: airport_id
                     },
                     success: function (data) {
+                        // Hide spinners after data is loaded
+                        $('#arrivals-loading-spinner').hide();
+                        $('#departures-loading-spinner').hide();
                         if (updateOnly && depFlightsTable) {
                             updateDataTable(data);
                         } else {
@@ -1776,7 +1854,7 @@ $('#departures-toggle').on('click', function () {
             }
 
             let flightID = getQueryParam('flight_id');
-            if (flightID) { 
+            if (flightID) {
                 hit_me(flightID);
             }
 
@@ -1817,7 +1895,7 @@ $('#departures-toggle').on('click', function () {
             //Today UTC Time
 
             function hit_me(flight_id) {
-               
+
                 // Remove active class from all timeline items
                 document.querySelectorAll('.timeline-item').forEach(item => {
                     item.classList.remove('leftPanelItemActive');
@@ -1837,8 +1915,8 @@ $('#departures-toggle').on('click', function () {
                 let url = new URL(currentUrl);
                 url.searchParams.set('flight_id', flight_id);
                 window.history.replaceState(null, null, url);
-                console.log(markersForMap,flight_id);
-                
+                console.log(markersForMap, flight_id);
+
                 // Find the marker for this flight
                 if (markersForMap[flight_id]) {
                     // Get the aircraft marker (first layer in the group)
@@ -1855,7 +1933,7 @@ $('#departures-toggle').on('click', function () {
                     markerGroup.addTo(map);
 
                     const aircraftMarker = markerGroup.getLayers()[0];
-                    
+
                     // Get saved map state from localStorage
                     let savedMapState;
                     try {
@@ -1878,7 +1956,7 @@ $('#departures-toggle').on('click', function () {
 
                     // Show trajectory for this flight
                     const flightTrajectories = allTrajectoryLines.filter(t => t.flightId === flight_id);
-                    
+
                     // First hide all trajectories
                     allTrajectoryLines.forEach(t => {
                         if (t.line && map.hasLayer(t.line)) {
@@ -2326,7 +2404,7 @@ $('#departures-toggle').on('click', function () {
                     aircraftLon = point.flight_trajectory.aircraft_position.lon;
 
                     // For single waypoint flights, use default direction logic
-                    
+
                     if (point.flight_trajectory.waypoints && point.flight_trajectory.waypoints.aircraft_rotation ===
                         234) {
                         rotation = 0; // Will be calculated using default logic below
@@ -2335,7 +2413,7 @@ $('#departures-toggle').on('click', function () {
                         rotation = point.flight_trajectory.aircraft_rotation || 0;
                         rotationSource = 'waypoint bearing';
                     }
-                   
+
                 } else {
                     // Fallback to flight position
                     aircraftLat = point.flight_position.lat;
@@ -2354,7 +2432,7 @@ $('#departures-toggle').on('click', function () {
                                 destAirport.lng
                             );
                             rotationSource = `destination ${destAirportCode}`;
-                            
+
                         }
                     }
 
@@ -2413,7 +2491,7 @@ $('#departures-toggle').on('click', function () {
                 } else {
                     image = '/aircraft.png';
                 }
-                
+
                 // Create aircraft marker with stable positioning
                 const aircraftIcon = createAircraftIcon(image);
                 const aircraftPosition = L.latLng(aircraftLat, aircraftLon);
@@ -2508,7 +2586,7 @@ $('#departures-toggle').on('click', function () {
                                     }
                                 }
                             });
-                            
+
                             // Show trajectory and waypoints for clicked aircraft
                             if (trajectoryLinesForMap[flightId]) {
                                 map.addLayer(trajectoryLinesForMap[flightId]);
@@ -2529,7 +2607,7 @@ $('#departures-toggle').on('click', function () {
 
                 return group;
             }
-           
+
             // Add aircraft markers with labels and trajectory lines to map
             flightData.forEach(function (point, index) {
                 if (point.flight_position?.lat && point.flight_position?.lon) {
@@ -2623,7 +2701,7 @@ $('#departures-toggle').on('click', function () {
                                 if (wpIndex === 0) {
                                     markerColor = '#28a745';
                                     markerWeight = 2;
-                                    markerTooltip = ` ${waypoint.flight ?  waypoint.flight : ''} - Start Point<br/>
+                                    markerTooltip = ` ${waypoint.flight ? waypoint.flight : ''} - Start Point<br/>
                                         LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
                                         ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
                                         ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
@@ -2631,7 +2709,7 @@ $('#departures-toggle').on('click', function () {
                                 } else {
                                     markerColor = '#ffc107';
                                     markerWeight = 0.25;
-                                    markerTooltip = ` ${waypoint.flight ?  waypoint.flight : ''} - Waypoint ${wpIndex + 1}<br/>
+                                    markerTooltip = ` ${waypoint.flight ? waypoint.flight : ''} - Waypoint ${wpIndex + 1}<br/>
                                         LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
                                             ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
                                         ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
@@ -2660,7 +2738,7 @@ $('#departures-toggle').on('click', function () {
                                 });
 
                                 trajectoryLinesForMap[flightId + '_waypoint_' + wpIndex] = waypointMarker;
-                                
+
                                 // Store waypoint marker in array
                                 allTrajectoryLines.push({
                                     flightId: flightId,
@@ -2696,10 +2774,10 @@ $('#departures-toggle').on('click', function () {
                     } else {
                         console.error('Invalid or unrecognized date format:', dateParam);
                     }
-                    
+
                     if (flightId) {
                         markersForMap[flightId] = markerGroup;
-                    }
+                    }
 
                 }
             });
@@ -3240,7 +3318,7 @@ display:none !important
                     const url = new URL(window.location);
                     if (airportId === 'all') {
                         url.searchParams.delete('airport_id');
-                       
+
                     } else {
                         url.searchParams.set('airport_id', airportId);
                     }
