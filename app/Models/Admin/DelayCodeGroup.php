@@ -11,6 +11,7 @@ class DelayCodeGroup extends Model
     protected $fillable = [
         'id',
         'group_name',
+        'group_local',
     ];
 
     public function delayCodes()

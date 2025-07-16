@@ -1953,6 +1953,21 @@ class AssetsController extends Controller
     {
         // Find and delete the asset
         $asset = Asset::findOrFail($id);
+        
+        // Save User Activity Here
+
+        
+        $module = Module::where('name', 'Asset')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  $asset ? $asset->asset_name : '',
+            ]
+        );
+
         $asset->delete();
 
         // Find and delete the related AssetAssignment, if it exists

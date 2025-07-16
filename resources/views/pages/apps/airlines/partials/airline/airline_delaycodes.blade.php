@@ -226,7 +226,8 @@
     </div>
 </div>
 <!-- New Group Modal -->
-<div class="modal fade" id="newGroupModal" tabindex="-1" role="dialog" aria-hidden="true">
+<div class="modal fade" id="newGroupModal" style="z-index: 99999999" tabindex="-1" role="dialog"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -374,6 +375,7 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
+           
             $('#delayCodeGroupsDropdown, #emailNotificationGroupsDropdown')
                 .select2({
                     dropdownAutoWidth: true,
@@ -419,10 +421,10 @@
             $('#descriptionLocal').val('');
             $('#explanation').val('');
             $('#explanationLocal').val('');
-            $('#delayCodeGroupsDropdown').val('');
+            $('#delayCodeGroupsDropdown').val('').trigger('change');
             $('#newGroup').val('');
             $('#newGroupLocal').val('');
-            $('#emailNotificationGroupsDropdown').val('');
+            $('#emailNotificationGroupsDropdown').val('').trigger('change');
         }
 
         $(document).ready(function() {
@@ -439,8 +441,8 @@
                 });
 
                 $('#addNewDelayButton').on('click', function() {
-                    autofillActiveAirline();
                     clearFormFields();
+                    autofillActiveAirline();
                 });
 
                 var airlineId = window.location.pathname.split('/').pop();
@@ -548,8 +550,8 @@
                                         }
                                     },
                                     {
-                                        data: 'group_local',
-                                        name: 'group_local',
+                                        data: 'groupLocal',
+                                        name: 'groupLocal',
                                         class: 'text-nowrap'
                                     },
                                     // {
@@ -953,53 +955,53 @@
 
         // Type Delay Button
 
-            $('.apply-type-btn').click(function() {
-                var selectedIds = $('.select-checkbox:checked').map(function() {
-                    return $(this).val();
-                }).get();
+        $('.apply-type-btn').click(function() {
+            var selectedIds = $('.select-checkbox:checked').map(function() {
+                return $(this).val();
+            }).get();
 
-                var group_type = $('select[name="group_type"]').val();
-                if (selectedIds.length > 0 && group_type) {
-                    $.ajax({
-                        url: "{{ route('admin.airline.delaycodes.updateType') }}",
-                        type: "POST",
-                        data: {
-                            ids: selectedIds,
-                            group_type: group_type,
-                            _token: "{{ csrf_token() }}"
-                        },
+            var group_type = $('select[name="group_type"]').val();
+            if (selectedIds.length > 0 && group_type) {
+                $.ajax({
+                    url: "{{ route('admin.airline.delaycodes.updateType') }}",
+                    type: "POST",
+                    data: {
+                        ids: selectedIds,
+                        group_type: group_type,
+                        _token: "{{ csrf_token() }}"
+                    },
 
-                        success: function(response) {
-                            if (response.success) {
-                                $('#flash-message-container').html(response.flasher);
-                                delayTable.ajax.reload();
-                                resetForm();
+                    success: function(response) {
+                        if (response.success) {
+                            $('#flash-message-container').html(response.flasher);
+                            delayTable.ajax.reload();
+                            resetForm();
 
-                            }
-                        },
-
-
-                        error: function(xhr, status, error) {
-                            console.error(xhr.responseText);
-                            renderFlasher(
-                                'error', // Type (success/error/warning/info)
-                                'Error', // Title
-                                'An error occurred while updating delay codes. Please check the console for more details.' // Message
-                            );
-                            // alert(
-                            //     'An error occurred while updating delay codes. Please check the console for more details.'
-                            // );
                         }
-                    });
-                } else {
-                    renderFlasher(
-                        'error', // Type (success/error/warning/info)
-                        'Error', // Title
-                        'Please select delay type and at least one item to apply changes.'
-                    );
+                    },
 
-                }
-            });
+
+                    error: function(xhr, status, error) {
+                        console.error(xhr.responseText);
+                        renderFlasher(
+                            'error', // Type (success/error/warning/info)
+                            'Error', // Title
+                            'An error occurred while updating delay codes. Please check the console for more details.' // Message
+                        );
+                        // alert(
+                        //     'An error occurred while updating delay codes. Please check the console for more details.'
+                        // );
+                    }
+                });
+            } else {
+                renderFlasher(
+                    'error', // Type (success/error/warning/info)
+                    'Error', // Title
+                    'Please select delay type and at least one item to apply changes.'
+                );
+
+            }
+        });
 
 
         $(document).on('click', '[id^="delaydlt-btn_"]', function() {
@@ -1075,6 +1077,10 @@
 
                             // Automatically select the newly added group
                             $('#delayCodeGroupsDropdown').val(newGroup.id).trigger('change');
+
+                            $('#editdelayCodeGroupsDropdown').append(
+                                `<option value="${newGroup.id}">${newGroup.group_name}</option>`
+                            );
 
                             // Clear the fields and close the modal
                             $('#newGroupModal').modal('hide');

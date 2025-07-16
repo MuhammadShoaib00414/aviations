@@ -670,7 +670,7 @@
                                                 <td>${name}</td>
                                                 <td>${viewButton}</td>
                                                 <td>${document.issue_date}</td>
-                                                <td>${document.viewed_at || '-'}</td>
+                                                <td class="ViewAtDate">${document.viewed_at || '-'}</td>
                                                 <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
@@ -746,6 +746,8 @@
 
                                 $(button).closest('tr').find('.StatusBadge').removeClass('badge-danger')
                                     .addClass('badge-success').text('Viewed')
+                            
+                                $(button).closest('tr').find('.ViewAtDate').html(response['view_at'])
 
                             },
                             error: function(error) {

@@ -246,9 +246,13 @@
             // Handle the edit button click and fetch license data through AJAX
             $(document).on('click', '.editLicenseBtn', function() {
                 var service_id = $(this).data('id');
+                var airline_id = $(this).data('airline');
                 $.ajax({
                     url: '/fetch-license/' + service_id,
                     type: 'GET',
+                    data: {
+                        airlineId: airline_id,
+                    },
                     beforeSend: function() {
                         // Disable the button to prevent multiple requests
                         $('.editLicenseBtn').prop('disabled', true);
@@ -264,6 +268,7 @@
                                 license.name + '</option>');
                         });
 
+                        licenseList.val(response.attachLiceses).trigger('change');
                         $('#attachlicense_id').val(service_id);
 
                         // Re-initialize Select2 for the license list
