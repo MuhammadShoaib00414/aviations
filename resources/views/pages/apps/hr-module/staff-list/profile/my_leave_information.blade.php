@@ -721,9 +721,10 @@
                 success: function(response) {
                     tbody.empty(); // Clear loading indicator
 
-                    console.log(response.leaveDetails);
+
                     if (response.leaveDetails.length > 0) {
                         response.leaveDetails.forEach(function(detail, index) {
+
                             var statusClass =
                                 'greenBtn text-light text-center rounded w-75px h-15px pb-5';
                             if (detail.status === 'Pending') {
