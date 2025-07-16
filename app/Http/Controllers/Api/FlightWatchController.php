@@ -2729,7 +2729,8 @@ private function calculateFlightInfo($schedule)
                          * */
                         createFlightSchedule($new_message);
                     } else {
-                        return response->message("Message already exist");
+                        return response()->json("Message already exist");
+                        // return response()->message("Message already exist");
                     }
                 }
             }
