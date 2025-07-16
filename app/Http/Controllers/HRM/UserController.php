@@ -322,7 +322,7 @@ class UserController extends Controller
         $employeeUser = User::find($employee->user_id);
         if ($request->demail) {
             $employeeUser->email = $request->demail;
-        } 
+        }
         //        $employeeUser->email = $request->demail;
         $employeeUser->save();
 

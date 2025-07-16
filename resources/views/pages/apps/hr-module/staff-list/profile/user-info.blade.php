@@ -459,7 +459,7 @@
                     @foreach ($genders as $gender)
                         <div class="d-flex justify-content-center align-items-center">
                             <input type="radio" id="g_{{ strtolower($gender->name) }}"
-                                value="{{ $gender->name }}" name="gender" class="h-40px"
+                                value="{{ $gender->id }}" name="gender" class="h-40px"
                                 {{ $userDetail->gender == $gender->name ? 'checked' : '' }}>
                             <label class="form-check-label bg-transparent mt-n2 fs-5 ms-2"
                                 for="g_{{ strtolower($gender->name) }}">{{ ucfirst($gender->name) }}</label>
@@ -495,17 +495,17 @@
                 success: function(response) {
                     if (response.role) {
                         $('#position_role').val(response.role
-                            .name); 
+                            .name);
                     } else {
-                        $('#position_role').val(''); 
+                        $('#position_role').val('');
                     }
                 },
                 error: function() {
-                    $('#position_role').val(''); 
+                    $('#position_role').val('');
                 }
             });
         } else {
-            $('#position_role').val(''); 
+            $('#position_role').val('');
         }
     });
 
