@@ -805,7 +805,7 @@ class FlightCommController extends Controller
 
 
         ])->select(
-            'id', 'flight_info', 'flight_datetime', 'aircraft_id', 'aircraft_type_id', 'airline_id', 'atd', 'sta', 'ata', 'std', 'departure_airport_id',
+            'id', 'flight_info', 'flight_datetime', 'aircraft_id', 'aircraft_type_id', 'airline_id', 'atd', 'sta', 'ata', 'std','eta','etd', 'departure_airport_id',
             'arrival_airport_id', 'capacity_f', 'capacity_c', 'capacity_j', 'capacity_s', 'capacity_w', 'capacity_y', 'capacity_m', 'gate',
             'pos', 'pax_a_actual', 'pax_c_actual', 'pax_w_actual', 'pax_y_actual', 'pax_inf_actual', 'pax_jmp_actual', 'pax_adults_actual', 'pax_m_actual',
             'pax_f_actual', 'pax_ch_actual', 'pax_inf_actual', 'call_sign', 'baggage', 'flight_special', 'flight_booking_status', 'flight_schedule_info', 'flight_docs_check',
@@ -1074,6 +1074,8 @@ class FlightCommController extends Controller
                     'atd' => $flight->atd,
                     'sta' => $flight->sta,
                     'ata' => $flight->ata,
+                    'eta' => $flight->eta,
+                    'etd' => $flight->etd,
                     'date' => $flight->flight_datetime,
                     'call_sign' => $flight->call_sign,
                     'gate' => $flight->gate,
@@ -1096,11 +1098,13 @@ class FlightCommController extends Controller
                 'aircraft' => $flight->aircraft ? [
                     'id' => $flight->aircraft->id,
                     'name' => $flight->aircraft->name,
-                    'aircraft_type' => $flight->aircraft->aircraftType ? [
-                        'id' => $flight->aircraft->aircraftType->id,
-                        'icao' => $flight->aircraft->aircraftType->icao,
-                    ] : null
                 ] : null,
+
+                'aircraft_type' => $flight->aircraftType ? [
+                    'id' => $flight->aircraftType->id,
+                    'icao' => $flight->aircraftType->icao,
+                ] : null,
+
 
                 'capacity' => [
                     'F' => $flight->capacity_f,

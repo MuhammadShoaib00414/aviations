@@ -131,6 +131,9 @@
                             .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
+                       fixedColumns: {
+                                    leftColumns: 2,
+                                },
                     dom: 'lfrtip',
                     buttons: [{
                             extend: 'excelHtml5',

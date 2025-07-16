@@ -5133,8 +5133,17 @@ private function calculateFlightInfo($schedule)
                 $toDate = $this->parseShortDate($l_end_date);
                 $period = CarbonPeriod::create($fromDate, $toDate);
 
-                $isExclusion = str_starts_with($columns["l_operation_days"], 'X');
-                $dayList = $isExclusion ? str_split(substr($columns["l_operation_days"], 1)) : str_split($columns["l_operation_days"]);
+                $operationDays = strtoupper($columns["l_operation_days"]);
+
+                if ($operationDays === 'D') {
+                    $isExclusion = false;
+                    $dayList = ['1', '2', '3', '4', '5', '6', '7']; // All days
+                } else {
+                    $isExclusion = str_starts_with($operationDays, 'X');
+                    $dayList = $isExclusion ? str_split(substr($operationDays, 1)) : str_split($operationDays);
+                }
+                /*$isExclusion = str_starts_with($columns["l_operation_days"], 'X');
+                $dayList = $isExclusion ? str_split(substr($columns["l_operation_days"], 1)) : str_split($columns["l_operation_days"]);*/
 
                 foreach ($period as $date) {
                     $dayOfWeek = $date->dayOfWeekIso;
@@ -5362,6 +5371,7 @@ private function calculateFlightInfo($schedule)
 
         if ($reply == 1) {
             DB::commit();
+            dispatch(new \App\Jobs\UpdateFutureFlightJob())->onQueue('update-future-flights');
             return ajax_form_response("", true, $msg);
         } else {
             DB::rollback();
@@ -5369,7 +5379,35 @@ private function calculateFlightInfo($schedule)
         }
     }
 
-    public function dateTimeToUtc($time,$date,$airport)
+    public function dateTimeToUtc($time, $date, $airport)
+    {
+        $addDay = false;
+
+        // Check if time contains +1 (e.g., "0110+1")
+        if (strpos($time, '+1') !== false) {
+            $addDay = true;
+            $time = str_replace('+1', '', $time); // Remove +1 for parsing
+        }
+
+        $hours   = substr($time, 0, 2);
+        $minutes = substr($time, 2, 2);
+
+        $localDateTime = Carbon::parse($date)->setTime($hours, $minutes);
+
+        // Add one day if needed
+        if ($addDay) {
+            $localDateTime->addDay();
+        }
+
+        // Convert to UTC if timezone exists
+        if ($airport && isset($airport->tz_database_time_zone)) {
+            $localDateTime = convertTimezone($localDateTime, $airport->tz_database_time_zone, "UTC");
+            $localDateTime = Carbon::parse($localDateTime);
+        }
+
+        return $localDateTime->format('Y-m-d H:i:s');
+    }
+    /*public function dateTimeToUtc($time,$date,$airport)
     {
         $hours   = substr($time, 0, 2);
         $minutes = substr($time, 2, 2);
@@ -5381,7 +5419,7 @@ private function calculateFlightInfo($schedule)
         }
 
         return $localDateTime->format('Y-m-d H:i:s');
-    }
+    }*/
 
     function parseShortDate($dateStr)
     {

@@ -138,46 +138,15 @@
                     </div>
                 </div>
                 <div class="row justify-content-center">
-                    <?php
-                    $currentYear = date('Y');
-                    $endYear = date('Y') - 2;
-                    ?>
-                    <div class="col mx-4 mt-4">
-                        <div>
-                            <label class="fs-7 my-0 ms-lg-9">Year</label>
-                        </div>
-                        <div class="d-flex">
-                            <input class="form-check-input w-17px h-15px mt-1-3 radio-filter1" type="radio"
-                                name="filterOption" id="radio1" data-target="#selectContainer1,#selectContainer2"
-                                style="margin-right: 8px;">
 
-                            <div id="selectContainer1" class="input-container content"
-                                style="display: none; width: 100%">
-                                <select id="yearSelect1" class="input rounded h-25px" disabled>
-                                    <option>Select</option>
-                                </select>
-                            </div>
-                            <div id="selectContainer2" class="input-container content"
-                                style="display: none; width: 100%">
-                                <select name="year[]" id="yearSelect" class="input rounded h-25px  multiselect"
-                                    multiple>
-                                    <option value="{{ $currentYear }}">{{ $currentYear }}</option>
-                                    @for ($year = $currentYear - 1; $year >= $endYear; $year--)
-                                        <option value="{{ $year }}">{{ $year }}</option>
-                                    @endfor
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col mx-4 mt-4">
+                    <div class="col me-4 mt-4">
                         <div>
                             <label class="fs-7 my-0 ms-2">Month</label>
                         </div>
 
 
                         <div class="d-flex">
-                            <div id="selectContainer3" class="input-container content"
-                                style="display: none; width: 100%">
+                            <div id="selectContainer3" class="input-container content" style="width: 100%">
                                 <select name="month[]" id="monthSelect" class="input rounded h-25px ms-2 multiselect"
                                     multiple>
                                     <option value="1">Jan</option>
@@ -202,17 +171,50 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col me-4 mt-4">
+                    <div class="col mx-4 mt-4">
                         <div>
                             <label class="fs-7 my-0 ms-2">Period</label>
                         </div>
                         <div class="d-flex">
                             <select id="periodSelect" class="input rounded h-25px">
-                                <option value="" disabled selected>Select Period</option>
+                                <option value="">Select Period</option>
 
                             </select>
                         </div>
                     </div>
+                    <?php
+                    $currentYear = date('Y');
+                    $endYear = date('Y') - 2;
+                    ?>
+                    <div class="col mx-4 mt-4">
+                        <div>
+                            <label class="fs-7 my-0 ms-lg-9">Year</label>
+                        </div>
+                        <div class="d-flex">
+                            <input class="form-check-input w-17px h-15px mt-1-3 radio-filter1" type="radio"
+                                name="filterOption" id="radio1" data-target="#selectContainer1,#selectContainer2"
+                                style="margin-right: 8px;" checked>
+
+                            <div id="selectContainer1" class="input-container content"
+                                style="display: none; width: 100%">
+                                <select id="yearSelect1" class="input rounded h-25px" disabled>
+                                    <option>Select</option>
+                                </select>
+                            </div>
+                            <div id="selectContainer2" class="input-container content" style="width: 100%">
+                                <select name="year[]" id="yearSelect" class="input rounded h-25px multiselect"
+                                    multiple>
+                                    @for ($year = $currentYear; $year >= $endYear; $year--)
+                                        <option value="{{ $year }}"
+                                            {{ $year == $currentYear ? 'selected' : '' }}>
+                                            {{ $year }}
+                                        </option>
+                                    @endfor
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="col mx-4 mt-4">
                         <div>
                             <label class="fs-7 my-0 ms-lg-9">From</label>
@@ -264,7 +266,7 @@
             </div>
         </div>
         <div class="col-sm-5 mt-1 ">
-            <div class="d-flex justify-content-end exportBtns pe-9">
+            <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
@@ -669,19 +671,19 @@
                 });
 
 
+                $('.multiselect').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+                    search: true,
+                    selectAll: true
+                });
             })
 
             // Initialize the multiselect
 
-            $('.multiselect').multiselect({
-                columns: 1,
-                texts: {
-                    placeholder: 'Select',
-                    search: 'Search'
-                },
-                search: true,
-                selectAll: true
-            });
 
 
 
@@ -886,7 +888,7 @@
                         order: [
                             [0, 'asc']
                         ],
-                        
+
                     })
                 }
 
@@ -1189,8 +1191,8 @@
                 });
 
                 $(document).ready(function() {
-                    $('#selectContainer1').show();
-                    $('#selectContainer4').show();
+                    //$('#selectContainer1').show();
+                    // $('#selectContainer4').show();
 
                     $('input[name="filterOption"]').on('change', function() {
                         // Hide all content

@@ -1,9 +1,5 @@
 @push('styles')
     <style>
-        .user-label.aircraft_type {
-            z-index: 9999;
-        }
-
         .editBtn-sla {
             background-color: rgb(240, 160, 11);
             color: white;
@@ -1704,46 +1700,7 @@
 @push('scripts')
     <script>
         $(document).ready(function () {
-            // $('.select2-aircraft').select2({
-            //     placeholder: "Select Aircraft Type",
-            //     allowClear: true,
-            //     width: '100%',
-            //     dropdownParent: $('#serviceSettingModal') // Replace this with your actual modal ID
-            // }).on('select2:select', function (e) {
-            //     const selected = e.params.data.id;
-            //     const $this = $(this);
-            //
-            //     if (selected === 'select-all') {
-            //         $this.find('option:not([value="select-all"])').prop('selected', true);
-            //         $this.trigger('change.select2');
-            //     }
-            // }).on('select2:unselect', function (e) {
-            //     const unselected = e.params.data.id;
-            //     const $this = $(this);
-            //
-            //     if (unselected !== 'select-all') {
-            //         $this.find('option[value="select-all"]').prop('selected', false);
-            //         $this.trigger('change.select2');
-            //     }
-            // });
 
-            // $('.select2-aircraft').select2({
-            //     placeholder: "Select A/C Type",
-            //     allowClear: true,
-            //     dropdownAutoWidth: true,
-            //     dropdownParent: $('#serviceSettingModal')
-            // });
-            //
-            // $('.select2-aircraft').on('select2:select', function(e) {
-            //     const selectedValue = e.params.data.id;
-            //     const $select = $(this);
-            //
-            //     if (selectedValue === 'select-all') {
-            //         $select.find('option:not([value="select-all"])').prop('selected', true);
-            //         $select.find('option[value="select-all"]').prop('selected', false);
-            //         $select.trigger('change');
-            //     }
-            // });
 
             $('.select2-aircraft').select2({
                 placeholder: "Select A/C Type",
@@ -3584,11 +3541,11 @@
                 });
             }
 
-// 🔁 Trigger on change
+          // 🔁 Trigger on change
             $('#airportIds').on('change', fetchServicesFromAirports);
-   //
-   // // 🔁 Also trigger on opening dropdown (click)
-   //          $('#airportIds').on('select2:opening', fetchServicesFromAirports);
+
+           // // 🔁 Also trigger on opening dropdown (click)
+           //          $('#airportIds').on('select2:opening', fetchServicesFromAirports);
 
         });
         var airlineId = window.location.pathname.split('/').pop();
@@ -5777,7 +5734,7 @@
             });
 
             $(document).on('submit', '#serviceSettingForm', function(e) {
-                console.log('as');
+
                 e.preventDefault();
                 // Get Service Type
                 const serviceType = $('#current_service_type').val();
