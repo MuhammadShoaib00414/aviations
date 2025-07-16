@@ -444,6 +444,15 @@
                 background: none !important;
                 border: none !important;
             }
+            .flightStandard.dep:hover {
+    background-color: #f0f0f01a;
+    border: 1px solid #57575700;
+    cursor: pointer;
+}
+.bg-info-block:hover {
+    background-color: #d0e9ff !important;
+    border-color: #3399ff !important;
+}
         </style>
     @endpush
 

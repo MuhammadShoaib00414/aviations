@@ -191,26 +191,6 @@
             </div> --}}
             <div class=" col-lg-3 col-xl-3 px-0 my-2 col-sm-6">
 
-                {{-- <button id="resetDraff" type="submit"
-                    class="submitButton h-30px submitButton-red d-flex justify-content-between  align-items-center  float-end ">Reset<i
-                        class="fa-save fa-solid"></i></button>
-                <button id="saveDraff" type="submit"
-                    class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Save<i
-                        class="fa-save fa-solid"></i></button>
-                <button id="publishData" type="submit"
-                    class="submitButton h-30px submitButton-blue d-flex justify-content-between  align-items-center  float-end ">Publish<i
-                        class="fa-save fa-solid"></i></button>
-                <button id="autoAssign" type="submit"
-                    class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Assign<i
-                        class="fa-save fa-solid"></i></button> --}}
-                {{-- <button id="autoEmployee" type="submit"
-                    class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Allocate
-                    Employee<i class="fa-save fa-solid"></i></button>
-                <button id="autoGenerate" type="submit"
-                    class="submitButton h-30px submitButton-green d-flex justify-content-between  align-items-center  float-end ">Generate<i
-                        class="fa-save fa-solid"></i></button> --}}
-                <!-- Allocate Employee Button -->
-                <!-- Allocate Employee Button -->
                 <button id="autoEmployee" type="submit"
                     class="submitButton h-35px submitButton-blue d-flex justify-content-center align-items-center float-end"
                     style="width: 180px;">
@@ -224,6 +204,11 @@
                     <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Generate
                 </button>
 
+                <button id="" type="button"
+                    class="submitButton h-35px submitButton-red d-flex justify-content-center align-items-center float-end"
+                    style="width: 120px;">
+                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Emp Details
+                </button>
                 {{-- <div class="input-group">
                     <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
