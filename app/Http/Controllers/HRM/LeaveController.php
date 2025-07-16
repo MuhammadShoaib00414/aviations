@@ -210,7 +210,7 @@ class LeaveController extends Controller
     public function store(Request $request)
     {
 
-        //         dd($request->all());
+//                 dd($request->all());
 
 
         // if (\Auth::user()->can('Create Leave')) {
@@ -337,6 +337,7 @@ class LeaveController extends Controller
 
 
             $leaveApproved = LeaveHierarchy::where('position_id', $request->designation_id)->first();
+//            dd($leaveApproved);
             if ($leaveApproved) {
                 $leave_approved_by = Position::where('name', $leaveApproved->leave_approved_by)->first();
                 $final_approver = Position::where('name', $leaveApproved->final_approver)->first();
@@ -355,9 +356,10 @@ class LeaveController extends Controller
                 }
 
                 // Fetch employees based on positions
-                $employee1 = HRMEmployee::where('designation_id', $leave_approved_by->id)->first();
-                $employee2 = HRMEmployee::where('designation_id', $final_approver->id)->first();
-                $employee3 = HRMEmployee::where('designation_id', $leave_override->id)->first();
+                $employee1 = HRMEmployee::where('designation_id', $leave_approved_by->id)->where('airport_id', auth()->user()->airport_id)->select('user_id')->first();
+
+                $employee2 = HRMEmployee::where('designation_id', $final_approver->id)->where('airport_id', auth()->user()->airport_id)->select('user_id')->first();
+                $employee3 = HRMEmployee::where('designation_id', $leave_override->id)->where('airport_id', auth()->user()->airport_id)->select('user_id')->first();
                 // Fetch employees in those positions
 
 
@@ -442,7 +444,7 @@ class LeaveController extends Controller
     // app/Http/Controllers/LeaveController.php
     public function getLeaveDetails($leaveId)
     {
-
+//         dd($leaveId);
         // Retrieve all reviews related to the specified leave ID
         $reviews = LeaveLog::with('user', 'leave')->where('leave_id', $leaveId)->get();
         if ($reviews->isEmpty()) {
@@ -468,6 +470,7 @@ class LeaveController extends Controller
                 $status = $review->status;
             }
 
+//            dd($status);
             return [
                 'no' => $review->id,
                 'pending_with' => $review->user->name,
@@ -2519,12 +2522,16 @@ class LeaveController extends Controller
         $final_approver = LeaveApproval::where('final_approver', $userId)->exists();
         $isOverrideApprover = LeaveApproval::where('leave_override', $userId)->exists();
 
+//        dd($isFirstApprover, $final_approver, $isOverrideApprover);
+
+
 
         // Fetch appropriate leave approvals
         if ($final_approver) {
             $leaveApprovals = LeaveApproval::where('final_approver', $userId)
                 ->where('status', 'Approved')
                 ->where('level', 2)
+                ->orWhere('level', 1)
                 ->when($fromDate && $toDate, function ($query) use ($fromDate, $toDate) {
                     $query->whereHas('leave', function ($leaveQuery) use ($fromDate, $toDate) {
                         $leaveQuery->where(function ($q) use ($fromDate, $toDate) {
@@ -2546,7 +2553,9 @@ class LeaveController extends Controller
                 ->with(['leave', 'leave.employee.airport', 'leave.leaveType'])
                 ->orderBy('id', 'desc')
                 ->get();
+          
         } else {
+
             $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
                 $query->where('leave_approved_by', $userId)
                     ->orWhere('final_approver', $userId)
@@ -2916,7 +2925,12 @@ class LeaveController extends Controller
             // Custom status badge logic based on user role and approval level
             $status = $leaveApproval->status;
 
-            if ($final_approver && $leaveApproval->level == 1 && $status == 'Approved') {
+
+
+            if ((int) $leaveApproval->leave_approved_by === (int) $leaveApproval->final_approver) {
+                $statusBadge = '<div class="greenBtn text-light text-center rounded w-75px cursor-pointer"
+                            data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">Approved</div>';
+            } elseif ($final_approver && $leaveApproval->level == 1 && $status == 'Approved') {
                 $statusBadge = '<div class="editBtn h-15px pb-5 text-light text-center rounded w-75px cursor-pointer"
                             data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="' . $leave->id . '">Pending</div>';
             } else {
