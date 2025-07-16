@@ -1932,9 +1932,11 @@ class SlaController extends Controller
 
 
         // Exclude the used services
+
         $services = Service::whereNotIn('id', $usedServiceIds)
             ->select('id', 'abbr')
             ->get();
+
 
         return response()->json([
             'services' => $services

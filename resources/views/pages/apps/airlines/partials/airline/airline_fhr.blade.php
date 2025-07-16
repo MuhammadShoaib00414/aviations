@@ -50,12 +50,20 @@
                                 data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
                                 multiple="multiple">
                                 <option value="select-all">Select All</option>
-                                @foreach ($airport1 as $codes)
-                                    <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
-                                        data-iata="{{ $codes->iata_code }}"    {{ count($airport1) === 1 ? 'selected' : '' }}>
-                                        {{ $codes->icao_code }} | {{ $codes->iata_code }}
+
+                                @foreach ($mapping_airline_airports as $mapping)
+                                    <option value="{{ $mapping->airport->id }}" data-icao="{{ $mapping->airport->icao_code }}"
+                                            data-iata="{{ $mapping->airport->iata_code }}" {{ count($mapping_airline_airports) === 1 ? 'selected' : '' }}>
+                                        {{ $mapping->airport->icao_code }} | {{ $mapping->airport->iata_code }}
                                     </option>
                                 @endforeach
+
+{{--                                @foreach ($airport1 as $codes)--}}
+{{--                                    <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"--}}
+{{--                                        data-iata="{{ $codes->iata_code }}"    {{ count($airport1) === 1 ? 'selected' : '' }}>--}}
+{{--                                        {{ $codes->icao_code }} | {{ $codes->iata_code }}--}}
+{{--                                    </option>--}}
+{{--                                @endforeach--}}
                             </select>
                         </div>
                     </div>
@@ -343,12 +351,20 @@
                             data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true"
                             multiple="multiple">
                             <option value="select-all">Select All</option>
-                            @foreach ($airport1 as $codes)
-                                <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"
-                                    data-iata="{{ $codes->iata_code }}">
-                                    {{ $codes->iata_code }} | {{ $codes->icao_code }}
+
+                            @foreach ($mapping_airline_airports as $mapping)
+                                <option value="{{ $mapping->airport->id }}" data-icao="{{ $mapping->airport->icao_code }}"
+                                        data-iata="{{ $mapping->airport->iata_code }}" {{ count($mapping_airline_airports) === 1 ? 'selected' : '' }}>
+                                    {{ $mapping->airport->icao_code }} | {{ $mapping->airport->iata_code }}
                                 </option>
                             @endforeach
+
+{{--                            @foreach ($airport1 as $codes)--}}
+{{--                                <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"--}}
+{{--                                    data-iata="{{ $codes->iata_code }}">--}}
+{{--                                    {{ $codes->iata_code }} | {{ $codes->icao_code }}--}}
+{{--                                </option>--}}
+{{--                            @endforeach--}}
                         </select>
                     </div>
                     <div class="col-lg-3 col-sm-6 mt-4 ">
