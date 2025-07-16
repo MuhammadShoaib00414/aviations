@@ -117,12 +117,102 @@
                     </a>
                 </div>
                 <div class="modal-footer py-4">
+                    <button type="button"
+                        class="submitButton h-30px me-2 d-flex w-100px justify-content-between align-items-center"
+                        data-bs-toggle="modal" data-bs-target="#addDistance">Distance <i class="fa-arrow-right fa-solid"></i></button>
                     <button type="submit"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
                             class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </form>
+    </div>
+</div>
+<div class="modal fade" id="addDistance" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="">Add Distance</span>
+                    </h5>
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="w-100 text-center">From</label>
+                        </div>
+                        <div class="col-3">
+                            <label class="w-100 text-center">To</label>
+                        </div>
+                        <div class="col-4">
+                            <label class="w-100 text-center">Distance</label>
+                        </div>
+                        <div class="col-2">
+                            <label class="w-100 text-center">Add</label>
+                        </div>
+                    </div>
+                    <div class="row mt-7">
+                        <div class="col-3">
+                            <select class="input rounded h-25px"></select>
+                        </div>
+                        <div class="col-3">
+                            <select class="input rounded h-25px"></select>
+                        </div>
+                        <div class="col-4">
+                           <input class="input rounded h-25px"/>
+                        </div>
+                        <div class="col-2 d-flex justify-content-center">
+                            <a href="javascript:void(0)"
+                                class="button border-0 bg-transparent h-25px w-25px" style="padding-left: 0.05rem">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                    <path
+                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                        stroke-width="1.5"></path>
+                                    <path d="M8 12H16" stroke-width="1.5"></path>
+                                    <path d="M12 16V8" stroke-width="1.5"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="row mt-7">
+                        <div class="col-3">
+                            <select class="input rounded h-25px"></select>
+                        </div>
+                        <div class="col-3">
+                            <select class="input rounded h-25px"></select>
+                        </div>
+                        <div class="col-4">
+                           <input class="input rounded h-25px"/>
+                        </div>
+                        <div class="col-2 d-flex justify-content-center">
+                            <a href="javascript:void(0)"
+                                class="button border-0 bg-transparent h-25px w-25px" style="padding-left: 0.05rem">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                    <path
+                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                        stroke-width="1.5"></path>
+                                    <path d="M8 12H16" stroke-width="1.5"></path>
+                                    <path d="M12 16V8" stroke-width="1.5"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer py-4">
+                    <button type="button"
+                        class="submitButton h-30px submitButton-red me-2 d-flex justify-content-between align-items-center"
+                        data-bs-toggle="modal" data-bs-target="#addTerminalModal">Back <i class="fa-arrow-left fa-solid"></i></button>
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                            class="fa-save fa-solid"></i></button>
+                </div>
+            </div>
     </div>
 </div>
 <div class="modal fade" id="editAirportsModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
