@@ -30,6 +30,8 @@ class Kernel extends ConsoleKernel
         $schedule->command('email:check')->everyTwoMinutes();
         $schedule->command('update:expired-announcements')->daily();
         $schedule->command('flight:scrape-flight-position')->everyFifteenMinutes();
+
+        $schedule->command('flight:arrived-flight-position')->everyMinute();
        
         // if (env('TYPE') === 'DH') {
         //     // Schedule aircraft scraping command to run once daily
