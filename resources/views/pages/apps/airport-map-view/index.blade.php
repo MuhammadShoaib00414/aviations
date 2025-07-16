@@ -2598,6 +2598,7 @@
                                 }
                             });
                             trajectoryVisibilityForMap[flightId] = true;
+                            hit_me(flightId);
                         }
                     }
 
