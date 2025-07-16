@@ -196,7 +196,7 @@
                                         name="departmentSelect[]" data-close-on-select="false"
                                         data-placeholder="Select Departments" data-allow-clear="true"
                                         multiple="multiple">
-                                        <option value="">Select Department</option>
+                                        <option value="select-all">Select All</option>
                                         @foreach ($departments as $department)
                                             <option value="{{ $department->id }}"
                                                 {{ isset($library->readAndSign->first()->department_id) && $library->readAndSign->first()->department_id == $department->id ? 'selected' : '' }}>
@@ -208,8 +208,10 @@
 
                                 <div class="col-12 d-flex mt-7">
                                     <label class="w-150px" for="positionSelect">Position</label>
-                                    <select class="input rounded" id="positionSelect" multiple="multiple">
-                                        <option value="">Select Position</option>
+                                    <select class="input rounded" id="positionSelect"
+                                        data-placeholder="Select Position" data-close-on-select="false"
+                                        data-allow-clear="true" multiple="multiple">
+                                        <option value="select-all">Select All</option>
                                         @foreach ($positions as $position)
                                             <option value="{{ $position->id }}"
                                                 {{ isset($library->readAndSign->first()->position_id) && in_array($position->id, $library->readAndSign->pluck('position_id')->toArray()) ? 'selected' : '' }}>
@@ -221,8 +223,10 @@
 
                                 <div class="col-12 d-flex mt-7">
                                     <label class="w-150px" for="employeeSelect">Employee</label>
-                                    <select class="input rounded" id="employeeSelect" multiple="multiple">
-                                        <option value="">Select Employee</option>
+                                    <select class="input rounded" id="employeeSelect"
+                                        data-placeholder="Select Employee" data-close-on-select="false"
+                                        data-allow-clear="true" multiple="multiple">
+                                        <option value="select-all">Select All</option>
                                         @foreach ($employees as $employee)
                                             <option value="{{ $employee->id }}"
                                                 {{ isset($library->readAndSign) && $library->readAndSign->pluck('employee_id')->contains($employee->id) ? 'selected' : '' }}>
@@ -265,26 +269,44 @@
 
             $(document).ready(function() {
                 $('#departmentSelect').select2({
-                    placeholder: "Select Deparment",
+                    dropdownParent: $('#readAndsignModal'),
+                    placeholder: 'Select Department'
+                });
+                $('#departmentSelect').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]')
+                            .prop('selected',
+                                true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
                 });
 
                 $('#departmentSelect').on('change', function() {
                     const $select = $(this);
                     const allOptions = $select.find('option:not([value="select-all"])');
-                    const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                    const selectedOptions = $select.find(
+                        'option:not([value="select-all"]):selected').length;
                     const allSelected = selectedOptions === allOptions.length;
                     console.log(selectedOptions);
 
                     if (allSelected) {
-                        $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                        $select.find('option[value="select-all"]').prop('selected', true)
+                            .text("Select All");
                     } else {
-                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
                     }
 
-                    const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option
+                        .selected);
 
                     if (anyOptionUnselected) {
-                        $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
                     }
 
                     if (selectedOptions > 0) {
@@ -295,6 +317,109 @@
                         $select.next('span.select2').find('ul').html('');
                     }
                 });
+
+                $('#positionSelect').select2({
+                    dropdownParent: $('#readAndsignModal'),
+                    placeholder: 'Select Position'
+                });
+
+                $('#positionSelect').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]')
+                            .prop('selected',
+                                true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#positionSelect').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find(
+                        'option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+                    console.log(selectedOptions);
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true)
+                            .text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option
+                        .selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+
+                $('#employeeSelect').select2({
+                    dropdownParent: $('#readAndsignModal'),
+                    placeholder: 'Select Employee'
+                });
+
+                $('#employeeSelect').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]')
+                            .prop('selected',
+                                true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#employeeSelect').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find(
+                        'option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+                    console.log(selectedOptions);
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true)
+                            .text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option
+                        .selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+
                 $('#folder_id').select2({
                     placeholder: "Select Folder",
                 });
@@ -625,21 +750,21 @@
                 });
 
                 // Initialize Select2 for multiple selections
-                $('#positionSelect').select2({
-                    width: '100%',
-                    multiple: true,
-                    placeholder: 'Select Positions'
-                });
-                $('#employeeSelect').select2({
-                    width: '100%',
-                    multiple: true,
-                    placeholder: 'Select Employees'
-                });
+                // $('#positionSelect').select2({
+                //     width: '100%',
+                //     multiple: true,
+                //     placeholder: 'Select Positions'
+                // });
+                // $('#employeeSelect').select2({
+                //     width: '100%',
+                //     multiple: true,
+                //     placeholder: 'Select Employees'
+                // });
 
                 // When a department is selected, load the related positions
                 $('#departmentSelect').change(function() {
                     let departmentId = $(this).val();
-                    if (departmentId) {
+                    if (departmentId.length > 0) {
                         $.ajax({
                             url: '/positions-by-department', // Direct URL instead of route name
                             method: 'GET',
@@ -649,12 +774,22 @@
                             success: function(positions) {
                                 let positionDropdown = $('#positionSelect');
                                 positionDropdown.empty();
+                                positionDropdown.append(
+                                    '<option value="select-all">Select All</option>'
+                                );
+
                                 $.each(positions, function(key, position) {
                                     positionDropdown.append('<option value="' + position
                                         .id + '">' + position.name + '</option>');
                                 });
                             }
                         });
+                    } else {
+                        let positionDropdown = $('#positionSelect');
+                        positionDropdown.empty();
+
+                        let employeeDropdown = $('#employeeSelect');
+                        employeeDropdown.empty();
                     }
                 });
 
@@ -666,17 +801,25 @@
                             url: '/employees-by-positions', // Direct URL instead of route name
                             method: 'GET',
                             data: {
-                                position_ids: positionIds
+                                position_ids: positionIds,
+                                airportId : $('#locations').val(),
                             },
                             success: function(employees) {
                                 let employeeDropdown = $('#employeeSelect');
                                 employeeDropdown.empty();
+                                employeeDropdown.append(
+                                    '<option value="select-all">Select All</option>'
+                                );
                                 $.each(employees, function(key, employee) {
                                     employeeDropdown.append('<option value="' + employee
                                         .id + '">' + employee.name + '</option>');
                                 });
                             }
                         });
+                    } else {
+
+                        let employeeDropdown = $('#employeeSelect');
+                        employeeDropdown.empty();
                     }
                 });
 

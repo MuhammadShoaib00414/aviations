@@ -19,6 +19,85 @@
     @endif
 @endCan
 
+<div class="container">
+    <div class="card-body py-3 px-5">
+        <div class="row">
+            <h4 class="text-muted">Filter Criteria</h4>
+            <hr class="m-0">
+            <div class="col-lg-2 col-sm-6 mt-4 ">
+                <div>
+                    <label class="fhrLabel fs-7 my-0 ms-2">Flight Type</label>
+                </div>
+                <div class="d-flex">
+                    <select class="input rounded h-25px" id="flight_filter_field" name="flight_filter_field[]"
+                        data-close-on-select="false" data-placeholder="Select Flight Type" data-allow-clear="true"
+                        multiple="multiple">
+                        <option value="select-all">Select All</option>
+                        @foreach ($flighttypes ?? [] as $flighttype)
+                            <option value="{{ $flighttype->id }}"> {{ $flighttype->code }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <div class="card-footer p-3">
+        <div class="row">
+            <div class="col-lg-6 col-sm-6 ">
+                <div class="d-flex  pe-2 ">
+                    <button type="submit" id="reset_flight_Number"
+                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5">
+                        Reset
+                        <i class="fa-refresh  fa-solid"></i> </button>
+                    <button type="submit" id="generate_flight_Number"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center mx-0 w-95px">
+                        Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
+                            viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
+                            preserveAspectRatio="xMidYMid meet">
+
+                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
+                                <path
+                                    d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
+                                            40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
+                                            -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
+                                            20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
+                                            45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
+                                            -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
+                                            293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
+                                </path>
+                                <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
+                                            49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
+                                            -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
+                                            96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
+                                            -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
+                                            24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
+                                            -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
+                                            115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
+                                <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
+                                            -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
+                                            -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
+                                            -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
+                                            202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
+                                            105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
+                                            154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
+                                            -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
+                                            -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
+                                            23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z">
+                                </path>
+                            </g>
+                        </svg>
+                    </button>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
 @can('Airline Detail Flight Numbers Delete')
     @if ($mode === 'edit')
         <div class="row mt-2">
@@ -220,8 +299,9 @@
 
                 </div>
                 <div class="modal-footer">
-                       <button type="submit"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px">Save Changes
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px">Save
+                        Changes
                         <i class="fa-save fa-solid"></i></button>
                 </div>
             </form>
@@ -244,6 +324,51 @@
                 dropdownAutoWidth: true,
                 templateResult: formatOption,
                 templateSelection: formatSelection
+            });
+
+            $('#flight_filter_field').select2({
+                dropdownAutoWidth: true,
+                closeOnSelect: false
+            });
+
+            $('#flight_filter_field').on('select2:select', function(e) {
+                const selectedValue = e.params.data.id;
+                const $select = $(this);
+                if (selectedValue === "select-all") {
+
+                    $select.find('option').not(':selected').not('[value="select-all"]').prop(
+                        'selected',
+                        true);
+                    $select.trigger('change');
+                    $select.select2("close");
+                }
+            });
+
+            $('#flight_filter_field').on('change', function() {
+                const $select = $(this);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.find('option:not([value="select-all"]):selected').length;
+                const allSelected = selectedOptions === allOptions.length;
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true).text("Select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+
+                if (anyOptionUnselected) {
+                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                    );
+                } else {
+                    $select.next('span.select2').find('ul').html('');
+                }
             });
 
             $('#departure_airport').select2({
@@ -315,6 +440,8 @@
                 if ($.fn.DataTable.isDataTable('#kt_table_flightNum')) {
                     $('#kt_table_flightNum').DataTable().destroy();
                 }
+                let FlightType = $('#flight_filter_field').val();
+
                 FlightNumberTable = $('#kt_table_flightNum').DataTable({
                     fixedColumns: {
                         leftColumns: 3
@@ -377,7 +504,8 @@
                     ajax: {
                         url: "{{ route('admin.flight-number.index') }}",
                         data: {
-                            airline_id: airlineId
+                            airline_id: airlineId,
+                            FlightType : FlightType,
                         },
                         data1: function(d) {
                             d.airline_id = airlineId;
@@ -478,6 +606,16 @@
                 initializeFlightNumberDataTable();
             });
 
+            $('#generate_flight_Number').on('click', function() {
+                initializeFlightNumberDataTable();
+            })
+
+            $('#reset_flight_Number').on('click', function() {
+                $('#flight_filter_field').val('').trigger('change');
+                initializeFlightNumberDataTable();
+
+            })
+
             //Bulk Delete Begin
             $('.FlightNumberAllChecked').on('change', function() {
                 console.log("Select All Checkbox Changed");
@@ -518,7 +656,7 @@
                         type: 'DELETE',
                         data: {
                             ids: selectedIds,
-                            airlineId:airlineId
+                            airlineId: airlineId
                         },
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

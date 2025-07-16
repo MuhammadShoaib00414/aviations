@@ -66,9 +66,6 @@
                                 <th rowspan="2" class="px-5">Library</th>
                                 <th rowspan="2" class="px-5">Station</th>
                                 <th rowspan="2" class="px-5 text-nowrap">View Staff</th>
-                                <th rowspan="2" class="px-5">Departments</th>
-                                <th rowspan="2" class="px-5">Positions</th>
-                                <th rowspan="2" class="px-5">Staff</th>
                                 <th colspan="2" class="px-5">Created</th>
                             </tr>
                             <tr class="align-middle">
@@ -179,21 +176,6 @@
                         }
                     },
                     {
-                        data: 'department',
-                        name: 'department',
-                        class: 'text-nowrap'
-                    },
-                    {
-                        data: 'position',
-                        name: 'position',
-                        class: 'text-nowrap'
-                    },
-                    {
-                        data: 'staff',
-                        name: 'staff',
-                        class: 'text-nowrap'
-                    },
-                    {
                         data: 'user_name',
                         name: 'user_name',
                         class: 'text-nowrap'
@@ -207,7 +189,7 @@
 
 
                 order: [
-                    [8, 'desc']
+                    [5, 'desc']
                 ],
                 rowCallback: function(row, data, index) {
                     // Indexing starts from 1, so we add 1 to the index for correct numbering

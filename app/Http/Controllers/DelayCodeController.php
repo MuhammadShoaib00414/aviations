@@ -76,7 +76,7 @@ class DelayCodeController extends Controller
                 ->select('*')
                 ->get();
             $delayCodeGroupIds = $data->pluck('delay_code_group_id')->unique()->toArray();
-            $delayCodeGroups = DelayCodeGroup::whereIn('id', $delayCodeGroupIds)->get(['id', 'group_name']);
+            $delayCodeGroups = DelayCodeGroup::whereIn('id', $delayCodeGroupIds)->get(['id', 'group_name','group_local']);
             $airlineIds = $data->pluck('airline')->unique()->toArray();
             $airlines = Airline::whereIn('id', $airlineIds)->get();
 
@@ -93,6 +93,8 @@ class DelayCodeController extends Controller
                 $currentDelayGroup = $delayCodeGroups->where('id', $row->delay_code_group_id)->first();
                 $group = $currentDelayGroup ? $currentDelayGroup->group_name : '';
                 $row->group = $group;
+                $groupLocal = $currentDelayGroup && $currentDelayGroup->group_local ? $currentDelayGroup->group_local : '';
+                $row->groupLocal = $groupLocal;
             }
             foreach ($data as $row) {
                 $currentAirline = $airlines->where('id', $row->airline)->first();
@@ -114,6 +116,9 @@ class DelayCodeController extends Controller
                 })
                 ->addColumn('group', function ($row) {
                     return $row->group;
+                })
+                ->addColumn('groupLocal', function ($row) {
+                    return $row->groupLocal;
                 })
                 ->addColumn('email_notification_group', function ($row) {
                     return $row->email_notification_group;
