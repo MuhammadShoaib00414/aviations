@@ -684,18 +684,38 @@
         }
 
         function customMethod(date, airline = [], airport = 0, group_id = 0) {
-
             $('#flightMessages').find('tbody').empty();
-            let start_date = date + " 00:00:00";
-            let end_date = date + " 23:59:59";
 
-            if (staff_timeline_range === 12) {
-                start_date = date + " 00:00:00";
-                end_date = date + " 11:59:59";
-            } else if (staff_timeline_range === 16) {
-                start_date = date + " 00:00:00";
-                end_date = date + " 15:59:59";
-            }
+            //  // Calculate timeline range based on configuration
+                const timeObj = timeline.getVisibleChartRange();
+                const timelineBaseDate = moment(timeObj.start).format("YYYY-MM-DD");
+                // let start_date = date ? `${date} 00:00:00` : moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss");
+
+                let start_time = moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss");
+
+                let start_date = start_time ? start_time : `${date} 00:00:00`;
+                let end_date = date ? `${date} 23:59:59` : moment(timeObj.end).format("YYYY-MM-DD HH:mm:ss");
+
+                console.log(start_date,end_date);
+                // if (timeline_range === 12) {
+                //     start_date = `${timelineBaseDate} 00:00:00`;
+                //     end_date = `${timelineBaseDate} 11:59:59`;
+                // } else if (timeline_range === 16) {
+                //     start_date = `${timelineBaseDate} 00:00:00`;
+                //     end_date = `${timelineBaseDate} 15:59:59`;
+                // }
+
+
+            // let start_date = date + " 00:00:00";
+            // let end_date = date + " 23:59:59";
+
+            // if (staff_timeline_range === 12) {
+            //     start_date = date + " 00:00:00";
+            //     end_date = date + " 11:59:59";
+            // } else if (staff_timeline_range === 16) {
+            //     start_date = date + " 00:00:00";
+            //     end_date = date + " 15:59:59";
+            // }
 
             let formattedStartDate = formatDateString(start_date);
             let formattedEndDate = formatDateString(end_date);

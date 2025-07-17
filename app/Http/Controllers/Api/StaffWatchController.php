@@ -835,8 +835,10 @@ class StaffWatchController extends Controller
     public function getSequenceTimelineData(Request $request)
     {
 
-        $startDate              = Carbon::parse($request->get('start_date'));
-        $endDate                = Carbon::parse($request->get('end_date'));
+        // $startDate              = Carbon::parse($request->get('start_date'));
+        // $endDate                = Carbon::parse($request->get('end_date'));
+        $startDate = Carbon::parse($request->get('start_date'))->setTime(0, 0, 0);         // 00:00:00
+        $endDate = Carbon::parse($request->get('end_date'))->setTime(11, 59, 59);          // 11:59:59
         $jsonData               = [];
         $airport_id             = $request->get('airport');
 
@@ -848,6 +850,7 @@ class StaffWatchController extends Controller
             ->whereBetween('date', [$startDate, $endDate])
             ->orderBy('row')
             ->get();
+            // dd($startDate,$endDate,$roster_services);
         $airportId      = Airport::where('id', $airport_id)->first();
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         if ($roster_services) {
