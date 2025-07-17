@@ -2881,7 +2881,7 @@ $('#departures-toggle').on('click', function () {
                 }
                 .flight-label .fs-8,
                 .flight-label .last_updated_date_class {
-                    background: rgba(0, 0, 0, 0.35) !important;
+                    background: rgba(0, 0, 0, 0.20) !important;
                     color: #003593 !important;
                     border-radius: 4px;
                     font-size: 11px;
@@ -2913,7 +2913,7 @@ $('#departures-toggle').on('click', function () {
                     width: 0;
                     height: 0;
                     border-left: 11px solid transparent;
-                    border-bottom: 9px solid #939393; /* Approx. solid version of rgba(0,0,0,0.35) */
+                    border-bottom: 9px solid #c2c2c2; /* Approx. solid version of rgba(0,0,0,0.35) */
                     transform: rotate(61deg);
                     z-index: 99;
                     pointer-events: none;

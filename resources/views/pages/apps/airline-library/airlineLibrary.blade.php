@@ -143,17 +143,17 @@
 
             <hr class="my-2">
             <ul class="menu flex-column" role="tablist">
-                <li class="BlueBg text-white rounded h-40px fw-bold fs-5 text-center" role="presentation"><a
+                <li class="BlueBg text-white rounded h-50px fs-4 fw-bold mt-5" role="presentation"><a
                         data-bs-toggle="tab" href="#airline-libraryTab" aria-selected="true" role="tab"
                         tabindex="-1" id="airline-library"
-                        class="px-4 pt-3 pb-2 d-flex align-items-center text-decoration-none text-white text-center allAirlinedoc">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-20px me-4"
+                        class="px-4 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white allAirlinedoc">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-20px"
                             fill="white">
                             <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                             <path
                                 d="M482.3 192c34.2 0 93.7 29 93.7 64c0 36-59.5 64-93.7 64l-116.6 0L265.2 495.9c-5.7 10-16.3 16.1-27.8 16.1l-56.2 0c-10.6 0-18.3-10.2-15.4-20.4l49-171.6L112 320 68.8 377.6c-3 4-7.8 6.4-12.8 6.4l-42 0c-7.8 0-14-6.3-14-14c0-1.3 .2-2.6 .5-3.9L32 256 .5 145.9c-.4-1.3-.5-2.6-.5-3.9c0-7.8 6.3-14 14-14l42 0c5 0 9.8 2.4 12.8 6.4L112 192l102.9 0-49-171.6C162.9 10.2 170.6 0 181.2 0l56.2 0c11.5 0 22.1 6.2 27.8 16.1L365.7 192l116.6 0z" />
                         </svg>
-                        <span>Airline Library</span></a>
+                        <span class="text-center w-100">Airline Library</span></a>
                 </li>
             </ul>
 
