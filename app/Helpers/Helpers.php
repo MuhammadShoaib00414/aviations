@@ -12823,10 +12823,32 @@ if (!function_exists('insertCRFFlight')) {
                         $icao = substr($flight, 0, 3) ?? null;
                         $flight_info = strtoupper(substr($flight, 0, 2)) . ' ' . substr($flight, 2);
                         $airline = Airline::where('iata', $iata)->orWhere('icao', $icao)->first();
-                        $is_exist = Flight::where("flight_info", $flight_info)
+                      
+                        /*$is_exist = Flight::where("flight_info", $flight_info)
                             ->where('flight_day', intval($my_date))
                             ->whereDate('flight_datetime', $flight_date)
-                            ->count();
+                            ->count();*/
+
+                        $is_exist = Flight::where('flight_info', $flight_info)
+                            ->where('flight_day', intval($my_date))
+                            ->whereDate('flight_datetime', $flight_date)
+                            ->where(function ($query) use ($departure_airport_id) {
+                                if ($departure_airport_id) {
+                                    $query->where('departure_airport_id', $departure_airport_id)
+                                        ->orWhere('departure_airport_id', 0)
+                                        ->orWhereNull('departure_airport_id');
+                                }
+                            })
+                            ->where(function ($query) use ($arrival_airport_id) {
+                                if ($arrival_airport_id) {
+                                    $query->where('arrival_airport_id', $arrival_airport_id)
+                                        ->orWhere('arrival_airport_id', 0)
+                                        ->orWhereNull('arrival_airport_id');
+                                }
+                            })
+                            ->first();
+
+
                         $airline_id = $airline->id ?? 0;
 
                         if (empty($is_exist)) {
