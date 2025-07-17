@@ -700,6 +700,11 @@
                                 success: function (response) {
                                     if (response.success) {
                                         toastr.success("Success", `${response.message}`, 'Success');
+                                                renderFlasher(
+                                                    'success', // Type (success/error/warning/info)
+                                                    'Success', // Title
+                                                    `${response.message}` // Message
+                                                );                                        
                                     } else {
                                         toastr.error(`${response.message}`);
                                     }
@@ -713,7 +718,6 @@
                                 }
                             });
                         }
-
 
                         if (key === "swap") {
                             let staff_sequences_id = $(this).attr('data-staff_sequences');
@@ -967,6 +971,11 @@
                                     success: function(response) {
                                         if (response.success) {
                                             toastr.success("Success", `${response.message}`, 'Success');
+                                                renderFlasher(
+                                                    'success', // Type (success/error/warning/info)
+                                                    'Success', // Title
+                                                    `${response.message}` // Message
+                                                );
                                         } else {
                                             toastr.error(`${response.message}`);
                                         }
@@ -1013,7 +1022,17 @@
                                     success: function (response) {
                                         if (response.success) {
                                             toastr.success("Success", `${response.message}`, 'Success');
+                                            renderFlasher(
+                                                    'success', // Type (success/error/warning/info)
+                                                    'Success', // Title
+                                                    `${response.message}` // Message
+                                                );
                                         } else {
+                                            renderFlasher(
+                                                    'error', // Type (success/error/warning/info)
+                                                    'Error', // Title
+                                                    `${response.message}` // Message
+                                                );
                                             toastr.error(`${response.message}`);
                                         }
                                         resetSequenceClipboard();
@@ -1051,6 +1070,11 @@
                                     success: function(response) {
                                         if (response.success) {
                                             toastr.success("Success", `${response.message}`, 'Success');
+                                                renderFlasher(
+                                                    'success', // Type (success/error/warning/info)
+                                                    'Success', // Title
+                                                    `${response.message}` // Message
+                                                );                                            
                                         } else {
                                             toastr.error(`${response.message}`);
                                         }
@@ -1163,6 +1187,11 @@
                                 success: function (response) {
                                     if (response.success) {
                                         toastr.success("Success", `${response.message}`, 'Success');
+                                                renderFlasher(
+                                                    'success', // Type (success/error/warning/info)
+                                                    'Success', // Title
+                                                    `${response.message}` // Message
+                                                );                                        
                                     } else {
                                         toastr.error(`${response.message}`);
                                     }

@@ -484,6 +484,7 @@
                             var airport = jQuery('#airport').val();
                             customMethod(inputDate, airlines, airport);
                             toastr.success("Success", response.message, 'Success');
+                            
                             $('#loader').hide();
                         },
                         error: function(xhr, status, error) {
@@ -685,25 +686,44 @@
 
         function customMethod(date, airline = [], airport = 0, group_id = 0) {
             $('#flightMessages').find('tbody').empty();
+            const timeObj = timeline.getVisibleChartRange();
+            const timelineBaseDate = moment(timeObj.start).format("YYYY-MM-DD");
+            let start_time = moment(timeObj.start).format("HH:mm:ss");
 
-            //  // Calculate timeline range based on configuration
-                const timeObj = timeline.getVisibleChartRange();
-                const timelineBaseDate = moment(timeObj.start).format("YYYY-MM-DD");
-                // let start_date = date ? `${date} 00:00:00` : moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss");
+            // If `date` is in format "DD-MMM-YYYY", use the correct format
+            let start_date = date ?
+                `${date} ${start_time}` :
+                moment(timeObj.start).format("DD-MMM-YYYY HH:mm:ss");
 
-                let start_time = moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss");
+            // Parse the combined date/time with the correct format
+            let momentStart = moment(start_date, "DD-MMM-YYYY HH:mm:ss", true);
 
-                let start_date = start_time ? start_time : `${date} 00:00:00`;
-                let end_date = date ? `${date} 23:59:59` : moment(timeObj.end).format("YYYY-MM-DD HH:mm:ss");
+            // Declare end_date in outer scope
+            let end_date;
 
-                console.log(start_date,end_date);
-                // if (timeline_range === 12) {
-                //     start_date = `${timelineBaseDate} 00:00:00`;
-                //     end_date = `${timelineBaseDate} 11:59:59`;
-                // } else if (timeline_range === 16) {
-                //     start_date = `${timelineBaseDate} 00:00:00`;
-                //     end_date = `${timelineBaseDate} 15:59:59`;
-                // }
+            if (timeline_range === 12) {
+                console.log("range:", timeline_range);
+                end_date = momentStart.clone().add(11, 'hours').format("DD-MMM-YYYY HH:mm:ss");
+            } else if (timeline_range === 16) {
+                console.log("range:", timeline_range);
+                end_date = momentStart.clone().add(16, 'hours').format("DD-MMM-YYYY HH:mm:ss");
+            } else {
+                console.log("range:", timeline_range);
+                end_date = momentStart.clone().add(1, 'day').format("DD-MMM-YYYY HH:mm:ss");
+            }
+
+            // Logs
+            console.log("Start Date:", start_date);
+            console.log("End Date:", end_date);
+
+
+            // if (timeline_range === 12) {
+            //     start_date = `${timelineBaseDate} 00:00:00`;
+            //     end_date = `${timelineBaseDate} 11:59:59`;
+            // } else if (timeline_range === 16) {
+            //     start_date = `${timelineBaseDate} 00:00:00`;
+            //     end_date = `${timelineBaseDate} 15:59:59`;
+            // }
 
 
             // let start_date = date + " 00:00:00";
@@ -1214,8 +1234,11 @@
                                         const airlines = $('#airline').val();
                                         const airport = $('#airport').val();
                                         customMethod(inputDate, airlines, airport);
-                                        toastr.success("Success", `${response.message}`,
-                                            'Success');
+                                            renderFlasher(
+                                                    'success', // Type (success/error/warning/info)
+                                                    'Success', // Title
+                                                    `${response.message}` // Message
+                                                );                                            
                                     } else {
                                         toastr.error(`${response.message}`);
                                     }

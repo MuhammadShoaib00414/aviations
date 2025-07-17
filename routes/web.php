@@ -414,7 +414,7 @@ Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
 Route::get('/add-capacity-data', [AircraftController::class, 'addCapacityFromFlight']);
 
 Route::middleware(['authenticate.both'])->group(function () {
-    Route::post('firebase-token',[DashboardController::class,'firebaseToken']);
+    Route::post('firebase-token', [DashboardController::class, 'firebaseToken']);
 
     Route::get('/home', function () {
         return view('home');  // Protected page after both authentications
@@ -1125,6 +1125,9 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('/admin/airport/delete-airports', [AirportController::class, 'deleteAirport'])->name('airport.deleteAirport');
             Route::post('/admin/airport/delete-multiple-airports', [AirportController::class, 'deleteMultipleAirport'])->name('airport.deleteMultipleAirport');
             Route::post('/admin/airports/remove-handling', [AirportController::class, 'remove_handling'])->name('airport.remove_handling');
+            Route::get('/terminals/{airport_id}', [AirportController::class, 'getTerminalsByAirport'])->name('terminals.by.airport');
+            Route::post('/admin/terminal/distance/store', [AirportController::class, 'TerminalDistancestore'])->name('terminal.distance.store');
+            Route::get('/terminal-distances/{airport_id}', [AirportController::class, 'fetchByAirport']);
 
             Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');
             Route::get('/aircraft-registrations/{type_id}', [AircraftTypeController::class, 'showAircraftByType'])->name('aircraft.registrations.byType');

@@ -835,10 +835,10 @@ class StaffWatchController extends Controller
     public function getSequenceTimelineData(Request $request)
     {
 
-        // $startDate              = Carbon::parse($request->get('start_date'));
-        // $endDate                = Carbon::parse($request->get('end_date'));
-        $startDate = Carbon::parse($request->get('start_date'))->setTime(0, 0, 0);         // 00:00:00
-        $endDate = Carbon::parse($request->get('end_date'))->setTime(11, 59, 59);          // 11:59:59
+        $startDate              = Carbon::parse($request->get('start_date'));
+        $endDate                = Carbon::parse($request->get('end_date'));
+        $startDateOnly = Carbon::parse($request->get('start_date'))->toDateString(); 
+        $endDateOnly = Carbon::parse($request->get('end_date'))->toDateString(); 
         $jsonData               = [];
         $airport_id             = $request->get('airport');
 
@@ -847,7 +847,7 @@ class StaffWatchController extends Controller
         $roster_services = StaffSequence::with('shift')->where('is_active', 1)
             ->where('airport_id', $airport_id)
             // ->where('shift_id', '!=', null)
-            ->whereBetween('date', [$startDate, $endDate])
+            ->whereBetween('date', [$startDateOnly, $endDateOnly])
             ->orderBy('row')
             ->get();
             // dd($startDate,$endDate,$roster_services);
@@ -933,7 +933,7 @@ class StaffWatchController extends Controller
                 if ($is_info) {
                     $allSlas = StaffSequence::where('is_active', 1)
                         ->where('airport_id', $airport_id)
-                        ->whereBetween('date', [$startDate, $endDate])
+                        ->whereBetween('date', [$startDateOnly, $endDateOnly])
                         ->where('row', $roster_service->row)
                         ->where('is_info', '!=', 1)
                         ->orderBy('sla_time_in')
@@ -987,15 +987,7 @@ class StaffWatchController extends Controller
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                     // "group"      => "<span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}' >{$employee_name}</span>",
                     "group"         => "<span class='tooltip-wrapper' tabindex='0'>
-                            <span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}' >{$employee_name}</span>   
-                            
-                                <button class='tooltip-trigger'>i</button>
-                                <span class='tooltip-content tooltip-top'>
-                                    Total Time: {$total_time} <br/>
-                                    Total Gap: {$total_gap} <br/>
-                                    Working Hours: {$total_working_Hours} <br/>
-                                </span>
-                            </span>
+                            <span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}' >{$employee_name}</span>  
                             ",
                     'className'  => $abbr,
                     'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_terminal='{$roster_service->is_travel}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
@@ -1020,7 +1012,7 @@ class StaffWatchController extends Controller
             $roster_services = StaffSequence::where('is_active', 1)
                 ->where('airport_id', $airport_id)
                 ->where('employee_id', $employee->id)
-                ->whereBetween('date', [$startDate, $endDate])
+                ->whereBetween('date', [$startDateOnly, $endDateOnly])
                 ->orderBy('row')
                 ->get();
 
