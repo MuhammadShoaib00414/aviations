@@ -1353,7 +1353,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/get-single-airline-read-sign', [LibraryController::class, 'getSingleAirlineReadSign']);
             Route::get('/get-gsrm-security-documents', [LibraryController::class, 'getGSRMSecurityDocuments']);
             Route::get('/get-airline-security-documents', [LibraryController::class, 'getAirlineSecurityDocuments']);
-            Route::get('/gsrm-library', [LibraryController::class, 'gsrmLibrary'])->name('gsrm-library');
+            Route::get('/library', [LibraryController::class, 'gsrmLibrary'])->name('gsrm-library');
             Route::get('/airline-library', [LibraryController::class, 'airLineLibrary'])->name('airline-library');
 
             Route::get('/Read&Sign', [LibraryController::class, 'ReadAndSign_index'])->name('readAndSign.index');
