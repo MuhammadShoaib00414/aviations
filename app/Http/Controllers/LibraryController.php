@@ -1027,7 +1027,7 @@ class LibraryController extends Controller
                 // })
                 ->addColumn('station', function ($row) {
                     $employee = $row->user->employee ?? null;
-                    return $employee && $employee->airport ? $employee->airport->icao_code . ' | ' . $employee->airport->iata_code  : '-';
+                    return $employee && $employee->airport ? '<div class="airport-option">' . '<span class="airport-option-iata">' . $employee->airport->iata_code . '</span> | ' . '<span class="airport-option-icao">' . $employee->airport->icao_code . '</span> </div>'  : '-';
                 })
                 ->addColumn('viewed_at', function ($row) {
                     if ($row->viewed_at) {
@@ -1068,7 +1068,7 @@ class LibraryController extends Controller
                         return 'bg-whitee';
                     }
                 })
-                ->rawColumns(['staff', 'station', 'viewed_at', 'signed_at', 'status_color'])
+                ->rawColumns(['staff', 'station', 'viewed_at', 'signed_at', 'status_color','station'])
                 ->make(true);
         }
 
