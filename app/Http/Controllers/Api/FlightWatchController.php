@@ -36,6 +36,7 @@ use App\Models\Admin\FlightSequences;
 use App\Models\Admin\FlightDayPairing;
 use Illuminate\Support\Facades\Cache;
 use App\Models\HRM\RosterServiceClient;
+use App\Models\Admin\AutoScheduleLog;
 
 use Illuminate\Support\Facades\Validator;
 use App\Http\Resources\FlightWatchModalResource;
@@ -5307,6 +5308,7 @@ private function calculateFlightInfo($schedule)
                 }
             }
 
+            $project_create_id = [];
             // Bulk insert new flights
             if (!empty($flightsToInsert)) {
                 Flight::insert($flightsToInsert);
@@ -5318,17 +5320,18 @@ private function calculateFlightInfo($schedule)
                     ->get();
 
                 foreach ($insertedFlights as $flight) {
+                    $project_create_id[]    =   $flight->id;
                     $matchingInsertData = null;
                     foreach ($flightsToInsert as $insertData) {
                         if ($insertData['flight_info'] === $flight->flight_info && 
                             $insertData['flight_day'] == $flight->flight_day &&
-                            $insertData['flight_datetime'] === $flight->flight_datetime) {
+                            Carbon::parse($insertData['flight_datetime'])->toDateString() == Carbon::parse($flight->flight_datetime)->toDateString()) {
                             $matchingInsertData = $insertData;
                             break;
                         }
                     }
-                    
                     if ($matchingInsertData) {
+
                         $apiResponsesToInsert[] = [
                             'flight_id' => $flight->id,
                             'flight_info' => $flight->flight_info,
@@ -5341,11 +5344,11 @@ private function calculateFlightInfo($schedule)
                     }
                 }
             }
-
+            $project_update_id = [];
             // Bulk update existing flights
             foreach ($flightsToUpdate as $updateData) {
                 Flight::where('id', $updateData['id'])->update($updateData['data']);
-                
+                $project_update_id[]    =   $updateData['id'];
                 $apiResponsesToInsert[] = [
                     'flight_id' => $updateData['id'],
                     'flight_info' => $updateData['data']['flight_info'],
@@ -5362,7 +5365,15 @@ private function calculateFlightInfo($schedule)
                 \App\Models\Admin\FlightDataApiResponse::insert($apiResponsesToInsert);
             }
 
+
             $msg = "Created flight " . $addCount . ", Updated flight " . $updateCount;
+            AutoScheduleLog::create([
+                'created_by'    =>  Auth::user()->id??null,
+                'schedule'      =>  $auto_schedule??'',
+                'project_create_id' =>  json_encode($project_create_id),
+                'project_update_id' =>  json_encode($project_update_id),
+                'response'      =>  $msg,
+            ]);
             $reply = 1;
 
         } catch (\Exception $e) {
