@@ -1711,7 +1711,7 @@
                 }
                 if (point.flight_position.ac_type.startsWith('AT') || point.flight_position.ac_type.startsWith(
                     'at')) {
-                    image = '/ATR72.png';
+                    image = '/ATR720.png';
                 } else {
                     image = '/aircraft.png';
                 }
@@ -2184,7 +2184,7 @@
                 }
                 .flight-label .fs-8,
                 .flight-label .last_updated_date_class {
-                    background: rgba(0, 0, 0, 0.35) !important;
+                    background: rgba(0, 0, 0, 0.20) !important;
                     color: #003593 !important;
                     border-radius: 4px;
                     font-size: 11px;
@@ -2216,7 +2216,7 @@
                     width: 0;
                     height: 0;
                     border-left: 11px solid transparent;
-                    border-bottom: 9px solid #939393; /* Approx. solid version of rgba(0,0,0,0.35) */
+                    border-bottom: 9px solid #c2c2c2; /* Approx. solid version of rgba(0,0,0,0.35) */
                     transform: rotate(61deg);
                     z-index: 99;
                     pointer-events: none;
