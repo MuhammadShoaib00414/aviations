@@ -1711,7 +1711,7 @@
                 }
                 if (point.flight_position.ac_type.startsWith('AT') || point.flight_position.ac_type.startsWith(
                     'at')) {
-                    image = '/ATR72.png';
+                    image = '/ATR720.png';
                 } else {
                     image = '/aircraft.png';
                 }
