@@ -67,13 +67,7 @@ class LeaveHierarchyController extends Controller
     {
         // dd($request->all());
         // Find the position or fail
-        $position = Position::findOrFail($id);
-        // Validate the incoming request data
-        // $request->validate([
-        //     'leave_approved_by' => 'nullable|exists:hrm_employees,id',
-        //     'final_approver' => 'nullable|exists:hrm_employees,id',
-        //     'leave_override' => 'nullable|exists:hrm_employees,id',
-        // ]);
+        $position = Position::select('id', 'name', 'department_id')->findOrFail($id);
 
         // Retrieve or create the LeaveHierarchy instance
         $leaveHierarchy = LeaveHierarchy::firstOrNew(['position_id' => $position->id]);
@@ -100,10 +94,8 @@ class LeaveHierarchyController extends Controller
             $leaveHierarchy->department_id = $position->department_id;
         }
 
-        // Save the updated LeaveHierarchy instance
         $leaveHierarchy->save();
 
-        // Redirect with success message
         return redirect()->back()->with('success', 'Position and Leave Hierarchy updated');
     }
 

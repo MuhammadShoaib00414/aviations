@@ -47,7 +47,7 @@ class ArrivedFlightPosition extends Command
         ];
 
         $currentUrl = config('app.url');
-        
+
         if (!in_array($currentUrl, $allowedInstances)) {
             $this->warn("This command is not allowed to run on this instance: {$currentUrl}");
             $this->warn("Allowed instances: " . implode(', ', $allowedInstances));
@@ -60,8 +60,8 @@ class ArrivedFlightPosition extends Command
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
         $airlineCodesByInstance = [
             'https://global.avsysdev.com' => ['ALL'],//['BA', 'AI'], // British Airways and Air India
-            'https://dhs.avsysdev.com'    => ['ALL'],//['X3','PC'],       // TUIfly
-            'https://asg.avsysdev.com'    => ['ALL'],        // All airlines
+            'https://dhs.avsysdev.com' => ['ALL'],//['X3','PC'],       // TUIfly
+            'https://asg.avsysdev.com' => ['ALL'],        // All airlines
         ];
 
         $airlineCodes = $airlineCodesByInstance[$currentUrl] ?? [];
@@ -76,12 +76,10 @@ class ArrivedFlightPosition extends Command
         Log::info("ArrivedFlightPosition: Running for date {$date}, target arrival minute {$targetMinute}, current instance {$currentUrl}");
         $flights = DB::table('flights')
             ->whereDate('scheduled_departure_time', $date)
-            ->whereDate('scheduled_arrival_time', $date)
-            ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
-            ->whereRaw("DATE_FORMAT(scheduled_arrival_time, '%H:%i') = ?", [$targetMinute])
-           
-            ->select('id as flight_id', 'flight_info')
-            
+            ->where(function ($query) use ($targetMinute) {
+                $query->whereRaw("DATE_FORMAT(scheduled_departure_time, '%H:%i') = ?", [$targetMinute])
+                    ->orWhereRaw("DATE_FORMAT(scheduled_arrival_time, '%H:%i') = ?", [$targetMinute]);
+            })
             ->where(function ($query) use ($h_airports) {
                 $query->whereIn('departure_airport_id', $h_airports)
                     ->orWhereIn('arrival_airport_id', $h_airports);
@@ -89,9 +87,13 @@ class ArrivedFlightPosition extends Command
             ->when(!empty($airlineIds), function ($query) use ($airlineIds) {
                 $query->whereIn('airline_id', $airlineIds);
             })
-            ->get()->toArray();
+            ->select('id as flight_id', 'flight_info')
+            ->get()
+            ->toArray();
+
+        
         Log::info("ArrivedFlightPosition: Found " . json_encode($flights) . " flights for target minute {$targetMinute}");
-        foreach ($flights as $flight) {    
+        foreach ($flights as $flight) {
             if (!$flight || empty($flight->flight_info)) {
                 $this->warn("Skipping flight ID {$flight->flight_id} — ICAO code is missing.");
                 continue;
