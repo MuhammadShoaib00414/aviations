@@ -38,8 +38,8 @@ class PaxReportController extends Controller
     public function PaxReportData(Request $request)
     {
 
-        $flightsData = collect(); 
-        $groupedData = collect(); 
+        $flightsData = collect();
+        $groupedData = collect();
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
         $hasFilters = collect([
@@ -53,8 +53,10 @@ class PaxReportController extends Controller
             $request->type,
             $request->flight_number,
         ])->filter()->isNotEmpty();
- 
+
         $flights = Flight::query()
+            ->where('status', 'Active')
+            ->whereNotNull('airline_id')
             ->with([
                 'flightNumber:id,flight_number',
                 'departureAirport:id,iata_code',
@@ -69,7 +71,11 @@ class PaxReportController extends Controller
 
 
 
+
         if ($hasFilters) {
+
+
+
             if ($request->has('type') && !empty($request->type)) {
                 $depart = $request->type;
                 if ($depart !== 'all') {
@@ -99,14 +105,10 @@ class PaxReportController extends Controller
                 $flights->whereIn('itinerary', $request->itern);
             }
 
-            if ($request->has('fromDate') && !empty($request->fromDate)) {
-                $flights->where('flight_datetime', '>=', $request->fromDate);
-            }
 
-            if ($request->has('toDate') && !empty($request->toDate)) {
-                $toDate = Carbon::parse($request->toDate)->endOfDay();
-                $flights->where('flight_datetime', '<=', $toDate);
-            }
+
+            // $
+
 
             $currentYear = Carbon::now()->year;
 
@@ -115,21 +117,24 @@ class PaxReportController extends Controller
             $months = is_array($request->month) ? $request->month : [$request->month]; // allow null
 
             if ($request->has('fromDate') && !empty($request->fromDate) && $request->has('toDate') && !empty($request->toDate)) {
-
-                // Date Range Filter
-                $flights->where('flight_datetime', '>=', $request->fromDate);
-                $toDate = Carbon::parse($request->toDate)->endOfDay()->toDateTimeString();
-                $flights->where('flight_datetime', '<=', $toDate);
+                $flights->whereBetween('scheduled_departure_time', [
+                    Carbon::parse($request->fromDate)->startOfDay(),
+                    Carbon::parse($request->toDate)->endOfDay()
+                ]);
+            } elseif ($request->has('fromDate') && !empty($request->fromDate)) {
+                $flights->where('scheduled_departure_time', '>=', $request->fromDate);
+            } elseif ($request->has('toDate') && !empty($request->toDate)) {
+                $flights->where('scheduled_departure_time', '<=', Carbon::parse($request->toDate)->endOfDay());
             } else {
 
                 // Filter by years
                 if (!empty($years[0])) {
-                    $flights->whereIn(DB::raw('YEAR(flight_datetime)'), $years);
+                    $flights->whereIn(DB::raw('YEAR(scheduled_departure_time)'), $years);
                 }
 
                 // Filter by months
                 if (!empty($months[0])) {
-                    $flights->whereIn(DB::raw('MONTH(flight_datetime)'), $months);
+                    $flights->whereIn(DB::raw('MONTH(scheduled_departure_time)'), $months);
                 }
 
                 // Period-specific filters
@@ -143,21 +148,21 @@ class PaxReportController extends Controller
                     if ($month && $year) {
 
                         if (str_contains($period, 'monthly')) {
-                            $flights->whereYear('flight_datetime', $year)
-                                ->whereMonth('flight_datetime', $month);
+                            $flights->whereYear('scheduled_departure_time', $year)
+                                ->whereMonth('scheduled_departure_time', $month);
                         }
 
                         if (str_contains($period, 'bi-monthly-1-15')) {
                             $startDate = "$year-$month-01 00:00:00";
                             $endDate = "$year-$month-15 23:59:59";
-                            $flights->whereBetween('flight_datetime', [$startDate, $endDate]);
+                            $flights->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
                         }
 
                         if (preg_match('/bi-monthly-16-(\d+)/', $period, $matches)) {
                             $endOfMonth = $matches[1]; // e.g., 30 or 31
                             $startDate = "$year-$month-16 00:00:00";
                             $endDate = "$year-$month-$endOfMonth 23:59:59";
-                            $flights->whereBetween('flight_datetime', [$startDate, $endDate]);
+                            $flights->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
                         }
                     }
                 }
@@ -165,65 +170,167 @@ class PaxReportController extends Controller
 
 
             // Order by latest flights
-            $flightsData = $flights->orderBy('flight_datetime', 'desc')->get();
+            $flightsData = $flights->orderBy('scheduled_departure_time', 'desc')->get();
         } else {
             // No filters — load previous 7 days, latest first
             $startDate = Carbon::now()->subDays(7)->startOfDay();
             $endDate = Carbon::now()->endOfDay();
 
             $flightsData = $flights
-                ->whereBetween('flight_datetime', [$startDate, $endDate])
-                ->orderBy('flight_datetime', 'desc')
+                ->whereBetween('scheduled_departure_time', [$startDate, $endDate])
+                ->orderBy('scheduled_departure_time', 'desc')
                 ->get();
         }
 
+
+
+        // dd($flightsData->count());
         // Grouped result
         $grouped = $flightsData->groupBy(function ($flight) {
-            return Carbon::parse($flight->flight_datetime)->format('Y-m-d') . '_' . $flight->aircraft_id;
+            return Carbon::parse($flight->scheduled_departure_time)->format('Y-m-d');
         })->sortKeysDesc();
 
+        // dd($grouped);
 
-        $groupedData = $grouped->map(function ($groupedFlights,) {
+
+        // $groupedData = $grouped->map(function ($groupedFlights,) use ($handlingAirportIds) {
+        //     $first = $groupedFlights->first();
+
+        //     $departureDate = \Carbon\Carbon::parse($first->flight_datetime)->format('Y-m-d');
+        //     $url = auth()->user()->canany(['Arrivals View', 'Departures View']) ? '/Pax-report-detail?date=' . $departureDate . '&aircraft_id=' . $first->aircraft_id : '#';
+        //     $link = '<a href="' . $url . '" class="text-dark">' . $departureDate . '</a>';
+
+        //     // Departure SF
+        //     $DepCapacityTotal = $groupedFlights->sum(
+        //         fn($f) =>
+        //         intval($f->aircraft?->aircraftType?->config_c ?? 0) + intval($f->aircraft?->aircraftType?->config_y ?? 0)
+        //     );
+
+        //     $DepPaxTotal = $groupedFlights->sum(
+        //         fn($f) =>
+        //         intval($f->pax_c_actual ?? 0) + intval($f->pax_y_actual ?? 0)
+        //     );
+        //     $DepPercentage = ($DepCapacityTotal > 0) ? ($DepPaxTotal / $DepCapacityTotal) * 100 : 0;
+
+        //     // Arrival SF
+
+        //     $ArrCapacityTotal = $groupedFlights->sum(
+        //         fn($f) =>
+        //         intval($f->flightSequence?->pairedFlight?->aircraftType?->config_c ?? 0) + intval($f->flightSequence?->pairedFlight?->aircraftType?->config_y ?? 0)
+        //     );
+
+        //     $ArrPaxTotal = $groupedFlights->sum(
+        //         fn($f) =>
+        //         intval($f->flightSequence?->pairedFlight?->pax_c_actual ?? 0) + intval($f->flightSequence?->pairedFlight?->pax_y_actual ?? 0)
+        //     );
+
+        //     $ArrPercentage = ($ArrCapacityTotal > 0) ? ($ArrPaxTotal / $ArrCapacityTotal) * 100 : 0;
+
+        //     // Count Departure Flights (where departure is a handling airport)
+
+        //     $departureFlights = $groupedFlights->filter(function ($flight) use ($handlingAirportIds) {
+        //         return $handlingAirportIds->contains($flight->departure_airport_id);
+        //     });
+
+        //     $departureFlightCount = $departureFlights->count();
+
+        //     // Count Arrival Flights (where arrival is a handling airport)
+
+        //     $arrivalFlights = $groupedFlights->filter(function ($flight) use ($handlingAirportIds) {
+        //         return $handlingAirportIds->contains($flight->arrival_airport_id);
+        //     });
+        //     $arrivalFlightCount = $arrivalFlights->count();
+
+
+        //     return [
+        //         'departure_date_link' => $link,
+        //         'departure_date' => $departureDate,
+        //         'departure_aircraft_id' => $first->aircraft_id,
+        //         'departure_flights_count' =>  $departureFlightCount,
+
+        //         'departure_capacity_total' => $groupedFlights->sum(
+        //             fn($f) =>
+        //             intval($f->aircraft?->aircraftType?->config_c ?? 0) + intval($f->aircraft?->aircraftType?->config_y ?? 0)
+        //         ),
+        //         'departure_pax_total' => $groupedFlights->sum(
+        //             fn($f) =>
+        //             intval($f->pax_c_actual ?? 0) + intval($f->pax_y_actual ?? 0)
+        //         ),
+        //         'departure_INF' => $groupedFlights->sum(fn($f) => intval($f->pax_inf_actual ?? 0)),
+        //         'departure_SF' => substr((string)intval($DepPercentage), 0, 2) . "%" ?? 0 . '%',
+        //         'arrival_flights_count' =>  $arrivalFlightCount,
+        //         'arrival_capacity_total' => $groupedFlights->sum(
+        //             fn($f) =>
+        //             intval($f->flightSequence?->pairedFlight?->aircraftType?->config_c ?? 0) + intval($f->flightSequence?->pairedFlight?->aircraftType?->config_y ?? 0)
+        //         ),
+        //         'arrival_pax_total' => $groupedFlights->sum(
+        //             fn($f) =>
+        //             intval($f->flightSequence?->pairedFlight?->pax_c_actual ?? 0) + intval($f->flightSequence?->pairedFlight?->pax_y_actual ?? 0)
+        //         ),
+        //         'arrival_INF' => $groupedFlights->sum(fn($f) => intval($f->flightSequence?->pairedFlight?->pax_inf_actual ?? 0)),
+        //         'arrival_SF' => substr((string)intval($ArrPercentage), 0, 2) . "%" ?? 0 . '%',
+        //     ];
+        // })->values();
+
+        $groupedData = $grouped->map(function ($groupedFlights) use ($handlingAirportIds) {
             $first = $groupedFlights->first();
+
             $departureDate = \Carbon\Carbon::parse($first->flight_datetime)->format('Y-m-d');
-            $url = auth()->user()->canany(['Arrivals View','Departures View']) ? '/Pax-report-detail?date=' . $departureDate . '&aircraft_id=' . $first->aircraft_id : '#' ;
+            $url = auth()->user()->canany(['Arrivals View', 'Departures View']) ? '/Pax-report-detail?date=' . $departureDate  : '#';
             $link = '<a href="' . $url . '" class="text-dark">' . $departureDate . '</a>';
+
+            // Count Departure Flights (where departure is a handling airport)
+            $departureFlights = $groupedFlights->filter(function ($flight) use ($handlingAirportIds) {
+                return $handlingAirportIds->contains($flight->departure_airport_id);
+            });
+            $departureFlightCount = $departureFlights->count();
+
+            // Count Arrival Flights (where arrival is a handling airport)
+            $arrivalFlights = $groupedFlights->filter(function ($flight) use ($handlingAirportIds) {
+                return $handlingAirportIds->contains($flight->arrival_airport_id);
+            });
+            $arrivalFlightCount = $arrivalFlights->count();
+
+            // Departure SF Calculation
+            $DepCapacityTotal = $departureFlights->sum(
+                fn($f) => intval($f->aircraft?->aircraftType?->config_a ?? 0) + intval($f->aircraft?->aircraftType?->config_c ?? 0) + intval($f->aircraft?->aircraftType?->config_w ?? 0) + intval($f->aircraft?->aircraftType?->config_y ?? 0)
+            );
+            $DepPaxTotal = $departureFlights->sum(
+                fn($f) => intval($f->pax_a_actual ?? 0) + intval($f->pax_c_actual ?? 0) + intval($f->pax_w_actual ?? 0) + intval($f->pax_y_actual ?? 0)
+            );
+            $DepPercentage = ($DepCapacityTotal > 0) ? ($DepPaxTotal / $DepCapacityTotal) * 100 : 0;
+
+            // Arrival SF Calculation
+            $ArrCapacityTotal = $arrivalFlights->sum(
+                fn($f) => intval($f->flightSequence?->pairedFlight?->aircraftType?->config_a ?? 0) + intval($f->flightSequence?->pairedFlight?->aircraftType?->config_c ?? 0) + intval($f->flightSequence?->pairedFlight?->aircraftType?->config_w ?? 0) + intval($f->flightSequence?->pairedFlight?->aircraftType?->config_y ?? 0)
+            );
+            $ArrPaxTotal = $arrivalFlights->sum(
+                fn($f) => intval($f->flightSequence?->pairedFlight?->pax_a_actual ?? 0) + intval($f->flightSequence?->pairedFlight?->pax_c_actual ?? 0) + intval($f->flightSequence?->pairedFlight?->pax_w_actual ?? 0) + intval($f->flightSequence?->pairedFlight?->pax_y_actual ?? 0)
+            );
+            $ArrPercentage = ($ArrCapacityTotal > 0) ? ($ArrPaxTotal / $ArrCapacityTotal) * 100 : 0;
 
             return [
                 'departure_date_link' => $link,
                 'departure_date' => $departureDate,
                 'departure_aircraft_id' => $first->aircraft_id,
 
-                'departure_capacity_c' => $groupedFlights->sum(fn($f) => intval($f->aircraft?->aircraftType?->config_c ?? 0)),
-                'departure_capacity_y' => $groupedFlights->sum(fn($f) => intval($f->aircraft?->aircraftType?->config_y ?? 0)),
-                'departure_capacity_total' => $groupedFlights->sum(
-                    fn($f) =>
-                    intval($f->aircraft?->aircraftType?->config_c ?? 0) + intval($f->aircraft?->aircraftType?->config_y ?? 0)
-                ),
-                'departure_pax_c' => $groupedFlights->sum(fn($f) => intval($f->pax_c_actual ?? 0)),
-                'departure_pax_y' => $groupedFlights->sum(fn($f) => intval($f->pax_y_actual ?? 0)),
-                'departure_pax_total' => $groupedFlights->sum(
-                    fn($f) =>
-                    intval($f->pax_c_actual ?? 0) + intval($f->pax_y_actual ?? 0)
-                ),
-                'departure_INF' => $groupedFlights->sum(fn($f) => intval($f->pax_inf_actual ?? 0)),
+                // Flight Counts
+                'departure_flights_count' => $departureFlightCount,
+                'arrival_flights_count' => $arrivalFlightCount,
 
-                'arrival_capacity_c' => $groupedFlights->sum(fn($f) => intval($f->flightSequence?->pairedFlight?->aircraftType?->config_c ?? 0)),
-                'arrival_capacity_y' => $groupedFlights->sum(fn($f) => intval($f->flightSequence?->pairedFlight?->aircraftType?->config_y ?? 0)),
-                'arrival_capacity_total' => $groupedFlights->sum(
-                    fn($f) =>
-                    intval($f->flightSequence?->pairedFlight?->aircraftType?->config_c ?? 0) + intval($f->flightSequence?->pairedFlight?->aircraftType?->config_y ?? 0)
-                ),
-                'arrival_pax_c' => $groupedFlights->sum(fn($f) => intval($f->flightSequence?->pairedFlight?->pax_c_actual ?? 0)),
-                'arrival_pax_y' => $groupedFlights->sum(fn($f) => intval($f->flightSequence?->pairedFlight?->pax_y_actual ?? 0)),
-                'arrival_pax_total' => $groupedFlights->sum(
-                    fn($f) =>
-                    intval($f->flightSequence?->pairedFlight?->pax_c_actual ?? 0) + intval($f->flightSequence?->pairedFlight?->pax_y_actual ?? 0)
-                ),
-                'arrival_INF' => $groupedFlights->sum(fn($f) => intval($f->flightSequence?->pairedFlight?->pax_inf_actual ?? 0)),
+                // Departure Data
+                'departure_capacity_total' => $DepCapacityTotal,
+                'departure_pax_total' => $DepPaxTotal,
+                'departure_INF' => $departureFlights->sum(fn($f) => intval($f->pax_inf_actual ?? 0)),
+                'departure_SF' => substr((string)intval($DepPercentage), 0, 2) . "%" ?? '0%',
+
+                // Arrival Data
+                'arrival_capacity_total' => $ArrCapacityTotal,
+                'arrival_pax_total' => $ArrPaxTotal,
+                'arrival_INF' => $arrivalFlights->sum(fn($f) => intval($f->flightSequence?->pairedFlight?->pax_inf_actual ?? 0)),
+                'arrival_SF' => substr((string)intval($ArrPercentage), 0, 2) . "%" ?? '0%',
             ];
         })->values();
-
 
 
 
@@ -290,101 +397,130 @@ class PaxReportController extends Controller
             $query->whereIn('itinerary', $request->itern);
         }
 
-        if ($request->has('fromDate') && !empty($request->fromDate)) {
-            $query->where('flight_datetime', '>=', $request->fromDate);
-        }
-
-        if ($request->has('toDate') && !empty($request->toDate)) {
-            $query->where('flight_datetime', '<=', \Carbon\Carbon::parse($request->toDate)->endOfDay());
-        }
-
         return $query;
     }
 
 
+    // public function PaxReportDetailData(Request $request)
+    // {
+
+    //     $date = $request->date;
+
+
+    //     $flights = Flight::query()
+    //         ->where('status', 'Active')
+    //         ->whereNotNull('airline_id')
+    //         ->whereDate('scheduled_departure_time', $date)
+    //         ->with([
+    //             'flightNumber:id,flight_number',
+    //             'departureAirport:id,iata_code',
+    //             'arrivalAirport:id,iata_code',
+    //             'aircraft.aircraftType:id,icao,config_c,config_y',
+    //             'flightDelays',
+    //             'airline:id,name',
+    //             'flightSequence:id,paired_id,flight_id',
+    //             'flightSequence.pairedFlight:id,id,aircraft_type_id,flight_info,std,atd,sta,ata,tdn,pax_c_actual,pax_y_actual,pax_inf_actual',
+    //             'flightSequence.pairedFlight.aircraftType:id,config_c,config_y'
+    //         ]);
+
+
+    //     $flights = $this->applyFlightFilters($flights, $request);
+
+    //     $data = $flights->get()->map(function ($flight) {
+    //         $paired = $flight->flightSequence?->pairedFlight;
+    //         $capacity_total = intval($paired?->aircraftType?->config_c) + intval($paired?->aircraftType?->config_y);
+    //         $pax_total = intval($paired?->pax_c_actual) + intval($paired?->pax_y_actual);
+    //         $percentage = ($capacity_total > 0) ? ($pax_total / $capacity_total) * 100 : 0;
+
+    //         return [
+    //             'capacity_total' => $capacity_total,
+    //             'pax_total' => $pax_total,
+    //             'SF' =>  substr((string)intval($percentage), 0, 2) . "%" ?? 0,
+    //         ];
+    //     });
+
+    //     return response()->json(['data' => $data]);
+    // }
+
     public function PaxReportDetailData(Request $request)
     {
-
         $date = $request->date;
-        $aircraftId = $request->aircraft_id;
-        $type = $request->Requesttype;
+        $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
+        $flights = Flight::query()
+            ->where('status', 'Active')
+            ->whereNotNull('airline_id')
+            ->whereDate('scheduled_departure_time', $date)
+            ->with([
+                'flightNumber:id,flight_number',
+                'departureAirport:id,iata_code',
+                'arrivalAirport:id,iata_code',
+                'aircraft.aircraftType:id,icao,config_c,config_y',
+                'flightDelays',
+                'airline:id,name',
+                'flightSequence:id,paired_id,flight_id',
+                'flightSequence.pairedFlight:id,id,aircraft_type_id,flight_info,std,atd,sta,ata,tdn,pax_c_actual,pax_y_actual,pax_inf_actual',
+                'flightSequence.pairedFlight.aircraftType:id,config_c,config_y'
+            ]);
 
-        if ($type == 'arrival') {
-            $flights = Flight::query()
-                ->whereHas('flightSequence.pairedFlight', function ($q) use ($date, $aircraftId) {
-                    $q->whereDate('flight_datetime', $date)->where('aircraft_id', $aircraftId);
-                })
-                ->with([
-                    'flightSequence:id,paired_id,flight_id',
-                    'flightSequence.pairedFlight:id,id,aircraft_type_id,flight_info,std,atd,sta,ata,tdn,pax_c_actual,pax_y_actual,pax_inf_actual,flight_datetime',
-                    'flightSequence.pairedFlight.aircraftType:id,config_c,config_y'
-                ]);
+        $flights = $this->applyFlightFilters($flights, $request);
 
-            $flights = $this->applyFlightFilters($flights, $request);
+        $groupedByAirline = $flights->get()->groupBy('airline_id');
 
-            $data = $flights->get()->map(function ($flight) {
-                $paired = $flight->flightSequence?->pairedFlight;
-                $capacity_total = intval($paired?->aircraftType?->config_c) + intval($paired?->aircraftType?->config_y);
-                $pax_total = intval($paired?->pax_c_actual) + intval($paired?->pax_y_actual);
-                $percentage = ($capacity_total > 0) ? ($pax_total / $capacity_total) * 100 : 0;
+        $data = $groupedByAirline->map(function ($airlineFlights, $airlineId) use ($handlingAirportIds) {
+            $firstFlight = $airlineFlights->first();
+            $airlineName = $firstFlight->airline->name ?? 'Unknown Airline';
 
-                return [
-                    'type' => 'Arrival',
-                    'flight_number' => $paired->flight_info ?? '-',
-                    'flight_time' => $paired?->flight_datetime ? Carbon::parse($paired->flight_datetime)->format('H:i') : '-',
-                    'sector' => $paired->itinerary ?? '-',
-                    'A/C' => $paired->aircraft->icao_code ?? '-',
-                    'capacity_c' => $paired?->aircraftType?->config_c ?? 0,
-                    'capacity_y' => $paired?->aircraftType?->config_y ?? 0,
-                    'capacity_total' => $capacity_total,
-                    'pax_c' => $paired?->pax_c_actual ?? 0,
-                    'pax_y' => $paired?->pax_y_actual ?? 0,
-                    'pax_total' => $pax_total,
-                    'SF' =>  substr((string)intval($percentage), 0, 2) . "%" ?? 0,
-                ];
+            // Count Departure Flights (where departure is a handling airport)
+            $departureFlights = $airlineFlights->filter(function ($flight) use ($handlingAirportIds) {
+                return $handlingAirportIds->contains($flight->departure_airport_id);
             });
+            $departureFlightCount = $departureFlights->count();
 
-            return response()->json(['data' => $data]);
-        } else {
-
-            $flights = Flight::query()
-                ->with(['aircraft.aircraftType:id,icao,config_c,config_y'])
-                ->whereDate('flight_datetime', $date)
-                ->where('aircraft_id', $aircraftId);
-
-            $flights = $this->applyFlightFilters($flights, $request);
-
-            $data = $flights->get()->map(function ($flight) {
-                $configC = intval($flight->aircraft?->aircraftType?->config_c ?? 0);
-                $configY = intval($flight->aircraft?->aircraftType?->config_y ?? 0);
-                $paxC = intval($flight->pax_c_actual ?? 0);
-                $paxY = intval($flight->pax_y_actual ?? 0);
-                $pax_total = $paxC + $paxY;
-                $capacity_total = $configC + $configY;
-                $percentage = ($capacity_total > 0) ? ($pax_total / $capacity_total) * 100 : 0;
-
-
-                return [
-                    'type' => 'Departure',
-                    'flight_number' => $flight->flight_info ?? '-',
-                    'flight_time' => $flight->flight_datetime ? Carbon::parse($flight->flight_datetime)->format('H:i') : '-',
-                    'sector' => $flight->itinerary ?? '-',
-                    'A/C' => $flight->aircraft->icao_code ?? '-',
-                    'capacity_c' => $configC,
-                    'capacity_y' => $configY,
-                    'capacity_total' => $capacity_total,
-                    'pax_c' => $paxC,
-                    'pax_y' => $paxY,
-                    'pax_total' => $pax_total,
-                    'SF' => substr((string)intval($percentage), 0, 2) . "%" ?? 0 . '%',
-                ];
+            // Count Arrival Flights (where arrival is a handling airport)
+            $arrivalFlights = $airlineFlights->filter(function ($flight) use ($handlingAirportIds) {
+                return $handlingAirportIds->contains($flight->arrival_airport_id);
             });
+            $arrivalFlightCount = $arrivalFlights->count();
 
-            return response()->json(['data' => $data]);
-        }
+            // Departure SF Calculation
+            $depCapacityTotal = $departureFlights->sum(
+                fn($f) => intval($f->aircraft?->aircraftType?->config_a ?? 0) + intval($f->aircraft?->aircraftType?->config_c ?? 0) + intval($f->aircraft?->aircraftType?->config_w ?? 0) + intval($f->aircraft?->aircraftType?->config_y ?? 0)
+            );
+            $depPaxTotal = $departureFlights->sum(
+                fn($f) => intval($f->pax_a_actual ?? 0) + intval($f->pax_c_actual ?? 0) + intval($f->pax_w_actual ?? 0) + intval($f->pax_y_actual ?? 0)
+            );
+            $depPercentage = ($depCapacityTotal > 0) ? ($depPaxTotal / $depCapacityTotal) * 100 : 0;
+
+            // Arrival SF Calculation
+            $arrCapacityTotal = $arrivalFlights->sum(
+                fn($f) => intval($f->flightSequence?->pairedFlight?->aircraftType?->config_a ?? 0) +
+                    intval($f->flightSequence?->pairedFlight?->aircraftType?->config_c ?? 0) +
+                    intval($f->flightSequence?->pairedFlight?->aircraftType?->config_w ?? 0) +
+                    intval($f->flightSequence?->pairedFlight?->aircraftType?->config_y ?? 0)
+            );
+            $arrPaxTotal = $arrivalFlights->sum(
+                fn($f) => intval($f->flightSequence?->pairedFlight?->pax_a_actual ?? 0) +
+                    intval($f->flightSequence?->pairedFlight?->pax_c_actual ?? 0) +
+                    intval($f->flightSequence?->pairedFlight?->pax_w_actual ?? 0) +
+                    intval($f->flightSequence?->pairedFlight?->pax_y_actual ?? 0)
+            );
+            $arrPercentage = ($arrCapacityTotal > 0) ? ($arrPaxTotal / $arrCapacityTotal) * 100 : 0;
+
+            return [
+                'airline_id' => $airlineId,
+                'airline_name' => $airlineName,
+                'departure_flights_count' => $departureFlightCount,
+                'departure_capacity_total' => $depCapacityTotal,
+                'departure_pax_total' => $depPaxTotal,
+                'departure_SF' => substr((string)intval($depPercentage), 0, 2) . "%" ?? "0%",
+                'arrival_flights_count' => $arrivalFlightCount,
+                'arrival_capacity_total' => $arrCapacityTotal,
+                'arrival_pax_total' => $arrPaxTotal,
+                'arrival_SF' => substr((string)intval($arrPercentage), 0, 2) . "%" ?? "0%",
+            ];
+        })->values();
+
+        return response()->json(['data' => $data]);
     }
-
-
-    
 }
