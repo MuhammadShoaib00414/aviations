@@ -78,7 +78,7 @@
                                 <option value="">N/A
                                 </option>
                                 @foreach ($positions as $pos)
-                                    <option value="{{ $pos->name }}"
+                                    <option value="{{ $pos->id }}"
                                         {{ $pos->id == $position->report_to ? 'selected' : '' }}>{{ $pos->name }}
                                     </option>
                                 @endforeach
