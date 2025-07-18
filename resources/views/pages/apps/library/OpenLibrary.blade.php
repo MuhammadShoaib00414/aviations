@@ -25,15 +25,15 @@
             <ul class="menu flex-column" role="tablist">
                 @can('Library Gsrm View')
                     <li class="darkbluebg text-white rounded h-50px fs-4 fw-bold" role="presentation"><a
-                            href="{{ url('/library') }}" aria-selected="true" role="tab" tabindex="-1"
-                            class="ps-3 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px me-3"
+                             href="{{ url('/library') }}" aria-selected="true" role="tab" tabindex="-1"
+                            class="px-4 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px"
                                 fill="white">
                                 <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                                 <path
                                     d="M96 0C43 0 0 43 0 96L0 416c0 53 43 96 96 96l288 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-64c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L384 0 96 0zm0 384l256 0 0 64L96 448c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16zm16 48l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z" />
                             </svg>
-                            <span class="ms-1 text-nowrap">{{ $logo->company_abbr }} Library</span></a>
+                            <span class="text-center w-100">{{ $logo->company_abbr }} Library</span></a>
                     </li>
                 @endcan
 
@@ -49,7 +49,7 @@
                                 <path
                                     d="M482.3 192c34.2 0 93.7 29 93.7 64c0 36-59.5 64-93.7 64l-116.6 0L265.2 495.9c-5.7 10-16.3 16.1-27.8 16.1l-56.2 0c-10.6 0-18.3-10.2-15.4-20.4l49-171.6L112 320 68.8 377.6c-3 4-7.8 6.4-12.8 6.4l-42 0c-7.8 0-14-6.3-14-14c0-1.3 .2-2.6 .5-3.9L32 256 .5 145.9c-.4-1.3-.5-2.6-.5-3.9c0-7.8 6.3-14 14-14l42 0c5 0 9.8 2.4 12.8 6.4L112 192l102.9 0-49-171.6C162.9 10.2 170.6 0 181.2 0l56.2 0c11.5 0 22.1 6.2 27.8 16.1L365.7 192l116.6 0z" />
                             </svg>
-                            <span>Airline Library</span></a>
+                            <span class="text-center w-100">Airline Library</span></a>
                     </li>
                 @endcan
 

@@ -268,157 +268,6 @@
             });
 
             $(document).ready(function() {
-                $('#departmentSelect').select2({
-                    dropdownParent: $('#readAndsignModal'),
-                    placeholder: 'Select Department'
-                });
-                $('#departmentSelect').on('select2:select', function(e) {
-                    const selectedValue = e.params.data.id;
-                    const $select = $(this);
-                    if (selectedValue === "select-all") {
-
-                        $select.find('option').not(':selected').not('[value="select-all"]')
-                            .prop('selected',
-                                true);
-                        $select.trigger('change');
-                        $select.select2("close");
-                    }
-                });
-
-                $('#departmentSelect').on('change', function() {
-                    const $select = $(this);
-                    const allOptions = $select.find('option:not([value="select-all"])');
-                    const selectedOptions = $select.find(
-                        'option:not([value="select-all"]):selected').length;
-                    const allSelected = selectedOptions === allOptions.length;
-                    console.log(selectedOptions);
-
-                    if (allSelected) {
-                        $select.find('option[value="select-all"]').prop('selected', true)
-                            .text("Select All");
-                    } else {
-                        $select.find('option[value="select-all"]').prop('selected', false)
-                            .text("Select All");
-                    }
-
-                    const anyOptionUnselected = allOptions.toArray().some(option => !option
-                        .selected);
-
-                    if (anyOptionUnselected) {
-                        $select.find('option[value="select-all"]').prop('selected', false)
-                            .text("Select All");
-                    }
-
-                    if (selectedOptions > 0) {
-                        $select.next('span.select2').find('ul').html(
-                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
-                        );
-                    } else {
-                        $select.next('span.select2').find('ul').html('');
-                    }
-                });
-
-                $('#positionSelect').select2({
-                    dropdownParent: $('#readAndsignModal'),
-                    placeholder: 'Select Position'
-                });
-
-                $('#positionSelect').on('select2:select', function(e) {
-                    const selectedValue = e.params.data.id;
-                    const $select = $(this);
-                    if (selectedValue === "select-all") {
-
-                        $select.find('option').not(':selected').not('[value="select-all"]')
-                            .prop('selected',
-                                true);
-                        $select.trigger('change');
-                        $select.select2("close");
-                    }
-                });
-
-                $('#positionSelect').on('change', function() {
-                    const $select = $(this);
-                    const allOptions = $select.find('option:not([value="select-all"])');
-                    const selectedOptions = $select.find(
-                        'option:not([value="select-all"]):selected').length;
-                    const allSelected = selectedOptions === allOptions.length;
-                    console.log(selectedOptions);
-
-                    if (allSelected) {
-                        $select.find('option[value="select-all"]').prop('selected', true)
-                            .text("Select All");
-                    } else {
-                        $select.find('option[value="select-all"]').prop('selected', false)
-                            .text("Select All");
-                    }
-
-                    const anyOptionUnselected = allOptions.toArray().some(option => !option
-                        .selected);
-
-                    if (anyOptionUnselected) {
-                        $select.find('option[value="select-all"]').prop('selected', false)
-                            .text("Select All");
-                    }
-
-                    if (selectedOptions > 0) {
-                        $select.next('span.select2').find('ul').html(
-                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
-                        );
-                    } else {
-                        $select.next('span.select2').find('ul').html('');
-                    }
-                });
-
-                $('#employeeSelect').select2({
-                    dropdownParent: $('#readAndsignModal'),
-                    placeholder: 'Select Employee'
-                });
-
-                $('#employeeSelect').on('select2:select', function(e) {
-                    const selectedValue = e.params.data.id;
-                    const $select = $(this);
-                    if (selectedValue === "select-all") {
-
-                        $select.find('option').not(':selected').not('[value="select-all"]')
-                            .prop('selected',
-                                true);
-                        $select.trigger('change');
-                        $select.select2("close");
-                    }
-                });
-
-                $('#employeeSelect').on('change', function() {
-                    const $select = $(this);
-                    const allOptions = $select.find('option:not([value="select-all"])');
-                    const selectedOptions = $select.find(
-                        'option:not([value="select-all"]):selected').length;
-                    const allSelected = selectedOptions === allOptions.length;
-                    console.log(selectedOptions);
-
-                    if (allSelected) {
-                        $select.find('option[value="select-all"]').prop('selected', true)
-                            .text("Select All");
-                    } else {
-                        $select.find('option[value="select-all"]').prop('selected', false)
-                            .text("Select All");
-                    }
-
-                    const anyOptionUnselected = allOptions.toArray().some(option => !option
-                        .selected);
-
-                    if (anyOptionUnselected) {
-                        $select.find('option[value="select-all"]').prop('selected', false)
-                            .text("Select All");
-                    }
-
-                    if (selectedOptions > 0) {
-                        $select.next('span.select2').find('ul').html(
-                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
-                        );
-                    } else {
-                        $select.next('span.select2').find('ul').html('');
-                    }
-                });
 
                 $('#folder_id').select2({
                     placeholder: "Select Folder",
@@ -662,6 +511,161 @@
         <script>
             $(document).ready(function() {
 
+                $('#departmentSelect').select2({
+                    dropdownParent: $('#readAndsignModal'),
+                    placeholder: 'Select Department'
+                });
+                $('#departmentSelect').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]')
+                            .prop('selected',
+                                true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#departmentSelect').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find(
+                        'option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+                    console.log(selectedOptions);
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true)
+                            .text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option
+                        .selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+
+                $('#positionSelect').select2({
+                    dropdownParent: $('#readAndsignModal'),
+                    placeholder: 'Select Position'
+                });
+
+                $('#positionSelect').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]')
+                            .prop('selected',
+                                true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+                $('#positionSelect').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find(
+                        'option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+                    console.log(selectedOptions);
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true)
+                            .text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option
+                        .selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+
+                $('#employeeSelect').select2({
+                    dropdownParent: $('#readAndsignModal'),
+                    placeholder: 'Select Employee'
+                });
+
+                $('#employeeSelect').on('select2:select', function(e) {
+                    const selectedValue = e.params.data.id;
+                    const $select = $(this);
+                    if (selectedValue === "select-all") {
+
+                        $select.find('option').not(':selected').not('[value="select-all"]')
+                            .prop('selected',
+                                true);
+                        $select.trigger('change');
+                        $select.select2("close");
+                    }
+                });
+
+
+
+                $('#employeeSelect').on('change', function() {
+                    const $select = $(this);
+                    const allOptions = $select.find('option:not([value="select-all"])');
+                    const selectedOptions = $select.find(
+                        'option:not([value="select-all"]):selected').length;
+                    const allSelected = selectedOptions === allOptions.length;
+                    console.log(selectedOptions);
+
+                    if (allSelected) {
+                        $select.find('option[value="select-all"]').prop('selected', true)
+                            .text("Select All");
+                    } else {
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
+                    }
+
+                    const anyOptionUnselected = allOptions.toArray().some(option => !option
+                        .selected);
+
+                    if (anyOptionUnselected) {
+                        $select.find('option[value="select-all"]').prop('selected', false)
+                            .text("Select All");
+                    }
+
+                    if (selectedOptions > 0) {
+                        $select.next('span.select2').find('ul').html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                        );
+                    } else {
+                        $select.next('span.select2').find('ul').html('');
+                    }
+                });
+
+
                 $('#locations').select2({
                     dropdownAutoWidth: true,
                     templateResult: formatAirportOption,
@@ -802,7 +806,7 @@
                             method: 'GET',
                             data: {
                                 position_ids: positionIds,
-                                airportId : $('#locations').val(),
+                                airportId: $('#locations').val(),
                             },
                             success: function(employees) {
                                 let employeeDropdown = $('#employeeSelect');
@@ -845,8 +849,45 @@
                     todayButton: true,
                 });
             });
+
+            function NumberSelected(element) {
+                const $select = $(element);
+                const allOptions = $select.find('option:not([value="select-all"])');
+                const selectedOptions = $select.find(
+                    'option:not([value="select-all"]):selected').length;
+                const allSelected = selectedOptions === allOptions.length;
+                console.log(selectedOptions);
+
+                if (allSelected) {
+                    $select.find('option[value="select-all"]').prop('selected', true)
+                        .text("Select All");
+                } else {
+                    $select.find('option[value="select-all"]').prop('selected', false)
+                        .text("Select All");
+                }
+
+                const anyOptionUnselected = allOptions.toArray().some(option => !option
+                    .selected);
+
+                if (anyOptionUnselected) {
+                    $select.find('option[value="select-all"]').prop('selected', false)
+                        .text("Select All");
+                }
+
+                if (selectedOptions > 0) {
+                    $select.next('span.select2').find('ul').html(
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                    );
+                } else {
+                    $select.next('span.select2').find('ul').html('');
+                }
+            }
             setTimeout(function() {
                 $('#locations').trigger('change');
+                NumberSelected('#departmentSelect')
+                NumberSelected('#positionSelect')
+                NumberSelected('#employeeSelect')
+               
             }, 1000);
         </script>
     @endpush
