@@ -463,8 +463,10 @@
 
 
             $('#addDistance').on('show.bs.modal', function(e) {
+               
                 const button = $(e.relatedTarget); // The button that triggered the modal
-                const airportId = button.data('airport-id');
+                // const airportId = button.data('airport-id');
+                const airportId = e.relatedTarget.getAttribute('data-airport-id');
                 console.log('🟢 Modal Opening');
                 console.log('Button:', button);
                 console.log('Airport ID from button:', airportId);
@@ -498,7 +500,8 @@
 
             $('#addDistance').on('show.bs.modal', function(e) {
                 const button = $(e.relatedTarget);
-                const airportId = button.data('airport-id');
+                // const airportId = button.data('airport-id');
+                const airportId = e.relatedTarget.getAttribute('data-airport-id');
                 $('#distance_airport_id').val(airportId);
 
                 const container = $('#distanceRowsContainer');
