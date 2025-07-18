@@ -73,7 +73,7 @@
                     </div>
                     <div class="col mx-4 mt-4  ">
                         <div>
-                            <label class=" fs-7 ms-6 mb-0 mt-1 ms-lg-9">Type</label>
+                            <label class=" fs-7 ms-6 my-0 ms-lg-9">Type</label>
                         </div>
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3" type="radio" id="radio3"
@@ -87,7 +87,7 @@
                     </div>
                     <div class="col mx-4 mt-4  ">
                         <div>
-                            <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Sector</label>
+                            <label class=" fs-7 ms-3 my-0 ms-lg-9">Sector</label>
                         </div>
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3" type="radio" id="radio4"
@@ -114,7 +114,7 @@
                     </div>
                     <div class="col mx-4 mt-4  ">
                         <div>
-                            <label class=" fs-7 ms-2 mb-0 mt-1">Flight Number</label>
+                            <label class=" fs-7 ms-2 my-0">Flight Number</label>
                         </div>
                         <div class="d-flex">
                             <select class="input rounded h-25px multiselect" id="flightnumber" name="flight_number[]"
@@ -151,7 +151,7 @@
 
     <div class="data-table table-responsive  " id="tableContainer">
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="PaxDetailTable">
-            <thead>
+            <thead class="h-20px">
                 <tr>
                     <th class="text-center align-middle text-nowrap px-1 w-1" rowspan="2">No</th>
                     <th class="text-center align-middle text-nowrap px-3" rowspan="2"> Airline</th>
