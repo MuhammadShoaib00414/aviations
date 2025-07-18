@@ -3,7 +3,7 @@
         height: 300px;
     }
 </style>
-<div class="tab-pane fade bg-color-white editable_div " id="ssr" role="tabpanel">
+<div class="tab-pane fade bg-color-white editable_div h-100" id="ssr" role="tabpanel">
 
     <div class="col-lg-3 col-sm-6 ">
         <div class="input-group my-4">
