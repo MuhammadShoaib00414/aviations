@@ -298,11 +298,14 @@ class LeaveTypeController extends Controller
                 $status = $row->status;
 
                 // Custom override for level 1
-                if ((int) $leaveApproval->leave_approved_by === (int) $leaveApproval->final_approver) {
+                if (
+                    (int) $leaveApproval->leave_approved_by === (int) $leaveApproval->final_approver  // dono same ho
+                ) {
                     $status = 'Approved';
-                } elseif ($leaveApproval && $leaveApproval->level == 1 && $leaveApproval->status == 'Approved') {
+                } elseif ($leaveApproval && $leaveApproval->level == 1 && $leaveApproval->status == 'Approved' && $leaveApproval->final_approver != null) {
                     $status = 'Pending';
                 }
+
 
                 $class = match ($status) {
                     'Pending' => 'editBtn',
