@@ -293,7 +293,14 @@ class PaxReportController extends Controller
 
             // Departure SF Calculation
             $DepCapacityTotal = $departureFlights->sum(
-                fn($f) => intval($f->aircraft?->aircraftType?->config_a ?? 0) + intval($f->aircraft?->aircraftType?->config_c ?? 0) + intval($f->aircraft?->aircraftType?->config_w ?? 0) + intval($f->aircraft?->aircraftType?->config_y ?? 0)
+                fn($f) => intval(preg_replace('/[^0-9]/', '', $f->capacity_f ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_c ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_j ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_w ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_s ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_y ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_m ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_r ?? 0))
             );
             $DepPaxTotal = $departureFlights->sum(
                 fn($f) => intval($f->pax_a_actual ?? 0) + intval($f->pax_c_actual ?? 0) + intval($f->pax_w_actual ?? 0) + intval($f->pax_y_actual ?? 0)
@@ -302,10 +309,20 @@ class PaxReportController extends Controller
 
             // Arrival SF Calculation
             $ArrCapacityTotal = $arrivalFlights->sum(
-                fn($f) => intval($f->flightSequence?->pairedFlight?->aircraftType?->config_a ?? 0) + intval($f->flightSequence?->pairedFlight?->aircraftType?->config_c ?? 0) + intval($f->flightSequence?->pairedFlight?->aircraftType?->config_w ?? 0) + intval($f->flightSequence?->pairedFlight?->aircraftType?->config_y ?? 0)
+                fn($f) => intval(preg_replace('/[^0-9]/', '', $f->capacity_f ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_c ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_j ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_w ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_s ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_y ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_m ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_r ?? 0))
             );
             $ArrPaxTotal = $arrivalFlights->sum(
-                fn($f) => intval($f->flightSequence?->pairedFlight?->pax_a_actual ?? 0) + intval($f->flightSequence?->pairedFlight?->pax_c_actual ?? 0) + intval($f->flightSequence?->pairedFlight?->pax_w_actual ?? 0) + intval($f->flightSequence?->pairedFlight?->pax_y_actual ?? 0)
+                fn($f) => intval($f->pax_a_actual ?? 0)
+                    + intval($f->pax_c_actual ?? 0)
+                    + intval($f->pax_w_actual ?? 0)
+                    + intval($f->pax_y_actual ?? 0)
             );
             $ArrPercentage = ($ArrCapacityTotal > 0) ? ($ArrPaxTotal / $ArrCapacityTotal) * 100 : 0;
 
@@ -327,7 +344,7 @@ class PaxReportController extends Controller
                 // Arrival Data
                 'arrival_capacity_total' => $ArrCapacityTotal,
                 'arrival_pax_total' => $ArrPaxTotal,
-                'arrival_INF' => $arrivalFlights->sum(fn($f) => intval($f->flightSequence?->pairedFlight?->pax_inf_actual ?? 0)),
+                'arrival_INF' => $arrivalFlights->sum(fn($f) => intval($f->pax_inf_actual ?? 0)),
                 'arrival_SF' => substr((string)intval($ArrPercentage), 0, 2) . "%" ?? '0%',
             ];
         })->values();
@@ -485,7 +502,14 @@ class PaxReportController extends Controller
 
             // Departure SF Calculation
             $depCapacityTotal = $departureFlights->sum(
-                fn($f) => intval($f->aircraft?->aircraftType?->config_a ?? 0) + intval($f->aircraft?->aircraftType?->config_c ?? 0) + intval($f->aircraft?->aircraftType?->config_w ?? 0) + intval($f->aircraft?->aircraftType?->config_y ?? 0)
+                fn($f) => intval(preg_replace('/[^0-9]/', '', $f->capacity_f ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_c ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_j ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_w ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_s ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_y ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_m ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_r ?? 0))
             );
             $depPaxTotal = $departureFlights->sum(
                 fn($f) => intval($f->pax_a_actual ?? 0) + intval($f->pax_c_actual ?? 0) + intval($f->pax_w_actual ?? 0) + intval($f->pax_y_actual ?? 0)
@@ -494,16 +518,20 @@ class PaxReportController extends Controller
 
             // Arrival SF Calculation
             $arrCapacityTotal = $arrivalFlights->sum(
-                fn($f) => intval($f->flightSequence?->pairedFlight?->aircraftType?->config_a ?? 0) +
-                    intval($f->flightSequence?->pairedFlight?->aircraftType?->config_c ?? 0) +
-                    intval($f->flightSequence?->pairedFlight?->aircraftType?->config_w ?? 0) +
-                    intval($f->flightSequence?->pairedFlight?->aircraftType?->config_y ?? 0)
+                fn($f) => intval(preg_replace('/[^0-9]/', '', $f->capacity_f ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_c ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_j ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_w ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_s ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_y ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_m ?? 0))
+                    + intval(preg_replace('/[^0-9]/', '', $f->capacity_r ?? 0))
             );
             $arrPaxTotal = $arrivalFlights->sum(
-                fn($f) => intval($f->flightSequence?->pairedFlight?->pax_a_actual ?? 0) +
-                    intval($f->flightSequence?->pairedFlight?->pax_c_actual ?? 0) +
-                    intval($f->flightSequence?->pairedFlight?->pax_w_actual ?? 0) +
-                    intval($f->flightSequence?->pairedFlight?->pax_y_actual ?? 0)
+                fn($f) => intval($f->pax_a_actual ?? 0) +
+                    intval($f->pax_c_actual ?? 0) +
+                    intval($f->pax_w_actual ?? 0) +
+                    intval($f->pax_y_actual ?? 0)
             );
             $arrPercentage = ($arrCapacityTotal > 0) ? ($arrPaxTotal / $arrCapacityTotal) * 100 : 0;
 
