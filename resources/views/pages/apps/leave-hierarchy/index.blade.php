@@ -116,7 +116,7 @@
                                 <span class="leave-override-text">{{ $leaveOverrideName }}</span>
                                 <select class="form-control leave-override-dropdown d-none"
                                     data-position-id="{{ $position->id }}">
-                                    <option value="">N/A</option>
+{{--                                    <option value="">N/A</option>--}}
                                     @foreach ($positions as $pos)
                                         <option value="{{ $pos->name }}"
                                             {{ $pos->id == $position->leave_override ? 'selected' : '' }}>
