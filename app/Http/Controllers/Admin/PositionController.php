@@ -298,7 +298,7 @@ class PositionController extends Controller
     {
         // Validate request
         $request->validate([
-            'report_to' => 'nullable|exists:positions,name',
+            'report_to' => 'nullable|exists:positions,id',
             'alternate_report_to' => 'nullable|exists:positions,name',
         ]);
 
@@ -313,6 +313,7 @@ class PositionController extends Controller
 
             // Save User Activity Here
 
+            $ReportToPosition = Position::find($request->report_to);
 
             $oldValues = [
                 'Position' => $position->name ? $position->name : 'N/A',
@@ -322,7 +323,7 @@ class PositionController extends Controller
 
             $newValues = [
                 'Position' => $position->name ? $position->name : 'N/A',
-                'Report To' => $request->filled('report_to') ? $request->input('report_to') : 'N/A',
+                'Report To' => $ReportToPosition ? $ReportToPosition->name : 'N/A',
             ];
 
 
@@ -367,8 +368,9 @@ class PositionController extends Controller
                     ]
                 );
             }
-
-            $position->report_to = $request->report_to ?: null;
+            
+            $position->report_to = $ReportToPosition ? $ReportToPosition->name : null;
+            $position->parent_id = $ReportToPosition ? $ReportToPosition->id : 0;
         }
 
         // Update alternate_report_to field
