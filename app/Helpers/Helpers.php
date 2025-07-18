@@ -5215,7 +5215,7 @@ if (!function_exists('getFlightDataByAircraftReg')) {
     function getFlightDataByAircraftReg($flight_id)
     {
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-        $flight = Flight::with('flightNumber', 'aircraft')
+        $flight = Flight::with('flightNumber', 'aircraft','arrivalAirport','departureAirport')
             ->where('id', $flight_id)
             ->first();
         $pairedFlight = "";
@@ -5241,13 +5241,17 @@ if (!function_exists('getFlightDataByAircraftReg')) {
             }
         }
 
-
         if (!empty($pairedFlight)) {
             $existFlight = Flight::where('flight_info', $pairedFlight->flight_info)
                 ->whereDate('flight_datetime', Carbon::parse($flight->flight_datetime)->format('Y-m-d'))
                 ->first();
             if (empty($existFlight)) {
-                $flight_info = str_replace(' ', '', $pairedFlight->flight_info);
+                $flight_info = $pairedFlight->flight_info;
+                if (str_starts_with($flight_info, 'EC ')) {
+                    $flight_info = 'U2' . substr($flight_info, 2); // Remove 'EC' and prepend 'U2'
+                }
+        
+                $flight_info = str_replace(' ', '', $flight_info);
                 $my_time = Carbon::now('UTC');
                 $time = $my_time->toDateTimeString();
                 $message_datetime = $time;
@@ -5326,8 +5330,9 @@ if (!function_exists('getFlightDataByAircraftReg')) {
 
                             return $item;
                         });
+                        $dep_iata_code = $flight->departureAirport?->iata_code;
                         $arr_iata_code = $flight->arrivalAirport?->iata_code;
-                        $result = $data->where('date', '>=', $date)->where('from', $arr_iata_code)->first();
+                        $result = $data->where('date', '>=', $date)->where('from', $arr_iata_code)->where('to', $dep_iata_code)->first();
                         if (isset($result) && count($result) > 0) {
                             $fi = str_replace(' ', '', $result['flight_info']);
                             $my_time = Carbon::now('UTC');
