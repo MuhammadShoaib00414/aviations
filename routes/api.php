@@ -82,6 +82,7 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
       Route::post('get-airports', [FlightCommController::class, 'airports']);
       Route::post('occ-send', [FlightCommController::class, 'sendOCC']);
       Route::post('get-all-users', [FlightCommController::class, 'getAllUsers']);
+       Route::post('pts-all-flights', [FlightCommController::class, 'allPTSFlights']);
 
    });
 
