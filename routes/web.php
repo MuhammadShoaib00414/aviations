@@ -130,6 +130,7 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
 
 
 Route::get('/testing', function () {
+    getFlightDataByAircraftReg(3790);
     dd(1);
 });
 
