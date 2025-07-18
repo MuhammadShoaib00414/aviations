@@ -1042,13 +1042,13 @@
                             <tr class="fw-normal">
                                 <td class="text-center fs-8 border-0">PCS</td>
                                 <td class="text-center fs-8 border-0">WT</td>
-                                <td class="text-center fs-8 border-0 ps-xxl-5 ps-lg-2">PCS</td>
+                                <td class="text-center fs-8 border-0 ps-lg-2">PCS</td>
                                 <td class="text-center fs-8 border-0">WT</td>
-                                <td class="text-center fs-8 border-0 ps-xxl-5 ps-lg-2">PCS</td>
+                                <td class="text-center fs-8 border-0 ps-lg-2">PCS</td>
                                 <td class="text-center fs-8 border-0">WT</td>
-                                <td class="text-center fs-8 border-0 ps-xxl-5 ps-lg-2">PCS</td>
+                                <td class="text-center fs-8 border-0 ps-lg-2">PCS</td>
                                 <td class="text-center fs-8 border-0">WT</td>
-                                <td class="text-center fs-8 border-0 ps-xxl-5 ps-lg-2">PCS</td>
+                                <td class="text-center fs-8 border-0 ps-lg-2">PCS</td>
                                 <td class="text-center fs-8 border-0">WT</td>
                                 <td class="text-center fs-8 border-0"></td>
                             </tr>
