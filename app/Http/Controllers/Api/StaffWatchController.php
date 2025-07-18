@@ -2,37 +2,38 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Traits\FlightCalculations;
-use App\Http\Controllers\Controller;
-use App\Models\HRM\Employee;
-use App\Models\HRM\Roster;
-use App\Models\HRM\StaffAirlineSla;
-use App\Models\HRM\RosterServiceClient;
-use App\Models\HRM\StaffSequence;
-use App\Models\HRM\StaffSequencesDraff;
-use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
-use App\Models\Admin\Airport;
-use App\Models\Admin\Flight;
 use App\Models\User;
-use App\Models\Admin\FlightSequences;
-use Illuminate\Support\Facades\Crypt;
-use App\Services\FilghtSlaService;
-use App\Models\Admin\Sla;
-use App\Models\Admin\Airline;
-use Illuminate\Support\Facades\Auth;
-use App\Models\HRM\Service;
 use App\Models\Order;
+use App\Models\Admin\Sla;
+use App\Models\HRM\Shift;
+use App\Models\HRM\Roster;
+use App\Models\HRM\Service;
+use App\Models\Admin\Flight;
+use App\Models\HRM\Employee;
 use App\Models\StaffAirport;
-use Illuminate\Support\Facades\Log;
-use App\Services\FirebaseService;
-
-
+use Illuminate\Http\Request;
 use Kreait\Firebase\Factory;
+use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
+use Illuminate\Support\Carbon;
+use App\Models\TerminalDistance;
+use App\Models\HRM\StaffSequence;
+use App\Services\FirebaseService;
+use App\Services\FilghtSlaService;
+use App\Traits\FlightCalculations;
+use Illuminate\Support\Facades\DB;
+use App\Models\HRM\StaffAirlineSla;
+use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Admin\FlightSequences;
+
+
+use Illuminate\Support\Facades\Crypt;
+use App\Models\HRM\RosterServiceClient;
+use App\Models\HRM\StaffSequencesDraff;
 use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
-use App\Models\HRM\Shift;
 
 class StaffWatchController extends Controller
 {
@@ -367,17 +368,17 @@ class StaffWatchController extends Controller
         return response()->json($response);
     }
 
-    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference, $terminal_name, $is_break, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0 , $infoData = null , $staff_sequence = 0 )
+    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference, $terminal_name, $is_break, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0)
     {
         $display = "<span></span><span style='text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
         $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
-         if ($is_info) {
-           $display = "<span></span>
+        if ($is_info) {
+            $display = "<span></span>
                 <span class='d-flex justify-content-center align-items-center'>
                     <span class='fw-bold IconCircle'>i</span>
                 </span>
-                <span></span>";   
-         }elseif ($is_break || $is_travel) {
+                <span></span>";
+        } elseif ($is_break || $is_travel) {
             $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
         } elseif ($minutesDifference > 60) {
             $display = "<span >
@@ -415,50 +416,50 @@ class StaffWatchController extends Controller
                         <span class='text-center  mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
         }
         $serviceData = '';
-        if($is_info && $staff_sequence){
-        $breakIn  = $infoData['break']['sla_time_in'] ?? null;
-        $breakOut = $infoData['break']['sla_time_out'] ?? null;
-        if ($breakIn && $breakOut) {
-            $in  = Carbon::createFromFormat('Y-m-d H:i:s', $breakIn);
-            $out = Carbon::createFromFormat('Y-m-d H:i:s', $breakOut);
-            $breakMinutes = $in->diffInMinutes($out);
-        } else {
-            $breakMinutes = 0; // default if data is incomplete
+        if ($is_info && $staff_sequence) {
+            $breakIn  = $infoData['break']['sla_time_in'] ?? null;
+            $breakOut = $infoData['break']['sla_time_out'] ?? null;
+            if ($breakIn && $breakOut) {
+                $in  = Carbon::createFromFormat('Y-m-d H:i:s', $breakIn);
+                $out = Carbon::createFromFormat('Y-m-d H:i:s', $breakOut);
+                $breakMinutes = $in->diffInMinutes($out);
+            } else {
+                $breakMinutes = 0; // default if data is incomplete
+            }
+            $travelIn  = $infoData['travel']['sla_time_in'] ?? null;
+            $travelOut = $infoData['travel']['sla_time_out'] ?? null;
+            if ($travelIn && $travelOut) {
+                $in  = Carbon::createFromFormat('Y-m-d H:i:s', $travelIn);
+                $out = Carbon::createFromFormat('Y-m-d H:i:s', $travelOut);
+                $travelMinutes = $in->diffInMinutes($out);
+            } else {
+                $travelMinutes = 0; // default if data is incomplete
+            }
+            $tooltipText  = "Total Hours: {$total_time}\n";
+            $tooltipText .= "Total Gap: {$total_gap}\n";
+            $tooltipText .= "Working Hours: {$total_working_Hours}\n";
+            $tooltipText .= "Total Wastage: {$total_gap}\n";
+            $tooltipText .= "Total Break: {$breakMinutes} min\n";
+            $tooltipText .= "Terminal Walk: {$travelMinutes} min\n";
+        } elseif ($staff_sequence) {
+            $timeIn  = Carbon::parse($infoData['time_in'])->format('H:i') ?? null;
+            $timeOut = Carbon::parse($infoData['time_out'])->format('H:i') ?? null;
+            if ($timeIn && $timeOut) {
+                $in  = Carbon::createFromFormat('H:i', $timeIn);
+                $out = Carbon::createFromFormat('H:i', $timeOut);
+                $timeMinutes = $in->diffInMinutes($out);
+            } else {
+                $breakMinutes = 0; // default if data is incomplete
+            }
+            $serviceData = "Starting Time: {$timeIn}\n";
+            $serviceData .= "Ending Time: {$timeOut}\n";
+            $serviceData .= "Duration: {$timeMinutes} min\n";
         }
-        $travelIn  = $infoData['travel']['sla_time_in'] ?? null;
-        $travelOut = $infoData['travel']['sla_time_out'] ?? null;
-        if ($travelIn && $travelOut) {
-            $in  = Carbon::createFromFormat('Y-m-d H:i:s', $travelIn);
-            $out = Carbon::createFromFormat('Y-m-d H:i:s', $travelOut);
-            $travelMinutes = $in->diffInMinutes($out);
+        if ($staff_sequence) {
+            $tooltip = $is_info ? $tooltipText : ($is_break ?  $serviceData : ($is_travel ?  $serviceData : $serviceData));
+            $display = "<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'  title='{$tooltip}'>{$display}</div>";
         } else {
-            $travelMinutes = 0; // default if data is incomplete
-        }
-        $tooltipText  = "Total Hours: {$total_time}\n";
-        $tooltipText .= "Total Gap: {$total_gap}\n";
-        $tooltipText .= "Working Hours: {$total_working_Hours}\n";
-        $tooltipText .= "Total Wastage: {$total_gap}\n";
-        $tooltipText .= "Total Break: {$breakMinutes} min\n";
-        $tooltipText .= "Terminal Walk: {$travelMinutes} min\n";
-    }elseif($staff_sequence){
-        $timeIn  = Carbon::parse($infoData['time_in'])->format('H:i') ?? null;
-        $timeOut = Carbon::parse($infoData['time_out'])->format('H:i') ?? null;
-        if ($timeIn && $timeOut) {
-            $in  = Carbon::createFromFormat('H:i', $timeIn);
-            $out = Carbon::createFromFormat('H:i', $timeOut);
-            $timeMinutes = $in->diffInMinutes($out);
-        } else {
-            $breakMinutes = 0; // default if data is incomplete
-        }
-        $serviceData = "Starting Time: {$timeIn}\n";
-        $serviceData .= "Ending Time: {$timeOut}\n";
-        $serviceData .= "Duration: {$timeMinutes} min\n";
-    }
-        if($staff_sequence){
-        $tooltip = $is_info ? $tooltipText : ($is_break ?  $serviceData : ($is_travel ?  $serviceData : $serviceData));
-        $display = "<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'  title='{$tooltip}'>{$display}</div>";
-        }else{
-        $display = "<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
+            $display = "<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
         }
 
         return $display;
@@ -837,8 +838,8 @@ class StaffWatchController extends Controller
 
         $startDate              = Carbon::parse($request->get('start_date'));
         $endDate                = Carbon::parse($request->get('end_date'));
-        $startDateOnly = Carbon::parse($request->get('start_date'))->toDateString(); 
-        $endDateOnly = Carbon::parse($request->get('end_date'))->toDateString(); 
+        $startDateOnly = Carbon::parse($request->get('start_date'))->toDateString();
+        $endDateOnly = Carbon::parse($request->get('end_date'))->toDateString();
         $jsonData               = [];
         $airport_id             = $request->get('airport');
 
@@ -850,7 +851,7 @@ class StaffWatchController extends Controller
             ->whereBetween('date', [$startDateOnly, $endDateOnly])
             ->orderBy('row')
             ->get();
-            // dd($startDate,$endDate,$roster_services);
+        // dd($startDate,$endDate,$roster_services);
         $airportId      = Airport::where('id', $airport_id)->first();
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         if ($roster_services) {
@@ -938,14 +939,14 @@ class StaffWatchController extends Controller
                         ->where('is_info', '!=', 1)
                         ->orderBy('sla_time_in')
                         ->get();
-    
+
                     $infoData = [
                         'first_in' => optional($allSlas->first())->sla_time_in,
                         'last_out' => optional($allSlas->last())->sla_time_out,
                         'break' => $allSlas->firstWhere('is_break', 1),
                         'travel' => $allSlas->firstWhere('is_travel', 1),
                     ];
-                }else{
+                } else {
                     $infoData = [
                         'time_in' => $carbonDateIn,
                         'time_out' => $carbonDateOut,
@@ -953,10 +954,10 @@ class StaffWatchController extends Controller
                 }
 
 
-                if($is_travel){
-                    $displayStdSta = "{$roster_service->terminal_name}".'→'."{$previousSla->terminal_name}";
-                // dd($displayStdSta);
-               
+                if ($is_travel) {
+                    $displayStdSta = "{$roster_service->terminal_name}" . '→' . "{$previousSla->terminal_name}";
+                    // dd($displayStdSta);
+
                 }
                 if (isset($flight_info) && $flight_info != '') {
                     $staff_sequence = true;
@@ -2746,88 +2747,93 @@ class StaffWatchController extends Controller
         }
     }
 
- public function addTerminalGap(Request $request)
-{
- $request->validate([
-        'staff_sequences_id' => 'required',
-        'row'                => 'required',
-        'date'               => 'required',
-        'airport_id'         => 'required',
+    public function addTerminalGap(Request $request)
+    {
+        $request->validate([
+            'staff_sequences_id' => 'required',
+            'row'                => 'required',
+            'date'               => 'required',
+            'airport_id'         => 'required',
         ]);
-    
+
         $date              = Carbon::parse($request->get('date'))->format('Y-m-d');
         $airport_id        = $request->get('airport_id');
         $row               = $request->get('row');
         $staff_sequence_id = $request->get('staff_sequences_id');
 
-    $current = StaffSequence::find($staff_sequence_id);
+        $current = StaffSequence::find($staff_sequence_id);
 
-    if (!$current) {
-        return response()->json(['success' => false, 'message' => 'Staff sequence not found.'], 404);
-    }
+        if (!$current) {
+            return response()->json(['success' => false, 'message' => 'Staff sequence not found.'], 404);
+        }
 
-    // Fetch all sequences on the same day and row to help find next
+        // Fetch all sequences on the same day and row to help find next
         $allSequences = StaffSequence::where('is_active', 1)
-              ->where('date', $date)
-              ->where('airport_id', $airport_id)
-              ->where('row', $row)
-              ->get();
-// dd($allSequences,$current);
-    // Get the next SLA (on same row & date)
-    $next = $this->findNextSla($allSequences, $current);
+            ->where('date', $date)
+            ->where('airport_id', $airport_id)
+            ->where('row', $row)
+            ->get();
+        // dd($allSequences,$current);
+        // Get the next SLA (on same row & date)
+        $next = $this->findNextSla($allSequences, $current);
 
-    if (!$next) {
-        return response()->json(['success' => false, 'message' => 'No next SLA found for terminal gap.']);
+        if (!$next) {
+            return response()->json(['success' => false, 'message' => 'No next SLA found for terminal gap.']);
+        }
+
+        if ($current->terminal_name === $next->terminal_name) {
+            return response()->json(['success' => false, 'message' => 'Both SLAs are in the same terminal, no gap needed.']);
+        }
+
+        $distance = TerminalDistance::where('airport_id', $airport_id)
+            ->where('terminal_from', $current->terminal_name)
+            ->where('terminal_to', $next->terminal_name)
+            ->value('distance');
+
+        // $gapStart = Carbon::parse($current->sla_time_out);
+        $gapStart = Carbon::parse($next->sla_time_in)->copy()->subMinutes($distance ?? 20);
+        $gapEnd   = Carbon::parse($next->sla_time_in);
+        $gapMins  = $gapStart->diffInMinutes($gapEnd);
+
+        // if ($gapMins < 20) {
+        //     return response()->json(['success' => false, 'message' => 'Gap is less than 20 minutes, not valid for terminal gap.']);
+        // }
+
+        $terminalGap = StaffSequence::create([
+            'row'           => $row,
+            'shift_id'      => $current->shift_id,
+            'airport_id'    => $airport_id,
+            'airline_id'    => $next->airline_id ?? $current->airline_id,
+            'date'          => $date,
+            'flight_no'     => $next->flight_no ?? $current->flight_no,
+            'flight_id'     => $next->flight_id ?? $current->flight_id,
+            'is_break'      => false,
+            'is_travel'     => true,
+            'sla_time_in'   => $gapStart,
+            'sla_time_out'  => $gapEnd,
+            // 'terminal_name' => $current->terminal_name . ' → ' . $next->terminal_name,
+            'terminal_name' => $next->terminal_name,
+            'is_active'     => true,
+            'loop_count'    => 1,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Terminal gap added successfully.',
+            'gap'     => $terminalGap,
+        ]);
     }
-
-    if ($current->terminal_name === $next->terminal_name) {
-        return response()->json(['success' => false, 'message' => 'Both SLAs are in the same terminal, no gap needed.']);
-    }
-
-    // $gapStart = Carbon::parse($current->sla_time_out);
-    $gapStart = Carbon::parse($next->sla_time_in)->copy()->subMinutes(20);
-    $gapEnd   = Carbon::parse($next->sla_time_in);
-    $gapMins  = $gapStart->diffInMinutes($gapEnd);
-
-    // if ($gapMins < 20) {
-    //     return response()->json(['success' => false, 'message' => 'Gap is less than 20 minutes, not valid for terminal gap.']);
-    // }
-
-    $terminalGap = StaffSequence::create([
-        'row'           => $row,
-        'shift_id'      => $current->shift_id,
-        'airport_id'    => $airport_id,
-        'airline_id'    => $next->airline_id ?? $current->airline_id,
-        'date'          => $date,
-        'flight_no'     => $next->flight_no ?? $current->flight_no,
-        'flight_id'     => $next->flight_id ?? $current->flight_id,
-        'is_break'      => false,
-        'is_travel'     => true,
-        'sla_time_in'   => $gapStart,
-        'sla_time_out'  => $gapEnd,
-        // 'terminal_name' => $current->terminal_name . ' → ' . $next->terminal_name,
-        'terminal_name' => $next->terminal_name,
-        'is_active'     => true,
-        'loop_count'    => 1,
-    ]);
-
-    return response()->json([
-        'success' => true,
-        'message' => 'Terminal gap added successfully.',
-        'gap'     => $terminalGap,
-    ]);
-}
 
 
     public function addbreak(Request $request)
     {
         $request->validate([
-        'staff_sequences_id' => 'required',
-        'row'                => 'required',
-        'date'               => 'required',
-        'airport_id'         => 'required',
+            'staff_sequences_id' => 'required',
+            'row'                => 'required',
+            'date'               => 'required',
+            'airport_id'         => 'required',
         ]);
-    
+
         $date              = Carbon::parse($request->get('date'))->format('Y-m-d');
         $airport_id        = $request->get('airport_id');
         $row               = $request->get('row');
@@ -2838,46 +2844,46 @@ class StaffWatchController extends Controller
             ->where('id', $staff_sequence_id)
             ->first();
 
-           if (!$current) {
-               return response()->json(['error' => 'Staff sequence not found'], 404);
-           }
+        if (!$current) {
+            return response()->json(['error' => 'Staff sequence not found'], 404);
+        }
 
-          // Fetch all sequences for that day/row to use with findNextSla
+        // Fetch all sequences for that day/row to use with findNextSla
         $allSequences = StaffSequence::where('is_active', 1)
-              ->where('date', $date)
-              ->where('airport_id', $airport_id)
-              ->where('row', $row)
-              ->get();
-         // Use your helper to find the next SLA
+            ->where('date', $date)
+            ->where('airport_id', $airport_id)
+            ->where('row', $row)
+            ->get();
+        // Use your helper to find the next SLA
         $nextSla = $this->findNextSla($allSequences, $current);
 
         // Break timing: starts after current
         $breakStart = Carbon::parse($current->sla_time_out);
         $breakEnd   = $breakStart->copy()->addMinutes(30); // Or configurable
-      
-         // Use nextSla if available, otherwise fallback to current
-        $source = $nextSla ?? $current;
-      
-        $breakSequence = StaffSequence::create([
-             'row'           => $row,
-             'shift_id'      => $source->shift_id,
-             'airport_id'    => $airport_id,
-             'airline_id'    => $source->airline_id,
-             'date'          => $date,
-             'flight_no'     => $source->flight_no,
-             'flight_id'     => $source->flight_id,
-             'is_break'      => true,
-             'sla_time_in'   => $breakStart,
-             'sla_time_out'  => $breakEnd,
-             'terminal_name' => $source->terminal_name,
-             'is_active'     => true,
-             'loop_count'    => 1,
-         ]);
 
-         return response()->json([
-             'message' => 'Break sequence added successfully.',
-              'break' => $breakSequence,
-          ]);
+        // Use nextSla if available, otherwise fallback to current
+        $source = $nextSla ?? $current;
+
+        $breakSequence = StaffSequence::create([
+            'row'           => $row,
+            'shift_id'      => $source->shift_id,
+            'airport_id'    => $airport_id,
+            'airline_id'    => $source->airline_id,
+            'date'          => $date,
+            'flight_no'     => $source->flight_no,
+            'flight_id'     => $source->flight_id,
+            'is_break'      => true,
+            'sla_time_in'   => $breakStart,
+            'sla_time_out'  => $breakEnd,
+            'terminal_name' => $source->terminal_name,
+            'is_active'     => true,
+            'loop_count'    => 1,
+        ]);
+
+        return response()->json([
+            'message' => 'Break sequence added successfully.',
+            'break' => $breakSequence,
+        ]);
     }
 
     public function removeBreak(Request $request)
@@ -2889,14 +2895,14 @@ class StaffWatchController extends Controller
         $sequenceId = $request->get('staff_sequences_id');
 
         $sequence = StaffSequence::find($sequenceId);
-    
+
         if (!$sequence || !$sequence->is_active) {
             return response()->json(['success' => false, 'message' => 'Sequence not found or already inactive.'], 404);
         }
 
         // Ensure it's either a break or terminal gap
         if (!$sequence->is_break && !$sequence->is_travel) {
-                return response()->json(['success' => false, 'message' => 'This sequence is not a break or terminal gap.'], 400);
+            return response()->json(['success' => false, 'message' => 'This sequence is not a break or terminal gap.'], 400);
         }
 
         $sequence->is_active = 0;
@@ -3638,10 +3644,10 @@ class StaffWatchController extends Controller
 
                 $assignedFlightIds[] = $flightId;
             } else {
-      
+
                 $tempShift = Shift::where('status', 1)
-                   ->where('shift_name', 'Temp_shift')
-                   ->first();
+                    ->where('shift_name', 'Temp_shift')
+                    ->first();
                 // No matching shift → assign to shift_id = TempShift
                 foreach ($sorted as $sequence) {
                     $sequence->shift_id = $tempShift->id;
@@ -5311,11 +5317,17 @@ class StaffWatchController extends Controller
                     // Compare terminals
                     if ($current->terminal_name !== $next->terminal_name) {
                         $gap = Carbon::parse($next->sla_time_in)->diffInMinutes(Carbon::parse($current->sla_time_out));
+                        $distance = TerminalDistance::where('airport_id', $airportId)
+                            ->where('terminal_from', $current->terminal_name)
+                            ->where('terminal_to', $next->terminal_name)
+                            ->value('distance');
 
-                        if ($gap >= 10 && $gap <= 120) {
+                        $minimumGap = $distance - 5;
+
+                        if ($gap >= $minimumGap && $gap <= 120) {
                             // \Log::info("🔁 Terminal switch in Row {$row}, Shift {$shiftId}: SLA {$current->id} (Terminal: {$current->terminal_name}) ➡ SLA {$next->id} (Terminal: {$next->terminal_name}) — Gap: {$gap} mins");
-                            $travelStart = Carbon::parse($next->sla_time_in)->copy()->subMinutes(20);
-                            $travelEnd = Carbon::parse($next->sla_time_in);
+                            $travelStart = Carbon::parse($next->sla_time_in)->copy()->subMinutes($distance ?? 20);
+                            $travelEnd = Carbon::parse($next->sla_time_in)->subSecond(45);;
                             StaffSequence::create([
                                 'row'           => $row,
                                 'shift_id'      => $shiftId,
@@ -5380,7 +5392,12 @@ class StaffWatchController extends Controller
 
                     if ($timeSinceStart <= 360) {
                         $sameTerminal = $currentSla->terminal_name === $nextSla->terminal_name;
-                        $requiredGap = $sameTerminal ? 25 : 35;
+                        $distance = TerminalDistance::where('airport_id', $airport)
+                            ->where('terminal_from', $currentSla->terminal_name)
+                            ->where('terminal_to', $nextSla->terminal_name)
+                            ->value('distance');
+
+                        $requiredGap = $sameTerminal ? 25 : $distance;
 
                         if ($gap >= $requiredGap) {
                             $rowCompleted = true;
@@ -5729,7 +5746,15 @@ class StaffWatchController extends Controller
                         if ($gap < 0) $gap = 0;
                         $currentTerminal = $sla->terminal_name;
                         $nextTerminal = $nextSla->terminal_name;
-                        $requiredGap = ($currentTerminal === $nextTerminal) ? 25 : 40;
+
+                        $distance = TerminalDistance::where('airport_id', $airportId)
+                            ->where('terminal_from', $currentTerminal)
+                            ->where('terminal_to', $nextTerminal)
+                            ->value('distance');
+
+                        $minimumGap = $distance + 25;
+
+                        $requiredGap = ($currentTerminal === $nextTerminal) ? 25 : $minimumGap;
 
                         // Log::info("SLA {$sla->id} to SLA {$nextSla->id} gap: $gap mins (Required: $requiredGap)");
                         // Log::info("Sorted SLAs for row {$row}", $slas->map(fn($s) => [
@@ -5795,7 +5820,15 @@ class StaffWatchController extends Controller
                             $gap = Carbon::parse($sla->sla_time_out)->diffInMinutes(Carbon::parse($nextSla->sla_time_in));
                             $currentTerminal = $sla->terminal_name;
                             $nextTerminal = $nextSla->terminal_name;
-                            $requiredGap = ($currentTerminal === $nextTerminal) ? 25 : 40;
+
+
+                            $distance = TerminalDistance::where('airport_id', $airportId)
+                                ->where('terminal_from', $currentTerminal)
+                                ->where('terminal_to', $nextTerminal)
+                                ->value('distance');
+
+                            $minimumGap = $distance + 25;
+                            $requiredGap = ($currentTerminal === $nextTerminal) ? 25 : $minimumGap;
 
                             // Log::info("Test SLA {$sla->id} to {$nextSla->id} gap: $gap (Required: $requiredGap)");
 
@@ -5997,53 +6030,53 @@ class StaffWatchController extends Controller
             ]
         ]);
     }
-public function informationSlaBar($airportId, $date)
-{
-    $rows = StaffSequence::with(['slaService.airlineSla', 'shift'])
-        ->whereNotNull('row')
-        ->where('airport_id', $airportId)
-        ->whereDate('date', $date)
-        ->whereNotIn('row', [300, 499])
-        ->whereHas('shift', function ($query) {
-            $query->where('shift_name', '!=', 'Temp_shift');
-        })
-        ->orderBy('row')
-        ->orderBy('sla_time_in')
-        ->get()
-        ->groupBy('row');
+    public function informationSlaBar($airportId, $date)
+    {
+        $rows = StaffSequence::with(['slaService.airlineSla', 'shift'])
+            ->whereNotNull('row')
+            ->where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->whereNotIn('row', [300, 499])
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
+            ->orderBy('row')
+            ->orderBy('sla_time_in')
+            ->get()
+            ->groupBy('row');
 
-    foreach ($rows as $row => $eachrow) {
-        $slarowdata = $eachrow->last();
+        foreach ($rows as $row => $eachrow) {
+            $slarowdata = $eachrow->last();
 
-        $start_time = Carbon::parse($slarowdata->sla_time_out);
-        $end_time   = $start_time->copy()->addMinutes(20);
+            $start_time = Carbon::parse($slarowdata->sla_time_out);
+            $end_time   = $start_time->copy()->addMinutes(20);
 
-        // 🔄 Update if record exists, otherwise create new
-        StaffSequence::updateOrCreate(
-            [
-                'row'        => $row,
-                'shift_id'   => $slarowdata->shift_id,
-                'airport_id' => $airportId,
-                'date'       => $date,
-                'is_info'    => true, // Include this if you want uniqueness by info blocks only
-            ],
-            [
-                'airline_id'        => $slarowdata->airline_id,
-                'flight_no'         => $slarowdata->flight_no,
-                'flight_id'         => $slarowdata->flight_id,
-                'sla_time_in'       => $start_time,
-                'sla_time_out'      => $end_time,
-                'total_hours'       => $slarowdata->total_hours,
-                'working_hours'     => $slarowdata->working_hours,
-                'total_gap_minutes' => $slarowdata->total_gap_minutes,
-                'terminal_name'     => $slarowdata->terminal_name,
-                'is_info'           => true,
-                'is_active'         => true,
-                'loop_count'        => 1,
-            ]
-        );
+            // 🔄 Update if record exists, otherwise create new
+            StaffSequence::updateOrCreate(
+                [
+                    'row'        => $row,
+                    'shift_id'   => $slarowdata->shift_id,
+                    'airport_id' => $airportId,
+                    'date'       => $date,
+                    'is_info'    => true, // Include this if you want uniqueness by info blocks only
+                ],
+                [
+                    'airline_id'        => $slarowdata->airline_id,
+                    'flight_no'         => $slarowdata->flight_no,
+                    'flight_id'         => $slarowdata->flight_id,
+                    'sla_time_in'       => $start_time,
+                    'sla_time_out'      => $end_time,
+                    'total_hours'       => $slarowdata->total_hours,
+                    'working_hours'     => $slarowdata->working_hours,
+                    'total_gap_minutes' => $slarowdata->total_gap_minutes,
+                    'terminal_name'     => $slarowdata->terminal_name,
+                    'is_info'           => true,
+                    'is_active'         => true,
+                    'loop_count'        => 1,
+                ]
+            );
+        }
     }
-}
 
     // public function makingBreakTime($airportId, $date)
     // {
