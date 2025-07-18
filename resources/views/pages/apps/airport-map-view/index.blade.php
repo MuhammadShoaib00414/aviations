@@ -7,15 +7,12 @@
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="{{ asset('css/airport-map-view.css') }}">
-
     <!-- <link rel="stylesheet" href="{{ asset('assets/js/custom/timeline/timeline.css') }}"> -->
     <!-- <link rel="stylesheet" href="{{ asset('assets/js/custom/timeline/timeline-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/js/custom/contextmenu/jquery.contextMenu.min.css') }}"> -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-
-
     @push('styles')
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -121,9 +118,7 @@
                     @endif
                     <div class="current-date-display">
                         @php
-                            $currentDate = !empty(Request::get('date')) ?
-                                \Carbon\Carbon::createFromFormat('d-M-Y', Request::get('date')) :
-                                \Carbon\Carbon::now();
+                            $currentDate = \Carbon\Carbon::now();
                         @endphp
                         <h4 class="mb-0">{{ $currentDate->format('l, d-M-Y') }} <span class="timeNow inline-flex w-80px"
                                 id="timeNow"></span></h4>
@@ -149,12 +144,19 @@
                             @endphp
 
                             @foreach($dates as $date)
-                                <div class="date-nav-button {{ $selectedDate->format('Y-m-d') === $date->format('Y-m-d') ? 'current-date-today' : '' }}"
+                                @php
+                                    // Get and parse the URL date in "d-M-Y" format (e.g., 16-Jul-2025)
+                                    $urlDate = request('date');
+                                    $activeDate = $urlDate ? \Carbon\Carbon::createFromFormat('d-M-Y', $urlDate)->format('Y-m-d') : now()->format('Y-m-d');
+                                @endphp
+
+                                <div class="date-nav-button {{ $activeDate === $date->format('Y-m-d') ? 'current-date-today' : '' }}"
                                     data-date="{{ $date->format('d-M-Y') }}" title="{{ $date->format('l, d M Y') }}">
                                     <div class="calendar-box">
-                                        <div class="date-number">{{ $date->format('d M y') }} </div>
+                                        <div class="date-number">{{ $date->format('d M y') }}</div>
                                     </div>
                                 </div>
+
                             @endforeach
                         </div>
 
