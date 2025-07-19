@@ -1434,9 +1434,8 @@ class StaffWatchController extends Controller
 
                     if ($airlineHandlingAirport) {
                         $assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals;
-
                         // You can use first(), or loop if multiple terminals matter
-                        $firstTerminal = $assignedTerminals->first();
+                        $firstTerminal = $assignedTerminals->last();
 
                         if ($firstTerminal) {
                             $terminal_id = $firstTerminal->airport_terminal_id;
