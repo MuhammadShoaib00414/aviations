@@ -871,6 +871,7 @@ class StaffWatchController extends Controller
         // dd($startDate,$endDate,$roster_services);
         $airportId      = Airport::where('id', $airport_id)->first();
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
+        $colorMap = [];
         if ($roster_services) {
             $i = 0;
             $lastEmpId = null;
