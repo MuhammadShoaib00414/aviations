@@ -18,7 +18,7 @@ class hierarchyController extends Controller
         $positions = Position::all()
             ->sortBy('name')
             ->keyBy('id');
-        $departments = Department::orderBy('name', 'asc')->where('deleted_at', null)->get()->keyBy('id');
+        $departments = Department::with('headPosition')->orderBy('name', 'asc')->where('deleted_at', null)->get()->keyBy('id');
 
         if ($dep_id == 'all') {
             $employeesByPosition = Employee::with(
@@ -45,11 +45,27 @@ class hierarchyController extends Controller
                 ->groupBy('designation_id');
         }
 
-        // Find root positions (positions with no parent)
-        $rootPositionIds = $positions->filter(function ($position) {
-            return $position->parent_id == 0;
-        })->pluck('id');
+
+        if ($dep_id && $dep_id != 'all') {
+
+            $department = $departments->get($dep_id);
+            $headPosition = $department?->headPosition;
+
+            $rootPositionIds = $headPosition ? collect([$headPosition->id]) :
+                $positions->where('department_id', $dep_id)
+                ->where('parent_id', 0)
+                ->pluck('id');
+        } else {
+            $rootPositionIds = $positions->filter(function ($position) {
+                return $position->parent_id == 0;
+            })->pluck('id');
+        }
+
+        // $rootPositionIds = $positions->filter(function ($position) {
+        //     return $position->parent_id == 0;
+        // })->pluck('id');
         // dd($rootPositionIds); // Inspect the root position IDs
+
         // Get root employees (employees in root positions)
         $rootEmployees = collect();
         foreach ($rootPositionIds as $positionId) {
