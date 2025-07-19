@@ -333,6 +333,7 @@
 
         $(function() {
             document.getElementById('timeline_range').value = staff_timeline_range;
+
             $(".kt_datepicker_8").flatpickr({
                 enableTime: true,
                 noCalendar: true,
@@ -701,16 +702,16 @@
             // Declare end_date in outer scope
             let end_date;
 
-            if (timeline_range === 12) {
-                console.log("range:", timeline_range);
-                end_date = momentStart.clone().add(11, 'hours').format("DD-MMM-YYYY HH:mm:ss");
-            } else if (timeline_range === 16) {
-                console.log("range:", timeline_range);
+           var timeline_range = document.getElementById('timeline_range').value;
+
+            if (timeline_range == 12) {
+                end_date = momentStart.clone().add(12, 'hours').format("DD-MMM-YYYY HH:mm:ss");
+            } else if (timeline_range == 16) {
                 end_date = momentStart.clone().add(16, 'hours').format("DD-MMM-YYYY HH:mm:ss");
             } else {
-                console.log("range:", timeline_range);
                 end_date = momentStart.clone().add(1, 'day').format("DD-MMM-YYYY HH:mm:ss");
             }
+                console.log("range:", timeline_range);
 
             // Logs
             console.log("Start Date:", start_date);
@@ -899,7 +900,7 @@
                 var timelineRangeValueNew = parseInt($(this).val());
                 timeline_range = timelineRangeValueNew;
                 document.cookie = "staff_timelineRange=" + timelineRangeValueNew + ";path=/";
-
+console.log('test',timeline_range);
                 let start_date = _date_format(timeline.start);
                 let end_date = _date_format(timeline.end);
 
