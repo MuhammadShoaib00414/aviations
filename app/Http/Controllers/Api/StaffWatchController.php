@@ -382,7 +382,7 @@ class StaffWatchController extends Controller
         return response()->json($response);
     }
 
-    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference, $terminal_name, $is_break, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0)
+    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference, $terminal_name = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0)
     {
         $display = "<span></span><span style='text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
         $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
@@ -468,6 +468,7 @@ class StaffWatchController extends Controller
             $serviceData = "Starting Time: {$timeIn}\n";
             $serviceData .= "Ending Time: {$timeOut}\n";
             $serviceData .= "Duration: {$timeMinutes} min\n";
+            $serviceData .= "Terminal: {$terminal_name}\n";
         }
         if ($staff_sequence) {
             $tooltip = $is_info ? $tooltipText : ($is_break ?  $serviceData : ($is_travel ?  $serviceData : $serviceData));
@@ -1418,12 +1419,13 @@ class StaffWatchController extends Controller
                     if ($loop_count > $staff_count) {
                         $loop_count     = $loop_count - $staff_count;
                     }
+                    $terminal_name = null;
+                    $terminal_id = null;
                     $airline = Airline::where('id', $sla_flight->airline_id)
                         ->with([
                             'airlineHandlingAirports.airlineAirportTerminals', // 👈 This loads terminals
                         ])->first();
-                    $terminal_name = null;
-                    $terminal_id = null;
+
 
                     // Get the handling airport for this airline at this airport
                     $airlineHandlingAirport = $airline->airlineHandlingAirports
@@ -5343,7 +5345,7 @@ class StaffWatchController extends Controller
                         if ($gap >= $minimumGap && $gap <= 120) {
                             // \Log::info("🔁 Terminal switch in Row {$row}, Shift {$shiftId}: SLA {$current->id} (Terminal: {$current->terminal_name}) ➡ SLA {$next->id} (Terminal: {$next->terminal_name}) — Gap: {$gap} mins");
                             $travelStart = Carbon::parse($next->sla_time_in)->copy()->subMinutes($distance ?? 20);
-                            $travelEnd = Carbon::parse($next->sla_time_in)->subSecond(45);;
+                            $travelEnd = Carbon::parse($next->sla_time_in);
                             StaffSequence::create([
                                 'row'           => $row,
                                 'shift_id'      => $shiftId,
