@@ -140,6 +140,7 @@ class PositionController extends Controller
 
         $position = new Position();
         $position->name = $request->input('name');
+        $position->color = $request->input('color');
         $position->department_id = $request->input('department');
         $position->type = $request->input('type');
         $position->is_head = $request->has('is_head');
@@ -152,6 +153,7 @@ class PositionController extends Controller
 
         $CreatedValue = [
             ['key' => 'Name', 'value' =>  $request->filled('name') ? $request->input('name') : 'N/A'],
+            ['key' => 'Color', 'value' =>  $request->filled('color') ? $request->input('color') : 'N/A'],
             ['key' => 'Department', 'value' =>  $department != null ? $department->name : 'N/A'],
             ['key' => 'Type', 'value' =>  $request->filled('type') ? $request->input('type') : 'N/a'],
             ['key' => 'Role', 'value' =>  $role != null ? $role->name : 'N/A'],
@@ -190,6 +192,7 @@ class PositionController extends Controller
         $position =  Position::find($id);
         $request->validate([
             'name' => 'required|string|max:255',
+            'color' => 'nullable',
             'department_id' => 'nullable|exists:departments,id',
             'type' => 'required|string',
             'is_head' => 'nullable|boolean',
@@ -203,6 +206,7 @@ class PositionController extends Controller
 
         $oldValues = [
             'Name' => $position->name ? $position->name : 'N/A',
+            'Color' => $position->color ? $position->color : 'N/A',
             'Department' => $oldDepartment != null ? $oldDepartment->name : 'N/A',
             'Type' => $position->type != null ? $position->type : 'N/A',
             'Role' => $oldRole != null ? $oldRole->name : 'N/A',
@@ -214,6 +218,7 @@ class PositionController extends Controller
         $newRole = $request->filled('role_id') != null ? ModelsRole::find($request->input('role_id')) : null;
         $newValues = [
             'Name' => $request->filled('name') ? $request->name : 'N/A',
+            'Color' => $request->filled('color') ? $request->color : 'N/A',
             'Department' => $newDepartment != null ? $newDepartment->name : 'N/A',
             'Type' => $request->type != null ? $request->type : 'N/A',
             'Role' => $newRole != null ? $newRole->name : 'N/A',
@@ -264,7 +269,7 @@ class PositionController extends Controller
         }
 
         // Set default value of 'is_head' to 0 if not present in request
-        $data = $request->only('name', 'department_id', 'type', 'role_id');
+        $data = $request->only('name', 'department_id', 'type', 'role_id', 'color');
         $data['is_head'] = $request->input('is_head', 0);
 
         $position->update($data);
@@ -368,7 +373,7 @@ class PositionController extends Controller
                     ]
                 );
             }
-            
+
             $position->report_to = $ReportToPosition ? $ReportToPosition->name : null;
             $position->parent_id = $ReportToPosition ? $ReportToPosition->id : 0;
         }
