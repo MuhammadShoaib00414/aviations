@@ -6,97 +6,47 @@
     </style>
 @endpush
 
-@can('Airline Detail Flight Numbers Create')
-    @if ($mode === 'edit')
-        <div class="row">
+@if ($mode === 'edit')
+    <div class="row">
+        @can('Airline Detail Flight Numbers Create')
             <div class="add-button px-1 col-11 col-lg-4 text-md-start">
                 <button id="addFlightNumberButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add New Flight No
                 </button>
             </div>
-        </div>
-    @endif
-@endCan
-
-<div class="container">
-    <div class="card-body py-3 px-5">
-        <div class="row">
-            <h4 class="text-muted">Filter Criteria</h4>
-            <hr class="m-0">
-            <div class="col-lg-2 col-sm-6 mt-4 ">
-                <div>
-                    <label class="fhrLabel fs-7 my-0 ms-2">Flight Type</label>
+        @endCan
+        <div class="col mt-1 m-t-1">
+            <div class="d-flex justify-content-end exportBtns">
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-up fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Export
+                </button>
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns copyToClipboardFlight">Copy to
+                            Clipboard</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportExcelFlight">Export to Excel</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportCsvFlight">Export to CSV</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportPdfFlight">Export to PDF</button>
+                    </div>
                 </div>
-                <div class="d-flex">
-                    <select class="input rounded h-25px" id="flight_filter_field" name="flight_filter_field[]"
-                        data-close-on-select="false" data-placeholder="Select Flight Type" data-allow-clear="true"
-                        multiple="multiple">
-                        <option value="select-all">Select All</option>
-                        @foreach ($flighttypes ?? [] as $flighttype)
-                            <option value="{{ $flighttype->id }}"> {{ $flighttype->code }}</option>
-                        @endforeach
-                    </select>
-                </div>
-            </div>
-
-
-        </div>
-    </div>
-
-    <div class="card-footer p-3">
-        <div class="row">
-            <div class="col-lg-6 col-sm-6 ">
-                <div class="d-flex  pe-2 ">
-                    <button type="submit" id="reset_flight_Number"
-                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5">
-                        Reset
-                        <i class="fa-refresh  fa-solid"></i> </button>
-                    <button type="submit" id="generate_flight_Number"
-                        class="submitButton h-30px d-flex justify-content-between align-items-center mx-0 w-95px">
-                        Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
-                            viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
-                            preserveAspectRatio="xMidYMid meet">
-
-                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
-                                <path
-                                    d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
-                                            40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
-                                            -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
-                                            20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
-                                            45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
-                                            -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
-                                            293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
-                                </path>
-                                <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
-                                            49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
-                                            -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
-                                            96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
-                                            -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
-                                            24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
-                                            -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
-                                            115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
-                                <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
-                                            -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
-                                            -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
-                                            -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
-                                            202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
-                                            105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
-                                            154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
-                                            -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
-                                            -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
-                                            23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z">
-                                </path>
-                            </g>
-                        </svg>
-                    </button>
-                </div>
-
-
             </div>
         </div>
     </div>
-</div>
+@endif
 
 @can('Airline Detail Flight Numbers Delete')
     @if ($mode === 'edit')
@@ -108,35 +58,20 @@
                 <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px" id="deleteAllCheckedFN">Delete
                     selected flight numbers</button>
             </div>
-            <div class="col mt-1 m-t-1">
-                <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-up fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Export
-                    </button>
-                    <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                        data-kt-menu="true">
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns copyToClipboardFlight">Copy to
-                                Clipboard</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportExcelFlight">Export to Excel</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportCsvFlight">Export to CSV</button>
-                        </div>
-                        <div class="menu-item px-3">
-                            <button class="menu-link px-3 tableExportBtns exportPdfFlight">Export to PDF</button>
-                        </div>
-                    </div>
+            <div class="col pe-8">
+                <div class="d-flex justify-content-end">
+                    <label class="w-100px pt-1">Flight Type</label>
+                    <select name="flight_type" id="FlightTypeApply" class="w-150px input rounded h-30px ms-lg-2">
+                        <option value="" selected>Select</option>
+                        @foreach ($flighttypes as $flighttype)
+                            <option value="{{ $flighttype->id }}">{{ $flighttype->code }}</option>
+                        @endforeach
+                    </select>
+                    <button type="button" class="ms-lg-2 btn btn-primary btn-sm"
+                        id="AirlineFlightTypeApplyBtn">Apply</button>
                 </div>
             </div>
+
         </div>
     @endif
 @endCan
@@ -505,7 +440,7 @@
                         url: "{{ route('admin.flight-number.index') }}",
                         data: {
                             airline_id: airlineId,
-                            FlightType : FlightType,
+                            FlightType: FlightType,
                         },
                         data1: function(d) {
                             d.airline_id = airlineId;
@@ -629,6 +564,50 @@
                 } else {
                     $("#selectAllFNCheckbox").prop('checked', false);
                 }
+            });
+
+            // Apply Select Flight Type To Selected Flight Number Work Here
+            $('#AirlineFlightTypeApplyBtn').on('click', function() {
+                var selectedIds = [];
+                var FlightTypeId = $('#FlightTypeApply').val();
+
+                $('.FlightNumberCheckBox:checked').each(function() {
+                    selectedIds.push($(this).val());
+                });
+
+                if (selectedIds.length === 0) {
+                    alert('Please select at least one flight number to update');
+                    return;
+                }
+                if (FlightTypeId == "") {
+                    alert('Please select at least one flight Type');
+                    return;
+                }
+
+
+                $.ajax({
+                    url: "{{ route('admin.airline.flight-number.flight_type_update') }}",
+                    type: 'POST',
+                    data: {
+                        ids: selectedIds,
+                        FlightTypeId: FlightTypeId,
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            $('#flash-message-container').html(response.flasher);
+                            $(".DFlightNumberAllChecked").prop('checked', false);
+                            FlightNumberTable.ajax.reload();
+                            $('#FlightTypeApply').val('')
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        $('#flash-message-container').html(xhr.responseJSON.flasher);
+                    }
+                });
+
             });
 
             $('#deleteAllCheckedFN').on('click', function() {
