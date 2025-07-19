@@ -444,6 +444,15 @@
                 background: none !important;
                 border: none !important;
             }
+            .flightStandard.dep:hover {
+    background-color: #f0f0f01a;
+    border: 1px solid #57575700;
+    cursor: pointer;
+}
+.bg-info-block:hover {
+    background-color: #d0e9ff !important;
+    border-color: #3399ff !important;
+}
         </style>
     @endpush
 
@@ -626,13 +635,36 @@
 
                 $.contextMenu({
                     selector: '.context-menu-one',
+                        build: function ($triggerElement, e) {
+                    const isBreak = $triggerElement.attr('data-is_break') === "1";
+                    const isTerminal = $triggerElement.attr('data-is_terminal') === "1"; 
+
+                     const items = {
+                         ...(isBreak
+                             ? { "remove_break": { name: "Remove Break", icon: "delete" } }
+                              : { "break": { name: "Add Break", icon: "add" } }),
+           
+                         ...(isTerminal
+                             ? { "remove_terminal": { name: "Remove Terminal", icon: "delete" } }
+                             : { "terminal": { name: "Add Terminal Gap", icon: "add" } }),
+           
+                         "swap": { name: "Swap Row", icon: "add" },
+                         "add": { name: "Add New", icon: "paste" },
+                         "cut": { name: "Cut", icon: "copy" },
+                         "clear": { name: "Clear", icon: "copy" },
+                         "paste": { name: "Paste", icon: "copy" }
+                     };
+
+                     return {
                     callback: function (key, opt, e) {
 
                         let dataEleme = opt.$trigger
                         let employeeId = opt.$trigger.attr('data-employee_id');
                         let sequencesId = opt.$trigger.attr('data-staff_sequences');
+                        let isBreak = $(this).attr('data-is_break');
                         let isLineService = opt.$trigger.attr('associate') === "item-line";
-
+                            console.log(isBreak);
+                        
 
                         if (key === "cut") {
 
@@ -668,6 +700,11 @@
                                 success: function (response) {
                                     if (response.success) {
                                         toastr.success("Success", `${response.message}`, 'Success');
+                                                renderFlasher(
+                                                    'success', // Type (success/error/warning/info)
+                                                    'Success', // Title
+                                                    `${response.message}` // Message
+                                                );                                        
                                     } else {
                                         toastr.error(`${response.message}`);
                                     }
@@ -681,7 +718,6 @@
                                 }
                             });
                         }
-
 
                         if (key === "swap") {
                             let staff_sequences_id = $(this).attr('data-staff_sequences');
@@ -719,6 +755,119 @@
                                 }
                             });
                         }
+
+                        if (key === "terminal") {
+                            let staff_sequences_id = $(this).attr('data-staff_sequences');
+                            let row = $(this).attr('id');
+                            let date = $('.dateFilter').val();
+                            let airport_id = $('#airport').find(":selected").val();
+                            let airport_name = $('#airport').find(":selected").text();
+
+                            $.ajax({
+                                url: "{{url('api/staff-sequence/add-terminal')}}",
+                                method: 'GET',
+                                data: {
+                                    'staff_sequences_id': staff_sequences_id,
+                                    'row': row,
+                                    'date': date,
+                                    'airport_id': airport_id,
+                                },
+                                success: function (data) {
+                                    resetSequenceClipboard();
+                                    $('#loader').hide();
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
+
+                        if (key === "break") {
+                            let staff_sequences_id = $(this).attr('data-staff_sequences');
+                            let row = $(this).attr('id');
+                            let date = $('.dateFilter').val();
+                            let airport_id = $('#airport').find(":selected").val();
+                            let airport_name = $('#airport').find(":selected").text();
+
+                            $.ajax({
+                                url: "{{url('api/staff-sequence/add-break')}}",
+                                method: 'GET',
+                                data: {
+                                    'staff_sequences_id': staff_sequences_id,
+                                    'row': row,
+                                    'date': date,
+                                    'airport_id': airport_id,
+                                },
+                                success: function (data) {
+                                    resetSequenceClipboard();
+                                    $('#loader').hide();
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
+
+                        if (key === "remove_break") {
+                            let staff_sequences_id = $(this).attr('data-staff_sequences');
+                            let row = $(this).attr('id');
+                            let date = $('.dateFilter').val();
+                            let airport_id = $('#airport').find(":selected").val();
+                            let airport_name = $('#airport').find(":selected").text();
+
+                            $.ajax({
+                                url: "{{url('api/staff-sequence/remove-break')}}",
+                                method: 'GET',
+                                data: {
+                                    'staff_sequences_id': staff_sequences_id,
+                                    'row': row,
+                                    'date': date,
+                                    'airport_id': airport_id,
+                                },
+                                success: function (data) {
+                                    resetSequenceClipboard();
+                                    $('#loader').hide();
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
+
+                        if (key === "remove_terminal") {
+                            let staff_sequences_id = $(this).attr('data-staff_sequences');
+                            let row = $(this).attr('id');
+                            let date = $('.dateFilter').val();
+                            let airport_id = $('#airport').find(":selected").val();
+                            let airport_name = $('#airport').find(":selected").text();
+
+                            $.ajax({
+                                url: "{{url('api/staff-sequence/remove-break')}}",
+                                method: 'GET',
+                                data: {
+                                    'staff_sequences_id': staff_sequences_id,
+                                    'row': row,
+                                    'date': date,
+                                    'airport_id': airport_id,
+                                },
+                                success: function (data) {
+                                    resetSequenceClipboard();
+                                    $('#loader').hide();
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
+
                         if (key === "add") {
                             let staff_sequences_id = $(this).attr('data-staff_sequences');
                             let row = $(this).attr('id');
@@ -756,14 +905,10 @@
                             });
                         }
                     },
-                    items: {
-                        "swap": { name: "Swap Row", icon: "add"},
-                        "add": { name: "Add New", icon: "paste"},
-                        "cut": { name: "Cut", icon: "copy"},
-                        "clear": { name: "Clear", icon: "copy"},
-                        "paste": { name: "Paste", icon: "copy"},
-                    }
-                });
+            items: items
+        };
+    }
+});
 
                 $('.context-menu-one').on('click', function (e) {
                     console.log('clicked', this);
@@ -826,6 +971,11 @@
                                     success: function(response) {
                                         if (response.success) {
                                             toastr.success("Success", `${response.message}`, 'Success');
+                                                renderFlasher(
+                                                    'success', // Type (success/error/warning/info)
+                                                    'Success', // Title
+                                                    `${response.message}` // Message
+                                                );
                                         } else {
                                             toastr.error(`${response.message}`);
                                         }
@@ -872,7 +1022,17 @@
                                     success: function (response) {
                                         if (response.success) {
                                             toastr.success("Success", `${response.message}`, 'Success');
+                                            renderFlasher(
+                                                    'success', // Type (success/error/warning/info)
+                                                    'Success', // Title
+                                                    `${response.message}` // Message
+                                                );
                                         } else {
+                                            renderFlasher(
+                                                    'error', // Type (success/error/warning/info)
+                                                    'Error', // Title
+                                                    `${response.message}` // Message
+                                                );
                                             toastr.error(`${response.message}`);
                                         }
                                         resetSequenceClipboard();
@@ -910,6 +1070,11 @@
                                     success: function(response) {
                                         if (response.success) {
                                             toastr.success("Success", `${response.message}`, 'Success');
+                                                renderFlasher(
+                                                    'success', // Type (success/error/warning/info)
+                                                    'Success', // Title
+                                                    `${response.message}` // Message
+                                                );                                            
                                         } else {
                                             toastr.error(`${response.message}`);
                                         }
@@ -1022,6 +1187,11 @@
                                 success: function (response) {
                                     if (response.success) {
                                         toastr.success("Success", `${response.message}`, 'Success');
+                                                renderFlasher(
+                                                    'success', // Type (success/error/warning/info)
+                                                    'Success', // Title
+                                                    `${response.message}` // Message
+                                                );                                        
                                     } else {
                                         toastr.error(`${response.message}`);
                                     }

@@ -117,6 +117,12 @@
                     </a>
                 </div>
                 <div class="modal-footer py-4">
+                    <button type="button"
+                        class="submitButton h-30px me-2 d-flex w-100px justify-content-between align-items-center"
+                        data-bs-toggle="modal" data-bs-target="#addDistance" data-airport-id="">
+                        Distance <i class="fa-arrow-right fa-solid"></i>
+                    </button>
+
                     <button type="submit"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
                             class="fa-save fa-solid"></i></button>
@@ -125,8 +131,94 @@
         </form>
     </div>
 </div>
+<div class="modal fade" id="addDistance" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold" id="">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    <span id="">Add Distance</span>
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <form id="submitDistanceForm" action="{{ route('admin.terminal.distance.store') }}" method="POST">
+                @csrf
+                <input type="hidden" id="distance_airport_id" name="airport_id">
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-3">
+                            <label class="w-100 text-center">From</label>
+                        </div>
+                        <div class="col-3">
+                            <label class="w-100 text-center">To</label>
+                        </div>
+                        <div class="col-4">
+                            <label class="w-100 text-center">Distance</label>
+                        </div>
+                        <div class="col-2">
+                            <label class="w-100 text-center">Add</label>
+                        </div>
+                    </div>
+
+                    <div id="distanceRowsContainer" class="mt-3"></div>
+
+                    <div class="row mt-7">
+                        <div class="col-3">
+                            <select id="terminal_from" name="terminal_from[]" class="input rounded h-25px">
+                                <option value="">Select From</option>
+                            </select>
+                        </div>
+                        <div class="col-3">
+                            <select id="terminal_to" name="terminal_to[]" class="input rounded h-25px">
+                                <option value="">Select To</option>
+                            </select>
+                        </div>
+                        <div class="col-4">
+                            <input type="text" name="distance[]" class="input rounded h-25px" />
+                        </div>
+                        <div class="col-2 d-flex justify-content-center">
+
+                            <a href="javascript:void(0)"
+                                class="addDistanceRow button border-0 bg-transparent h-25px w-25px"
+                                style="padding-left: 0.05rem">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                    <path
+                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                        stroke-width="1.5"></path>
+                                    <path d="M8 12H16" stroke-width="1.5"></path>
+                                    <path d="M12 16V8" stroke-width="1.5"></path>
+                                </svg> <!-- icon here -->
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer py-4">
+                    <button type="button"
+                        class="submitButton h-30px submitButton-red me-2 d-flex justify-content-between align-items-center"
+                        data-bs-toggle="modal" data-bs-target="#addTerminalModal">Back <i
+                            class="fa-arrow-left fa-solid"></i></button>
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                            class="fa-save fa-solid"></i></button>
+
+            </form>
+        </div>
+    </div>
+</div>
+</div>
+
 <div class="modal fade" id="editAirportsModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
+    <input type="hidden" id="distance_airport_id" name="airport_id">
+
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -348,6 +440,10 @@
                         $('.newAirports input').val('');
                         $("#addTerminalTitle").text(airport_name + " Terminal");
                         $("#addTerminalModal").modal('show');
+
+                        $('.submitButton[data-bs-target="#addDistance"]').attr(
+                            'data-airport-id', airport_id);
+
                     },
                     error: function(xhr, status, error) {
                         // Handle the error response
@@ -362,6 +458,168 @@
                 });
 
 
+            });
+
+
+
+            $('#addDistance').on('show.bs.modal', function(e) {
+               
+                const button = $(e.relatedTarget); // The button that triggered the modal
+                // const airportId = button.data('airport-id');
+                const airportId = e.relatedTarget.getAttribute('data-airport-id');
+                console.log('🟢 Modal Opening');
+                console.log('Button:', button);
+                console.log('Airport ID from button:', airportId);
+
+                // Set airport ID in hidden input
+                $('#distance_airport_id').val(airportId);
+
+                // Clear old options
+                const fromSelect = $('#terminal_from');
+                const toSelect = $('#terminal_to');
+                fromSelect.empty().append('<option value="">Select From</option>');
+                toSelect.empty().append('<option value="">Select To</option>');
+
+                // Fetch terminals via AJAX
+                $.ajax({
+                    url: `/terminals/${airportId}`, // Make sure this returns terminal data
+                    method: 'GET',
+                    success: function(terminals) {
+                        $.each(terminals, function(id, name) {
+                            fromSelect.append(
+                                `<option value="${name}">${name}</option>`);
+                            toSelect.append(`<option value="${name}">${name}</option>`);
+                        });
+                    },
+                    error: function(xhr) {
+                        console.error(xhr);
+                        renderFlasher('error', 'Error', 'Unable to fetch terminals.');
+                    }
+                });
+            });
+
+            $('#addDistance').on('show.bs.modal', function(e) {
+                const button = $(e.relatedTarget);
+                // const airportId = button.data('airport-id');
+                const airportId = e.relatedTarget.getAttribute('data-airport-id');
+                $('#distance_airport_id').val(airportId);
+
+                const container = $('#distanceRowsContainer');
+                container.empty();
+
+                // Step 1: Fetch terminals
+                $.get(`/terminals/${airportId}`, function(terminals) {
+                    let terminalOptions = '';
+                    $.each(terminals, function(index, terminalName) {
+                        terminalOptions +=
+                            `<option value="${terminalName}">${terminalName}</option>`;
+                    });
+
+                    // Step 2: Fetch existing distances
+                    $.getJSON(`/terminal-distances/${airportId}`, function(rows) {
+                        if (rows.length) {
+                            rows.forEach(row => {
+                                const html = generateDistanceRow(row.terminal_from,
+                                    row.terminal_to, row.distance, row.id,
+                                    terminalOptions);
+                                container.append(html);
+                            });
+                        } else {
+                            container.append(generateDistanceRow('', '', '', null,
+                                terminalOptions));
+                        }
+                    }).fail(() => {
+                        renderFlasher('error', 'Error', 'Failed loading distances.');
+                    });
+                }).fail(() => {
+                    renderFlasher('error', 'Error', 'Failed loading terminals.');
+                });
+            });
+
+            function generateDistanceRow(from = '', to = '', distance = '', id = null, options = '') {
+                return `
+                    <div class="row mb-2 distance-row" data-id="${id ?? ''}">
+                       <div class="col-3">
+                            <select id="terminal_from" name="terminal_from[]" class="input rounded h-25px">
+                                ${options.replace(`value="${from}"`, `value="${from}" selected`)}
+                            </select>
+                      </div>
+                      <div class="col-3">
+                            <select id="terminal_to" name="terminal_to[]" class="input rounded h-25px">
+                                ${options.replace(`value="${to}"`, `value="${to}" selected`)}
+                            </select>
+                     </div>
+                     <div class="col-4">
+                            <input type="number" name="distance[]" class="input rounded h-25px" value="${distance}">
+                     </div>
+                     <div class="col-2 d-flex justify-content-center">
+
+                            <a href="javascript:void(0)"
+                                class="removeDistanceRow button border-0 bg-transparent h-25px w-25px"
+                                style="padding-left: 0.05rem">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                    <path
+                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                        stroke-width="1.5"></path>
+                                    <path d="M8 12H16" stroke-width="1.5"></path>
+                                    <path d="M12 16V8" stroke-width="1.5"></path>
+                                </svg> <!-- icon here -->
+                            </a>
+
+                    </div>
+    </div>`;
+            }
+
+
+            $('#submitDistanceForm').submit(function(e) {
+                e.preventDefault();
+                let form = $(this);
+                let url = form.attr('action');
+
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data: form.serialize(),
+                    success: function(response) {
+                        if (response.success) {
+                            $('#addDistance').modal('hide');
+                            renderFlasher('success', 'Saved', response.message);
+                        } else if (response.info) {
+                            renderFlasher('error', 'Invalid', response.message);
+                        } else {
+                            renderFlasher('error', 'Error', 'Failed to save distance.');
+                        }
+                    },
+                    error: function(xhr) {
+                        renderFlasher('error', 'Validation Error', xhr.responseJSON.message);
+                    }
+                });
+            });
+
+            $(document).on('click', '.removeDistanceRow', function() {
+                $(this).closest('.row').remove();
+            });
+
+            $(document).on('click', '.addDistanceRow', function() {
+                const currentRow = $(this).closest('.row');
+                const clone = currentRow.clone();
+
+                // Clear values
+                clone.find('select').val('');
+                clone.find('input').val('');
+
+                // Replace the "+" button with a "Remove" button
+                clone.find('.addDistanceRow')
+                    .removeClass('addDistanceRow')
+                    .addClass('removeDistanceRow')
+                    .html(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                <path d="M9 9L15 15" stroke-width="1.5"></path>
+                <path d="M15 9L9 15" stroke-width="1.5"></path>
+            </svg>`);
+
+                // Append clone after current row
+                currentRow.after(clone);
             });
 
             $(document).on('click', '.addMoreTerminal', function() {

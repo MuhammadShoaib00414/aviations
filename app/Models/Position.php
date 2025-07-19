@@ -12,7 +12,7 @@ class Position extends Model
     // use HasFactory;
     use SoftDeletes;
     protected $fillable = [
-        'name','report_to','alternate_report_to' ,'department_id', 'type', 'is_head' , 'role_id','parent_id'
+        'name','color','report_to','alternate_report_to' ,'department_id', 'type', 'is_head' , 'role_id','parent_id'
         // Add any other fields here that you want to allow mass assignment for
     ];
 

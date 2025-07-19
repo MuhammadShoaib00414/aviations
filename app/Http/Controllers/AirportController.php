@@ -2,24 +2,25 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin\AircraftType;
-use App\Models\Admin\Airport;
-use App\Models\Admin\Aircraft;
-use App\Models\Admin\Delay;
-use App\Models\Admin\OtherOperator;
-use App\Models\AirportTerminal;
-use App\Models\TimeZone;
-use App\Models\Admin\Airline;
-use App\Models\Admin\Country;
-use App\Models\Admin\SubFleet;
 use App\Models\Module;
-use Flasher\Laravel\Facade\Flasher;
+use App\Models\TimeZone;
 use Validator, DB, Auth;
-
-
+use App\Models\Admin\Delay;
 use Illuminate\Http\Request;
-use Yajra\DataTables\Facades\DataTables;
+use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
+use App\Models\Admin\Country;
+use App\Models\Admin\Aircraft;
+use App\Models\Admin\SubFleet;
+use App\Models\AirportTerminal;
+use App\Models\TerminalDistance;
+use App\Models\Admin\AircraftType;
+
+
+use App\Models\Admin\OtherOperator;
+use Flasher\Laravel\Facade\Flasher;
 use function Laravel\Prompts\select;
+use Yajra\DataTables\Facades\DataTables;
 
 class AirportController extends Controller
 {
@@ -1302,9 +1303,9 @@ class AirportController extends Controller
 
     public function aircraft(Request $request, $id)
     {
-//
-//        addJavascriptFile('assets/js/custom/lodash.min.js');
-//        addJavascriptFile('assets/js/custom/crud.js');
+        //
+        //        addJavascriptFile('assets/js/custom/lodash.min.js');
+        //        addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
             //            $instance = AircraftType::where('airline_id', $id)->get();
@@ -1405,8 +1406,10 @@ class AirportController extends Controller
                 ->addColumn('body_type', function ($row) {
                     return $row->body_type ?: '-';
                 })
-                ->addColumn('flexi_config', fn($row) =>
-                  $row->aircraft->contains('flexi_config', 1) ? 1 : 0
+                ->addColumn(
+                    'flexi_config',
+                    fn($row) =>
+                    $row->aircraft->contains('flexi_config', 1) ? 1 : 0
                 )
                 ->addColumn('action', function ($row) {
                     $canEdit = \Auth::user()->can('Airline Detail A/C Type Edit');
@@ -1448,7 +1451,7 @@ class AirportController extends Controller
 
 
             return $dataTables
-                ->rawColumns(['name','iata','icao','count', 'body_type','performance_data', 'action'])
+                ->rawColumns(['name', 'iata', 'icao', 'count', 'body_type', 'performance_data', 'action'])
                 ->make(true);
         }
     }
@@ -1535,8 +1538,8 @@ class AirportController extends Controller
 
     public function aircraftRegistration(Request $request, $id)
     {
-//        addJavascriptFile('assets/js/custom/lodash.min.js');
-//        addJavascriptFile('assets/js/custom/crud.js');
+        //        addJavascriptFile('assets/js/custom/lodash.min.js');
+        //        addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
             $instance = Aircraft::where('airline_id', $id)
@@ -1887,5 +1890,61 @@ class AirportController extends Controller
 
         // Return the airport map view
         return view('pages.apps.airport.map', compact('airport'));
+    }
+
+    public function getTerminalsByAirport($airport_id)
+    {
+        // Fetch terminals by airport ID
+        $terminals = AirportTerminal::where('airport_id', $airport_id)
+            ->orderBy('terminal_name')
+            ->pluck('terminal_name', 'id'); // [id => name]
+
+        return response()->json($terminals);
+    }
+
+    public function TerminalDistancestore(Request $request)
+    {
+        $request->validate([
+            'airport_id'     => 'required|exists:airports,id',
+            'terminal_from'  => 'required|array',
+            'terminal_to'    => 'required|array',
+            'distance'       => 'required|array',
+        ]);
+
+        foreach ($request->terminal_from as $index => $from) {
+            $to = $request->terminal_to[$index];
+            $distance = $request->distance[$index];
+
+            // Prevent storing same terminal-to-terminal (like A to A)
+            if ($from === $to) {
+                return response()->json([
+                    'info' => true,
+                    'message' => 'From and To terminals cannot be the same.',
+                ]);
+            }
+
+            // Update if exists, else insert
+            TerminalDistance::updateOrCreate(
+                [
+                    'airport_id'    => $request->airport_id,
+                    'terminal_from' => $from,
+                    'terminal_to'   => $to,
+                ],
+                [
+                    'distance' => $distance,
+                ]
+            );
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Distances saved or updated successfully.',
+        ]);
+    }
+    
+    public function fetchByAirport($airport_id)
+    {
+        $distances = TerminalDistance::where('airport_id', $airport_id)->get();
+        return response()->json($distances);
     }
 }

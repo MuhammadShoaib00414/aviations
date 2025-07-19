@@ -5008,17 +5008,16 @@ class AirlineController extends Controller
                 ->addIndexColumn()
 
                 ->addColumn('name', function ($row) {
-                    $icao = !empty($row->icao) ? $row->icao : ' ';
-                    $iata = !empty($row->iata) ? $row->iata : ' ';
-
-                    $icao = '<div style="width:30px!important">' . $icao . '</div>|&nbsp;';
-                    $iata = '<div style="width:20px!important">' . $iata . '</div>|&nbsp;';
-
-                    $name = !empty($row->name) ? $row->name : '--';
-
-                    $name = $iata . $icao . $name;
-
-                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;">' . $name . '</a>';
+                    $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
+                    return '<td data-sort="' . $row->name . '">
+                    <div class="btn-group btn-group-sm" role="group">
+                        <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">
+                            <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 28px;" data-bs-toggle="tooltip" data-bs-placement="right"
+                                        data-bs-custom-class="custom-tooltip" data-bs-title="' . $row->name . '"/>
+                        </a>
+                    </div>
+                </td>';
+                    
                 })
                 ->addColumn('h_airports', function ($row) use ($h_airports) {
                     $handling_airports = [];
