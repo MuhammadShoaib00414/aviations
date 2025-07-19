@@ -1,49 +1,52 @@
 @php
-$h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->orderBy('iata_code','ASC')->get();
+    $h_airports = \App\Models\Admin\Airport::with('airportTerminals')
+        ->select('id', 'iata_code')
+        ->where('handling_airport', 1)
+        ->orderBy('iata_code', 'ASC')
+        ->get();
 @endphp
 @push('styles')
-<style>
+    <style>
+        table.terminalsTable tr td {
+            white-space: nowrap;
+            padding: 4px;
+        }
 
-    table.terminalsTable tr td {
-        white-space: nowrap;
-        padding:4px;
-    }
+        .form-check-input[type=checkbox] {
+            border-radius: 0.25em;
+        }
 
-    .form-check-input[type=checkbox] {
-        border-radius: 0.25em;
-    }
+        .form-check-input {
+            --bs-form-check-bg: transparent;
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-top: 0.2rem;
+            vertical-align: top;
+            background-color: var(--bs-form-check-bg);
+            background-image: var(--bs-form-check-bg-image);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            border: 1px solid var(--bs-gray-300);
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
 
-    .form-check-input {
-        --bs-form-check-bg: transparent;
-        width: 1.25rem;
-        height: 1.25rem;
-        margin-top: 0.2rem;
-        vertical-align: top;
-        background-color: var(--bs-form-check-bg);
-        background-image: var(--bs-form-check-bg-image);
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: contain;
-        border: 1px solid var(--bs-gray-300);
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        appearance: none;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-
-    .form-check {
-        margin-bottom: 0px !important;
-        padding-left: 0 !important;
-    }
-</style>
+        .form-check {
+            margin-bottom: 0px !important;
+            padding-left: 0 !important;
+        }
+    </style>
 @endpush
 
 <div class="row mt-4">
     <div class="col-sm-12 mt-4 ">
         <div class="d-flex justify-content-end exportBtns">
-            <button type="button" class="btn btn-primary btn-sm w-75px h-25px pt-1 mt-2" data-kt-menu-trigger="click" style="background-color: #00bec1 !important;"
-                data-kt-menu-placement="bottom-end">
+            <button type="button" class="btn btn-primary btn-sm w-75px h-25px pt-1 mt-2" data-kt-menu-trigger="click"
+                style="background-color: #00bec1 !important;" data-kt-menu-placement="bottom-end">
                 Export
             </button>
             <div id="kt_datatable_export_menu"
@@ -83,15 +86,14 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
 </div>
 
 @push('scripts')
-<script>
+    <script>
+        function edit_airline_handling_airports() {
+            if ($.fn.DataTable.isDataTable('#kt_table_edit_airline_handling_airports')) {
+                $('#kt_table_edit_airline_handling_airports').DataTable().destroy();
+            }
 
-    function edit_airline_handling_airports(){
-        if ($.fn.DataTable.isDataTable('#kt_table_edit_airline_handling_airports')) {
-            $('#kt_table_edit_airline_handling_airports').DataTable().destroy();
-        }
-
-        AirlineHandlingAiport2 = $('#kt_table_edit_airline_handling_airports').DataTable({
-            serverSide: false,
+            AirlineHandlingAiport2 = $('#kt_table_edit_airline_handling_airports').DataTable({
+                serverSide: false,
                 processing: true,
                 searching: true,
                 enableExport: true,
@@ -114,9 +116,9 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
                 fixedColumns: {
                     leftColumns: 2
                 },
-            reportName: "Export Airline Handling Airports",
+                reportName: "Export Airline Handling Airports",
 
-            buttons: [{
+                buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Airline Handing Airport",
                         filename: 'Airline_Handing_Airport_' + new Date().toISOString().slice(
@@ -154,55 +156,63 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
                         }
                     }
                 ],
-            fixedColumns: {
-                leftColumns: 2
-            },
-            ajax: {
-                url: "{{ route('admin.airline.airline_handling_airports') }}",
-                type: "GET",
-            },
-            columns: [
-                {
-                    data: 'DT_RowIndex', searchable: false, sortable: true, class: 'fw-bold p-0',width: '15px',
+                fixedColumns: {
+                    leftColumns: 2
                 },
-                { data: 'name', class:'text-start text-nowrap',searchable: true,sortable: true },
+                ajax: {
+                    url: "{{ route('admin.airline.airline_handling_airports') }}",
+                    type: "GET",
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        sortable: true,
+                        class: 'fw-bold p-0',
+                        width: '15px',
+                    },
+                    {
+                        data: 'name',
+                        class: 'text-start text-nowrap',
+                        searchable: true,
+                        sortable: true
+                    },
 
-                 @foreach($h_airports as $h_airport)
-                    @if(isset($h_airport->airportTerminals) && count($h_airport->airportTerminals))
-                        {
-                            orderable: false,
-                            searchable: false,
-                            data: 'h_airports.{{ $loop->index }}',
-                            class: 'text-center',
-                            render: function(data, type, row) {
-                                if (type === 'display') {
-                                    return $('<span/>').html(data).text();
+                    @foreach ($h_airports as $h_airport)
+                        @if (isset($h_airport->airportTerminals) && count($h_airport->airportTerminals))
+                            {
+                                orderable: false,
+                                searchable: false,
+                                data: 'h_airports.{{ $loop->index }}',
+                                class: 'text-center',
+                                render: function(data, type, row) {
+                                    if (type === 'display') {
+                                        return $('<span/>').html(data).text();
+                                    }
+                                    return data;
+                                    return data ? data : '';
                                 }
-                                return data;
-                                return data ? data : '';
-                            }
-                        },
-                    @else
-                        {
-                            data: 'h_airports.{{ $loop->index }}',
-                            name: 'h_airports.{{ $loop->index }}',
-                            searchable: false,
-                            orderable: false,
-                            render: function(data, type, row) {
-                                if (type === 'display') {
-                                    return $('<span/>').html(data).text();
+                            },
+                        @else
+                            {
+                                data: 'h_airports.{{ $loop->index }}',
+                                name: 'h_airports.{{ $loop->index }}',
+                                searchable: false,
+                                orderable: false,
+                                render: function(data, type, row) {
+                                    if (type === 'display') {
+                                        return $('<span/>').html(data).text();
+                                    }
+                                    return data;
+                                    return data ? data : '';
                                 }
-                                return data;
-                                return data ? data : '';
-                            }
-                        },
-                    @endif
-                @endforeach
-            ],
-        });
+                            },
+                        @endif
+                    @endforeach
+                ],
+            });
 
 
-        $('.exportCsv5').on('click', function() {
+            $('.exportCsv5').on('click', function() {
                 AirlineHandlingAiport2.button('.buttons-csv').trigger(); // Trigger CSV export
             });
 
@@ -220,35 +230,42 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
             $('.copyToClipboard5').on('click', function() {
                 AirlineHandlingAiport2.button('.buttons-copy').trigger();
             });
-        $('#editAirlineHandlingAirportSearch').on('keyup', function() {
-            AirlineHandlingAiport2.search($('#editAirlineHandlingAirportSearch').val()).draw();
+            $('#editAirlineHandlingAirportSearch').on('keyup', function() {
+                AirlineHandlingAiport2.search($('#editAirlineHandlingAirportSearch').val()).draw();
+            });
+            AirlineHandlingAiport2.on('draw.dt', function() {
+                var tooltipTriggerList = [].slice.call(document.querySelectorAll(
+                    '[data-bs-toggle="tooltip"]'));
+                var tooltipList = tooltipTriggerList.map(function(tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl);
+                });
+            });
+        }
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
         });
-    }
 
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
+        $(document).on('change', '.formCheckInput', function() {
 
-    $(document).on('change','.formCheckInput',function(){
+            var is_checked = 0;
+            if ($(this).is(':checked')) {
+                var is_checked = 1;
+            }
+            var airline_id = $(this).attr('airline');
+            var terminal = $(this).attr('terminal') ? $(this).attr('terminal') : 0;
+            var airport_id = $(this).val();
 
-        var is_checked = 0;
-        if($(this).is(':checked')) {
-            var is_checked = 1;
-        }
-        var airline_id = $(this).attr('airline');
-        var terminal = $(this).attr('terminal')?$(this).attr('terminal'):0;
-        var airport_id = $(this).val();
-
-        $.ajax({
-                url: "{{route('admin.airline.airline_handling_airports.submit')}}",
+            $.ajax({
+                url: "{{ route('admin.airline.airline_handling_airports.submit') }}",
                 method: 'POST',
                 data: {
-                    is_checked:is_checked,
-                    airline_id:airline_id,
-                    terminal:terminal,
-                    airport_id:airport_id
+                    is_checked: is_checked,
+                    airline_id: airline_id,
+                    terminal: terminal,
+                    airport_id: airport_id
                 },
                 success: function(data) {
                     if (data.status == false) {
@@ -264,6 +281,6 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
                     toastr.error("", errorMessage, '');
                 }
             });
-    });
-</script>
+        });
+    </script>
 @endpush
