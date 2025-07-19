@@ -885,6 +885,14 @@ class StaffWatchController extends Controller
                     // $employee_name    = $employee->first_name . ' ' . $employee->last_name . ' ' . '(' . $roster_service->shift->shift_name . ')' . ' ' . $employee->work_type;
                     $employee_name    = $employee->first_name . ' ' . $employee->last_name;
                     $department_id  = $employee->department_id ?? 0;
+
+                    $formattedTime = $this->formatDecimalHoursToTime($roster_service->total_hours); // if inside the same class
+                    $formattedworktime = $this->formatDecimalHoursToTime($roster_service->working_hours); // if inside the same class
+                    $formattedGapTime = $this->formatMinutesToTime($roster_service->total_gap_minutes);
+                    $total_time = $formattedTime;
+                    $total_gap = $formattedGapTime;
+                    $total_working_Hours = $formattedworktime;
+
                 } elseif ($roster_service->shift_id == null) {
                     $department_id  = 0;
                     $employee_name    = 'tempt_shift';
@@ -935,9 +943,11 @@ class StaffWatchController extends Controller
 
                 if ($roster_service->is_break || $roster_service->is_travel) {
                     $abbr = $roster_service->is_break ?? $roster_service->is_travel ? 'BREAK' : 'TRAVEL';
+                    $color = $roster_service->is_break ?? $roster_service->is_travel ? '#b52950' : '#b56a29';
                     // $abbr          = 'WOUT';
                 } else {
                     $abbr = $service->abbr ?? '';
+                    $color = $service->airlineSla->services->color ?? '';
                 }
                 $previousSla = $this->findNextSla($roster_services, $roster_service);
 
@@ -995,6 +1005,10 @@ class StaffWatchController extends Controller
                     $line_type = 'item-line';
                     $context = 'context-menu-one';
                 }
+                    $abbr =strtolower($abbr);
+                    $className = 'bg-'.$abbr;
+                    $bgColor = $color;
+                    $colorMap[$className]=$bgColor;
 
                 // $flight_end = $flight_end->copy()->subMinutes(5);
                 $total_time = $total_time ?? 0;
@@ -1007,7 +1021,7 @@ class StaffWatchController extends Controller
                     "group"         => "<span class='tooltip-wrapper' tabindex='0'>
                             <span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}' >{$employee_name}</span>  
                             ",
-                    'className'  => $abbr,
+                    'className'  => $className,
                     'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_terminal='{$roster_service->is_travel}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
             }
@@ -1115,12 +1129,18 @@ class StaffWatchController extends Controller
                 }
             }
         }
-
+        $css = '';
+        foreach ($colorMap as $class => $color) {
+            $css .= ".{$class} {background-color: {$color} !important; color: white !important; border: 1px solid {$color} !important;}\n";
+        }
 
         $response['start_visible_period']       = $startDate;
         $response['end_visible_period']         = $endDate;
         $response['jsonData']                   = $jsonData;
         $response['flights']                    = [];
+        $response['colorMap']                   = $colorMap ?? 'bg-#0a8566';
+        $response['styles']                      = $css;
+
         $response['success']                    = true;
 
         return response()->json($response);
@@ -5120,6 +5140,14 @@ class StaffWatchController extends Controller
                         }
                     }
                 }
+$rowStartTime = $intervals->first()[0];
+$rowEndTime   = $intervals->last()[1];
+
+$totalRowSpan = $rowStartTime->diffInMinutes($rowEndTime);
+
+if ($totalRowSpan < 360) {
+    continue; // Skip if total row time span is less than 6 hours
+}
 
                 $rowStart = $merged[0][0];
                 for ($i = 0; $i < count($merged) - 1; $i++) {
