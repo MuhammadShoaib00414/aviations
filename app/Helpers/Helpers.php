@@ -234,7 +234,7 @@ if (!function_exists('calculate_flight_turnaround_time')) {
 if (!function_exists('getRosterServices')) {
     function getRosterServices($roster, $flight_id = 0, $employee_id = 0, $service_id = 0)
     {
-        $rosterService = RosterServiceClient::with(['service.slaService', 'service.flight', 'getEmployee', 'servicesairlinestaffwatch', 'empflight'])
+        $rosterService = RosterServiceClient::with(['service.slaService', 'service.flight', 'getEmployee', 'servicesairlinestaffwatch', 'empflight','airlineSlaService'])
             ->where('roster_id', $roster)
             ->where('is_active', 1)
             ->whereHas('service', function ($query) use ($flight_id, $service_id) {
@@ -250,6 +250,8 @@ if (!function_exists('getRosterServices')) {
         }
         $rosterService = $rosterService->get();
         $rosterService = json_decode($rosterService);
+
+//        dd($rosterService);
         return $rosterService;
     }
 }
@@ -1347,7 +1349,7 @@ if (!function_exists('MVTHandler')) {
         if (($message->message_type == "CPM" && substr($parsedMessage['flight_info'], 0, 2) === "AI") || ($message->message_type == "LDS" && $parsedMessage['msg_for'] == "AI")) {
             $aFlight = explode("/", $parsedMessage['flight_info']);
             $flightInfo = $aFlight[0];
-            
+
             // $flightDay = (int) str_pad($aFlight[1], 2, "0", STR_PAD_LEFT);
             // $flightDate = $parsedMessage['flight_date'];
             $flightDateTime = Carbon::parse($message->received_datetime)->format('Y-m-d H:i:s');
@@ -1360,7 +1362,7 @@ if (!function_exists('MVTHandler')) {
             $flightDateTime = convertTimezone($flightDateTimeParse, $destination_airport_timezone, $toTimezone);
             $flightDate = Carbon::parse($flightDateTime)->format("Y-m-d");
             $flightDay = (int) Carbon::parse($flightDateTime)->format('d');
-            
+
 
             $airline_iata = substr($flightInfo, 0, 2);
             $airline_icao = substr($flightInfo, 0, 3) ?? null;
@@ -1511,12 +1513,12 @@ if (!function_exists('MVTHandler')) {
             })
             ->first();
         if ($flight_exist) {
-            
+
             $std = $flight_exist->std;
-           
+
             $stdParse = Carbon::parse($std);
             $atdParss = Carbon::parse($atd);
-            
+
             $isUpdateAtd = true;
 
             if ($atdParss->lessThan($stdParse)) {
@@ -1528,7 +1530,7 @@ if (!function_exists('MVTHandler')) {
                     // 3 ghanty se zyada chhota hai -> update NA karo
                 }
             }
-            
+
             if ($rtr) {
                 // In-case of RR (Return to Ramp)
                 $duplicate = $flight_exist->replicate([
@@ -2712,7 +2714,7 @@ if (!function_exists('PALHandler')) {
 
         $received_time = Carbon::parse($message->received_datetime)->format('H:i:s');
         $flightDateTime = Carbon::parse($flightDate)->setTimeFromTimeString($received_time)->format('Y-m-d H:i:s');
-        
+
         $flight_info_new = trim($airline_iata . ' ' . ltrim(substr($flight_number, $charCount), 0));
         $flight_info_new_nospace = trim($airline_iata . ltrim(substr($flight_number, $charCount), 0));
 
@@ -2818,7 +2820,7 @@ if (!function_exists('PALHandler')) {
             if ($flight_std && !$flight_std->isSameDay($currentflightDate)) {
                 $flightDate = Carbon::parse($flightDate)->subDay()->format('Y-m-d');
                 $flightDay = (int) Carbon::parse($flightDate)->format('d');
-                
+
                 $flightDateTime = $flightDate;
                 $flight_exist = Flight::where('flight_info', $flight_info_new)
                     ->where('flight_day', $flightDay)
@@ -2840,7 +2842,7 @@ if (!function_exists('PALHandler')) {
                     ->first();
             }
         }
-        
+
         if ($flight_exist) {
             if ($final_destination_airport_id) {
                 $flight_exist->arrival_airport_id = $final_destination_airport_id;
@@ -3030,7 +3032,7 @@ if (!function_exists('CALHandler')) {
             $flight_std = Carbon::parse($flight_exist->std);
             if ($destination_airport_id) {
                 $destination_airport_timezone = Airport::select('id', 'timezone','tz_database_time_zone')->where('id', $destination_airport_id)->first();
-                
+
                 $destination_airport_timezone = $destination_airport_timezone->tz_database_time_zone ?? "";
                 if (!empty($destination_airport_timezone)) {
                     $toTimezone = 'UTC';
@@ -3050,7 +3052,7 @@ if (!function_exists('CALHandler')) {
             if ($flight_std && !$flight_std->isSameDay($currentflightDate)) {
                 // $flightDay = $flightDay - 1;
                 // $flightDate = Carbon::parse($flightDate)->subDay()->format('Y-m-d');
-                
+
                 $flightDate = Carbon::parse($flightDate)->subDay()->format('Y-m-d');
                 $flightDay = (int) Carbon::parse($flightDate)->format('d');
                 $flightDateTime = $flightDate;
@@ -5250,7 +5252,7 @@ if (!function_exists('getFlightDataByAircraftReg')) {
                 if (str_starts_with($flight_info, 'EC ')) {
                     $flight_info = 'U2' . substr($flight_info, 2); // Remove 'EC' and prepend 'U2'
                 }
-        
+
                 $flight_info = str_replace(' ', '', $flight_info);
                 $my_time = Carbon::now('UTC');
                 $time = $my_time->toDateTimeString();
@@ -6025,7 +6027,7 @@ if (!function_exists('updateFlightStackDataApi')) {
                                         $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                                     }
                                 } else {
-                                    
+
                                     $mat = \App\Models\Admin\MasterAircraftType::create([
                                         'icao' => $flight_data['aircraft']['icao'],
                                         'iata' => $flight_data['aircraft']['iata'],
@@ -6711,7 +6713,7 @@ if (!function_exists('updateFlightData12AM')) {
                                     $update_data['gate_dep'] = $flight_data['gate_destination'];
 
                                     $history_data['gate_dep'] = $flight_data['gate_destination'];
-                                    $history_data['old_gate_dep'] = $flight_q->gate_dep;                        
+                                    $history_data['old_gate_dep'] = $flight_q->gate_dep;
                                 }
 
                                 if (empty($flight_q->gate) && !empty($flight_data['gate_origin'])) {
@@ -7151,7 +7153,7 @@ if (!function_exists('getFlightAeroDataBox')) {
 if (!function_exists('processAeroDataBox')) {
     function processAeroDataBox($flight_no)
     {
-       
+
         $fr_status = 1;
         $flag = 1;
         $flight_q = Flight::with('airline:id,name,iata,icao', 'departureAirport', 'arrivalAirport')->where('id', $flight_no)->first();
@@ -7162,10 +7164,10 @@ if (!function_exists('processAeroDataBox')) {
             $airline = $flight_q->airline;
             $flight_no = $flight_q->flight_info;
             $flight_icao = $airline->icao . explode(' ', $flight_no)[1] ?? "";
-            
+
             // Get flight data from AeroDataBox
             $response = getFlightAeroDataBox('number', $flight_no);
-           
+
             if (!empty($response) && is_array($response) && count($response) > 0) {
                 $flight_data = $response[0]; // Get first flight data
 
@@ -7176,7 +7178,7 @@ if (!function_exists('processAeroDataBox')) {
                     'call_function' => 'processAeroDataBox',
                     'type' => 'ADB',
                 ]);
-              
+
                 $atd_val = $flight_q->atd;
                 $ata_val = $flight_q->ata;
 
@@ -11797,7 +11799,7 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
         $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
         $endDate = Carbon::parse($last_date_flight->flight_datetime)->format('Y-m-d');
         // $endDate = Carbon::now()->addDays(2 + 30)->format('Y-m-d');
-        
+
         /**********************************
             Delete Duplicate Flights Begin
          ***********************************/
@@ -12828,7 +12830,7 @@ if (!function_exists('insertCRFFlight')) {
                         $icao = substr($flight, 0, 3) ?? null;
                         $flight_info = strtoupper(substr($flight, 0, 2)) . ' ' . substr($flight, 2);
                         $airline = Airline::where('iata', $iata)->orWhere('icao', $icao)->first();
-                      
+
                         /*$is_exist = Flight::where("flight_info", $flight_info)
                             ->where('flight_day', intval($my_date))
                             ->whereDate('flight_datetime', $flight_date)
@@ -13387,7 +13389,7 @@ if (!function_exists('getStuttgartAirportData')) {
 
 function SaveUserActivity(array $params)
 {
-    
+
     $defaults = [
         'moduleId' => null,
         'action' => null,
@@ -13398,7 +13400,7 @@ function SaveUserActivity(array $params)
         'airlineId' => null,
     ];
 
-    
+
     $mergedParams = array_merge($defaults, $params);
 
     UserActivity::create([
@@ -13441,7 +13443,7 @@ if (!function_exists('getAirlineId')) {
 
 if (!function_exists('getAirportDetail')) {
     function getAirportDetail($airportCode){
-        
+
         $airport = Airport::where('iata_code', $airportCode)->orWhere('icao_code', $airportCode)->first();
         if (empty($airport)) {
             $lastAirport = Airport::select('openflight_id')->orderBy('id','DESC')->first();
@@ -13516,7 +13518,7 @@ if (!function_exists('getAircraftTypeId')) {
                     ]);
                     if (!empty($aircraft_type)) {
                        $aircraft_type_id   =   $aircraft_type->id;
-                    } 
+                    }
                 }
             }
         }
@@ -13659,7 +13661,7 @@ if (!function_exists('syncAircraft')) {
                             } else {
                                 $ac->update(['is_update' => 5]);
                             }
-                        } else {    
+                        } else {
                             $ac->update(['is_update' => 4]);
                         }
                     } else {

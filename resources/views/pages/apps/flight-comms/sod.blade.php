@@ -40,11 +40,12 @@
                                     ->where('flight_id', $flightId)
                                     ->where('flight_id', '!=', -1)
                                     ->first();
-                                $airportid = \DB::table('rosters')
+                                $airportid = \DB::table('rosters')->select('id', 'airport_id')
                                     ->where('id', $roster_services?->roster_id)
                                     ->where('airline_id', '!=', -1)
                                     ->first();
-                                $airport_name = \App\Models\Admin\Airport::find($airportid?->airport_id);
+                                $airport_name = \App\Models\Admin\Airport::select('id',  'iata_code')
+                                    ->where('id', $airportid?->airport_id)->first();
                                 $service = \DB::table('airline_sla_services')->find($roster_services?->service_id);
                                 $flight = \App\Models\Admin\Flight::find($flightId);
                                 $departure_airport = \App\Models\Admin\Airport::find($flight?->departure_airport_id);
@@ -59,9 +60,11 @@
                                 // Get the required, minimum, and actual staff counts
                                 $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->get();
                                 foreach ($roster_services as $roster_service) {
-                                    $service = \DB::table('airline_sla_services')->find($roster_service->service_id);
-                                    $totalStaffReq += $service->dep_staff_req ?? 0;
-                                    $totalStaffMin += $service->dep_staff_min ?? 0;
+                                    $ser = \DB::table('airline_sla_services')->select('id', 'dep_staff_req', 'dep_staff_min')
+                                        ->where('id', $roster_service->service_id)->first();
+
+                                    $totalStaffReq += $ser->dep_staff_req ?? 0;
+                                    $totalStaffMin += $ser->dep_staff_min ?? 0;
                                     $staffAct = \DB::table('roster_service_employee')
                                         ->where('roster_service_id', $roster_service->id)
                                         ->count();
@@ -73,49 +76,57 @@
                                     $j = 1;
                                 @endphp
                                 @foreach ($employeeRosters as $flightt)
+
                                     @php
-                                        $service_name = \DB::table('airline_sla_services')
-                                            ->where('id', $flightt->service_id)
-                                            ->first();
-                                        $service_sla_data = \DB::table('airline_sla_services')
-                                            ->where('id', $flightt->service_id)
-                                            ->first();
+                                       $service_sla_data = \DB::table('airline_sla_services')->select('id', 'airline_sla_id', 'abbr', 'dep_report_time', 'dep_release_time')
+                                           ->where('id', $flightt->service_id)
+                                           ->first();
 
-                                        $depReportTime = intval($service_sla_data?->dep_report_time);
-                                        $depReleaseTime = intval($service_sla_data?->dep_release_time);
-                                        $depReportInterval = \Carbon\CarbonInterval::minutes($depReportTime);
-                                        $startTime = $flightsArrivalTime->copy()->sub($depReportInterval);
-                                        $endTime =
-                                            $depReleaseTime && $depReleaseTime != 0
-                                                ? $flightsArrivalTime->copy()->addMinutes($depReleaseTime)
-                                                : $flightsArrivalTime;
-                                        $durationDifference =
-                                            $startTime && $endTime
-                                                ? $endTime->diff($startTime)->format('%H:%I')
-                                                : 'N/A';
-                                        $formattedStartTime = $startTime ? $startTime->format('j-M-y H:i') : 'N/A';
-                                        $formattedEndTime = $endTime ? $endTime->format('j-M-y H:i') : 'N/A';
-                                        $employeeCount = \DB::table('roster_service_employee')
-                                            ->where('roster_service_id', $flightt->id)
-                                            ->count();
+                                       $sla = \DB::table('airline_sla')->select('id', 'service_id')
+                                           ->where('id', $service_sla_data?->airline_sla_id)
+                                           ->first();
 
-                                        $employeeroster = \DB::table('roster_service_employee')
-                                            ->where('roster_service_id', $flightt->id)
-                                            ->first();
+                                       $data = \DB::table('services')->select('id', 'color')
+                                           ->where('id', $sla?->service_id)
+                                           ->first();
 
-                                        // Total hours in a day
+                                       $depReportTime = intval($service_sla_data?->dep_report_time);
+                                       $depReleaseTime = intval($service_sla_data?->dep_release_time);
+                                       $depReportInterval = \Carbon\CarbonInterval::minutes($depReportTime);
+                                       $startTime = $flightsArrivalTime->copy()->sub($depReportInterval);
+                                       $endTime =
+                                           $depReleaseTime && $depReleaseTime != 0
+                                               ? $flightsArrivalTime->copy()->addMinutes($depReleaseTime)
+                                               : $flightsArrivalTime;
+                                       $durationDifference =
+                                           $startTime && $endTime
+                                               ? $endTime->diff($startTime)->format('%H:%I')
+                                               : 'N/A';
+                                       $formattedStartTime = $startTime ? $startTime->format('j-M-y H:i') : 'N/A';
+                                       $formattedEndTime = $endTime ? $endTime->format('j-M-y H:i') : 'N/A';
+                                       $employeeCount = \DB::table('roster_service_employee')
+                                           ->where('roster_service_id', $flightt->id)
+                                           ->count();
+
+                                       $employeeroster = \DB::table('roster_service_employee')
+                                           ->where('roster_service_id', $flightt->id)
+                                           ->first();
+
+                                       // Total hours in a day
 
                                     @endphp
                                     @php
                                         $employees = \DB::table('roster_service_employee')
+                                            ->select('id', 'employee_id', 'sla_time_in', 'sla_time_out', 'time_in', 'time_out', 'actual_time_in', 'actual_time_out')
                                             ->where('roster_service_id', $flightt->id)
                                             ->get();
                                     @endphp
                                     <tr class="bgLightYellow ">
-                                        <td class="fw-bold text-center fs-6"
-                                            style="border: 1px solid rgba(221, 221, 221, 0.867) !important;"><span
-                                                class="label font-sm label-warning-ActStaff rounded px-1 text-light fw-normal fs-9">
-                                                {{ $service_name->abbr ?? 'N/A' }}</span>
+                                        <td>
+                                            <div style="background: {{ $data->color ?? '' }}; border-width: 0 !important; padding: 0 !important;"
+                                                 class="text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">
+                                                {{ $service_sla_data->abbr ?? 'N/A' }}
+                                            </div>
                                         </td>
                                         <td class="fw-bold fs-6">
 
@@ -158,7 +169,7 @@
                                         <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                             {{ $j++ }}</td>
                                         <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
-                                            {{ $service_name->abbr ?? 'N/A' }}</td>
+                                            {{ $service_sla_data->abbr ?? 'N/A' }}</td>
                                         <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
 
 
@@ -181,13 +192,10 @@
                                     </tr>
 
 
-
-
-
                                     @foreach ($employees as $index => $emp)
                                         <tr>
                                             @php
-                                                $employee = \DB::table('hrm_employees')
+                                                $employee = \DB::table('hrm_employees')->select('id', 'first_name', 'last_name')
                                                     ->where('id', $emp->employee_id)
                                                     ->first();
                                                 $timeInSla = Carbon::parse($emp->sla_time_in);
@@ -247,7 +255,7 @@
                                                     {{ $emp && $emp->actual_time_out ? \Carbon\Carbon::parse($emp->actual_time_out)->format('j-M-y H:i') : '' }}
                                                 </div>
                                             </td>
-                                            </td>
+
                                             <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;"
                                                 class="text-center text-nowrap">
                                                 <div class="fs-9 ">

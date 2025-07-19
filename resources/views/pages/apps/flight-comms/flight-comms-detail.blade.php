@@ -1453,11 +1453,21 @@
                                                     disabled>
                                             </td>
                                             <td class="border-0 text-center">
+                                                @php
+                                                    $inf_total = 0;
+                                                    $std_meal_inf = is_numeric($flight_details['flight']['catering']['std_meal_inf'])
+                                                        ? $flight_details['flight']['catering']['std_meal_inf']
+                                                        : 0;
+                                                    $spcl_meal_inf = is_numeric($flight_details['flight']['catering']['spcl_meal_inf'])
+                                                        ? $flight_details['flight']['catering']['spcl_meal_inf']
+                                                        : 0;
+                                                    $inf_total = $std_meal_inf + $spcl_meal_inf;
+                                                @endphp
 
                                                 <input type="text" name="text" autocomplete="off"
                                                     id="inf_total"
                                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                                    value="" disabled>
+                                                    value="{{ $inf_total == 0 ? '-' : $inf_total }}" disabled>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -2005,7 +2015,7 @@
 
                 );
 
-                console.log(checkInFieldsArray);
+                // console.log(checkInFieldsArray);
 
                 (async () => {
                     try {
