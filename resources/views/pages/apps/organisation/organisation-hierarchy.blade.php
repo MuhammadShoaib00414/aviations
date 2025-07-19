@@ -91,9 +91,8 @@
             content: '';
             position: absolute;
             top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 40px);
+            left: var(--line-left, 0);
+            width: var(--line-width, 100%);
             height: 2px;
             background-color: #3B82F6;
         }
@@ -162,9 +161,9 @@
             content: '';
             position: absolute;
             top: 0;
-            left: 20px;
-            /* Match the margin-left */
-            right: 10px;
+            left: var(--line-left, 0);
+            /* Default fallback */
+            width: var(--line-width, 100%);
             height: 2px;
             background-color: #3B82F6;
         }
@@ -273,6 +272,49 @@
     </script>
     @push('scripts')
         <script>
+            function adjustHorizontalLines() {
+                // For subordinates-scrollable
+                document.querySelectorAll('.subordinates-scrollable').forEach(container => {
+                    const nodes = container.querySelectorAll('.employee-node');
+
+                    if (nodes.length < 2) return;
+
+                    const containerRect = container.getBoundingClientRect();
+                    const firstRect = nodes[0].getBoundingClientRect();
+                    const lastRect = nodes[nodes.length - 1].getBoundingClientRect();
+
+                    const leftOffset = firstRect.left - containerRect.left + firstRect.width / 2;
+                    const rightOffset = lastRect.left - containerRect.left + lastRect.width / 2;
+                    const width = rightOffset - leftOffset;
+
+                    container.style.setProperty('--line-left', `${leftOffset}px`);
+                    container.style.setProperty('--line-width', `${width}px`);
+                });
+
+                // For subordinates-row
+                document.querySelectorAll('.subordinates-row').forEach(row => {
+                    const nodes = row.querySelectorAll('.employee-node');
+
+                    if (nodes.length < 2) return;
+
+                    const rowRect = row.getBoundingClientRect();
+                    const firstRect = nodes[0].getBoundingClientRect();
+                    const lastRect = nodes[nodes.length - 1].getBoundingClientRect();
+
+                    const leftOffset = firstRect.left - rowRect.left + firstRect.width / 2;
+                    const rightOffset = lastRect.left - rowRect.left + lastRect.width / 2;
+                    const width = rightOffset - leftOffset;
+
+                    row.style.setProperty('--line-left', `${leftOffset}px`);
+                    row.style.setProperty('--line-width', `${width}px`);
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', adjustHorizontalLines);
+            window.addEventListener('resize', adjustHorizontalLines);
+
+            document.addEventListener('DOMContentLoaded', adjustHorizontalLines);
+            window.addEventListener('resize', adjustHorizontalLines);
             $(document).ready(function() {
                 $('#department-select').select2();
 
