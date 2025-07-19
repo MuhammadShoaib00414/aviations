@@ -126,7 +126,7 @@
                     <div class="row mb-2">
                         <div class="col-10 p-0">
                             <div
-                                class="{{ $rosterService->service->sla_service->abbr }}  text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">
+                                class="text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">
                                 {{ $rosterService->service->sla_service->abbr ?? '' }} </div>
                         </div>
                     </div>
