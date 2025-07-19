@@ -219,6 +219,12 @@
                                             type="checkbox" name="is_head" value="1" id="editIsHead">
                                     </div>
                                 </div>
+                                <div class="col-sm-12 d-flex mt-7">
+                                    <label class="w-175px">Color</label>
+                                    <div class="input-group w-75">
+                                        <input type="color" name="color" id="color">
+                                    </div>
+                                </div>
                             </div>
                             <div class="modal-footer py-4 pe-0">
                                 <button type="submit"
@@ -299,7 +305,12 @@
                                             type="checkbox" name="is_head" value="1" id="defaultCheck1">
                                     </div>
                                 </div>
-
+                                <div class="col-sm-12 d-flex mt-7">
+                                    <label class="w-175px">Color</label>
+                                    <div class="input-group w-75">
+                                        <input type="color" name="color" id="color">
+                                    </div>
+                                </div>
 
                             </div>
                             <div class="modal-footer py-4 pe-0">
@@ -544,6 +555,7 @@
                 $('#editPositionForm').attr('action', '/department-positions/' + positionId);
                 $('#editPositionForm input[name="id"]').val(positionId);
                 $('#editPositionForm input[name="name"]').val(data.name);
+                $('#editPositionForm input[name="color"]').val(data.color);
                 $('#editPositionForm select[name="department_id"]').val(data.department_id)
                     .trigger('change');
                 $('#editPositionForm select[name="type"]').val(data.type);
