@@ -211,9 +211,9 @@
             margin-left: 10px;
         }
 
-        .subordinates-container .employee-card {
+        /* .subordinates-container .employee-card {
             background-color: #ffffff
-        }
+        } */
     </style>
     <div class="d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">

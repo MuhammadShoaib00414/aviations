@@ -1,6 +1,6 @@
 <div class="employee-node @if ($employee->subordinates->count() > 0) has-subordinates @endif">
     <!-- Employee Card (Your Original Design) -->
-    <div class="employee-card" >
+    <div class="employee-card" style="background-color:{{ $employee->positionhierarchy?->color ?? '#ffffff' }};">
         <div class="flex items-center space-x-4 flex-grow">
             <!-- Employee Image -->
             <img src="{{ asset($employee->user?->profile_photo_path ?? 'assets/media/avatars/blank.png') }}"
