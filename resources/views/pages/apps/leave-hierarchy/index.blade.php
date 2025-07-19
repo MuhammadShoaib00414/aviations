@@ -81,8 +81,8 @@
                                 <span class="leave-approved-by-text">{{ $leaveApprovedByName }}</span>
                                 <select class="form-control leave-approved-by-dropdown d-none"
                                     data-position-id="{{ $position->id }}">
-                                    <option value="">N/A
-                                    </option>
+{{--                                    <option value="">N/A--}}
+{{--                                    </option>--}}
                                     @foreach ($positions as $pos)
                                         <option value="{{ $pos->name }}"
                                             {{ $pos->id == $position->leave_approved_by ? 'selected' : '' }}>
@@ -99,7 +99,7 @@
                                 <span class="final-approver-text">{{ $finalApproverName }}</span>
                                 <select class="form-control final-approver-dropdown d-none"
                                     data-position-id="{{ $position->id }}">
-                                    <option value=""> N/A </option>
+{{--                                    <option value=""> N/A </option>--}}
                                     @foreach ($positions as $pos)
                                         <option value="{{ $pos->name }}"
                                             {{ $pos->id == $position->final_approver ? 'selected' : '' }}>
@@ -116,7 +116,7 @@
                                 <span class="leave-override-text">{{ $leaveOverrideName }}</span>
                                 <select class="form-control leave-override-dropdown d-none"
                                     data-position-id="{{ $position->id }}">
-                                    <option value="">N/A</option>
+{{--                                    <option value="">N/A</option>--}}
                                     @foreach ($positions as $pos)
                                         <option value="{{ $pos->name }}"
                                             {{ $pos->id == $position->leave_override ? 'selected' : '' }}>
@@ -390,7 +390,7 @@
             var positionId = $(this).data('id');
             // Fetch the position details using AJAX or preload them in a data attribute
             $.get('/department-positions/' + positionId, function(data) {
-                console.log(data.name);
+                // console.log(data.name);
                 $('#positionName').val(data.name);
                 $('#editPositionModal').modal('show');
             });

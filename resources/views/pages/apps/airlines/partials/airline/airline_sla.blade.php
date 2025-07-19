@@ -1,9 +1,5 @@
 @push('styles')
     <style>
-        .user-label.aircraft_type {
-            z-index: 9999;
-        }
-
         .editBtn-sla {
             background-color: rgb(240, 160, 11);
             color: white;
@@ -185,12 +181,20 @@
                                     data-close-on-select="false" data-placeholder="Select Airport"
                                     data-allow-clear="true" multiple="multiple">
                                     <option value="select-all">Select All</option>
-                                    @foreach ($airport1 as $codes)
-                                        <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"
-                                            data-iata="{{ $codes->iata_code }}"  {{ count($airport1) === 1 ? 'selected' : '' }}>
-                                            {{ $codes->icao_code }} | {{ $codes->iata_code }}
+                                    @foreach ($mapping_airline_airports as $mapping)
+                                        <option value="{{ $mapping->airport->id }}" data-icao="{{ $mapping->airport->icao_code }}"
+                                                data-iata="{{ $mapping->airport->iata_code }}" {{ count($mapping_airline_airports) === 1 ? 'selected' : '' }}>
+                                            {{ $mapping->airport->icao_code }} | {{ $mapping->airport->iata_code }}
                                         </option>
                                     @endforeach
+
+
+{{--                                    @foreach ($airport1 as $codes)--}}
+{{--                                        <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"--}}
+{{--                                            data-iata="{{ $codes->iata_code }}"  {{ count($airport1) === 1 ? 'selected' : '' }}>--}}
+{{--                                            {{ $codes->icao_code }} | {{ $codes->iata_code }}--}}
+{{--                                        </option>--}}
+{{--                                    @endforeach--}}
                                 </select>
                             </div>
                         </div>
@@ -1696,46 +1700,7 @@
 @push('scripts')
     <script>
         $(document).ready(function () {
-            // $('.select2-aircraft').select2({
-            //     placeholder: "Select Aircraft Type",
-            //     allowClear: true,
-            //     width: '100%',
-            //     dropdownParent: $('#serviceSettingModal') // Replace this with your actual modal ID
-            // }).on('select2:select', function (e) {
-            //     const selected = e.params.data.id;
-            //     const $this = $(this);
-            //
-            //     if (selected === 'select-all') {
-            //         $this.find('option:not([value="select-all"])').prop('selected', true);
-            //         $this.trigger('change.select2');
-            //     }
-            // }).on('select2:unselect', function (e) {
-            //     const unselected = e.params.data.id;
-            //     const $this = $(this);
-            //
-            //     if (unselected !== 'select-all') {
-            //         $this.find('option[value="select-all"]').prop('selected', false);
-            //         $this.trigger('change.select2');
-            //     }
-            // });
 
-            // $('.select2-aircraft').select2({
-            //     placeholder: "Select A/C Type",
-            //     allowClear: true,
-            //     dropdownAutoWidth: true,
-            //     dropdownParent: $('#serviceSettingModal')
-            // });
-            //
-            // $('.select2-aircraft').on('select2:select', function(e) {
-            //     const selectedValue = e.params.data.id;
-            //     const $select = $(this);
-            //
-            //     if (selectedValue === 'select-all') {
-            //         $select.find('option:not([value="select-all"])').prop('selected', true);
-            //         $select.find('option[value="select-all"]').prop('selected', false);
-            //         $select.trigger('change');
-            //     }
-            // });
 
             $('.select2-aircraft').select2({
                 placeholder: "Select A/C Type",
@@ -3576,11 +3541,11 @@
                 });
             }
 
-// 🔁 Trigger on change
+          // 🔁 Trigger on change
             $('#airportIds').on('change', fetchServicesFromAirports);
-   //
-   // // 🔁 Also trigger on opening dropdown (click)
-   //          $('#airportIds').on('select2:opening', fetchServicesFromAirports);
+
+           // // 🔁 Also trigger on opening dropdown (click)
+           //          $('#airportIds').on('select2:opening', fetchServicesFromAirports);
 
         });
         var airlineId = window.location.pathname.split('/').pop();
@@ -4597,6 +4562,10 @@
                 var airline_sla_service_id = $(this).attr('airline_sla_service_id');
                 var airline_sla_service_type = $(this).attr('airline_sla_service_type');
 
+
+
+                resetFields();
+
                 if (airline_sla_service_type != 'Default') {
                     $.ajax({
                         url: "{{ route('admin.airline.sla-service.editConfig') }}",
@@ -4607,7 +4576,7 @@
                         success: function(response) {
                             $("#editservicesSla").modal("hide");
 
-                            resetFields();
+
 
                             $("#update_service").val('update');
 
@@ -4806,7 +4775,7 @@
                                         .airlineSlaServiceConfigs.map(config => config
                                             .aircraft_type_id);
                                     // Set aircraft_type_id in the select field
-                                    $('.aircraft_type_id').val(selectedAircraftTypes).trigger(
+                                    $('.aircraft_type_data').val(selectedAircraftTypes).trigger(
                                         'change');
 
                                     function updateAircraftFields(data, type) {
@@ -4876,7 +4845,7 @@
                     $(".aircraftChildContainer, #wideBodyChildContainer, #narrowBodyChildContainer, .bookedLoadChildContainer")
                         .html('');
 
-                    resetFields();
+                    // resetFields();
                     $("#editservicesSla").modal("hide");
                     $("#airline_sla_service_id").val(airline_sla_service_id);
                     $("#serviceSettingModal").modal("show");
@@ -4884,7 +4853,8 @@
             });
 
             function resetFields() {
-                $('.multiselect').val(null);
+                // $('.aircraft_type_data').val(null);
+                $('.aircraft_type_data').val(null).trigger('change');
                 $('#update_service').val('');
                 // $("input[type='text'], input[type='number']").val("");
                 $("input[type='radio']").prop("checked", false);
@@ -5764,7 +5734,7 @@
             });
 
             $(document).on('submit', '#serviceSettingForm', function(e) {
-                console.log('as');
+
                 e.preventDefault();
                 // Get Service Type
                 const serviceType = $('#current_service_type').val();

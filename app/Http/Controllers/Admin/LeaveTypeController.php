@@ -293,14 +293,19 @@ class LeaveTypeController extends Controller
             })
             ->addColumn('status', function ($row) {
                 $leaveApproval = LeaveApproval::where('leave_id', $row->id)->first();
-                //                dd($leaveApproval);
+//                                dd($leaveApproval);
 
                 $status = $row->status;
 
                 // Custom override for level 1
-                if ($leaveApproval && $leaveApproval->level == 1 && $leaveApproval->status == 'Approved') {
+                if (
+                    (int) $leaveApproval->leave_approved_by === (int) $leaveApproval->final_approver  // dono same ho
+                ) {
+                    $status = 'Approved';
+                } elseif ($leaveApproval && $leaveApproval->level == 1 && $leaveApproval->status == 'Approved' && $leaveApproval->final_approver != null) {
                     $status = 'Pending';
                 }
+
 
                 $class = match ($status) {
                     'Pending' => 'editBtn',

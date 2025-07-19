@@ -1845,6 +1845,11 @@ if (!function_exists('MVTHandler')) {
                 $flight = $flight_exist;
             }
         } else {
+            $isValid = airlineHandlingAirport($airline_id,$destination_airport_id,$final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight: ".$flight_info_new);
+                return false;
+            }
             $flightData = [
                 'flight_info' => $flight_info_new,
                 'flight_day' => $flightDay,
@@ -4302,21 +4307,22 @@ if (!function_exists('ACDMHandler')) {
 
         $callsign = $parsedMessage['callsign'] ?? [];
         $flight_exist = Flight::where('call_sign', $callsign)->orderby('id', 'DESC')->first();
+        if (!empty($flight_exist)) {
+            $attribute_message_new = [
+                'flight_id' => $flight_exist->id,
+                'message_type' => $parsedMessage['message_type'] ?? '',
+                'message_id' => $message->id,
+                'message' => $raw_msg,
+                'is_arrival' => 0,
+                'subject' => $message->subject ?? '',
+                'source' => $message->source ?? '',
+                'received_datetime' => $message->received_datetime,
+                'created_at' => Carbon::now()->toDateTimeString(),
+                'updated_at' => Carbon::now()->toDateTimeString()
+            ];
+            Messages::create($attribute_message_new);
+        }
 
-        $attribute_message_new = [
-            'flight_id' => $flight_exist->id,
-            'message_type' => $parsedMessage['message_type'] ?? '',
-            'message_id' => $message->id,
-            'message' => $raw_msg,
-            'is_arrival' => 0,
-            'subject' => $message->subject ?? '',
-            'source' => $message->source ?? '',
-            'received_datetime' => $message->received_datetime,
-            'created_at' => Carbon::now()->toDateTimeString(),
-            'updated_at' => Carbon::now()->toDateTimeString()
-        ];
-
-        Messages::create($attribute_message_new);
         return true;
     }
 }
@@ -5209,7 +5215,7 @@ if (!function_exists('getFlightDataByAircraftReg')) {
     function getFlightDataByAircraftReg($flight_id)
     {
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-        $flight = Flight::with('flightNumber', 'aircraft')
+        $flight = Flight::with('flightNumber', 'aircraft','arrivalAirport','departureAirport')
             ->where('id', $flight_id)
             ->first();
         $pairedFlight = "";
@@ -5235,13 +5241,17 @@ if (!function_exists('getFlightDataByAircraftReg')) {
             }
         }
 
-
         if (!empty($pairedFlight)) {
             $existFlight = Flight::where('flight_info', $pairedFlight->flight_info)
                 ->whereDate('flight_datetime', Carbon::parse($flight->flight_datetime)->format('Y-m-d'))
                 ->first();
             if (empty($existFlight)) {
-                $flight_info = str_replace(' ', '', $pairedFlight->flight_info);
+                $flight_info = $pairedFlight->flight_info;
+                if (str_starts_with($flight_info, 'EC ')) {
+                    $flight_info = 'U2' . substr($flight_info, 2); // Remove 'EC' and prepend 'U2'
+                }
+        
+                $flight_info = str_replace(' ', '', $flight_info);
                 $my_time = Carbon::now('UTC');
                 $time = $my_time->toDateTimeString();
                 $message_datetime = $time;
@@ -5320,8 +5330,9 @@ if (!function_exists('getFlightDataByAircraftReg')) {
 
                             return $item;
                         });
+                        $dep_iata_code = $flight->departureAirport?->iata_code;
                         $arr_iata_code = $flight->arrivalAirport?->iata_code;
-                        $result = $data->where('date', '>=', $date)->where('from', $arr_iata_code)->first();
+                        $result = $data->where('date', '>=', $date)->where('from', $arr_iata_code)->where('to', $dep_iata_code)->first();
                         if (isset($result) && count($result) > 0) {
                             $fi = str_replace(' ', '', $result['flight_info']);
                             $my_time = Carbon::now('UTC');
@@ -11782,14 +11793,15 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
         // dd($last_date_flight);
         set_time_limit(500);
         $last_date_flight = Flight::select("flight_datetime")->orderBy('flight_datetime', 'DESC')->first();
-        \App\Models\Admin\SequenceFlag::where('id', 1)->update(['sequence_flag' => 0]);
+        // \App\Models\Admin\SequenceFlag::where('id', 1)->update(['sequence_flag' => 0]);
         $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
         $endDate = Carbon::parse($last_date_flight->flight_datetime)->format('Y-m-d');
         // $endDate = Carbon::now()->addDays(2 + 30)->format('Y-m-d');
+        
         /**********************************
             Delete Duplicate Flights Begin
          ***********************************/
-        $d_flights = Flight::select(
+        /*$d_flights = Flight::select(
             DB::raw('ANY_VALUE(id) as id'),
             'flight_info',
             DB::raw('ANY_VALUE(airline_id) as airline_id'),
@@ -11819,7 +11831,7 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
                     $e_d_flight->delete();
                 }
             }
-        }
+        }*/
         /*******************************
             Delete Duplicate Flights End
          *******************************/
@@ -12662,10 +12674,27 @@ if (!function_exists('formatMinutes')) {
     }
 }
 
+if (!function_exists("airlineHandlingAirport")) {
+    function airlineHandlingAirport($airline_id, $departure_airport_id, $arrival_airport_id): bool
+    {
+        $airportIds = Airline::where('id', $airline_id)
+            ->with(['airlineHandlingAirports:id,airport_id,airline_id']) // Only select necessary columns
+            ->first()
+            ?->airlineHandlingAirports
+            ->pluck('airport_id')
+            ->toArray();
+
+        if (empty($airportIds)) {
+            return false;
+        }
+
+        return in_array($departure_airport_id, $airportIds) || in_array($arrival_airport_id, $airportIds);
+    }
+}
+
 if (!function_exists('insertCRFFlight')) {
     function insertCRFFlight($flight_identifier, $message, $raw_msg)
     {
-
         $is_single = false;
         $my_date = Carbon::now()->format('d');
         $flight_identifier = explode('/', $flight_identifier);
@@ -12769,9 +12798,6 @@ if (!function_exists('insertCRFFlight')) {
 
                 if ($data) {
                     foreach ($data as $k => $datum) {
-                        // if ($k != 5) {
-                        //     continue;
-                        // }
                         $departure_airport_id = 0;
                         $arrival_airport_id = 0;
                         $da_timezone = "";
@@ -12785,6 +12811,7 @@ if (!function_exists('insertCRFFlight')) {
                             $departure_airport_id = $departure_airport->id;
                             $da_timezone = $departure_airport->timezone;
                         }
+
                         $arrival_airport = Airport::where('iata_code', $datum['to'])
                             ->orWhere('icao_code', $datum['to'])
                             ->first();
@@ -12801,13 +12828,40 @@ if (!function_exists('insertCRFFlight')) {
                         $icao = substr($flight, 0, 3) ?? null;
                         $flight_info = strtoupper(substr($flight, 0, 2)) . ' ' . substr($flight, 2);
                         $airline = Airline::where('iata', $iata)->orWhere('icao', $icao)->first();
-                        $is_exist = Flight::where("flight_info", $flight_info)
+                      
+                        /*$is_exist = Flight::where("flight_info", $flight_info)
                             ->where('flight_day', intval($my_date))
                             ->whereDate('flight_datetime', $flight_date)
-                            ->count();
+                            ->count();*/
+
+                        $is_exist = Flight::where('flight_info', $flight_info)
+                            ->where('flight_day', intval($my_date))
+                            ->whereDate('flight_datetime', $flight_date)
+                            ->where(function ($query) use ($departure_airport_id) {
+                                if ($departure_airport_id) {
+                                    $query->where('departure_airport_id', $departure_airport_id)
+                                        ->orWhere('departure_airport_id', 0)
+                                        ->orWhereNull('departure_airport_id');
+                                }
+                            })
+                            ->where(function ($query) use ($arrival_airport_id) {
+                                if ($arrival_airport_id) {
+                                    $query->where('arrival_airport_id', $arrival_airport_id)
+                                        ->orWhere('arrival_airport_id', 0)
+                                        ->orWhereNull('arrival_airport_id');
+                                }
+                            })
+                            ->first();
+
+
                         $airline_id = $airline->id ?? 0;
 
                         if (empty($is_exist)) {
+                            $isValid = airlineHandlingAirport($airline_id,$departure_airport_id,$arrival_airport_id);
+                            if (!$isValid) {
+                                \Log::info("Not handling flight: ".$flight_info);
+                                return false;
+                            }
 
                             $update_data = [
                                 'std' => $std ?? null,
@@ -13360,6 +13414,146 @@ function SaveUserActivity(array $params)
     ]);
 }
 
+//For Auto scheduler begin
+if (!function_exists('getAirlineId')) {
+    function getAirlineId($airlineCode){
+        $airline_id = 0;
+        $airline = Airline::select('id')->where('iata', $airlineCode)->orWhere('icao', $airlineCode)->first();
+        if (!empty($airline)) {
+            $airline_id = $airline->id;
+        } else {
+            $airline_iata = null;
+            $airline_icao = null;
+            if (strlen($airlineCode) == 2) {
+                $airline_iata = $airlineCode;
+            } else {
+                $airline_icao = $airlineCode;
+            }
+            $airline_id = Airline::create([
+                'iata' => $airline_iata,
+                'icao' => $airline_icao,
+            ])->id ?? 0;
+        }
+
+        return $airline_id;
+    }
+}
+
+if (!function_exists('getAirportDetail')) {
+    function getAirportDetail($airportCode){
+        
+        $airport = Airport::where('iata_code', $airportCode)->orWhere('icao_code', $airportCode)->first();
+        if (empty($airport)) {
+            $lastAirport = Airport::select('openflight_id')->orderBy('id','DESC')->first();
+
+            $iata_code = null;
+            $icao_code = null;
+            if (strlen($airportCode) == 3) {
+                $iata_code = $airportCode;
+            } else {
+                $icao_code = $airportCode;
+            }
+            $airport = Airport::create([
+                'openflight_id' =>  !empty($lastAirport)?($lastAirport->openflight_id + 1):0,
+                'iata_code' => $iata_code,
+                'icao_code' => $icao_code,
+            ]);
+        }
+
+        return $airport;
+    }
+}
+
+if (!function_exists('getAircraftTypeId')) {
+    function getAircraftTypeId($atCode,$airlineId,$source = null){
+        $aircraft_type_id = null;
+        $aircraft_type = AircraftType::where('airline_id', $airlineId)
+            ->where(function ($query) use ($atCode) {
+                $query->where('icao', $atCode)
+                    ->orWhere('iata_name', $atCode);
+            })
+            ->first();
+
+        if (!empty($aircraft_type)) {
+            $aircraft_type_id   =   $aircraft_type->id;
+        } else {
+            $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($atCode) {
+                    $q->where('icao', $atCode)
+                        ->orWhere('iata', $atCode);
+                })->first();
+            if (!empty($mat)) {
+                $aircraft_type = AircraftType::create([
+                    'airline_id' => $airlineId,
+                    'aircraft_type_master_id' => $mat->id,
+                    'name' => $mat->name,
+                    'icao' => $mat->icao,
+                    'iata_name' => $mat->iata,
+                    'creation_source'   =>  $source,
+                ]);
+                if (!empty($aircraft_type)) {
+                    $aircraft_type_id   =   $aircraft_type->id;
+                }
+            } else {
+                $icao = null;
+                $iata = null;
+                if (strlen($atCode) == 3) {
+                    $iata = $atCode;
+                } else {
+                    $icao = $atCode;
+                }
+                $mat = \App\Models\Admin\MasterAircraftType::create([
+                    'icao' => $icao,
+                    'iata' => $iata,
+                ]);
+
+                if (!empty($mat)) {
+                    $aircraft_type = AircraftType::create([
+                        'airline_id' => $airlineId,
+                        'aircraft_type_master_id' => $mat->id,
+                        'icao' => $mat->icao,
+                        'iata' => $mat->iata,
+                        'creation_source'   =>  $source,
+                    ]);
+                    if (!empty($aircraft_type)) {
+                       $aircraft_type_id   =   $aircraft_type->id;
+                    } 
+                }
+            }
+        }
+
+        return $aircraft_type_id;
+    }
+}
+
+if (!function_exists('getFlightNumber')) {
+    function getFlightNumber($flight_info,$airlineId,$departureAirport,$arrivalAirport){
+        $master_id  =   null;
+
+        $flight_number  =   FlightNumber::where([
+            'flight_info'               =>  $flight_info,
+            'airline_id'                =>  $airlineId,
+            'departure_airport_id'      =>  $departureAirport,
+            'arrival_airport_id'        =>  $arrivalAirport,
+        ])->first();
+
+        if (!empty($flight_number)) {
+            $master_id  =   $flight_number->id;
+        } else {
+            $flight_number     =   FlightNumber::create([
+                'flight_info'           =>  $flight_info,
+                'airline_id'            =>  $airlineId,
+                'departure_airport_id'  =>  $departureAirport,
+                'arrival_airport_id'    =>  $arrivalAirport,
+            ]);
+            if (empty($flight_number)) {
+                $master_id  =   $flight_number->id;
+            }
+        }
+
+        return $master_id;
+    }
+}
+//For Auto scheduler end
 
 if (!function_exists('syncAircraft')) {
     function syncAircraft()

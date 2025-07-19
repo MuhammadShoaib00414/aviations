@@ -560,7 +560,7 @@ class LibraryController extends Controller
                 'Sign By' => !empty($oldReadAndSign) ?
                     ((isset($oldReadAndSign[0]['time_limit']) && $oldReadAndSign[0]['time_limit'] != null) ?
                         Carbon::parse($oldReadAndSign[0]['time_limit'])->format('Y-m-d') : '') : '',
-                'Attachment' => $library->document != null ? '✅' : '❌',        
+                'Attachment' => $library->document != null ? '✅' : '❌',
                 'Edition No' => $library->edition_no ? $library->edition_no : '',
                 'Details/Notes' => $library->details ? ucwords($library->details) : ''
             ];
@@ -585,7 +585,7 @@ class LibraryController extends Controller
                 'Position' => !empty($newposition) ? implode(',', $newposition) : '',
                 'Employee' => !empty($newReademployee) ? implode(',', $newReademployee) : '',
                 'Sign By' => $request->filled('timeLimit') ? Carbon::parse($request->timeLimit)->format('Y-m-d') : '',
-                'Attachment' => $request->hasFile('document') ? '✅' : '❌',        
+                'Attachment' => $request->hasFile('document') ? '✅' : '❌',
                 'Edition No' => $validatedData['edition'] ? $validatedData['edition'] : '',
                 'Details/Notes' => $validatedData['details'] ? $validatedData['details'] : '',
             ];
@@ -1027,7 +1027,7 @@ class LibraryController extends Controller
                 // })
                 ->addColumn('station', function ($row) {
                     $employee = $row->user->employee ?? null;
-                    return $employee && $employee->airport ? $employee->airport->icao_code . ' | ' . $employee->airport->iata_code  : '-';
+                    return $employee && $employee->airport ? '<div class="airport-option">' . '<span class="airport-option-iata">' . $employee->airport->iata_code . '</span> | ' . '<span class="airport-option-icao">' . $employee->airport->icao_code . '</span> </div>'  : '-';
                 })
                 ->addColumn('viewed_at', function ($row) {
                     if ($row->viewed_at) {
@@ -1068,7 +1068,7 @@ class LibraryController extends Controller
                         return 'bg-whitee';
                     }
                 })
-                ->rawColumns(['staff', 'station', 'viewed_at', 'signed_at', 'status_color'])
+                ->rawColumns(['staff', 'station', 'viewed_at', 'signed_at', 'status_color','station'])
                 ->make(true);
         }
 
@@ -1103,11 +1103,20 @@ class LibraryController extends Controller
     public function getEmployeesByPositions(Request $request)
     {
         $positionIds = $request->input('position_ids');
+        $airportsIds =  $request->filled('airportId') ? $request->airportId : [];
         $employees = Employee::where('deleted_at', null)
             ->whereIn('designation_id', $positionIds)
-            ->select('id as id', 'name')
-            ->get();
 
+            ->select('id as id', 'name', 'airport_id');
+
+        if (!empty($airportsIds)) {
+            $employees->whereIn('airport_id', $airportsIds);
+        }
+
+
+
+
+        $employees = $employees->get();
         return response()->json($employees);
     }
 
@@ -1368,6 +1377,7 @@ class LibraryController extends Controller
 
             return response()->json([
                 'success' => true,
+                'view_at' => date('d M y H:i', strtotime(now())),
             ]);
         } else if ($library) {
             $library->doc_view = 'view';
@@ -1375,6 +1385,7 @@ class LibraryController extends Controller
 
             return response()->json([
                 'success' => true,
+
             ]);
         }
     }

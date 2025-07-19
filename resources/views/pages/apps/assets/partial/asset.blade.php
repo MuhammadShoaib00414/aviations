@@ -2811,7 +2811,7 @@
                     contentType: false,
                     success: function(response) {
                         if (response.success) {
-                            // $('#flash-message-container').html(response.flasher);
+                             $('#flash-message-container').html(response.flasher);
 
 
                             $('#assetTable').DataTable().ajax.reload(null, false);

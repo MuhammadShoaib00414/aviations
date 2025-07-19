@@ -54,8 +54,8 @@
                     <div class="row justify-content-center mb-2">
                         <div class="col-12 text-start">
 
-                            <div
-                                class="{{ $flight->abbr }} text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center">
+                            <div style="background: {{ $flight->color }}; border-width: 0 !important; padding: 0 !important;"
+                                class="text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center">
                                 {{ $flight->abbr }}-{{ ($flight->dep_staff_req ?? 0) + ($flight->arr_staff_req ?? 0) + ($flight->turn_staff_req ?? 0) }}
                             </div>
                         </div>
@@ -85,7 +85,7 @@
                                     data-turnaround_service="{{ $flight->turnaround_service }}"
                                     data-arrival_service="{{ $flight->arrival_service }}"
                                     data-departure_service="{{ $flight->departure_service }}"
-                                    data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}"
+                                    data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-color="{{ $flight->color }}"
                                     data-close-on-select="false" data-control="select2" data-close-on-select="true"
                                     data-placeholder="Select Employee" data-allow-clear="true" multiple>
                                     @foreach ($filteredEmployees as $employee)
@@ -325,6 +325,7 @@
             $('.add_employee_id').each(function() {
                 var $dropdown = $(this);
                 var abbr = $dropdown.data('abbr');
+                var color = $dropdown.data('color');
                 var service_id = $dropdown.data('service_id');
                 var departure_service = $dropdown.data('departure_service');
                 var arrival_service = $dropdown.data('arrival_service');
@@ -349,8 +350,7 @@
                                 <div class="col-sm-4 mt-2">
                                     <div class="row mb-2">
                                         <div class="col-10 p-0">
-                                            <div class="` + abbr +
-                        ` text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">` +
+                                            <div style =" background:` + color + `!important; border-width: 0 !important; padding: 0 !important;"; class="text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">` +
                         abbr + `</div>
                                         </div>
                                     </div>

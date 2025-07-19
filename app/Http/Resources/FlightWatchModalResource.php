@@ -56,7 +56,7 @@ class FlightWatchModalResource extends JsonResource
             $aircraft_aircraft_gate .= " | {$capacityString}";
         } else {
             $aircraft_config = "";
-            if ($this->aircraft?->aircraftType->config_a) {
+            if ($this->aircraft?->aircraftType?->config_a) {
                 $aircraft_config .= 'A'.$this->aircraft?->aircraftType?->config_a.' ';
             }
             if ($this->aircraft?->aircraftType?->config_c) {

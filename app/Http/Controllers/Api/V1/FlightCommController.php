@@ -805,7 +805,7 @@ class FlightCommController extends Controller
 
 
         ])->select(
-            'id', 'flight_info', 'flight_datetime', 'aircraft_id', 'aircraft_type_id', 'airline_id', 'atd', 'sta', 'ata', 'std', 'departure_airport_id',
+            'id', 'flight_info', 'flight_datetime', 'aircraft_id', 'aircraft_type_id', 'airline_id', 'atd', 'sta', 'ata', 'std','eta','etd', 'departure_airport_id',
             'arrival_airport_id', 'capacity_f', 'capacity_c', 'capacity_j', 'capacity_s', 'capacity_w', 'capacity_y', 'capacity_m', 'gate',
             'pos', 'pax_a_actual', 'pax_c_actual', 'pax_w_actual', 'pax_y_actual', 'pax_inf_actual', 'pax_jmp_actual', 'pax_adults_actual', 'pax_m_actual',
             'pax_f_actual', 'pax_ch_actual', 'pax_inf_actual', 'call_sign', 'baggage', 'flight_special', 'flight_booking_status', 'flight_schedule_info', 'flight_docs_check',
@@ -1074,6 +1074,8 @@ class FlightCommController extends Controller
                     'atd' => $flight->atd,
                     'sta' => $flight->sta,
                     'ata' => $flight->ata,
+                    'eta' => $flight->eta,
+                    'etd' => $flight->etd,
                     'date' => $flight->flight_datetime,
                     'call_sign' => $flight->call_sign,
                     'gate' => $flight->gate,
@@ -1096,11 +1098,13 @@ class FlightCommController extends Controller
                 'aircraft' => $flight->aircraft ? [
                     'id' => $flight->aircraft->id,
                     'name' => $flight->aircraft->name,
-                    'aircraft_type' => $flight->aircraft->aircraftType ? [
-                        'id' => $flight->aircraft->aircraftType->id,
-                        'icao' => $flight->aircraft->aircraftType->icao,
-                    ] : null
                 ] : null,
+
+                'aircraft_type' => $flight->aircraftType ? [
+                    'id' => $flight->aircraftType->id,
+                    'icao' => $flight->aircraftType->icao,
+                ] : null,
+
 
                 'capacity' => [
                     'F' => $flight->capacity_f,
@@ -4227,6 +4231,121 @@ class FlightCommController extends Controller
 
 
         return RESTAPIHelper::response($data, true, 'Image Uploaded successfully!');
+
+    }
+
+
+    // Get PTS Flights
+    /**
+     * @OA\Post(
+     *     path="/api/v1/flight-comm/pts-all-flights",
+     *     operationId="PTS All Flights",
+     *     tags={"Flight Comm"},
+     *     summary="Get All Flights For PTS",
+     *     description="All Flights",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"date"},
+     *                 @OA\Property(
+     *                     property="date",
+     *                     type="string",
+     *                     format="date",
+     *                     example="2025-05-15"
+     *                 ),
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Flights Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Flights Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function allPTSFlights(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'date' => 'required|date',
+        ]);
+
+        if ($validator->fails()) {
+            $errors = $validator->errors()->toArray();
+            foreach ($errors as $error) {
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $currentDate = Carbon::parse($request->date);
+        $startDate = $currentDate->startOfDay();
+        $endDate = $currentDate->copy()->endOfDay();
+
+
+
+
+        $query = Flight::select('id', 'flight_info', 'airline_id', 'departure_airport_id',
+            'arrival_airport_id', 'scheduled_departure_time', 'scheduled_arrival_time', 'status')
+
+            ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
+            ->where('status', '<>', 'Removed')
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            })
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                    ->orWhereIn('arrival_airport_id', $h_airports);
+            });
+
+        $flights = $query->orderByRaw("
+        CASE
+            WHEN arrival_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_arrival_time
+            WHEN departure_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_departure_time
+        END ASC
+    ")->get();
+
+
+
+
+        //ALL FLIGHTS
+        $all_flights = $flights->map(function ($item) use ($h_airports, $startDate, $endDate,) {
+            if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
+                return null;
+            }
+
+
+            return $item;
+        })->filter()->values();
+
+
+
+
+        $data = [
+            'all_flights' => $all_flights,
+
+        ];
+
+
+        return RESTAPIHelper::response($data, true, 'Flights Get Successfully!');
+
 
     }
 

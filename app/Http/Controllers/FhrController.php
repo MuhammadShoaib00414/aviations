@@ -117,15 +117,25 @@ class FhrController extends Controller
         ];
 
 
-        $newAirlineFHRField = array_values($request->fhr_fields);
-        $newAirlinePTSField = array_values($request->pts_option);
-        $newAirlineStaffOption = $request->staff_option;
+//        $newAirlineFHRField = array_values($request->fhr_fields);
+//        $newAirlinePTSField = array_values($request->pts_option);
+//        $newAirlineStaffOption = $request->staff_option;
+//
+//
+//        $newValues = [
+//            'FHR Fields' => !empty($newAirlineFHRField) ? implode(', ', $newAirlineFHRField) : 'N/A',
+//            'Select PTS option' => !empty($newAirlinePTSField) ? implode(', ', $newAirlinePTSField) : 'N/A',
+//            'Show off Option' => isset($newAirlineStaffOption) ? $newAirlineStaffOption : 'N/A',
+//        ];
 
+        $fhrFields        = array_values((array) $request->fhr_fields);
+        $ptsFields        = array_values((array) $request->pts_option);
+        $staffOption      = $request->staff_option ?? '';
 
         $newValues = [
-            'FHR Fields' => !empty($newAirlineFHRField) ? implode(', ', $newAirlineFHRField) : 'N/A',
-            'Select PTS option' => !empty($newAirlinePTSField) ? implode(', ', $newAirlinePTSField) : 'N/A',
-            'Show off Option' => isset($newAirlineStaffOption) ? $newAirlineStaffOption : 'N/A',
+            'FHR Fields'         => !empty($fhrFields) ? implode(', ', $fhrFields) : 'N/A',
+            'Select PTS option'  => !empty($ptsFields) ? implode(', ', $ptsFields) : 'N/A',
+            'Show off Option'    => $staffOption !== '' ? $staffOption : 'N/A',
         ];
 
 
@@ -289,7 +299,7 @@ class FhrController extends Controller
 
         // Airline Operation Type
         $airline_operation_type = AirlineSetting::where('airline_id', $flight->airline_id)->value('airline_operations_type');
-   
+
         // Calculate Total Schedule Time on Land
         $on_land = strtotime($flight->std ?? '00:00:00');
         $off_land = strtotime($flight->flightSequence->pairedFlight->sta ?? '00:00:00');

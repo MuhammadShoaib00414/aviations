@@ -130,6 +130,7 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
 
 
 Route::get('/testing', function () {
+    getFlightDataByAircraftReg(3790);
     dd(1);
 });
 
@@ -234,6 +235,7 @@ Route::get('sync-aircraft-types', [ApiTestingController::class, 'syncAircraftTyp
 Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('readExcel');
 Route::get('imap-message-parse', [ApiTestingController::class, 'imapMessageParse'])->name('imapMessageParse');
 Route::get('delete-raw-flights', [ApiTestingController::class, 'deleteRawFlights'])->name('deleteRawFlights');
+Route::get('auto-schedule', [ApiTestingController::class, 'autoSchedule'])->name('autoSchedule');
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
 //     $cutoffTime = Carbon::now()->addMinutes(15);
@@ -1355,7 +1357,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/get-single-airline-read-sign', [LibraryController::class, 'getSingleAirlineReadSign']);
             Route::get('/get-gsrm-security-documents', [LibraryController::class, 'getGSRMSecurityDocuments']);
             Route::get('/get-airline-security-documents', [LibraryController::class, 'getAirlineSecurityDocuments']);
-            Route::get('/gsrm-library', [LibraryController::class, 'gsrmLibrary'])->name('gsrm-library');
+            Route::get('/library', [LibraryController::class, 'gsrmLibrary'])->name('gsrm-library');
             Route::get('/airline-library', [LibraryController::class, 'airLineLibrary'])->name('airline-library');
 
             Route::get('/Read&Sign', [LibraryController::class, 'ReadAndSign_index'])->name('readAndSign.index');

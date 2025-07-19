@@ -1,0 +1,13 @@
+Saim
+
+7 & 8 July
+
+1) User activities for General Announcement are now being saved.
+
+2) User activities for Department are now being saved.
+
+3) User activities for Device Registration are now being saved.
+
+4) The public holiday display issue has been fixed on the dashboard.
+
+5) The attachment upload field has been added to the Airline Library.

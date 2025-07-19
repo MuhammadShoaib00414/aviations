@@ -82,6 +82,7 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
       Route::post('get-airports', [FlightCommController::class, 'airports']);
       Route::post('occ-send', [FlightCommController::class, 'sendOCC']);
       Route::post('get-all-users', [FlightCommController::class, 'getAllUsers']);
+       Route::post('pts-all-flights', [FlightCommController::class, 'allPTSFlights']);
 
    });
 
@@ -208,6 +209,7 @@ Route::post('/flight-watch/remove-flight-popup-form-submit', [FlightWatchControl
 
 Route::post('/manual-entry', [FlightWatchController::class, 'manual_entry'])->name('manual_entry');
 Route::post('/flight-watch/create-div', [FlightWatchController::class, 'update_diversion'])->name('update_diversion');
+Route::post('/flight-watch/auto-schedule', [FlightWatchController::class, 'autoSchedule'])->name('flight-watch.autoSchedule');
 /*
  * ======================
  * Turn Around Controller

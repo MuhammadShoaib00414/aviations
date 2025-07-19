@@ -73,8 +73,8 @@
                     <th class="text-nowrap align-middle px-5" rowspan="2">Daily Reminder</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Disabled</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Notes</th>
-                    <th class="text-nowrap align-middle px-5" colspan="2">Updated</th>
                     <th class="text-nowrap align-middle px-5" colspan="2">Created</th>
+                    <th class="text-nowrap align-middle px-5" colspan="2">Updated</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
                 <tr>
                     <th class="px-3">User</th>
@@ -107,13 +107,13 @@
                             @endif
                         </td>
                         <td>{{ $license->notes }}</td>
-                        <td class="text-nowrap">{{ $license->updated_by ?? '-' }}</td>
-                        <td class="text-nowrap">
-                            {{ $license->updated_by_time ? \Carbon\Carbon::parse($license->updated_by_time)->format('d M y H:i') : '-' }}</td>
                         <td class="text-nowrap">{{ $license->created_by ?? '-' }}</td>
                         <td class="text-nowrap">
                             {{ $license->created_by_time ? \Carbon\Carbon::parse($license->created_by_time)->format('d M y H:i') : '-' }}</td>
                         <td>
+                        <td class="text-nowrap">{{ $license->updated_by ?? '-' }}</td>
+                        <td class="text-nowrap">
+                            {{ $license->updated_by_time ? \Carbon\Carbon::parse($license->updated_by_time)->format('d M y H:i') : '-' }}</td>
                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                 @can('Licenses & Approvals Edit')
                                     <button type="button" class="editBtn w-45px rounded-start" data-bs-toggle="modal"

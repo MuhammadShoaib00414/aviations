@@ -20,7 +20,7 @@ class OpsReportController extends Controller
         $airlines = Airline::select('id', 'name', 'icao', 'iata')->get();
         $flightno = FlightNumber::select('id', 'flight_info')->get();
         $handling = airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
-
+        $yesterday = Carbon::yesterday()->format('Y-m-d');
         $itineraries = Flight::whereNotNull('itinerary')->distinct()->pluck('itinerary');
 
         return view('pages.apps.occ.ops-report', [
@@ -28,6 +28,7 @@ class OpsReportController extends Controller
             'handling' => $handling,
             'flightno' => $flightno,
             'airlines' => $airlines,
+            'yesterday' => $yesterday,
         ]);
     }
     public function OpsReportData(Request $request)
@@ -226,7 +227,7 @@ class OpsReportController extends Controller
                 // 'tdn' => $flight->flightSequence?->pairedFlight?->tdn ? \Carbon\Carbon::parse($flight->tdn)->format('H:i') : 'N/A',
                 // 'sta' => $flight->flightSequence?->pairedFlight?->sta ? \Carbon\Carbon::parse($flight->std)->format('H:i') : 'N/A',
                 'dep' => $flight->flightSequence?->pairedFlight?->flight_info ?? '', // Paired flight STA
-                'rem_fuel' => $flight->fuel ?? '',
+                
             ];
         });
 

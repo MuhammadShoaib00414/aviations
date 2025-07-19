@@ -123,6 +123,7 @@
                                 $condition_name = '-';
                             }
                             $cardClass = '';
+                            $Color = '';
                             $ActualTimeIn = $duty->actual_time_in;
                             $ActualTimeOut = $duty->actual_time_out;
 
@@ -134,6 +135,12 @@
                             $slaService = $rosterService ? $rosterService->slaService : null;
 
                             if ($slaService) {
+                                $AirlineSlaService = \App\Models\Admin\Sla::where(
+                                    'id',
+                                    $slaService->airline_sla_id,
+                                )->first();
+                                $DutyService = $AirlineSlaService != null ? $AirlineSlaService->services : null;
+                                $Color = $DutyService != null ? ($DutyService->color ? $DutyService->color : '') : '';
                                 $cardClass = $slaService->abbr;
                                 $turnaround_service = $slaService->turnaround_service ?? null;
                                 $departure_service = $slaService->departure_service ?? null;
@@ -170,7 +177,7 @@
                         @endphp
                         <div class="col-lg-2 col-sm-6 my-5">
                             <div data-id="{{ $duty->id }}"
-                                class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}">
+                                class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && '  ' == 'markedDuties' ? $cardClass : 'officeDuties') }}" style="background-color: {{ $cardClass == 'markedDuties' ? '' : $Color }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
                                         class="d-flex justify-content-between align-items-center min-w-140px min-w-135px
@@ -227,14 +234,16 @@
                                         class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
                                         data-bs-toggle="modal" data-bs-target="#inputTime"
                                         data-roster-id="{{ $duty->id }}"
-                                        @if ($roster->type == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                        @if ($duty->roster_type_id == 1)
+                                        data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                        data-services-color="{{ $Color ? $Color : '' }}"
                                         data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
                                         data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
                                         data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
-                                        @elseif($roster->type == 2)
+                                        @elseif($duty->roster_type_id == 2)
                                         data-condition-name="{{ $condition_name }}"
                                         data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
-                                        data-roster-type="{{ $roster->type }}"
+                                        data-roster-type="{{ $duty->roster_type_id }}"
                                         data-planned-start="{{ $duty->time_in }}" data-roster="{{ $roster }}"
                                         data-service="{{ $slaService }}"
                                         data-planned-end="{{ $duty->time_out }}">Mark

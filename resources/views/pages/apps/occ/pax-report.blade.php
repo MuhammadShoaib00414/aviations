@@ -88,9 +88,9 @@
                             <input class="form-check-input w-17px h-15px mt-1-3" type="radio" id="radio3"
                                 name="deptsac">
                             <select class="input ms-2 rounded h-25px type" id="type" name="type">
+                                <option value="all"> All </option>
                                 <option value="departure_airport_id"> Departure </option>
                                 <option value="arrival_airport_id"> Arrival </option>
-                                <option value="all"> All </option>
                             </select>
                         </div>
                     </div>
@@ -138,46 +138,15 @@
                     </div>
                 </div>
                 <div class="row justify-content-center">
-                    <?php
-                    $currentYear = date('Y');
-                    $endYear = date('Y') - 2;
-                    ?>
-                    <div class="col mx-4 mt-4">
-                        <div>
-                            <label class="fs-7 my-0 ms-lg-9">Year</label>
-                        </div>
-                        <div class="d-flex">
-                            <input class="form-check-input w-17px h-15px mt-1-3 radio-filter1" type="radio"
-                                name="filterOption" id="radio1" data-target="#selectContainer1,#selectContainer2"
-                                style="margin-right: 8px;">
 
-                            <div id="selectContainer1" class="input-container content"
-                                style="display: none; width: 100%">
-                                <select id="yearSelect1" class="input rounded h-25px" disabled>
-                                    <option>Select</option>
-                                </select>
-                            </div>
-                            <div id="selectContainer2" class="input-container content"
-                                style="display: none; width: 100%">
-                                <select name="year[]" id="yearSelect" class="input rounded h-25px  multiselect"
-                                    multiple>
-                                    <option value="{{ $currentYear }}">{{ $currentYear }}</option>
-                                    @for ($year = $currentYear - 1; $year >= $endYear; $year--)
-                                        <option value="{{ $year }}">{{ $year }}</option>
-                                    @endfor
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col mx-4 mt-4">
+                    <div class="col me-4 mt-4">
                         <div>
                             <label class="fs-7 my-0 ms-2">Month</label>
                         </div>
 
 
                         <div class="d-flex">
-                            <div id="selectContainer3" class="input-container content"
-                                style="display: none; width: 100%">
+                            <div id="selectContainer3" class="input-container content" style="width: 100%">
                                 <select name="month[]" id="monthSelect" class="input rounded h-25px ms-2 multiselect"
                                     multiple>
                                     <option value="1">Jan</option>
@@ -202,17 +171,50 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col me-4 mt-4">
+                    <div class="col mx-4 mt-4">
                         <div>
                             <label class="fs-7 my-0 ms-2">Period</label>
                         </div>
                         <div class="d-flex">
                             <select id="periodSelect" class="input rounded h-25px">
-                                <option value="" disabled selected>Select Period</option>
+                                <option value="">Select Period</option>
 
                             </select>
                         </div>
                     </div>
+                    <?php
+                    $currentYear = date('Y');
+                    $endYear = date('Y') - 2;
+                    ?>
+                    <div class="col mx-4 mt-4">
+                        <div>
+                            <label class="fs-7 my-0 ms-lg-9">Year</label>
+                        </div>
+                        <div class="d-flex">
+                            <input class="form-check-input w-17px h-15px mt-1-3 radio-filter1" type="radio"
+                                name="filterOption" id="radio1" data-target="#selectContainer1,#selectContainer2"
+                                style="margin-right: 8px;" checked>
+
+                            <div id="selectContainer1" class="input-container content"
+                                style="display: none; width: 100%">
+                                <select id="yearSelect1" class="input rounded h-25px" disabled>
+                                    <option>Select</option>
+                                </select>
+                            </div>
+                            <div id="selectContainer2" class="input-container content" style="width: 100%">
+                                <select name="year[]" id="yearSelect" class="input rounded h-25px multiselect"
+                                    multiple>
+                                    @for ($year = $currentYear; $year >= $endYear; $year--)
+                                        <option value="{{ $year }}"
+                                            {{ $year == $currentYear ? 'selected' : '' }}>
+                                            {{ $year }}
+                                        </option>
+                                    @endfor
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="col mx-4 mt-4">
                         <div>
                             <label class="fs-7 my-0 ms-lg-9">From</label>
@@ -264,7 +266,7 @@
             </div>
         </div>
         <div class="col-sm-5 mt-1 ">
-            <div class="d-flex justify-content-end exportBtns pe-9">
+            <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
@@ -292,36 +294,26 @@
             </div>
         </div>
     </div>
-    <div class="data-table table-responsive" id="tableContainer" style="display: none">
+    <div class="data-table table-responsive" id="tableContainer">
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="PaxTable">
             <thead class="h-25px">
                 <tr>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="3">No</th>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="3">Departure Date</th>
-                    <th class="text-center align-middle text-nowrap px-5" colspan="7">Departure</th>
-                    <th class="text-center align-middle text-nowrap px-5" colspan="7">Arrival</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
+                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">Departure Date</th>
+                    <th class="text-center align-middle text-nowrap px-5" colspan="5">Departure</th>
+                    <th class="text-center align-middle text-nowrap px-5" colspan="5">Arrival</th>
                 </tr>
                 <tr>
-                    <th colspan="3">Capacity</th>
-                    <th colspan="3">Pax</th>
-                    <th rowspan="2">INF</th>
-                    <th colspan="3">Capacity</th>
-                    <th colspan="3">Pax</th>
-                    <th rowspan="2">INF</th>
-                </tr>
-                <tr>
-                    <th>C</th>
-                    <th>Y</th>
-                    <th>TOTAL</th>
-                    <th>C</th>
-                    <th>Y</th>
-                    <th>TOTAL</th>
-                    <th>C</th>
-                    <th>Y</th>
-                    <th>TOTAL</th>
-                    <th>C</th>
-                    <th>Y</th>
-                    <th>TOTAL</th>
+                    <th>Flights</th>
+                    <th>Capacity</th>
+                    <th>Pax</th>
+                    <th>INF</th>
+                    <th>SF</th>
+                    <th>Flights</th>
+                    <th>Capacity</th>
+                    <th>Pax</th>
+                    <th>INF</th>
+                    <th>SF</th>
                 </tr>
             </thead>
             <tbody>
@@ -669,19 +661,19 @@
                 });
 
 
+                $('.multiselect').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+                    search: true,
+                    selectAll: true
+                });
             })
 
             // Initialize the multiselect
 
-            $('.multiselect').multiselect({
-                columns: 1,
-                texts: {
-                    placeholder: 'Select',
-                    search: 'Search'
-                },
-                search: true,
-                selectAll: true
-            });
 
 
 
@@ -787,6 +779,7 @@
                                 console.log('Data being sent to the server:', d);
                             },
                             dataSrc: function(json) {
+                                console.log(json)
                                 json.data.sort(function(a, b) {
                                     return new Date(a.departure_date) - new Date(b.departure_date);
                                 });
@@ -809,84 +802,68 @@
                         ],
                         dom: 'lfrtip',
                         fixedHeader: true,
-                        scrollX: true, // Enable horizontal scrolling
+                        scrollX: true,
                         fixedColumns: {
-                            leftColumns: 2, // Fix the first two columns
+                            leftColumns: 2,
                         },
                         columns: [{
                                 data: null,
-                                name: 'id',
                                 render: function(data, type, row, meta) {
                                     return meta.row + meta.settings._iDisplayStart + 1;
                                 }
                             },
-
                             {
-                                data: 'departure_date_link',
-                                name: 'departure_date_link'
+                                data: 'departure_date_link'
+                            },
+                            // Departure Section
+                            {
+                                data: 'departure_flights_count'
                             },
                             {
-                                data: 'departure_capacity_c',
-                                name: 'departure_capacity_c'
+                                data: 'departure_capacity_total'
                             },
                             {
-                                data: 'departure_capacity_y',
-                                name: 'departure_capacity_y'
+                                data: 'departure_pax_total'
                             },
                             {
-                                data: 'departure_capacity_total',
-                                name: 'departure_capacity_total'
-                            },
-
-                            {
-                                data: 'departure_pax_c',
-                                name: 'departure_pax_c'
+                                data: 'departure_INF'
                             },
                             {
-                                data: 'departure_pax_y',
-                                name: 'departure_pax_y'
+                                data: 'departure_SF'
+                            },
+                            // Arrival Section
+                            {
+                                data: 'arrival_flights_count'
                             },
                             {
-                                data: 'departure_pax_total',
-                                name: 'departure_pax_total'
+                                data: 'arrival_capacity_total'
                             },
                             {
-                                data: 'departure_INF',
-                                name: 'departure_INF'
+                                data: 'arrival_pax_total'
                             },
                             {
-                                data: 'arrival_capacity_c',
-                                name: 'arrival_capacity_c'
+                                data: 'arrival_INF'
                             },
                             {
-                                data: 'arrival_capacity_y',
-                                name: 'arrival_capacity_y'
-                            },
-                            {
-                                data: 'arrival_capacity_total',
-                                name: 'arrival_capacity_total'
-                            },
-                            {
-                                data: 'arrival_pax_c',
-                                name: 'arrival_pax_c'
-                            },
-                            {
-                                data: 'arrival_pax_y',
-                                name: 'arrival_pax_y'
-                            },
-                            {
-                                data: 'arrival_pax_total',
-                                name: 'arrival_pax_total'
-                            },
-                            {
-                                data: 'arrival_INF',
-                                name: 'arrival_INF'
-                            },
+                                data: 'arrival_SF'
+                            }
                         ],
                         order: [
                             [0, 'asc']
                         ],
-                        
+                        initComplete: function() {
+                            this.api().columns.adjust();
+                        },
+                        columnDefs: [{
+                                targets: [0, 1],
+                                rowSpan: 3
+                            },
+                            {
+                                targets: [2, 3, 4, 5, 6, 7],
+                                className: "text-center"
+                            }
+                        ]
+
                     })
                 }
 
@@ -1108,7 +1085,7 @@
                 $('#reset').on('click', function() {
                     $('#airport').val('').trigger('change');
                     $('#airline_id').val('').trigger('change');
-                    $('#type').val('departure_airport_id');
+                    $('#type').val('all');
                     $('#itern').multiselect('reset');
                     $('#flightnumber').multiselect('reset');
                     $('#fromDate').val('');
@@ -1189,8 +1166,8 @@
                 });
 
                 $(document).ready(function() {
-                    $('#selectContainer1').show();
-                    $('#selectContainer4').show();
+                    //$('#selectContainer1').show();
+                    // $('#selectContainer4').show();
 
                     $('input[name="filterOption"]').on('change', function() {
                         // Hide all content

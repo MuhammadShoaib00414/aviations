@@ -69,6 +69,7 @@ use App\Models\HRM\EmployeeNotAvailability;
 use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Models\Gender;
+use App\Models\Module;
 use Spatie\Permission\Models\Role;
 
 class StaffController extends Controller
@@ -1399,6 +1400,62 @@ class StaffController extends Controller
         $user->type = $role->name;
         $user->syncRoles([$newRole->name]);
         $user->save();
+
+        // Save User Activity Here 
+
+        // Save User Activity Here
+        $Gender = $request->filled('gender') ? Gender::find($request->gender) : null;
+        $Shift = $request->filled('shift_id') ? Shift::find($request->shift_id) : null;
+        $Department = $request->filled('department_id') ? Department::find($request->department_id) : null;
+        $Position = $request->filled('designation_id') ? Position::find($request->designation_id) : null;
+        $ReportToPosition = $request->filled('report_id') ? Position::find($request->report_id) : null;
+        $ALternateReportToPosition = $request->filled('alternate_report_to') ? Position::find($request->alternate_report_to) : null;
+        $Station = $request->filled('airports_id') ? Airport::find($request->airports_id) : null;
+
+        $CreatedValue = [
+            ['key' => 'First Name', 'value' =>  $request->filled('first_name') ? $request->input('first_name') : 'N/A'],
+            ['key' => 'Last Name', 'value' =>  $request->filled('last_name') ? $request->input('last_name') : 'N/A'],
+            ['key' => 'Full Name', 'value' =>  $request->filled('name') ? $request->input('name') : 'N/A'],
+            ['key' => 'Date Of Birth', 'value' =>  $request->filled('dob') ? Carbon::parse($request->input('dob'))->format('Y m d') : 'N/A'],
+            ['key' => 'Date Of Joining', 'value' =>  $request->filled('company_doj') ? Carbon::parse($request->input('company_doj'))->format('Y m d') : 'N/A'],
+            ['key' => 'Email', 'value' =>  $request->filled('email') ? $request->input('email') : 'N/A'],
+            ['key' => 'Password', 'value' =>  $request->filled('password') ? $request->input('password') : 'N/A'],
+            ['key' => 'Annual Leave', 'value' =>  $request->filled('annual_leave') ? $request->input('annual_leave') : 'N/A'],
+            ['key' => 'Max Hours', 'value' =>  $request->filled('max_hours') ? $request->input('max_hours') : 'N/A'],
+            ['key' => 'Min Hours', 'value' =>  $request->filled('min_hours') ? $request->input('min_hours') : 'N/A'],
+            ['key' => 'Gender', 'value' =>  $Gender != null ? $Gender->name : 'N/A'],
+            ['key' => 'ID Card Number', 'value' =>  $request->filled('id_card') ? $request->input('id_card') : 'N/A'],
+            ['key' => 'ID Card Expiry', 'value' =>  $request->filled('id_card_expiry') ? Carbon::parse($request->input('id_card_expiry'))->format('Y m d') : 'N/A'],
+            ['key' => 'Address', 'value' =>  $request->filled('address') ? $request->input('address') : 'N/A'],
+            ['key' => 'Employee ID', 'value' =>  $request->filled('employee_id') ? $request->input('employee_id') : 'N/A'],
+            ['key' => 'Work Type', 'value' =>  $request->filled('work_type') ? $request->input('work_type') : 'N/A'],
+            ['key' => 'Shift', 'value' =>  $Shift != null ? $Shift->shift_name : 'N/A'],
+            ['key' => 'Phone', 'value' =>  $request->filled('phone') ? $request->input('phone') : 'N/A'],
+            ['key' => 'Mobile (Personal)', 'value' =>  $request->filled('personal_mobile') ? $request->input('personal_mobile') : 'N/A'],
+            ['key' => 'Mobile (Company)', 'value' =>  $request->filled('mobile_company') ? $request->input('mobile_company') : 'N/A'],
+            ['key' => 'Emergency Contact Name', 'value' =>  $request->filled('emergency_contact_name') ? $request->input('emergency_contact_name') : 'N/A'],
+            ['key' => 'Emergency Contact No', 'value' =>  $request->filled('emergency_contact_number') ? $request->input('emergency_contact_number') : 'N/A'],
+            ['key' => 'Department', 'value' =>  $Department != null ? $Department->name : 'N/A'],
+            ['key' => 'Position', 'value' =>  $Position != null ? $Position->name : 'N/A'],
+            ['key' => 'Report To', 'value' =>  $ReportToPosition != null ? $ReportToPosition->name : 'N/A'],
+            ['key' => 'Alternate Report To', 'value' =>  $ALternateReportToPosition != null ? $ALternateReportToPosition->name : 'N/A'],
+            ['key' => 'Station/Airport', 'value' =>  $Station != null ? $Station->iata_code : 'N/A'],
+            ['key' => 'Location (City)', 'value' =>  $request->filled('city') ? $request->input('city') : 'N/A'],
+            ['key' => 'Company', 'value' =>  $request->filled('company') ? $request->input('company') : 'N/A'],
+            ['key' => 'Contractor', 'value' =>  $request->filled('contractor') && $request->input('contractor') ? 'Yes' : 'No'],
+        ];
+
+        $module = Module::where('name', 'Add New Staff')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $request->filled('name') ? $request->input('name') : '',
+            ]
+        );
 
 
 
@@ -3276,6 +3333,8 @@ class StaffController extends Controller
         $todayDate = Carbon::now()->toDateString();
         $todayDayName = Carbon::parse($todayDate)->format('l');
         $EmployeeId = $employee->id;
+        $services = Service::orderBy('name', 'asc')->get();
+
 
 
         // Today Duties Fetch Here
@@ -3453,7 +3512,8 @@ class StaffController extends Controller
                 "isonLeave",
                 "EmployeeDayOff",
                 "weeksData",
-                'shift'
+                'shift',
+                "services"
             )
             //
 
@@ -3900,6 +3960,29 @@ class StaffController extends Controller
         $readAndSign->signed_at = now();
         $readAndSign->save();
 
+        // Save User Activity Here
+
+
+        $CreatedValue = [
+            ['key' => 'Document Last Viewed At', 'value' =>  $readAndSign?->viewed_at != null ? Carbon::parse($readAndSign?->viewed_at)->format('Y m d') : 'N/A'],
+            ['key' => 'Viewed And Signed At', 'value' =>  $readAndSign?->signed_at  != null ? Carbon::parse($readAndSign?->signed_at)->format('Y m d') : 'N/A'],
+            ['key' => 'Status', 'value' =>  '✅ Confirmed'],
+
+        ];
+
+        $module = Module::where('name', 'Staff Profile Read & Sign')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  'Read & Sign',
+                'staffId' => $readAndSign?->employee_id,
+            ]
+        );
+
         Flasher::addSuccess('Document Signed');
         $response = [
             'flasher' => Flasher::render(),
@@ -4062,6 +4145,31 @@ class StaffController extends Controller
         $attachLicenseHistory->date = now();
         $attachLicenseHistory->save();
 
+        // Save User Activity Here
+
+
+
+        $CreatedValue = [
+            ['key' => 'Staff', 'value' =>  $employee != null ? $employee->name : 'N/A'],
+            ['key' => 'License', 'value' =>  $licenseName  != null ? $licenseName : 'N/A'],
+            ['key' => 'DOI', 'value' =>  $request->filled('doi') ? Carbon::parse($request->doi)->format('Y m d') : 'N/A'],
+            ['key' => 'DEX', 'value' =>  $request->filled('dex')  ? Carbon::parse($request->dex)->format('Y m d') : 'N/A'],
+
+        ];
+
+        $module = Module::where('name', 'Staff Profile License Approvals')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  'Attach License',
+                'staffId' => $employee->id,
+            ]
+        );
+
         Flasher::addSuccess('License attached');
         $response = [
             'flasher' => Flasher::render(),
@@ -4095,6 +4203,31 @@ class StaffController extends Controller
             $history->created_by = $attachLicense->employee_id;
             $history->date = now();
             $history->save();
+
+
+            // Save User Activity Here
+            $getLicenseName = $attachLicense->license_id != null ? LicenseApproval::where('id', $attachLicense->license_id)->first() : null;
+
+
+            $CreatedValue = [
+                ['key' => 'Staff', 'value' =>  $employee != null ? $employee->name : 'N/A'],
+                ['key' => 'License', 'value' =>  $getLicenseName  != null ? $getLicenseName->name : 'N/A'],
+                ['key' => 'Document', 'value' =>  $request->hasFile('document')  != null ? 'Attached' : 'N/A'],
+
+            ];
+
+            $module = Module::where('name', 'Staff Profile License Approvals')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  'Attach Document',
+                    'staffId' => $employee->id,
+                ]
+            );
 
             Flasher::addSuccess('Document uploaded');
             $response = [
@@ -4133,6 +4266,29 @@ class StaffController extends Controller
             $history->date = now();
             $history->save();
 
+            $getLicenseName = $attachLicense->license_id != null ? LicenseApproval::where('id', $attachLicense->license_id)->first() : null;
+
+
+            $CreatedValue = [
+                ['key' => 'Staff', 'value' =>  $employee != null ? $employee->name : 'N/A'],
+                ['key' => 'License', 'value' =>  $getLicenseName  != null ? $getLicenseName->name : 'N/A'],
+                ['key' => 'Document', 'value' =>  'Removed'],
+
+            ];
+
+            $module = Module::where('name', 'Staff Profile License Approvals')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Deleted',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  'Removed Document',
+                    'staffId' => $employee->id,
+                ]
+            );
+
             Flasher::addSuccess('Document removed');
             $response = [
                 'flasher' => Flasher::render(),
@@ -4151,6 +4307,23 @@ class StaffController extends Controller
         if (!$attachLicense) {
             return redirect()->back()->with('error', 'License not found');
         }
+        // Save User Activity
+
+        $employee = $attachLicense->employee_id != null ? Employee::where('id', $attachLicense->employee_id)->first() : null;
+        $getLicenseName = $attachLicense->license_id != null ? LicenseApproval::where('id', $attachLicense->license_id)->first() : null;
+
+        $module = Module::where('name', 'Staff Profile License Approvals')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  $getLicenseName != null ? $getLicenseName->name : '',
+                'staffId' => $employee->id,
+            ]
+        );
+
         $attachLicense->delete();
 
         // Optionally add logic to track the deletion in history
@@ -4629,7 +4802,7 @@ class StaffController extends Controller
     public function storeMyDuties(Request $request)
     {
 
-        $rosterEmployee = RosterServiceClient::find($request->roster_id);
+        $rosterEmployee = RosterServiceClient::with(['rosterService.flight', 'rosterService.slaService'])->find($request->roster_id);
 
         if ($rosterEmployee) {
             // Update the roster service client details
@@ -4637,6 +4810,49 @@ class StaffController extends Controller
             $rosterEmployee->actual_time_out = $request->actual_end ?? $rosterEmployee->actual_time_out;
             $rosterEmployee->remark = $request->remark ?? $rosterEmployee->remark;
             $rosterEmployee->save();
+
+
+
+            // Save User Activity Here
+            $Name = 'N/A';
+            $condition_id = $rosterEmployee->condition_id;
+            $condition = Condition::where('id', $condition_id)->first();
+            if ($condition) {
+                $condition_name = $condition->abbr;
+            } else {
+                $condition_name = '-';
+            }
+            $rosterService = $rosterEmployee?->rosterService;
+            $slaService = $rosterService ? $rosterService->slaService : null;
+
+            if ($rosterEmployee->roster_type_id == 1) {
+                $Name = $slaService && $slaService->abbr ? $slaService->abbr : 'N/A';
+            } else if ($rosterEmployee->roster_type_id == 2) {
+                $Name = $condition_name ? $condition_name : 'N/A';
+            }
+
+            $CreatedValue = [
+                ['key' => 'Condition', 'value' =>  $Name],
+                ['key' => 'Plan Start Time', 'value' =>  $rosterEmployee?->time_in != null ? Carbon::parse($rosterEmployee?->time_in)->format('Y-m-d (H:i)')  : 'N/A'],
+                ['key' => 'ACT Start Time', 'value' =>  $rosterEmployee?->actual_time_in != null ? Carbon::parse($rosterEmployee?->actual_time_in)->format('Y-m-d (H:i)')  : 'N/A'],
+                ['key' => 'Plan End Time', 'value' =>  $rosterEmployee?->time_out != null ? Carbon::parse($rosterEmployee?->time_out)->format('Y-m-d (H:i)')  : 'N/A'],
+                ['key' => 'ACT End Time', 'value' =>  $rosterEmployee?->actual_time_out != null ? Carbon::parse($rosterEmployee?->actual_time_out)->format('Y-m-d (H:i)')  : 'N/A'],
+            ];
+
+
+            $module = Module::where('name', 'My Duties')->first();
+
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  $Name,
+                    'staffId' => $rosterEmployee?->employee_id
+                ]
+            );
 
             // Save break details if both "from" and "to" times are provided
             if (!empty($request->from) && !empty($request->to)) {
@@ -4968,6 +5184,8 @@ class StaffController extends Controller
         $todayDate = Carbon::now()->toDateString();
         $todayDayName = Carbon::parse($todayDate)->format('l');
         $EmployeeId = $employee->id;
+        $services = Service::orderBy('name', 'asc')->get();
+
 
 
         // Today Duties Fetch Here
@@ -5106,7 +5324,7 @@ class StaffController extends Controller
             $weeksData[] = $weekData;
         }
 
-        return view('pages.apps.hr-module.my-duties.detail', compact("EmployeeId", "todayDate", "todayStartTime", "todayEndTime", "todayDuties", "isonLeave", "EmployeeDayOff", "weeksData"));
+        return view('pages.apps.hr-module.my-duties.detail', compact("EmployeeId", "todayDate", "todayStartTime", "todayEndTime", "todayDuties", "isonLeave", "EmployeeDayOff", "weeksData", "services"));
     }
 
     public function CustomRangeDuties(Request $request)
@@ -5347,14 +5565,88 @@ class StaffController extends Controller
             }
         }
 
+
+        // Save User Activity Here
+
+        $OldStaffBreaks = StaffBreak::where('employee_id', $employeeId)
+            ->whereDate('date', $date)
+            ->get();
+
+        $existingBreaksCount = count($OldStaffBreaks);
+
+        $oldValues = [];
+
+        if (!empty($OldStaffBreaks)) {
+            foreach ($OldStaffBreaks as $index => $break) {
+                $oldValues['Break ' . ($index + 1) . ' Start Time'] = $break?->from != null ? Carbon::parse($break?->from)->format('H:i') : 'N/A';
+                $oldValues['Break ' . ($index + 1) . ' End Time'] = $break?->to != null ? Carbon::parse($break?->to)->format('H:i') : 'N/A';
+            }
+        }
+
+        $newValues = [];
+
+
         // 3. Save all breaks if validation passes
-        foreach ($breakTimes as $break) {
+        foreach ($breakTimes as $index => $break) {
             StaffBreak::create([
                 'employee_id' => $employeeId,
                 'date' => $date,
                 'from' => $break['start_time'],
                 'to' => $break['end_time']
             ]);
+
+            $breakNumber = $existingBreaksCount + $index + 1;
+            $newValues['Break ' . $breakNumber . ' Start Time'] = $break['start_time'] != null ? Carbon::parse($break['start_time'])->format('H:i') : 'N/A';
+            $newValues['Break ' . $breakNumber . ' End Time'] = $break['end_time'] != null ? Carbon::parse($break['end_time'])->format('H:i') : 'N/A';
+        }
+
+        $allKeys = array_unique(array_merge(array_keys($oldValues), array_keys($newValues)));
+        $changedValues = [];
+
+        foreach ($allKeys as $key) {
+            $oldValue = $oldValues[$key] ?? 'N/A';
+            $newValue = $newValues[$key] ?? 'Same Time';
+
+            // Compare values
+            if ($oldValue != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValue,
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+        if (!empty($changedValues)) {
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            $module = Module::where('name', 'My Duties')->first();
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => "Staff Break " . ($date ? Carbon::parse($date)->format('Y m d') : 'N/A'),
+                    'staffId' => $employeeId,
+                ]
+            );
         }
 
         Flasher::addSuccess('All breaks added');

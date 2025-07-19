@@ -24,6 +24,7 @@ use App\Models\HRM\AttachLicense;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\StaffAttendance;
 use App\Models\Admin\DelayCode;
+use App\Models\HRM\RosterServiceClient;
 use Spatie\Permission\Models\Role as ModelsRole;
 
 use Kreait\Firebase\Factory;
@@ -153,6 +154,14 @@ class DashboardController extends Controller
             ->latest()
             ->get();
 
+        $duties = RosterServiceClient::query()
+            ->where('employee_id', $employee->id)
+            ->where('is_active', 1)
+            ->whereMonth('date', Carbon::now()->month)
+            ->whereYear('date', Carbon::now()->year)
+            ->orderByDesc('date')
+            ->get();
+
 
         $config = ClientConfiguration::select('location_required')->first();
 
@@ -169,6 +178,7 @@ class DashboardController extends Controller
             'announcements',
             'safetyAndSecurity',
             'CriticalAnnouncements',
+            'duties',
             'config'
         ));
     }

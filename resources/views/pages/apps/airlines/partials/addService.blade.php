@@ -43,14 +43,20 @@
                         <div class="form-check form-check-inline h-20px ms-5 mt-1">
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" id="yes" value="yes">
-                            <label class="form-check-label serviceLabel" for="yes">Yes</label>
-                        </div>
-                        <div class="form-check form-check-inline h-20px mt-1">
-                            <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
+                                <label class="form-check-label serviceLabel" for="yes">Yes</label>
+                            </div>
+                            <div class="form-check form-check-inline h-20px mt-1">
+                                <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" id="no" value="no">
-                            <label class="form-check-label serviceLabel" for="no">No</label>
+                                <label class="form-check-label serviceLabel" for="no">No</label>
+                            </div>
                         </div>
-                    </div>
+                        <div class="col-3">
+                            <div class="input-group align-items-center">
+                                <label class="w-60px" for="color">Color*</label>
+                                <input type="color" name="color" id="color" value="">
+                            </div>
+                        </div>
                     <div class="col-1 pe-0">
                         <button
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap float-end me-0 btnsla"

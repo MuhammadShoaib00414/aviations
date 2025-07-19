@@ -320,12 +320,10 @@ class UserController extends Controller
         //        $id = $employee['id'];
         $userDetail = \Auth::user();
         $employeeUser = User::find($employee->user_id);
-        if($request->demail){
+        if ($request->demail) {
             $employeeUser->email = $request->demail;
-        }else{
-            $employeeUser->email = $request->email;
         }
-//        $employeeUser->email = $request->demail;
+        //        $employeeUser->email = $request->demail;
         $employeeUser->save();
 
         $previousUrl = URL::previous();
@@ -338,11 +336,11 @@ class UserController extends Controller
                     'first_name' => 'required',
                     'last_name' => 'required',
                     'name' => 'required',
-//                    'gender' => 'required',
-//                    'company_doj' => 'required',
+                    //                    'gender' => 'required',
+                    //                    'company_doj' => 'required',
                     // 'password' => 'required',
-//                    'report_id' => 'required',
-//                    'airports_id' => 'required'
+                    //                    'report_id' => 'required',
+                    //                    'airports_id' => 'required'
                 ]
             );
             if ($validator->fails()) {
@@ -379,7 +377,7 @@ class UserController extends Controller
                 'company' => $request->contractor == 0 ? $request->input('company') : null,
                 'company_id' => $request->contractor == 1 ? $request->input('company_id') : null,
                 'contractor' => $request->input('contractor'),
-                'gender_id' => $request->input('gender'),
+                'gender' => $request->input('gender'),
                 'report_id' => $request->input('report_id'),
                 'alternate_report_to' => $request->input('alternate_report_to'),
                 'designated_approver' => $request->input('designated_approver'),
@@ -394,19 +392,38 @@ class UserController extends Controller
 
             $user = User::find($employee->user_id);
 
-            $role = Role::where('name', $request->position_role)->first();
-            $role_has_permissions = DB::table('role_has_permissions')->where('role_id', $role->id)->pluck('permission_id')->toArray();
-            $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
-            $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
-            $newRole->syncPermissions($role_has_permissions);
+            if ($user->type != $request->position_role) {
+                $role = Role::where('name', $request->position_role)->first();
+                // dd($role);
+                if ($role != null) {
+                    $role_has_permissions = DB::table('role_has_permissions')->where('role_id', $role->id)->pluck('permission_id')->toArray();
+                    $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
+                    $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
+                    $newRole->syncPermissions($role_has_permissions);
+                    $user->update([
+                        'type' => $role->name,
+                    ]);
 
+                    $user->syncRoles([$newRole->name]);
+                } else {
+                    $UserRole = Role::where('name', 'user')->first();
+                    $role_has_permissions = DB::table('role_has_permissions')->where('role_id', $UserRole->id)->pluck('permission_id')->toArray();
+                    $dynamicRoleName = $UserRole->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
+                    $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
+                    $newRole->syncPermissions($role_has_permissions);
+                    $user->update([
+                        'type' => $UserRole->name,
+                    ]);
+
+                    $user->syncRoles([$newRole->name]);
+                }
+            }
 
             $user->update([
                 'airport_id' => $request->airports_id ?? null,
-                'type' => $role->name,
             ]);
 
-            $user->syncRoles([$newRole->name]);
+
             $user->save();
 
             return redirect($previousUrl)->with('success', 'Profile updated.');
