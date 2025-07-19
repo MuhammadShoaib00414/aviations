@@ -626,7 +626,37 @@
                                     <td class="d-none"></td>
                                 @endif
                                 <td class="border-bottom border-white border-3 ps-3">
+                                    @php
+                                        $f = (int) ($flight_details['flight']['capacity_f'] ?? 0);
+                                        $j = (int) ($flight_details['flight']['capacity_j'] ?? 0);
+                                        $c = (int) ($flight_details['flight']['capacity_c'] ?? 0);
+                                        $s = (int) ($flight_details['flight']['capacity_s'] ?? 0);
+                                        $w = (int) ($flight_details['flight']['capacity_w'] ?? 0);
+                                        $m = (int) ($flight_details['flight']['capacity_m'] ?? 0);
+                                        $y = (int) ($flight_details['flight']['capacity_y'] ?? 0);
+
+                                        // Pick business class
+                                        $business = $j != 0 ? $j : $c;
+
+                                        // Pick premium economy
+                                        $premium = $s != 0 ? $s : $w;
+
+                                        // Economy selection
+                                        if ($flight_details['airline']['flag_mvt_ldm'] == 1 && $y != 0) {
+                                            $economy = $y;
+                                        } elseif ($m != 0) {
+                                            $economy = $m;
+                                        } elseif ($y != 0) {
+                                            $economy = $y;
+                                        } else {
+                                            $economy = 0;
+                                        }
+
+                                        $total_capacity = $f + $business + $premium + $economy;
+                                    @endphp
+
                                     <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild text-center ">
+                                        {{ $total_capacity }}
                                     </div>
                                 </td>
 
@@ -856,6 +886,7 @@
                             </td>
                             <td class="ps-3">
                                 <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild text-center ">
+                                    {{ $flight_details['flight']['pax_jmp_actual'] ?? '-' }}
                                 </div>
                             </td>
                         </tbody>
@@ -1299,6 +1330,18 @@
 
                                 <td class="ps-3">
                                     <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild text-center">
+                                        @php
+                                            $meal_f   = floatval($flight_details['flight']['catering']['std_meal_f'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_f'] ?? 0);
+                                            $meal_c   = floatval($flight_details['flight']['catering']['std_meal_c'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_c'] ?? 0);
+                                            $meal_w   = floatval($flight_details['flight']['catering']['std_meal_w'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_w'] ?? 0);
+                                            $meal_y   = floatval($flight_details['flight']['catering']['std_meal_y'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_y'] ?? 0);
+                                            $meal_inf = floatval($flight_details['flight']['catering']['std_meal_inf'] ?? 0) + floatval($flight_details['flight']['catering']['spcl_meal_inf'] ?? 0);
+
+                                            // Total catering calculation (excluding INF if you want)
+                                            $total_meals = $meal_f + $meal_c + $meal_w + $meal_y;
+                                        @endphp
+
+                                        {{ $total_meals }}
 
                                     </div>
                                 </td>

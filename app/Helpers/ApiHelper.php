@@ -462,6 +462,62 @@ if(!function_exists('ckin_save')){
             $aircraft->save();
         }
 
+        if (!is_null($request->cfg_capacity_a) && $request->cfg_capacity_a != '-') {
+            $capacity_a = $request->cfg_capacity_a;
+        }
+
+        if (!is_null($request->cfg_capacity_j) && $request->cfg_capacity_j != '-') {
+            $capacity_j = $request->cfg_capacity_j;
+        }
+
+        if (!is_null($request->cfg_capacity_s) && $request->cfg_capacity_s != '-') {
+            $capacity_s = $request->cfg_capacity_s;
+        }
+
+        if (!is_null($request->cfg_capacity_c) && $request->cfg_capacity_c != '-') {
+            $capacity_c = $request->cfg_capacity_c;
+        }
+
+        if (!is_null($request->cfg_capacity_w) && $request->cfg_capacity_w != '-') {
+            $capacity_w = $request->cfg_capacity_w;
+        }
+
+        if (!is_null($request->cfg_capacity_y) && $request->cfg_capacity_y != '-') {
+            $capacity_y = $request->cfg_capacity_y;
+        }
+
+        if (!is_null($request->cfg_capacity_m) && $request->cfg_capacity_m != '-') {
+            $capacity_m = $request->cfg_capacity_m;
+        }
+
+        if (!empty($capacity_a)) {
+            $flight->capacity_f = $capacity_a;
+        }
+
+        if (!empty($capacity_c)) {
+            $flight->capacity_c = $capacity_c;
+        }
+
+        if (!empty($capacity_w)) {
+            $flight->capacity_w = $capacity_w;
+        }
+
+        if (!empty($capacity_y)) {
+            $flight->capacity_y = $capacity_y;
+        }
+
+        if (!empty($capacity_j)) {
+            $flight->capacity_j = $capacity_j;
+        }
+
+        if (!empty($capacity_s)) {
+            $flight->capacity_s = $capacity_s;
+        }
+
+        if (!empty($capacity_m)) {
+            $flight->capacity_m = $capacity_m;
+        }
+
 
         // Save Zone Seating Data
         $seatAreas = [
