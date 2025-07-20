@@ -69,6 +69,7 @@
 
         var baseUrl = "{{ url('/') }}";
     </script>
+    
     {{-- {!! includeFavicon() !!} --}}
 <link rel="icon" href="{{ asset('storage/uploads/sample/favicon.png') }}" sizes="180x180" />
     {!! includeFonts() !!}
