@@ -69,7 +69,7 @@
                                 foreach ($rosterServiceEmps as $rosterServiceEmp) {
                                     $excludedEmployeeIds[] = $rosterServiceEmp->employee_id;
                                     $empname = $rosterServiceEmp->get_employee->name ?? '';
-                                
+
                                     $desplayEmployees = $desplayEmployees . '<span class="fs-8">' . $empname . '</span><br>';
                                 }
                                 $excludedEmployeeIds = array_unique($excludedEmployeeIds);
@@ -125,9 +125,10 @@
                 <div class="col-sm-4 mt-2">
                     <div class="row mb-2">
                         <div class="col-10 p-0">
-                            <div
-                                class="{{ $rosterService->service->sla_service->abbr }}  text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">
-                                {{ $rosterService->service->sla_service->abbr ?? '' }} </div>
+                            <div style="background: {{ $rosterService->airline_sla_service->color ?? '' }}; border-width: 0 !important; padding: 0 !important;"
+                                 class="text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">
+                                {{ $rosterService->service->sla_service->abbr ?? '' }}
+                            </div>
                         </div>
                     </div>
                     <div class="row mb-1">
