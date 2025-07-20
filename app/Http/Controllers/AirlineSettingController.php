@@ -612,7 +612,7 @@ class AirlineSettingController extends Controller
             );
         }
 
-        Flasher::addSuccess('Settings and cabins updatedfor selected airports!');
+        Flasher::addSuccess('Settings and cabins updated for selected airports!');
         return response()->json(['success' => true]);
     }
 
