@@ -3875,7 +3875,37 @@ class StaffWatchController extends Controller
                                 break 2;
                             }
                         }
+// $fsIn = Carbon::parse($fs->sla_time_in);
+// $fsOut = Carbon::parse($fs->sla_time_out);
 
+// foreach ($existingRow as $existing) {
+//     $existingIn = Carbon::parse($existing->sla_time_in);
+//     $existingOut = Carbon::parse($existing->sla_time_out);
+
+//     // Check for overlap
+//     if (max($fsIn, $existingIn) < min($fsOut, $existingOut)) {
+//         $hasOverlap = true;
+//         break 2;
+//     }
+
+//     // Terminal mismatch + time too short to switch
+//     if ($fs->terminal_name !== $existing->terminal_name) {
+//         $gap = $existingOut->diffInMinutes($fsIn);
+//         if ($gap > 0 && $gap < 30) {
+//             $timeGapValid = false;
+//             break 2;
+//         }
+//     }
+
+//     // ⛔️ Check gap between sequences: no more than 2 hours
+//     $gapBefore = $fsIn->diffInMinutes($existingOut, false);
+//     $gapAfter = $existingIn->diffInMinutes($fsOut, false);
+
+//     if (($gapBefore > 0 && $gapBefore > 120) || ($gapAfter > 0 && $gapAfter > 120)) {
+//         $timeGapValid = false;
+//         break 2;
+//     }
+// }
                         // Check time gap with previous sequence in this row
                         $lastSequence = end($existingRow);
                         if ($lastSequence) {
