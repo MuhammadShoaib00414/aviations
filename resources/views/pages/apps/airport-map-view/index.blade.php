@@ -5,14 +5,14 @@
     @section('title')
         Map View -
     @endsection
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    <!-- <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}"> -->
     <link rel="stylesheet" href="{{ asset('css/airport-map-view.css') }}">
     <!-- <link rel="stylesheet" href="{{ asset('assets/js/custom/timeline/timeline.css') }}"> -->
     <!-- <link rel="stylesheet" href="{{ asset('assets/js/custom/timeline/timeline-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/js/custom/contextmenu/jquery.contextMenu.min.css') }}"> -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" /> -->
     @push('styles')
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -32,33 +32,20 @@
                 </button>
                 <div
                     class="d-flex justify-content-center flex-column align-items-center darkbluebgs text-light h-100px collapsible-content">
-                    <div class="mt-5">
+                    <div class="mt-5 text-white">
                         ARRIVALS
                     </div>
-                    <div class="selected-airport mt-6">
+                    <div class="selected-airport mt-6 text-white">
                         ALL
                     </div>
                 </div>
 
                 <div class="tab-pane bg-color-white w-100 arrivalFlightTab collapsible-content h-800px"
                     id="ArrivalsFlightTab">
-
-                    <!-- Spinner overlay -->
-                    <div class="loading-spinner-overlay" id="arrivals-loading-spinner">
-                        <div class="loading-spinner">
-                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="24" cy="24" r="20" stroke="#0077b6" stroke-width="4" opacity="0.2" />
-                                <path d="M44 24c0-11.046-8.954-20-20-20" stroke="#0077b6" stroke-width="4"
-                                    stroke-linecap="round">
-                                    <animateTransform attributeName="transform" type="rotate" from="0 24 24"
-                                        to="360 24 24" dur="1s" repeatCount="indefinite" />
-                                </path>
-                            </svg>
-                        </div>
+                    <div id="arrivals-loading-spinner" class="loading-spinner-overlay">
+                        <div class="loading-spinner"></div>
                     </div>
-                    <!-- Collapse/Expand Icon for Arrivals -->
-                    <div class="card-body p-1 " id="kt_chat_contacts_body">
+                    <div class="card-body p-1 text-white" id="kt_chat_contacts_body">
                         <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
                             data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
                             data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
@@ -83,7 +70,7 @@
         <div class="col-lg-6 col-sm-6 px-lg-0 transition-all" id="map-section">
             <div
                 class="mainHead darkbluebgs text-center p-3 text-light h-100px d-flex justify-content-center flex-column align-items-center">
-                <div class="text-center mb-2 fs-3">
+                <div class="text-center mb-2 fs-3 text-white">
                     @php
                         $airports = collect($airports);
                         $currentUrl = config('app.url');
@@ -95,7 +82,7 @@
 
                     @if ($currentUrl !== 'https://asg.avsysdev.com')
                         <a href="javascript:void(0)"
-                            class="airport-link text-light {{ !request()->has('airport_id') ? 'fw-bold text-primary' : '' }}"
+                            class="airport-link text-white {{ !request()->has('airport_id') ? 'fw-bold text-white' : '' }}"
                             data-airport-id="all">ALL</a>
                         @if (count($airports) > 0)
                             |
@@ -104,7 +91,7 @@
 
                     @foreach ($airports as $airport)
                         <a href="javascript:void(0)"
-                            class="airport-link text-light {{ request()->airport_id == $airport->id ? 'fw-bold text-primary' : '' }}"
+                            class="airport-link text-white {{ request()->airport_id == $airport->id ? 'fw-bold text-white' : '' }}"
                             data-airport-id="{{ $airport->id }}">{{ $airport->iata_code }}</a>
                         @if (!$loop->last)
                             |
@@ -113,7 +100,7 @@
 
                     @if ($currentUrl === 'https://asg.avsysdev.com')
                         <a href="javascript:void(0)"
-                            class="airport-link text-light {{ request()->airport_id == 'TGPY' ? 'fw-bold text-primary' : '' }}"
+                            class="airport-link text-white {{ request()->airport_id == 'TGPY' ? 'fw-bold text-white' : '' }}"
                             data-airport-id="TGPY">| TGPY</a>
                     @endif
                     <div class="current-date-display">
@@ -126,7 +113,7 @@
                 </div>
                 <!-- <p class="mb-1">Last updated {{ $lastUpdatedTime }} </p> -->
                 <div
-                    class="midHead text-light d-flex justify-content-between w-100 align-items-center position-relative">
+                    class="midHead text-white d-flex justify-content-between w-100 align-items-center position-relative">
                     <!-- Left Side - Date Navigation -->
                     <div class="d-flex align-items-center gap-3 mx-auto">
                         <!-- Date Navigation -->
@@ -231,7 +218,7 @@
                             <!-- <button class="btn btn-sm btn-icon btn-light-primary me-2" id="reset-button" title="Undo View">
                                 <i class="fas fa-undo"></i>
                             </button> -->
-                            <label class="me-2">Search</label>
+                            <label class="me-2 text-white">Search</label>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor" class="size-6 h-20px searchFlight cursor-pointer">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -347,31 +334,19 @@
                     </button>
                     <div
                         class="d-flex justify-content-center flex-column align-items-center darkbluebgs text-light h-100px collapsible-content">
-                        <div class="mt-5">
+                        <div class="mt-5 text-white">
                             DEPARTURES
                         </div>
-                        <div class="selected-airport mt-6">
+                        <div class="selected-airport mt-6 text-white">
                             ALL
                         </div>
                     </div>
 
                     <div class="tab-pane active bg-color-white w-100 departureFlightTab collapsible-content h-800px"
                         id="DeparturesFlightTab">
-                        <!-- Spinner overlay -->
-                        <div class="loading-spinner-overlay" id="departures-loading-spinner">
-                            <div class="loading-spinner">
-                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="24" cy="24" r="20" stroke="#0077b6" stroke-width="4" opacity="0.2" />
-                                    <path d="M44 24c0-11.046-8.954-20-20-20" stroke="#0077b6" stroke-width="4"
-                                        stroke-linecap="round">
-                                        <animateTransform attributeName="transform" type="rotate" from="0 24 24"
-                                            to="360 24 24" dur="1s" repeatCount="indefinite" />
-                                    </path>
-                                </svg>
-                            </div>
+                        <div id="departures-loading-spinner" class="loading-spinner-overlay">
+                            <div class="loading-spinner"></div>
                         </div>
-                        <!-- Collapse/Expand Icon for Departures -->
                         <div class="card-body p-1 " id="kt_chat_contacts_body">
                             <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
                                 data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
@@ -443,7 +418,7 @@
             //DEPARTURE
             function initializeDeparureDataTable(data) {
                 // Hide spinner when data is loaded
-                $('#departures-loading-spinner').hide();
+                // $('#departures-loading-spinner').hide(); // Loader removed
                 depTotalRecords = data.length;
                 depFlightsTable = $('#allDeparturesFlightTable').DataTable({
                     processing: true,
@@ -538,7 +513,7 @@
             //ARRIVAL
             function initializeArrivalDataTable(data) {
                 // Hide spinner when data is loaded
-                $('#arrivals-loading-spinner').hide();
+                // $('#arrivals-loading-spinner').hide(); // Loader removed
                 arrTotalRecords = data.length;
                 arrFlightsTable = $('#allArrivalsFlightTable').DataTable({
                     processing: true,
@@ -1595,7 +1570,7 @@
                 return L.divIcon({
                     html: isHandlingAirport ?
                         '<div class="airport-marker handling"><span>✈</span></div>' :
-                        '<div class="airport-marker regular"><span> <img src="/airport-icon-1.png" style="width: 25px;" alt="airport"></span></div>',
+                        '<div class="airport-markers"><span> <img src="/airport-icon-1.png" style="width: 25px;" alt="airport"></span></div>',
                     iconSize: iconSize,
                     iconAnchor: iconAnchor,
                     className: className
@@ -1922,6 +1897,7 @@
 
                         // Add waypoint markers
                         trajectory.waypoints.forEach((waypoint, wpIndex) => {
+                            console.log('waypoint',waypoint);
                             if (wpIndex < trajectory.waypoints.length - 1) {
                                 let markerColor, markerTooltip, markerWeight;
 
@@ -1932,7 +1908,7 @@
                                         LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
                                         ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
                                         ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
-                                        ${waypoint.created_at ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.created_at + '</div>' : ''}`;
+                                        ${waypoint.last_updated_date ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.last_updated_date + '</div>' : ''}`;
                                 } else {
                                     markerColor = '#ffc107';
                                     markerWeight = 0.25;
@@ -1940,7 +1916,7 @@
                                         LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
                                             ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
                                         ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
-                                        ${waypoint.created_at ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.created_at + '</div>' : ''}`;
+                                        ${waypoint.last_updated_date ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.last_updated_date + '</div>' : ''}`;
                                 }
 
                                 const waypointMarker = L.circleMarker([waypoint.lat, waypoint
