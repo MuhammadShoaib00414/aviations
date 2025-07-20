@@ -1897,6 +1897,7 @@
 
                         // Add waypoint markers
                         trajectory.waypoints.forEach((waypoint, wpIndex) => {
+                            console.log('waypoint',waypoint);
                             if (wpIndex < trajectory.waypoints.length - 1) {
                                 let markerColor, markerTooltip, markerWeight;
 
@@ -1907,7 +1908,7 @@
                                         LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
                                         ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
                                         ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
-                                        ${waypoint.created_at ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.created_at + '</div>' : ''}`;
+                                        ${waypoint.last_updated_date ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.last_updated_date + '</div>' : ''}`;
                                 } else {
                                     markerColor = '#ffc107';
                                     markerWeight = 0.25;
@@ -1915,7 +1916,7 @@
                                         LAT ${waypoint.lat ? (Math.round(waypoint.lat * 10) / 10).toFixed(1) : 'N/A'} LNG ${waypoint.lon ? (Math.round(waypoint.lon * 10) / 10).toFixed(1) : 'N/A'}
                                             ${waypoint.flight_level ? '<br/>FL: ' + waypoint.flight_level : ''}
                                         ${waypoint.altitude ? '<br/>Alt: ' + waypoint.altitude + ' ft' : ''}
-                                        ${waypoint.created_at ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.created_at + '</div>' : ''}`;
+                                        ${waypoint.last_updated_date ? '<div style="text-align: right; font-size: 0.85em; color: #fff;">Updated ' + waypoint.last_updated_date + '</div>' : ''}`;
                                 }
 
                                 const waypointMarker = L.circleMarker([waypoint.lat, waypoint

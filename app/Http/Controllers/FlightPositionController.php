@@ -252,7 +252,7 @@ class FlightPositionController extends Controller
                 ->whereNotNull('lat')
                 ->whereNotNull('lon')
                 ->orderBy('created_at')
-                ->get(['lat', 'lon', 'created_at', 'schd_to', 'flight']);
+                ->get(['lat', 'lon', 'last_updated_date', 'schd_to', 'flight']);
 
 
             if ($positions->count() >= 1) {
@@ -263,7 +263,7 @@ class FlightPositionController extends Controller
                         'lat' => (float) $position->lat,
                         'lon' => (float) $position->lon,
                         'flight' => $position->flight,
-                        'created_at' => Carbon::parse($position->created_at)->setTimezone('UTC')->format('H:i')
+                        'last_updated_date' => Carbon::parse($position->last_updated_date)->format('H:i')
                     ];
                 }
 
