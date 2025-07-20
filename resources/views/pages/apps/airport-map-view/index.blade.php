@@ -5,14 +5,14 @@
     @section('title')
         Map View -
     @endsection
-    <!-- <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}"> -->
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="{{ asset('css/airport-map-view.css') }}">
     <!-- <link rel="stylesheet" href="{{ asset('assets/js/custom/timeline/timeline.css') }}"> -->
     <!-- <link rel="stylesheet" href="{{ asset('assets/js/custom/timeline/timeline-theme.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/js/custom/contextmenu/jquery.contextMenu.min.css') }}"> -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" /> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     @push('styles')
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -415,6 +415,8 @@
             var loadChatsInterval;
             var loadFlightsInterval;
 
+
+
             //DEPARTURE
             function initializeDeparureDataTable(data) {
                 // Hide spinner when data is loaded
@@ -796,6 +798,7 @@
             }
 
             $(document).ready(function () {
+               
                 if (window.location.href.includes('airport_id')) {
                     var airportId = getQueryParam('airport_id');
                     var airportName = $('.airport-link[data-airport-id="' + airportId + '"]').text();
@@ -919,7 +922,7 @@
 
                     loadFlightsInterval = setInterval(function () {
                         loadFlights(true);
-                    }, 5000000);
+                    }, 10000);
                 });
 
                 // Reset button functionality
@@ -992,7 +995,7 @@
                 }
                 loadFlightsInterval = setInterval(function () {
                     loadFlights(true);
-                }, 5000000);
+                }, 1000);
             }
 
             function loadFlights(updateOnly = false) {
@@ -2570,6 +2573,39 @@ display:none !important
                 });
             });
 
+        });
+    </script>
+
+    <script>
+    // Ensure map resets only when the page is closed, not on refresh
+    window.addEventListener('beforeunload', function (e) {
+        // Use the Navigation API to distinguish between reload and close
+        let navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+        let navType = navEntries && navEntries.length > 0 ? navEntries[0].type : (performance.navigation ? performance.navigation.type : null);
+        // navType can be 'reload', 'navigate', 'back_forward', or 1 (reload), 0 (navigate), 2 (back_forward)
+        // Only clear if NOT a reload
+        if (navType === 'reload' || navType === 1) {
+            // Do nothing on reload
+            return;
+        }
+        // For all other types (navigate away, close tab/window), clear the map state
+        try {
+            localStorage.removeItem('mapViewState');
+        } catch (err) {
+            // Ignore errors
+        }
+    });
+    </script>
+
+   
+<div id="loader">
+    <div class="stLoader"></div>
+</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var loader = document.getElementById('loader');
+            if (loader) loader.style.display = 'none';
         });
     </script>
 
