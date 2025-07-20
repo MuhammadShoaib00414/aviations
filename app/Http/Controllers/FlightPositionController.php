@@ -438,7 +438,9 @@ class FlightPositionController extends Controller
 
             $sort_order = $HAFirstLetter . $schedule->row;
 
-            $last_updated_date = $schedule->flightPosition->last_updated_date;
+            $last_updated_date =  $schedule->flightPosition()->latest('last_updated_date')->value('last_updated_date');
+            // $last_updated_date = $schedule->flightPosition->last_updated_date;
+            // dd($last_updated_date);
             // Process timing information and delays
             $timingData = $this->processFlightTimings($flight, $h_airports, $last_updated_date);
             $delayTime = $timingData['delayTime'];
