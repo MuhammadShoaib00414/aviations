@@ -2109,7 +2109,14 @@ if (!function_exists("checkFRFlightExist")) {
             $client_response = $client->get("https://www.flightradar24.com/data/flights/" . $flight_info, $headers);
             $htmlContent = $client_response->getBody()->getContents();
             $crawler = new Crawler($htmlContent);
-            $flight_id_hex = !empty($crawler->filter('[data-flight]')->attr('data-flight')) ? $crawler->filter('[data-flight]')->attr('data-flight') : "";
+            
+            // $flight_id_hex = !empty($crawler->filter('[data-flight]')->attr('data-flight')) ? $crawler->filter('[data-flight]')->attr('data-flight') : "";
+            $flight_id_hex = '';
+            $dataFlightNode = $crawler->filter('[data-flight]');
+            if ($dataFlightNode->count() > 0) {
+                $flight_id_hex = $dataFlightNode->attr('data-flight');
+            }
+
             $table = $crawler->filter('#tbl-datatable');
             $data = [];
             if ($table->count() > 0) {
@@ -4890,7 +4897,14 @@ if (!function_exists('getFlightData')) {
                 $client_response = $client->get("https://www.flightradar24.com/data/flights/" . $flight, $headers);
                 $htmlContent = $client_response->getBody()->getContents();
                 $crawler = new Crawler($htmlContent);
-                $flight_id_hex = $crawler->filter('[data-flight]')->attr('data-flight');
+                // $flight_id_hex = $crawler->filter('[data-flight]')->attr('data-flight');
+                $flight_id_hex = '';
+                $dataFlightNode = $crawler->filter('[data-flight]');
+                if ($dataFlightNode->count() > 0) {
+                    $flight_id_hex = $dataFlightNode->attr('data-flight');
+                }
+
+
                 $table = $crawler->filter('#tbl-datatable');
                 $data = [];
                 if ($table->count() > 0) {
@@ -5300,7 +5314,14 @@ if (!function_exists('getFlightDataByAircraftReg')) {
                     $client_response = $client->get("https://www.flightradar24.com/data/aircraft/" . $flight->aircraft?->icao_code, $headers);
                     $htmlContent = $client_response->getBody()->getContents();
                     $crawler = new Crawler($htmlContent);
-                    $flight_id_hex = $crawler->filter('[data-flight]')->attr('data-flight');
+
+                    // $flight_id_hex = $crawler->filter('[data-flight]')->attr('data-flight');
+                    $flight_id_hex = '';
+                    $dataFlightNode = $crawler->filter('[data-flight]');
+                    if ($dataFlightNode->count() > 0) {
+                        $flight_id_hex = $dataFlightNode->attr('data-flight');
+                    }
+            
                     $table = $crawler->filter('#tbl-datatable');
                     $data = [];
                     if ($table->count() > 0) {
@@ -6199,6 +6220,11 @@ if (!function_exists('flightCreateByFlightInfo')) {
                 //Start Search and create
                 $date = Carbon::parse($nextDate)->format('Y-m-d');
                 $flight_info = strtolower(str_replace([' ', '-'], '', $flight->flight_info));
+                
+                if (str_starts_with($flight_info, 'EC')) {
+                    $flight_info = 'U2' . substr($flight_info, 2); // Remove 'EC' and prepend 'U2'
+                }
+
                 try {
                     $client = new Client();
                     $userAgents = [
@@ -6211,7 +6237,14 @@ if (!function_exists('flightCreateByFlightInfo')) {
                     $client_response = $client->get("https://www.flightradar24.com/data/flights/" . $flight_info, $headers);
                     $htmlContent = $client_response->getBody()->getContents();
                     $crawler = new Crawler($htmlContent);
-                    $flight_id_hex = $crawler->filter('[data-flight]')->attr('data-flight');
+                    
+                    // $flight_id_hex = $crawler->filter('[data-flight]')->attr('data-flight');
+                    $flight_id_hex = '';
+                    $dataFlightNode = $crawler->filter('[data-flight]');
+                    if ($dataFlightNode->count() > 0) {
+                        $flight_id_hex = $dataFlightNode->attr('data-flight');
+                    }
+
                     $table = $crawler->filter('#tbl-datatable');
                     $data = [];
                     if ($table->count() > 0) {
@@ -6313,7 +6346,14 @@ if (!function_exists('flightStatusFromFightRadar')) {
             $client_response = $client->get("https://www.flightradar24.com/data/flights/" . $flight_info, $headers);
             $htmlContent = $client_response->getBody()->getContents();
             $crawler = new Crawler($htmlContent);
-            $flight_id_hex = !empty($crawler->filter('[data-flight]')->attr('data-flight')) ? $crawler->filter('[data-flight]')->attr('data-flight') : "";
+            
+            // $flight_id_hex = !empty($crawler->filter('[data-flight]')->attr('data-flight')) ? $crawler->filter('[data-flight]')->attr('data-flight') : "";
+            $flight_id_hex = '';
+            $dataFlightNode = $crawler->filter('[data-flight]');
+            if ($dataFlightNode->count() > 0) {
+                $flight_id_hex = $dataFlightNode->attr('data-flight');
+            }
+
             $table = $crawler->filter('#tbl-datatable');
             $data = [];
             if ($table->count() > 0) {
@@ -7945,7 +7985,14 @@ if (!function_exists('updateFlight')) {
             $client_response = $client->get("https://www.flightradar24.com/data/flights/" . $flight_info, $headers);
             $htmlContent = $client_response->getBody()->getContents();
             $crawler = new Crawler($htmlContent);
-            $flight_id_hex = !empty($crawler->filter('[data-flight]')->attr('data-flight')) ? $crawler->filter('[data-flight]')->attr('data-flight') : "";
+            
+            // $flight_id_hex = !empty($crawler->filter('[data-flight]')->attr('data-flight')) ? $crawler->filter('[data-flight]')->attr('data-flight') : "";
+            $flight_id_hex = '';
+            $dataFlightNode = $crawler->filter('[data-flight]');
+            if ($dataFlightNode->count() > 0) {
+                $flight_id_hex = $dataFlightNode->attr('data-flight');
+            }
+
             $table = $crawler->filter('#tbl-datatable');
             $data = [];
             if ($table->count() > 0) {
@@ -8643,7 +8690,14 @@ if (!function_exists("flightDiverted")) {
             $client_response = $client->get("https://www.flightradar24.com/data/flights/" . $flight_info, $headers);
             $htmlContent = $client_response->getBody()->getContents();
             $crawler = new Crawler($htmlContent);
-            $flight_id_hex = !empty($crawler->filter('[data-flight]')->attr('data-flight')) ? $crawler->filter('[data-flight]')->attr('data-flight') : "";
+            
+            // $flight_id_hex = !empty($crawler->filter('[data-flight]')->attr('data-flight')) ? $crawler->filter('[data-flight]')->attr('data-flight') : "";
+            $flight_id_hex = '';
+            $dataFlightNode = $crawler->filter('[data-flight]');
+            if ($dataFlightNode->count() > 0) {
+                $flight_id_hex = $dataFlightNode->attr('data-flight');
+            }
+
             $table = $crawler->filter('#tbl-datatable');
             $data = [];
             if ($table->count() > 0) {
@@ -8895,7 +8949,14 @@ if (!function_exists('getFlightScheduleData')) {
                 $client_response = $client->get("https://www.flightradar24.com/data/flights/" . $flight, $headers);
                 $htmlContent = $client_response->getBody()->getContents();
                 $crawler = new Crawler($htmlContent);
-                $flight_id_hex = $crawler->filter('[data-flight]')->attr('data-flight');
+                
+                // $flight_id_hex = $crawler->filter('[data-flight]')->attr('data-flight');
+                $flight_id_hex = '';
+                $dataFlightNode = $crawler->filter('[data-flight]');
+                if ($dataFlightNode->count() > 0) {
+                    $flight_id_hex = $dataFlightNode->attr('data-flight');
+                }
+
                 $table = $crawler->filter('#tbl-datatable');
                 $data = [];
                 if ($table->count() > 0) {
@@ -9251,7 +9312,13 @@ if (!function_exists('getFlightSDTThreeHoursData')) {
                 $client_response = $client->get("https://www.flightradar24.com/data/flights/" . $flight, $headers);
                 $htmlContent = $client_response->getBody()->getContents();
                 $crawler = new Crawler($htmlContent);
-                $flight_id_hex = $crawler->filter('[data-flight]')->attr('data-flight');
+                // $flight_id_hex = $crawler->filter('[data-flight]')->attr('data-flight');
+                $flight_id_hex = '';
+                $dataFlightNode = $crawler->filter('[data-flight]');
+                if ($dataFlightNode->count() > 0) {
+                    $flight_id_hex = $dataFlightNode->attr('data-flight');
+                }
+
                 $table = $crawler->filter('#tbl-datatable');
                 $data = [];
                 if ($table->count() > 0) {
@@ -9606,7 +9673,14 @@ if (!function_exists('getFlightSDTOneHourData')) {
                 $client_response = $client->get("https://www.flightradar24.com/data/flights/" . $flight, $headers);
                 $htmlContent = $client_response->getBody()->getContents();
                 $crawler = new Crawler($htmlContent);
-                $flight_id_hex = $crawler->filter('[data-flight]')->attr('data-flight');
+                
+                // $flight_id_hex = $crawler->filter('[data-flight]')->attr('data-flight');
+                $flight_id_hex = '';
+                $dataFlightNode = $crawler->filter('[data-flight]');
+                if ($dataFlightNode->count() > 0) {
+                    $flight_id_hex = $dataFlightNode->attr('data-flight');
+                }
+
                 $table = $crawler->filter('#tbl-datatable');
                 $data = [];
                 if ($table->count() > 0) {
