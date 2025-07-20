@@ -82,7 +82,7 @@
 
                     @if ($currentUrl !== 'https://asg.avsysdev.com')
                         <a href="javascript:void(0)"
-                            class="airport-link text-white {{ !request()->has('airport_id') ? 'fw-bold text-primary' : '' }}"
+                            class="airport-link text-white {{ !request()->has('airport_id') ? 'fw-bold text-white' : '' }}"
                             data-airport-id="all">ALL</a>
                         @if (count($airports) > 0)
                             |
@@ -91,7 +91,7 @@
 
                     @foreach ($airports as $airport)
                         <a href="javascript:void(0)"
-                            class="airport-link text-white {{ request()->airport_id == $airport->id ? 'fw-bold text-primary' : '' }}"
+                            class="airport-link text-white {{ request()->airport_id == $airport->id ? 'fw-bold text-white' : '' }}"
                             data-airport-id="{{ $airport->id }}">{{ $airport->iata_code }}</a>
                         @if (!$loop->last)
                             |
@@ -100,7 +100,7 @@
 
                     @if ($currentUrl === 'https://asg.avsysdev.com')
                         <a href="javascript:void(0)"
-                            class="airport-link text-white {{ request()->airport_id == 'TGPY' ? 'fw-bold text-primary' : '' }}"
+                            class="airport-link text-white {{ request()->airport_id == 'TGPY' ? 'fw-bold text-white' : '' }}"
                             data-airport-id="TGPY">| TGPY</a>
                     @endif
                     <div class="current-date-display">

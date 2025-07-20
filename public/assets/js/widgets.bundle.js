@@ -679,7 +679,7 @@ KTUtil.onDOMContentLoaded(function() {
 
 var KTCardsWidget19 = function () {
     var initChart = function () {
-        var el = document.getElementById('kt_card_widget_19_chart');
+        var el = document.getElementById('kt_card_widget_19a_chart');
 
         if (!el) {
             return;
