@@ -7,23 +7,26 @@
             </div>
             <div class="d-flex">
                 <div class="input-group">
-                    <select class="input rounded h-25px fs-8 ps-0" data-control="select2" data-close-on-select="false"
-                        data-placeholder="Select Flight No" data-allow-clear="true" id="flight_number"
-                        name="flight_number">
 
-                        @foreach ($flight_numbers as $flight)
-                            @php
-                                $airport_detail = $flight->departureAirport?->iata_code ?? null;
-                                $airport_detail .= ' - ' . $flight->arrivalAirport?->iata_code ?? null;
-                                // $flight_info = substr($flight->flight_info, 2);
-                            @endphp
+                    <input type="text" name="text" autocomplete="off" class="input rounded fs-8 h-25px"
+                           value="{{ $flight_details['flight']['flight_info'] }}" disabled>
+{{--                    <select class="input rounded h-25px fs-8 ps-0" data-control="select2" data-close-on-select="false"--}}
+{{--                        data-placeholder="Select Flight No" data-allow-clear="true" id="flight_number"--}}
+{{--                        name="flight_number">--}}
 
-                            <option {{ $flight_details['flight']['flight_info'] == $flight->id ? 'selected' : '' }}
-                                value="{{ $flight->id }}">
-                                {{ $flight_details['flight']['flight_info'] . ' ' . $airport_detail }}
-                            </option>
-                        @endforeach
-                    </select>
+{{--                        @foreach ($flight_numbers as $flight)--}}
+{{--                            @php--}}
+{{--                                $airport_detail = $flight->departureAirport?->iata_code ?? null;--}}
+{{--                                $airport_detail .= ' - ' . $flight->arrivalAirport?->iata_code ?? null;--}}
+{{--                                // $flight_info = substr($flight->flight_info, 2);--}}
+{{--                            @endphp--}}
+
+{{--                            <option {{ $flight_details['flight']['flight_info'] == $flight->id ? 'selected' : '' }}--}}
+{{--                                value="{{ $flight->id }}">--}}
+{{--                                {{ $flight_details['flight']['flight_info'] . ' ' . $airport_detail }}--}}
+{{--                            </option>--}}
+{{--                        @endforeach--}}
+{{--                    </select>--}}
                 </div>
             </div>
         </div>
@@ -33,7 +36,7 @@
             </div>
             <div class="input-group">
                 <input type="text" name="text" autocomplete="off" class="input rounded fs-8 h-25px"
-                    value="{{ $flight_details['flight']['call_sign'] }}">
+                    value="{{ $flight_details['flight']['call_sign'] }}" disabled>
             </div>
         </div>
         <div class="col px-2">
@@ -42,7 +45,7 @@
             </div>
             <div class="input-group">
                 <input type="text" name="text" autocomplete="off" class="input rounded fs-8 h-25px"
-                    value='{{ $flight_details['scheduled_departure_date'] ?? '' }}'>
+                    value='{{ $flight_details['scheduled_departure_date'] ?? '' }}' disabled>
             </div>
         </div>
         <div class="col px-2 ">
@@ -58,7 +61,7 @@
 
                         @foreach ($aircraftTypes as $aircraftType)
                             <option {{ $aircraftType->id == $flight_details['aircraft_type_id'] ? 'selected' : '' }}
-                                value="{{ $aircraftType->id }}">
+                                value="{{ $aircraftType->id }}" disabled>
                                 {{ $aircraftType->icao }}
                             </option>
                         @endforeach
@@ -78,7 +81,7 @@
 
                         @foreach ($aircrafts as $aircraft)
                             <option {{ $aircraft->id == $flight_details['aircraft_id'] ? 'selected' : '' }}
-                                value="{{ $aircraft->id }}">
+                                value="{{ $aircraft->id }}" disabled>
                                 {{ $aircraft->name }}</option>
                         @endforeach
                     </select>
