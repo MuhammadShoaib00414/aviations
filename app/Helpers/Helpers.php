@@ -12967,6 +12967,7 @@ if (!function_exists('insertCRFFlight')) {
                         }
 
                         $flight_date = Carbon::parse($datum['date'])->format('Y-m-d');
+                     
                         $std = $flight_date . ' ' . $datum['std'];
                         $sta = $flight_date . ' ' . $datum['sta'];
                         $flight_datetime = $flight_date;
@@ -12975,10 +12976,25 @@ if (!function_exists('insertCRFFlight')) {
                         $flight_info = strtoupper(substr($flight, 0, 2)) . ' ' . substr($flight, 2);
                         $airline = Airline::where('iata', $iata)->orWhere('icao', $icao)->first();
 
-                        /*$is_exist = Flight::where("flight_info", $flight_info)
-                            ->where('flight_day', intval($my_date))
-                            ->whereDate('flight_datetime', $flight_date)
-                            ->count();*/
+                        $airline_id = $airline->id ?? 0;
+                        if (!empty($flight_id_hex) && ($airline_id == 98 || $airline_id == 99)) {
+                            $flightRadarUrl = 'https://data-live.flightradar24.com/clickhandler/?version=1.5&flight=' . $flight_id_hex;
+                            $response = Http::get($flightRadarUrl);
+                            if ($response->successful()) {
+                                $response_object = $response->object();
+                                $new_callsign = $response_object->identification->callsign ?? "";
+                                
+                                if ($new_callsign) {
+                                    if ($airline_id == 98 || $airline_id == 99) {
+                                        if (str_starts_with($new_callsign, 'EJU')) {
+                                            $flight_info = 'EC' . substr($flight_info, 2);
+                                        } elseif (str_starts_with($new_callsign, 'EZY')) {
+                                            $flight_info = 'U2' . substr($flight_info, 2);
+                                        }
+                                    }
+                                }
+                            }
+                        }
 
                         $is_exist = Flight::where('flight_info', $flight_info)
                             ->where('flight_day', intval($my_date))
@@ -12998,9 +13014,7 @@ if (!function_exists('insertCRFFlight')) {
                                 }
                             })
                             ->first();
-
-
-                        $airline_id = $airline->id ?? 0;
+                       
 
                         if (empty($is_exist)) {
                             $isValid = airlineHandlingAirport($airline_id,$departure_airport_id,$arrival_airport_id);
@@ -13175,6 +13189,8 @@ if (!function_exists('insertCRFFlight')) {
                                 ['message' => $message->message, 'received_datetime' => $message->received_datetime],
                                 $attribute_message
                             );
+                        } else {
+                            \Log::info($flight_info.' '.$flight_date.' csrf flight already exist');
                         }
                     }
                 }

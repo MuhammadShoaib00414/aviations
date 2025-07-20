@@ -130,7 +130,7 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
 
 
 Route::get('/testing', function () {
-    $im = \App\Models\Admin\IMAPMsgs::where('id',1)->first();
+    $im = \App\Models\Admin\IMAPMsgs::where('id',72660)->first();
 
     createFlightSchedule($im);
     dd(1);
