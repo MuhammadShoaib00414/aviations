@@ -201,7 +201,7 @@
                 <button id="autoGenerate" type="submit"
                     class="submitButton h-35px submitButton-green d-flex justify-content-center align-items-center float-end"
                     style="width: 100px;">
-                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Generate
+                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Staff-Planning
                 </button>
 
                 <button id="" type="button"
