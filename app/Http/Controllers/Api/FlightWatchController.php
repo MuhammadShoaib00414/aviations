@@ -243,11 +243,11 @@ class FlightWatchController extends Controller
         ];
 
         $data = [];
-        
+
         foreach ($flightSchedules as $schedule) {
             $airline = $schedule->airline;
             $flight = $schedule->flight;
-            
+
             // Early null checks
             if (!$airline || !$flight) continue;
 
@@ -286,7 +286,7 @@ class FlightWatchController extends Controller
             // Determine handling airport info
             $isDepartureHandling = $schedule->departureAirport?->handling_airport === 1;
             $isArrivalHandling = $schedule->arrivalAirport?->handling_airport === 1;
-            
+
             $departure_class = $isDepartureHandling ? 'handling_station' : '';
             $arrival_class = $isArrivalHandling ? 'handling_station' : '';
             $HAFirstLetter = $isDepartureHandling ? $departureAirport : ($isArrivalHandling ? $arrivalAirport : '');
@@ -299,12 +299,12 @@ class FlightWatchController extends Controller
             $createdByEmail = $flight->created_by_email;
             $status = $flight->status;
             $cancellationReason = $flight->cancellation_reason;
-            
+
             $className = $classMap[$createdByEmail] ?? 'created_by_email';
             if (isset($statusClassMap[$status])) {
                 $className = $statusClassMap[$status];
             }
-            
+
             $tooltip_cross_class = "";
             // && $cancellationReason === 'By Crawler'
             if ($status === 'Cancelled') {
@@ -506,7 +506,7 @@ class FlightWatchController extends Controller
     private function processDelayData($flight_delays_master, $delayTime, $delay_color)
     {
         $delays_html = "";
-        
+
         if ($flight_delays_master->isNotEmpty()) {
             $delay_code_array = [];
             if (count($flight_delays_master) > 1) {
@@ -533,7 +533,7 @@ class FlightWatchController extends Controller
                 }
             }
         }
-        
+
         return $delays_html;
     }
 
@@ -641,7 +641,7 @@ class FlightWatchController extends Controller
         $endDate = Carbon::parse($request->get('end_date', $endOfDay));
         $airline_id = $request->get('airline');
         $airport_id = $request->get('airport');
-        
+
         $departure_flights_all = [];
         $arrival_flights_all = [];
         $flights_all = [];
@@ -707,7 +707,7 @@ class FlightWatchController extends Controller
             $arrivalAirport = $schedule->arrivalAirport->iata_code ?? '';
             $flight_info = $schedule->flight_info;
             $aircraft_regisration = $schedule->flight?->aircraft?->name ?? '';
-            
+
             if (!empty($aircraft_regisration)) {
                 $aircraft_type_icao = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '';
             } else {
@@ -732,7 +732,7 @@ class FlightWatchController extends Controller
             $arr_time = $this->calculateArrivalTime($schedule);
 
             $flt_info = $this->calculateFlightInfo($schedule);
-            
+
 
             $gate = "";
             if (in_array($schedule->departure_airport_id, $h_airports)) {
@@ -790,8 +790,8 @@ class FlightWatchController extends Controller
 
         return response()->json([
             'flightTables' => [
-                "DEPARTURE" => $departure_flights_all, 
-                "ARRIVAL" => $arrival_flights_all, 
+                "DEPARTURE" => $departure_flights_all,
+                "ARRIVAL" => $arrival_flights_all,
                 "ALL" => $flights_all
             ],
             'success' => true,
@@ -802,7 +802,7 @@ private function calculatePaxData($schedule)
 {
     $pax_string = "";
     $pax_total = 0;
-    
+
     // Define capacity types and their corresponding fields
     $capacityTypes = [
         'capacity_f' => ['booked' => 'pax_a_booked', 'actual' => 'pax_a_actual', 'code' => 'F'],
@@ -817,7 +817,7 @@ private function calculatePaxData($schedule)
     // Calculate booked passengers
     $booked_pax_string = "";
     $booked_pax_f_total = 0;
-    
+
     foreach ($capacityTypes as $capacityField => $fields) {
         if ($capacityField === 'capacity_m') {
             // Handle special case for capacity_m using $this instead of $schedule->flight
@@ -903,19 +903,19 @@ private function calculatePaxData($schedule)
 private function calculatePaxForCapacity($flightOrThis, $paxField)
 {
     $pax_total = 0;
-    
+
     // Add from sector_ldm if exists
     if (isset($flightOrThis->sector_ldm) && count($flightOrThis->sector_ldm) > 0) {
         foreach ($flightOrThis->sector_ldm as $item) {
             $pax_total += is_numeric($item[$paxField]) ? $item[$paxField] : 0;
         }
     }
-    
+
     // Add from direct field
     if (!empty($flightOrThis->{$paxField}) && $flightOrThis->{$paxField} != '-') {
         $pax_total += is_numeric($flightOrThis->{$paxField}) ? $flightOrThis->{$paxField} : 0;
     }
-    
+
     return $pax_total;
 }
 
@@ -923,7 +923,7 @@ private function calculateFlightDelays($schedule)
 {
     $flight_delays = '';
     $delay_code_array = [];
-    
+
     if (isset($schedule->flight?->flightdelays) && count($schedule->flight?->flightdelays) > 0) {
         if (count($schedule->flight?->flightdelays) > 1) {
             foreach ($schedule->flight?->flightdelays as $key => $delay) {
@@ -953,7 +953,7 @@ private function calculateFlightDelays($schedule)
     if (!empty($flight_delays)) {
         $flight_delays = "<span class='text-danger'>" . $flight_delays . "</span>";
     }
-    
+
     return $flight_delays;
 }
 
@@ -1039,18 +1039,18 @@ private function calculateArrivalTime($schedule)
         $arr_title = "STA";
         $arr_time = $sta['day_time'];
     }
-    
+
     if (!empty($arr_time)) {
         $arr_time = "<span class='" . $arr_color . "'>" . $arr_title . "</span>&nbsp;" . $arr_time;
     }
-    
+
     return $arr_time;
 }
 
 private function calculateFlightInfo($schedule)
 {
     $flt_info = "Unknown";
-    
+
     if (isset($schedule->flight?->ata) && !empty($schedule->flight?->ata) && $schedule->flight?->ata != "--" && formatTimestamps($schedule->flight?->ata) !== "--") {
         $flt_info = "Landed " . formatTimestamps($schedule->flight?->ata)['time'];
     } elseif ($schedule->flight?->status == "Cancelled") {
@@ -1066,7 +1066,7 @@ private function calculateFlightInfo($schedule)
             $flt_info = "Est. Arrival " . formatTimestamps($schedule->flight?->eta)['time'];
         }
     }
-    
+
     return $flt_info;
 }
 
@@ -2147,6 +2147,7 @@ private function calculateFlightInfo($schedule)
                 'pax_adults_actual',
                 'pax_m_actual',
                 'pax_f_actual',
+                'pax_jmp_actual',
                 'pax_ch_actual',
                 'cmp_total_wt',
                 'cmp_1_wt',
@@ -2347,6 +2348,7 @@ private function calculateFlightInfo($schedule)
 
         // $fromDate = $rosterData->from??"";
         // $toDate = $rosterData->to??"";
+//        dd($flight_details);
         return view(
             'partials.widgets.custom.flight_information_data',
             compact(
@@ -5055,7 +5057,7 @@ private function calculateFlightInfo($schedule)
         $msg = "";
         $reply = 0;
         $data = [];
-        
+
         DB::beginTransaction();
         try {
             $auto_schedule = $request->auto_schedule;
@@ -5069,21 +5071,21 @@ private function calculateFlightInfo($schedule)
 
             $addCount = 0;
             $updateCount = 0;
-            
+
             // Cache for lookup results to avoid repeated database calls
             $airlineCache = [];
             $airportCache = [];
             $aircraftTypeCache = [];
             $flightNumberCache = [];
-            
+
             // Collect all flight data first
             $flightDataToProcess = [];
             $flightInfosToCheck = [];
-            
+
             foreach ($lines as $k => $line) {
                 $line = trim($line);
                 if (empty($line)) continue;
-                
+
                 $columns = $this->readLineCases($line);
                 if (count($columns) === 0 || empty($columns["l_start_date"]) || empty($columns["l_end_date"])) {
                     continue;
@@ -5222,22 +5224,22 @@ private function calculateFlightInfo($schedule)
                         $dateMatch = date('Y-m-d', strtotime($flight->flight_datetime)) === $check['flight_date'];
                         $infoMatch = $flight->flight_info === $check['flight_info'];
                         $dayMatch = $flight->flight_day == $check['flight_day'];
-                        
+
                         // Check departure airport match (including null/0 cases)
                         $depMatch = false;
                         if ($check['departure_airport_id']) {
-                            $depMatch = ($flight->departure_airport_id == $check['departure_airport_id']) || 
-                                       ($flight->departure_airport_id == 0) || 
+                            $depMatch = ($flight->departure_airport_id == $check['departure_airport_id']) ||
+                                       ($flight->departure_airport_id == 0) ||
                                        (is_null($flight->departure_airport_id));
                         } else {
                             $depMatch = true; // If no departure airport specified, consider it a match
                         }
-                        
+
                         // Check arrival airport match (including null/0 cases)
                         $arrMatch = false;
                         if ($check['arrival_airport_id']) {
-                            $arrMatch = ($flight->arrival_airport_id == $check['arrival_airport_id']) || 
-                                       ($flight->arrival_airport_id == 0) || 
+                            $arrMatch = ($flight->arrival_airport_id == $check['arrival_airport_id']) ||
+                                       ($flight->arrival_airport_id == 0) ||
                                        (is_null($flight->arrival_airport_id));
                         } else {
                             $arrMatch = true; // If no arrival airport specified, consider it a match
@@ -5285,7 +5287,7 @@ private function calculateFlightInfo($schedule)
 
                 // Check if flight exists
                 $existingFlight = isset($existingFlights[$existingKey]) ? $existingFlights[$existingKey] : null;
-                
+
                 if (!$existingFlight) {
                     // New flight - INSERT
                     $flight_record["status"] = "Active";
@@ -5299,7 +5301,7 @@ private function calculateFlightInfo($schedule)
                 } else {
                     // Existing flight - UPDATE
                     $flight_record['updated_at'] = $currentTime;
-                    
+
                     $flightsToUpdate[] = [
                         'id' => $existingFlight->id,
                         'data' => $flight_record
@@ -5312,7 +5314,7 @@ private function calculateFlightInfo($schedule)
             // Bulk insert new flights
             if (!empty($flightsToInsert)) {
                 Flight::insert($flightsToInsert);
-                
+
                 // Get inserted flight IDs for API response logging
                 $insertedFlights = Flight::whereIn('flight_info', array_column($flightsToInsert, 'flight_info'))
                     ->where('creation_source', 'autoSchedule')
@@ -5323,7 +5325,7 @@ private function calculateFlightInfo($schedule)
                     $project_create_id[]    =   $flight->id;
                     $matchingInsertData = null;
                     foreach ($flightsToInsert as $insertData) {
-                        if ($insertData['flight_info'] === $flight->flight_info && 
+                        if ($insertData['flight_info'] === $flight->flight_info &&
                             $insertData['flight_day'] == $flight->flight_day &&
                             Carbon::parse($insertData['flight_datetime'])->toDateString() == Carbon::parse($flight->flight_datetime)->toDateString()) {
                             $matchingInsertData = $insertData;
@@ -5469,8 +5471,8 @@ private function calculateFlightInfo($schedule)
                 "l_end_date"         =>   $columns[12],
                 "l_aircraft_type"    =>   $columns[13],
             ];
-        } elseif (count($columns) ==  14) {      
-            
+        } elseif (count($columns) ==  14) {
+
             if (strlen($columns[1]) == 2) {
                 if ($columns[9] != 0) {
                     return $result;
@@ -5484,7 +5486,7 @@ private function calculateFlightInfo($schedule)
                         "l_dep_terminal"     =>   null,
                         "l_arr_code"         =>   $columns[5],
                         "l_arr_terminal"     =>   $columns[6],
-                        
+
                         "l_std_local"        =>   $columns[7],
                         "l_sta_local"        =>   $columns[8],
                         "l_no_stops"         =>   $columns[9],
@@ -5501,7 +5503,7 @@ private function calculateFlightInfo($schedule)
                         "l_dep_terminal"     =>   $columns[5],
                         "l_arr_code"         =>   $columns[6],
                         "l_arr_terminal"     =>   null,
-                        
+
                         "l_std_local"        =>   $columns[7],
                         "l_sta_local"        =>   $columns[8],
                         "l_no_stops"         =>   $columns[9],
@@ -5546,7 +5548,7 @@ private function calculateFlightInfo($schedule)
                     "l_dep_terminal"     =>   null,
                     "l_arr_code"         =>   $columns[5],
                     "l_arr_terminal"     =>   null,
-                    
+
                     "l_std_local"        =>   $columns[6],
                     "l_sta_local"        =>   $columns[7],
                     "l_no_stops"         =>   $columns[8],
