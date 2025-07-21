@@ -1638,6 +1638,10 @@ if($hasPermission){
         @php
         }
         @endphp
+          @php
+                $isActiveParent =   request()->routeIs('occ.Scm-report') ||
+                                      request()->routeIs('occ.Uld-report');
+        @endphp
                 <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion">
             <span class="menu-link border border-light pe-2 rounded-0">
                 <span class="menu-bullet ms-8">
@@ -1647,7 +1651,7 @@ if($hasPermission){
                 <span class="menu-arrow"></span>
             </span>
             <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg" kt-hidden-height="209"
-               style="display: {{ request()->routeIs('ULD-Management.*') ? 'block' : 'none' }};">
+               style="display: {{ $isActiveParent ? 'block' : 'none' }};">
 
                      <div class="menu-item pt-1">
             @php

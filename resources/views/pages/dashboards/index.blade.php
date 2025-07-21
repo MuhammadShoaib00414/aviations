@@ -585,7 +585,7 @@
                     <div class="d-flex flex-stack">
                         <!--begin::Section-->
                         <a href="{{ url('/staff-watch') }}" target="_blank"
-                            class="text-primary fw-semibold fs-6 me-2">Staff Watch</a>
+                            class="text-primary fw-semibold fs-7 me-2">Staff Watch</a>
                         <!--end::Section-->
 
                         <!--begin::Action-->
@@ -606,7 +606,7 @@
                     <div class="d-flex flex-stack">
                         <!--begin::Section-->
                         <a href="{{ route('flight-watch') }}" target="_blank"
-                            class="text-primary fw-semibold fs-6 me-2">Flight Watch</a>
+                            class="text-primary fw-semibold fs-7 me-2">Flight Watch</a>
                         <!--end::Section-->
 
                         <!--begin::Action-->
@@ -629,7 +629,7 @@
                 <div class="d-flex flex-stack">
                     <!--begin::Section-->
                     <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}"
-                        target="_blank" class="text-primary fw-semibold fs-6 me-2">My Profile</a>
+                        target="_blank" class="text-primary fw-semibold fs-7 me-2">My Profile</a>
                     <!--end::Section-->
 
                     <!--begin::Action-->
@@ -645,7 +645,7 @@
                 @can('My Duties')
                     <div class="d-flex flex-stack">
                         <!--begin::Section-->
-                        <a href="{{ url('/My-duties') }}" target="_blank" class="text-primary fw-semibold fs-6 me-2">My
+                        <a href="{{ url('/My-duties') }}" target="_blank" class="text-primary fw-semibold fs-7 me-2">My
                             Duties</a>
                         <!--end::Section-->
 
@@ -663,7 +663,7 @@
                     <div class="d-flex flex-stack">
                         <!--begin::Section-->
                         <a href="{{ route('flights.index') }}" target="_blank"
-                            class="text-primary fw-semibold fs-6 me-2">Flight</a>
+                            class="text-primary fw-semibold fs-7 me-2">Flight</a>
                         <!--end::Section-->
 
                         <!--begin::Action-->

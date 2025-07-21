@@ -59,7 +59,7 @@
                 <div class="row w-100 ms-1 mt-2">
                     <div class="col d-flex p-0">
                         <div class="fs-9 w-100px ps-6 mb-0">CKIN</div>
-                        <div class="input-field width88 checkinUpperField fs-8 h-20px border-0"
+                        <div class="input-field width88 checkinUpperField fs-8 min-h-20px border-0"
                             style="margin-top: -0.15rem">
                             @php
 
@@ -78,7 +78,7 @@
                 <div class="row w-100 ms-1 mt-2">
                     <div class="col d-flex p-0">
                         <div class="fs-9 w-100px ps-6 mb-0">GATE</div>
-                        <div class="input-field width88 checkinUpperField fs-8 h-20px border-0"
+                        <div class="input-field width88 checkinUpperField fs-8 min-h-20px border-0"
                             style="margin-top: -0.15rem">
                             @php
                                 $selectedStaffNames = $lastCkin
@@ -92,7 +92,7 @@
                 <div class="row w-100 ms-1 mt-2">
                     <div class="col d-flex p-0">
                         <div class="fs-9 w-100px ps-6 mb-0">GATE SPVR</div>
-                        <div class="input-field width88 checkinUpperField fs-8 h-20px border-0"
+                        <div class="input-field width88 checkinUpperField fs-8 min-h-20px border-0"
                              style="margin-top: -0.15rem">
                             @php
                                 $selectedStaffNames = $lastCkin
@@ -107,7 +107,7 @@
                 <div class="row w-100 ms-1 mt-2">
                     <div class="col d-flex p-0">
                         <div class="fs-9 w-100px ps-6 mb-0 w-75px">SPVR</div>
-                        <div class="input-field width88 me-1 checkinUpperField fs-8 h-20px border-0"
+                        <div class="input-field width88 me-1 checkinUpperField fs-8 min-h-20px border-0"
                             style="margin-top: -0.15rem">
                             @php
                                 $selectedStaffNames = $lastCkin ? json_decode($lastCkin->spvr_names, true) ?? [] : [];
@@ -119,7 +119,7 @@
                 <div class="row w-100 ms-1 mt-2">
                     <div class="col d-flex p-0">
                         <div class="fs-9 w-100px ps-6 mb-0">SPVR RMKS</div>
-                        <div class="input-field width88 checkinUpperField fs-8 h-20px border-0"
+                        <div class="input-field width88 checkinUpperField fs-8 min-h-20px border-0"
                             style="margin-top: -0.15rem">
                             {{ !empty($lastCkin) ? $lastCkin->spvr_remark : '' }}
                         </div>
@@ -433,7 +433,7 @@
                                 : 0;
                         @endphp
                         <tr>
-                            <td class="d-flex pt-6 fs-3 fw-bolder text-danger ps-7">
+                            <td class="d-flex pt-6 fs-xxl-3 fs-lg-5 fw-bolder text-danger ps-7">
                                 @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                     PAX &nbsp; &nbsp;:
                                     {{ $flight_details['flight']['pax_mvt_total'] }} +
@@ -457,7 +457,7 @@
                                     @endif
                                 @endif
                             </td>
-                            <td class="d-flex pt-2 fs-3 fw-bolder text-danger ps-7">
+                            <td class="d-flex pt-2 fs-xxl-3 fs-lg-5 fw-bolder text-danger ps-7">
                                 @if ($total_bags != 0)
                                     BAGS : {{ $total_bags }} PCs
                                 @endif
