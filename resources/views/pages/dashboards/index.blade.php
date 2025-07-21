@@ -718,7 +718,8 @@
                                 <a class="text-dark fs-6 me-2 w-30px text-center">{{ $loop->index + 1 }}.</a>
                                 <div class="d-flex align-items-center justify-content-between w-100">
                                     <p class="mb-0 fs-7">
-                                        {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }} - {{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
+                                        {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }} -
+                                        {{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                     </p>
                                     <span
                                         class="text-gray-600 fw-semibold fs-8">{{ \Carbon\Carbon::parse($duty->date)->format('d m Y') }}
@@ -1902,6 +1903,34 @@
             var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
             var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
 
+            function getYaxisSettings(maxRecordValue) {
+                const step = Math.ceil(maxRecordValue / 4);
+
+                const niceSteps = [1, 2, 5, 10, 20, 25, 50];
+                let finalStep = niceSteps.find(s => s >= step) || niceSteps[niceSteps.length - 1];
+
+                const max = Math.max(finalStep * 4, maxRecordValue);
+
+                return {
+                    min: 0,
+                    max: max,
+                    tickAmount: 4, 
+                    labels: {
+                        style: {
+                            colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+                            fontSize: '11px'
+                        },
+                        formatter: function(val) {
+                            return val;
+                        }
+                    }
+                };
+            }
+
+            var maxRecordValue = Math.max(...data); 
+            var yaxisConfig = getYaxisSettings(maxRecordValue);
+
+
             var options = {
                 series: [{
                     name: name,
@@ -1983,17 +2012,7 @@
                         }
                     }
                 },
-                yaxis: {
-                    labels: {
-                        style: {
-                            colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-                            fontSize: '11px'
-                        },
-                        formatter: function(val) {
-                            return val;
-                        }
-                    }
-                },
+                yaxis: yaxisConfig,
                 fill: {
                     opacity: 1
                 },
@@ -2020,7 +2039,7 @@
                 },
                 tooltip: {
                     style: {
-                        fontSize: '12px'
+                        fontSize: '11px'
                     },
                     y: {
                         formatter: function(val, opts) {
@@ -2030,7 +2049,7 @@
                             if (total === 0) return '0%';
 
                             const percentage = Math.round((val / total) * 100); // round to whole number
-                            return `${percentage}%`;
+                            return `${val} , ${percentage}% `;
 
                         }
                     }
@@ -2168,7 +2187,7 @@
                             }
 
                             const percent = Math.round((val / totalFlights) * 100); // Rounded value
-                            return `${percent}%`;
+                            return `${val} , ${percent}%`;
 
 
                         }

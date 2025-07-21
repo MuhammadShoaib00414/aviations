@@ -73,18 +73,18 @@
     $roster->service->flight_id,
     );
     $departure_airport = \App\Models\Admin\Airport::find(
-    $flight->departure_airport_id,
+    $flight?->departure_airport_id,
     );
     $arrival_airport = \App\Models\Admin\Airport::find(
-    $flight->arrival_airport_id,
+    $flight?->arrival_airport_id,
     );
     $service_sla = \DB::table('services')
     ->where('id', $roster->service->service_id)
     ->first();
     $flightsArrivalTime =
     $service && $service->arrival_service == 1
-    ? \Carbon\Carbon::parse($flight->sta)
-    : \Carbon\Carbon::parse($flight->std);
+    ? \Carbon\Carbon::parse($flight?->sta)
+    : \Carbon\Carbon::parse($flight?->std);
 
     $depReportTime = $service ? intval($service->dep_report_time) : 0;
     $depReleaseTime = $service ? intval($service->dep_release_time) : 0;

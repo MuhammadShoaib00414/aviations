@@ -43,9 +43,19 @@
                                 @endphp
                                 <div class="d-flex align-items-center justify-content-around">
 
-                                    <img class="ops-airline-logo w-125px"
-                                        src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
-                                    <span class="py-2 fw-bold text-nowrap text-primary text-center fs-6 me-5" >
+                                    <div>
+                                        <img class="ops-airline-logo w-125px"
+                                            src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
+                                        <span class="py-2 fw-bold text-nowrap text-primary text-center fs-6 me-5">
+                                            <span class="">
+                                                {{ !empty($airline->iata) ? $airline->iata : '' }} |
+                                                {{ !empty($airline->icao) ? $airline->icao : '' }}
+                                            </span>
+
+                                        </span>
+                                    </div>
+
+                                    <span class="py-2 fw-bold text-nowrap text-primary text-center fs-6 me-5">
                                         <span class="">
                                             {{ $data['total_flights'] }} Flights
                                         </span>
@@ -197,9 +207,19 @@
                                 @endphp
                                 <div class="d-flex align-items-center justify-content-around">
 
-                                    <img class="ops-airline-logo w-125px"
-                                        src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
-                                    <span class="py-2 fw-bold text-nowrap text-primary text-center fs-6 me-5" >
+                                    <div>
+                                        <img class="ops-airline-logo w-125px"
+                                            src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
+                                        <span class="py-2 fw-bold text-nowrap text-primary text-center fs-6 me-5">
+                                            <span class="">
+                                                {{ !empty($airline->iata) ? $airline->iata : '' }} |
+                                                {{ !empty($airline->icao) ? $airline->icao : '' }}
+                                            </span>
+
+                                        </span>
+                                    </div>
+
+                                    <span class="py-2 fw-bold text-nowrap text-primary text-center fs-6 me-5">
                                         <span class="">
                                             {{ $data['total_flights'] }} Flights
                                         </span>
