@@ -201,7 +201,7 @@
                 <button id="autoGenerate" type="submit"
                     class="submitButton h-35px submitButton-green d-flex justify-content-center align-items-center float-end"
                     style="width: 100px;">
-                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Staff-Planning
+                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Staff Planning
                 </button>
 
                 <button id="" type="button"
@@ -484,8 +484,12 @@
                             var airlines = '';
                             var airport = jQuery('#airport').val();
                             customMethod(inputDate, airlines, airport);
-                            toastr.success("Success", response.message, 'Success');
-                            
+                            // toastr.success("Success", response.message, 'Success');
+                             renderFlasher(
+                                'success', // Type (success/error/warning/info)
+                                'Success', // Title
+                                `${response.message}` // Message
+                                );
                             $('#loader').hide();
                         },
                         error: function(xhr, status, error) {
@@ -514,7 +518,11 @@
                             var airlines = '';
                             var airport = jQuery('#airport').val();
                             customMethod(inputDate, airlines, airport);
-
+                             renderFlasher(
+                                'success', // Type (success/error/warning/info)
+                                'Success', // Title
+                                `Staff Planning has been generated successfully` // Message
+                                );
                             $('#loader').hide();
                         },
                         error: function(xhr, status, error) {
@@ -684,39 +692,42 @@
 
             return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
         }
+        let cachedBaseDate = null; // Keeps track of last used date
 
         function customMethod(date, airline = [], airport = 0, group_id = 0) {
             $('#flightMessages').find('tbody').empty();
+
             const timeObj = timeline.getVisibleChartRange();
-            const timelineBaseDate = moment(timeObj.start).format("YYYY-MM-DD");
-            let start_time = moment(timeObj.start).format("HH:mm:ss");
+            const momentTimelineStart = moment(timeObj.start);
+            const timelineDate = momentTimelineStart.format("DD-MMM-YYYY");
 
-            // If `date` is in format "DD-MMM-YYYY", use the correct format
-            let start_date = date ?
-                `${date} ${start_time}` :
-                moment(timeObj.start).format("DD-MMM-YYYY HH:mm:ss");
+            let momentStart;
 
-            // Parse the combined date/time with the correct format
-            let momentStart = moment(start_date, "DD-MMM-YYYY HH:mm:ss", true);
+            if (cachedBaseDate !== date) {
+                cachedBaseDate = date;
+                momentStart = moment(date + ' ' + momentTimelineStart.format("HH:mm:ss"), "DD-MMM-YYYY HH:mm:ss");
+                console.log("🟢 Date changed or first load — using provided date:", date);
+            } else {
+                momentStart = momentTimelineStart;
+                console.log("🟡 Same date — using timeline scroll date:", timelineDate);
+            }
 
-            // Declare end_date in outer scope
+            const start_date = momentStart.format("DD-MMM-YYYY HH:mm:ss");
+
+            // Calculate end date
+            const timeline_range = document.getElementById('timeline_range').value;
             let end_date;
 
-           var timeline_range = document.getElementById('timeline_range').value;
-
             if (timeline_range == 12) {
-                end_date = momentStart.clone().add(12, 'hours').format("DD-MMM-YYYY HH:mm:ss");
+                end_date = momentStart.clone().add(12, 'hours');
             } else if (timeline_range == 16) {
-                end_date = momentStart.clone().add(16, 'hours').format("DD-MMM-YYYY HH:mm:ss");
+                end_date = momentStart.clone().add(16, 'hours');
             } else {
-                end_date = momentStart.clone().add(1, 'day').format("DD-MMM-YYYY HH:mm:ss");
+                end_date = momentStart.clone().add(1, 'day');
             }
-                console.log("range:", timeline_range);
 
-            // Logs
             console.log("Start Date:", start_date);
-            console.log("End Date:", end_date);
-
+            console.log("End Date:", end_date.format("DD-MMM-YYYY HH:mm:ss"));
 
             // if (timeline_range === 12) {
             //     start_date = `${timelineBaseDate} 00:00:00`;
@@ -770,8 +781,7 @@
                     timeline.redraw();
                     updateFlightTracker(data);
 
-                    if (data.styles){
-                        console.log(data.styles);
+                    if (data.styles) {
                         var styleTag = document.createElement('style');
                         styleTag.innerHTML = data.styles;
                         document.head.appendChild(styleTag);
@@ -907,7 +917,7 @@
                 var timelineRangeValueNew = parseInt($(this).val());
                 timeline_range = timelineRangeValueNew;
                 document.cookie = "staff_timelineRange=" + timelineRangeValueNew + ";path=/";
-console.log('test',timeline_range);
+                console.log('test', timeline_range);
                 let start_date = _date_format(timeline.start);
                 let end_date = _date_format(timeline.end);
 
@@ -1242,11 +1252,11 @@ console.log('test',timeline_range);
                                         const airlines = $('#airline').val();
                                         const airport = $('#airport').val();
                                         customMethod(inputDate, airlines, airport);
-                                            renderFlasher(
-                                                    'success', // Type (success/error/warning/info)
-                                                    'Success', // Title
-                                                    `${response.message}` // Message
-                                                );                                            
+                                        renderFlasher(
+                                            'success', // Type (success/error/warning/info)
+                                            'Success', // Title
+                                            `${response.message}` // Message
+                                        );
                                     } else {
                                         toastr.error(`${response.message}`);
                                     }
