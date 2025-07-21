@@ -3300,9 +3300,17 @@ class StaffWatchController extends Controller
         ]);
         $employee_id         = $request->get('employee_id');
         $staff_sequences_id  = $request->get('staff_sequences');
-        StaffSequence::where('id', $staff_sequences_id)->update(['row' => $employee_id]);
+        $data = StaffSequence::where('id', $staff_sequences_id)->first(['date', 'airport_id']);
+        if ($data) {
+            $date = $data->date;
+            $airportId = $data->airport_id;
 
-        // $this->informationSlaBar();
+            StaffSequence::where('id', $staff_sequences_id)->update(['row' => $employee_id]);
+
+            $this->updateTotalHoursByRow($airportId, $date);
+
+            $this->informationSlaBar($airportId, $date);
+        }
         return response()->json(['success' => true, 'message' => 'Services attached. ']);
     }
 
@@ -5428,41 +5436,77 @@ class StaffWatchController extends Controller
             foreach ($shiftRows as $row => $slas) {
                 $slas = $slas->sortBy('sla_time_in')->values();
                 $assignedLoFos = collect(); // Track LoFos assigned in this row
+                // Log::info("===== Row: $row =====");
 
 
                 foreach ($slas as $i => $currentSla) {
                     // 1. Before the first SLA
                     if ($i === 0) {
-                        $gapStart = $shiftStart;
-                        $gapEnd   = Carbon::parse($currentSla->sla_time_in);
+                        $slaTimeIn  = Carbon::parse($currentSla->sla_time_in)->format('H:i');
+                        $slaTimeOut = Carbon::parse($currentSla->sla_time_out)->format('H:i');
+                        $flight     = $currentSla->flight_no ?? 'N/A';
+                        $service    = $currentSla->service_code ?? 'N/A';
+                        $terminal   = $currentSla->terminal_name ?? 'N/A';
+
+                        Log::info("First SLA => Time In: $slaTimeIn | Time Out: $slaTimeOut | Flight: $flight | Service: $service | Terminal: $terminal");
+
+                        $gapEnd = Carbon::parse($currentSla->sla_time_in);
+                        $combined = $slas;
+
+                        $gapEnd = Carbon::parse($currentSla->sla_time_in);
+                        $combined = $slas;
 
                         foreach ($lofos as $index => $lofo) {
                             $lofoIn  = Carbon::parse($lofo->sla_time_in);
                             $lofoOut = Carbon::parse($lofo->sla_time_out);
+                            $gap = $lofoOut->diffInMinutes($gapEnd, false); // can be negative
 
-                            // ❌ Skip if LoFo starts before shift
-                            if ($lofoIn->lessThan($gapStart)) continue;
-
-                            // ❌ Skip if LoFo too far from first SLA
-                            if ($gapStart->diffInMinutes($lofoIn) > 60) continue;
-                            if ($gapEnd->diffInMinutes($lofoOut) > 60) continue;
-
-                            // ❌ Skip if LoFo is in a different terminal than the first SLA
-                            if ($lofo->terminal_name !== $currentSla->terminal_name) continue;
-
-                            $combined = $slas->concat($assignedLoFos);
                             if (
-                                $lofoIn->greaterThanOrEqualTo($gapStart) &&
+                                $gap <= 30 && $gap >= -5 &&
+                                $lofo->terminal_name === $currentSla->terminal_name &&
                                 !$this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name)
                             ) {
                                 $lofo->row = $row;
                                 $lofo->shift_id = $shiftId;
                                 $lofo->save();
-                                $assignedLoFos->push($lofo);
+
+                                Log::info("✅ LoFo ID {$lofo->id} assigned before first SLA | In: {$lofoIn->format('H:i')} | Out: {$lofoOut->format('H:i')} | Gap: {$gap} mins");
+
                                 $lofos->forget($index);
+                                break;
                             }
                         }
                     }
+                    //     $gapStart = $shiftStart;
+                    //     $gapEnd   = Carbon::parse($currentSla->sla_time_in);
+
+                    //     foreach ($lofos as $index => $lofo) {
+                    //         $lofoIn  = Carbon::parse($lofo->sla_time_in);
+                    //         $lofoOut = Carbon::parse($lofo->sla_time_out);
+
+                    //         // ❌ Skip if LoFo starts before shift
+                    //         if ($lofoIn->lessThan($gapStart)) continue;
+
+                    //         // ❌ Skip if LoFo too far from first SLA
+                    //         if ($gapStart->diffInMinutes($lofoIn) > 60) continue;
+                    //         if ($gapEnd->diffInMinutes($lofoOut) > 60) continue;
+
+                    //         // ❌ Skip if LoFo is in a different terminal than the first SLA
+                    //         if ($lofo->terminal_name !== $currentSla->terminal_name) continue;
+
+                    //         $combined = $slas->concat($assignedLoFos);
+                    //         if (
+                    //             $lofoIn->greaterThanOrEqualTo($gapStart) &&
+                    //             !$this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name)
+                    //         ) {
+                    //             $lofo->row = $row;
+                    //             $lofo->shift_id = $shiftId;
+                    //             $lofo->save();
+                    //             $assignedLoFos->push($lofo);
+                    //             $lofos->forget($index);
+                    //         }
+                    //     }
+                    // }
 
 
                     // 2. Between current SLA and next
@@ -5617,7 +5661,7 @@ class StaffWatchController extends Controller
             $existingTerminal = $assignedService->terminal_name ?? null;
 
             // ❌ Block overlap if terminals are different
-            if ($lofoTerminal !== $existingTerminal) {
+            if ($lofoTerminal == $existingTerminal) {
                 if (
                     $timeIn->lt($existingOut->copy()->subMinutes($allowedOverlap)) &&
                     $timeOut->gt($existingIn->copy()->addMinutes($allowedOverlap))
@@ -5998,52 +6042,108 @@ class StaffWatchController extends Controller
         ]);
     }
     public function informationSlaBar($airportId, $date)
-    {
-        $rows = StaffSequence::with(['slaService.airlineSla', 'shift'])
-            ->whereNotNull('row')
-            ->where('airport_id', $airportId)
-            ->whereDate('date', $date)
-            ->whereNotIn('row', [300, 499])
-            ->whereHas('shift', function ($query) {
-                $query->where('shift_name', '!=', 'Temp_shift');
-            })
-            ->orderBy('row')
-            ->orderBy('sla_time_in')
-            ->get()
-            ->groupBy('row');
+{
+    $rows = StaffSequence::with(['slaService.airlineSla', 'shift'])
+        ->whereNotNull('row')
+        ->where('airport_id', $airportId)
+        ->whereDate('date', $date)
+        ->whereNotIn('row', [300, 499])
+        ->where('is_info', false) // 🔄 Only real data rows
+        ->whereHas('shift', function ($query) {
+            $query->where('shift_name', '!=', 'Temp_shift');
+        })
+        ->orderBy('row')
+        ->orderBy('sla_time_in')
+        ->get()
+        ->groupBy('row');
 
-        foreach ($rows as $row => $eachrow) {
-            $slarowdata = $eachrow->last();
+    foreach ($rows as $row => $eachrow) {
+        $slarowdata = $eachrow->last();
 
-            $start_time = Carbon::parse($slarowdata->sla_time_out);
-            $end_time   = $start_time->copy()->addMinutes(20);
+        // Find or create separate info row
+        $existingInfo = StaffSequence::where([
+            'row'        => $row,
+            'shift_id'   => $slarowdata->shift_id,
+            'airport_id' => $airportId,
+            'date'       => $date,
+            'is_info'    => true,
+        ])->first();
 
-            // 🔄 Update if record exists, otherwise create new
-            StaffSequence::updateOrCreate(
-                [
-                    'row'        => $row,
-                    'shift_id'   => $slarowdata->shift_id,
-                    'airport_id' => $airportId,
-                    'date'       => $date,
-                    'is_info'    => true, // Include this if you want uniqueness by info blocks only
-                ],
-                [
-                    'airline_id'        => $slarowdata->airline_id,
-                    'flight_no'         => $slarowdata->flight_no,
-                    'flight_id'         => $slarowdata->flight_id,
-                    'sla_time_in'       => $start_time,
-                    'sla_time_out'      => $end_time,
-                    'total_hours'       => $slarowdata->total_hours,
-                    'working_hours'     => $slarowdata->working_hours,
-                    'total_gap_minutes' => $slarowdata->total_gap_minutes,
-                    'terminal_name'     => $slarowdata->terminal_name,
-                    'is_info'           => true,
-                    'is_active'         => true,
-                    'loop_count'        => 1,
-                ]
-            );
-        }
+        $start_time = Carbon::parse($slarowdata->sla_time_out);
+        $end_time   = $start_time->copy()->addMinutes(20);
+
+        StaffSequence::updateOrCreate(
+            [
+                'row'        => $row,
+                'shift_id'   => $slarowdata->shift_id,
+                'airport_id' => $airportId,
+                'date'       => $date,
+                'is_info'    => true,
+            ],
+            [
+                'airline_id'        => $slarowdata->airline_id,
+                'flight_no'         => $slarowdata->flight_no,
+                'flight_id'         => $slarowdata->flight_id,
+                'sla_time_in'       => $start_time,
+                'sla_time_out'      => $end_time,
+                'total_hours'       => $slarowdata->total_hours,
+                'working_hours'     => $slarowdata->working_hours,
+                'total_gap_minutes' => $slarowdata->total_gap_minutes,
+                'terminal_name'     => $slarowdata->terminal_name,
+                'is_info'           => true,
+                'is_active'         => true,
+                'loop_count'        => 1,
+            ]
+        );
     }
+}
+    // public function informationSlaBar($airportId, $date)
+    // {
+    //     $rows = StaffSequence::with(['slaService.airlineSla', 'shift'])
+    //         ->whereNotNull('row')
+    //         ->where('airport_id', $airportId)
+    //         ->whereDate('date', $date)
+    //         ->whereNotIn('row', [300, 499])
+    //         ->whereHas('shift', function ($query) {
+    //             $query->where('shift_name', '!=', 'Temp_shift');
+    //         })
+    //         ->orderBy('row')
+    //         ->orderBy('sla_time_in')
+    //         ->get()
+    //         ->groupBy('row');
+
+    //     foreach ($rows as $row => $eachrow) {
+    //         $slarowdata = $eachrow->last();
+
+    //         $start_time = Carbon::parse($slarowdata->sla_time_out);
+    //         $end_time   = $start_time->copy()->addMinutes(20);
+
+    //         // 🔄 Update if record exists, otherwise create new
+    //         StaffSequence::updateOrCreate(
+    //             [
+    //                 'row'        => $row,
+    //                 'shift_id'   => $slarowdata->shift_id,
+    //                 'airport_id' => $airportId,
+    //                 'date'       => $date,
+    //                 'is_info'    => true, // Include this if you want uniqueness by info blocks only
+    //             ],
+    //             [
+    //                 'airline_id'        => $slarowdata->airline_id,
+    //                 'flight_no'         => $slarowdata->flight_no,
+    //                 'flight_id'         => $slarowdata->flight_id,
+    //                 'sla_time_in'       => $start_time,
+    //                 'sla_time_out'      => $end_time,
+    //                 'total_hours'       => $slarowdata->total_hours,
+    //                 'working_hours'     => $slarowdata->working_hours,
+    //                 'total_gap_minutes' => $slarowdata->total_gap_minutes,
+    //                 'terminal_name'     => $slarowdata->terminal_name,
+    //                 'is_info'           => true,
+    //                 'is_active'         => true,
+    //                 'loop_count'        => 1,
+    //             ]
+    //         );
+    //     }
+    // }
 
     // public function makingBreakTime($airportId, $date)
     // {

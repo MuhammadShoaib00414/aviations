@@ -28,203 +28,6 @@
                 border-width: 0 !important;
                 padding: 0 !important;
             }
-
-            .GTMP,
-            div.timeline-frame div.GTMP {
-                background: #6e823d;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .GDOC,
-            div.timeline-frame div.GDOC {
-                background: #a1644b;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .ACCS,
-            div.timeline-frame div.ACCS {
-                background: #2466a1;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .SPVR,
-            div.timeline-frame div.SPVR {
-                background: #000080b3;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .CKIN,
-            div.timeline-frame div.CKIN {
-                background: #369eac;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            /*Trainees*/
-            .CKIN-T,
-            .GATE-T,
-            .LOFO-T,
-            .TKTG-T,
-            .TRC-T,
-            div.timeline-frame div.CKIN-T,
-            div.timeline-frame div.GATE-T,
-            div.timeline-frame div.LOFO-T,
-            div.timeline-frame div.TKTG-T,
-            div.timeline-frame div.TRC-T {
-                background: #ce6db6;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            /*******/
-            .GATE,
-            .GATE2,
-            .GATE3,
-            div.timeline-frame div.GATE,
-            div.timeline-frame div.GATE2,
-            div.timeline-frame div.GATE3 {
-                background: #1f456e;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .TKTG,
-            div.timeline-frame div.TKTG {
-                background: #6b2222;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .TRC,
-            div.timeline-frame div.TRC {
-                background: #8f5e04d1;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .QHOST,
-            div.timeline-frame div.QHOST {
-                background: #d47a04;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .TRC2,
-            div.timeline-frame div.TRC2 {
-                background: #8f5e0494;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .WOUT,
-            div.timeline-frame div.WOUT {
-                background: #ee0045;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .LOFO,
-            div.timeline-frame div.LOFO {
-                background: #8f8c2b;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .SECS,
-            div.timeline-frame div.SECS {
-                background: #035503 !important;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .DOCC,
-            div.timeline-frame div.DOCC {
-                background: #c20960;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .ASVC,
-            div.timeline-frame div.ASVC {
-                background: #740000;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .MAAS,
-            div.timeline-frame div.MAAS {
-                background: #c852c8;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .ADMN,
-            div.timeline-frame div.ADMN {
-                background: #0047ab;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .AUX,
-            div.timeline-frame div.AUX {
-                background: #5c1da0;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .SECG,
-            div.timeline-frame div.SECG {
-                background: #435b61;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .CSD,
-            div.timeline-frame div.CSD {
-                background: #008376;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .FDOC,
-            div.timeline-frame div.FDOC {
-                background: rgb(0, 187, 255);
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .LDCL,
-            div.timeline-frame div.LDCL {
-                background: #cd6d00;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .OCC,
-            div.timeline-frame div.OCC {
-                background: mediumblue;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .GHBG,
-            div.timeline-frame div.GHBG {
-                background: orangered;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
-            .TURN,
-            div.timeline-frame div.TURN {
-                background: #d300b4;
-                border-width: 0 !important;
-                padding: 0 !important;
-            }
-
             .gatePost {
                 font-size: 1rem !important;
                 color: #11769e !important;
@@ -324,7 +127,9 @@
                 color: #cf9561 !important;
 
             }
-
+.w-73px{
+    width: 73px;
+}
             .chat-body .answer.left .avatar .status {
                 right: 4px;
             }
@@ -2074,41 +1879,41 @@
 
 
 
-                $(document).on('click', '.saveFlightCommsButton', function () {
-                    var clickTab = $(this).attr('href');
-                    console.log(clickTab);
+                $(document).on('click', '.chatSaveChangesTop', function () {
+                    // Get current active tab ID
+                    var clickTab = $('#flightCommsTabs .nav-link.active').attr('href');
+                    // alert(clickTab);
 
                     switch (clickTab) {
                         case '#chkin':
-                            $('.chatSaveChangesTop').attr('onclick', 'check_in_save()');
+                            check_in_save();
                             break;
                         case '#ssr':
-                            $('.chatSaveChangesTop').attr('onclick', 'ssr_save()');
+                            ssr_save();
                             break;
                         case '#arr':
-                            $('.chatSaveChangesTop').attr('onclick', 'arr_save()');
+                            arr_save();
                             break;
                         case '#pts':
-                            $('.chatSaveChangesTop').attr('onclick', 'pts_save()');
+                            pts_save();
                             break;
                         case '#dsr':
-                            $('.chatSaveChangesTop').attr('onclick', 'dsr_save()');
+                            dsr_save();
                             break;
                         case '#fhr':
-                            $('.chatSaveChangesTop').attr('onclick', 'fhr_save()');
+                            fhr_save();
                             break;
                         case '#staff':
-                            $('.chatSaveChangesTop').attr('onclick', 'staff_save()');
+                            staff_save();
                             break;
                         case '#occ':
-                            $('.chatSaveChangesTop').attr('onclick', 'occ_save()');
+                            occ_save();
                             break;
                         default:
-                            $('.chatSaveChangesTop').attr('onclick', 'trc_save()');
+                            trc_save();
                             break;
                     }
                 });
-
 
 
             });

@@ -214,8 +214,7 @@
                                             <!-- Published roster - show View and Delete buttons -->
                                             @can('Load And Publish View')
                                                 <a href="{{ url('roster-load-and-publish?key=' . $roster['encrypted_id']) }}"
-                                                    target="_blank"
-                                                    class="greenBtn w-50px rounded-start custom-padding">View</a>
+                                                    target="_blank"><button class="greenBtn w-50px rounded-start">View</button></a>
                                             @endcan
                                             @can('Load And Publish Delete')
                                                 <button class="deleteBtn w-50px rounded-end custom-padding delete-btn"
