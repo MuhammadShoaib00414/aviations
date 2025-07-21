@@ -593,6 +593,7 @@
                         'Staff Watch', // Title
                         'Roster created successfully.' // Message
                     );
+                    location.reload();
                 },
                 error: function(xhr) {
                     $('#loader').hide();
