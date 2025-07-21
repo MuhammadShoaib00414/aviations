@@ -46,13 +46,13 @@
                                     <div>
                                         <img class="ops-airline-logo w-125px"
                                             src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
-                                        <span class="py-2 fw-bold text-nowrap text-primary text-center fs-6 me-5">
+                                        <p class="py-2 text-nowrap text-gray-600 fw-semibold text-center fs-8 w-125px mb-0">
                                             <span class="">
                                                 {{ !empty($airline->iata) ? $airline->iata : '' }} |
                                                 {{ !empty($airline->icao) ? $airline->icao : '' }}
                                             </span>
 
-                                        </span>
+                                        </p>
                                     </div>
 
                                     <span class="py-2 fw-bold text-nowrap text-primary text-center fs-6 me-5">
