@@ -1933,7 +1933,7 @@
 
             var options = {
                 series: [{
-                    name: name,
+                    name: '',
                     data: data
                 }],
                 chart: {
@@ -2046,10 +2046,10 @@
                             const index = opts.dataPointIndex;
                             const total = totalFlights[index] ?? 0;
 
-                            if (total === 0) return '0%';
+                            if (total === 0) return  `<div>Flight Count: 0</div><div>Flight %: 0%</div>`;;
 
                             const percentage = Math.round((val / total) * 100); // round to whole number
-                            return `${val} , ${percentage}% `;
+                           return `<div>Flight Count: ${val}</div><div>Flight %: ${percentage}%</div>`;
 
                         }
                     }
@@ -2088,7 +2088,7 @@
 
             var options = {
                 series: [{
-                    name: 'Flights',
+                    name: '',
                     data: data.slice(0, 4) // Default data if none is passed
                 }],
                 chart: {
@@ -2176,18 +2176,19 @@
                 },
                 tooltip: {
                     style: {
-                        fontSize: '12px'
+                        fontSize: '11px',
+                        padding: '2px',
                     },
                     y: {
                         formatter: function(val, opts) {
                             const totalFlights = data[4]; // Assuming index 4 is total
 
                             if (!totalFlights || totalFlights === 0) {
-                                return `${val}%`;
+                                return `<div>Flight Count: ${val}</div><div>Flight %: 0%</div>`;
                             }
 
                             const percent = Math.round((val / totalFlights) * 100); // Rounded value
-                            return `${val} , ${percent}%`;
+                            return `<div>Flight Count: ${val}</div><div>Flight %: ${percent}%</div>`;
 
 
                         }
