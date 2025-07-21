@@ -826,11 +826,26 @@ class StaffWatchController extends Controller
             })
             ->get();
 
-        $serviceMinutes = RosterServiceClient::where('employee_id', $employee_id)
+        // $serviceMinutes = RosterServiceClient::where('employee_id', $employee_id)
+        //     ->whereBetween('time_in', [$startOfMonth, $endOfMonth])
+        //     ->select(
+        //         DB::raw('DATE(time_in) as day, SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) AS total_difference_in_minutes'),
+        //         DB::raw('TIME_FORMAT(time_in, "%H:%i") as formatted_time_in'),
+        //         DB::raw('TIME_FORMAT(time_out, "%H:%i") as formatted_time_out'),
+        //     )
+        //     ->groupBy(DB::raw('DATE(time_in),formatted_time_in, formatted_time_out'))
+        //     ->where('is_active', 1)
+        //     ->get();
+
+        $firstLastPerDay = RosterServiceClient::where('employee_id', $employee_id)
             ->whereBetween('time_in', [$startOfMonth, $endOfMonth])
-            ->select(DB::raw('DATE(time_in) as day, SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) AS total_difference_in_minutes'))
-            ->groupBy(DB::raw('DATE(time_in)'))
             ->where('is_active', 1)
+            ->selectRaw('
+        DATE(time_in) as day,
+        TIME_FORMAT(MIN(time_in), "%H:%i") as first_sla_time_in,
+        TIME_FORMAT(MAX(time_out), "%H:%i") as last_sla_time_out
+    ')
+            ->groupBy(DB::raw('DATE(time_in)'))
             ->get();
 
         $currentDate = Carbon::now();
@@ -843,8 +858,7 @@ class StaffWatchController extends Controller
             ->where('is_active', 1)
             ->get();
 
-
-        $data = ['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next' => $employee_service_transactions_next, 'serviceMinutes' => $serviceMinutes, 'serviceMinutesNextMounth' => $serviceMinutesNextMounth];
+        $data = ['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next' => $employee_service_transactions_next, 'serviceMinutes' => $firstLastPerDay, 'serviceMinutesNextMounth' => $serviceMinutesNextMounth];
         return $data;
     }
 
