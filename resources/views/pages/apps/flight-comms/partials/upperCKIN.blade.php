@@ -1081,7 +1081,8 @@
                                 <td class="text-center fs-8 border-0">WT</td>
                                 <td class="text-center fs-8 border-0 ps-lg-2">PCS</td>
                                 <td class="text-center fs-8 border-0">WT</td>
-                                <td class="text-center fs-8 border-0"></td>
+                                <td class="text-center fs-8 border-0 ps-lg-2">PCS</td>
+                                <td class="text-center fs-8 border-0">WT</td>
                             </tr>
                         </thead>
                         <tbody>
@@ -1144,35 +1145,48 @@
                                 <td>
                                     <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild text-center">
                                         @php
-                                            $cargo_pcs = $flight_details['flight']['cargo_pcs'] ?? '';
-                                            $cargo = $flight_details['flight']['cargo'] ?? '';
-                                            $baggage_pcs = $flight_details['flight']['baggage_pcs'] ?? '';
-                                            $baggage = $flight_details['flight']['baggage'] ?? '';
-                                            $mail_pcs = $flight_details['flight']['mail_pcs'] ?? '';
-                                            $mail = $flight_details['flight']['mail'] ?? '';
-                                            $eic_pcs = $flight_details['flight']['eic_pcs'] ?? '';
-                                            $eic = $flight_details['flight']['eic'] ?? '';
-                                            $transit_pcs = $flight_details['flight']['transit_pcs'] ?? '';
-                                            $transit = $flight_details['flight']['transit'] ?? '';
+                                            $cargo_pcs = $flight_details['flight']['cargo_pcs'] ?? 0;
+                                            $baggage_pcs = $flight_details['flight']['baggage_pcs'] ?? 0;
+                                            $mail_pcs = $flight_details['flight']['mail_pcs'] ?? 0;
+                                            $eic_pcs = $flight_details['flight']['eic_pcs'] ?? 0;
+                                            $transit_pcs = $flight_details['flight']['transit_pcs'] ?? 0;
 
-                                            // Calculate total
+                                            // Clean and convert to float
                                             $total =
-                                                floatval(str_replace(',', '', $cargo_pcs ?? 0)) +
-                                                floatval(str_replace(',', '', $cargo ?? 0)) +
-                                                floatval(str_replace(',', '', $baggage_pcs ?? 0)) +
-                                                floatval(str_replace(',', '', $baggage ?? 0)) +
-                                                floatval(str_replace(',', '', $mail_pcs ?? 0)) +
-                                                floatval(str_replace(',', '', $mail ?? 0)) +
-                                                floatval(str_replace(',', '', $eic_pcs ?? 0)) +
-                                                floatval(str_replace(',', '', $eic ?? 0)) +
-                                                floatval(str_replace(',', '', $transit_pcs ?? 0)) +
-                                                floatval(str_replace(',', '', $transit ?? 0));
+                                                floatval(str_replace(',', '', $cargo_pcs)) +
+                                                floatval(str_replace(',', '', $baggage_pcs)) +
+                                                floatval(str_replace(',', '', $mail_pcs)) +
+                                                floatval(str_replace(',', '', $eic_pcs)) +
+                                                floatval(str_replace(',', '', $transit_pcs));
 
-                                            // Format total with commas
                                             $formatted_total = number_format($total);
                                         @endphp
 
                                         {{ $formatted_total }}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild text-center">
+                                        @php
+                                            $cargo    = $flight_details['flight']['cargo'] ?? 0;
+                                            $baggage  = $flight_details['flight']['baggage'] ?? 0;
+                                            $mail     = $flight_details['flight']['mail'] ?? 0;
+                                            $eic      = $flight_details['flight']['eic'] ?? 0;
+                                            $transit  = $flight_details['flight']['transit'] ?? 0;
+
+                                            // Calculate total after stripping commas and casting to float
+                                            $total =
+                                                floatval(str_replace(',', '', $cargo)) +
+                                                floatval(str_replace(',', '', $baggage)) +
+                                                floatval(str_replace(',', '', $mail)) +
+                                                floatval(str_replace(',', '', $eic)) +
+                                                floatval(str_replace(',', '', $transit));
+
+                                            // Format total with commas
+                                            $formatted_WTtotal = number_format($total);
+                                        @endphp
+
+                                        {{ $formatted_WTtotal }}
                                     </div>
                                 </td>
                             </tr>

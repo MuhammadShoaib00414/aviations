@@ -4665,8 +4665,8 @@
                                 <td class="text-center fs-8 border-0">WT</td>
                                 <td class="text-center fs-8 border-0 ps-5">PCS</td>
                                 <td class="text-center fs-8 border-0">WT</td>
-                                <td class="text-center fs-8 border-0">PCS Total</td>
-                                <td class="text-center fs-8 border-0">WT Total</td>
+                                <td class="text-center fs-8 border-0 ps-5">PCS</td>
+                                <td class="text-center fs-8 border-0">WT</td>
                             </tr>
                         <tbody>
                             <tr>
