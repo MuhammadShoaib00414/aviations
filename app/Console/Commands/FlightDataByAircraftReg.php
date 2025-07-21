@@ -40,6 +40,7 @@ class FlightDataByAircraftReg extends Command
                 $query->whereIn('departure_airport_id', $h_airports)
                       ->orWhereIn('arrival_airport_id', $h_airports);
             })
+            ->where('status','Active')
             ->orderBy('flight_datetime', 'ASC')
             ->first();
         if($flight && function_exists('getFlightDataByAircraftReg')) {

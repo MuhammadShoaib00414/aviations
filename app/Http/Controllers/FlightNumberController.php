@@ -27,10 +27,6 @@ class FlightNumberController extends Controller
                     ->where('airline_id', $airlineId);
                     
 
-                if ($request->filled('FlightType')) {
-                    $data->whereIn('flight_type_id', $request->FlightType);
-                }
-
                 $data = $data->get();
 
                 return DataTables::of($data)
