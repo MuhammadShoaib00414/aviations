@@ -104,22 +104,12 @@ class StaffWatchController extends Controller
             ->where('status', '1')
             ->get();
 
-$employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffAirports'])
-    ->whereHas('staffAirports', function ($query) use ($airportId_id) {
-        $query->where('airport_id', $airportId_id);
-    })
-    ->where('is_active', 1)
-    ->orderBy('name')
-    ->get();
+        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffAirports'])
+            ->where('airport_id', $airportId_id)
+            ->where('is_active', 1)
+            ->orderBy('name')
+            ->get();
 
-// Debug output
-foreach ($employees as $emp) {
-    \Log::info("Employee: {$emp->name} (ID: {$emp->id})");
-
-    foreach ($emp->staffAirports as $airport) {
-        \Log::info(" - Linked Airport ID: {$airport->id}, Name: {$airport->name}");
-    }
-}
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $i = 0;
         $lastEmpId = null;
@@ -1036,11 +1026,16 @@ foreach ($employees as $emp) {
         }
 
 
-        $employees      = Employee::with(['leaves', 'notAvailable'])
-            ->wherehas('user', function ($query) use ($airport_id) {
-                $query->where('airport_id', $airport_id);
-            })
+        // $employees      = Employee::with(['leaves', 'notAvailable'])
+        //     ->wherehas('user', function ($query) use ($airport_id) {
+        //         $query->where('airport_id', $airport_id);
+        //     })
+        //     ->where('is_active', 1)
+        //     ->get();
+        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffAirports'])
+            ->where('airport_id', $airport_id)
             ->where('is_active', 1)
+            ->orderBy('name')
             ->get();
 
         $a = 0;
@@ -3284,6 +3279,7 @@ foreach ($employees as $emp) {
 
     public function sequenceServiceDragLine(Request $request)
     {
+        // dd($request->all());
         $request->validate([
             'employee_id'        => 'required',
             'staff_sequences'    => 'required|exists:staff_sequences,id',
@@ -3291,6 +3287,8 @@ foreach ($employees as $emp) {
         $employee_id         = $request->get('employee_id');
         $staff_sequences_id  = $request->get('staff_sequences');
         StaffSequence::where('id', $staff_sequences_id)->update(['row' => $employee_id]);
+
+        // $this->informationSlaBar();
         return response()->json(['success' => true, 'message' => 'Services attached. ']);
     }
 
@@ -3872,17 +3870,17 @@ foreach ($employees as $emp) {
                             //     ->where('terminal_from', $existing->terminal_name)
                             //     ->where('terminal_to', $fs->terminal_name)
                             //     ->value('distance');
-$fsOut = Carbon::parse($fs->sla_time_out);
-    $existingIn = Carbon::parse($existing->sla_time_in);
+                            $fsOut = Carbon::parse($fs->sla_time_out);
+                            $existingIn = Carbon::parse($existing->sla_time_in);
 
-                                // ⛔️ Check gap between sequences: no more than 2 hours
-    $gapBefore = $fsIn->diffInMinutes($existingOut, false);
-    $gapAfter = $existingIn->diffInMinutes($fsOut, false);
+                            // ⛔️ Check gap between sequences: no more than 2 hours
+                            $gapBefore = $fsIn->diffInMinutes($existingOut, false);
+                            $gapAfter = $existingIn->diffInMinutes($fsOut, false);
 
-    if (($gapBefore > 0 && $gapBefore > 120) || ($gapAfter > 0 && $gapAfter > 120)) {
-        $timeGapValid = false;
-        break 2;
-    }
+                            if (($gapBefore > 0 && $gapBefore > 120) || ($gapAfter > 0 && $gapAfter > 120)) {
+                                $timeGapValid = false;
+                                break 2;
+                            }
                             if (
                                 $fs->terminal_name !== $existing->terminal_name
                                 // &&
@@ -3894,37 +3892,37 @@ $fsOut = Carbon::parse($fs->sla_time_out);
                                 break 2;
                             }
                         }
-// $fsIn = Carbon::parse($fs->sla_time_in);
-// $fsOut = Carbon::parse($fs->sla_time_out);
+                        // $fsIn = Carbon::parse($fs->sla_time_in);
+                        // $fsOut = Carbon::parse($fs->sla_time_out);
 
-// foreach ($existingRow as $existing) {
-//     $existingIn = Carbon::parse($existing->sla_time_in);
-//     $existingOut = Carbon::parse($existing->sla_time_out);
+                        // foreach ($existingRow as $existing) {
+                        //     $existingIn = Carbon::parse($existing->sla_time_in);
+                        //     $existingOut = Carbon::parse($existing->sla_time_out);
 
-//     // Check for overlap
-//     if (max($fsIn, $existingIn) < min($fsOut, $existingOut)) {
-//         $hasOverlap = true;
-//         break 2;
-//     }
+                        //     // Check for overlap
+                        //     if (max($fsIn, $existingIn) < min($fsOut, $existingOut)) {
+                        //         $hasOverlap = true;
+                        //         break 2;
+                        //     }
 
-//     // Terminal mismatch + time too short to switch
-//     if ($fs->terminal_name !== $existing->terminal_name) {
-//         $gap = $existingOut->diffInMinutes($fsIn);
-//         if ($gap > 0 && $gap < 30) {
-//             $timeGapValid = false;
-//             break 2;
-//         }
-//     }
+                        //     // Terminal mismatch + time too short to switch
+                        //     if ($fs->terminal_name !== $existing->terminal_name) {
+                        //         $gap = $existingOut->diffInMinutes($fsIn);
+                        //         if ($gap > 0 && $gap < 30) {
+                        //             $timeGapValid = false;
+                        //             break 2;
+                        //         }
+                        //     }
 
-//     // ⛔️ Check gap between sequences: no more than 2 hours
-//     $gapBefore = $fsIn->diffInMinutes($existingOut, false);
-//     $gapAfter = $existingIn->diffInMinutes($fsOut, false);
+                        //     // ⛔️ Check gap between sequences: no more than 2 hours
+                        //     $gapBefore = $fsIn->diffInMinutes($existingOut, false);
+                        //     $gapAfter = $existingIn->diffInMinutes($fsOut, false);
 
-//     if (($gapBefore > 0 && $gapBefore > 120) || ($gapAfter > 0 && $gapAfter > 120)) {
-//         $timeGapValid = false;
-//         break 2;
-//     }
-// }
+                        //     if (($gapBefore > 0 && $gapBefore > 120) || ($gapAfter > 0 && $gapAfter > 120)) {
+                        //         $timeGapValid = false;
+                        //         break 2;
+                        //     }
+                        // }
                         // Check time gap with previous sequence in this row
                         $lastSequence = end($existingRow);
                         if ($lastSequence) {
