@@ -2074,41 +2074,41 @@
 
 
 
-                $(document).on('click', '.saveFlightCommsButton', function () {
-                    var clickTab = $(this).attr('href');
-                    console.log(clickTab);
+                $(document).on('click', '.chatSaveChangesTop', function () {
+                    // Get current active tab ID
+                    var clickTab = $('#flightCommsTabs .nav-link.active').attr('href');
+                    // alert(clickTab);
 
                     switch (clickTab) {
                         case '#chkin':
-                            $('.chatSaveChangesTop').attr('onclick', 'check_in_save()');
+                            check_in_save();
                             break;
                         case '#ssr':
-                            $('.chatSaveChangesTop').attr('onclick', 'ssr_save()');
+                            ssr_save();
                             break;
                         case '#arr':
-                            $('.chatSaveChangesTop').attr('onclick', 'arr_save()');
+                            arr_save();
                             break;
                         case '#pts':
-                            $('.chatSaveChangesTop').attr('onclick', 'pts_save()');
+                            pts_save();
                             break;
                         case '#dsr':
-                            $('.chatSaveChangesTop').attr('onclick', 'dsr_save()');
+                            dsr_save();
                             break;
                         case '#fhr':
-                            $('.chatSaveChangesTop').attr('onclick', 'fhr_save()');
+                            fhr_save();
                             break;
                         case '#staff':
-                            $('.chatSaveChangesTop').attr('onclick', 'staff_save()');
+                            staff_save();
                             break;
                         case '#occ':
-                            $('.chatSaveChangesTop').attr('onclick', 'occ_save()');
+                            occ_save();
                             break;
                         default:
-                            $('.chatSaveChangesTop').attr('onclick', 'trc_save()');
+                            trc_save();
                             break;
                     }
                 });
-
 
 
             });
