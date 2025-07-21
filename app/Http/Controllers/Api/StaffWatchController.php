@@ -344,10 +344,10 @@ class StaffWatchController extends Controller
                     }
 
                     $display = $this->slaBars($flight_info, $sla_flight->abbr, $service_type, $displayStdSta, $sla_flight->aircraft_type_name, $minutesDifference);
-                    $abbr = strtolower($sla_flight->abbr);
-                    $className = 'bg-' . $abbr;
-                    $bgColor = $sla_flight->color;
-                    $colorMap[$className] = $bgColor;
+                    // $abbr = strtolower($sla_flight->abbr);
+                    // $className = 'bg-' . $abbr;
+                    // $bgColor = $sla_flight->color;
+                    // $colorMap[$className] = $bgColor;
 
                     for ($i = 1; $i <= $loop_count; $i++) {
                         $jsonData[] = [
@@ -355,7 +355,7 @@ class StaffWatchController extends Controller
                             'end_date'      => [(string)$arrivalTime->year, $arrivalTime->month - 1, (string)$arrivalTime->day, (string)$arrivalTime->hour, $arrivalTime->minute, 0],
                             "group"         => "<a data-pos='2' data-item='sla' data-sla='{$sla_flight->abbr}' target='_blank' class='color-red'>{$sla_flight->abbr}</a>",
 
-                            'className'     => $className,
+                            'className'     => $sla_flight->abbr,
 
                             'content'       => "<div id='flight-{$flight_id}' data-item='sla' data-departureTime='{$departureTime}' data-arrivalTime='{$arrivalTime}' data-airline_id='{$sla_flight->airline_id}' data-service_id='{$sla_flight->service_id}' data-sla_id='{$sla_flight->sla_id}'  data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
                             //'content'       => "<div id='flight-{$flight_id}' data-airline_id='{$sla_flight->airline_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal(this)' data-bs-toggle='tooltip'>{$display}</div>"
@@ -364,17 +364,17 @@ class StaffWatchController extends Controller
                 }
             }
         }
-        $css = '';
-        foreach ($colorMap as $class => $color) {
-            $css .= ".{$class} {background-color: {$color} !important; color: white !important; border: 1px solid {$color} !important;}\n";
-        }
+        // $css = '';
+        // foreach ($colorMap as $class => $color) {
+        //     $css .= ".{$class} {background-color: {$color} !important; color: white !important; border: 1px solid {$color} !important;}\n";
+        // }
 
         $response['start_visible_period']       = $startDate;
         $response['end_visible_period']         = $endDate;
         $response['jsonData']                   = $jsonData;
         $response['flights']                    = $flights;
-        $response['colorMap']                   = $colorMap ?? 'bg-#0a8566';
-        $response['styles']                      = $css;
+        // $response['colorMap']                   = $colorMap ?? 'bg-#0a8566';
+        // $response['styles']                      = $css;
         $response['success']                    = true;
 
         return response()->json($response);
@@ -5414,77 +5414,41 @@ class StaffWatchController extends Controller
             foreach ($shiftRows as $row => $slas) {
                 $slas = $slas->sortBy('sla_time_in')->values();
                 $assignedLoFos = collect(); // Track LoFos assigned in this row
-                Log::info("===== Row: $row =====");
 
 
                 foreach ($slas as $i => $currentSla) {
                     // 1. Before the first SLA
                     if ($i === 0) {
-                        $slaTimeIn  = Carbon::parse($currentSla->sla_time_in)->format('H:i');
-                        $slaTimeOut = Carbon::parse($currentSla->sla_time_out)->format('H:i');
-                        $flight     = $currentSla->flight_no ?? 'N/A';
-                        $service    = $currentSla->service_code ?? 'N/A';
-                        $terminal   = $currentSla->terminal_name ?? 'N/A';
-
-                        Log::info("First SLA => Time In: $slaTimeIn | Time Out: $slaTimeOut | Flight: $flight | Service: $service | Terminal: $terminal");
-
-                        $gapEnd = Carbon::parse($currentSla->sla_time_in);
-                        $combined = $slas;
-
-                        $gapEnd = Carbon::parse($currentSla->sla_time_in);
-                        $combined = $slas;
+                        $gapStart = $shiftStart;
+                        $gapEnd   = Carbon::parse($currentSla->sla_time_in);
 
                         foreach ($lofos as $index => $lofo) {
                             $lofoIn  = Carbon::parse($lofo->sla_time_in);
                             $lofoOut = Carbon::parse($lofo->sla_time_out);
-                            $gap = $lofoOut->diffInMinutes($gapEnd, false); // can be negative
 
+                            // ❌ Skip if LoFo starts before shift
+                            if ($lofoIn->lessThan($gapStart)) continue;
+
+                            // ❌ Skip if LoFo too far from first SLA
+                            if ($gapStart->diffInMinutes($lofoIn) > 60) continue;
+                            if ($gapEnd->diffInMinutes($lofoOut) > 60) continue;
+
+                            // ❌ Skip if LoFo is in a different terminal than the first SLA
+                            if ($lofo->terminal_name !== $currentSla->terminal_name) continue;
+
+                            $combined = $slas->concat($assignedLoFos);
                             if (
-                                $gap <= 30 && $gap >= -5 &&
-                                $lofo->terminal_name === $currentSla->terminal_name &&
+                                $lofoIn->greaterThanOrEqualTo($gapStart) &&
                                 !$this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name)
                             ) {
                                 $lofo->row = $row;
                                 $lofo->shift_id = $shiftId;
                                 $lofo->save();
-
-                                Log::info("✅ LoFo ID {$lofo->id} assigned before first SLA | In: {$lofoIn->format('H:i')} | Out: {$lofoOut->format('H:i')} | Gap: {$gap} mins");
-
+                                $assignedLoFos->push($lofo);
                                 $lofos->forget($index);
-                                break;
                             }
                         }
                     }
-                    //     $gapStart = $shiftStart;
-                    //     $gapEnd   = Carbon::parse($currentSla->sla_time_in);
-
-                    //     foreach ($lofos as $index => $lofo) {
-                    //         $lofoIn  = Carbon::parse($lofo->sla_time_in);
-                    //         $lofoOut = Carbon::parse($lofo->sla_time_out);
-
-                    //         // ❌ Skip if LoFo starts before shift
-                    //         if ($lofoIn->lessThan($gapStart)) continue;
-
-                    //         // ❌ Skip if LoFo too far from first SLA
-                    //         if ($gapStart->diffInMinutes($lofoIn) > 60) continue;
-                    //         if ($gapEnd->diffInMinutes($lofoOut) > 60) continue;
-
-                    //         // ❌ Skip if LoFo is in a different terminal than the first SLA
-                    //         if ($lofo->terminal_name !== $currentSla->terminal_name) continue;
-
-                    //         $combined = $slas->concat($assignedLoFos);
-                    //         if (
-                    //             $lofoIn->greaterThanOrEqualTo($gapStart) &&
-                    //             !$this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name)
-                    //         ) {
-                    //             $lofo->row = $row;
-                    //             $lofo->shift_id = $shiftId;
-                    //             $lofo->save();
-                    //             $assignedLoFos->push($lofo);
-                    //             $lofos->forget($index);
-                    //         }
-                    //     }
-                    // }
 
 
                     // 2. Between current SLA and next
@@ -5639,7 +5603,7 @@ class StaffWatchController extends Controller
             $existingTerminal = $assignedService->terminal_name ?? null;
 
             // ❌ Block overlap if terminals are different
-            if ($lofoTerminal == $existingTerminal) {
+            if ($lofoTerminal !== $existingTerminal) {
                 if (
                     $timeIn->lt($existingOut->copy()->subMinutes($allowedOverlap)) &&
                     $timeOut->gt($existingIn->copy()->addMinutes($allowedOverlap))

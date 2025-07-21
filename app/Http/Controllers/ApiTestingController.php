@@ -14,6 +14,7 @@ use Illuminate\Support\Str;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class ApiTestingController extends Controller
 {
@@ -837,6 +838,55 @@ PX180";
     public function deleteRawFlights()
     {
         set_time_limit(300);
+
+        $d_flights = Flight::query()
+            ->select([
+                DB::raw('MIN(id) as id'), // Faster than ANY_VALUE in MySQL with index
+                'flight_info',
+                'departure_airport_id',
+                'arrival_airport_id',
+                DB::raw('MIN(airline_id) as airline_id'), // If same in group, MIN works
+                DB::raw('DATE(flight_datetime) as flight_date'),
+                DB::raw('COUNT(*) as duplicate_count'),
+            ])
+            ->groupBy([
+                'flight_info',
+                'departure_airport_id',
+                'arrival_airport_id',
+                DB::raw('DATE(flight_datetime)'),
+            ])
+            ->having('duplicate_count', '>', 1)
+            ->orderBy('flight_date')
+            ->orderBy('id')
+            ->get();
+        if ($d_flights->isNotEmpty()) {
+            foreach ($d_flights as $d_flight) {
+                $e_d_flight = Flight::whereDate('flight_datetime', $d_flight->flight_date)
+                    ->where('flight_info', $d_flight->flight_info)
+                    // ->where(function ($query) {
+                    //     $query->whereNull('departure_airport_id')
+                    //         ->orWhereNull('arrival_airport_id');
+                    // })
+                    ->orderBy('id','DESC')
+                    ->first();
+
+                if (!empty($e_d_flight)) {
+                    \App\Models\Admin\CrawlerHistory::where('flight_id',$e_d_flight->id)->delete();
+                    \App\Models\Admin\FlightDataApiResponse::where('flight_id',$e_d_flight->id)->delete();
+                    \App\Models\Admin\FlightSequences::where('flight_id',$e_d_flight->id)->delete();
+                    $messages = \App\Models\Admin\Messages::where('flight_id',$e_d_flight->id)->get();
+                    if (isset($messages) && count($messages) > 0) {
+                        foreach ($messages as $key => $message) {
+                            \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
+                            $message->delete();
+                       }
+                    }
+                    $e_d_flight->forceDelete();
+                }
+            }
+        }
+        die();
+
         // syncAircraft();
         /*
         die();

@@ -123,7 +123,7 @@
                     Staff Info
                 </div>
             </div>
-            <div class="col-12 mt-3">
+            <div class="col-12 mt-5">
                 <table class="w-100">
                     <tbody>
                     <tr>
@@ -144,13 +144,14 @@
                                         </option>
                                     @endforeach
                                 </select>
+                                 <label class="user-label">CKIN</label>
                             </div>
                         </td>
                     </tr>
                     </tbody>
                 </table>
             </div>
-            <div class="col-12 mt-3">
+            <div class="col-12 mt-5">
                 <table class="w-100">
                     <tbody>
                     <tr>
@@ -173,13 +174,14 @@
                                         </option>
                                     @endforeach
                                 </select>
+                                <label class="user-label">Gate</label>
                             </div>
                         </td>
                     </tr>
                     </tbody>
                 </table>
             </div>
-            <div class="col-12 mt-3">
+            <div class="col-12 mt-5">
                 <table class="w-100">
                     <tbody>
                     <tr>
@@ -202,13 +204,14 @@
                                         </option>
                                     @endforeach
                                 </select>
+                                <label class="user-label">Gate SPVR</label>
                             </div>
                         </td>
                     </tr>
                     </tbody>
                 </table>
             </div>
-            <div class="col-12 mt-3">
+            <div class="col-12 mt-5">
                 <table class="w-100">
                     <tbody>
                     <tr>
@@ -228,13 +231,14 @@
                                         </option>
                                     @endforeach
                                 </select>
+                                <label class="user-label">SPVR</label>
                             </div>
                         </td>
                     </tr>
                     </tbody>
                 </table>
             </div>
-            <div class="col-12 mt-3">
+            <div class="col-12 mt-5">
                 <table class="w-100">
                     <tbody>
                     <tr>

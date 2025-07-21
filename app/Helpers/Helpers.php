@@ -12967,6 +12967,21 @@ if (!function_exists('insertCRFFlight')) {
                         }
 
                         $flight_date = Carbon::parse($datum['date'])->format('Y-m-d');
+                        if (!empty($flight_id_hex) && (str_starts_with($flight, 'U2') || str_starts_with($flight, 'EC'))) {
+                            $flightRadarUrl = 'https://data-live.flightradar24.com/clickhandler/?version=1.5&flight=' . $flight_id_hex;
+                            $response = Http::get($flightRadarUrl);
+                            if ($response->successful()) {
+                                $response_object = $response->object();
+                                $new_callsign = $response_object->identification->callsign ?? "";
+                                if ($new_callsign) {
+                                    if (str_starts_with($new_callsign, 'EJU')) {
+                                        $flight = 'EC'. substr($flight, 2);
+                                    } elseif (str_starts_with($new_callsign, 'EZY')) {
+                                        $flight = 'U2'. substr($flight, 2);
+                                    }
+                                }
+                            }
+                        }
                      
                         $std = $flight_date . ' ' . $datum['std'];
                         $sta = $flight_date . ' ' . $datum['sta'];
@@ -12975,26 +12990,8 @@ if (!function_exists('insertCRFFlight')) {
                         $icao = substr($flight, 0, 3) ?? null;
                         $flight_info = strtoupper(substr($flight, 0, 2)) . ' ' . substr($flight, 2);
                         $airline = Airline::where('iata', $iata)->orWhere('icao', $icao)->first();
-
                         $airline_id = $airline->id ?? 0;
-                        if (!empty($flight_id_hex) && ($airline_id == 98 || $airline_id == 99)) {
-                            $flightRadarUrl = 'https://data-live.flightradar24.com/clickhandler/?version=1.5&flight=' . $flight_id_hex;
-                            $response = Http::get($flightRadarUrl);
-                            if ($response->successful()) {
-                                $response_object = $response->object();
-                                $new_callsign = $response_object->identification->callsign ?? "";
-                                
-                                if ($new_callsign) {
-                                    if ($airline_id == 98 || $airline_id == 99) {
-                                        if (str_starts_with($new_callsign, 'EJU')) {
-                                            $flight_info = 'EC' . substr($flight_info, 2);
-                                        } elseif (str_starts_with($new_callsign, 'EZY')) {
-                                            $flight_info = 'U2' . substr($flight_info, 2);
-                                        }
-                                    }
-                                }
-                            }
-                        }
+
 
                         $is_exist = Flight::where('flight_info', $flight_info)
                             ->where('flight_day', intval($my_date))
@@ -13190,6 +13187,42 @@ if (!function_exists('insertCRFFlight')) {
                                 $attribute_message
                             );
                         } else {
+                            if ($airline_id > 0) {
+                                $duplicates = Flight::where('flight_info', $flight_info)
+                                    ->where('flight_day', intval($my_date))
+                                    ->where('airline_id','<>',$airline_id)
+                                    ->whereDate('flight_datetime', $flight_date)
+                                    ->where(function ($query) use ($departure_airport_id) {
+                                        if ($departure_airport_id) {
+                                            $query->where('departure_airport_id', $departure_airport_id)
+                                                ->orWhere('departure_airport_id', 0)
+                                                ->orWhereNull('departure_airport_id');
+                                        }
+                                    })
+                                    ->where(function ($query) use ($arrival_airport_id) {
+                                        if ($arrival_airport_id) {
+                                            $query->where('arrival_airport_id', $arrival_airport_id)
+                                                ->orWhere('arrival_airport_id', 0)
+                                                ->orWhereNull('arrival_airport_id');
+                                        }
+                                    })
+                                    ->get();
+                                if (count($duplicates) > 0) {
+                                    foreach ($duplicates as $key => $duplicate) {
+                                        \App\Models\Admin\CrawlerHistory::where('flight_id',$duplicate->id)->delete();
+                                        \App\Models\Admin\FlightDataApiResponse::where('flight_id',$duplicate->id)->delete();
+                                        \App\Models\Admin\FlightSequences::where('flight_id',$duplicate->id)->delete();
+                                        $messages = \App\Models\Admin\Messages::where('flight_id',$duplicate->id)->get();
+                                        if (isset($messages) && count($messages) > 0) {
+                                            foreach ($messages as $key => $message) {
+                                                \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
+                                                $message->delete();
+                                           }
+                                        }
+                                        $duplicate->forceDelete();
+                                    }
+                                }
+                            }
                             \Log::info($flight_info.' '.$flight_date.' csrf flight already exist');
                         }
                     }
