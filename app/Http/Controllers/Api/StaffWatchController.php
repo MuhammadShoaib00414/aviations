@@ -5414,41 +5414,77 @@ class StaffWatchController extends Controller
             foreach ($shiftRows as $row => $slas) {
                 $slas = $slas->sortBy('sla_time_in')->values();
                 $assignedLoFos = collect(); // Track LoFos assigned in this row
+                Log::info("===== Row: $row =====");
 
 
                 foreach ($slas as $i => $currentSla) {
                     // 1. Before the first SLA
                     if ($i === 0) {
-                        $gapStart = $shiftStart;
-                        $gapEnd   = Carbon::parse($currentSla->sla_time_in);
+                        $slaTimeIn  = Carbon::parse($currentSla->sla_time_in)->format('H:i');
+                        $slaTimeOut = Carbon::parse($currentSla->sla_time_out)->format('H:i');
+                        $flight     = $currentSla->flight_no ?? 'N/A';
+                        $service    = $currentSla->service_code ?? 'N/A';
+                        $terminal   = $currentSla->terminal_name ?? 'N/A';
+
+                        Log::info("First SLA => Time In: $slaTimeIn | Time Out: $slaTimeOut | Flight: $flight | Service: $service | Terminal: $terminal");
+
+                        $gapEnd = Carbon::parse($currentSla->sla_time_in);
+                        $combined = $slas;
+
+                        $gapEnd = Carbon::parse($currentSla->sla_time_in);
+                        $combined = $slas;
 
                         foreach ($lofos as $index => $lofo) {
                             $lofoIn  = Carbon::parse($lofo->sla_time_in);
                             $lofoOut = Carbon::parse($lofo->sla_time_out);
+                            $gap = $lofoOut->diffInMinutes($gapEnd, false); // can be negative
 
-                            // ❌ Skip if LoFo starts before shift
-                            if ($lofoIn->lessThan($gapStart)) continue;
-
-                            // ❌ Skip if LoFo too far from first SLA
-                            if ($gapStart->diffInMinutes($lofoIn) > 60) continue;
-                            if ($gapEnd->diffInMinutes($lofoOut) > 60) continue;
-
-                            // ❌ Skip if LoFo is in a different terminal than the first SLA
-                            if ($lofo->terminal_name !== $currentSla->terminal_name) continue;
-
-                            $combined = $slas->concat($assignedLoFos);
                             if (
-                                $lofoIn->greaterThanOrEqualTo($gapStart) &&
+                                $gap <= 30 && $gap >= -5 &&
+                                $lofo->terminal_name === $currentSla->terminal_name &&
                                 !$this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name)
                             ) {
                                 $lofo->row = $row;
                                 $lofo->shift_id = $shiftId;
                                 $lofo->save();
-                                $assignedLoFos->push($lofo);
+
+                                Log::info("✅ LoFo ID {$lofo->id} assigned before first SLA | In: {$lofoIn->format('H:i')} | Out: {$lofoOut->format('H:i')} | Gap: {$gap} mins");
+
                                 $lofos->forget($index);
+                                break;
                             }
                         }
                     }
+                    //     $gapStart = $shiftStart;
+                    //     $gapEnd   = Carbon::parse($currentSla->sla_time_in);
+
+                    //     foreach ($lofos as $index => $lofo) {
+                    //         $lofoIn  = Carbon::parse($lofo->sla_time_in);
+                    //         $lofoOut = Carbon::parse($lofo->sla_time_out);
+
+                    //         // ❌ Skip if LoFo starts before shift
+                    //         if ($lofoIn->lessThan($gapStart)) continue;
+
+                    //         // ❌ Skip if LoFo too far from first SLA
+                    //         if ($gapStart->diffInMinutes($lofoIn) > 60) continue;
+                    //         if ($gapEnd->diffInMinutes($lofoOut) > 60) continue;
+
+                    //         // ❌ Skip if LoFo is in a different terminal than the first SLA
+                    //         if ($lofo->terminal_name !== $currentSla->terminal_name) continue;
+
+                    //         $combined = $slas->concat($assignedLoFos);
+                    //         if (
+                    //             $lofoIn->greaterThanOrEqualTo($gapStart) &&
+                    //             !$this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name)
+                    //         ) {
+                    //             $lofo->row = $row;
+                    //             $lofo->shift_id = $shiftId;
+                    //             $lofo->save();
+                    //             $assignedLoFos->push($lofo);
+                    //             $lofos->forget($index);
+                    //         }
+                    //     }
+                    // }
 
 
                     // 2. Between current SLA and next
@@ -5603,7 +5639,7 @@ class StaffWatchController extends Controller
             $existingTerminal = $assignedService->terminal_name ?? null;
 
             // ❌ Block overlap if terminals are different
-            if ($lofoTerminal !== $existingTerminal) {
+            if ($lofoTerminal == $existingTerminal) {
                 if (
                     $timeIn->lt($existingOut->copy()->subMinutes($allowedOverlap)) &&
                     $timeOut->gt($existingIn->copy()->addMinutes($allowedOverlap))
