@@ -176,12 +176,12 @@
     <div class="card py-3">
         <h4>PAX ACT</h4>
         <div class="BlueBg px-2 py-1 text-light">Seat Factors (Arrival), %</div>
-        <div id="kt_charts_widget_18_chart" class="h-325px w-100 min-h-auto"></div>
+        <div id="ArrivalPax" class="h-325px w-100 min-h-auto"></div>
     </div>
     <div class="card py-3">
         <h4>PAX ACT</h4>
         <div class="BlueBg px-2 py-1 text-light">Seat Factors (Departure), %</div>
-        <div id="kt_charts_widget_18_chart_1" class="h-325px w-100 min-h-auto"></div>
+        <div id="DeparturePax" class="h-325px w-100 min-h-auto"></div>
     </div>
 
 
@@ -189,7 +189,7 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
         <script src="https://d3js.org/d3.v5.min.js"></script>
         <script src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.2.2/Chart.min.js'></script>
-        
+
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
         <script>
@@ -384,6 +384,13 @@
 
                                 console.log('Data being sent to the server:', d);
                             },
+                            dataSrc: function(json) {
+                                if (json.data && json.data.length > 0) {
+                                    KTArrivalPaxReportChart.update(json.data);
+                                    KTDeparturePaxReportChart.update(json.data);
+                                }
+                                return json.data;
+                            },
                             error: function(xhr, error, thrown) {
                                 console.log('Error:', xhr.responseText);
                             }
@@ -576,6 +583,644 @@
                         $('.type').val('all')
                         $('#content1').show();
                     }
+                });
+
+                // var KTChartsWidget18888 = function() {
+                //     var chart = {
+                //         self: null,
+                //         rendered: false
+                //     };
+
+                //     // Private methods
+                //     var initChart = function(chart) {
+                //         var element = document.getElementById("kt_charts_widget_18888_chart");
+
+                //         if (!element) {
+                //             return;
+                //         }
+
+                //         var height = parseInt(KTUtil.css(element, 'height'));
+                //         var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
+                //         var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
+
+                //         var options = {
+                //             series: [{
+                //                 name: 'Spent time',
+                //                 data: [54, 42, 75, 110, 23, 87, 50, 42
+                //                 ]
+                //             }],
+                //             chart: {
+                //                 fontFamily: 'inherit',
+                //                 type: 'bar',
+                //                 height: height,
+                //                 toolbar: {
+                //                     show: false
+                //                 }
+                //             },
+                //             plotOptions: {
+                //                 bar: {
+                //                     horizontal: false,
+                //                     columnWidth: ['60%'],
+                //                     borderRadius: 5,
+                //                     dataLabels: {
+                //                         position: "none" // top, center, bottom
+                //                     },
+                //                     startingShape: 'flat'
+                //                 },
+                //             },
+                //             legend: {
+                //                 show: false
+                //             },
+                //             dataLabels: {
+                //                 enabled: true,
+                //                 offsetY: -28,
+                //                 style: {
+                //                     fontSize: '0px',
+                //                     colors: [labelColor]
+                //                 },
+                //                 formatter: function(val) {
+                //                     return val; // + "H";
+                //                 }
+                //             },
+                //             stroke: {
+                //                 show: true,
+                //                 width: 2,
+                //                 colors: ['transparent']
+                //             },
+                //             xaxis: {
+                //                 categories: ['SK-1655', 'VY-1995', 'HY-231', 'SK-1655', 'VY-1995', 'HY-231',
+                //                     'SK-1655', 'VY-1995', 
+                //                 ],
+                //                 axisBorder: {
+                //                     show: false,
+                //                 },
+                //                 axisTicks: {
+                //                     show: false
+                //                 },
+                //                 labels: {
+                //                     style: {
+                //                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+                //                         fontSize: '13px'
+                //                     }
+                //                 },
+                //                 crosshairs: {
+                //                     fill: {
+                //                         gradient: {
+                //                             opacityFrom: 0,
+                //                             opacityTo: 0
+                //                         }
+                //                     }
+                //                 }
+                //             },
+                //             yaxis: {
+                //                 labels: {
+                //                     style: {
+                //                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+                //                         fontSize: '13px'
+                //                     }
+                //                 }
+                //             },
+                //             fill: {
+                //                 opacity: 1
+                //             },
+                //             states: {
+                //                 normal: {
+                //                     filter: {
+                //                         type: 'none',
+                //                         value: 0
+                //                     }
+                //                 },
+                //                 hover: {
+                //                     filter: {
+                //                         type: 'none',
+                //                         value: 0
+                //                     }
+                //                 },
+                //                 active: {
+                //                     allowMultipleDataPointsSelection: false,
+                //                     filter: {
+                //                         type: 'none',
+                //                         value: 0
+                //                     }
+                //                 }
+                //             },
+                //             tooltip: {
+                //                 style: {
+                //                     fontSize: '12px'
+                //                 },
+                //                 y: {
+                //                     formatter: function(val) {
+                //                         return +val
+                //                     }
+                //                 }
+                //             },
+                //             colors: [KTUtil.getCssVariableValue('--bs-green'), KTUtil.getCssVariableValue(
+                //                 '--bs-success-light')],
+                //             grid: {
+                //                 borderColor: borderColor,
+                //                 strokeDashArray: 4,
+                //                 yaxis: {
+                //                     lines: {
+                //                         show: true
+                //                     }
+                //                 }
+                //             }
+                //         };
+
+                //         chart.self = new ApexCharts(element, options);
+
+                //         // Set timeout to properly get the parent elements width
+                //         setTimeout(function() {
+                //             chart.self.render();
+                //             chart.rendered = true;
+                //         }, 200);
+                //     }
+
+                //     // Public methods
+                //     return {
+                //         init: function() {
+                //             initChart(chart);
+
+                //             // Update chart on theme mode change
+                //             KTThemeMode.on("kt.thememode.change", function() {
+                //                 if (chart.rendered) {
+                //                     chart.self.destroy();
+                //                 }
+
+                //                 initChart(chart);
+                //             });
+                //         }
+                //     }
+                // }();
+
+                // if (typeof module !== 'undefined') {
+                //     module.exports = KTChartsWidget18888;
+                // }
+
+
+                // KTUtil.onDOMContentLoaded(function() {
+                //     KTChartsWidget18888.init();
+
+                // });
+
+                var KTArrivalPaxReportChart = function() {
+                    // Chart instance container
+                    var chart = {
+                        self: null,
+                        rendered: false,
+                        defaultOptions: null
+                    };
+
+                    // Initialize chart with default options
+                    var initChart = function() {
+                        var element = document.getElementById("ArrivalPax");
+
+                        if (!element) {
+                            console.error("Chart container element not found");
+                            return;
+                        }
+
+                        var height = parseInt(KTUtil.css(element, 'height'));
+                        var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
+                        var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
+
+                        // Default chart options
+                        chart.defaultOptions = {
+                            series: [{
+                                name: 'Seat Factor (Arrival)',
+                                data: []
+                            }],
+                            chart: {
+                                fontFamily: 'inherit',
+                                type: 'bar',
+                                height: height,
+
+                                animations: {
+                                    enabled: true
+                                },
+                                events: {
+                                    mounted: function(ctx) {
+                                        chart.rendered = true;
+                                    }
+                                }
+                            },
+                            plotOptions: {
+                                bar: {
+                                    horizontal: false,
+                                    columnWidth: ['60%'],
+                                    borderRadius: 5,
+                                    dataLabels: {
+                                        position: "none" // top, center, bottom
+                                    },
+                                    startingShape: 'flat'
+                                },
+                            },
+                            legend: {
+                                show: false
+                            },
+                            dataLabels: {
+                                enabled: true,
+                                formatter: function(val) {
+                                    return val + "%";
+                                },
+                                offsetY: -20,
+                                style: {
+                                    fontSize: '0px',
+                                    colors: [labelColor]
+                                },
+                            },
+                            stroke: {
+                                show: true,
+                                width: 2,
+                                colors: ['transparent']
+                            },
+                            xaxis: {
+                                categories: [],
+                                axisBorder: {
+                                    show: false,
+                                },
+                                axisTicks: {
+                                    show: false
+                                },
+                                labels: {
+                                    style: {
+                                        colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+                                        fontSize: '13px'
+                                    }
+                                },
+                                crosshairs: {
+                                    fill: {
+                                        gradient: {
+                                            opacityFrom: 0,
+                                            opacityTo: 0
+                                        }
+                                    }
+                                },
+                            },
+                            yaxis: {
+                                title: {
+                                    text: 'Seat Factor (%)',
+                                    style: {
+                                        colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+                                        fontSize: '13px'
+                                    },
+                                },
+                                min: 0,
+                                max: 100,
+                                labels: {
+                                    style: {
+                                        colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+                                        fontSize: '13px'
+                                    },
+                                    formatter: function(val) {
+                                        return val + "%";
+                                    }
+                                }
+                            },
+                            fill: {
+                                opacity: 1,
+                            },
+                            states: {
+                                normal: {
+                                    filter: {
+                                        type: 'none',
+                                        value: 0
+                                    }
+                                },
+                                hover: {
+                                    filter: {
+                                        type: 'none',
+                                        value: 0
+                                    }
+                                },
+                                active: {
+                                    allowMultipleDataPointsSelection: false,
+                                    filter: {
+                                        type: 'none',
+                                        value: 0
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                enabled: true,
+                                shared: false,
+                                intersect: true,
+                                style: {
+                                    fontSize: '12px'
+                                },
+                                y: {
+                                    formatter: function(val) {
+                                        return val + "%";
+                                    }
+                                },
+                                marker: {
+                                    show: true
+                                }
+                            },
+                            colors: [KTUtil.getCssVariableValue('--bs-green'), KTUtil.getCssVariableValue(
+                                '--bs-success-light')],
+                            grid: {
+                                borderColor: borderColor,
+                                strokeDashArray: 4,
+                                yaxis: {
+                                    lines: {
+                                        show: true
+                                    }
+                                }
+                            }
+
+                        };
+
+                        chart.self = new ApexCharts(element, chart.defaultOptions);
+                        chart.self.render();
+                    };
+
+                    var updateChart = function(data) {
+                        if (!chart.self) {
+                            console.error("Chart not initialized");
+                            return;
+                        }
+
+                        var categories = [];
+                        var seriesData = [];
+
+                        data.forEach(function(item) {
+                            if (item.airline_name && item.arrival_SF) {
+                                categories.push(item.airline_name);
+                                seriesData.push(parseFloat(item.arrival_SF));
+                            }
+                        });
+
+                        var newOptions = {
+                            series: [{
+                                name: 'Seat Factor (Arrival)',
+                                data: seriesData
+                            }],
+                            xaxis: {
+                                categories: categories
+                            }
+                        };
+
+                        chart.self.updateOptions(newOptions);
+                    };
+
+                    return {
+                        init: function() {
+                            initChart();
+
+                            KTThemeMode.on("kt.thememode.change", function() {
+                                if (chart.rendered) {
+                                    setTimeout(function() {
+                                        chart.self.destroy();
+                                        initChart();
+                                    }, 300);
+                                }
+                            });
+                        },
+                        update: function(data) {
+                            updateChart(data);
+                        },
+                        destroy: function() {
+                            if (chart.self) {
+                                chart.self.destroy();
+                                chart.rendered = false;
+                            }
+                        }
+                    };
+                }();
+
+                
+
+
+                var KTDeparturePaxReportChart = function() {
+                    var chart = {
+                        self: null,
+                        rendered: false,
+                        defaultOptions: null
+                    };
+
+                    var initChart = function() {
+                        var element = document.getElementById("DeparturePax");
+
+                        if (!element) {
+                            console.error("Chart container element not found");
+                            return;
+                        }
+
+                        var height = parseInt(KTUtil.css(element, 'height'));
+                        var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
+                        var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
+
+                        // Default chart options
+                        chart.defaultOptions = {
+                            series: [{
+                                name: 'Seat Factor (Departure)',
+                                data: []
+                            }],
+                            chart: {
+                                fontFamily: 'inherit',
+                                type: 'bar',
+                                height: height,
+
+                                animations: {
+                                    enabled: true
+                                },
+                                events: {
+                                    mounted: function(ctx) {
+                                        chart.rendered = true;
+                                    }
+                                }
+                            },
+                            plotOptions: {
+                                bar: {
+                                    horizontal: false,
+                                    columnWidth: ['60%'],
+                                    borderRadius: 5,
+                                    dataLabels: {
+                                        position: "none" 
+                                    },
+                                    startingShape: 'flat'
+                                },
+                            },
+                            legend: {
+                                show: false
+                            },
+                            dataLabels: {
+                                enabled: true,
+                                formatter: function(val) {
+                                    return val + "%";
+                                },
+                                offsetY: -20,
+                                style: {
+                                    fontSize: '0px',
+                                    colors: [labelColor]
+                                },
+                            },
+                            stroke: {
+                                show: true,
+                                width: 2,
+                                colors: ['transparent']
+                            },
+                            xaxis: {
+                                categories: [],
+                                axisBorder: {
+                                    show: false,
+                                },
+                                axisTicks: {
+                                    show: false
+                                },
+                                labels: {
+                                    style: {
+                                        colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+                                        fontSize: '13px'
+                                    }
+                                },
+                                crosshairs: {
+                                    fill: {
+                                        gradient: {
+                                            opacityFrom: 0,
+                                            opacityTo: 0
+                                        }
+                                    }
+                                },
+                            },
+                            yaxis: {
+                                title: {
+                                    text: 'Seat Factor (%)',
+                                    style: {
+                                        colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+                                        fontSize: '13px'
+                                    },
+                                },
+                                min: 0,
+                                max: 100,
+                                labels: {
+                                    style: {
+                                        colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+                                        fontSize: '13px'
+                                    },
+                                    formatter: function(val) {
+                                        return val + "%";
+                                    }
+                                }
+                            },
+                            fill: {
+                                opacity: 1,
+                            },
+                            states: {
+                                normal: {
+                                    filter: {
+                                        type: 'none',
+                                        value: 0
+                                    }
+                                },
+                                hover: {
+                                    filter: {
+                                        type: 'none',
+                                        value: 0
+                                    }
+                                },
+                                active: {
+                                    allowMultipleDataPointsSelection: false,
+                                    filter: {
+                                        type: 'none',
+                                        value: 0
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                enabled: true,
+                                shared: false,
+                                intersect: true,
+                                style: {
+                                    fontSize: '12px'
+                                },
+                                y: {
+                                    formatter: function(val) {
+                                        return val + "%";
+                                    }
+                                },
+                                marker: {
+                                    show: true
+                                }
+                            },
+                            colors: [KTUtil.getCssVariableValue('--bs-green'), KTUtil.getCssVariableValue(
+                                '--bs-success-light')],
+                            grid: {
+                                borderColor: borderColor,
+                                strokeDashArray: 4,
+                                yaxis: {
+                                    lines: {
+                                        show: true
+                                    }
+                                }
+                            }
+
+                        };
+
+                        chart.self = new ApexCharts(element, chart.defaultOptions);
+                        chart.self.render();
+                    };
+
+                    var updateChart = function(data) {
+                        if (!chart.self) {
+                            console.error("Chart not initialized");
+                            return;
+                        }
+
+                        var categories = [];
+                        var seriesData = [];
+
+                        data.forEach(function(item) {
+                            if (item.airline_name && item.departure_SF) {
+                                categories.push(item.airline_name);
+                                seriesData.push(parseFloat(item.departure_SF));
+                            }
+                        });
+
+                        var newOptions = {
+                            series: [{
+                                name: 'Seat Factor (Departure)',
+                                data: seriesData
+                            }],
+                            xaxis: {
+                                categories: categories
+                            }
+                        };
+
+                        chart.self.updateOptions(newOptions);
+                    };
+
+                    return {
+                        init: function() {
+                            initChart();
+
+                            KTThemeMode.on("kt.thememode.change", function() {
+                                if (chart.rendered) {
+                                    setTimeout(function() {
+                                        chart.self.destroy();
+                                        initChart();
+                                    }, 300);
+                                }
+                            });
+                        },
+                        update: function(data) {
+                            updateChart(data);
+                        },
+                        destroy: function() {
+                            if (chart.self) {
+                                chart.self.destroy();
+                                chart.rendered = false;
+                            }
+                        }
+                    };
+                }();
+
+            
+
+                KTUtil.onDOMContentLoaded(function() {
+                    KTArrivalPaxReportChart.init();
+                     KTDeparturePaxReportChart.init();
                 });
 
 
