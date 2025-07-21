@@ -7,6 +7,7 @@ use App\Models\Admin\Aircraft;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
+use App\Models\HRM\Service;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -49,8 +50,9 @@ class FlightStaffController extends Controller
         $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')->where('active', '=', 'Y')->orderBy('name', 'asc')->get();
         $master_aircraftTypes   = $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao','airline_id')->orderBy('name', 'asc')->get();
         $aircrafts              = Aircraft::select('id', 'name', 'mvt_name')->orderBy('name', 'asc')->get();
+        $services               = Service::orderBy('name', 'asc')->get();
 
-        return view('pages.staff-watch.index', compact('dates', 'airlines', 'airports', 'aircrafts','master_aircraftTypes', 'aircraftTypes','all_airport', 'departments'));
+        return view('pages.staff-watch.index', compact('dates', 'airlines', 'airports', 'aircrafts','master_aircraftTypes', 'aircraftTypes','all_airport', 'departments','services'));
     }
     
     public function staffSequence()

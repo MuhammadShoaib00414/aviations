@@ -38,7 +38,7 @@ class OTPNetworkController extends Controller
                             ->orWhereColumn('airline_otp_settings.airport_id', 'flights.arrival_airport_id');
                     })
                     ->where(function ($inner) {
-                        $inner->where('airline_otp_settings.call_sign_operator', true)
+                        $inner->where('airline_otp_settings.otp_data', true)
                             ->orWhere(function ($q) {
                                 $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
@@ -95,7 +95,7 @@ class OTPNetworkController extends Controller
                             ->orWhereColumn('airline_otp_settings.airport_id', 'flights.arrival_airport_id');
                     })
                     ->where(function ($inner) {
-                        $inner->where('airline_otp_settings.call_sign_operator', true)
+                        $inner->where('airline_otp_settings.otp_data', true)
                             ->orWhere(function ($q) {
                                 $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");
@@ -706,8 +706,8 @@ class OTPNetworkController extends Controller
                         $inner->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
                             ->orWhereColumn('airline_otp_settings.airport_id', 'flights.arrival_airport_id');
                     })
-                    ->where(function ($inner) {
-                        $inner->where('airline_otp_settings.call_sign_operator', true)
+                     ->where(function ($inner) {
+                        $inner->where('airline_otp_settings.otp_data', true)
                             ->orWhere(function ($q) {
                                 $q->where('airline_otp_settings.call_sign_operator', true)
                                     ->whereRaw("flights.call_sign LIKE CONCAT(airline_otp_settings.call_sign, '%')");

@@ -1,16 +1,16 @@
 <style>
-.isclone .timeline-axis-grid.timeline-axis-grid-minor {
-  height: 27px !important;
-}
+    .isclone .timeline-axis-grid.timeline-axis-grid-minor {
+        height: 27px !important;
+    }
 </style>
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mt-0">
         <div class="row align-items-center mb-3">
             <div class="col-lg-2 col-sm-6">
-                 @php
-                use App\Models\ClientConfiguration; // Add this line
-                $logo = ClientConfiguration::first();
-            @endphp
+                @php
+                    use App\Models\ClientConfiguration; // Add this line
+                    $logo = ClientConfiguration::first();
+                @endphp
                 <a href="{{ route('dashboard') }}" class="d-flex">
                     <img src="{{ $logo && $logo->logo_path && file_exists(public_path($logo->logo_path)) ? asset($logo->logo_path) : asset('images/default-logo.png') }}"
                         class="mh-70px mw-150px">
@@ -111,7 +111,8 @@
                         @foreach ($airports as $airport)
                             <option value="{{ $airport->id }}" class="airport-option"
                                 data-icao="{{ $airport->icao_code ?? 'X' }}"
-                                data-iata="{{ $airport->iata_code ?? 'X' }}"  {{ count($airports) === 1 ? 'selected' : '' }}>>
+                                data-iata="{{ $airport->iata_code ?? 'X' }}"
+                                {{ count($airports) === 1 ? 'selected' : '' }}>>
                                 <span>{{ $airport->iata_code ?? 'X' }}</span> |
                                 <span>{{ $airport->icao_code ?? 'X' }}</span>
                             </option>
@@ -138,7 +139,12 @@
         <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
     </div>
     <div class="col-sm-12 d-flex justify-content-center">
-        <span
+        @foreach ($services as $service)
+            <span
+                class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center"
+                style="background-color: {{ $service->color }}">{{ $service->abbr }}</span>
+        @endforeach
+        {{-- <span
             class="color_item flight_color w-50px ADMN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ADMN</span>
         <span
             class="color_item flight_color w-50px CKIN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CKIN</span>
@@ -172,14 +178,14 @@
             class="color_item flight_color w-50px FDOC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">FDOC</span>
         <span
             class="color_item flight_color w-50px OCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">OCC</span>
-        {{-- <span class="color_item flight_color w-50px GHBG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GHBG</span> --}}
+        <span class="color_item flight_color w-50px GHBG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GHBG</span>
         <span
             class="color_item flight_color w-50px ASVC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ASVC</span>
         <span
             class="color_item flight_color w-50px WOUT h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">WOUT</span>
         <span
             class="color_item flight_color w-50px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center"
-            style="background-color: #3558be">OTHER</span>
+            style="background-color: #3558be">OTHER</span> --}}
     </div>
     <div class="clearfix"></div>
     <hr class="my-3">
@@ -316,7 +322,7 @@
                 customMethod(inputDate, airlines, airport, group_id);
                 document.cookie = "staff_timelineAirport=" + airport + ";path=/";
             });
-            $(document).ready(function () {
+            $(document).ready(function() {
                 $('#airport').trigger('change');
             });
             jQuery('#go_to_date_form').on('submit', function(e) {
@@ -351,10 +357,10 @@
                     type: "GET",
                     url: baseUrl + "/api/send-notification",
                     data: payload,
-                    success: function (response) {
+                    success: function(response) {
                         console.log(response);
                     },
-                    error: function (error) {
+                    error: function(error) {
                         toastr.error("Error", "Service Doesnot Match ", 'Error');
                     }
                 });
@@ -450,20 +456,28 @@
                     timeline.redraw();
                     updateFlightTracker(data);
 
-                    if (data.styles){
+                    if (data.styles) {
                         // colsole.log(data.styles);
                         var styleTag = document.createElement('style');
                         styleTag.innerHTML = data.styles;
                         document.head.appendChild(styleTag);
                     }
                 }
-                
+
                 $('#loader').hide();
                 handleDragAndDrop(".timeline-event");
 
                 setTimeout(() => {
-                    staffToggleClassOnScrollDirection({ selector: '.staff_header_crName2', className: '_', threshold: 220 });
-                    staffToggleClassOnScrollDirection({ selector: '.staff_header_s1', className: '_', threshold: 220 });
+                    staffToggleClassOnScrollDirection({
+                        selector: '.staff_header_crName2',
+                        className: '_',
+                        threshold: 220
+                    });
+                    staffToggleClassOnScrollDirection({
+                        selector: '.staff_header_s1',
+                        className: '_',
+                        threshold: 220
+                    });
                 }, 2000);
 
             });
@@ -577,7 +591,7 @@
         }
 
         $(function() {
-             $.contextMenu({
+            $.contextMenu({
                 selector: '.sidebarList',
                 callback: function(key, options) {
 
@@ -594,10 +608,11 @@
                         let childElem = dataElem[0].querySelector(".color-green");
                         let isEmployee = childElem?.getAttribute('data-item') == "employee";
 
-                        console.log("Paste action ids", selectedStaffIds, dataElem, childElem, isEmployee );
+                        console.log("Paste action ids", selectedStaffIds, dataElem, childElem,
+                            isEmployee);
 
 
-                        if(isEmployee) {
+                        if (isEmployee) {
 
                             let fromItemPayLoad = {
                                 selectedStaffIds: selectedStaffIds,
@@ -613,13 +628,14 @@
                             };
 
                             $.ajax({
-                                url: "{{url('api/staff-box-to-sidebar')}}",
+                                url: "{{ url('api/staff-box-to-sidebar') }}",
                                 method: 'POST',
                                 data: pastePayload,
                                 success: function(response) {
                                     if (response.success) {
                                         console.log("done");
-                                        toastr.success("Success", `${response.message}`, 'Success');
+                                        toastr.success("Success", `${response.message}`,
+                                            'Success');
                                     } else {
                                         toastr.error(`${response.message}`);
                                     }
@@ -646,7 +662,10 @@
                 items: {
                     // "cut": { name: "Cut", icon: "copy" },
                     // "clear": { name: "Clear", icon: "copy" },
-                    "paste": { name: "Paste", icon: "paste" }
+                    "paste": {
+                        name: "Paste",
+                        icon: "paste"
+                    }
                 }
             });
 
@@ -714,298 +733,304 @@
         });
 
 
-function extractFlightData(htmlString) {
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
-    const flightItem = doc.querySelector('.fw-flight-item');
-    if (!flightItem) {
-        console.warn("No element with class '.fw-flight-item' found.");
-        return null;
-    }
-
-    return {
-        "service_id": flightItem.getAttribute("data-service_id") || null,
-        "sla_id": flightItem.getAttribute("data-sla_id") || null,
-        "airline_id": flightItem.getAttribute("data-airline_id") || null,
-        "data-department_id": flightItem.getAttribute("data-department_id") || null,
-        "departuretime": flightItem.getAttribute("data-departuretime") || null,
-        "arrivaltime": flightItem.getAttribute("data-arrivaltime") || null,
-        "flight_id": flightItem.getAttribute("id") || null,
-        "type": flightItem.getAttribute("data-type") || null,
-        "airport_id": jQuery('#airport').val(),
-    };
-};
-
-function checkYAxisMatch(draggedElement) {
-    let timelineTexts = document.querySelectorAll(".timeline-groups-text.sidebarList a");
-    let draggedRect = draggedElement.getBoundingClientRect();
-    let matched = false;
-    let response = null;
-    timelineTexts.forEach(textElement => {
-        let textRect = textElement.getBoundingClientRect();
-        let dTop_tBottom = (draggedRect.top) < textRect.bottom;
-        let dBottom_tTop = (draggedRect.bottom) > textRect.top;
-
-        // console.log("top", dTop_tBottom, dBottom_tTop, textElement);
-
-        // if (
-        //     (draggedRect.top) < textRect.bottom &&
-        //     (draggedRect.bottom) > textRect.top
-        // ) {
-            if (dTop_tBottom && dBottom_tTop) {
-            matched = true;
-            // textElement.style.backgroundColor = "green"; // Testing ke liye
-            console.log("Y-axis match found with:", textElement);
-            let dataId = textElement.getAttribute("data-id");
-            response = dataId
-        } else {
-            console.log("not matched")
-        }
-    });
-    if (matched) {
-        console.log("Dragged element's Y-axis matches with .timeline-groups-text!");
-    } else {
-        console.log("No Y-axis match detected.");
-    }
-    return response
-}
-
-function handleDragAndDrop(selector = ".timeline-event", callBack = () => { console.log("API Call") }) {
-
-        let isDragging = false;
-        let activeElement = null;
-        let offsetY = 0;
-        let lastTopValue = 0;
-        let scrollSpeed = 10;
-        let scrollInterval = null;
-        let MOVED_CAN_CALL_API = false;
-
-        let initialTop = null; // Store initial Y position
-        let positionUpdateInterval = null; // 🔥 ADD THIS LINE
-
-        function updateElementPosition(clientY) {
-            if (activeElement) {
-                activeElement.style.top = (clientY + window.scrollY - offsetY) + "px";
+        function extractFlightData(htmlString) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlString.outerHTML, 'text/html');
+            const flightItem = doc.querySelector('.fw-flight-item');
+            if (!flightItem) {
+                console.warn("No element with class '.fw-flight-item' found.");
+                return null;
             }
-        }
 
+            return {
+                "service_id": flightItem.getAttribute("data-service_id") || null,
+                "sla_id": flightItem.getAttribute("data-sla_id") || null,
+                "airline_id": flightItem.getAttribute("data-airline_id") || null,
+                "data-department_id": flightItem.getAttribute("data-department_id") || null,
+                "departuretime": flightItem.getAttribute("data-departuretime") || null,
+                "arrivaltime": flightItem.getAttribute("data-arrivaltime") || null,
+                "flight_id": flightItem.getAttribute("id") || null,
+                "type": flightItem.getAttribute("data-type") || null,
+                "airport_id": jQuery('#airport').val(),
+            };
+        };
 
-        function startScrolling(speed) {
-            if (scrollInterval) return;
+        function checkYAxisMatch(draggedElement) {
+            let timelineTexts = document.querySelectorAll(".timeline-groups-text.sidebarList a");
+            let draggedRect = draggedElement.getBoundingClientRect();
+            let matched = false;
+            let response = null;
+            timelineTexts.forEach(textElement => {
+                let textRect = textElement.getBoundingClientRect();
+                let dTop_tBottom = (draggedRect.top) < textRect.bottom;
+                let dBottom_tTop = (draggedRect.bottom) > textRect.top;
 
-            scrollInterval = setInterval(() => {
-                window.scrollBy(0, speed);
-            }, 20);
+                // console.log("top", dTop_tBottom, dBottom_tTop, textElement);
 
-            // Keep updating the element's position while scrolling
-            if (!positionUpdateInterval) {
-                positionUpdateInterval = setInterval(() => {
-                    if (activeElement) {
-                        updateElementPosition(activeElement.getBoundingClientRect().top);
-                    }
-                }, 10);
-            }
-        }
-
-
-        function stopScrolling() {
-            if (scrollInterval) {
-                clearInterval(scrollInterval);
-                scrollInterval = null;
-            }
-            if (positionUpdateInterval) {
-                clearInterval(positionUpdateInterval);
-                positionUpdateInterval = null;
-            }
-        }
-
-
-        document.querySelectorAll(selector).forEach(element => {
-            element.addEventListener("mousedown", (e) => {
-                isDragging = true;
-                activeElement = element;
-
-                offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
-                // offsetY = e.clientY - activeElement.offsetTop;
-                activeElement.style.cursor = "grabbing";
-
-                initialTop = activeElement.offsetTop;
+                // if (
+                //     (draggedRect.top) < textRect.bottom &&
+                //     (draggedRect.bottom) > textRect.top
+                // ) {
+                if (dTop_tBottom && dBottom_tTop) {
+                    matched = true;
+                    // textElement.style.backgroundColor = "green"; // Testing ke liye
+                    console.log("Y-axis match found with:", textElement);
+                    let dataId = textElement.getAttribute("data-id");
+                    response = dataId
+                } else {
+                    console.log("not matched")
+                }
             });
-        });
-
-        document.addEventListener("mousemove", (e) => {
-            if (!isDragging || !activeElement) return;
-            activeElement.style.opacity = 0.5;
-            // activeElement.style.top = (e.clientY - offsetY) + "px";
-            updateElementPosition(e.clientY); // Call separate function
-
-
-
-            MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 34;
-            if (MOVED_CAN_CALL_API) {
-                console.log("🚨 Called API!");
-            }
-
-
-             // Auto-scroll logic
-            let DistanceBeforeScrolling = 30;
-            let mouseY = e.clientY;
-
-            if (mouseY <= DistanceBeforeScrolling) {
-                startScrolling(-scrollSpeed);
-            } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
-                startScrolling(scrollSpeed);
+            if (matched) {
+                console.log("Dragged element's Y-axis matches with .timeline-groups-text!");
             } else {
-                stopScrolling();
+                console.log("No Y-axis match detected.");
             }
-
-
-        });
-
-        document.addEventListener("mouseup", () => {
-
-            if (isDragging && activeElement) {
-                activeElement.style.cursor = "grab";
-                lastTopValue = activeElement.offsetTop;
-                let elementToUpdate = activeElement;
-
-                // console.log(`Last top value: ${lastTopValue}px`);
-
-                elementToUpdate.style.opacity = 0.2;
-                // WIP: kuch timeline.js apna original style add krta hn move py us k liye opacity 2 second delay loading effect k liye
-                setTimeout(() => {
-                    if (elementToUpdate) {
-                        elementToUpdate.style.top = `${lastTopValue}px`;
-                        elementToUpdate.style.opacity = 1;
-                        elementToUpdate.style.color = `white`;
-                        console.log(elementToUpdate, "Style applied after 2 seconds!");
-
-
-
-                    console.log("Checking intersection...");
-
-                    let employee_id = checkYAxisMatch(elementToUpdate);
-                    console.log(employee_id)
-                    if (!employee_id) {
-                        console.warn("No matching employee found, skipping API request.");
-                        return;
-                    }
-
-                        let payload = {
-                            airport_id: $("#select2-data-airport").val(),
-                            department_id: $("#group_id").val(),
-                            //airline_id: $("#airline").val(),
-                            date: $(".dateFilter").val(),
-                            employee_id: employee_id,
-                            ...extractFlightData(elementToUpdate)
-                        };
-
-                        MOVED_CAN_CALL_API && $.ajax({
-                            type: "POST",
-                            url: '{{ route('admin.assignEmployeeDrag') }}',
-                            data: payload,
-                            success: function (response) {
-                                if (response.success) {
-                                    console.log("done")
-                                    var inputDate   = $(".dateFilter").val();
-                                    var airlines    = jQuery('#airline').val();
-                                    var airport     = jQuery('#airport').val();
-                                    customMethod(inputDate, airlines, airport);
-                                    toastr.success("Success", "Roster created successfully.", 'Success');
-                                }
-                            },
-                            error: function (error) {
-                                  toastr.error("Error", "Service Doesnot Match ", 'Error');
-                                //console.error("Error:", error);
-                            }
-                        });
-
-                    }
-                }, 1000);
-
-                activeElement = null;
-            }
-            isDragging = false;
-        });
-
-}
-
-
-function staffToggleClassOnScrollDirection({ selector, className = 'active', threshold = 0, repeatClone = true }) {
-  const original = document.querySelector(selector);
-  if (!original) {
-    console.warn(`Element not found for selector: ${selector}`);
-    return;
-  }
-
-  let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
-  let clone = null;
-  let cloneInterval = null;
-
-  const rect = original.getBoundingClientRect();
-  const leftPos = rect.left + window.scrollX;
-  const widthPos = rect.width;
-
-  const createClone = () => {
-    const newClone = original.cloneNode(true); // deep clone
-    newClone.classList.add(className);
-    newClone.classList.add('isclone');
-    newClone.style.position = 'fixed';
-    newClone.style.top = '0';
-    newClone.style.left = `${leftPos}px`;
-    newClone.style.width = `${widthPos}px`;
-    newClone.style.zIndex = '100';
-    newClone.style.color = 'red';
-    newClone.style.overflow = 'hidden';
-    newClone.style.pointerEvents = 'none';
-    document.body.appendChild(newClone);
-  };
-
-  const removeAllClones = () => {
-    document.querySelectorAll('.isclone').forEach(el => el.remove());
-    clone = null;
-  };
-
-  window.addEventListener('scroll', () => {
-    const currentScroll = window.scrollY || document.documentElement.scrollTop;
-
-    if (currentScroll > lastScrollTop && currentScroll > threshold) {
-      // Scrolling down - create a clone if it doesn't exist
-      if (!clone) {
-        clone = original.cloneNode(true);
-        clone.classList.add(className);
-        clone.classList.add('isclone');
-        clone.style.position = 'fixed';
-        clone.style.top = '0';
-        clone.style.left = `${leftPos}px`;
-        clone.style.width = `${widthPos}px`;
-        clone.style.zIndex = '100';
-        clone.style.color = 'red';
-        clone.style.overflow = 'hidden';
-        clone.style.pointerEvents = 'none';
-        document.body.appendChild(clone);
-
-        // Start interval cloning if enabled
-        if (repeatClone && !cloneInterval) {
-          cloneInterval = setInterval(() => {
-            createClone();
-          }, 100);
+            return response
         }
-      }
-    } else if (currentScroll <= threshold) {
-      // Scrolling up or back to threshold - remove all clones
-      removeAllClones();
 
-      if (cloneInterval) {
-        clearInterval(cloneInterval);
-        cloneInterval = null;
-      }
-    }
+        function handleDragAndDrop(selector = ".timeline-event", callBack = () => {
+            console.log("API Call")
+        }) {
 
-    lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-  });
-}
+            let isDragging = false;
+            let activeElement = null;
+            let offsetY = 0;
+            let lastTopValue = 0;
+            let scrollSpeed = 10;
+            let scrollInterval = null;
+            let MOVED_CAN_CALL_API = false;
+
+            let initialTop = null; // Store initial Y position
+            let positionUpdateInterval = null; // 🔥 ADD THIS LINE
+
+            function updateElementPosition(clientY) {
+                if (activeElement) {
+                    activeElement.style.top = (clientY + window.scrollY - offsetY) + "px";
+                }
+            }
 
 
+            function startScrolling(speed) {
+                if (scrollInterval) return;
+
+                scrollInterval = setInterval(() => {
+                    window.scrollBy(0, speed);
+                }, 20);
+
+                // Keep updating the element's position while scrolling
+                if (!positionUpdateInterval) {
+                    positionUpdateInterval = setInterval(() => {
+                        if (activeElement) {
+                            updateElementPosition(activeElement.getBoundingClientRect().top);
+                        }
+                    }, 10);
+                }
+            }
+
+
+            function stopScrolling() {
+                if (scrollInterval) {
+                    clearInterval(scrollInterval);
+                    scrollInterval = null;
+                }
+                if (positionUpdateInterval) {
+                    clearInterval(positionUpdateInterval);
+                    positionUpdateInterval = null;
+                }
+            }
+
+
+            document.querySelectorAll(selector).forEach(element => {
+                element.addEventListener("mousedown", (e) => {
+                    isDragging = true;
+                    activeElement = element;
+
+                    offsetY = e.clientY + window.scrollY - activeElement.offsetTop;
+                    // offsetY = e.clientY - activeElement.offsetTop;
+                    activeElement.style.cursor = "grabbing";
+
+                    initialTop = activeElement.offsetTop;
+                });
+            });
+
+            document.addEventListener("mousemove", (e) => {
+                if (!isDragging || !activeElement) return;
+                activeElement.style.opacity = 0.5;
+                // activeElement.style.top = (e.clientY - offsetY) + "px";
+                updateElementPosition(e.clientY); // Call separate function
+
+
+
+                MOVED_CAN_CALL_API = (Math.abs(activeElement.offsetTop - initialTop)) > 34;
+                if (MOVED_CAN_CALL_API) {
+                    console.log("🚨 Called API!");
+                }
+
+
+                // Auto-scroll logic
+                let DistanceBeforeScrolling = 30;
+                let mouseY = e.clientY;
+
+                if (mouseY <= DistanceBeforeScrolling) {
+                    startScrolling(-scrollSpeed);
+                } else if (mouseY >= window.innerHeight - DistanceBeforeScrolling) {
+                    startScrolling(scrollSpeed);
+                } else {
+                    stopScrolling();
+                }
+
+
+            });
+
+            document.addEventListener("mouseup", () => {
+
+                if (isDragging && activeElement) {
+                    activeElement.style.cursor = "grab";
+                    lastTopValue = activeElement.offsetTop;
+                    let elementToUpdate = activeElement;
+
+                    // console.log(`Last top value: ${lastTopValue}px`);
+
+                    elementToUpdate.style.opacity = 0.2;
+                    // WIP: kuch timeline.js apna original style add krta hn move py us k liye opacity 2 second delay loading effect k liye
+                    setTimeout(() => {
+                        if (elementToUpdate) {
+                            elementToUpdate.style.top = `${lastTopValue}px`;
+                            elementToUpdate.style.opacity = 1;
+                            elementToUpdate.style.color = `white`;
+                            console.log(elementToUpdate, "Style applied after 2 seconds!");
+
+
+
+                            console.log("Checking intersection...");
+
+                            let employee_id = checkYAxisMatch(elementToUpdate);
+                            console.log(employee_id)
+                            if (!employee_id) {
+                                console.warn("No matching employee found, skipping API request.");
+                                return;
+                            }
+
+                            let payload = {
+                                airport_id: $("#select2-data-airport").val(),
+                                department_id: $("#group_id").val(),
+                                //airline_id: $("#airline").val(),
+                                date: $(".dateFilter").val(),
+                                employee_id: employee_id,
+                                ...extractFlightData(elementToUpdate)
+                            };
+
+                            MOVED_CAN_CALL_API && $.ajax({
+                                type: "POST",
+                                url: '{{ route('admin.assignEmployeeDrag') }}',
+                                data: payload,
+                                success: function(response) {
+                                    if (response.success) {
+                                        console.log("done")
+                                        var inputDate = $(".dateFilter").val();
+                                        var airlines = jQuery('#airline').val();
+                                        var airport = jQuery('#airport').val();
+                                        customMethod(inputDate, airlines, airport);
+                                        toastr.success("Success",
+                                            "Roster created successfully.", 'Success');
+                                    }
+                                },
+                                error: function(error) {
+                                    toastr.error("Error", "Service Doesnot Match ", 'Error');
+                                    //console.error("Error:", error);
+                                }
+                            });
+
+                        }
+                    }, 1000);
+
+                    activeElement = null;
+                }
+                isDragging = false;
+            });
+
+        }
+
+
+        function staffToggleClassOnScrollDirection({
+            selector,
+            className = 'active',
+            threshold = 0,
+            repeatClone = true
+        }) {
+            const original = document.querySelector(selector);
+            if (!original) {
+                console.warn(`Element not found for selector: ${selector}`);
+                return;
+            }
+
+            let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
+            let clone = null;
+            let cloneInterval = null;
+
+            const rect = original.getBoundingClientRect();
+            const leftPos = rect.left + window.scrollX;
+            const widthPos = rect.width;
+
+            const createClone = () => {
+                const newClone = original.cloneNode(true); // deep clone
+                newClone.classList.add(className);
+                newClone.classList.add('isclone');
+                newClone.style.position = 'fixed';
+                newClone.style.top = '0';
+                newClone.style.left = `${leftPos}px`;
+                newClone.style.width = `${widthPos}px`;
+                newClone.style.zIndex = '100';
+                newClone.style.color = 'red';
+                newClone.style.overflow = 'hidden';
+                newClone.style.pointerEvents = 'none';
+                document.body.appendChild(newClone);
+            };
+
+            const removeAllClones = () => {
+                document.querySelectorAll('.isclone').forEach(el => el.remove());
+                clone = null;
+            };
+
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.scrollY || document.documentElement.scrollTop;
+
+                if (currentScroll > lastScrollTop && currentScroll > threshold) {
+                    // Scrolling down - create a clone if it doesn't exist
+                    if (!clone) {
+                        clone = original.cloneNode(true);
+                        clone.classList.add(className);
+                        clone.classList.add('isclone');
+                        clone.style.position = 'fixed';
+                        clone.style.top = '0';
+                        clone.style.left = `${leftPos}px`;
+                        clone.style.width = `${widthPos}px`;
+                        clone.style.zIndex = '100';
+                        clone.style.color = 'red';
+                        clone.style.overflow = 'hidden';
+                        clone.style.pointerEvents = 'none';
+                        document.body.appendChild(clone);
+
+                        // Start interval cloning if enabled
+                        if (repeatClone && !cloneInterval) {
+                            cloneInterval = setInterval(() => {
+                                createClone();
+                            }, 100);
+                        }
+                    }
+                } else if (currentScroll <= threshold) {
+                    // Scrolling up or back to threshold - remove all clones
+                    removeAllClones();
+
+                    if (cloneInterval) {
+                        clearInterval(cloneInterval);
+                        cloneInterval = null;
+                    }
+                }
+
+                lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+            });
+        }
     </script>
 @endpush
