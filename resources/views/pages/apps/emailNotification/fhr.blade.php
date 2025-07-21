@@ -66,8 +66,8 @@
                     <th class="text-nowrap align-middle px-5" rowspan="2">ATD (+mins)</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Disabled</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Notes</th>
-                    <th class="text-nowrap align-middle px-5" colspan="2">Update</th>
                     <th class="text-nowrap align-middle px-5" colspan="2">Created</th>
+                    <th class="text-nowrap align-middle px-5" colspan="2">Update</th>
                     <th class="text-nowrap align-middle px-5" rowspan="2">Actions</th>
                 <tr>
                     <th class="px-5">User</th>
@@ -133,9 +133,9 @@
                                     <div class="input-group">
                                         <textarea name="airpot_ids[][{{ $airport->id }}]" id="{{ strtolower($airport->iata_code) }}_emails"
                                             autocomplete="off" class="input rounded email-validation" rows="1"></textarea>
-                                            <span class="text-danger error-message"
-                                                style="display: none; font-size: 14px;">Invalid email
-                                                format!</span>
+                                        <span class="text-danger error-message"
+                                            style="display: none; font-size: 14px;">Invalid email
+                                            format!</span>
                                     </div>
                                 </div>
                             @endforeach
@@ -317,16 +317,6 @@
                             name: 'notes'
                         },
                         {
-                            data: 'updater.name',
-                            name: 'updater.name',
-                            defaultContent: ''
-                        },
-                        {
-                            data: 'updated_at_formatted',
-                            name: 'updated_at',
-                            defaultContent: ''
-                        },
-                        {
                             data: 'creator.name',
                             name: 'creator.name',
                             defaultContent: ''
@@ -336,6 +326,17 @@
                             name: 'created_at',
                             defaultContent: ''
                         },
+                        {
+                            data: 'updater.name',
+                            name: 'updater.name',
+                            defaultContent: ''
+                        },
+                        {
+                            data: 'updated_at_formatted',
+                            name: 'updated_at',
+                            defaultContent: ''
+                        },
+
                         {
                             data: 'actions',
                             name: 'actions',

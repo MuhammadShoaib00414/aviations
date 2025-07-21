@@ -109,11 +109,12 @@
                         <td>{{ $license->notes }}</td>
                         <td class="text-nowrap">{{ $license->created_by ?? '-' }}</td>
                         <td class="text-nowrap">
-                            {{ $license->created_by_time ? \Carbon\Carbon::parse($license->created_by_time)->format('d M y H:i') : '-' }}</td>
-                        <td>
+                            {{ $license->created_by_time ? \Carbon\Carbon::parse($license->created_by_time)->format('d M y H:i') : '-' }}
+                        </td>
+                        
                         <td class="text-nowrap">{{ $license->updated_by ?? '-' }}</td>
+                        <td class="text-nowrap">{{ $license->updated_by_time ? \Carbon\Carbon::parse($license->updated_by_time)->format('d M y H:i') : '-' }}</td>
                         <td class="text-nowrap">
-                            {{ $license->updated_by_time ? \Carbon\Carbon::parse($license->updated_by_time)->format('d M y H:i') : '-' }}</td>
                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                 @can('Licenses & Approvals Edit')
                                     <button type="button" class="editBtn w-45px rounded-start" data-bs-toggle="modal"
@@ -121,7 +122,7 @@
                                 @endcan
                                 @can('Licenses & Approvals Delete')
                                     <button type="button" class="deleteBtn delLicenseBtn w-45px rounded-end"
-                                       data-id="{{ $license->id }}">Delete</button>
+                                        data-id="{{ $license->id }}">Delete</button>
                                 @endcan
                             </div>
                         </td>
@@ -542,7 +543,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
     <script>
-        $(document).on('click', '.delLicenseBtn', function () {
+        $(document).on('click', '.delLicenseBtn', function() {
             const id = $(this).data('id');
 
 
@@ -553,11 +554,11 @@
                     data: {
                         _token: "{{ csrf_token() }}"
                     },
-                    success: function (res) {
-                       location.reload();
+                    success: function(res) {
+                        location.reload();
 
                     },
-                    error: function (err) {
+                    error: function(err) {
                         console.error(err);
                         alert("Something went wrong!");
                     }
