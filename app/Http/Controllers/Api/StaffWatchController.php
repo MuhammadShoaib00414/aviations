@@ -104,14 +104,22 @@ class StaffWatchController extends Controller
             ->where('status', '1')
             ->get();
 
-        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices'])
-            ->whereHas('staffAirports', function ($query) use ($airportId_id) {
-                $query->where('airport_id', $airportId_id);
-            })
-            ->where('is_active', 1)
-            ->orderBy('name')
-            ->get();
+$employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffAirports'])
+    ->whereHas('staffAirports', function ($query) use ($airportId_id) {
+        $query->where('airport_id', $airportId_id);
+    })
+    ->where('is_active', 1)
+    ->orderBy('name')
+    ->get();
 
+// Debug output
+foreach ($employees as $emp) {
+    \Log::info("Employee: {$emp->name} (ID: {$emp->id})");
+
+    foreach ($emp->staffAirports as $airport) {
+        \Log::info(" - Linked Airport ID: {$airport->id}, Name: {$airport->name}");
+    }
+}
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $i = 0;
         $lastEmpId = null;
