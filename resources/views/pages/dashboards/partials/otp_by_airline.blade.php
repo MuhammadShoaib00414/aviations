@@ -16,10 +16,10 @@
                             </button>
                         </a>
                     </li>
-                    <li class="nav-item-inner ms-xxl-2 me-2 ms-lg-0 w-75px" role="presentation">
+                    <li class="nav-item-inner mx-2 w-75px" role="presentation">
                         <a role="tab" aria-selected="true" href="#arrival-pane" data-bs-toggle="tab" class=""
                             tabindex="-1"><button type="button"
-                                    class="rounded p-1 h-30px border-0 btn-flex fw-bold w-85px text-center justify-content-center btn-smms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrivals
+                                class="rounded p-1 h-30px border-0 btn-flex fw-bold w-85px text-center justify-content-center btn-smms-2 fs-7 bg-gray-300 filterBtn text-dark">Arrivals
                             </button>
                         </a>
                     </li>
@@ -28,9 +28,14 @@
         </div>
         <div class="tab-content">
             <div class="tab-pane fade show active" id="departure-pane">
-                <span class="text-gray-400 mt-1 fw-semibold fs-6 ps-5">Total :
-                    {{ array_sum(array_column($departureAirlineData, 'total_flights')) }} Flights</span>
-                <hr class="my-2">
+                <div class="d-flex justify-content-end px-5">
+                    <p class="h-15px mb-0 w-85px fw-bold ms-2 fs-7 text-gray-400 text-center">
+                        {{ array_sum(array_column($departureAirlineData, 'total_flights')) }} Flights
+                    </p>
+                    <p class="h-15px mb-0 fw-bold w-75px text-center mx-2 fs-7 text-gray-400">
+                    </p>
+                </div>
+                <hr class="my-1">
                 <div class="card-body px-xxl-5 px-lg-3 pt-1 max-height-scrool pb-3">
 
                     @foreach ($departureAirlineData as $airlineId => $data)
@@ -42,12 +47,16 @@
                                 <img class="ops-airline-logo w-80px"
                                     src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
                                 <span class="text-gray-600 fw-semibold w-80px mt-2 text-center fs-8">
+                                    {{ !empty($airline->iata) ? $airline->iata : '' }} |
+                                    {{ !empty($airline->icao) ? $airline->icao : '' }}
+                                </span>
+                                <span class="text-gray-600 fw-semibold w-80px mt-2 text-center fs-8">
                                     {{ $data['total_flights'] }} Flights
                                 </span>
                             </div>
 
                             <div class="progressBars" style="width: 70%">
-                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'thirtyMinutes', 'within_60_min' => 'sixtyMinutes', 'above_60_min' => 'bg-pink'  ] as $key => $color)
+                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'thirtyMinutes', 'within_60_min' => 'sixtyMinutes', 'above_60_min' => 'bg-pink'] as $key => $color)
                                     @php
                                         $percentage =
                                             $data['total_flights'] > 0
@@ -88,9 +97,14 @@
                 </div>
             </div>
             <div class="tab-pane fade" id="arrival-pane">
-                <span class="text-gray-400 mt-1 fw-semibold fs-6 ps-5">Total :
-                    {{ array_sum(array_column($arrivalAirlineData, 'total_flights')) }} Flights</span>
-                <hr class="my-2">
+                 <div class="d-flex justify-content-end px-5">
+                    <p class="h-15px mb-0 w-85px fw-bold ms-2 fs-7 text-gray-400 text-center">
+                    </p>
+                    <p class="h-15px mb-0 fw-bold w-75px text-end mx-2 fs-7 text-gray-400">
+                        {{ array_sum(array_column($arrivalAirlineData, 'total_flights')) }} Flights
+                    </p>
+                </div>
+                <hr class="my-1">
                 <div class="card-body px-xxl-5 px-lg-3 pt-1 max-height-scrool pb-3">
                     @foreach ($arrivalAirlineData as $airlineId => $data)
                         @php
@@ -101,11 +115,15 @@
                                 <img class="ops-airline-logo w-80px"
                                     src="{{ !empty($airline->picture) ? asset('storage/airline_img/' . $airline->picture) : asset('storage/airline_img/no_logo.png') }}">
                                 <span class="text-gray-600 fw-semibold w-80px mt-2 text-center fs-8">
+                                    {{ !empty($airline->iata) ? $airline->iata : '' }} |
+                                    {{ !empty($airline->icao) ? $airline->icao : '' }}
+                                </span>
+                                <span class="text-gray-600 fw-semibold w-80px mt-2 text-center fs-8">
                                     {{ $data['total_flights'] }} Flights
                                 </span>
                             </div>
                             <div class="progressBars" style="width: 70%">
-                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'within_60_min' => 'bg-yellow', 'above_60_min' => 'bg-pink' ] as $key => $color)
+                                @foreach (['on_time' => 'bg-green', 'within_15_min' => 'bg-blue', 'within_30_min' => 'bg-orange', 'within_60_min' => 'bg-yellow', 'above_60_min' => 'bg-pink'] as $key => $color)
                                     @php
                                         $percentage =
                                             $data['total_flights'] > 0

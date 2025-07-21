@@ -585,7 +585,7 @@
                     <div class="d-flex flex-stack">
                         <!--begin::Section-->
                         <a href="{{ url('/staff-watch') }}" target="_blank"
-                            class="text-primary fw-semibold fs-6 me-2">Staff Watch</a>
+                            class="text-primary fw-semibold fs-7 me-2">Staff Watch</a>
                         <!--end::Section-->
 
                         <!--begin::Action-->
@@ -606,7 +606,7 @@
                     <div class="d-flex flex-stack">
                         <!--begin::Section-->
                         <a href="{{ route('flight-watch') }}" target="_blank"
-                            class="text-primary fw-semibold fs-6 me-2">Flight Watch</a>
+                            class="text-primary fw-semibold fs-7 me-2">Flight Watch</a>
                         <!--end::Section-->
 
                         <!--begin::Action-->
@@ -629,7 +629,7 @@
                 <div class="d-flex flex-stack">
                     <!--begin::Section-->
                     <a href="{{ route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}"
-                        target="_blank" class="text-primary fw-semibold fs-6 me-2">My Profile</a>
+                        target="_blank" class="text-primary fw-semibold fs-7 me-2">My Profile</a>
                     <!--end::Section-->
 
                     <!--begin::Action-->
@@ -645,7 +645,7 @@
                 @can('My Duties')
                     <div class="d-flex flex-stack">
                         <!--begin::Section-->
-                        <a href="{{ url('/My-duties') }}" target="_blank" class="text-primary fw-semibold fs-6 me-2">My
+                        <a href="{{ url('/My-duties') }}" target="_blank" class="text-primary fw-semibold fs-7 me-2">My
                             Duties</a>
                         <!--end::Section-->
 
@@ -663,7 +663,7 @@
                     <div class="d-flex flex-stack">
                         <!--begin::Section-->
                         <a href="{{ route('flights.index') }}" target="_blank"
-                            class="text-primary fw-semibold fs-6 me-2">Flight</a>
+                            class="text-primary fw-semibold fs-7 me-2">Flight</a>
                         <!--end::Section-->
 
                         <!--begin::Action-->
@@ -718,7 +718,8 @@
                                 <a class="text-dark fs-6 me-2 w-30px text-center">{{ $loop->index + 1 }}.</a>
                                 <div class="d-flex align-items-center justify-content-between w-100">
                                     <p class="mb-0 fs-7">
-                                        {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }} - {{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
+                                        {{ \Carbon\Carbon::parse($duty->time_in)->format('H:i') }} -
+                                        {{ \Carbon\Carbon::parse($duty->time_out)->format('H:i') }}
                                     </p>
                                     <span
                                         class="text-gray-600 fw-semibold fs-8">{{ \Carbon\Carbon::parse($duty->date)->format('d m Y') }}
@@ -1902,9 +1903,37 @@
             var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
             var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
 
+            function getYaxisSettings(maxRecordValue) {
+                const step = Math.ceil(maxRecordValue / 4);
+
+                const niceSteps = [1, 2, 5, 10, 20, 25, 50];
+                let finalStep = niceSteps.find(s => s >= step) || niceSteps[niceSteps.length - 1];
+
+                const max = Math.max(finalStep * 4, maxRecordValue);
+
+                return {
+                    min: 0,
+                    max: max,
+                    tickAmount: 4, 
+                    labels: {
+                        style: {
+                            colors: KTUtil.getCssVariableValue('--bs-gray-500'),
+                            fontSize: '11px'
+                        },
+                        formatter: function(val) {
+                            return val;
+                        }
+                    }
+                };
+            }
+
+            var maxRecordValue = Math.max(...data); 
+            var yaxisConfig = getYaxisSettings(maxRecordValue);
+
+
             var options = {
                 series: [{
-                    name: name,
+                    name: '',
                     data: data
                 }],
                 chart: {
@@ -1983,17 +2012,7 @@
                         }
                     }
                 },
-                yaxis: {
-                    labels: {
-                        style: {
-                            colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-                            fontSize: '11px'
-                        },
-                        formatter: function(val) {
-                            return val;
-                        }
-                    }
-                },
+                yaxis: yaxisConfig,
                 fill: {
                     opacity: 1
                 },
@@ -2020,17 +2039,17 @@
                 },
                 tooltip: {
                     style: {
-                        fontSize: '12px'
+                        fontSize: '11px'
                     },
                     y: {
                         formatter: function(val, opts) {
                             const index = opts.dataPointIndex;
                             const total = totalFlights[index] ?? 0;
 
-                            if (total === 0) return '0%';
+                            if (total === 0) return  `<div>Flight Count: 0</div><div>Flight %: 0%</div>`;;
 
                             const percentage = Math.round((val / total) * 100); // round to whole number
-                            return `${percentage}%`;
+                           return `<div>Flight Count: ${val}</div><div>Flight %: ${percentage}%</div>`;
 
                         }
                     }
@@ -2069,7 +2088,7 @@
 
             var options = {
                 series: [{
-                    name: 'Flights',
+                    name: '',
                     data: data.slice(0, 4) // Default data if none is passed
                 }],
                 chart: {
@@ -2157,18 +2176,19 @@
                 },
                 tooltip: {
                     style: {
-                        fontSize: '12px'
+                        fontSize: '11px',
+                        padding: '2px',
                     },
                     y: {
                         formatter: function(val, opts) {
                             const totalFlights = data[4]; // Assuming index 4 is total
 
                             if (!totalFlights || totalFlights === 0) {
-                                return `${val}%`;
+                                return `<div>Flight Count: ${val}</div><div>Flight %: 0%</div>`;
                             }
 
                             const percent = Math.round((val / totalFlights) * 100); // Rounded value
-                            return `${percent}%`;
+                            return `<div>Flight Count: ${val}</div><div>Flight %: ${percent}%</div>`;
 
 
                         }

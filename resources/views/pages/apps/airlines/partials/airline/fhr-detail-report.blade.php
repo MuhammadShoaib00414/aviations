@@ -1325,8 +1325,7 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <div class="row pt-3">
-
+                                    <div class="pt-3">
                                         @php
                                             $sortedStaffs = $staffs
                                                 ->map(function ($staff) {
@@ -1365,12 +1364,13 @@
                                         @endphp
 
                                         @foreach ($sortedStaffs as $data)
-                                            <div class="col-lg-2 col-sm-6 mt-2">
+                                        <div class="d-flex">
+                                            <div class="w-125px mt-2">
                                                 <div class="fw-semibold text-start ps-xxl-10 ps-lg-10 ps-md-3">
                                                     {{ $data['abbr'] }}
                                                 </div>
                                             </div>
-                                            <div class="col-lg-10 col-sm-6 mt-2">
+                                            <div class="mt-2">
                                                 @if (isset($staff_option) && $staff_option->field_name === 'name')
                                                     <div class="staffName h-25px">
                                                         {{ $data['employees']->implode(', ') }}
@@ -1381,6 +1381,7 @@
                                                     </div>
                                                 @endif
                                             </div>
+                                        </div>
                                         @endforeach
 
 
