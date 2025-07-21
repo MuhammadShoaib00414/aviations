@@ -781,11 +781,11 @@
                     timeline.redraw();
                     updateFlightTracker(data);
 
-                    // if (data.styles) {
-                    //     var styleTag = document.createElement('style');
-                    //     styleTag.innerHTML = data.styles;
-                    //     document.head.appendChild(styleTag);
-                    // }
+                    if (data.styles) {
+                        var styleTag = document.createElement('style');
+                        styleTag.innerHTML = data.styles;
+                        document.head.appendChild(styleTag);
+                    }
 
                 }
                 $('#loader').hide();
