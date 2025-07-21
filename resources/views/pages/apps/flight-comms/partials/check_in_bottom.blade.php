@@ -3394,7 +3394,7 @@
                         <th colspan="2" class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
                             TRANSIT
                         </th>
-                        <th colspan="1" class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
+                        <th colspan="2" class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
                             TOTAL
                         </th>
                     </tr>
@@ -3412,7 +3412,8 @@
                         <td class="text-center fs-8 border-0">WT</td>
                         <td class="text-center fs-8 border-0 ps-5">PCS</td>
                         <td class="text-center fs-8 border-0">WT</td>
-                        <td class="text-center fs-8 border-0"></td>
+                        <td class="text-center fs-8 border-0 ps-5">PCS</td>
+                        <td class="text-center fs-8 border-0">WT</td>
                     </tr>
                     <tbody>
                     <tr class="h-30px">
@@ -3557,14 +3558,55 @@
                             @endphp
                         </td>
 
-
                         <td class="ps-3">
+                            @php
+                                $cargo_pcs = $flight_details['flight']['cargo_pcs'] ?? 0;
+                                $baggage_pcs = $flight_details['flight']['baggage_pcs'] ?? 0;
+                                $mail_pcs = $flight_details['flight']['mail_pcs'] ?? 0;
+                                $eic_pcs = $flight_details['flight']['eic_pcs'] ?? 0;
+                                $transit_pcs = $flight_details['flight']['transit_pcs'] ?? 0;
+
+                                // Clean and convert to float
+                                $total =
+                                    floatval(str_replace(',', '', $cargo_pcs)) +
+                                    floatval(str_replace(',', '', $baggage_pcs)) +
+                                    floatval(str_replace(',', '', $mail_pcs)) +
+                                    floatval(str_replace(',', '', $eic_pcs)) +
+                                    floatval(str_replace(',', '', $transit_pcs));
+
+                                $formatted_total = number_format($total);
+                            @endphp
                             <input type="text" name="text" autocomplete="off"
-                                   value="{{ $payload_total }}" id="payload_total"
+                                   value="{{ $formatted_total }}" id="payload_total"
                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                    disabled oninput="formatNumber(this)">
-
                         </td>
+
+                        <td class="ps-3">
+                            @php
+                                $cargo    = $flight_details['flight']['cargo'] ?? 0;
+                                $baggage  = $flight_details['flight']['baggage'] ?? 0;
+                                $mail     = $flight_details['flight']['mail'] ?? 0;
+                                $eic      = $flight_details['flight']['eic'] ?? 0;
+                                $transit  = $flight_details['flight']['transit'] ?? 0;
+
+                                // Calculate total after stripping commas and casting to float
+                                $total =
+                                    floatval(str_replace(',', '', $cargo)) +
+                                    floatval(str_replace(',', '', $baggage)) +
+                                    floatval(str_replace(',', '', $mail)) +
+                                    floatval(str_replace(',', '', $eic)) +
+                                    floatval(str_replace(',', '', $transit));
+
+                                // Format total with commas
+                                $formatted_WTtotal = number_format($total);
+                            @endphp
+                            <input type="text" name="text" autocomplete="off"
+                                   value="{{ $formatted_WTtotal }}" id="payload_total"
+                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
+                                   disabled oninput="formatNumber(this)">
+                        </td>
+
                     </tr>
                     <tr class="h-30px">
                         @if ($flight_details['flight']['sector_ldm'] != '[]')
@@ -3745,6 +3787,22 @@
                             @endforeach
                         @else
                             <td class="text-center">
+                                <input type="text" name="text" autocomplete="off"
+                                       class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
+                                       value="-" disabled>
+                            </td>
+                        @endif
+
+                        @if ($flight_details['flight']['sector_ldm'] != '[]')
+                            @foreach ($flight_details['flight']['sector_ldm'] as $item)
+                                <td class="ps-3">
+                                    <input type="text" name="text"
+                                           value="{{ $item->total_dead_weight }}" autocomplete="off"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8">
+                                </td>
+                            @endforeach
+                        @else
+                            <td class="ps-3">
                                 <input type="text" name="text" autocomplete="off"
                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                        value="-" disabled>
@@ -3974,26 +4032,56 @@
                         </td>
                         <td class="ps-3">
                             @php
-                                $total_value = 0;
-                                if (
-                                    !empty($flight_details['flight']['sector_ldm']) &&
-                                    $flight_details['flight']['sector_ldm'] != '-'
-                                ) {
-                                    foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                        $total_value += is_numeric($item['total_dead_weight'])
-                                            ? $item['total_dead_weight']
-                                            : 0;
-                                    }
-                                }
-                                $total_value += is_numeric($flight_details['flight']['cmp_total_wt'])
-                                    ? $flight_details['flight']['cmp_total_wt']
-                                    : 0;
+                                $cargo_pcs = $flight_details['flight']['cargo_pcs'] ?? 0;
+                                $baggage_pcs = $flight_details['flight']['baggage_pcs'] ?? 0;
+                                $mail_pcs = $flight_details['flight']['mail_pcs'] ?? 0;
+                                $eic_pcs = $flight_details['flight']['eic_pcs'] ?? 0;
+                                $transit_pcs = $flight_details['flight']['transit_pcs'] ?? 0;
+
+                                // Clean and convert to float
+                                $total =
+                                    floatval(str_replace(',', '', $cargo_pcs)) +
+                                    floatval(str_replace(',', '', $baggage_pcs)) +
+                                    floatval(str_replace(',', '', $mail_pcs)) +
+                                    floatval(str_replace(',', '', $eic_pcs)) +
+                                    floatval(str_replace(',', '', $transit_pcs));
+
+                                $formatted_total = number_format($total);
                             @endphp
                             <input type="text" name="text" autocomplete="off" id="all_payload_total"
-                                   value="{{ $payload_total }}"
+                                   value="{{ $formatted_total }}"
                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
                                    disabled oninput="formatNumber(this)">
                         </td>
+
+                        <td class="ps-3">
+                            @php
+                                $cargo    = $flight_details['flight']['cargo'] ?? 0;
+                                $baggage  = $flight_details['flight']['baggage'] ?? 0;
+                                $mail     = $flight_details['flight']['mail'] ?? 0;
+                                $eic      = $flight_details['flight']['eic'] ?? 0;
+                                $transit  = $flight_details['flight']['transit'] ?? 0;
+
+                                // Calculate total after stripping commas and casting to float
+                                $total =
+                                    floatval(str_replace(',', '', $cargo)) +
+                                    floatval(str_replace(',', '', $baggage)) +
+                                    floatval(str_replace(',', '', $mail)) +
+                                    floatval(str_replace(',', '', $eic)) +
+                                    floatval(str_replace(',', '', $transit));
+
+                                // Format total with commas
+                                $formatted_WTtotal = number_format($total);
+                            @endphp
+                            <input type="text" name="text" autocomplete="off" id="all_payload_total"
+                                   value="{{ $formatted_WTtotal }}"
+                                   class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
+                                   disabled oninput="formatNumber(this)">
+
+                        </td>
+
+
+                        
 
                     </tr>
                     </tbody>
