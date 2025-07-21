@@ -356,7 +356,7 @@
                     class="row d-flex align-items-center px-0 flightCommsLowerTab text-dark fw-bold border-0 m-2 my-0 rounded pb-0">
                     <div class="col-lg-10 col-md-12 col-sm-6 px-0">
                         <div class="d-flex align-items-center mt-2">
-                            <ul class="nav nav-tabs nav-line-tabs mt-0" role="tablist">
+                            <ul class="nav nav-tabs nav-line-tabs mt-0" role="tablist" id="flightCommsTabs">
                                 @can('TRC View')
                                     <li class="nav-item-inner" role="presentation">
                                         <a role="tab" aria-selected="false" href="#trc" data-bs-toggle="tab"
@@ -436,7 +436,7 @@
                     </div>
                     <div class="col-lg-2 col-sm-6 pe-0">
                         <div class="d-flex  float-end">
-                            <button id="chatSaveChangesTop"
+                            <button
                                 class="submitButton chatSaveChangesTop saveChangesBtn submitButton-green w-100px ">Save
                                 Changes
                             </button>
