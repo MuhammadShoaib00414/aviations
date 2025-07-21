@@ -373,7 +373,7 @@ class StaffWatchController extends Controller
         $response['end_visible_period']         = $endDate;
         $response['jsonData']                   = $jsonData;
         $response['flights']                    = $flights;
-        $response['colorMap']                   = $colorMap ?? 'bg-#0a8566';
+        //$response['colorMap']                   = $colorMap ?? 'bg-#0a8566';
         // $response['styles']                      = $css;
         $response['success']                    = true;
 
