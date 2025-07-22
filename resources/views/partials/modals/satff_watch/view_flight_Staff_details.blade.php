@@ -84,12 +84,15 @@
     }
 
     .fc .fc-daygrid-block-event .fc-event-title {
-        padding: 0.25rem 0.25rem;
+        padding: 0.25rem 0rem;
         width: 100% !important;
         text-align: center;
         font-weight: bold;
+        font-size: 8px !important
     }
-
+    .fc-direction-ltr .fc-daygrid-event.fc-event-end, .fc-direction-ltr .fc-daygrid-event.fc-event-start {
+        margin: 0px !important;
+    }
     .editSla {
         cursor: pointer;
     }

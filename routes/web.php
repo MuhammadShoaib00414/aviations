@@ -122,11 +122,7 @@ use App\Http\Controllers\Admin\LogsController;
 use App\Http\Controllers\GenderController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
-use App\Http\Controllers\HRM\PayRollHourController;
 use App\Http\Controllers\Occ\PaxReportController;
-use App\Http\Controllers\Occ\PaxTransferReportController;
-use App\Http\Controllers\Occ\SCMReportController;
-use App\Http\Controllers\Occ\ULDReportController;
 
 Route::get('/realtime-chat/{flightId}', function ($flightId) {
     return view('chat.realtime', compact('flightId'));
@@ -134,7 +130,9 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
 
 
 Route::get('/testing', function () {
-    $im = \App\Models\Admin\IMAPMsgs::where('id',72660)->first();
+    // flightSequenceByFlightNumber2("2025-07-21");
+    // die();
+    $im = \App\Models\Admin\IMAPMsgs::where('id',75936)->first();
 
     createFlightSchedule($im);
     dd(1);
@@ -573,20 +571,9 @@ Route::middleware(['authenticate.both'])->group(function () {
         // Route::get('/getMonthButtonsAndThead', [LeaveController::class, 'getMonthButtonsAndTheadData'])->name('hrm.getMonthButtonsAndThead');
         // Route::view('/Pax-report', 'pages.apps.occ.pax-report')->name('occ.pax-report');
         Route::view('/Pax-detailed-report', 'pages.apps.occ.pax-detailed')->name('occ.pax-detailed-report');
-
-        // Pax Transfer Report Route
-        Route::get('/Pax-transfer-report', [PaxTransferReportController::class, 'index'])->name('occ.pax-transfer-report');
-
-        // Route::view('/Pax-transfer-report', 'pages.apps.occ.pax-transfer-report')->name('occ.pax-transfer-report');
-
-        // SCM Report Route
-        Route::get('/Scm-report', [SCMReportController::class, 'index'])->name('occ.Scm-report');
-
-        // ULD Report Route
-        Route::get('/Uld-report', [ULDReportController::class, 'index'])->name('occ.Uld-report');
-
-        // Route::view('/Scm-report', 'pages.apps.occ.scm-report')->name('occ.Scm-report');
-        // Route::view('/Uld-report', 'pages.apps.occ.uld-report')->name('occ.Uld-report');
+        Route::view('/Pax-transfer-report', 'pages.apps.occ.pax-transfer-report')->name('occ.pax-transfer-report');
+        Route::view('/Scm-report', 'pages.apps.occ.scm-report')->name('occ.Scm-report');
+        Route::view('/Uld-report', 'pages.apps.occ.uld-report')->name('occ.Uld-report');
 
 
         // Pax Report Routes
@@ -795,11 +782,7 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::resource('department-organisation', OrganizationController::class)->middleware('can:Department Organization');
                 Route::resource('leave-type', LeaveTypeController::class);
                 Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Public Holiday');
-
-                // PayRoll Hour Route
-                Route::get('/payroll-hours/report', [PayRollHourController::class, 'index'])->name('hr.Payroll');
-
-                // Route::view('/payroll-hours/report', 'pages.apps.hr-module.payroll.payroll-hours-report')->name('hr.Payroll');
+                Route::view('/payroll-hours/report', 'pages.apps.hr-module.payroll.payroll-hours-report')->name('hr.Payroll');
                 Route::resource('department-positions', PositionController::class);
                 Route::resource('leave-hierarchy', LeaveHierarchyController::class);
 

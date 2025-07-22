@@ -1041,138 +1041,152 @@
                 <div class="mt-n3 ps-1 ms-6 bg-white fs-8 w-45px">
                     Payload
                 </div>
-                <div class="d-flex justify-content-center">
+                <div class="d-flex justify-content-xxl-center">
                     <table>
                         <thead>
                             <tr>
                                 <th colspan="2"
-                                    class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
+                                    class="text-center border-bottom border-dark fs-xxl-7 fs-9 py-0 fw-semibold">
                                     CARGO
                                 </th>
                                 <th colspan="2"
-                                    class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
+                                    class="text-center border-bottom border-dark fs-xxl-7 fs-9 py-0 fw-semibold">
                                     BAG
                                 </th>
                                 <th colspan="2"
-                                    class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
+                                    class="text-center border-bottom border-dark fs-xxl-7 fs-9 py-0 fw-semibold">
                                     MAIL
                                 </th>
                                 <th colspan="2"
-                                    class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
+                                    class="text-center border-bottom border-dark fs-xxl-7 fs-9 py-0 fw-semibold">
                                     EIC
                                 </th>
                                 <th colspan="2"
-                                    class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
+                                    class="text-center border-bottom border-dark fs-xxl-7 fs-9 py-0 fw-semibold">
                                     TRANSIT
                                 </th>
                                 <th colspan="1"
-                                    class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
+                                    class="text-center border-bottom border-dark fs-xxl-7 fs-9 py-0 fw-semibold">
                                     TOTAL
                                 </th>
                             </tr>
                             <tr class="fw-normal">
-                                <td class="text-center fs-8 border-0">PCS</td>
-                                <td class="text-center fs-8 border-0">WT</td>
-                                <td class="text-center fs-8 border-0 ps-lg-2">PCS</td>
-                                <td class="text-center fs-8 border-0">WT</td>
-                                <td class="text-center fs-8 border-0 ps-lg-2">PCS</td>
-                                <td class="text-center fs-8 border-0">WT</td>
-                                <td class="text-center fs-8 border-0 ps-lg-2">PCS</td>
-                                <td class="text-center fs-8 border-0">WT</td>
-                                <td class="text-center fs-8 border-0 ps-lg-2">PCS</td>
-                                <td class="text-center fs-8 border-0">WT</td>
-                                <td class="text-center fs-8 border-0"></td>
+                                <td class="text-center fs-xxl-7 fs-9 border-0">PCS</td>
+                                <td class="text-center fs-xxl-7 fs-9 border-0">WT</td>
+                                <td class="text-center fs-xxl-7 fs-9 border-0 ps-lg-2">PCS</td>
+                                <td class="text-center fs-xxl-7 fs-9 border-0">WT</td>
+                                <td class="text-center fs-xxl-7 fs-9 border-0 ps-lg-2">PCS</td>
+                                <td class="text-center fs-xxl-7 fs-9 border-0">WT</td>
+                                <td class="text-center fs-xxl-7 fs-9 border-0 ps-lg-2">PCS</td>
+                                <td class="text-center fs-xxl-7 fs-9 border-0">WT</td>
+                                <td class="text-center fs-xxl-7 fs-9 border-0 ps-lg-2">PCS</td>
+                                <td class="text-center fs-xxl-7 fs-9 border-0">WT</td>
+                                <td class="text-center fs-xxl-7 fs-9 border-0 ps-lg-2">PCS</td>
+                                <td class="text-center fs-xxl-7 fs-9 border-0">WT</td>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td>
                                     <div
-                                        class="input-field w-xxl-35px w-lg-25px h-20px border-0 ms-1 greysmallFeild text-center">
+                                        class="input-field w-xxl-35px w-lg-25px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
                                         {{ $flight_details['flight']['cargo_pcs'] }}
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild text-center">
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
                                         {{ $flight_details['flight']['cargo'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div
-                                        class="input-field w-xxl-35px w-lg-25px h-20px border-0 ms-1 greysmallFeild text-center">
+                                        class="input-field w-xxl-35px w-lg-25px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
                                         {{ $flight_details['flight']['baggage_pcs'] }}
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild text-center">
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
                                         {{ $flight_details['flight']['baggage'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div
-                                        class="input-field w-xxl-35px w-lg-25px h-20px border-0 ms-1 greysmallFeild text-center">
+                                        class="input-field w-xxl-35px w-lg-25px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
                                         {{ $flight_details['flight']['mail_pcs'] }}
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild text-center">
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
                                         {{ $flight_details['flight']['mail'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div
-                                        class="input-field w-xxl-35px w-lg-25px h-20px border-0 ms-1 greysmallFeild text-center">
+                                        class="input-field w-xxl-35px w-lg-25px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
                                         {{ $flight_details['flight']['eic_pcs'] }}
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild text-center">
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
                                         {{ $flight_details['flight']['eic'] }}
                                     </div>
                                 </td>
                                 <td>
                                     <div
-                                        class="input-field w-xxl-35px w-lg-25px h-20px border-0 ms-1 greysmallFeild text-center">
+                                        class="input-field w-xxl-35px w-lg-25px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
                                         {{ $flight_details['flight']['transit_pcs'] }}
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild text-center">
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
                                         {{ $flight_details['flight']['transit'] }}
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild text-center">
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
                                         @php
-                                            $cargo_pcs = $flight_details['flight']['cargo_pcs'] ?? '';
-                                            $cargo = $flight_details['flight']['cargo'] ?? '';
-                                            $baggage_pcs = $flight_details['flight']['baggage_pcs'] ?? '';
-                                            $baggage = $flight_details['flight']['baggage'] ?? '';
-                                            $mail_pcs = $flight_details['flight']['mail_pcs'] ?? '';
-                                            $mail = $flight_details['flight']['mail'] ?? '';
-                                            $eic_pcs = $flight_details['flight']['eic_pcs'] ?? '';
-                                            $eic = $flight_details['flight']['eic'] ?? '';
-                                            $transit_pcs = $flight_details['flight']['transit_pcs'] ?? '';
-                                            $transit = $flight_details['flight']['transit'] ?? '';
+                                            $cargo_pcs = $flight_details['flight']['cargo_pcs'] ?? 0;
+                                            $baggage_pcs = $flight_details['flight']['baggage_pcs'] ?? 0;
+                                            $mail_pcs = $flight_details['flight']['mail_pcs'] ?? 0;
+                                            $eic_pcs = $flight_details['flight']['eic_pcs'] ?? 0;
+                                            $transit_pcs = $flight_details['flight']['transit_pcs'] ?? 0;
 
-                                            // Calculate total
+                                            // Clean and convert to float
                                             $total =
-                                                floatval(str_replace(',', '', $cargo_pcs ?? 0)) +
-                                                floatval(str_replace(',', '', $cargo ?? 0)) +
-                                                floatval(str_replace(',', '', $baggage_pcs ?? 0)) +
-                                                floatval(str_replace(',', '', $baggage ?? 0)) +
-                                                floatval(str_replace(',', '', $mail_pcs ?? 0)) +
-                                                floatval(str_replace(',', '', $mail ?? 0)) +
-                                                floatval(str_replace(',', '', $eic_pcs ?? 0)) +
-                                                floatval(str_replace(',', '', $eic ?? 0)) +
-                                                floatval(str_replace(',', '', $transit_pcs ?? 0)) +
-                                                floatval(str_replace(',', '', $transit ?? 0));
+                                                floatval(str_replace(',', '', $cargo_pcs)) +
+                                                floatval(str_replace(',', '', $baggage_pcs)) +
+                                                floatval(str_replace(',', '', $mail_pcs)) +
+                                                floatval(str_replace(',', '', $eic_pcs)) +
+                                                floatval(str_replace(',', '', $transit_pcs));
 
-                                            // Format total with commas
                                             $formatted_total = number_format($total);
                                         @endphp
 
                                         {{ $formatted_total }}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
+                                        @php
+                                            $cargo    = $flight_details['flight']['cargo'] ?? 0;
+                                            $baggage  = $flight_details['flight']['baggage'] ?? 0;
+                                            $mail     = $flight_details['flight']['mail'] ?? 0;
+                                            $eic      = $flight_details['flight']['eic'] ?? 0;
+                                            $transit  = $flight_details['flight']['transit'] ?? 0;
+
+                                            // Calculate total after stripping commas and casting to float
+                                            $total =
+                                                floatval(str_replace(',', '', $cargo)) +
+                                                floatval(str_replace(',', '', $baggage)) +
+                                                floatval(str_replace(',', '', $mail)) +
+                                                floatval(str_replace(',', '', $eic)) +
+                                                floatval(str_replace(',', '', $transit));
+
+                                            // Format total with commas
+                                            $formatted_WTtotal = number_format($total);
+                                        @endphp
+
+                                        {{ $formatted_WTtotal }}
                                     </div>
                                 </td>
                             </tr>
