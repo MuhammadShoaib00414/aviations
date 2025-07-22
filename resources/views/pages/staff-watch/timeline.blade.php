@@ -953,84 +953,84 @@
         }
 
 
-        function staffToggleClassOnScrollDirection({
-            selector,
-            className = 'active',
-            threshold = 0,
-            repeatClone = true
-        }) {
-            const original = document.querySelector(selector);
-            if (!original) {
-                console.warn(`Element not found for selector: ${selector}`);
-                return;
-            }
+        // function staffToggleClassOnScrollDirection({
+        //     selector,
+        //     className = 'active',
+        //     threshold = 0,
+        //     repeatClone = true
+        // }) {
+        //     const original = document.querySelector(selector);
+        //     if (!original) {
+        //         console.warn(`Element not found for selector: ${selector}`);
+        //         return;
+        //     }
 
-            let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
-            let clone = null;
-            let cloneInterval = null;
+        //     let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
+        //     let clone = null;
+        //     let cloneInterval = null;
 
-            const rect = original.getBoundingClientRect();
-            const leftPos = rect.left + window.scrollX;
-            const widthPos = rect.width;
+        //     const rect = original.getBoundingClientRect();
+        //     const leftPos = rect.left + window.scrollX;
+        //     const widthPos = rect.width;
 
-            const createClone = () => {
-                const newClone = original.cloneNode(true); // deep clone
-                newClone.classList.add(className);
-                newClone.classList.add('isclone');
-                newClone.style.position = 'fixed';
-                newClone.style.top = '0';
-                newClone.style.left = `${leftPos}px`;
-                newClone.style.width = `${widthPos}px`;
-                newClone.style.zIndex = '100';
-                newClone.style.color = 'red';
-                newClone.style.overflow = 'hidden';
-                newClone.style.pointerEvents = 'none';
-                document.body.appendChild(newClone);
-            };
+        //     const createClone = () => {
+        //         const newClone = original.cloneNode(true); // deep clone
+        //         newClone.classList.add(className);
+        //         newClone.classList.add('isclone');
+        //         newClone.style.position = 'fixed';
+        //         newClone.style.top = '0';
+        //         newClone.style.left = `${leftPos}px`;
+        //         newClone.style.width = `${widthPos}px`;
+        //         newClone.style.zIndex = '100';
+        //         newClone.style.color = 'red';
+        //         newClone.style.overflow = 'hidden';
+        //         newClone.style.pointerEvents = 'none';
+        //         document.body.appendChild(newClone);
+        //     };
 
-            const removeAllClones = () => {
-                document.querySelectorAll('.isclone').forEach(el => el.remove());
-                clone = null;
-            };
+        //     const removeAllClones = () => {
+        //         document.querySelectorAll('.isclone').forEach(el => el.remove());
+        //         clone = null;
+        //     };
 
-            window.addEventListener('scroll', () => {
-                const currentScroll = window.scrollY || document.documentElement.scrollTop;
+        //     window.addEventListener('scroll', () => {
+        //         const currentScroll = window.scrollY || document.documentElement.scrollTop;
 
-                if (currentScroll > lastScrollTop && currentScroll > threshold) {
-                    // Scrolling down - create a clone if it doesn't exist
-                    if (!clone) {
-                        clone = original.cloneNode(true);
-                        clone.classList.add(className);
-                        clone.classList.add('isclone');
-                        clone.style.position = 'fixed';
-                        clone.style.top = '0';
-                        clone.style.left = `${leftPos}px`;
-                        clone.style.width = `${widthPos}px`;
-                        clone.style.zIndex = '100';
-                        clone.style.color = 'red';
-                        clone.style.overflow = 'hidden';
-                        clone.style.pointerEvents = 'none';
-                        document.body.appendChild(clone);
+        //         if (currentScroll > lastScrollTop && currentScroll > threshold) {
+        //             // Scrolling down - create a clone if it doesn't exist
+        //             if (!clone) {
+        //                 clone = original.cloneNode(true);
+        //                 clone.classList.add(className);
+        //                 clone.classList.add('isclone');
+        //                 clone.style.position = 'fixed';
+        //                 clone.style.top = '0';
+        //                 clone.style.left = `${leftPos}px`;
+        //                 clone.style.width = `${widthPos}px`;
+        //                 clone.style.zIndex = '100';
+        //                 clone.style.color = 'red';
+        //                 clone.style.overflow = 'hidden';
+        //                 clone.style.pointerEvents = 'none';
+        //                 document.body.appendChild(clone);
 
-                        // Start interval cloning if enabled
-                        if (repeatClone && !cloneInterval) {
-                            cloneInterval = setInterval(() => {
-                                createClone();
-                            }, 100);
-                        }
-                    }
-                } else if (currentScroll <= threshold) {
-                    // Scrolling up or back to threshold - remove all clones
-                    removeAllClones();
+        //                 // Start interval cloning if enabled
+        //                 if (repeatClone && !cloneInterval) {
+        //                     cloneInterval = setInterval(() => {
+        //                         createClone();
+        //                     }, 100);
+        //                 }
+        //             }
+        //         } else if (currentScroll <= threshold) {
+        //             // Scrolling up or back to threshold - remove all clones
+        //             removeAllClones();
 
-                    if (cloneInterval) {
-                        clearInterval(cloneInterval);
-                        cloneInterval = null;
-                    }
-                }
+        //             if (cloneInterval) {
+        //                 clearInterval(cloneInterval);
+        //                 cloneInterval = null;
+        //             }
+        //         }
 
-                lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-            });
-        }
+        //         lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+        //     });
+        // }
     </script>
 @endpush
