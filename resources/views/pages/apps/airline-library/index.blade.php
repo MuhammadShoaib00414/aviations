@@ -113,14 +113,14 @@
     {{-- Second Child --}}
     <div class="tab-content ">
         <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
-            <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subfoldersTabList">
+            <ul class="nav nav-tabs nav-line-tabs border-0 mt-2" role="tablist" id="subfoldersTabList">
             </ul>
         </div>
     </div>
     {{-- Third Child --}}
     <div class="tab-content ">
         <div class="tab-pane fade  show active" id="subsfoldersTab" role="tabpanel">
-            <ul class="nav nav-tabs nav-line-tabs border-0 ms-6" role="tablist" id="subChildfoldersTabList">
+            <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subChildfoldersTabList">
             </ul>
         </div>
     </div>

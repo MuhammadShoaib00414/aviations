@@ -8424,6 +8424,8 @@ if (!function_exists('updateFlight')) {
 
                             if ($new_callsign) {
                                 if ($flight->airline_id == 98 || $flight->airline_id == 99) {
+                                    $update_data['flight_info'] = $flight->flight_info;
+
                                     if (str_starts_with($new_callsign, 'EJU') && !str_starts_with($flight->flight_info, "EC")) {
                                         $update_data['flight_info'] = 'EC' . substr($flight->flight_info, 2);
                                         $flightNumberChange = true;
@@ -8435,6 +8437,16 @@ if (!function_exists('updateFlight')) {
                                         $result['old_flight_info'] = $flight->flight_info;
                                         $result['flight_info'] = $update_data['flight_info'];
                                     }
+
+                                    if (str_starts_with($update_data['flight_info'], "EC")) {
+                                        $update_data['airline_id']  =  98;
+                                        $result['airline_id'] = 98;
+                                    } elseif (str_starts_with($update_data['flight_info'], "U2")) {
+                                        $update_data['airline_id']  =  99;
+                                        $result['airline_id'] = 99;
+                                    }
+
+
                                 }
 
                                 $update_data['call_sign'] = $new_callsign;
@@ -13225,7 +13237,10 @@ if (!function_exists('insertCRFFlight')) {
                             }
                             \Log::info($flight_info.' '.$flight_date.' csrf flight already exist');
                         }
+
                     }
+                    dispatch(new \App\Jobs\UpdateFutureFlightJob())->onQueue('update-future-flights');
+                    
                 }
             }
         } catch (Exception $e) {
