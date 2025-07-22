@@ -76,8 +76,7 @@
                 <button type="button" class="ms-lg-2 btn btn-primary btn-sm apply-selected-btn">Apply</button>
             </div>
 
-            <br>
-            <div class="d-flex justify-content-end">
+            <div class="d-flex justify-content-end mt-2">
                 <label class="w-150px">Type</label>
                 <select name="group_type" class="w-150px input rounded h-30px ms-lg-2">
                     <option value="" selected>Select</option>

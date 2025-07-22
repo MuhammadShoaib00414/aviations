@@ -58,7 +58,7 @@
                 <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px" id="deleteAllCheckedFN">Delete
                     selected flight numbers</button>
             </div>
-            <div class="col pe-8">
+            <div class="col pe-3">
                 <div class="d-flex justify-content-end">
                     <label class="w-100px pt-1">Flight Type</label>
                     <select name="flight_type" id="FlightTypeApply" class="w-150px input rounded h-30px ms-lg-2">

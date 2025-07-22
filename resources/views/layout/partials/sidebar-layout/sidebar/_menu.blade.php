@@ -467,27 +467,6 @@
         @php
         }
         @endphp
-
-
-        // <!-- @php
-        // $module = \App\Models\Module::where('name','User Admin')->with(['childModules.permission'])->first();
-        // $user = auth()->user();
-        // $hasPermission = $user->hasPermissionTo($module->name) ||
-        // $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-        // if($hasPermission){
-        // @endphp
-        // <div class="menu-item pt-1">
-        //     <a class="menu-link border border-light pe-2 rounded-0" href="{{url('User-Modules')}}"
-        //         target="_blank">
-        //         <span class="menu-bullet ms-8">
-        //             <span class="bullet bullet-dot"></span>
-        //         </span>
-        //         <span class="menu-title">User Modules</span>
-        //     </a>
-        // </div>
-        // @php
-        // }
-        // @endphp -->
     </div>
 </div>
 @php
@@ -500,10 +479,7 @@ $user = auth()->user();
 $hasPermission = $user->hasPermissionTo($module->name) ||
     $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
 
-// Check if any child route is active for the Finance module
 $isActiveFinanceParent = request()->is('Billing-Report') || request()->is('Billing-Report-2') || request()->routeIs('assets');
-
-// Check if Billing Reports submenu should be open
 $isActiveBillingReports = request()->is('Billing-Report') || request()->is('Billing-Report-2') ;
 @endphp
 
@@ -1206,7 +1182,6 @@ if($hasPermission){
                 @endphp
                 <div class="menu-item pt-1">
                     <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('Delay-codes') ? 'active' : '' }}"
-                    // <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('comments') ? 'active' : '' }}"
                         href="{{url('Delay-codes')}}"
                         target="_blank">
                         <span class="menu-bullet ms-8">
