@@ -132,7 +132,7 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
 Route::get('/testing', function () {
     // flightSequenceByFlightNumber2("2025-07-21");
     // die();
-    $im = \App\Models\Admin\IMAPMsgs::where('id',75936)->first();
+    $im = \App\Models\Admin\IMAPMsgs::where('id',75956)->first();
 
     createFlightSchedule($im);
     dd(1);
@@ -239,6 +239,7 @@ Route::get('sync-aircraft-types', [ApiTestingController::class, 'syncAircraftTyp
 Route::get('read-excel', [ApiTestingController::class, 'readExcel'])->name('readExcel');
 Route::get('imap-message-parse', [ApiTestingController::class, 'imapMessageParse'])->name('imapMessageParse');
 Route::get('delete-raw-flights', [ApiTestingController::class, 'deleteRawFlights'])->name('deleteRawFlights');
+Route::get('delete-duplicate/{id}', [ApiTestingController::class, 'deleteDuplicateFlight'])->name('deleteDuplicateFlight');
 Route::get('auto-schedule', [ApiTestingController::class, 'autoSchedule'])->name('autoSchedule');
 // Route::get('flight-aware', function () {
 //     $n = Carbon::now();
