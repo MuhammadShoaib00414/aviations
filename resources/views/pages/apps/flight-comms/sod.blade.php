@@ -208,12 +208,16 @@
                                                 // Get the difference in hours and minutes
                                                 $diffInHoursAndMinutesPLN = $timeOut->diff($timeIn)->format('%h:%i');
 
-                                                $timeInACT = Carbon::parse($emp->time_in);
-                                                $timeOutACT = Carbon::parse($emp->time_out);
-                                                // Get the difference in hours and minutes
-                                                $diffInHoursAndMinutesACT = $timeOutACT
-                                                    ->diff($timeInACT)
-                                                    ->format('%h:%i');
+
+                                                if ($emp->actual_time_in && $emp->actual_time_out) {
+                                                    $timeInACT = Carbon::parse($emp->actual_time_in);
+                                                    $timeOutACT = Carbon::parse($emp->actual_time_out);
+                                                    $diffInHoursAndMinutesACT = $timeOutACT->diff($timeInACT)->format('%h:%i');
+                                                } else {
+                                                    $diffInHoursAndMinutesACT = ''; // or 'N/A'
+                                                }
+
+
                                             @endphp
 
                                             <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;"
