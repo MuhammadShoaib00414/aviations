@@ -8440,8 +8440,10 @@ if (!function_exists('updateFlight')) {
 
                                     if (str_starts_with($update_data['flight_info'], "EC")) {
                                         $update_data['airline_id']  =  98;
+                                        $result['airline_id'] = 98;
                                     } elseif (str_starts_with($update_data['flight_info'], "U2")) {
                                         $update_data['airline_id']  =  99;
+                                        $result['airline_id'] = 99;
                                     }
 
 
