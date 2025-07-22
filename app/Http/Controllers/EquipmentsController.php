@@ -405,6 +405,51 @@ class EquipmentsController extends Controller
             //     ]);
             // }
 
+            // Save User Activity Here
+
+            $AuthorisedBy = $request->filled('authorised_by') ? HRMEmployee::where('id', $request->input('authorised_by'))->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $OrderedBy = $request->filled('order_by') ? HRMEmployee::where('id', $request->input('order_by'))->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $ReceivedBy = $request->filled('receive_by') ? HRMEmployee::where('id', $request->input('receive_by'))->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+
+
+
+            $CreatedValue = [
+                ['key' => 'Equipment Type', 'value' =>  $equipmentType != null ? ucwords($equipmentType->name) : 'N/A'],
+                ['key' => 'Equipment ID', 'value' =>  $equipment_id ? $equipment_id : 'N/A'],
+                ['key' => 'Manually Equipment ID', 'value' =>  $request->filled('manual_equipment_id') ? $request->input('manual_equipment_id') : 'N/A'],
+                ['key' => 'Equipment Name', 'value' =>  $request->filled('Equipment_name') ? $request->input('Equipment_name') : 'N/A'],
+                ['key' => 'Company Name', 'value' =>  $request->filled('Company_name') ? $request->input('Company_name') : 'N/A'],
+                ['key' => 'Model', 'value' =>  $request->filled('Model') ? $request->input('Model') : 'N/A'],
+                ['key' => 'Serial Number', 'value' =>  $request->filled('Serial_number') ? $request->input('Serial_number') : 'N/A'],
+                ['key' => 'Registration Number', 'value' =>  $request->filled('Registration_number') ? $request->input('Registration_number') : 'N/A'],
+                ['key' => 'QR Code', 'value' =>  $request->filled('QR_code') ? $request->input('QR_code') : 'N/A'],
+                ['key' => 'Purchase Date', 'value' =>  $request->filled('Purchase_date') ? Carbon::parse($request->input('Purchase_date'))->format('Y m d') : 'N/A'],
+                ['key' => 'Warranty Date', 'value' =>  $request->filled('Warranty_date') ? Carbon::parse($request->input('Warranty_date'))->format('Y m d') : 'N/A'],
+                ['key' => 'Authorised By', 'value' =>  $AuthorisedBy != null ? ($AuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($AuthorisedBy->position?->name ?? '') . ' | ' . $AuthorisedBy->name : 'N/A'],
+                ['key' => 'Ordered By', 'value' =>  $OrderedBy != null ? ($OrderedBy->airport?->iata_code ?? '') . ' | ' . ($OrderedBy->position?->name ?? '') . ' | ' . $OrderedBy->name : 'N/A'],
+                ['key' => 'Received By', 'value' =>  $ReceivedBy != null ? ($ReceivedBy->airport?->iata_code ?? '') . ' | ' . ($ReceivedBy->position?->name ?? '') . ' | ' . $ReceivedBy->name : 'N/A'],
+                ['key' => 'Year Of Manufacture', 'value' =>  $request->filled('year_of_manufacture') ? $request->input('year_of_manufacture') : 'N/A'],
+                ['key' => 'Details', 'value' =>  $request->filled('details') ? $request->input('details') : 'N/A'],
+                ['key' => 'Fuel Type', 'value' =>  $request->filled('fuel_type') ? $request->input('fuel_type') : 'N/A'],
+                ['key' => 'Operation Use', 'value' =>  $request->filled('operational_use')  ? $request->input('operational_use') : 'N/A'],
+                ['key' => 'Purchase Cost', 'value' =>  $request->filled('purchase_cost')  ? $request->input('purchase_cost') : 'N/A'],
+                ['key' => 'Current Value', 'value' =>  $request->filled('current_value')  ? $request->input('current_value') : 'N/A'],
+                ['key' => 'Asset Life Span', 'value' =>  $request->filled('asset_life_span')  ? $request->input('asset_life_span') . " Years" : 'N/A'],
+
+            ];
+
+            $module = Module::where('name', 'Equipment List')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  $request->filled('Equipment_name') ? $request->input('Equipment_name') : '',
+                ]
+            );
+
             Flasher::addSuccess('Equipment has been Created');
 
             return response()->json([
@@ -652,6 +697,69 @@ class EquipmentsController extends Controller
             // Update asset status
             Equipment::findOrFail($equipmentId)->update(['equipment_status' => 'In Use']);
 
+
+
+            // Save User Activity Here
+
+            $AuthorisedBy = $ValidatedEquipmentData['authorised_by'] ? HRMEmployee::where('id', $ValidatedEquipmentData['authorised_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $OrderedBy = $ValidatedEquipmentData['order_by'] ? HRMEmployee::where('id', $ValidatedEquipmentData['order_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $ReceivedBy = $ValidatedEquipmentData['receive_by'] ? HRMEmployee::where('id', $ValidatedEquipmentData['receive_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $AccStaff = $validated['acc_staff'] ? HRMEmployee::where('id', $validated['acc_staff'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $Employees = $validated['employee_id']
+                ? HRMEmployee::whereIn('id', $validated['employee_id'])
+                ->with(['airport:id,name,iata_code', 'position:id,name'])
+                ->get()
+                ->map(function ($emp) {
+                    return ($emp->airport?->iata_code ?? '') . ' | ' . ($emp->position?->name ?? '') . ' | ' . $emp->name;
+                })
+                ->toArray()
+                : null;
+
+
+            $CreatedValue = [
+                ['key' => 'Equipment Type', 'value' =>  $equipmentType != null ? ucwords($equipmentType->name) : 'N/A'],
+                ['key' => 'Equipment ID', 'value' =>  $equipment_id ? $equipment_id : 'N/A'],
+                ['key' => 'Manually Equipment ID', 'value' =>  $ValidatedEquipmentData['manual_equipment_id'] ? $ValidatedEquipmentData['manual_equipment_id'] : 'N/A'],
+                ['key' => 'Equipment Name', 'value' =>  $ValidatedEquipmentData['Equipment_name'] ? $ValidatedEquipmentData['Equipment_name'] : 'N/A'],
+                ['key' => 'Company Name', 'value' =>  $ValidatedEquipmentData['Company_name'] ? $ValidatedEquipmentData['Company_name'] : 'N/A'],
+                ['key' => 'Model', 'value' =>  $ValidatedEquipmentData['Model'] ? $ValidatedEquipmentData['Model'] : 'N/A'],
+                ['key' => 'Serial Number', 'value' =>  $ValidatedEquipmentData['Serial_number'] ? $ValidatedEquipmentData['Serial_number'] : 'N/A'],
+                ['key' => 'Registration Number', 'value' =>  $ValidatedEquipmentData['Registration_number'] ? $ValidatedEquipmentData['Registration_number'] : 'N/A'],
+                ['key' => 'QR Code', 'value' =>  $ValidatedEquipmentData['QR_code'] ? $ValidatedEquipmentData['QR_code'] : 'N/A'],
+                ['key' => 'Purchase Date', 'value' =>  $ValidatedEquipmentData['Purchase_date'] ? Carbon::parse($ValidatedEquipmentData['Purchase_date'])->format('Y m d') : 'N/A'],
+                ['key' => 'Warranty Date', 'value' =>  $ValidatedEquipmentData['Warranty_date'] ? Carbon::parse($ValidatedEquipmentData['Warranty_date'])->format('Y m d') : 'N/A'],
+                ['key' => 'Authorised By', 'value' =>  $AuthorisedBy != null ? ($AuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($AuthorisedBy->position?->name ?? '') . ' | ' . $AuthorisedBy->name : 'N/A'],
+                ['key' => 'Ordered By', 'value' =>  $OrderedBy != null ? ($OrderedBy->airport?->iata_code ?? '') . ' | ' . ($OrderedBy->position?->name ?? '') . ' | ' . $OrderedBy->name : 'N/A'],
+                ['key' => 'Received By', 'value' =>  $ReceivedBy != null ? ($ReceivedBy->airport?->iata_code ?? '') . ' | ' . ($ReceivedBy->position?->name ?? '') . ' | ' . $ReceivedBy->name : 'N/A'],
+                ['key' => 'Year Of Manufacture', 'value' =>  $ValidatedEquipmentData['year_of_manufacture'] ? $ValidatedEquipmentData['year_of_manufacture'] : 'N/A'],
+                ['key' => 'Details', 'value' =>  $ValidatedEquipmentData['details'] ? $ValidatedEquipmentData['details'] : 'N/A'],
+                ['key' => 'Fuel Type', 'value' =>  $ValidatedEquipmentData['fuel_type'] ? $ValidatedEquipmentData['fuel_type'] : 'N/A'],
+                ['key' => 'Operation Use', 'value' =>  $ValidatedEquipmentData['operational_use']  ? $ValidatedEquipmentData['operational_use'] : 'N/A'],
+                ['key' => 'Purchase Cost', 'value' =>  $ValidatedEquipmentData['purchase_cost']  ? $ValidatedEquipmentData['purchase_cost'] : 'N/A'],
+                ['key' => 'Current Value', 'value' =>  $ValidatedEquipmentData['current_value']  ? $ValidatedEquipmentData['current_value'] : 'N/A'],
+                ['key' => 'Asset Life Span', 'value' =>  $ValidatedEquipmentData['asset_life_span']  ? $ValidatedEquipmentData['asset_life_span'] . " Years" : 'N/A'],
+                ['key' => 'Equipment Accountability', 'value' =>  $validated['accountability']  ? '✅' : '❌'],
+                ['key' => 'Document', 'value' => $validated['accountability'] &&  $request->hasFile('acc_attachment') ? 'Attached' : 'Unattached'],
+                ['key' => 'Accountable (Staff)', 'value' => $validated['accountability'] &&  $AccStaff != null ? ($AccStaff->airport?->iata_code ?? '') . ' | ' . ($AccStaff->position?->name ?? '') . ' | ' . $AccStaff->name : 'N/A'],
+                ['key' => 'Equipment assign to staff', 'value' =>  $validated['assign_staff'] ? '✅' : '❌'],
+                ['key' => 'Asset Location', 'value' => $validated['assign_staff'] && $validated['asset_location'] ? $validated['asset_location'] : 'N/A'],
+                ['key' => 'Document', 'value' => $validated['assign_staff'] &&  $request->hasFile('attachment') ? 'Attached' : 'Unattached'],
+                ['key' => 'Authorized Users', 'value' => $validated['assign_staff'] && $Employees ? implode(', ', $Employees) : 'N/A'],
+                ['key' => 'Assignment Date', 'value' => $validated['assign_staff'] && $validated['assignment_date'] ? Carbon::parse($validated['assignment_date'])->format('Y m d') : 'N/A'],
+            ];
+
+            $module = Module::where('name', 'Equipment List')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  $ValidatedEquipmentData['Equipment_name'] ? $ValidatedEquipmentData['Equipment_name'] : '',
+                ]
+            );
+
             Flasher::addSuccess('Equipment assigned');
 
             return response()->json([
@@ -739,6 +847,7 @@ class EquipmentsController extends Controller
             $ValidatedEquipmentData = Validator::make($EquipmentData, [
                 'equipment_type' => 'required|string',
                 'Equipment_name' => 'required|string',
+                'equipment' => 'required',
                 'Company_name' => 'required|string',
                 'Equipment_ID' => 'required',
                 'manual_equipment_id' => 'required',
@@ -761,39 +870,163 @@ class EquipmentsController extends Controller
                 'allocate_now2' => 'nullable|boolean',
             ])->validate();
 
-            $equipmentType = EquipmentType::find($ValidatedEquipmentData['equipment_type']); // Ensure input is the equipment_type ID
-
-            if (!$equipmentType) {
-                return response()->json(['error' => 'Invalid equipment type'], 400); // Handle invalid equipment type gracefully
-            }
-
-            // Extract the first three letters of the equipment type name, convert to lowercase
-            $prefix = ucfirst(strtolower(substr($equipmentType->name, 0, 3)));
-            // Get the last equipment with the same prefix
-            $lastEquipment = Equipment::where('equipment_id', 'like', $prefix . '-%')
-                ->orderBy('equipment_id', 'desc')
-                ->first();
-
-            // Determine the next sequence number
-            if ($lastEquipment) {
-                // Extract the numeric part of the equipment_id
-                $lastSequence = intval(substr($lastEquipment->equipment_id, strlen($prefix) + 1));
-                $nextSequence = $lastSequence + 1; // Increment the sequence
-            } else {
-                $nextSequence = 1; // Start from 1 if no equipment exists with this prefix
-            }
-
-            // Generate the new equipment_id with a hyphen separator
-            $equipment_id = $prefix . '-' . str_pad($nextSequence, 4, '0', STR_PAD_LEFT);
-            $equipment_id = strtoupper($equipment_id); // Ensure the equipment_id is in uppercase
 
 
             $EquipmentID = $validated['EditAssignEquipId'] ? $validated['EditAssignEquipId'] : $ValidatedEquipmentData['Equipment_ID'];
             $equipment = Equipment::find($EquipmentID);
 
+            // Save User Activity Here
+
+            $OldEquipment = Equipment::find($equipment->id);
+            $OldEquipmentType = $OldEquipment->equipment_type != null ? EquipmentType::find($OldEquipment->equipment_type) : null;
+            $OldAuthorisedBy = $OldEquipment->authorised_by ? HRMEmployee::where('id', $OldEquipment->authorised_by)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $OldOrderedBy = $OldEquipment->order_by ? HRMEmployee::where('id', $OldEquipment->order_by)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $OldReceivedBy = $OldEquipment->receive_by ? HRMEmployee::where('id', $OldEquipment->receive_by)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $OldEquipmentAssign = EquipmentAssignment::where('equipment_id', $OldEquipment->id)->first();
+            $OldAccStaff = $OldEquipmentAssign != null &&  $OldEquipmentAssign->acc_staff ? HRMEmployee::where('id', $OldEquipmentAssign->acc_staff)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $OldEmployees = $OldEquipmentAssign != null &&  $OldEquipmentAssign->employee_id
+                ? HRMEmployee::whereIn('id', json_decode($OldEquipmentAssign->employee_id))
+                ->with(['airport:id,name,iata_code', 'position:id,name'])
+                ->get()
+                ->map(function ($emp) {
+                    return ($emp->airport?->iata_code ?? '') . ' | ' .
+                        ($emp->position?->name ?? '') . ' | ' . $emp->name;
+                })
+                ->toArray()
+                : null;
+
+
+
+            $oldValues = [
+                'Equipment Type' => $OldEquipmentType != null ? $OldEquipmentType->name : 'N/A',
+                'Equipment Id' => $OldEquipment->equipment_id ? $OldEquipment->equipment_id : 'N/A',
+                'Manually Equipment Id' => $OldEquipment->manual_equipment_id ? $OldEquipment->manual_equipment_id : 'N/A',
+                'Equipment Name' => $OldEquipment->equipment_name ? $OldEquipment->equipment_name : 'N/A',
+                'Company Name' => $OldEquipment->company_name ? $OldEquipment->company_name : 'N/A',
+                'Model' => $OldEquipment->model ? $OldEquipment->model : 'N/A',
+                'Serial Number' => $OldEquipment->serial_number ? $OldEquipment->serial_number : 'N/A',
+                'Registration Number' => $OldEquipment->registration_number ? $OldEquipment->registration_number : 'N/A',
+                'QR Code' => $OldEquipment->qr_code ? $OldEquipment->qr_code : 'N/A',
+                'Purchase Date' => $OldEquipment->purchase_date ? Carbon::parse($OldEquipment->purchase_date)->format('Y m d') : 'N/A',
+                'Warranty Date' => $OldEquipment->warranty_date ? Carbon::parse($OldEquipment->warranty_date)->format('Y m d') : 'N/A',
+                'Authorised By' => $OldAuthorisedBy != null ? ($OldAuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($OldAuthorisedBy->position?->name ?? '') . ' | ' . $OldAuthorisedBy->name : 'N/A',
+                'Ordered By' => $OldOrderedBy != null ? ($OldOrderedBy->airport?->iata_code ?? '') . ' | ' . ($OldOrderedBy->position?->name ?? '') . ' | ' . $OldOrderedBy->name : 'N/A',
+                'Received By' => $OldReceivedBy != null ? ($OldReceivedBy->airport?->iata_code ?? '') . ' | ' . ($OldReceivedBy->position?->name ?? '') . ' | ' . $OldReceivedBy->name : 'N/A',
+                'Year Of Manufacture' => $OldEquipment->year_of_manufacture ? $OldEquipment->year_of_manufacture : 'N/A',
+                'Details' => $OldEquipment->details ? $OldEquipment->details : 'N/A',
+                'Fuel Type' => $OldEquipment->fuel_type ? $OldEquipment->fuel_type : 'N/A',
+                'Operation Use' => $OldEquipment->operational_use ? $OldEquipment->operational_use : 'N/A',
+                'Purchase Cost' => $OldEquipment->purchase_cost ? $OldEquipment->purchase_cost : 'N/A',
+                'Current Value' => $OldEquipment->current_value ? $OldEquipment->current_value : 'N/A',
+                'Asset Life Span' => $OldEquipment->asset_life_span ? $OldEquipment->asset_life_span . " Years" : 'N/A',
+                'Do you want to allocate?' => $OldEquipmentAssign != null ? 'Yes' : 'No',
+                'Equipment Accountability' => $OldEquipmentAssign != null && $OldEquipmentAssign->accountability == "yes" ? '✅' : '❌',
+                'Accountable Document' => $OldEquipmentAssign != null && $OldEquipmentAssign->acc_attachment != null ? 'Attached' : 'Unattached',
+                'Accountable (Staff)' => $OldAccStaff != null ? ($OldAccStaff->airport?->iata_code ?? '') . ' | ' . ($OldAccStaff->position?->name ?? '') . ' | ' . $OldAccStaff->name : 'N/A',
+                'Equipment assign to staff' => $OldEquipmentAssign != null && $OldEquipmentAssign->assign_staff == "yes"  ? '✅' : '❌',
+                'Asset Location' => $OldEquipmentAssign->asset_location ? $OldEquipmentAssign->asset_location : 'N/A',
+                'Assigned Document' => $OldEquipmentAssign != null && $OldEquipmentAssign->attachment != null ? 'Attached' : 'Unattached',
+                'Authorized Users' => !empty($OldEmployees) ? implode(' , ', $OldEmployees) : 'N/A',
+                'Assignment Date' => $OldEquipmentAssign != null && $OldEquipmentAssign->assignment_date != null ? Carbon::parse($OldEquipmentAssign->assignment_date)->format('Y m d') : 'N/A',
+            ];
+
+            $NewEquipType = $ValidatedEquipmentData['equipment_type'] != null ? EquipmentType::find($ValidatedEquipmentData['equipment_type']) : null;
+            $NewAuthorisedBy = $ValidatedEquipmentData['authorised_by'] ? HRMEmployee::where('id', $ValidatedEquipmentData['authorised_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $NewOrderedBy = $ValidatedEquipmentData['order_by'] ? HRMEmployee::where('id', $ValidatedEquipmentData['order_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $NewReceivedBy = $ValidatedEquipmentData['receive_by'] ? HRMEmployee::where('id', $ValidatedEquipmentData['receive_by'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $NewAccStaff = $validated['acc_staff'] ? HRMEmployee::where('id', $validated['acc_staff'])->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+            $NewEmployees = $validated['employee_id']
+                ? HRMEmployee::whereIn('id', $validated['employee_id'])
+                ->with(['airport:id,name,iata_code', 'position:id,name'])
+                ->get()
+                ->map(function ($emp) {
+                    return ($emp->airport?->iata_code ?? '') . ' | ' . ($emp->position?->name ?? '') . ' | ' . $emp->name;
+                })
+                ->toArray()
+                : null;
+
+
+            $newValues = [
+                'Equipment Type' => $NewEquipType != null ? $NewEquipType->name : 'N/A',
+                'Equipment Id' => $ValidatedEquipmentData['equipment'] ? $ValidatedEquipmentData['equipment'] : 'N/A',
+                'Manually Equipment Id' => $ValidatedEquipmentData['manual_equipment_id'] ? $ValidatedEquipmentData['manual_equipment_id'] : 'N/A',
+                'Equipment Name' => $ValidatedEquipmentData['Equipment_name'] ? $ValidatedEquipmentData['Equipment_name'] : 'N/A',
+                'Company Name' => $ValidatedEquipmentData['Company_name'] ? $ValidatedEquipmentData['Company_name'] : 'N/A',
+                'Model' => $ValidatedEquipmentData['Model']  ? $ValidatedEquipmentData['Model'] : 'N/A',
+                'Serial Number' => $ValidatedEquipmentData['Serial_number']  ? $ValidatedEquipmentData['Serial_number']  : 'N/A',
+                'Registration Number' => $ValidatedEquipmentData['Registration_number']  ? $ValidatedEquipmentData['Registration_number']  : 'N/A',
+                'QR Code' => $ValidatedEquipmentData['QR_code']  ? $ValidatedEquipmentData['QR_code']  : 'N/A',
+                'Purchase Date' => $ValidatedEquipmentData['Purchase_date']  ? Carbon::parse($ValidatedEquipmentData['Purchase_date'])->format('Y m d') : 'N/A',
+                'Warranty Date' => $ValidatedEquipmentData['Warranty_date']  ? Carbon::parse($ValidatedEquipmentData['Warranty_date'])->format('Y m d') : 'N/A',
+                'Authorised By' => $NewAuthorisedBy != null ? ($NewAuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($NewAuthorisedBy->position?->name ?? '') . ' | ' . $NewAuthorisedBy->name : 'N/A',
+                'Ordered By' => $NewOrderedBy != null ? ($NewOrderedBy->airport?->iata_code ?? '') . ' | ' . ($NewOrderedBy->position?->name ?? '') . ' | ' . $NewOrderedBy->name : 'N/A',
+                'Received By' => $NewReceivedBy != null ? ($NewReceivedBy->airport?->iata_code ?? '') . ' | ' . ($NewReceivedBy->position?->name ?? '') . ' | ' . $NewReceivedBy->name : 'N/A',
+                'Year Of Manufacture' => $ValidatedEquipmentData['year_of_manufacture'] ? $ValidatedEquipmentData['year_of_manufacture'] : 'N/A',
+                'Details' => $ValidatedEquipmentData['details'] ? $ValidatedEquipmentData['details'] : 'N/A',
+                'Fuel Type' => $ValidatedEquipmentData['fuel_type'] ? $ValidatedEquipmentData['fuel_type'] : 'N/A',
+                'Operation Use' => $ValidatedEquipmentData['operational_use'] ? $ValidatedEquipmentData['operational_use'] : 'N/A',
+                'Purchase Cost' => $ValidatedEquipmentData['purchase_cost'] ? $ValidatedEquipmentData['purchase_cost'] : 'N/A',
+                'Current Value' => $ValidatedEquipmentData['current_value'] ? $ValidatedEquipmentData['current_value'] : 'N/A',
+                'Asset Life Span' => $ValidatedEquipmentData['asset_life_span'] ? $ValidatedEquipmentData['asset_life_span'] . " Years" : 'N/A',
+                'Do you want to allocate?' => $ValidatedEquipmentData['allocate_now2'] ? 'Yes' : 'No',
+                'Equipment Accountability' => $validated['accountability'] ? '✅' : '❌',
+                'Accountable Document' => $request->hasFile('acc_attachment') ? 'Attached' : 'Unattached',
+                'Accountable (Staff)' => $NewAccStaff != null ? ($NewAccStaff->airport?->iata_code ?? '') . ' | ' . ($NewAccStaff->position?->name ?? '') . ' | ' . $NewAccStaff->name : 'N/A',
+                'Equipment assign to staff' => $validated['assign_staff']  ? '✅' : '❌',
+                'Asset Location' => $validated['asset_location'] ? $validated['asset_location'] : 'N/A',
+                'Assigned Document' =>  $request->hasFile('attachment') ? 'Attached' : 'Unattached',
+                'Authorized Users' => !empty($NewEmployees) ? implode(' , ', $NewEmployees) : 'N/A',
+                'Assignment Date' =>  $validated['assignment_date'] != null ? Carbon::parse($validated['assignment_date'])->format('Y m d') : 'N/A',
+            ];
+
+            $changedValues = [];
+
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'Equipment List')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => $ValidatedEquipmentData['Equipment_name'] ? $ValidatedEquipmentData['Equipment_name'] : ''
+                    ]
+                );
+            }
+
+
+
+
             $equipment->update([
                 'equipment_type' => $ValidatedEquipmentData['equipment_type'], // Correct way to get input
-                'equipment_id' => $equipment_id, // Placeholder for now
+                'equipment_id' => $ValidatedEquipmentData['equipment'], // Placeholder for now
                 'manual_equipment_id' => $ValidatedEquipmentData['manual_equipment_id'],
                 'equipment_name' => $ValidatedEquipmentData['Equipment_name'],
                 'company_name' => $ValidatedEquipmentData['Company_name'],
@@ -803,7 +1036,6 @@ class EquipmentsController extends Controller
                 'qr_code' => $ValidatedEquipmentData['QR_code'] ?? null,
                 'purchase_date' => $ValidatedEquipmentData['Purchase_date'] ?? null,
                 'warranty_date' => $ValidatedEquipmentData['Warranty_date'] ?? null,
-                'authorised_by' => $ValidatedEquipmentData['authorised_by'] ?? null,
                 'order_by' => $ValidatedEquipmentData['order_by'] ?? null,
                 'authorised_by' => $ValidatedEquipmentData['authorised_by'] ?? null,
                 'receive_by' => $ValidatedEquipmentData['receive_by'] ?? null,
@@ -881,6 +1113,7 @@ class EquipmentsController extends Controller
 
             // Update asset status
             Equipment::findOrFail($equipmentId)->update(['equipment_status' => 'In Use']);
+
 
             Flasher::addSuccess('Equipment assigned');
 
@@ -1034,6 +1267,25 @@ class EquipmentsController extends Controller
         // Save the updated assignment
         $equipment->save();
 
+        // Save User Activity Here
+
+        $equip = $equipment ? Equipment::find($equipment->equipment_id) : null;
+        $CreatedValue = [
+            ['key' => 'Message', 'value' =>  'Assigned Document Updated'],
+        ];
+
+        $module = Module::where('name', 'Equipment List')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Updated',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $equip ? $equip->equipment_name : '',
+            ]
+        );
+
         Flasher::addSuccess('Document updated');
 
         return response()->json([
@@ -1062,6 +1314,25 @@ class EquipmentsController extends Controller
         }
         $equipment->save();
 
+        // Save User Activity Here
+
+        $equip = $equipment ? Equipment::find($equipment->equipment_id) : null;
+        $CreatedValue = [
+            ['key' => 'Message', 'value' =>  'Assigned Document Uploaded'],
+        ];
+
+        $module = Module::where('name', 'Equipment List')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $equip ? $equip->equipment_name : '',
+            ]
+        );
+
         Flasher::addSuccess('Document uploaded');
 
         return response()->json([
@@ -1076,7 +1347,7 @@ class EquipmentsController extends Controller
         // dd($Comment);
         if ($equipment->attachment) {
 
-            $filePath = public_path($equipment->attachment);
+            $filePath = public_path('/attachments/' . $equipment->attachment);
 
             // Check if the file exists
             if (file_exists($filePath)) {
@@ -1084,6 +1355,25 @@ class EquipmentsController extends Controller
                 unlink($filePath);
                 $equipment->attachment = null;
                 $equipment->save();
+
+                // Save User Activity Here
+
+                $equip = $equipment ? Equipment::find($equipment->equipment_id) : null;
+                $CreatedValue = [
+                    ['key' => 'Message', 'value' =>  'Assigned Document Deleted'],
+                ];
+
+                $module = Module::where('name', 'Equipment List')->first();
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Deleted',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  $equip ? $equip->equipment_name : '',
+                    ]
+                );
 
                 Flasher::addSuccess('Document deleted');
 
@@ -1124,6 +1414,25 @@ class EquipmentsController extends Controller
         }
         $equipment->save();
 
+        // Save User Activity Here
+
+        $equip = $equipment ? Equipment::find($equipment->equipment_id) : null;
+        $CreatedValue = [
+            ['key' => 'Message', 'value' =>  'Accountable Document Uploaded'],
+        ];
+
+        $module = Module::where('name', 'Equipment List')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $equip ? $equip->equipment_name : '',
+            ]
+        );
+
         Flasher::addSuccess('Document uploaded');
 
         return response()->json([
@@ -1137,7 +1446,7 @@ class EquipmentsController extends Controller
         // dd($Comment);
         if ($equipment->acc_attachment) {
 
-            $filePath = public_path($equipment->acc_attachment);
+            $filePath = public_path('/attachments/' . $equipment->acc_attachment);
 
             // Check if the file exists
             if (file_exists($filePath)) {
@@ -1145,6 +1454,25 @@ class EquipmentsController extends Controller
                 unlink($filePath);
                 $equipment->acc_attachment = null;
                 $equipment->save();
+
+                // Save User Activity Here
+
+                $equip = $equipment ? Equipment::find($equipment->equipment_id) : null;
+                $CreatedValue = [
+                    ['key' => 'Message', 'value' =>  'Accountable Document Deleted'],
+                ];
+
+                $module = Module::where('name', 'Equipment List')->first();
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Deleted',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  $equip ? $equip->equipment_name : '',
+                    ]
+                );
 
                 Flasher::addSuccess('Document deleted');
 
@@ -1223,6 +1551,117 @@ class EquipmentsController extends Controller
                 'errors' => $validator->errors(),
             ], 422);
         }
+
+        // Save User Activity Here
+
+        $OldEquipment = Equipment::find($equipments->id);
+        $OldEquipmentType = $OldEquipment->equipment_type != null ? EquipmentType::find($OldEquipment->equipment_type) : null;
+        $OldAuthorisedBy = $OldEquipment->authorised_by ? HRMEmployee::where('id', $OldEquipment->authorised_by)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+        $OldOrderedBy = $OldEquipment->order_by ? HRMEmployee::where('id', $OldEquipment->order_by)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+        $OldReceivedBy = $OldEquipment->receive_by ? HRMEmployee::where('id', $OldEquipment->receive_by)->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+
+
+
+
+        $oldValues = [
+            'Equipment Type' => $OldEquipmentType != null ? $OldEquipmentType->name : 'N/A',
+            'Equipment Id' => $OldEquipment->equipment_id ? $OldEquipment->equipment_id : 'N/A',
+            'Manually Equipment Id' => $OldEquipment->manual_equipment_id ? $OldEquipment->manual_equipment_id : 'N/A',
+            'Equipment Name' => $OldEquipment->equipment_name ? $OldEquipment->equipment_name : 'N/A',
+            'Company Name' => $OldEquipment->company_name ? $OldEquipment->company_name : 'N/A',
+            'Model' => $OldEquipment->model ? $OldEquipment->model : 'N/A',
+            'Serial Number' => $OldEquipment->serial_number ? $OldEquipment->serial_number : 'N/A',
+            'Registration Number' => $OldEquipment->registration_number ? $OldEquipment->registration_number : 'N/A',
+            'QR Code' => $OldEquipment->qr_code ? $OldEquipment->qr_code : 'N/A',
+            'Purchase Date' => $OldEquipment->purchase_date ? Carbon::parse($OldEquipment->purchase_date)->format('Y m d') : 'N/A',
+            'Warranty Date' => $OldEquipment->warranty_date ? Carbon::parse($OldEquipment->warranty_date)->format('Y m d') : 'N/A',
+            'Authorised By' => $OldAuthorisedBy != null ? ($OldAuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($OldAuthorisedBy->position?->name ?? '') . ' | ' . $OldAuthorisedBy->name : 'N/A',
+            'Ordered By' => $OldOrderedBy != null ? ($OldOrderedBy->airport?->iata_code ?? '') . ' | ' . ($OldOrderedBy->position?->name ?? '') . ' | ' . $OldOrderedBy->name : 'N/A',
+            'Received By' => $OldReceivedBy != null ? ($OldReceivedBy->airport?->iata_code ?? '') . ' | ' . ($OldReceivedBy->position?->name ?? '') . ' | ' . $OldReceivedBy->name : 'N/A',
+            'Year Of Manufacture' => $OldEquipment->year_of_manufacture ? $OldEquipment->year_of_manufacture : 'N/A',
+            'Details' => $OldEquipment->details ? $OldEquipment->details : 'N/A',
+            'Fuel Type' => $OldEquipment->fuel_type ? $OldEquipment->fuel_type : 'N/A',
+            'Operation Use' => $OldEquipment->operational_use ? $OldEquipment->operational_use : 'N/A',
+            'Purchase Cost' => $OldEquipment->purchase_cost ? $OldEquipment->purchase_cost : 'N/A',
+            'Current Value' => $OldEquipment->current_value ? $OldEquipment->current_value : 'N/A',
+            'Asset Life Span' => $OldEquipment->asset_life_span ? $OldEquipment->asset_life_span . " Years" : 'N/A',
+
+        ];
+
+        $NewEquipType = $request->filled('equipment_type') != null ? EquipmentType::find($request->input('equipment_type')) : null;
+        $NewAuthorisedBy = $request->filled('authorised_by') ? HRMEmployee::where('id', $request->input('authorised_by'))->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+        $NewOrderedBy = $request->filled('order_by') ? HRMEmployee::where('id', $request->input('order_by'))->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+        $NewReceivedBy = $request->filled('receive_by') ? HRMEmployee::where('id', $request->input('receive_by'))->with(['airport:id,name,iata_code', 'position:id,name'])->first() : null;
+
+
+        $newValues = [
+            'Equipment Type' => $NewEquipType != null ? $NewEquipType->name : 'N/A',
+            'Equipment Id' => $request->filled('equipment') ? $request->input('equipment') : 'N/A',
+            'Manually Equipment Id' => $request->filled('manual_equipment_id') ? $request->input('manual_equipment_id') : 'N/A',
+            'Equipment Name' => $request->filled('Equipment_name') ? $request->input('Equipment_name') : 'N/A',
+            'Company Name' => $request->filled('Company_name') ? $request->input('Company_name') : 'N/A',
+            'Model' => $request->filled('Model')  ? $request->input('Model') : 'N/A',
+            'Serial Number' => $request->filled('Serial_number')  ? $request->input('Serial_number')  : 'N/A',
+            'Registration Number' => $request->filled('Registration_number')  ? $request->input('Registration_number')  : 'N/A',
+            'QR Code' => $request->filled('QR_code')  ? $request->input('QR_code')  : 'N/A',
+            'Purchase Date' => $request->filled('Purchase_date')  ? Carbon::parse($request->input('Purchase_date'))->format('Y m d') : 'N/A',
+            'Warranty Date' => $request->filled('Warranty_date')  ? Carbon::parse($request->input('Warranty_date'))->format('Y m d') : 'N/A',
+            'Authorised By' => $NewAuthorisedBy != null ? ($NewAuthorisedBy->airport?->iata_code ?? '') . ' | ' . ($NewAuthorisedBy->position?->name ?? '') . ' | ' . $NewAuthorisedBy->name : 'N/A',
+            'Ordered By' => $NewOrderedBy != null ? ($NewOrderedBy->airport?->iata_code ?? '') . ' | ' . ($NewOrderedBy->position?->name ?? '') . ' | ' . $NewOrderedBy->name : 'N/A',
+            'Received By' => $NewReceivedBy != null ? ($NewReceivedBy->airport?->iata_code ?? '') . ' | ' . ($NewReceivedBy->position?->name ?? '') . ' | ' . $NewReceivedBy->name : 'N/A',
+            'Year Of Manufacture' => $request->filled('year_of_manufacture') ? $request->input('year_of_manufacture') : 'N/A',
+            'Details' => $request->filled('details') ? $request->input('details') : 'N/A',
+            'Fuel Type' => $request->filled('fuel_type') ? $request->input('fuel_type') : 'N/A',
+            'Operation Use' => $request->filled('operational_use') ? $request->input('operational_use') : 'N/A',
+            'Purchase Cost' => $request->filled('purchase_cost') ? $request->input('purchase_cost') : 'N/A',
+            'Current Value' => $request->filled('current_value') ? $request->input('current_value') : 'N/A',
+            'Asset Life Span' => $request->filled('asset_life_span') ? $request->input('asset_life_span') . " Years" : 'N/A',
+
+        ];
+
+        $changedValues = [];
+
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Equipment List')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => $request->filled('Equipment_name') ? $request->input('Equipment_name') : ''
+                ]
+            );
+        }
+
+
         // Update equipment details
         $equipments->update([
             'equipment_type' => $request->input('equipment_type'),
@@ -1285,6 +1724,21 @@ class EquipmentsController extends Controller
     {
 
         $equipemts = Equipment::findOrFail($id);
+
+        // Save User Activity Here
+
+
+        $module = Module::where('name', 'Equipment List')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  $equipemts ? $equipemts->equipment_name : '',
+            ]
+        );
+
         $equipemts->delete();
 
 

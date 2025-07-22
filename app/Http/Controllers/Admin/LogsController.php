@@ -205,6 +205,7 @@ class LogsController extends Controller
             $name = $log->name ? ucwords($log->name) : '-';
             $staffName = $log->staff_id ? ucwords(Employee::find($log->staff_id)?->name) : '';
             $airlineName = $log->airline_id ? ucwords(Airline::find($log->airline_id)?->name) : '';
+            $moduleName =  $log->module_id ? ucwords(Module::find($log->module_id)?->name) : '';
 
 
             $detail = $name;
@@ -213,6 +214,9 @@ class LogsController extends Controller
             }
             if ($airlineName && $airlineName != '-') {
                 $detail .= ', ' . $airlineName;
+            }
+            if ($moduleName && $moduleName != '-') {
+                $detail .= ', ' . $moduleName;
             }
 
             return [
