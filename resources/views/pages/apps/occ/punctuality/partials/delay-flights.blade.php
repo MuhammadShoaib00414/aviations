@@ -47,7 +47,6 @@
         <thead>
         <tr>
             <th class="px-4 align-middle text-nowrap">No</th>
-            <th class="px-4 align-middle">Airline</th>
             <th class="px-4 align-middle">Date</th>
             <th class="px-4 align-middle text-nowrap">Flight Number</th>
             <th class="px-4 align-middle">Note</th>
