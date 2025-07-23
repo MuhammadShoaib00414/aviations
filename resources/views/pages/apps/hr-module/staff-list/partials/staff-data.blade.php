@@ -242,6 +242,42 @@
                         .first(); // Use first to avoid multiple matches
                     enableHorizontalScrollOnDrag($scrollBody);
                 },
+                   buttons: [{
+                        extend: 'excelHtml5',
+                        title: () => "Staff-List-By-Station",
+                        filename: 'Staff-List-By-Station_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible'
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Staff-List-By-Station"
+                    },
+                    {
+                        extend: 'pdfHtml5',
+                        title: () => "Staff-List-By-Station",
+                        orientation: 'landscape',
+                        pageSize: 'A2',
+                        customize: (doc) => {
+                            doc.pageMargins = [10, 10, 10, 10];
+                            doc.content[1].layout = {
+                                hLineWidth: () => 0.5,
+                                vLineWidth: () => 0.1,
+                                paddingLeft: () => 4,
+                                paddingRight: () => 4
+                            };
+                        }
+                    },
+                    {
+                        extend: 'copyHtml5',
+                        text: 'Copy to Clipboard',
+                        exportOptions: {
+                            columns: ':visible'
+                        }
+                    }
+                ],
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,

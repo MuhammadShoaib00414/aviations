@@ -1,6 +1,9 @@
 @foreach ($weeksData as $week)
     <div class="week">
-        <h4 class="ms-2 mb-0 mt-5">Week {{ $week['week_number'] }}</h4>
+        <div class="d-flex justify-content-between">
+            <h4 class="ms-2 mb-0 mt-5">Week {{ $week['week_number'] }}</h4>
+            <button class="submitButton w-90px">Expand All</button>
+        </div>
         <div class="grid-container">
             @foreach ($week['days'] as $dayIndex => $day)
                 <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
@@ -177,7 +180,8 @@
                         @endphp
                         <div class="col-lg-2 col-sm-6 my-5">
                             <div data-id="{{ $duty->id }}"
-                                class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && '  ' == 'markedDuties' ? $cardClass : 'officeDuties') }}" style="background-color: {{ $cardClass == 'markedDuties' ? '' : $Color }}">
+                                class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && '  ' == 'markedDuties' ? $cardClass : 'officeDuties') }}"
+                                style="background-color: {{ $cardClass == 'markedDuties' ? '' : $Color }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
                                         class="d-flex justify-content-between align-items-center min-w-140px min-w-135px
@@ -234,8 +238,7 @@
                                         class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
                                         data-bs-toggle="modal" data-bs-target="#inputTime"
                                         data-roster-id="{{ $duty->id }}"
-                                        @if ($duty->roster_type_id == 1)
-                                        data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                        @if ($duty->roster_type_id == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
                                         data-services-color="{{ $Color ? $Color : '' }}"
                                         data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
                                         data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
