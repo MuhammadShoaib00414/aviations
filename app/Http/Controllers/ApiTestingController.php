@@ -1033,4 +1033,22 @@ PX180";
 
     }
 
+    public function deleteDuplicateFlight($id)
+    {
+        $duplicate = Flight::where('id', $id)->first();
+        if (!empty($duplicate) > 0) {
+                \App\Models\Admin\CrawlerHistory::where('flight_id',$duplicate->id)->delete();
+                \App\Models\Admin\FlightDataApiResponse::where('flight_id',$duplicate->id)->delete();
+                \App\Models\Admin\FlightSequences::where('flight_id',$duplicate->id)->delete();
+                $messages = \App\Models\Admin\Messages::where('flight_id',$duplicate->id)->get();
+                if (isset($messages) && count($messages) > 0) {
+                    foreach ($messages as $key => $message) {
+                        \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
+                        $message->delete();
+                   }
+                }
+                $duplicate->forceDelete();
+        }
+    }
+
 }
