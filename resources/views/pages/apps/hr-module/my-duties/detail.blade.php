@@ -664,10 +664,15 @@
 
             @foreach ($weeksData as $week)
                 <div class="week">
-                    <h4 class="ms-2 mb-0 mt-5">Week {{ $week['week_number'] }}</h4>
+                    <div class="d-flex justify-content-between">
+                        <h4 class="ms-2 mb-0 mt-5">Week {{ $week['week_number'] }}</h4>
+                        <button class="submitButton w-90px expand-week-btn"
+                            data-week="{{ $week['week_number'] }}">Expand All</button>
+                    </div>
                     <div class="grid-container">
                         @foreach ($week['days'] as $dayIndex => $day)
                             <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
+                                data-week="{{ $week['week_number'] }}"
                                 @if ($day['duties']->isNotEmpty()) id="collapseIcon"
                         data-bs-toggle="collapse"
                         data-bs-target="#collapse_roster_{{ $week['week_number'] }}_{{ $dayIndex }}"
@@ -751,7 +756,8 @@
                     @foreach ($week['days'] as $dayIndex => $day)
                         @if ($day['duties']->isNotEmpty())
                             <div class="row mb-5 collapse"
-                                id="collapse_roster_{{ $week['week_number'] }}_{{ $dayIndex }}">
+                                id="collapse_roster_{{ $week['week_number'] }}_{{ $dayIndex }}"
+                                data-week="{{ $week['week_number'] }}">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">
                                         {{ \Carbon\Carbon::parse($day['date'])->format('Y-m-d l') ?? '-' }}
@@ -1196,53 +1202,6 @@
     </div>
     @push('scripts')
         <script>
-            // document.addEventListener('DOMContentLoaded', function() {
-            //     const toggles = document.querySelectorAll('.collapse-toggle-btn');
-
-            //     toggles.forEach(toggle => {
-            //         const targetSelector = toggle.getAttribute('data-bs-target');
-            //         const collapseEl = document.querySelector(targetSelector);
-            //         const dateBox = toggle;
-
-            //         if (collapseEl && dateBox) {
-            //             collapseEl.addEventListener('shown.bs.collapse', () => {
-            //                 const tabScope = dateBox.closest('.tab-pane'); // Change selector if needed
-
-            //                 if (tabScope) {
-            //                     // Only affect boxes within the same tab
-            //                     const boxesInSameTab = tabScope.querySelectorAll(
-            //                         '.collapse-toggle-btn');
-
-            //                     boxesInSameTab.forEach(btn => {
-            //                         btn.classList.remove('highlight-box', 'disabled-box');
-            //                     });
-
-            //                     dateBox.classList.add('highlight-box');
-
-            //                     boxesInSameTab.forEach(btn => {
-            //                         if (btn !== dateBox) {
-            //                             btn.classList.add('disabled-box');
-            //                         }
-            //                     });
-            //                 }
-            //             });
-
-            //             collapseEl.addEventListener('hidden.bs.collapse', () => {
-            //                 const tabScope = dateBox.closest('.tab-pane'); // Change selector if needed
-
-            //                 if (tabScope) {
-            //                     const boxesInSameTab = tabScope.querySelectorAll(
-            //                         '.collapse-toggle-btn');
-
-            //                     boxesInSameTab.forEach(btn => {
-            //                         btn.classList.remove('highlight-box', 'disabled-box');
-            //                     });
-            //                 }
-            //             });
-            //         }
-            //     });
-            // });
-
             // Custom Date Range Fetch Here
             $(document).ready(function() {
                 let updateTimer = null;
@@ -1276,6 +1235,37 @@
                         $boxes.not('.highlight-box').addClass('disabled-box');
                     }
                 }
+              $(document).on('click', '.expand-week-btn', function () {
+    const weekNumber = $(this).data('week');
+    const $button = $(this);
+    const isExpanded = $button.data('expanded');
+
+    const $collapsibles = $(`[data-week='${weekNumber}'].collapse`);
+
+    if (!isExpanded) {
+        // Expand all
+        $collapsibles.each(function () {
+            if (!$(this).hasClass('show')) {
+                $(this).collapse('show');
+            }
+        });
+
+        $button.text('Collapse All');
+        $button.data('expanded', true);
+    } else {
+        // Collapse all
+        $collapsibles.each(function () {
+            if ($(this).hasClass('show')) {
+                $(this).collapse('hide');
+            }
+        });
+
+        $button.text('Expand All');
+        $button.data('expanded', false);
+    }
+});
+
+
 
                 let cloneCounter = 1;
 
