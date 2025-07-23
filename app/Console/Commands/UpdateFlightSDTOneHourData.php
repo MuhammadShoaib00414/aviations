@@ -36,7 +36,7 @@ class UpdateFlightSDTOneHourData extends Command
         $flight = Flight::select('id')->whereBetween('scheduled_departure_time', [$currentDateTime, $thirtyMinutesNow])
             ->where('sdt_one_hour',0)
             ->first();
-        if($flight && function_exists('updateFlightStackDataApi')) {
+        if($flight && function_exists('updateFlight')) {
             $callFrom   =   'UpdateFlightSDTOneHourData';
             updateFlight($flight->id,$callFrom);
             // updateFlightStackDataApi($flight->id,$callFrom);
