@@ -485,11 +485,11 @@
                             var airport = jQuery('#airport').val();
                             customMethod(inputDate, airlines, airport);
                             // toastr.success("Success", response.message, 'Success');
-                             renderFlasher(
+                            renderFlasher(
                                 'success', // Type (success/error/warning/info)
                                 'Success', // Title
                                 `${response.message}` // Message
-                                );
+                            );
                             $('#loader').hide();
                         },
                         error: function(xhr, status, error) {
@@ -518,11 +518,11 @@
                             var airlines = '';
                             var airport = jQuery('#airport').val();
                             customMethod(inputDate, airlines, airport);
-                             renderFlasher(
+                            renderFlasher(
                                 'success', // Type (success/error/warning/info)
                                 'Success', // Title
                                 `Staff Planning has been generated successfully` // Message
-                                );
+                            );
                             $('#loader').hide();
                         },
                         error: function(xhr, status, error) {
@@ -705,8 +705,11 @@
 
             if (cachedBaseDate !== date) {
                 cachedBaseDate = date;
-                momentStart = moment(date + ' ' + momentTimelineStart.format("HH:mm:ss"), "DD-MMM-YYYY HH:mm:ss");
-                console.log("🟢 Date changed or first load — using provided date:", date);
+
+                const formattedDate = moment(date).format("DD-MMM-YYYY");
+                momentStart = moment(formattedDate + ' ' + momentTimelineStart.format("HH:mm:ss"), "DD-MMM-YYYY HH:mm:ss");
+
+                console.log("🟢 Date changed or first load — using provided date:", formattedDate);
             } else {
                 momentStart = momentTimelineStart;
                 console.log("🟡 Same date — using timeline scroll date:", timelineDate);
@@ -781,11 +784,11 @@
                     timeline.redraw();
                     updateFlightTracker(data);
 
-                    // if (data.styles) {
-                    //     var styleTag = document.createElement('style');
-                    //     styleTag.innerHTML = data.styles;
-                    //     document.head.appendChild(styleTag);
-                    // }
+                    if (data.styles) {
+                        var styleTag = document.createElement('style');
+                        styleTag.innerHTML = data.styles;
+                        document.head.appendChild(styleTag);
+                    }
 
                 }
                 $('#loader').hide();
