@@ -6,6 +6,7 @@ use App\Models\Position;
 use App\Models\HRM\Leave;
 use App\Models\Department;
 use App\Models\StaffAirport;
+use App\Models\EmployeeOffDay;
 use Illuminate\Database\Eloquent\Model;
 use SebastianBergmann\CodeCoverage\Percentage;
 
@@ -79,7 +80,7 @@ class Employee extends Model
     {
         return $this->belongsTo(Shift::class);
     }
-    
+
     public function positionhierarchy()
     {
         return $this->belongsTo(Position::class, 'designation_id');
@@ -423,12 +424,9 @@ class Employee extends Model
             ->whereNotNull('to');
     }
 
-     public function daysOff(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function offDays()
     {
-        return $this->hasMany(EmployeeNotAvailability::class, 'employee_id')
-            ->whereNotNull('employee_id')
-            ->whereNotNull('from')
-            ->whereNotNull('to');
+        return $this->hasOne(EmployeeOffDay::class);
     }
 
     public function rosterServices(): \Illuminate\Database\Eloquent\Relations\HasMany
