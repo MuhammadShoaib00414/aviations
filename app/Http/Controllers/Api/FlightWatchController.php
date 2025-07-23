@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Models\CKIN;
 use DateTime;
 use App\Models\TRC;
 use App\Models\User;
@@ -2228,6 +2229,7 @@ private function calculateFlightInfo($schedule)
             ->get();
 
         $trc                    = TRC::where('flight_id', $flight_details['id'])->first();
+        $ckin                   = CKIN::where('flight_id', $flight_details['id'])->orderBy('id', 'desc')->first();
         $flight_numbers         = FlightNumber::with('departureAirport', 'arrivalAirport')->where('airline_id', $flight_details['airline_id'])->get();
         $flight_delays_master   = FlightDelays::where('flight_id', '=', $id)->get();
 
