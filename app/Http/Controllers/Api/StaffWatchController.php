@@ -109,7 +109,9 @@ class StaffWatchController extends Controller
             ->where('airport_id', $airportId_id)
             ->where('is_active', 1)
             ->orderBy('name')
+            ->where('id',565)
             ->get();
+
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $i = 0;
@@ -131,10 +133,10 @@ class StaffWatchController extends Controller
                         'start_date'    => [$leaveStart->year, $leaveStart->month - 1, $leaveStart->day, 0, 0, 0],
                         'end_date'      => [$leaveEnd->year, $leaveEnd->month - 1, $leaveEnd->day, 23, 59, 0],
                         "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
-                        'className'     => "day_off",
+                        'className'     => "leave",
                         'content'       => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='DAY OFF' data-from='{$leave->start_date} 00:00:00' data-to='{$leave->end_date} 23:59:00' data-rmks='{$leave->leave_reason}' data-airline=''>
                                         <div class='col-12 flightStandard'>
-                                            <span class='staff_watch_box_center_100'>DAY OFF</span>
+                                            <span class='staff_watch_box_center_100'>LEAVE</span>
                                         </div>
                                     </div>"
                     ];
@@ -1132,10 +1134,10 @@ class StaffWatchController extends Controller
                         'start_date'    => [$leaveStart->year, $leaveStart->month - 1, $leaveStart->day, 0, 0, 0],
                         'end_date'      => [$leaveEnd->year, $leaveEnd->month - 1, $leaveEnd->day, 23, 59, 0],
                         "group"         => "<span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$employee_name}</span>",
-                        'className'     => "day_off",
+                        'className'     => "leave",
                         'content'       => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='DAY OFF' data-from='{$leave->start_date} 00:00:00' data-to='{$leave->end_date} 23:59:00' data-rmks='{$leave->leave_reason}' data-airline=''>
                                         <div class='col-12 flightStandard'>
-                                            <span class='staff_watch_box_center_100'>DAY OFF</span>
+                                            <span class='staff_watch_box_center_100'>LEAVE</span>
                                         </div>
                                     </div>"
                     ];
