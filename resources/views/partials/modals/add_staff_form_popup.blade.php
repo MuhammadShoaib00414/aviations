@@ -605,7 +605,14 @@
                         }
                         $('#reportResult').html('<div class="alert alert-danger">' +
                             errorMessage + '</div>');
-                    } else {
+                    }else if(xhr.status === 500){
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Staff Watch', // Title
+                        'Roster exceeding 10 hours. Assignment not allowed.' // Message
+                    );
+                    }
+                     else {
                         console.log(xhr.responseText);
                         alert('An error occurred. Please try again.');
                     }

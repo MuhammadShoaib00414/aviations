@@ -59,6 +59,7 @@
 
             .timeline-event.timeline-event-range {
                 border-radius: 5px !important;
+                border: 1px solid white !important
             }
 
             .form-select {

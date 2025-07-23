@@ -33,7 +33,21 @@
     #airlineFHRTable tbody tr {
         height: 30px !important;
     }
+
+    .mt-n22 {
+        margin-top: -5.4rem
+    }
+
+    @media(max-width:1250px) {
+        .mt-n22 {
+            margin-top: -7.9rem !important
+        }
+    }
 </style>
+@can('Airline Detail FHR Seattings View')
+    <a href="{{ route('admin.fhr-settings', request('id')) }}" target="_blank"><button
+            class="submitButton submitButton-info w-100px me-1 float-end mt-n22 text-center">FHR Setting</button></a>
+@endcan
 <div class="add-button px-1 col-12 col-lg-12 text-center text-md-start desk">
     <div class="card my-2">
         @if ($mode === 'edit')
@@ -52,18 +66,13 @@
                                 <option value="select-all">Select All</option>
 
                                 @foreach ($mapping_airline_airports as $mapping)
-                                    <option value="{{ $mapping->airport->id }}" data-icao="{{ $mapping->airport->icao_code }}"
-                                            data-iata="{{ $mapping->airport->iata_code }}" {{ count($mapping_airline_airports) === 1 ? 'selected' : '' }}>
+                                    <option value="{{ $mapping->airport->id }}"
+                                        data-icao="{{ $mapping->airport->icao_code }}"
+                                        data-iata="{{ $mapping->airport->iata_code }}"
+                                        {{ count($mapping_airline_airports) === 1 ? 'selected' : '' }}>
                                         {{ $mapping->airport->icao_code }} | {{ $mapping->airport->iata_code }}
                                     </option>
                                 @endforeach
-
-{{--                                @foreach ($airport1 as $codes)--}}
-{{--                                    <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"--}}
-{{--                                        data-iata="{{ $codes->iata_code }}"    {{ count($airport1) === 1 ? 'selected' : '' }}>--}}
-{{--                                        {{ $codes->icao_code }} | {{ $codes->iata_code }}--}}
-{{--                                    </option>--}}
-{{--                                @endforeach--}}
                             </select>
                         </div>
                     </div>
@@ -171,14 +180,7 @@
 
             <div class="card-footer p-3">
                 <div class="row">
-                    <div class="col-lg-6 col-sm-6 ps-lg-4">
-                        @can('Airline Detail FHR Seattings View')
-                            <a href="{{ route('admin.fhr-settings', request('id')) }}" target="_blank"
-                                class=" submitButton submitButton-info w-90px pt-3 me-0 ps-3">FHR Setting</a>
-                        @endcan
-
-                    </div>
-                    <div class="col-lg-6 col-sm-6 ">
+                    <div class="col-lg-12 col-sm-6 ">
                         <div class="d-flex justify-content-end pe-2 ">
                             <button {{-- id="exportButton" --}} type="button" data-bs-toggle="modal"
                                 data-bs-target="#directExport"
@@ -353,18 +355,20 @@
                             <option value="select-all">Select All</option>
 
                             @foreach ($mapping_airline_airports as $mapping)
-                                <option value="{{ $mapping->airport->id }}" data-icao="{{ $mapping->airport->icao_code }}"
-                                        data-iata="{{ $mapping->airport->iata_code }}" {{ count($mapping_airline_airports) === 1 ? 'selected' : '' }}>
+                                <option value="{{ $mapping->airport->id }}"
+                                    data-icao="{{ $mapping->airport->icao_code }}"
+                                    data-iata="{{ $mapping->airport->iata_code }}"
+                                    {{ count($mapping_airline_airports) === 1 ? 'selected' : '' }}>
                                     {{ $mapping->airport->icao_code }} | {{ $mapping->airport->iata_code }}
                                 </option>
                             @endforeach
 
-{{--                            @foreach ($airport1 as $codes)--}}
-{{--                                <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}"--}}
-{{--                                    data-iata="{{ $codes->iata_code }}">--}}
-{{--                                    {{ $codes->iata_code }} | {{ $codes->icao_code }}--}}
-{{--                                </option>--}}
-{{--                            @endforeach--}}
+                            {{--                            @foreach ($airport1 as $codes) --}}
+                            {{--                                <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}" --}}
+                            {{--                                    data-iata="{{ $codes->iata_code }}"> --}}
+                            {{--                                    {{ $codes->iata_code }} | {{ $codes->icao_code }} --}}
+                            {{--                                </option> --}}
+                            {{--                            @endforeach --}}
                         </select>
                     </div>
                     <div class="col-lg-3 col-sm-6 mt-4 ">
