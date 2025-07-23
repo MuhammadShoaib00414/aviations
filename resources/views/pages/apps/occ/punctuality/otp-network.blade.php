@@ -415,10 +415,7 @@
                                 return meta.row + 1 + meta.settings._iDisplayStart;
                             }
                         },
-                        {
-                            data: 'picture',
-                            name: 'airline image',
-                        }, // Date
+                        
                         {
                             data: 'flight_datetime',
                             name: 'flight_datetime',
@@ -527,7 +524,6 @@
                     // ]
                 });
             }
-
 
             $('#optNetworksFilterForm').on('submit', function(e) {
                 e.preventDefault();
@@ -798,12 +794,8 @@
 
         <script>
             $(document).ready(function() {
-
-
-                $("#optNetworksFilterForm").submit(function(event) {
-                    event.preventDefault(); // Default submit ko rokna
-
-                    let formData = $(this).serialize();
+                function LoaOTPData(element) {
+                    let formData = $(element).serialize();
                     $.ajax({
                         url: "otp-network-data", // Laravel API endpoint
                         type: "GET",
@@ -831,7 +823,52 @@
                             console.log("Request failed");
                         }
                     });
+                }
+
+                setTimeout(() => {
+                    LoaOTPData("#optNetworksFilterForm");
+                }, 70)
+
+
+                $("#optNetworksFilterForm").submit(function(event) {
+                    event.preventDefault(); // Default submit ko rokna
+
+                    LoaOTPData("#optNetworksFilterForm");
                 });
+
+
+                // $("#optNetworksFilterForm").submit(function(event) {
+                //     event.preventDefault(); // Default submit ko rokna
+
+                //     let formData = $(this).serialize();
+                //     $.ajax({
+                //         url: "otp-network-data", // Laravel API endpoint
+                //         type: "GET",
+                //         data: formData,
+                //         dataType: "json",
+
+                //         success: function(response) {
+
+                //             // Update table HTML dynamically
+                //             $("#punctualityTable").html(response.table);
+                //             $("#delayTable").html(response.delayTable);
+
+                //             // Load Punctuality Graph
+                //             loadPunctualityChart(response.graphData);
+
+                //             // Load Delay Chart
+                //             loadDelayPieChart(response.delaySummary);
+                //             // loadDelayPieChart(
+                //             //     response.racountpercentage,
+                //             //     response.gacountpercentage,
+                //             //     response.othercountpercentage
+                //             // );
+                //         },
+                //         error: function() {
+                //             console.log("Request failed");
+                //         }
+                //     });
+                // });
 
 
 
@@ -871,7 +908,7 @@
                                 horizontal: true,
                                 distributed: true,
                                 barHeight: 30,
-                                
+
                             }
                         },
                         dataLabels: {

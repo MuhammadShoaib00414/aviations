@@ -9,6 +9,7 @@ use App\Models\Admin\StaffAttendance;
 use App\Models\HRM\Employee;
 use App\Models\UserDevice;
 use App\Models\HRM\RosterServiceClient;
+use App\Models\Module;
 use App\Services\DeviceFingerprintService;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Carbon;
@@ -341,6 +342,34 @@ class AttendaceController extends Controller
             'created_by_time' => now(),
         ]);
 
+        // Save User Activity Here
+        $employee = $request->filled('employee_id') ? Employee::where('id', $request->employee_id)->first() : null;
+        $airport = $request->filled('airport_id') ? Airport::where('id', $request->airport_id)->first() : null;
+
+        $CreatedValue = [
+            ['key' => 'Employee', 'value' =>  $employee ? ucwords($employee->name) : 'N/A'],
+            ['key' => 'Station', 'value' =>  $airport ? $airport->iata_code : 'N/A'],
+            ['key' => 'Date', 'value' =>  $request->filled('date') ? Carbon::parse($request->date)->format('Y-m-d') : 'N/A'],
+            ['key' => 'Clock In', 'value' =>  $request->filled('clock_in') ? Carbon::parse($request->clock_in)->format('H:i') : 'N/A'],
+            ['key' => 'Clock Out', 'value' =>  $request->filled('clock_out') ? Carbon::parse($request->clock_out)->format('H:i') : 'N/A'],
+            ['key' => 'Reason', 'value' =>  $request->filled('reason') ? $request->input('reason') : 'N/A'],
+            ['key' => 'Remark', 'value' =>  $request->filled('remarks') ? $request->input('remarks') : 'N/A'],
+        ];
+
+        $module = Module::where('name', 'Attendance')->first();
+
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  'Manual Entry',
+                'staffId' => $employee->id,
+            ]
+        );
+
+
         Flasher::addSuccess('Attendance record updated');
         return response()->json([
             'flasher' => Flasher::render(),
@@ -437,6 +466,19 @@ class AttendaceController extends Controller
             return response()->json(['error' => 'Record not found'], 404);
         }
 
+        // Save User Activity Here
+
+        $module = Module::where('name', 'Attendance')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Deleted',
+                'name' =>  '',
+                'staffId' => $attendance->employee_id ? $attendance->employee_id : null, 
+            ]
+        );
+
         $attendance->delete();
         Flasher::addSuccess('Attendance record deleted');
         return response()->json([
@@ -474,6 +516,80 @@ class AttendaceController extends Controller
         if (!$attendance) {
             return response()->json(['error' => 'Record not found'], 404);
         }
+
+        // Save User Activity Here
+
+        $OldEmployee = $attendance->employee_id ? Employee::where('id', $attendance->employee_id)->first() : null;
+        $OldAirport = $attendance->station_id ? Airport::where('id', $attendance->station_id)->first() : null;
+
+        $oldValues = [
+            'Employee' => $OldEmployee ? ucwords($OldEmployee->name) : 'N/A',
+            'Station' => $OldAirport ? $OldAirport->iata_code : 'N/A',
+            'Date' => $attendance->date ? Carbon::parse($attendance->date)->format('Y-m-d') : 'N/A',
+            'Clock In' => $attendance->time_in ? Carbon::parse($attendance->time_in)->format('H:i') : 'N/A',
+            'Clock Out' => $attendance->time_out ? Carbon::parse($attendance->time_out)->format('H:i') : 'N/A',
+            'Reason' => $attendance->reason ? $attendance->reason : 'N/A',
+            'Remark' => $attendance->remarks ? $attendance->remarks : 'N/A',
+        ];
+
+
+        $NewEmployee = $request->filled('employee_id') ? Employee::where('id', $request->input('employee_id'))->first() : null;
+        $NewAirport = $request->filled('station_id') ? Airport::where('id', $request->input('station_id'))->first() : null;
+
+        $newValues = [
+            'Employee' => $NewEmployee ? ucwords($NewEmployee->name) : 'N/A',
+            'Station' => $NewAirport ? $NewAirport->iata_code : 'N/A',
+            'Date' => $request->filled('date') ? Carbon::parse($request->input('date'))->format('Y-m-d') : 'N/A',
+            'Clock In' => $request->filled('clock_in') ? Carbon::parse($request->input('clock_in'))->format('H:i') : 'N/A',
+            'Clock Out' => $request->filled('clock_out') ? Carbon::parse($request->input('clock_out'))->format('H:i') : 'N/A',
+            'Reason' => $request->filled('reason') ? $request->input('reason') : 'N/A',
+            'Remark' => $request->filled('remarks') ? $request->input('remarks') : 'N/A',
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'Attendance')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' =>  '',
+                    'staffId' => $NewEmployee->id,
+                ]
+            );
+        }
+
 
         $attendance->employee_id = $request->employee_id;
         $attendance->station_id = $request->station_id;
