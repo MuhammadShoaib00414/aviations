@@ -4372,17 +4372,17 @@
                     <td colspan="3">
                         <input type="text" name="text" autocomplete="off"
                             class="input rounded mb-1 fs-8 border border-dark fs-8 border-opacity-50"
-                            value="">
+                            value="{{ $flight_details['flight']['ckin']['desk_used'] }}">
                     </td>
                 </tr>
                 <tr>
-                    <td class="fs-9 text-dark" colspan="3">CKIN Counter No.</td>
+                    <td class="fs-9 text-dark" colspan="3">CKIN Desk No.</td>
                 </tr>
                 <tr>
                     <td colspan="3">
                         <input type="text" name="text" autocomplete="off"
                             class="input rounded mb-1 fs-8 border border-dark fs-8 border-opacity-50"
-                            value="{{ $flight_details['flight']['ckin_desk_no'] }}">
+                            value="{{ $flight_details['flight']['ckin']['desk_no'] }}">
                     </td>
                 </tr>
                 <tr>

@@ -297,6 +297,10 @@ class FlightWatchModalResource extends JsonResource
                     'pos_trc' =>  $this->trcs->pos_trc ?? '',
                     'tof_fuel' =>  $this->trcs->tof_fuel ?? '-',
                 ],
+                'ckin'=>[
+                    'desk_used' => $this->ckin->desk_used ?? '',
+                    'desk_no' => $this->ckin->desk_no ?? '',
+                ],
                 'ssr'=> [
                     'ssr_name' =>  $this->chat_ssr->ssr_name ?? '',
                     'umnr' =>  $this->chat_ssr->umnr ?? '',
