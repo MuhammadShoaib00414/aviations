@@ -334,9 +334,9 @@
             }
         });
 
-        function initializeDatepickers() {
-            // Ensure this function is defined properly based on your datepicker library
-            console.log('Datepicker initialized');
-        }
+        // function initializeDatepickers() {
+        //     // Ensure this function is defined properly based on your datepicker library
+        //     console.log('Datepicker initialized');
+        // }
     });
 </script>

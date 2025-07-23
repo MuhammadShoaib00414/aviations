@@ -34,6 +34,7 @@ use Illuminate\Support\Facades\Validator;
 use App\Http\Controllers\Controller;
 use App\Services\EmployeeServiceTransection;
 use App\Models\EmployeeServiceTransection as EmployeeServiceTransections;
+use App\Models\Module;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Carbon\CarbonPeriod;
@@ -512,7 +513,17 @@ class UserController extends Controller
             EmployeeNotAvailability::where('employee_id', $staffId)
                 ->where('time_index', '!=', 0)
                 ->delete();
+
+            $CreatedValue = [];
+            if ($request->days) {
+                $CreatedValue[] = ['key' => 'Type', 'value' => 'Day'];
+            }
+
             foreach ($request->days as $day => $times) {
+                if (isset($times) && !empty($times)) {
+                    $CreatedValue[] = ['key' => 'Day', 'value' => $day ? ucwords($day) : 'N/A'];
+                }
+
                 foreach ($times as $timeIndex => $time) {
                     $fromTime = $time['from'];
                     $toTime = $time['to'];
@@ -527,6 +538,13 @@ class UserController extends Controller
                         ['employee_id' => $staffId, 'days' => $day, 'time_index' => $timeIndex],
                         ['to' => $toTime, 'from' => $fromTime, 'time_index' => $timeIndex]
                     );
+
+
+                    $CreatedValue[] = ['key' => 'From Time ' . ($timeIndex + 1), 'value' => $fromTime ? Carbon::parse($fromTime)->format('H:i') : 'N/A'];
+                    $CreatedValue[] = ['key' => 'To Time ' . ($timeIndex + 1), 'value' => $toTime ? Carbon::parse($toTime)->format('H:i') : 'N/A'];
+
+
+
 
                     // Get the matching dates for the current day
                     $daysToFind = [$day]; // Days to search for
@@ -562,6 +580,8 @@ class UserController extends Controller
             $days = $request->input('days');                  // Get 'days'
 
             if (is_array($fromDateTimes) && is_array($toDateTimes) && count($fromDateTimes) === count($toDateTimes)) {
+                $CreatedValue[] = ['key' => 'Type', 'value' => 'Date'];
+
                 foreach ($fromDateTimes as $timeIndex => $fromdatetime) {
                     $todatetime = $toDateTimes[$timeIndex] ?? null; // Match index for 'to_date_time'
                     // Skip if either value is missing
@@ -587,6 +607,10 @@ class UserController extends Controller
                         ]
                     );
 
+                    $CreatedValue[] = ['key' => 'From Date ' . ($timeIndex + 1), 'value' => $fromdatetime ? Carbon::parse($fromdatetime)->format('Y-m-d') : 'N/A'];
+                    $CreatedValue[] = ['key' => 'To Date ' . ($timeIndex + 1), 'value' => $todatetime ? Carbon::parse($todatetime)->format('Y-m-d') : 'N/A'];
+
+
 
                     foreach ($dateRange as $date) {
                         $this->employeeServiceTransection->saveEmployeeHistory(
@@ -605,6 +629,19 @@ class UserController extends Controller
                 // throw new \Exception('Invalid input: from_date_time or to_date_time is not an array or counts do not match.');
             }
 
+            $module = Module::where('name', 'Rosters / Hours Not Available')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  '',
+                    'staffId' => $staffId,
+                ]
+            );
+
 
 
 
@@ -617,6 +654,107 @@ class UserController extends Controller
                 'off_days' => $request->days, // No need to use json_encode here
             ];
             EmployeeServiceTransections::where('employee_id', '=',  $request->employee_id)->where('is_off', '=', true)->delete();
+
+            $ExistDayOff = $request->filled('employee_id') ? EmployeeOffDay::where('employee_id', $request->employee_id)->first() : null;
+
+            // Save User Activity Here
+
+            if ($ExistDayOff == null) {
+                $CreatedValue = [];
+                foreach ($data as $days) {
+                    if (isset($days) && !empty($days)) {
+                        foreach ($days as $day) {
+                            $CreatedValue[] = ['key' => ucwords($day), 'value' => $day ? '✅' : '❌'];
+                        }
+                    }
+                }
+
+                $module = Module::where('name', 'Rosters / Hours Day Off')->first();
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Created',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  '',
+                        'staffId' => $request->employee_id,
+                    ]
+                );
+            } else if ($ExistDayOff != null) {
+
+                $oldValues = [];
+
+                if (isset($ExistDayOff->off_days)) {
+                    foreach ($ExistDayOff->off_days as $day) {
+                        $oldValues[ucwords($day)] = $day ? '✅' : '❌';
+                    }
+                }
+
+
+
+                $newValues = [];
+
+                foreach ($data as $days) {
+                    if (isset($days) && !empty($days)) {
+                        foreach ($days as $day) {
+                            $newValues[ucwords($day)] = $day ? '✅' : '❌';
+                        }
+                    }
+                }
+
+
+                $allKeys = array_unique(array_merge(array_keys($oldValues), array_keys($newValues)));
+                $changedValues = [];
+
+                foreach ($allKeys as $key) {
+                    $oldValue = $oldValues[$key] ?? '❌';
+                    $newValue = $newValues[$key] ?? '❌';
+
+                    // Compare values
+                    if ($oldValue != $newValue) {
+                        $changedValues[] = [
+                            'key' => $key,
+                            'old_value' => $oldValue,
+                            'new_value' => $newValue
+                        ];
+                    }
+                }
+
+
+
+
+                if (!empty($changedValues)) {
+                    $module = Module::where('name', 'Rosters / Hours Day Off')->first();
+
+
+                    $previousValues = [];
+                    $updatedValues = [];
+
+                    foreach ($changedValues as $change) {
+                        $previousValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['old_value']
+                        ];
+
+                        $updatedValues[] = [
+                            'key' => $change['key'],
+                            'value' => $change['new_value']
+                        ];
+                    }
+
+                    SaveUserActivity(
+                        [
+                            'moduleId' =>  $module->id,
+                            'action' =>  'Updated',
+                            'createdValue' =>  $previousValues,
+                            'updatedValue' =>   $updatedValues,
+                            'name' => '',
+                            'staffId' => $request->employee_id,
+                        ]
+                    );
+                }
+            }
 
             EmployeeOffDay::updateOrCreate(
                 ['employee_id' => $request->employee_id], // Condition to check if the record exists
