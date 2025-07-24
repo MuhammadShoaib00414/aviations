@@ -7,79 +7,12 @@
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="{{ asset('css/airport-map-view.css') }}">
-    <!-- <link rel="stylesheet" href="{{ asset('assets/js/custom/timeline/timeline.css') }}"> -->
-    <!-- <link rel="stylesheet" href="{{ asset('assets/js/custom/timeline/timeline-theme.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/js/custom/contextmenu/jquery.contextMenu.min.css') }}"> -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     
     <!-- Simplified Loading CSS -->
-    <style>
-        /* Fast, minimal loading states */
-        .flight-section-content {
-            min-height: 400px;
-            position: relative;
-        }
-        
-        /* Simple loading overlay */
-        .loading-spinner-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(248, 249, 250, 0.95);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            border-radius: 8px;
-        }
-        
-        .loading-spinner-overlay.show {
-            display: flex;
-        }
-        
-        .loading-spinner {
-            width: 24px;
-            height: 24px;
-            border: 2px solid #e9ecef;
-            border-top: 2px solid #0077b6;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        /* Content visibility */
-        .flight-content {
-            opacity: 1;
-            transition: opacity 0.2s ease;
-        }
-        
-        .flight-content.loading {
-            opacity: 0.7;
-        }
-        
-        /* Map placeholder - minimal */
-        .map-loading {
-            background: #f8f9fa;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            min-height: 400px;
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 100;
-        }
-    </style>
+  
     @push('styles')
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />

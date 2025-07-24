@@ -370,27 +370,74 @@ table#allDeparturesFlightTable.dataTable {
 .collapsed .darkbluebgs {
     display: none;
 }
+/* Enhanced collapse button styling */
 .collapse-btn {
-    transition: all 0.3s ease;
-    width: 35px;
-    height: 35px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background-color: transparent !important
+    background: linear-gradient(135deg, #0077b6 0%, #005a8a 100%);
+    border: 1px solid #0077b6;
+    box-shadow: 0 4px 12px rgba(0, 119, 182, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-50%) scale(0.8);
 }
+
+/* Show buttons on panel hover */
+#arrivals-section:hover .collapse-btn,
+#departures-section:hover .collapse-btn {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) scale(1);
+}
+
 .collapse-btn:hover {
-    background-color: transparent !important
+    background: linear-gradient(135deg, #005a8a 0%, #003f5c 100%);
+    border-color: #005a8a;
+    box-shadow: 0 6px 20px rgba(0, 119, 182, 0.4);
+    transform: translateY(-50%) scale(1.1);
 }
+
 .collapse-btn:focus {
     outline: none;
+    background: linear-gradient(135deg, #005a8a 0%, #003f5c 100%);
+    border-color: #005a8a;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.3);
 }
+
+.collapse-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
 .collapse-btn i {
-    transition: transform 0.3s ease;
-    font-size: 2.2rem !important;
-    color: #3b557c !important
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 1.5rem !important;
+    color: #ffffff !important;
 }
+
+.collapse-btn:hover i,
+.collapse-btn:focus i {
+    color: #ffffff !important;
+    transform: scale(1.1);
+}
+
+/* Additional styling for collapsed state */
+.collapsed .collapse-btn {
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: linear-gradient(135deg, #0077b6 0%, #005a8a 100%);
+    border-color: #0077b6;
+    box-shadow: 0 6px 20px rgba(0, 119, 182, 0.3);
+}
+
+.collapsed .collapse-btn i {
+    color: #ffffff !important;
+}
+/* Mobile and touch device adjustments */
 @media (max-width: 991px) {
     .collapsed {
         display: none !important;
@@ -399,6 +446,31 @@ table#allDeparturesFlightTable.dataTable {
     .expanded-map-both {
         width: 100% !important;
         flex: 0 0 100% !important;
+    }
+    
+    /* Show buttons on mobile without hover */
+    .collapse-btn {
+        opacity: 0.7 !important;
+        visibility: visible !important;
+        transform: translateY(-50%) scale(1) !important;
+    }
+    
+    .collapse-btn:hover {
+        opacity: 1 !important;
+    }
+}
+
+/* Touch device support */
+@media (hover: none) and (pointer: coarse) {
+    .collapse-btn {
+        opacity: 0.7 !important;
+        visibility: visible !important;
+        transform: translateY(-50%) scale(1) !important;
+    }
+    
+    .collapse-btn:active {
+        opacity: 1 !important;
+        transform: translateY(-50%) scale(0.95) !important;
     }
 }
 .map {
@@ -527,4 +599,69 @@ table#allDeparturesFlightTable.dataTable {
     to {
         transform: rotate(1turn);
     }
+}
+
+
+/* Fast, minimal loading states */
+.flight-section-content {
+    min-height: 400px;
+    position: relative;
+}
+
+/* Simple loading overlay */
+.loading-spinner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(248, 249, 250, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    border-radius: 8px;
+}
+
+.loading-spinner-overlay.show {
+    display: flex;
+}
+
+.loading-spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #e9ecef;
+    border-top: 2px solid #0077b6;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Content visibility */
+.flight-content {
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+
+.flight-content.loading {
+    opacity: 0.7;
+}
+
+/* Map placeholder - minimal */
+.map-loading {
+    background: #f8f9fa;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
 }
