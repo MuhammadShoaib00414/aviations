@@ -1078,56 +1078,56 @@ class RosterController extends Controller
                     $releaseTimeAct = $serviceTimes[$key]['releaseTimeAct'];
 
                     if ($employee_id) {
-                        $newStart = Carbon::parse($startTimePln);
-                        $newEnd   = Carbon::parse($releaseTimePln);
+                        // $newStart = Carbon::parse($startTimePln);
+                        // $newEnd   = Carbon::parse($releaseTimePln);
 
-                        $findAssignedRoaster = RosterServiceClient::where('employee_id', $employee_id)
-                            ->where('date', $date)
-                            ->orderBy('time_in')
-                            ->get();
+                        // $findAssignedRoaster = RosterServiceClient::where('employee_id', $employee_id)
+                        //     ->where('date', $date)
+                        //     ->orderBy('time_in')
+                        //     ->get();
 
-                        if ($findAssignedRoaster->isEmpty()) {
-                            // dd('No assigned rosters found.');
-                        }else{
-                        $firstIn  = Carbon::parse($findAssignedRoaster->first()->time_in);
-                        $lastOut  = Carbon::parse($findAssignedRoaster->last()->time_out);
+                        // if ($findAssignedRoaster->isEmpty()) {
+                        //     // dd('No assigned rosters found.');
+                        // }else{
+                        // $firstIn  = Carbon::parse($findAssignedRoaster->first()->time_in);
+                        // $lastOut  = Carbon::parse($findAssignedRoaster->last()->time_out);
 
-                        // Include the new service in the duration calculation
-                        $earliestStart = $newStart < $firstIn ? $newStart : $firstIn;
-                        $latestEnd     = $newEnd > $lastOut ? $newEnd : $lastOut;
+                        // // Include the new service in the duration calculation
+                        // $earliestStart = $newStart < $firstIn ? $newStart : $firstIn;
+                        // $latestEnd     = $newEnd > $lastOut ? $newEnd : $lastOut;
 
-                        $totalDuration = $earliestStart->diffInMinutes($latestEnd);
+                        // $totalDuration = $earliestStart->diffInMinutes($latestEnd);
 
-                        if ($totalDuration > 600) {
-                            return response()->json([
-                                'success' => false,
-                                'message' => 'Roster exceeding 10 hours. Assignment not allowed.'
-                            ], 500);
-                        }
+                        // if ($totalDuration > 600) {
+                        //     return response()->json([
+                        //         'success' => false,
+                        //         'message' => 'Roster exceeding 10 hours. Assignment not allowed.'
+                        //     ], 500);
+                        // }
 
-                        // Existing relation check (optional)
-                        if ($newEnd <= $firstIn) {
-                            $relation = 'Starts before existing assigned time'; // Early
-                        } elseif ($newStart >= $lastOut) {
-                            $relation = 'Starts after existing assigned time';  // Latest
-                        } elseif (
-                            ($newStart < $lastOut && $newEnd > $firstIn)
-                        ) {
-                            $relation = 'Overlapping with existing time';
-                        } else {
-                            $relation = 'Unrelated'; // Shouldn't happen in most cases
-                        }
+                        // // Existing relation check (optional)
+                        // if ($newEnd <= $firstIn) {
+                        //     $relation = 'Starts before existing assigned time'; // Early
+                        // } elseif ($newStart >= $lastOut) {
+                        //     $relation = 'Starts after existing assigned time';  // Latest
+                        // } elseif (
+                        //     ($newStart < $lastOut && $newEnd > $firstIn)
+                        // ) {
+                        //     $relation = 'Overlapping with existing time';
+                        // } else {
+                        //     $relation = 'Unrelated'; // Shouldn't happen in most cases
+                        // }
 
-                        // dd([
-                        //     'new_start'       => $newStart->toDateTimeString(),
-                        //     'new_end'         => $newEnd->toDateTimeString(),
-                        //     'first_time_in'   => $firstIn->toDateTimeString(),
-                        //     'last_time_out'   => $lastOut->toDateTimeString(),
-                        //     'total_minutes'   => $totalDuration,
-                        //     'total_hours'     => round($totalDuration / 60, 2),
-                        //     'relation'        => $relation
-                        // ]);
-                        }
+                        // // dd([
+                        // //     'new_start'       => $newStart->toDateTimeString(),
+                        // //     'new_end'         => $newEnd->toDateTimeString(),
+                        // //     'first_time_in'   => $firstIn->toDateTimeString(),
+                        // //     'last_time_out'   => $lastOut->toDateTimeString(),
+                        // //     'total_minutes'   => $totalDuration,
+                        // //     'total_hours'     => round($totalDuration / 60, 2),
+                        // //     'relation'        => $relation
+                        // // ]);
+                        // }
 
                         $rosterService = RosterService::updateOrCreate(
                             ['roster_id' => $roster->id, 'flight_id' => $flight_id, 'service_id' => $service_id],
@@ -1363,56 +1363,56 @@ class RosterController extends Controller
             // RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
 
                     if ($employee_id) {
-                        $newStart = Carbon::parse($startTimeSla);
-                        $newEnd   = Carbon::parse($releaseTimeSla);
+                        // $newStart = Carbon::parse($startTimeSla);
+                        // $newEnd   = Carbon::parse($releaseTimeSla);
 
-                        $findAssignedRoaster = RosterServiceClient::where('employee_id', $employee_id)
-                            ->whereDate('date', $date)
-                            ->orderBy('time_in')
-                            ->get();
+                        // $findAssignedRoaster = RosterServiceClient::where('employee_id', $employee_id)
+                        //     ->whereDate('date', $date)
+                        //     ->orderBy('time_in')
+                        //     ->get();
 
-                        if ($findAssignedRoaster->isEmpty()) {
-                            // dd('No assigned rosters found.');
-                        }else{
-                        $firstIn  = Carbon::parse($findAssignedRoaster->first()->time_in);
-                        $lastOut  = Carbon::parse($findAssignedRoaster->last()->time_out);
+                        // if ($findAssignedRoaster->isEmpty()) {
+                        //     // dd('No assigned rosters found.');
+                        // }else{
+                        // $firstIn  = Carbon::parse($findAssignedRoaster->first()->time_in);
+                        // $lastOut  = Carbon::parse($findAssignedRoaster->last()->time_out);
 
-                        // Include the new service in the duration calculation
-                        $earliestStart = $newStart < $firstIn ? $newStart : $firstIn;
-                        $latestEnd     = $newEnd > $lastOut ? $newEnd : $lastOut;
+                        // // Include the new service in the duration calculation
+                        // $earliestStart = $newStart < $firstIn ? $newStart : $firstIn;
+                        // $latestEnd     = $newEnd > $lastOut ? $newEnd : $lastOut;
 
-                        $totalDuration = $earliestStart->diffInMinutes($latestEnd);
+                        // $totalDuration = $earliestStart->diffInMinutes($latestEnd);
 
-                        if ($totalDuration > 600) {
-                            return response()->json([
-                                'success' => false,
-                                'message' => 'Roster exceeding 10 hours. Assignment not allowed.'
-                            ], 500);
-                        }
+                        // if ($totalDuration > 600) {
+                        //     return response()->json([
+                        //         'success' => false,
+                        //         'message' => 'Roster exceeding 10 hours. Assignment not allowed.'
+                        //     ], 500);
+                        // }
 
-                        // Existing relation check (optional)
-                        if ($newEnd <= $firstIn) {
-                            $relation = 'Starts before existing assigned time'; // Early
-                        } elseif ($newStart >= $lastOut) {
-                            $relation = 'Starts after existing assigned time';  // Latest
-                        } elseif (
-                            ($newStart < $lastOut && $newEnd > $firstIn)
-                        ) {
-                            $relation = 'Overlapping with existing time';
-                        } else {
-                            $relation = 'Unrelated'; // Shouldn't happen in most cases
-                        }
+                        // // Existing relation check (optional)
+                        // if ($newEnd <= $firstIn) {
+                        //     $relation = 'Starts before existing assigned time'; // Early
+                        // } elseif ($newStart >= $lastOut) {
+                        //     $relation = 'Starts after existing assigned time';  // Latest
+                        // } elseif (
+                        //     ($newStart < $lastOut && $newEnd > $firstIn)
+                        // ) {
+                        //     $relation = 'Overlapping with existing time';
+                        // } else {
+                        //     $relation = 'Unrelated'; // Shouldn't happen in most cases
+                        // }
 
-                        // dd([
-                        //     'new_start'       => $newStart->toDateTimeString(),
-                        //     'new_end'         => $newEnd->toDateTimeString(),
-                        //     'first_time_in'   => $firstIn->toDateTimeString(),
-                        //     'last_time_out'   => $lastOut->toDateTimeString(),
-                        //     'total_minutes'   => $totalDuration,
-                        //     'total_hours'     => round($totalDuration / 60, 2),
-                        //     'relation'        => $relation
-                        // ]);
-                        }
+                        // // dd([
+                        // //     'new_start'       => $newStart->toDateTimeString(),
+                        // //     'new_end'         => $newEnd->toDateTimeString(),
+                        // //     'first_time_in'   => $firstIn->toDateTimeString(),
+                        // //     'last_time_out'   => $lastOut->toDateTimeString(),
+                        // //     'total_minutes'   => $totalDuration,
+                        // //     'total_hours'     => round($totalDuration / 60, 2),
+                        // //     'relation'        => $relation
+                        // // ]);
+                        // }
                 $rosterService = RosterService::updateOrCreate(
                     ['roster_id' => $roster->id, 'flight_id' => $flight_id, 'service_id' => $service_id],
                     [
