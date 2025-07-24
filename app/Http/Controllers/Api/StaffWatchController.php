@@ -581,13 +581,13 @@ class StaffWatchController extends Controller
                 $time_out = null;
             }
             $tooltipText  = "Service Type: {$service_type_full}\n";
-            $tooltipText .= "Service: {$abbr}\n";
+            $tooltipText .= "SLA: {$abbr}\n";
             if($time_in && $time_out){
-            $tooltipText .= "Duration: {$time_in} - {$time_out}\n";
-            $tooltipText .= "Time in: {$time_in}\n";
-            $tooltipText .= "Time Out: {$time_out}\n";
+            $tooltipText .= "Duration: {$time_out} - {$time_in}\n";
+            // $tooltipText .= "Time in: {$time_in}\n";
+            // $tooltipText .= "Time Out: {$time_out}\n";
             }
-            $tooltipText .= "Flight Info: {$flight_info}\n";
+            $tooltipText .= "Flight No: {$flight_info}\n";
             if($aircraft_type_name){
             $tooltipText .= "Aircraft Type: {$aircraft_type_name}\n";
             }
