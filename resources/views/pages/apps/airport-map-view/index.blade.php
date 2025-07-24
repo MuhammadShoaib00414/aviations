@@ -110,11 +110,7 @@
                 </div>
 
                 <div class="tab-pane bg-color-white w-100 arrivalFlightTab collapsible-content h-800px flight-section-content"
-                    id="ArrivalsFlightTab">
-                    <div id="arrivals-loading-spinner" class="loading-spinner-overlay">
-                        <div class="loading-spinner"></div>
-                    </div>
-                    
+                    id="ArrivalsFlightTab">                    
                     <div class="card-body p-1 text-white flight-content" id="kt_chat_contacts_body">
                         <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
                             data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
@@ -416,11 +412,7 @@
                     </div>
 
                     <div class="tab-pane active bg-color-white w-100 departureFlightTab collapsible-content h-800px flight-section-content"
-                        id="DeparturesFlightTab">
-                        <div id="departures-loading-spinner" class="loading-spinner-overlay">
-                            <div class="loading-spinner"></div>
-                        </div>
-                        
+                        id="DeparturesFlightTab">  
                         <div class="card-body p-1 flight-content" id="kt_chat_contacts_body">
                             <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1"
                                 style="max-height: 291px; direction: rtl; overflow-y: auto;" data-kt-scroll="true"
@@ -1107,12 +1099,24 @@
                             var beepRec = new Audio("{{ asset('assets/media/receive_message.mp3') }}");
                             beepRec.play();
                         }
+                        
+                        // Hide main loader only after initial data load (not on updates)
+                        if (!updateOnly && firstLoad === 0) {
+                            firstLoad = 1;
+                            hideLoader();
+                        }
                     },
                     error: function() {
                         // Hide loaders on error
                         $('#arrivals-loading-spinner').removeClass('show');
                         $('#departures-loading-spinner').removeClass('show');
                         $('.flight-content').removeClass('loading');
+                        
+                        // Hide main loader on error as well
+                        if (!updateOnly && firstLoad === 0) {
+                            firstLoad = 1;
+                            hideLoader();
+                        }
                     }
                 });
             }
@@ -2684,10 +2688,13 @@ display:none !important
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        // Loader will be hidden after all initial data loads
+        function hideLoader() {
             var loader = document.getElementById('loader');
-            if (loader) loader.style.display = 'none';
-        });
+            if (loader) {
+                loader.style.display = 'none';
+            }
+        }
     </script>
 
 </x-fullscreen-layout>
