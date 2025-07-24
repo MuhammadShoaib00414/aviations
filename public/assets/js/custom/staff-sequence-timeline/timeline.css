@@ -902,6 +902,12 @@ div.timeline-frame div.WOUT {
     border-width: 0 !important;
     padding: 0 !important;
 }
+.B-COOR,
+div.timeline-frame div.B-COOR {
+    background: #035503 !important;
+    border-width: 0 !important;
+    padding: 0 !important;
+}
 .BREAK,
 div.timeline-frame div.BREAK {
     background: #b52950;
@@ -1286,7 +1292,7 @@ body {
     max-width: 890px;
 }
 div.timeline-groups-text {
-    font-weight: 500;
+    font-weight: 500 !important;
 }
 a.left_sidebar:hover,
 th.checkbox-column:hover {

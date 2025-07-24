@@ -36,7 +36,7 @@ class UpdateFlightSDTThreeHoursData extends Command
             ->where('sdt_three_hours',0)
             ->first();
         
-        if($flight && function_exists('updateFlightStackDataApi')) {
+        if($flight && function_exists('updateFlight')) {
             $callFrom   =   'UpdateFlightSDTThreeHoursData';
             updateFlight($flight->id,$callFrom);
             // updateFlightStackDataApi($flight->id,$callFrom);

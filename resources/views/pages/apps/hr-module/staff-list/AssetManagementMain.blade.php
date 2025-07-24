@@ -48,14 +48,14 @@
    <div class="tab-content">
        @can('Asset Management Asset View')
            <div class="tab-pane fade active show" id="assets" aria-labelledby="assetTab">
-               <div class="card-body">
+               <div class="card-body p-5">
                    @include('pages.apps.hr-module.staff-list.profile.assets')
                </div>
            </div>
        @endcan
        @can('Asset Management Asset Accountable View')
            <div class="tab-pane fade" id="accountableAssets" aria-labelledby="accountableAssetTab">
-               <div class="card-body">
+               <div class="card-body p-5">
                    @include('pages.apps.hr-module.staff-list.profile.accountable-assets')
                </div>
            </div>
@@ -63,7 +63,7 @@
 
        @can('Asset Management Authorized Equipment View')
            <div class="tab-pane fade" id="StaffEquipment" aria-labelledby="staffEquipmentTab">
-               <div class="card-body">
+               <div class="card-body p-5">
                    @include('pages.apps.hr-module.staff-list.profile.staff-equipment')
                </div>
            </div>
@@ -71,7 +71,7 @@
 
        @can('Asset Management Accountable Equipment View')
            <div class="tab-pane fade" id="AccountableEquipment" aria-labelledby="accountableEquipmentTab">
-               <div class="card-body">
+               <div class="card-body p-5">
                    @include('pages.apps.hr-module.staff-list.profile.accountable-equipment')
                </div>
            </div>

@@ -38,12 +38,15 @@ class UpdateMissingData extends Command
                       ->orWhereNull('sta')
                       ->orWhereNull('tdn');
             })
-            ->where('scheduled_arrival_time', '>=', Carbon::today()->startOfDay()->toDateTimeString())
+            ->whereBetween('scheduled_arrival_time', [
+                Carbon::yesterday()->startOfDay()->toDateTimeString(),  // Yesterday 00:00:00
+                Carbon::tomorrow()->endOfDay()->toDateTimeString()
+            ])
+            // ->where('scheduled_arrival_time', '>=', Carbon::today()->startOfDay()->toDateTimeString())
             ->whereDoesntHave('sector_ldm')
             ->orderBy('scheduled_departure_time', 'ASC')
             ->first();
         if($flight && function_exists('updateFlight')) {
-            \Log::info("UpdateMissingData call for ".$flight->flight_info);
             $callFrom   =   'UpdateMissingData';
             updateFlight($flight->id,$callFrom);
             // updateFlightStackDataApi($flight->id,$callFrom);

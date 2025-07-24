@@ -36,7 +36,7 @@ class UpdateFlightSTD15MinData extends Command
         $flight = Flight::select('id')->whereBetween('scheduled_departure_time', [$currentDateTime, $thirtyMinutesNow])
             ->where('sdt_15_min',0)
             ->first();
-        if($flight && function_exists('updateFlightStackDataApi')) {
+        if($flight && function_exists('updateFlight')) {
             $callFrom   =   'UpdateFlightSTD15MinData';
             updateFlight($flight->id,$callFrom);
         }

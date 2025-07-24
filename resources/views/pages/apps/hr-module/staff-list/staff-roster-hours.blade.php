@@ -84,7 +84,7 @@
 
                     <div class="card p-5">
                         <form id="dateRangeForm">
-                            <div class="row ps-5">
+                            <div class="row ps-1">
                                 <div class="col  ">
                                     <div>
                                         <label class=" fs-7 my-0 ms-2">Period</label>
@@ -163,7 +163,7 @@
                             </div>
                         </form>
 
-                        <ul class="nav nav-tabs nav-line-tabs mb-3 ps-5" role="tablist">
+                        <ul class="nav nav-tabs nav-line-tabs mb-3 ps-1" role="tablist">
                             <li class="nav-item-inner" role="presentation">
                                 <a role="tab" aria-selected="true" href="#roster" data-bs-toggle="tab"
                                     class="active nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-3 text-dark rounded border-0 mt-2">
@@ -414,11 +414,11 @@
 
             <div class="card-body">
 
-                <div class="row">
+                <div class="row ps-10">
                     <div class="col-lg-2 col-sm-6 fw-bolder">Preferred Days Off</div>
                 </div>
 
-                <div class="row mt-4">
+                <div class="row ps-10 mt-4">
                     <div class="col-lg-2 col-sm-6">Monday</div>
                     <div class="col-1">
                         <input type="checkbox" name="days[]" value="Monday" class="h-15px w-15px"
@@ -426,7 +426,7 @@
                     </div>
                 </div>
 
-                <div class="row mt-4">
+                <div class="row ps-10 mt-4">
                     <div class="col-lg-2 col-sm-6">Tuesday</div>
                     <div class="col-1">
                         <input type="checkbox" name="days[]" value="Tuesday" class="h-15px w-15px"
@@ -434,7 +434,7 @@
                     </div>
                 </div>
 
-                <div class="row mt-4">
+                <div class="row ps-10 mt-4">
                     <div class="col-lg-2 col-sm-6">Wednesday</div>
                     <div class="col-1">
                         <input type="checkbox" name="days[]" value="Wednesday" class="h-15px w-15px"
@@ -442,7 +442,7 @@
                     </div>
                 </div>
 
-                <div class="row mt-4">
+                <div class="row ps-10 mt-4">
                     <div class="col-lg-2 col-sm-6">Thursday</div>
                     <div class="col-1">
                         <input type="checkbox" name="days[]" value="Thursday" class="h-15px w-15px"
@@ -450,7 +450,7 @@
                     </div>
                 </div>
 
-                <div class="row mt-4">
+                <div class="row ps-10 mt-4">
                     <div class="col-lg-2 col-sm-6">Friday</div>
                     <div class="col-1">
                         <input type="checkbox" name="days[]" value="Friday" class="h-15px w-15px"
@@ -458,7 +458,7 @@
                     </div>
                 </div>
 
-                <div class="row mt-4">
+                <div class="row ps-10 mt-4">
                     <div class="col-lg-2 col-sm-6">Saturday</div>
                     <div class="col-1">
                         <input type="checkbox" name="days[]" value="Saturday" class="h-15px w-15px"
@@ -466,7 +466,7 @@
                     </div>
                 </div>
 
-                <div class="row mt-4">
+                <div class="row ps-10 mt-4">
                     <div class="col-lg-2 col-sm-6">Sunday</div>
                     <div class="col-1">
                         <input type="checkbox" name="days[]" value="Sunday" class="h-15px w-15px"
@@ -493,7 +493,7 @@
     @endcan
     @can('Rosters / Hours Attendance View')
         <div class="tab-pane fade" id="attendance2" role="tabpanel" aria-labelledby="AttendanceTabLink">
-            <div class="card-body py-3">
+            <div class="card-body p-5">
                 @include('pages.apps.hr-module.staff-list.profile.attendence2')
             </div>
         </div>

@@ -8445,8 +8445,6 @@ if (!function_exists('updateFlight')) {
                                         $update_data['airline_id']  =  99;
                                         $result['airline_id'] = 99;
                                     }
-
-
                                 }
 
                                 $update_data['call_sign'] = $new_callsign;
@@ -8492,7 +8490,7 @@ if (!function_exists('updateFlight')) {
                     }
                     $r = $flight->update($update_data);
                     if ($r && $flightNumberChange) {
-                        $flight_new = Flight::where('id',$flight_id)->first();
+                        $flight_new = Flight::where('id',$flight->id)->first();
                         $master_id = __get_flight_number($flight_new);
                         $flight_new->master_id = $master_id;
                         $flight_new->save();
@@ -11463,10 +11461,61 @@ if (!function_exists('flightSequenceByFlightNumber')) {
         $startDate = $parseDate->copy()->startOfDay()->subDay(1);
         $endDate = $parseDate->copy()->endOfDay()->addDays(1);
 
+        //Wrong flight_datetime update
+        DB::statement("
+            UPDATE flights
+            SET 
+                flight_datetime = CONCAT(DATE(scheduled_departure_time), ' ', TIME(flight_datetime)),
+                flight_day = DAY(scheduled_departure_time)
+            WHERE DATE(scheduled_departure_time) != DATE(flight_datetime)
+        ");
+        //Wrong flight_datetime update
+
         /**********************************
             Delete Duplicate Flights Begin
          ***********************************/
-        $d_flights = Flight::select(
+            $duplicateFlights = DB::table('flights')
+                ->select(
+                    'flight_info',
+                    'flight_datetime',
+                    'departure_airport_id',
+                    'arrival_airport_id',
+                    'airline_id',
+                    DB::raw('GROUP_CONCAT(id) as duplicate_ids'),
+                    DB::raw('COUNT(*) as total')
+                )
+                ->groupBy(
+                    'flight_info',
+                    'flight_datetime',
+                    'departure_airport_id',
+                    'arrival_airport_id',
+                    'airline_id'
+                )
+                ->having('total', '>', 1)
+                ->get();
+            if (count($duplicateFlights) > 0) {
+                foreach ($duplicateFlights as $key => $duplicateFlight) {
+                    // dd($duplicateFlight);
+                    $ids = explode(",",$duplicateFlight->duplicate_ids);
+                    array_shift($ids);
+                    if (count($ids)) {
+                        foreach ($ids as $key => $id) {
+                            \App\Models\Admin\CrawlerHistory::where('flight_id',$id)->delete();
+                            \App\Models\Admin\FlightDataApiResponse::where('flight_id',$id)->delete();
+                            \App\Models\Admin\FlightSequences::where('flight_id',$id)->delete();
+                            $messages = \App\Models\Admin\Messages::where('flight_id',$id)->get();
+                            if (isset($messages) && count($messages) > 0) {
+                                foreach ($messages as $key => $message) {
+                                    \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
+                                    $message->delete();
+                               }
+                            }
+                            Flight::where('id',$id)->forceDelete();
+                        }
+                    }
+                }
+            }
+        /*$d_flights = Flight::select(
             DB::raw('ANY_VALUE(id) as id'),
             'flight_info',
             DB::raw('ANY_VALUE(airline_id) as airline_id'),
@@ -11496,7 +11545,7 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                     $e_d_flight->delete();
                 }
             }
-        }
+        }*/
         /*******************************
             Delete Duplicate Flights End
          *******************************/
@@ -11889,8 +11938,8 @@ if (!function_exists('flightSequenceByFlightNumber')) {
                         )
                         AND flight_date BETWEEN '$startDate' AND '$endDate'
                     ");
-
                 DB::commit();
+
             } catch (\Exception $e) {
                 DB::rollback();
                 throw $e;
@@ -11911,43 +11960,7 @@ if (!function_exists('futureFlightSequenceByFlightNumber')) {
         $endDate = Carbon::parse($last_date_flight->flight_datetime)->format('Y-m-d');
         // $endDate = Carbon::now()->addDays(2 + 30)->format('Y-m-d');
 
-        /**********************************
-            Delete Duplicate Flights Begin
-         ***********************************/
-        /*$d_flights = Flight::select(
-            DB::raw('ANY_VALUE(id) as id'),
-            'flight_info',
-            DB::raw('ANY_VALUE(airline_id) as airline_id'),
-            DB::raw('ANY_VALUE(departure_airport_id) as departure_airport_id'),
-            DB::raw('ANY_VALUE(arrival_airport_id) as arrival_airport_id'),
-            DB::raw('DATE(flight_datetime) as flight_date'), // Extract the date from flight_datetime
-            DB::raw('COUNT(*) as duplicate_count')
-        )
-            ->whereBetween('flight_datetime', [$startDate, $endDate])
-            ->groupBy('flight_info', DB::raw('DATE(flight_datetime)')) // Group by flight_info and flight_date
-            ->having('duplicate_count', '>', 1) // Only include duplicates
-            ->orderBy('flight_date', 'ASC') // Order by date
-            ->orderBy('id', 'ASC') // Optional: maintain ID order
-            ->get();
-
-        if ($d_flights->isNotEmpty()) {
-            foreach ($d_flights as $d_flight) {
-                $e_d_flight = Flight::whereDate('flight_datetime', $d_flight->flight_date)
-                    ->where('flight_info', $d_flight->flight_info)
-                    ->where(function ($query) {
-                        $query->whereNull('departure_airport_id')
-                            ->orWhereNull('arrival_airport_id');
-                    })
-                    ->first();
-                if (!empty($e_d_flight)) {
-                    FlightSequences::where('flight_id', $e_d_flight->id)->delete();
-                    $e_d_flight->delete();
-                }
-            }
-        }*/
-        /*******************************
-            Delete Duplicate Flights End
-         *******************************/
+    
 
         $airlines = Flight::select('airline_id')
             ->whereBetween('flight_datetime', [$startDate, $endDate])
@@ -12956,6 +12969,7 @@ if (!function_exists('insertCRFFlight')) {
 
                 if ($data) {
                     foreach ($data as $k => $datum) {
+                        $update_data = [];
                         $departure_airport_id = 0;
                         $arrival_airport_id = 0;
                         $da_timezone = "";
@@ -13204,21 +13218,21 @@ if (!function_exists('insertCRFFlight')) {
                             $abn = $datum['abn'];
                             $sta = $datum['sta'];
                             $tdn = $datum['tdn'];
-                            $update_data['airline_id']  =   $airline_id;
+                            $update_data1['airline_id']  =   $airline_id;
                             if (!empty($tdn) && $tdn === "cancelled") {
-                                $update_data['status'] = 'Cancelled';
-                                $update_data['cancellation_reason'] = 'By Crawler';
+                                $update_data1['status'] = 'Cancelled';
+                                $update_data1['cancellation_reason'] = 'By Crawler';
 
                                 $history_data['cancellation_reason'] = 'By Crawler';
                                 $history_data['old_status'] = $is_exist->status;
                                 $history_data['old_cancellation_reason'] = $is_exist->cancellation_reason;
                             } else {
-                                $update_data['status'] = 'Active';
+                                $update_data1['status'] = 'Active';
                                 $history_data['status'] = $is_exist->status;
                             }
 
                             if (!empty($std) && $is_exist->$std !== $std) {
-                                $update_data['std'] = $flight_date . " " . $std;
+                                $update_data1['std'] = $flight_date . " " . $std;
 
                                 $history_data['std'] = $flight_date . " " . $std;
                                 $history_data['old_std'] = $is_exist->std;
@@ -13226,8 +13240,8 @@ if (!function_exists('insertCRFFlight')) {
 
                             if (!empty($abn) && $abn != "—") {
                                 $abn = $flight_date . " " . $abn;
-                                $update_data['abn'] = $abn;
-                                $update_data['scheduled_departure_time'] = $abn;
+                                $update_data1['abn'] = $abn;
+                                $update_data1['scheduled_departure_time'] = $abn;
 
                                 $history_data['abn'] = $abn;
                                 $history_data['old_abn'] = $is_exist->abn;
@@ -13236,7 +13250,7 @@ if (!function_exists('insertCRFFlight')) {
                             }
 
                             if (!empty($sta) && $sta != "—") {
-                                $update_data['sta'] = $flight_date . " " . $sta;
+                                $update_data1['sta'] = $flight_date . " " . $sta;
 
                                 $history_data['sta'] = $flight_date . " " . $sta;
                                 $history_data['old_sta'] = $is_exist->sta;
@@ -13244,8 +13258,8 @@ if (!function_exists('insertCRFFlight')) {
 
                             if (!empty($tdn) && $tdn != "—" && ($is_exist->tdn === "" || $is_exist->tdn === null)) {
                                 $tdn = $flight_date . " " . $tdn;
-                                $update_data['tdn'] = $tdn;
-                                $update_data['scheduled_arrival_time'] = $tdn;
+                                $update_data1['tdn'] = $tdn;
+                                $update_data1['scheduled_arrival_time'] = $tdn;
 
                                 $history_data['tdn'] = $tdn;
                                 $history_data['old_tdn'] = $is_exist->tdn;
@@ -13256,7 +13270,7 @@ if (!function_exists('insertCRFFlight')) {
                             if (!empty($datum['aircraft_reg'])) {
                                 $aircraft = registerAircraft(str_replace('-', '', $datum['aircraft_reg']), $airline_id);
                                 if ($aircraft && !empty($aircraft->id)) {
-                                    $update_data['aircraft_id'] = $aircraft->id;
+                                    $update_data1['aircraft_id'] = $aircraft->id;
 
                                     $history_data['aircraft_id'] = $aircraft->id;
                                     $history_data['old_aircraft_id'] = $is_exist->aircraft_id;
@@ -13271,7 +13285,7 @@ if (!function_exists('insertCRFFlight')) {
                                     })
                                     ->first();
                                 if ($aircraft_type) {
-                                    $update_data['aircraft_type_id'] = $aircraft_type->id;
+                                    $update_data1['aircraft_type_id'] = $aircraft_type->id;
                                 } else {
                                     $mat = \App\Models\Admin\MasterAircraftType::where(function ($q) use ($datum) {
                                         $q->where('icao', $datum['aircraft'])
@@ -13287,7 +13301,7 @@ if (!function_exists('insertCRFFlight')) {
                                             'creation_source'  =>  'insertCRFFlight',
                                         ]);
                                         if (!empty($aircraft_type)) {
-                                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+                                            $update_data1['aircraft_type_id'] = $aircraft_type->id;
                                         }
                                     } else {
                                         $icao = null;
@@ -13311,7 +13325,7 @@ if (!function_exists('insertCRFFlight')) {
                                                 'creation_source'  =>  'insertCRFFlight',
                                             ]);
                                             if (!empty($aircraft_type)) {
-                                                $update_data['aircraft_type_id'] = $aircraft_type->id;
+                                                $update_data1['aircraft_type_id'] = $aircraft_type->id;
                                             }
                                         }
                                     }
@@ -13329,42 +13343,51 @@ if (!function_exists('insertCRFFlight')) {
                                     $new_hex = $response_object->aircraft->hex ?? "";
 
                                     if ($new_callsign) {
-                                        $update_data['call_sign'] = $new_callsign;
+                                        $update_data1['call_sign'] = $new_callsign;
                                         $history_data['call_sign'] = $new_callsign;
                                         $history_data['old_call_sign'] = $is_exist->call_sign;
 
 
                                         if ($airline_id == 98 || $airline_id == 99) {
                                             if (str_starts_with($new_callsign, 'EJU')) {
-                                                $update_data['flight_info'] = 'EC' . substr($flight_info, 2);
+                                                $update_data1['flight_info'] = 'EC' . substr($flight_info, 2);
                                             } elseif (str_starts_with($new_callsign, 'EZY')) {
-                                                $update_data['flight_info'] = 'U2' . substr($flight_info, 2);
+                                                $update_data1['flight_info'] = 'U2' . substr($flight_info, 2);
                                             }
                                         }
                                     }
                                     if ($new_gate1) {
-                                        $update_data['gate'] = $new_gate1;
+                                        $update_data1['gate'] = $new_gate1;
                                         $history_data['gate'] = $new_gate1;
                                         $history_data['old_gate'] = $is_exist->gate;
                                     }
                                     if ($new_gate2) {
-                                        $update_data['gate_dep'] = $new_gate2;
+                                        $update_data1['gate_dep'] = $new_gate2;
                                         $history_data['gate_dep'] = $new_gate2;
                                         $history_data['old_gate_dep'] = $is_exist->gate_dep;
                                     }
                                     if ($new_hex) {
-                                        $update_data['hex'] = $new_hex;
+                                        $update_data1['hex'] = $new_hex;
                                         $history_data['hex'] = $new_hex;
                                         $history_data['old_hex'] = $is_exist->hex;
                                     }
                                 }
                             }
 
-                            $is_exist->update($update_data);
+                            $is_exist->update($update_data1);
+
+                            $update_flight = Flight::where('id',$is_exist->id)->first();
+                            $master_id = __get_flight_number($update_flight);
+                            if ($master_id) {
+                                $update_flight->master_id = $master_id;
+                                $update_flight->save();
+                                $update_data1['master_id']   =   $master_id;
+                            }
+
                             \App\Models\Admin\FlightDataApiResponse::create([
                                 'flight_id' => $is_exist->id,
                                 'flight_info' => $is_exist->flight_info,
-                                'api_response' => json_encode($update_data),
+                                'api_response' => json_encode($update_data1),
                                 'call_function' => 'insertCRFFlight',
                                 'type' => 'RF',
                             ]);
