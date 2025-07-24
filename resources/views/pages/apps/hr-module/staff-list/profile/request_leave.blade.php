@@ -13,7 +13,7 @@
     $leavetypes = \App\Models\HRM\LeaveType::get();
 @endphp
 
-<div class="card-body pt-2">
+<div class="card-body p-5 pt-2">
     <div class="row ">
         <div class="col ps-lg-9">
 

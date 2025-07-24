@@ -1,16 +1,16 @@
-<div class="card-body pt-2">
+<div class="card-body p-5 pt-2">
     <div class="row">
         <div class="col-xl-12">
             <div class="table-responsive">
                 <table class="table tableStandard" id="entitlementTable">
                     <thead>
                     <tr>
-                        <th class="px-4 py-1">{{ __('Year') }}</th>
-                        <th class="px-4 py-1">{{ __('Entitlement (Days)') }}</th>
-                        <th class="px-4 py-1">{{ __('Leave Type') }}</th>
-                        <th class="px-4 py-1">{{ __('Pending (Days)') }}</th>
-                        <th class="px-4 py-1">{{ __('Used (Days)') }}</th>
-                        <th class="px-4 py-1">{{ __('Balance (Days)') }}</th>
+                        <th class="px-4 align-middle py-1">{{ __('Year') }}</th>
+                        <th class="px-4 align-middle py-1">{{ __('Entitlement (Days)') }}</th>
+                        <th class="px-4 align-middle py-1">{{ __('Leave Type') }}</th>
+                        <th class="px-4 align-middle py-1">{{ __('Pending (Days)') }}</th>
+                        <th class="px-4 align-middle py-1">{{ __('Used (Days)') }}</th>
+                        <th class="px-4 align-middle py-1">{{ __('Balance (Days)') }}</th>
                     </tr>
                     </thead>
                     <tbody>
