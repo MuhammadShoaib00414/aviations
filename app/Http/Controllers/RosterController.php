@@ -1023,7 +1023,7 @@ class RosterController extends Controller
     {
         DB::beginTransaction();
         try {
-            //    dd($request->all());
+            //            dd($request->all());
             $validatedData = $request->validate([
                 'airport_id' => 'required|integer',
                 'date' => 'required|date',
@@ -1061,7 +1061,8 @@ class RosterController extends Controller
                     'updated_at' => now(),
                 ]);
             }
-
+            $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $flight_id)->pluck('id');
+            RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
             if ($services) {
                 foreach ($services as $key => $service) {
                     $employee_id = $service['employee_id'];
@@ -1078,56 +1079,6 @@ class RosterController extends Controller
                     $releaseTimeAct = $serviceTimes[$key]['releaseTimeAct'];
 
                     if ($employee_id) {
-                        // $newStart = Carbon::parse($startTimePln);
-                        // $newEnd   = Carbon::parse($releaseTimePln);
-
-                        // $findAssignedRoaster = RosterServiceClient::where('employee_id', $employee_id)
-                        //     ->where('date', $date)
-                        //     ->orderBy('time_in')
-                        //     ->get();
-
-                        // if ($findAssignedRoaster->isEmpty()) {
-                        //     // dd('No assigned rosters found.');
-                        // }else{
-                        // $firstIn  = Carbon::parse($findAssignedRoaster->first()->time_in);
-                        // $lastOut  = Carbon::parse($findAssignedRoaster->last()->time_out);
-
-                        // // Include the new service in the duration calculation
-                        // $earliestStart = $newStart < $firstIn ? $newStart : $firstIn;
-                        // $latestEnd     = $newEnd > $lastOut ? $newEnd : $lastOut;
-
-                        // $totalDuration = $earliestStart->diffInMinutes($latestEnd);
-
-                        // if ($totalDuration > 600) {
-                        //     return response()->json([
-                        //         'success' => false,
-                        //         'message' => 'Roster exceeding 10 hours. Assignment not allowed.'
-                        //     ], 500);
-                        // }
-
-                        // // Existing relation check (optional)
-                        // if ($newEnd <= $firstIn) {
-                        //     $relation = 'Starts before existing assigned time'; // Early
-                        // } elseif ($newStart >= $lastOut) {
-                        //     $relation = 'Starts after existing assigned time';  // Latest
-                        // } elseif (
-                        //     ($newStart < $lastOut && $newEnd > $firstIn)
-                        // ) {
-                        //     $relation = 'Overlapping with existing time';
-                        // } else {
-                        //     $relation = 'Unrelated'; // Shouldn't happen in most cases
-                        // }
-
-                        // // dd([
-                        // //     'new_start'       => $newStart->toDateTimeString(),
-                        // //     'new_end'         => $newEnd->toDateTimeString(),
-                        // //     'first_time_in'   => $firstIn->toDateTimeString(),
-                        // //     'last_time_out'   => $lastOut->toDateTimeString(),
-                        // //     'total_minutes'   => $totalDuration,
-                        // //     'total_hours'     => round($totalDuration / 60, 2),
-                        // //     'relation'        => $relation
-                        // // ]);
-                        // }
 
                         $rosterService = RosterService::updateOrCreate(
                             ['roster_id' => $roster->id, 'flight_id' => $flight_id, 'service_id' => $service_id],
