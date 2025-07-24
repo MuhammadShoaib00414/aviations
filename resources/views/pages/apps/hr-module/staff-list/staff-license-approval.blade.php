@@ -140,9 +140,7 @@
                             </form>
                         </div>
                         <div class="modal-footer py-4">
-                            <div class=" d-flex mt-4">
                                 <button class="submitButton" id="attachBtn">Attach</button>
-                            </div>
                         </div>
                     </div>
                 </div>

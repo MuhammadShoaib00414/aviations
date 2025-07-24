@@ -1235,35 +1235,35 @@
                         $boxes.not('.highlight-box').addClass('disabled-box');
                     }
                 }
-              $(document).on('click', '.expand-week-btn', function () {
-    const weekNumber = $(this).data('week');
-    const $button = $(this);
-    const isExpanded = $button.data('expanded');
+                $(document).on('click', '.expand-week-btn', function() {
+                    const weekNumber = $(this).data('week');
+                    const $button = $(this);
+                    const isExpanded = $button.data('expanded');
 
-    const $collapsibles = $(`[data-week='${weekNumber}'].collapse`);
+                    const $collapsibles = $(`[data-week='${weekNumber}'].collapse`);
 
-    if (!isExpanded) {
-        // Expand all
-        $collapsibles.each(function () {
-            if (!$(this).hasClass('show')) {
-                $(this).collapse('show');
-            }
-        });
+                    if (!isExpanded) {
+                        // Expand all
+                        $collapsibles.each(function() {
+                            if (!$(this).hasClass('show')) {
+                                $(this).collapse('show');
+                            }
+                        });
 
-        $button.text('Collapse All');
-        $button.data('expanded', true);
-    } else {
-        // Collapse all
-        $collapsibles.each(function () {
-            if ($(this).hasClass('show')) {
-                $(this).collapse('hide');
-            }
-        });
+                        $button.text('Collapse All');
+                        $button.data('expanded', true);
+                    } else {
+                        // Collapse all
+                        $collapsibles.each(function() {
+                            if ($(this).hasClass('show')) {
+                                $(this).collapse('hide');
+                            }
+                        });
 
-        $button.text('Expand All');
-        $button.data('expanded', false);
-    }
-});
+                        $button.text('Expand All');
+                        $button.data('expanded', false);
+                    }
+                });
 
 
 

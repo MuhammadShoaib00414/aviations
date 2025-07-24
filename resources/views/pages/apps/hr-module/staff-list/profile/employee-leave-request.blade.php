@@ -1,4 +1,4 @@
-<div class="card-body pt-2">
+<div class="card-body p-5 pt-2">
     <div class="add-button px-1 col-12 col-lg-12 text-center text-md-start desk">
         <form method="GET" action="{{ url('/hr/leave-management-request') }}">
             <div class="row ps-7 mt-3">
