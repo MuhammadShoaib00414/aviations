@@ -236,7 +236,7 @@ class FlightPositionController extends Controller
             ->whereHas('airline')
             ->whereHas('flightPosition')
             ->whereIn('flight_id', $flights_id)
-            // ->whereIn('flight_id', ['3386','3497'])
+            // ->whereIn('flight_id', ['4297','3640'])
 
             ->orderBy('airline_id')
             ->orderBy('row')
@@ -449,7 +449,7 @@ class FlightPositionController extends Controller
 
             // Process delay codes
             $delays_html = $this->processDelayData($flight->flightdelays, $delayTime, $delay_color);
-
+// dd( $delays_html);
             // Process passenger data
             $paxData = $this->processPaxData($flight);
             $pax_tooltip = $paxData['pax_tooltip'];
@@ -565,7 +565,9 @@ class FlightPositionController extends Controller
                     $delayTime = "<span> " . $delayTime . "</span>";
                 }
                 foreach ($flight_delays_master as $flight_delay) {
-                    $delays_html .= '<div class="text-danger">' . $flight_delay->delay_type . $flight_delay->delay_code . '/' . $flight_delay->delay_date . $delayTime . '</div>';
+                    // $delays_html .= '<div class="text-danger">' . $flight_delay->delay_type . $flight_delay->delay_code . '/' . $flight_delay->delay_date . $delayTime . '</div>';
+                    $delays_html .= '<div class="text-danger">' . $delayTime . '</div>';
+
                 }
             }
         }

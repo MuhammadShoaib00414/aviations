@@ -13,10 +13,79 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    
+    <!-- Simplified Loading CSS -->
+    <style>
+        /* Fast, minimal loading states */
+        .flight-section-content {
+            min-height: 400px;
+            position: relative;
+        }
+        
+        /* Simple loading overlay */
+        .loading-spinner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(248, 249, 250, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            border-radius: 8px;
+        }
+        
+        .loading-spinner-overlay.show {
+            display: flex;
+        }
+        
+        .loading-spinner {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #e9ecef;
+            border-top: 2px solid #0077b6;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Content visibility */
+        .flight-content {
+            opacity: 1;
+            transition: opacity 0.2s ease;
+        }
+        
+        .flight-content.loading {
+            opacity: 0.7;
+        }
+        
+        /* Map placeholder - minimal */
+        .map-loading {
+            background: #f8f9fa;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+        }
+    </style>
     @push('styles')
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     @endpush
+
+
 
     <input class="form-control py-0 px-1 h-30px dateFilter" id="input_date" name="go_to_date"
         value="{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}"
@@ -40,12 +109,13 @@
                     </div>
                 </div>
 
-                <div class="tab-pane bg-color-white w-100 arrivalFlightTab collapsible-content h-800px"
+                <div class="tab-pane bg-color-white w-100 arrivalFlightTab collapsible-content h-800px flight-section-content"
                     id="ArrivalsFlightTab">
                     <div id="arrivals-loading-spinner" class="loading-spinner-overlay">
                         <div class="loading-spinner"></div>
                     </div>
-                    <div class="card-body p-1 text-white" id="kt_chat_contacts_body">
+                    
+                    <div class="card-body p-1 text-white flight-content" id="kt_chat_contacts_body">
                         <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
                             data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
                             data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
@@ -345,12 +415,13 @@
                         </div>
                     </div>
 
-                    <div class="tab-pane active bg-color-white w-100 departureFlightTab collapsible-content h-800px"
+                    <div class="tab-pane active bg-color-white w-100 departureFlightTab collapsible-content h-800px flight-section-content"
                         id="DeparturesFlightTab">
                         <div id="departures-loading-spinner" class="loading-spinner-overlay">
                             <div class="loading-spinner"></div>
                         </div>
-                        <div class="card-body p-1 " id="kt_chat_contacts_body">
+                        
+                        <div class="card-body p-1 flight-content" id="kt_chat_contacts_body">
                             <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1"
                                 style="max-height: 291px; direction: rtl; overflow-y: auto;" data-kt-scroll="true"
                                 data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
@@ -418,15 +489,12 @@
             var loadChatsInterval;
             var loadFlightsInterval;
 
-
-
             //DEPARTURE
             function initializeDeparureDataTable(data) {
-                // Hide spinner when data is loaded
-                // $('#departures-loading-spinner').hide(); // Loader removed
+                $('#departures-loading-spinner').removeClass('show');
+                
                 depTotalRecords = data.length;
                 depFlightsTable = $('#allDeparturesFlightTable').DataTable({
-                    processing: true,
                     data: data,
                     columns: [{
                         data: 'timeline_item',
@@ -517,11 +585,10 @@
 
             //ARRIVAL
             function initializeArrivalDataTable(data) {
-                // Hide spinner when data is loaded
-                // $('#arrivals-loading-spinner').hide(); // Loader removed
+                $('#arrivals-loading-spinner').removeClass('show');
+                
                 arrTotalRecords = data.length;
                 arrFlightsTable = $('#allArrivalsFlightTable').DataTable({
-                    processing: true,
                     data: data,
                     columns: [{
                         data: 'timeline_item',
@@ -614,7 +681,6 @@
             function initializeAllDataTable(data) {
                 allTotalRecords = data.length;
                 allFlightsTable = $('#allFlightTable').DataTable({
-                    processing: true,
                     data: data,
                     columns: [{
                         data: 'timeline_item',
@@ -655,7 +721,6 @@
             function initializeCencelledDataTable(data) {
                 cancelledTotalRecords = data.length;
                 cancelledFlightsTable = $('#cancelledFlightTable').DataTable({
-                    processing: true,
                     data: data,
                     columns: [{
                         data: 'timeline_item',
@@ -801,12 +866,12 @@
             }
 
             $(document).ready(function() {
-
                 if (window.location.href.includes('airport_id')) {
                     var airportId = getQueryParam('airport_id');
                     var airportName = $('.airport-link[data-airport-id="' + airportId + '"]').text();
                     $('.selected-airport').text(airportName);
                 }
+                
                 // Initialize collapsible sections
                 initializeCollapsibleSections();
 
@@ -925,7 +990,7 @@
 
                     loadFlightsInterval = setInterval(function() {
                         loadFlights(true);
-                    }, 10000);
+                    }, 5000000);
                 });
 
                 // Reset button functionality
@@ -998,15 +1063,18 @@
                 }
                 loadFlightsInterval = setInterval(function() {
                     loadFlights(true);
-                }, 1000);
+                }, 5000000);
             }
 
             function loadFlights(updateOnly = false) {
-                // Show both spinners before loading
-                $('#arrivals-loading-spinner').show();
-                $('#departures-loading-spinner').show();
+                if (!updateOnly) {
+                    // Show minimal loading indicators
+                    $('#arrivals-loading-spinner').addClass('show');
+                    $('#departures-loading-spinner').addClass('show');
+                    $('.flight-content').addClass('loading');
+                }
+                
                 var date = "{{ !empty(\Request::get('date')) ? \Request::get('date') : date('d-M-Y') }}";
-                // alert(date);
                 var flight_id = getQueryParam('flight_id');
                 var airport_id = getQueryParam('airport_id');
 
@@ -1024,12 +1092,12 @@
                         airport_id: airport_id
                     },
                     success: function(data) {
-                        // Hide spinners after data is loaded
-                        $('#arrivals-loading-spinner').hide();
-                        $('#departures-loading-spinner').hide();
+                        $('.flight-content').removeClass('loading');
+                        
                         if (updateOnly && depFlightsTable) {
                             updateDataTable(data);
                         } else {
+                            // Initialize tables - they will handle hiding loaders
                             initializeDeparureDataTable(data.departure_flights);
                             initializeArrivalDataTable(data.arrival_flights);
                             initializeAllDataTable(data.all_flights);
@@ -1039,6 +1107,12 @@
                             var beepRec = new Audio("{{ asset('assets/media/receive_message.mp3') }}");
                             beepRec.play();
                         }
+                    },
+                    error: function() {
+                        // Hide loaders on error
+                        $('#arrivals-loading-spinner').removeClass('show');
+                        $('#departures-loading-spinner').removeClass('show');
+                        $('.flight-content').removeClass('loading');
                     }
                 });
             }
@@ -2078,10 +2152,8 @@
             // Add only handling airports by default
             airportLayers.handling.addTo(map);
 
-            // Simple initialization - no complex position protection needed
-            setTimeout(() => {
-                // console.log('Map initialized with aircraft markers');
-            }, 500);
+            // Simple initialization
+            // Map is ready for use
 
             // Add layer control for airports
             const overlayMaps = {
