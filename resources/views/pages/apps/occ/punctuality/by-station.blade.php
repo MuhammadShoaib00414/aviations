@@ -546,10 +546,9 @@
                 //         }
                 //     });
                 // }
-                $("#optFilterForm").submit(function(event) {
-                    event.preventDefault(); // Default submit ko rokna
 
-                    let formData = $(this).serialize();
+                function FetchOTPData(element) {
+                    let formData = $(element).serialize();
                     $.ajax({
                         url: '/otp-airline-data',
                         method: 'GET',
@@ -602,8 +601,15 @@
                             console.log("Request failed");
                         }
                     });
+                }
+                FetchOTPData("#optFilterForm")
+                $("#optFilterForm").submit(function(event) {
+                    event.preventDefault(); // Default submit ko rokna
+                    FetchOTPData("#optFilterForm")
+
                 });
             });
+
 
             var stationCharts = {};
 
