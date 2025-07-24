@@ -319,8 +319,13 @@ class UserController extends Controller
     {
 
         $employee = Employee::where('email', $request->email)->first();
-        if($request->airports_id){
-        $employee->airport_id = $request->airports_id;
+        $employeeUser = User::find($employee->user_id);
+
+        $oldAirportId = $employee?->airport_id ? $employee?->airport_id : null;
+        $OldShiftId =  $employee?->shift_id ? $employee->shift_id : null;
+
+        if ($request->airports_id) {
+            $employee->airport_id = $request->airports_id;
         }
         $employee->shift_id = $request->shift_id;
         $employee->save();
