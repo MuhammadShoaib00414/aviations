@@ -314,7 +314,9 @@ class UserController extends Controller
     {
 
         $employee = Employee::where('email', $request->email)->first();
+        if($request->airports_id){
         $employee->airport_id = $request->airports_id;
+        }
         $employee->shift_id = $request->shift_id;
         $employee->save();
 
@@ -337,11 +339,6 @@ class UserController extends Controller
                     'first_name' => 'required',
                     'last_name' => 'required',
                     'name' => 'required',
-                    //                    'gender' => 'required',
-                    //                    'company_doj' => 'required',
-                    // 'password' => 'required',
-                    //                    'report_id' => 'required',
-                    //                    'airports_id' => 'required'
                 ]
             );
             if ($validator->fails()) {
@@ -350,7 +347,7 @@ class UserController extends Controller
                 return redirect()->back()->with('error', $messages->first());
             }
 
-            $selectedAirportIds = $request->input('airports_id');
+            // $selectedAirportIds = $request->input('airports_id');
             // dd($selectedAirportIds);
             // Update the employee record with the new values from the request
             if ($request->contractor == 0) {
