@@ -1021,11 +1021,11 @@
                     <div class="row">
                         <div class="col-lg-2 col-sm-6 mt-4">
                             <label class=" fs-7 my-0 ms-2">From</label>
-                            <input class="datepicker input rounded h-25px" name="fromDate" id="fromDate">
+                            <input class="datetimepicker-input  rounded h-25px" name="fromDate" id="fromDate">
                         </div>
                         <div class="col-lg-2 col-sm-6 mt-4">
                             <label class="my-0 ms-2">To </label>
-                            <input class="datepicker input  rounded h-25px" name="toDate" id="toDate">
+                            <input class="datetimepicker-input   rounded h-25px" name="toDate" id="toDate">
                         </div>
                     </div>
                 </div>

@@ -2356,7 +2356,59 @@ class FlightCommController extends Controller
         $flight = Flight::select('airline_id')->where('id', $flight_id)->first();
         $airline_pts_fields = AirlinePtsField::where('airline_id', $flight->airline_id)->pluck('field_name')->toArray();
 
-        return RESTAPIHelper::response($airline_pts_fields, true, 'PTS fields fetched successfully!');
+        if($airline_pts_fields){
+            $pts = $airline_pts_fields;
+        }else{
+            $pts = [
+                'jetway/steps',
+                'jetway_on' ,
+                'back_steps_used' ,
+                'first_pax_off' ,
+                'last_pax_off' ,
+                'cleaners_on_board' ,
+                'cleaners_off' ,
+                'fuelling_start' ,
+                'fuelling_completed',
+                'gate_open' ,
+                'crew_at_gate' ,
+                'first_pax_on_board',
+                'last_pax_on_board' ,
+                'first_bag_loaded' ,
+                'last_bag_loaded' ,
+                'first_bag_offloaded' ,
+                'last_bag_offloaded' ,
+                'bag_search_started' ,
+                'bag_search_finished' ,
+                'loadsheet_on_board' ,
+                'all_doors_closed' ,
+                'jetway_steps_off' ,
+                'tug_connected' ,
+                'final_walk_around' ,
+                'pilot_headset' ,
+                'ready_to_go' ,
+                'pushback' ,
+                'cabin_bags_at_checkin',
+                'cabin_bags_at_gate' ,
+                'all_doors_and_panels_are_closed' ,
+                'ckin_open' ,
+                'ckin_closed' ,
+                'catering_start' ,
+                'catering_end' ,
+                'accepted_pax' ,
+                'boarding_start_time' ,
+                'pre_boarding_started' ,
+                'first_pax_boarded_gate',
+                'last_pax_boarded_gate' ,
+                'gate_bags_collected_by_loading_team',
+                'first_bag_baggage_belt' ,
+                'last_bag_baggage_belt',
+                'mhb_ahl',
+                'mhb_ohd',
+                'mhb_dhr',
+            ];
+        }
+
+        return RESTAPIHelper::response($pts, true, 'PTS fields fetched successfully!');
 
     }
 
