@@ -2,6 +2,8 @@
 
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\AircraftType;
+use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
 use App\Models\Admin\FlightNumber;
 use App\Models\Arr;
 use App\Models\Catering;
@@ -19,13 +21,14 @@ use App\Models\ChatRecipient;
 use App\Models\ZoneSeating;
 use Carbon\Carbon;
 use App\Models\Admin\Flight;
-
+use App\Models\Module;
 use Illuminate\Support\Facades\Auth;
 
 
 
-if(!function_exists('trc_save')){
-    function trc_save($request, $notifier){
+if (!function_exists('trc_save')) {
+    function trc_save($request, $notifier)
+    {
 
         $flight_id = $request->flight_id;
 
@@ -154,8 +157,7 @@ if(!function_exists('trc_save')){
             }
 
             $trc_exist->save();
-        }
-        else {
+        } else {
             $trc = new TRC();
             if (!is_null($request->before_arrival)) {
                 $trc->before_arrival = $request->before_arrival;
@@ -306,14 +308,15 @@ if(!function_exists('trc_save')){
         }
 
 
-//            $notifier->notify($chat);
+        //            $notifier->notify($chat);
 
         return true;
     }
 }
 
-if(!function_exists('ckin_save')){
-    function ckin_save($request, $notifier){
+if (!function_exists('ckin_save')) {
+    function ckin_save($request, $notifier)
+    {
 
         $web  = $request->ckin_web ?? '';
 
@@ -329,7 +332,7 @@ if(!function_exists('ckin_save')){
         $spvr_ids = [];
         $spvr_names = [];
 
-        if($web){
+        if ($web) {
             $ckin_staffs = $request->ckin_staff;
             if (!empty($ckin_staffs)) {
                 $ckin_staffs = json_decode($ckin_staffs, true);
@@ -367,10 +370,7 @@ if(!function_exists('ckin_save')){
                     }
                 }
             }
-
-
-        }
-        else{
+        } else {
             $ckin_staffs =  explode(',', $request->ckin_staff);
             foreach ($ckin_staffs as $key => $ckin_staff) {
                 $ckin_staff_ids[] = $ckin_staff;
@@ -394,8 +394,6 @@ if(!function_exists('ckin_save')){
                 $spvr_ids[] = $spvr;
                 $spvr_names[] = Employee::where('id', $spvr)->value('name');
             }
-
-
         }
 
 
@@ -607,7 +605,7 @@ if(!function_exists('ckin_save')){
         }
 
 
-            // Booked Pax
+        // Booked Pax
 
         $pax_a_booked = $request->pax_a_booked ?? null;
         $pax_c_booked = $request->pax_c_booked ?? null;
@@ -616,7 +614,7 @@ if(!function_exists('ckin_save')){
         $pax_inf_booked = $request->pax_inf_booked ?? null;
 
         if (!is_null($pax_a_booked) && $pax_a_booked != '-') {
-           $flight->pax_a_booked = $request->pax_a_booked;
+            $flight->pax_a_booked = $request->pax_a_booked;
         }
         if (!is_null($pax_c_booked) && $pax_c_booked != '-') {
             $flight->pax_c_booked = $request->pax_c_booked;
@@ -724,63 +722,63 @@ if(!function_exists('ckin_save')){
 
 
 
-//        $aircraft = Aircraft::where('id', $flight->aircraft_id)->first();
-//        if (!empty($aircraft)) {
-//            if (!empty($config_a)) {
-//                $aircraft->config_a = $config_a;
-//            }
-//            if (!empty($config_c)) {
-//                $aircraft->config_c = $config_c;
-//            }
-//            if (!empty($config_w)) {
-//                $aircraft->config_w = $config_w;
-//            }
-//            if (!empty($config_y)) {
-//                $aircraft->config_y = $config_y;
-//            }
-//            $aircraft->save();
-//        }
+        //        $aircraft = Aircraft::where('id', $flight->aircraft_id)->first();
+        //        if (!empty($aircraft)) {
+        //            if (!empty($config_a)) {
+        //                $aircraft->config_a = $config_a;
+        //            }
+        //            if (!empty($config_c)) {
+        //                $aircraft->config_c = $config_c;
+        //            }
+        //            if (!empty($config_w)) {
+        //                $aircraft->config_w = $config_w;
+        //            }
+        //            if (!empty($config_y)) {
+        //                $aircraft->config_y = $config_y;
+        //            }
+        //            $aircraft->save();
+        //        }
 
 
 
-//        $notifier->notify($chat);
+        //        $notifier->notify($chat);
 
     }
 }
 
 
-if(!function_exists('ssr_save')){
-     function ssr_save($request, $notifier){
-         $flight_id = $request->flight_id;
-         $ssrFields = $request->ssr_fields;
+if (!function_exists('ssr_save')) {
+    function ssr_save($request, $notifier)
+    {
+        $flight_id = $request->flight_id;
+        $ssrFields = $request->ssr_fields;
 
-         if (isset($ssrFields) && count($ssrFields) > 0) {
-             ChatSsr::where('flight_id', $flight_id)->delete();
+        if (isset($ssrFields) && count($ssrFields) > 0) {
+            ChatSsr::where('flight_id', $flight_id)->delete();
 
-             foreach ($ssrFields as $key => $ssr) {
-                 $data = [
-                     'flight_id' => $flight_id,
-                     'ssr_name' => $key,
-                     'ssr_value' => $ssr,
-                 ];
+            foreach ($ssrFields as $key => $ssr) {
+                $data = [
+                    'flight_id' => $flight_id,
+                    'ssr_name' => $key,
+                    'ssr_value' => $ssr,
+                ];
 
-                 if (!empty($ssr)) {
+                if (!empty($ssr)) {
 
-                     ChatSsr::create($data);
-                 }
+                    ChatSsr::create($data);
+                }
+            }
+        }
 
-             }
+        //         $notifier->notify($chat);
 
-         }
-
-//         $notifier->notify($chat);
-
-         return true;
-     }
+        return true;
+    }
 }
 
 if (!function_exists('arr_save')) {
-    function arr_save($request, $notifier) {
+    function arr_save($request, $notifier)
+    {
 
         $flight_id = $request->flight_id;
         $arr_exist = Arr::where('flight_id', $flight_id)->first();
@@ -810,8 +808,7 @@ if (!function_exists('arr_save')) {
             }
 
             $arr_exist->save();
-        }
-        else {
+        } else {
             $arr = new Arr;
             if (!is_null($request->lofo)) {
                 $arr->lofo = $request->lofo;
@@ -845,7 +842,8 @@ if (!function_exists('arr_save')) {
 }
 
 if (!function_exists('pts_save')) {
-    function pts_save($request, $notifier) {
+    function pts_save($request, $notifier)
+    {
 
         $flight_id = $request->flight_id;
 
@@ -1002,8 +1000,7 @@ if (!function_exists('pts_save')) {
                 $Pts_exist->mhb_dhr = $request->mhb_dhr;
             }
             $Pts_exist->save();
-        }
-        else {
+        } else {
             $Pts = new Pts();
             if (!is_null($request->utc_or_local)) {
                 $Pts->utc_or_local = $request->utc_or_local;
@@ -1159,13 +1156,13 @@ if (!function_exists('pts_save')) {
         }
 
 
-//        $notifier->notify($chat);
+        //        $notifier->notify($chat);
 
         return true;
     }
 }
 
-if (!function_exists('dsr_save')){
+if (!function_exists('dsr_save')) {
     function dsr_save($request, $notifier)
     {
         $flight_id = $request->flight_id;
@@ -1202,8 +1199,7 @@ if (!function_exists('dsr_save')){
                 $dsr_exits->service_type = $request->service_type;
             }
             $dsr_exits->save();
-        }
-        else {
+        } else {
             $dsr = new Dsr;
             if (!is_null($request->flight_no)) {
                 $dsr->flt_no = $request->flight_no;
@@ -1237,14 +1233,13 @@ if (!function_exists('dsr_save')){
             $dsr->save();
         }
 
-//        $notifier->notify($chat);
+        //        $notifier->notify($chat);
 
         return true;
-
     }
 }
 
-if (!function_exists('fhr_save')){
+if (!function_exists('fhr_save')) {
     function fhr_save($request, $notifier)
     {
 
@@ -1272,165 +1267,193 @@ if (!function_exists('fhr_save')){
 
 
 
-//        $group = "";
-//        $fhr_data = [];
-//        if (isset($request->records) && count($request->records) > 0) {
-//
-//
-//            $group .= '<table class="table chat-table">
-//                           <tbody>';
-//            foreach ($request->records as $key => $record) {
-//                $normalizedName = str_replace('_', ' ', $record['name']);
-//                $record['name'] = $normalizedName;
-//                $group .= '
-//                    <tr>
-//                        <td>' . $normalizedName . ':</td>
-//                    </tr>
-//                    <tr>
-//                        <td><div class="border">' . $record['value'] . '</div></td>
-//                    </tr>';
-//
-////                $fhr_data[] = [
-////                    'name' => $normalizedName,
-////                    'value' => $record['value'],
-////                ];
-//            }
+        //        $group = "";
+        //        $fhr_data = [];
+        //        if (isset($request->records) && count($request->records) > 0) {
+        //
+        //
+        //            $group .= '<table class="table chat-table">
+        //                           <tbody>';
+        //            foreach ($request->records as $key => $record) {
+        //                $normalizedName = str_replace('_', ' ', $record['name']);
+        //                $record['name'] = $normalizedName;
+        //                $group .= '
+        //                    <tr>
+        //                        <td>' . $normalizedName . ':</td>
+        //                    </tr>
+        //                    <tr>
+        //                        <td><div class="border">' . $record['value'] . '</div></td>
+        //                    </tr>';
+        //
+        ////                $fhr_data[] = [
+        ////                    'name' => $normalizedName,
+        ////                    'value' => $record['value'],
+        ////                ];
+        //            }
 
-//            $group .= '</tbody>
-//                        </table>';
-//        } else {
-//            return;
-//        }
+        //            $group .= '</tbody>
+        //                        </table>';
+        //        } else {
+        //            return;
+        //        }
 
-//        $group = preg_replace('/\s+/', ' ', $group);
-//        $group = trim($group);
-
-
-
-//        $data = [
-//            'flight_id' => $request->flight_id,
-//            'sender_id' => Auth::user()->id,
-//            'other' => "<div class='rounded'>$group</div>",
-//            'message_from' => 'FHR',
-//            'json_chat'    => json_encode($fhr_data),
-//
-//        ];
+        //        $group = preg_replace('/\s+/', ' ', $group);
+        //        $group = trim($group);
 
 
-//        $chat = Chat::create($data);
-//        if (!empty($chat)) {
-//            $users = User::select('id')->get();
-//            foreach ($users as $key => $user) {
-//                // $is_seen    =   0;
-//                if (Auth::user()->id != $user->id) {
-//                    ChatRecipient::create([
-//                        'chat_id' => $chat->id,
-//                        'recipient_id' => $user->id,
-//                    ]);
-//                }
-//            }
-//        }
-//        $notifier->notify($chat);
+
+        //        $data = [
+        //            'flight_id' => $request->flight_id,
+        //            'sender_id' => Auth::user()->id,
+        //            'other' => "<div class='rounded'>$group</div>",
+        //            'message_from' => 'FHR',
+        //            'json_chat'    => json_encode($fhr_data),
+        //
+        //        ];
+
+
+        //        $chat = Chat::create($data);
+        //        if (!empty($chat)) {
+        //            $users = User::select('id')->get();
+        //            foreach ($users as $key => $user) {
+        //                // $is_seen    =   0;
+        //                if (Auth::user()->id != $user->id) {
+        //                    ChatRecipient::create([
+        //                        'chat_id' => $chat->id,
+        //                        'recipient_id' => $user->id,
+        //                    ]);
+        //                }
+        //            }
+        //        }
+        //        $notifier->notify($chat);
 
         return true;
-
     }
 }
 
-if (!function_exists('occ_save')){
-     function occ_save($request,$notifier)
-     {
-         $fromDate = Carbon::createFromFormat('d-M-Y', $request->from)->format('Y-m-d');
-         $toDate = Carbon::createFromFormat('d-M-Y', $request->to)->format('Y-m-d');
+if (!function_exists('occ_save')) {
+    function occ_save($request, $notifier)
+    {
+        $fromDate = Carbon::createFromFormat('d-M-Y', $request->from)->format('Y-m-d');
+        $toDate = Carbon::createFromFormat('d-M-Y', $request->to)->format('Y-m-d');
 
-         $web  = $request->web ?? '';
+        $web  = $request->web ?? '';
 
-         if($web){
-             $airport = $request->airport ?? '';
-             $flight_no = $request->flight_no ?? '';
-         }else{
-             $airport =  explode(',', $request->airport);
-             $flight_no = explode(',', $request->flight_no);
-         }
-
-
-         $flight_id = $request->flight_id;
-
-         $occ = new Occ;
-
-         if (!is_null($request->from)) {
-             $occ->from = $fromDate;
-         }
-         if (!is_null($request->to)) {
-             $occ->to = $toDate;
-         }
-         if (!is_null($airport)) {
-             $occ->airport = json_encode($airport);
-
-         }
-         if (!is_null($flight_no)) {
-             $occ->flight_no = json_encode($flight_no);
-         }
-         if (!is_null($request->airline)) {
-             $occ->airline = $request->airline;
-         }
-         if (!is_null($request->type)) {
-             $occ->type_departure_arrival = $request->type;
-         }
-         if (!is_null($request->broadcast_message)) {
-             $occ->broadcast_message = $request->broadcast_message;
-         }
-         $occ->flight_id = $request->flight_id;
-
-         $occ->save();
-
-//         $group = "";
-//         $occ_data = [];
-//
-//
-         $from = isset($request->from) ? $request->from : '';
-         $to = isset($request->to) ? $request->to : '';
-         $airline = isset($request->to) ? $request->airline : '';
-         $flight_no = $flight_no ?? [];
-         $airport = $airport ?? [];
-         $type = $request->type ?? '';
+        if ($web) {
+            $airport = $request->airport ?? '';
+            $flight_no = $request->flight_no ?? '';
+        } else {
+            $airport =  explode(',', $request->airport);
+            $flight_no = explode(',', $request->flight_no);
+        }
 
 
-         $flights = Flight::query();
+        $flight_id = $request->flight_id;
 
-         if (!empty($from) && !empty($to)) {
-             $flights->whereBetween('flight_datetime', [$fromDate, $toDate]);
-         }
+        $occ = new Occ;
 
-         if (!empty($airline)) {
-             $flights->where('airline_id', $airline);
-         }
+        if (!is_null($request->from)) {
+            $occ->from = $fromDate;
+        }
+        if (!is_null($request->to)) {
+            $occ->to = $toDate;
+        }
+        if (!is_null($airport)) {
+            $occ->airport = json_encode($airport);
+        }
+        if (!is_null($flight_no)) {
+            $occ->flight_no = json_encode($flight_no);
+        }
+        if (!is_null($request->airline)) {
+            $occ->airline = $request->airline;
+        }
+        if (!is_null($request->type)) {
+            $occ->type_departure_arrival = $request->type;
+        }
+        if (!is_null($request->broadcast_message)) {
+            $occ->broadcast_message = $request->broadcast_message;
+        }
+        $occ->flight_id = $request->flight_id;
 
-         if (!empty($flight_no)) { // Corrected this condition
-             $flights->whereIn('master_id', $flight_no);
-         }
+        $occ->save();
 
-         if (!empty($type) || !empty($airport)) {
-             if ($type === "arrival") {
-                 $flights->whereIn('arrival_airport_id', $airport);
-             } elseif ($type === "departure") {
-                 $flights->whereIn('departure_airport_id', $airport);
-             } else {
-                 $flights->where(function ($query) use ($airport) {
-                     $query->whereIn('departure_airport_id', $airport)
-                         ->orWhereIn('arrival_airport_id', $airport);
-                 });
-             }
-         }
+        // Save User Activity Here
 
-         $flight_ids = $flights->pluck('id')->toArray();
+        $Airline = !is_null($request->airline) ? Airline::find($request->airline, ['id', 'name']) : null;
+        $FlightNumbers = !is_null($flight_no) ? FlightNumber::whereIn('id', $flight_no)->pluck('flight_info')->toArray() : null;
+        $Airports = !is_null($airport) ? Airport::whereIn('id', $airport)->pluck('iata_code')->toArray() : null;
 
-//         $notifier->notify($chat);
+        $CreatedValue = [
+            ['key' => 'From', 'value' =>  !is_null($request->from) && !is_null($fromDate) ? $fromDate : 'N/A'],
+            ['key' => 'To', 'value' =>  !is_null($request->to) && !is_null($toDate) ? $toDate : 'N/A'],
+            ['key' => 'Airline', 'value' =>  $Airline != null ? ucwords($Airline->name) : 'N/A'],
+            ['key' => 'Flight Number', 'value' =>  !is_null($FlightNumbers) && !empty($FlightNumbers) ? implode(', ', $FlightNumbers) : 'N/A'],
+            ['key' => 'Airport', 'value' =>  !is_null($Airports) && !empty($Airports) ? implode(', ', $Airports) : 'N/A'],
+            ['key' => 'Type', 'value' =>  !is_null($request->type) ? ucwords($request->type) : 'N/A'],
+            ['key' => 'Broadcast Message', 'value' =>  !is_null($request->broadcast_message) ? $request->broadcast_message : 'N/A'],
+        ];
 
-         return $flight_ids;
+        $module = Module::where('name', 'Flight Comms OCC')->first();
 
 
-     }
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  !is_null($FlightNumbers) && !empty($FlightNumbers) ? implode(', ', $FlightNumbers) : '',
+                'airlineId' => $Airline != null ? $Airline->id : null,
+            ]
+        );
+        
+        // Save User Activity Here
+
+
+        //         $group = "";
+        //         $occ_data = [];
+        //
+        //
+        $from = isset($request->from) ? $request->from : '';
+        $to = isset($request->to) ? $request->to : '';
+        $airline = isset($request->to) ? $request->airline : '';
+        $flight_no = $flight_no ?? [];
+        $airport = $airport ?? [];
+        $type = $request->type ?? '';
+
+
+        $flights = Flight::query();
+
+        if (!empty($from) && !empty($to)) {
+            $flights->whereBetween('flight_datetime', [$fromDate, $toDate]);
+        }
+
+        if (!empty($airline)) {
+            $flights->where('airline_id', $airline);
+        }
+
+        if (!empty($flight_no)) { // Corrected this condition
+            $flights->whereIn('master_id', $flight_no);
+        }
+
+        if (!empty($type) || !empty($airport)) {
+            if ($type === "arrival") {
+                $flights->whereIn('arrival_airport_id', $airport);
+            } elseif ($type === "departure") {
+                $flights->whereIn('departure_airport_id', $airport);
+            } else {
+                $flights->where(function ($query) use ($airport) {
+                    $query->whereIn('departure_airport_id', $airport)
+                        ->orWhereIn('arrival_airport_id', $airport);
+                });
+            }
+        }
+
+        $flight_ids = $flights->pluck('id')->toArray();
+
+        //         $notifier->notify($chat);
+
+        return $flight_ids;
+    }
 }
 
 
@@ -1455,6 +1478,3 @@ function highlightChanges($original, $new)
 
     return $highlighted;
 }
-
-
-
