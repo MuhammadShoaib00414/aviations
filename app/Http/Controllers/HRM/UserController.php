@@ -32,9 +32,14 @@ use Illuminate\Support\Facades\Crypt;
 use App\Models\HRM\EmployeeNotAvailability;
 use Illuminate\Support\Facades\Validator;
 use App\Http\Controllers\Controller;
+use App\Models\Admin\Airport;
+use App\Models\Department;
 use App\Services\EmployeeServiceTransection;
 use App\Models\EmployeeServiceTransection as EmployeeServiceTransections;
+use App\Models\HRM\Company;
+use App\Models\HRM\Shift;
 use App\Models\Module;
+use App\Models\Position;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Carbon\CarbonPeriod;
@@ -314,13 +319,20 @@ class UserController extends Controller
     {
 
         $employee = Employee::where('email', $request->email)->first();
+        $employeeUser = User::find($employee->user_id);
+
+        $oldAirportId = $employee?->airport_id ? $employee?->airport_id : null;
+        $OldShiftId =  $employee?->shift_id ? $employee->shift_id : null;
+
+
+
         $employee->airport_id = $request->airports_id;
         $employee->shift_id = $request->shift_id;
         $employee->save();
 
         //        $id = $employee['id'];
         $userDetail = \Auth::user();
-        $employeeUser = User::find($employee->user_id);
+
         if ($request->demail) {
             $employeeUser->email = $request->demail;
         }
@@ -331,6 +343,140 @@ class UserController extends Controller
 
         $name = $request->input('first_name') . ' ' . $request->input('last_name');
         if ($employee && $request->user_profile == 'profile_info') {
+            // Save User Activity Here
+
+
+            $oldShift = $OldShiftId ? Shift::where('id', $OldShiftId)->first() : null;
+            $oldAirport = $oldAirportId ? Airport::where('id', $oldAirportId)->first() : null;
+            $oldDepartment = $employee?->department_id  ? Department::where('id', $employee?->department_id)->first() : null;
+            $oldPosition = $employee?->designation_id  ? Position::where('id', $employee?->designation_id)->first() : null;
+            $oldReportTo = $employee?->report_id  ? Position::where('id', $employee?->report_id)->first() : null;
+            $oldAlternateReportTo = $employee?->alternate_report_to  ? Position::where('id', $employee?->alternate_report_to)->first() : null;
+            $company = 'N/A';
+            $constructor = 'N/A';
+            if ($employee?->contractor != null && $employee?->contractor == 1) {
+
+                $company = $employee?->company_id ? Company::where('id', $employee?->company_id)->first()?->name : 'N/A';
+                $constructor = "Yes";
+            } else if ($employee?->contractor == 0) {
+                $company = $employee?->company ? $employee?->company : 'N/A';
+                $constructor = 'No';
+            }
+
+            $oldValues = [
+                'First Name' => $employee?->first_name ? ucwords($employee?->first_name) : 'N/A',
+                'last Name' => $employee?->last_name ? ucwords($employee?->last_name) : 'N/A',
+                'Full Name' => $employee?->name ? ucwords($employee?->name) : 'N/A',
+                'Email' => $employeeUser?->email ? $employeeUser?->email : 'N/A',
+                'Work Type' => $employee?->work_type ? ucwords(str_replace('_', " ", $employee?->work_type)) : 'N/A',
+                'Shift' => $oldShift != null ? ucwords($oldShift->shift_name) : 'N/A',
+                'Date Of Birth' => $employee?->dob ? Carbon::parse($employee?->dob)->format('Y-m-d') : 'N/A',
+                'Date Of Joining' => $employee?->company_doj ? Carbon::parse($employee?->company_doj)->format('Y-m-d') : 'N/A',
+                'Mobile (Company)' => $employee?->mobile_company ? $employee?->mobile_company : 'N/A',
+                'Mobile (Personal)' => $employee?->personal_mobile ? $employee?->personal_mobile : 'N/A',
+                'Phone (Company)' => $employee?->phone ? $employee?->phone : 'N/A',
+                'Emergency Contact Number' => $employee?->emergency_contact_number ? $employee?->emergency_contact_number : 'N/A',
+                'Emergency Contact Name' => $employee?->emergency_contact_name ? ucwords($employee?->emergency_contact_name) : 'N/A',
+                'Station/Airport' => $oldAirport != null ? $oldAirport->iata_code : 'N/A',
+                'Location (City)' => $employee?->branch_id ? ucwords($employee?->branch_id) : 'N/A',
+                'Department' => $oldDepartment != null ? ucwords($oldDepartment->name) : 'N/A',
+                'Position' => $oldPosition != null ? ucwords($oldPosition->name) : 'N/A',
+                'Report To' => $oldReportTo != null ? ucwords($oldReportTo->name) : 'N/A',
+                'Alternate Report To' => $oldAlternateReportTo != null ? ucwords($oldAlternateReportTo->name) : 'N/A',
+                'Company' => ucwords($company),
+                'Constructor' => $constructor,
+                'Annual Leave' => $employee?->annual_leave ? $employee?->annual_leave . ' Days' : 'N/A',
+                'Gender' => $employee?->gender ? ucwords($employee?->gender) : 'N/A',
+            ];
+
+            $newShift = $request->filled('shift_id') ? Shift::where('id', $request->input('shift_id'))->first() : null;
+            $newAirport = $request->filled('airports_id') ? Airport::where('id', $request->airports_id)->first() : null;
+            $newDepartment = $request->filled('department_id')  ? Department::where('id', $request->department_id)->first() : null;
+            $newPosition = $request->filled('designation_id')  ? Position::where('id', $request->designation_id)->first() : null;
+            $newReportTo = $request->filled('report_id')  ? Position::where('id', $request->input('report_id'))->first() : null;
+            $newAlternateReportTo = $request->filled('alternate_report_to')  ? Position::where('id', $request->input('alternate_report_to'))->first() : null;
+            $newCompany = 'N/A';
+            $newConstructor = 'N/A';
+            if ($request->filled('contractor') && $request->input('contractor') == 1) {
+
+                $newCompany = $request->filled('company_id') ? Company::where('id', $request->input('company_id'))->first()?->name : 'N/A';
+                $newConstructor = "Yes";
+            } else if ($request->filled('contractor') && $request->input('contractor') == 0) {
+
+                $newCompany = $request->filled('company') ? $request->input('company') : 'N/A';
+                $newConstructor = 'No';
+            }
+
+            $newValues = [
+                'First Name' => $request->filled('first_name') ? ucwords($request->input('first_name')) : 'N/A',
+                'last Name' => $request->filled('last_name') ? ucwords($request->input('last_name')) : 'N/A',
+                'Full Name' => $request->filled('name') ? ucwords($request->input('name')) : 'N/A',
+                'Email' => $request->filled('demail') ? $request->demail : 'N/A',
+                'Work Type' => $request->filled('work_type') ? ucwords(str_replace('_', ' ', $request->input('work_type'))) : 'N/A',
+                'Shift' => $newShift != null ? ucwords($newShift->shift_name) : 'N/A',
+                'Date Of Birth' => $request->filled('dob') ? Carbon::parse($request->input('dob'))->format('Y-m-d') : 'N/A',
+                'Date Of Joining' => $request->filled('company_doj') ? Carbon::parse($request->input('company_doj'))->format('Y-m-d') : 'N/A',
+                'Mobile (Company)' => $request->filled('mobile_company') ? $request->input('mobile_company') : 'N/A',
+                'Mobile (Personal)' => $request->filled('personal_mobile') ? $request->input('personal_mobile') : 'N/A',
+                'Phone (Company)' => $request->filled('phone') ? $request->input('phone') : 'N/A',
+                'Emergency Contact Number' => $request->filled('emergency_contact_number') ? $request->input('emergency_contact_number') : 'N/A',
+                'Emergency Contact Name' => $request->filled('emergency_contact_name') ? ucwords($request->input('emergency_contact_name')) : 'N/A',
+                'Station/Airport' => $newAirport != null ? $newAirport->iata_code : 'N/A',
+                'Location (City)' => $request->filled('branch_id') ? ucwords($request->branch_id) : 'N/A',
+                'Department' => $newDepartment != null ? ucwords($newDepartment->name) : 'N/A',
+                'Position' => $newPosition != null ? ucwords($newPosition->name) : 'N/A',
+                'Report To' => $newReportTo != null ? ucwords($newReportTo->name) : 'N/A',
+                'Alternate Report To' => $newAlternateReportTo != null ? ucwords($newAlternateReportTo->name) : 'N/A',
+                'Company' => ucwords($newCompany),
+                'Constructor' => $newConstructor,
+                'Annual Leave' => $request['annual_leave'] ? $request['annual_leave'] . ' Days' : 'N/A',
+                'Gender' => $request->filled('gender') ? ucwords($request->input('gender')) : 'N/A',
+            ];
+
+
+            $changedValues = [];
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'General Info Profile')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => 'Profile Updated',
+                        'staffId' => $employee->id
+                    ]
+                );
+            }
+
             $validator = \Validator::make(
                 $request->all(),
                 [
@@ -430,6 +576,90 @@ class UserController extends Controller
             return redirect($previousUrl)->with('success', 'Profile updated.');
         } elseif ($employee && $request->user_profile == 'profile_detail') {
 
+
+            // Save User Activity Here
+
+            $oldValues = [
+                'Tax Code' => $employee?->tax_code ? $employee?->tax_code : 'N/A',
+                'Passport No' => $employee?->passport_no ? $employee?->passport_no : 'N/A',
+                'Passport DOI' => $employee?->passport_doi ? Carbon::parse($employee?->passport_doi)->format('Y-m-d') : 'N/A',
+                'Passport DOX' => $employee?->passport_dex ? $employee?->passport_dex : 'N/A',
+                'Staff No' => $employee?->staff_no ? $employee?->staff_no : 'N/A',
+                'ID Card No' => $employee?->id_card_no ? $employee?->id_card_no : 'N/A',
+                'Cost Center' => $employee?->cost_center ? $employee?->cost_center : 'N/A',
+                'Nationality' => $employee?->nationality ? $employee?->nationality : 'N/A',
+                'Place Of Birth' => $employee?->place_of_birth ? $employee?->place_of_birth : 'N/A',
+                'City' => $employee?->city ? $employee?->city : 'N/A',
+                'Min Hours' => $employee?->min_hours ? $employee?->min_hours : 'N/A',
+                'Max Hours' => $employee?->max_hours ? $employee?->max_hours : 'N/A',
+                'Date of Termination' => $employee?->date_of_termination ? Carbon::parse($employee?->date_of_termination)->format('Y-m-d') : 'N/A',
+                'Reason of Termination' => $employee?->reason_of_termination ? $employee?->reason_of_termination : 'N/A',
+                'Address' => $employee?->address ? $employee?->address : 'N/A',
+                'Preferred Days Off' => $employee?->preferred_days_off ? $employee?->preferred_days_off : 'N/A',
+            ];
+
+            $newValues = [
+                'Tax Code' => $request->tax_code ? $request->tax_code : 'N/A',
+                'Passport No' => $request->passport_no ? $request->passport_no : 'N/A',
+                'Passport DOI' => $request->passport_doi ? Carbon::parse($request->passport_doi)->format('Y-m-d') : 'N/A',
+                'Passport DOX' => $request->passport_dex ? $request->passport_dex : 'N/A',
+                'Staff No' => $request->staff_no ? $request->staff_no : 'N/A',
+                'ID Card No' => $request->id_card_no ? $request->id_card_no : 'N/A',
+                'Cost Center' => $request->cost_center ? $request->cost_center : 'N/A',
+                'Nationality' => $request->nationality ? $request->nationality : 'N/A',
+                'Place Of Birth' => $request->place_of_birth ? $request->place_of_birth : 'N/A',
+                'City' => $request->city ? $request->city : 'N/A',
+                'Min Hours' => $request->min_hours ? $request->min_hours : 'N/A',
+                'Max Hours' => $request->max_hours ? $request->max_hours : 'N/A',
+                'Date of Termination' => $request->date_of_termination ? Carbon::parse($request->date_of_termination)->format('Y-m-d') : 'N/A',
+                'Reason of Termination' => $request->reason_of_termination ? $request->reason_of_termination : 'N/A',
+                'Address' => $request->address ? $request->address : 'N/A',
+                'Preferred Days Off' => $request->preferred_days_off ? $request->preferred_days_off : 'N/A',
+            ];
+
+
+            $changedValues = [];
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'General Info Detail')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => 'Profile Updated',
+                        'staffId' => $employee->id
+                    ]
+                );
+            }
             $employee->update([
 
                 'tax_code' => $request->tax_code,
