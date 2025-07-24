@@ -559,7 +559,8 @@ class FlightPositionController extends Controller
                 if (!empty($delayTime)) {
                     $delayTime = '<span class="' . $delay_color . '"> ' . $delayTime . "</span>";
                 }
-                $delays_html .= '<div class="text-danger">' . $flight_delays . $delayTime . '</div>';
+                // $delays_html .= '<div class="text-danger">' . $flight_delays . $delayTime . '</div>';
+                $delays_html .= '<div class="text-danger">' . $delayTime . '</div>';
             } else {
                 if (!empty($delayTime)) {
                     $delayTime = "<span> " . $delayTime . "</span>";
