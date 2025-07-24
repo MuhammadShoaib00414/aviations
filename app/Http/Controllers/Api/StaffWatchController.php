@@ -221,7 +221,8 @@ class StaffWatchController extends Controller
                             $minutesDifference   = $carbonDateIn->diffInMinutes($carbonDateOut);
                             $displayStdSta      = "";
                             $service_type       = '';
-                            // dd($displayArrivalTime,$displayDepartureTime);
+                            // dd($carbonDateIn,$carbonDateOut);
+                                $displayStdSta      = "<b>{$carbonDateIn->format('H:i')} - {$carbonDateOut->format('H:i')}</b>";
 
                             if ($roster_service_data->roster_type_id == 2) {
                                 $service_type   = 'O';
@@ -233,18 +234,18 @@ class StaffWatchController extends Controller
                                 $time_in        =  Carbon::parse($roster_service_data->time_in)->format('H:i');
                                 $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
 
-                                $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
+                                // $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
                                 $condition_name = "<b>{$condition} {$remark}</b>";
                             }
                             if ($roster_service_data->dep_service > 0) {
-                                $displayStdSta = "<b>{$displayArrivalTime}" . ' - ' . "{$displayDepartureTime}</b>";
+                                // $displayStdSta = "<b>{$displayArrivalTime}" . ' - ' . "{$displayDepartureTime}</b>";
                                 $service_type        = 'D';
                             } elseif ($roster_service_data->arr_service > 0) {
                                 $service_type    = 'A';
-                                $displayStdSta = "<b>{$displayArrivalTime}" . ' - ' . "{$displayDepartureTime}</b>";
+                                // $displayStdSta = "<b>{$displayArrivalTime}" . ' - ' . "{$displayDepartureTime}</b>";
                             } elseif ($roster_service_data->turn_around_service > 0) {
                                 $service_type    = 'T';
-                                $displayStdSta = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
+                                // $displayStdSta = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
                             }
                             if($terminals->airline_id){              
                             $airline = Airline::where('id', $terminals->airline_id)
