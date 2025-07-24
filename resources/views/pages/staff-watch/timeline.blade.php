@@ -972,7 +972,7 @@ div.timeline-frame div.SVC-C,
                                     }
                                 },
                                 error: function(error) {
-                                    if (error.status === 500) {
+                                    if (error.status === 300) {
                                         renderFlasher(
                                             'error', // Type (success/error/warning/info)
                                             'Staff Watch', // Title
