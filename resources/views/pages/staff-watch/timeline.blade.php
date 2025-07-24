@@ -932,14 +932,30 @@
                                         var airlines = jQuery('#airline').val();
                                         var airport = jQuery('#airport').val();
                                         customMethod(inputDate, airlines, airport);
-                                        toastr.success("Success",
-                                            "Roster created successfully.", 'Success');
+                                        // toastr.success("Success",
+                                        //     "Roster created successfully.", 'Success');
+                                        renderFlasher(
+                                            'Success', // Type (success/error/warning/info)
+                                            'Staff Watch', // Title
+                                            'Roster created successfully.' // Message
+                                        );
                                     }
                                 },
                                 error: function(error) {
-                                    toastr.error("Error", "Service Doesnot Match ", 'Error');
-                                    //console.error("Error:", error);
-                                }
+                                    if (error.status === 500) {
+                                        renderFlasher(
+                                            'error', // Type (success/error/warning/info)
+                                            'Staff Watch', // Title
+                                            'Roster exceeding 10 hours. Assignment not allowed.' // Message
+                                        );
+                                    }else{
+                                    // toastr.error("Error", "Service Doesnot Match ", 'Error');
+                                      renderFlasher(
+                                            'error', // Type (success/error/warning/info)
+                                            'Staff Watch', // Title
+                                            'Service Doesnot Match.' // Message
+                                        );
+                                }}
                             });
 
                         }
