@@ -914,6 +914,12 @@ div.timeline-frame div.SECS {
     border-width: 0 !important;
     padding: 0 !important;
 }
+.B-COOR,
+div.timeline-frame div.B-COOR {
+    background: #035503 !important;
+    border-width: 0 !important;
+    padding: 0 !important;
+}
 .DOCC,
 div.timeline-frame div.DOCC {
     background: #c20960;

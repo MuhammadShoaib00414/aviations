@@ -2,6 +2,36 @@
     .isclone .timeline-axis-grid.timeline-axis-grid-minor {
         height: 27px !important;
     }
+    .B-COOR,
+div.timeline-frame div.B-COOR {
+    background: #035503 !important;
+    border-width: 0 !important;
+    padding: 0 !important;
+}
+div.timeline-frame div.C-COOR,
+.C-COOR {
+    background: #a18f68;
+    padding: 0 !important;
+    border-width: 0 !important;
+}
+div.timeline-frame div.ARR-A,
+.ARR-A {
+    background: #a14a73;
+    padding: 0 !important;
+    border-width: 0 !important;
+}
+div.timeline-frame div.GBAG,
+.GBAG {
+    background: #92438c;
+    padding: 0 !important;
+    border-width: 0 !important;
+}
+div.timeline-frame div.SVC-C,
+.SVC-C {
+    background: #11545c;
+    padding: 0 !important;
+    border-width: 0 !important;
+}
 </style>
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mt-0">
