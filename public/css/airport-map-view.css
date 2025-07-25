@@ -448,7 +448,7 @@ table#allDeparturesFlightTable.dataTable {
 
 .collapse-btn i {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    font-size: 2.5rem !important;
+    font-size: 1.7rem !important;
     color: #005a8a !important;
 }
 
@@ -466,6 +466,12 @@ table#allDeparturesFlightTable.dataTable {
 
 .collapsed .collapse-btn i {
     color: #005a8a !important;
+}
+#arrivals-toggle:has(.fa-chevron-right){
+    left: -13px !important;
+}
+#departures-toggle:has(.fa-chevron-left){
+    right: -13px !important;
 }
 /* Mobile and touch device adjustments */
 @media (max-width: 991px) {
@@ -606,8 +612,7 @@ table#allDeparturesFlightTable.dataTable {
     content: "";
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: url('/loading_image.png') no-repeat center center;
-    background-size: cover;
+    background-color: rgba(255, 255, 255, 0.3);
     z-index: -1;
     filter: blur(4px);
 }
