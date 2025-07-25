@@ -231,6 +231,9 @@ class StaffWatchController extends Controller
                             $displayStdSta      = "<b>{$carbonDateIn->format('H:i')} - {$carbonDateOut->format('H:i')}</b>";
 
                             if ($roster_service_data->roster_type_id == 2) {
+                                if($roster_service_data->employee_id == 569){
+                                    dd($roster_service_data);
+                                }
                                 $service_type   = 'O';
                                 // $service        = $roster_service_data->empService;
                                 $service        = $roster_service_data->servicesairlinestaffwatch;
@@ -241,8 +244,10 @@ class StaffWatchController extends Controller
                                 $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
 
                                 // $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
-                                $condition_name = "<b>{$condition} {$remark}</b>";
+                                if($condition){
+                                $abbr = "<b>{$condition} {$remark}</b>";
                             }
+                        }
                             if ($roster_service_data->dep_service > 0) {
                                 // $displayStdSta = "<b>{$displayArrivalTime}" . ' - ' . "{$displayDepartureTime}</b>";
                                 $service_type        = 'D';
@@ -279,7 +284,9 @@ class StaffWatchController extends Controller
                             }
                             $flight_info = $roster_flight->flight_info ?? '';
                             $aircraft_type = $roster_flight->aircraftType->icao ?? '';
+                            if($roster_service_data->roster_type_id == 1){
                             $abbr = $service->abbr ?? '';
+                             }
                             $airline_id = $roster_flight->airline_id ?? 0;
                             $terminal_name = $terminal_name ?? '';
 
