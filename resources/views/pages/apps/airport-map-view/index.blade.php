@@ -29,8 +29,8 @@
 
                 <button class="collapse-btn position-fixed justify-content-end pe-2" id="arrivals-toggle"
                     title="Collapse/Expand Arrivals Panel"
-                    style="left: -12px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 10;">
-                    <i class="fas fa-chevron-left" id="arrivals-icon"></i>
+                    style="left: -12px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 20;">
+                    <i class="fas fa-chevron-left pe-1" id="arrivals-icon"></i>
                 </button>
                 <div
                     class="d-flex justify-content-center flex-column align-items-center darkbluebgs text-light h-100px collapsible-content">
@@ -331,8 +331,8 @@
 
                     <button class="collapse-btn position-fixed justify-content-start ps-2" id="departures-toggle"
                         title="Collapse/Expand Departures Panel"
-                        style="right: -12px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 10;">
-                        <i class="fas fa-chevron-right" id="departures-icon"></i>
+                        style="right: -12px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 20;">
+                        <i class="fas fa-chevron-right ps-1" id="departures-icon"></i>
                     </button>
                     <div
                         class="d-flex justify-content-center flex-column align-items-center darkbluebgs text-light h-100px collapsible-content">
