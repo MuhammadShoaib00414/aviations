@@ -251,7 +251,7 @@ if (!function_exists('getRosterServices')) {
         $rosterService = $rosterService->get();
         $rosterService = json_decode($rosterService);
 
-       dd($roster);
+//        dd($rosterService);
         return $rosterService;
     }
 }
