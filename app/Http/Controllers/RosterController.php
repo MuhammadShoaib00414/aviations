@@ -1255,22 +1255,26 @@ class RosterController extends Controller
             $startTimeSla = $request->departuretime;
             $releaseTimeSla = $request->arrivaltime;
 
-            $fDate = Carbon::parse($startTimeSla)->format('Y-m-d');
-            $serviceMatch = Employee::where('id', $employee_id)
-                ->where('is_active', 1)
-                ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $sla_id) {
-                    $query->where('airport_id', $airport_id)
-                        ->where('airline_id', $airline_id)
-                        ->where('service_id', $sla_id);
-                })
-                // ->whereHas('rosterServiceClient', function ($query) use ($employee_id, $airline_id, $airport_id, $sla_id, $fDate) {
-                //         $query->where('employee_id', $employee_id)
-                //             ->where('airline_id', $airline_id)
-                //             ->where('airport_id', $airport_id)
-                //             ->where('sla_id', $sla_id)
-                //             ->where('date', $fDate);
-                //     })
-                ->exists();
+            // $fDate = Carbon::parse($startTimeSla)->format('Y-m-d');
+            // $serviceMatch = Employee::where('id', $employee_id)
+            //     ->where('is_active', 1)
+            //     ->whereHas('staffAirlineServices', function ($query) use ($airport_id, $airline_id, $sla_id) {
+            //         $query->where('airport_id', $airport_id)
+            //             ->where('airline_id', $airline_id)
+            //             ->where('service_id', $sla_id);
+            //     })
+            //     // ->whereHas('rosterServiceClient', function ($query) use ($employee_id, $airline_id, $airport_id, $sla_id, $fDate) {
+            //     //         $query->where('employee_id', $employee_id)
+            //     //             ->where('airline_id', $airline_id)
+            //     //             ->where('airport_id', $airport_id)
+            //     //             ->where('sla_id', $sla_id)
+            //     //             ->where('date', $fDate);
+            //     //     })
+            //     ->exists();
+
+            $employeeData = Employee::where('id', $employee_id)->where('is_active', 1)->select('department_id')->first();
+
+         
 
 
 
@@ -1387,7 +1391,7 @@ class RosterController extends Controller
                     'airline_id' => $airline_id,
                     'flight_id' => $flight_id,
                     'airport_id' => $airport_id,
-                    'department_id' => $serviceMatch->department_id, 
+                    'department_id' => $employeeData->department_id, 
                     'roster_type_id' => 1,
                     'sla_id' => $service_id,
                     'is_active' => 1,
