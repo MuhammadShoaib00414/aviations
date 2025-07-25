@@ -333,7 +333,7 @@ class StaffWatchController extends Controller
             // Add employee to the timeline
             if ($is_unassigned === true) {
 
-                $end_datetimenew = Carbon::parse($request->get('end_date'));;
+                $end_datetimenew = Carbon::parse($request->get('end_date'));
                 if ($end_datetimenew->hour < 12) {
                     $end_datetimenew =  $end_datetimenew->addHours(12);
                 }
