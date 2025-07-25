@@ -228,9 +228,11 @@ class StaffWatchController extends Controller
                             $displayStdSta      = "";
                             $service_type       = '';
                             // dd($carbonDateIn,$carbonDateOut);
+                            $condition      = $roster_service_data->empCondition->name ?? '';
+
                             $displayStdSta      = "<b>{$carbonDateIn->format('H:i')} - {$carbonDateOut->format('H:i')}</b>";
 
-                            if ($roster_service_data->roster_type_id == 2) {
+                            if ($roster_service_data->roster_type_id == 2 && $condition_name) {
                                 $service_type   = 'O';
                                 // $service        = $roster_service_data->empService;
                                 $service        = $roster_service_data->servicesairlinestaffwatch;
