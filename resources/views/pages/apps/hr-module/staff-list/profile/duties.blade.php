@@ -44,6 +44,17 @@
             transition: background 0.2s ease;
             border: 3px solid red !important;
         }
+            .leave-highlight {
+                border-radius: 5px;
+                transition: background 0.2s ease;
+                border: 3px solid red !important;
+            }
+
+            .dayoff-highlight {
+                border-radius: 5px;
+                transition: background 0.2s ease;
+                border: 3px solid rgb(255, 149, 0) !important;
+            }
 
         .breakTime {
             background-color: #2e43b5
@@ -1243,64 +1254,96 @@
         $(document).ready(function() {
             let updateTimer = null;
 
-            $(document).on('shown.bs.collapse hidden.bs.collapse', ".collapse", function() {
-                if (updateTimer) cancelAnimationFrame(updateTimer);
+             $(document).on('shown.bs.collapse hidden.bs.collapse', ".collapse", function() {
+                    if (updateTimer) cancelAnimationFrame(updateTimer);
 
-                updateTimer = requestAnimationFrame(() => {
-                    updateBoxStyles();
+                    updateTimer = requestAnimationFrame(() => {
+                        updateBoxStyles();
+                    });
                 });
-            });
 
-            function updateBoxStyles() {
-                const $boxes = $('.collapse-toggle-btn');
-                let anyOpen = false;
+                function updateBoxStyles() {
+                    const $boxes = $('.collapse-toggle-btn');
+                    let anyOpen = false;
 
-                $boxes.removeClass('highlight-box disabled-box');
+                    $boxes.removeClass('highlight-box disabled-box');
 
-                $boxes.each(function() {
-                    const $btn = $(this);
-                    const targetSelector = $btn.attr('data-bs-target');
-                    const $target = $(targetSelector);
+                    $boxes.each(function() {
+                        const $btn = $(this);
+                        const targetSelector = $btn.attr('data-bs-target');
+                        const $target = $(targetSelector);
 
-                    if ($target.hasClass('show')) {
-                        $btn.addClass('highlight-box');
-                        anyOpen = true;
+                        if ($target.hasClass('show')) {
+                            $btn.addClass('highlight-box');
+                            anyOpen = true;
+                        }
+                    });
+
+                    if (anyOpen) {
+                        $boxes.not('.highlight-box').each(function() {
+                            const $btn = $(this);
+
+                            // Skip adding disabled-box if the box contains .Leave or .unassign class
+                            if (
+                                $btn.find('.Leave').length === 0 &&
+                                $btn.find('.dayOff').length === 0
+                            ) {
+                                $btn.addClass('disabled-box');
+                            }
+                        });
+                    }
+                }
+
+                $(document).on('click', '.expand-week-btn', function() {
+                    const weekNumber = $(this).data('week');
+                    const $button = $(this);
+                    const isExpanded = $button.data('expanded');
+                    const $collapsibles = $(`[data-week='${weekNumber}'].collapse`);
+                    const $boxes = $(`.collapse-toggle-btn[data-week='${weekNumber}']`);
+
+                    if (!isExpanded) {
+                        $collapsibles.each(function() {
+                            if (!$(this).hasClass('show')) {
+                                $(this).collapse('show');
+                            }
+                        });
+
+                        $button.text('Collapse All');
+                        $button.data('expanded', true);
+
+                        requestAnimationFrame(() => {
+                            $boxes.each(function() {
+                                const $box = $(this);
+                                const $target = $($box.attr('data-bs-target'));
+
+                                if ($target.length === 0 || $target.hasClass('show')) {
+                                    $box.addClass('highlight-box');
+
+                                    // Deep search for .dayOff or .Leave
+                                    if ($box.find('.dayOff').length > 0) {
+                                        console.log('✅ dayOff found in box');
+                                        $box.addClass('dayoff-highlight');
+                                    } else if ($box.find('.Leave').length > 0) {
+                                        console.log('✅ Leave found in box');
+                                        $box.addClass('leave-highlight');
+                                    }
+                                }
+                            });
+                        });
+
+                    } else {
+                        $collapsibles.each(function() {
+                            if ($(this).hasClass('show')) {
+                                $(this).collapse('hide');
+                            }
+                        });
+
+                        $button.text('Expand All');
+                        $button.data('expanded', false);
+
+                        $boxes.removeClass('highlight-box leave-highlight dayoff-highlight disabled-box');
                     }
                 });
-
-                if (anyOpen) {
-                    $boxes.not('.highlight-box').addClass('disabled-box');
-                }
-            }
-            $(document).on('click', '.expand-week-btn', function() {
-                const weekNumber = $(this).data('week');
-                const $button = $(this);
-                const isExpanded = $button.data('expanded');
-
-                const $collapsibles = $(`[data-week='${weekNumber}'].collapse`);
-
-                if (!isExpanded) {
-                    // Expand all
-                    $collapsibles.each(function() {
-                        if (!$(this).hasClass('show')) {
-                            $(this).collapse('show');
-                        }
-                    });
-
-                    $button.text('Collapse All');
-                    $button.data('expanded', true);
-                } else {
-                    // Collapse all
-                    $collapsibles.each(function() {
-                        if ($(this).hasClass('show')) {
-                            $(this).collapse('hide');
-                        }
-                    });
-
-                    $button.text('Expand All');
-                    $button.data('expanded', false);
-                }
-            });
 
 
             let cloneCounter = 1;
