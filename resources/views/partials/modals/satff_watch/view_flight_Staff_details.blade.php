@@ -195,7 +195,6 @@
 <div class="airlineData mt-4"></div>
 <hr class="my-2">
 @php($rosterServices = getRosterServices($roster->id ?? 0, null, $employee_id))
-{{ dd($rosterServices) }}
 <div class="d-flex justify-content-between">
     <h4 class="mb-0">Assigned Services</h4>
     <h4 class="mb-0">Date : {{ $date }} &nbsp; &nbsp; Total Time : <b class="totaltime"></b></h4>
