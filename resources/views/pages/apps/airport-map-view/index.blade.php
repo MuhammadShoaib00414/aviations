@@ -396,6 +396,7 @@
             var trajectoryLinesForMap = {};
             var trajectoryVisibilityForMap = {};
             var allTrajectoryLines = []; // Array to store all trajectory lines
+            var currentlySelectedFlightId = null; // Track the currently selected flight for toggle functionality
             var flightData = JSON.parse('{!! addslashes(json_encode($loginLocations)) !!}');
 
             var firstLoad = 0;
@@ -1113,6 +1114,35 @@
             //Today UTC Time
 
             function hit_me(flight_id) {
+                // Check if the same flight is clicked again (toggle functionality)
+                if (currentlySelectedFlightId === flight_id) {
+                    // Hide only the trajectory lines, keep flight marker visible
+                    
+                    // Remove active class from all timeline items
+                    document.querySelectorAll('.timeline-item').forEach(item => {
+                        item.classList.remove('leftPanelItemActive');
+                    });
+
+                    // Hide all trajectories (lines only)
+                    allTrajectoryLines.forEach(t => {
+                        if (t.line && map.hasLayer(t.line)) {
+                            map.removeLayer(t.line);
+                        }
+                    });
+
+                    // Clear the URL flight_id parameter
+                    let currentUrl = window.location.href;
+                    let url = new URL(currentUrl);
+                    url.searchParams.delete('flight_id');
+                    window.history.replaceState(null, null, url);
+
+                    // Reset the currently selected flight
+                    currentlySelectedFlightId = null;
+                    return;
+                }
+
+                // Different flight selected or first selection - show the flight
+                currentlySelectedFlightId = flight_id;
 
                 // Remove active class from all timeline items
                 document.querySelectorAll('.timeline-item').forEach(item => {
@@ -2207,17 +2237,17 @@
                 /* Tail from top-left, with simulated solid color matching rgba(0,0,0,0.35) */
                 .flight-label .fs-8::before,
                 .flight-label .last_updated_date_class::before {
-                    content: '';
-                    position: absolute;
-                    top: -7px;
-                    left: -3px;
-                    width: 0;
-                    height: 0;
-                    border-left: 11px solid transparent;
-                    border-bottom: 9px solid #c2c2c2; /* Approx. solid version of rgba(0,0,0,0.35) */
-                    transform: rotate(61deg);
-                    z-index: 99;
-                    pointer-events: none;
+                    // content: '';
+                    // position: absolute;
+                    // top: -7px;
+                    // left: -3px;
+                    // width: 0;
+                    // height: 0;
+                    // border-left: 11px solid transparent;
+                    // border-bottom: 9px solid #c2c2c2; /* Approx. solid version of rgba(0,0,0,0.35) */
+                    // transform: rotate(61deg);
+                    // z-index: 99;
+                    // pointer-events: none;
                 }
 
                     .leaflet-top .leaflet-control {
