@@ -1399,6 +1399,8 @@ class RosterController extends Controller
                     'user_ip' => request()->ip(),
                     'sla_time_in' => $sla_time_in,
                     'sla_time_out' => $sla_time_out,
+                    'time_in' => $sla_time_in,
+                    'time_out' => $sla_time_out,
                     'user_id' => Auth::user()->id,
                     'created_at' => now(),
                     'updated_at' => now(),
