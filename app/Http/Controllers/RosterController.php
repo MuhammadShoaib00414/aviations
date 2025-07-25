@@ -1387,7 +1387,7 @@ class RosterController extends Controller
                     'airline_id' => $airline_id,
                     'flight_id' => $flight_id,
                     'airport_id' => $airport_id,
-                    'department_id' => Null,
+                    'department_id' => $serviceMatch->department_id, 
                     'roster_type_id' => 1,
                     'sla_id' => $service_id,
                     'is_active' => 1,
