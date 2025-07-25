@@ -173,9 +173,9 @@
                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 toField"
                                 value="">
                         </div>
-                        <div class="col-sm-4 mt-5 px-0">
+                        <div class="col-sm-4 mt-9 px-0">
                             <button type="button"
-                                class="submitButton h-30px w-85px d-flex justify-content-between align-items-center addRow me-3"
+                                class="submitButton h-25px w-85px d-flex justify-content-between align-items-center addRow me-3 my-0"
                                 style="float: right">Add
                                 <i class="ki-duotone ki-plus-circle fs-2 text-white">
                                     <span class="path1"></span>
