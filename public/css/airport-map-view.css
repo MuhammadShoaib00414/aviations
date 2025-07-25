@@ -429,49 +429,32 @@ table#allDeparturesFlightTable.dataTable {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: linear-gradient(135deg, #0077b6 0%, #005a8a 100%);
-    border: 1px solid #0077b6;
-    box-shadow: 0 4px 12px rgba(0, 119, 182, 0.25);
+    background: transparent;
+    border: 1px solid transparent;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-50%) scale(0.8);
 }
 
 /* Show buttons on panel hover */
-#arrivals-section:hover .collapse-btn,
-#departures-section:hover .collapse-btn {
+.collapse-btn{
     opacity: 1;
     visibility: visible;
     transform: translateY(-50%) scale(1);
 }
-
-.collapse-btn:hover {
-    background: linear-gradient(135deg, #005a8a 0%, #003f5c 100%);
-    border-color: #005a8a;
-    box-shadow: 0 6px 20px rgba(0, 119, 182, 0.4);
-    transform: translateY(-50%) scale(1.1);
-}
-
-.collapse-btn:focus {
-    outline: none;
-    background: linear-gradient(135deg, #005a8a 0%, #003f5c 100%);
-    border-color: #005a8a;
-    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.3);
-}
-
 .collapse-btn:active {
     transform: translateY(-50%) scale(0.95);
 }
 
 .collapse-btn i {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    font-size: 1.5rem !important;
-    color: #ffffff !important;
+    font-size: 2.5rem !important;
+    color: #005a8a !important;
 }
 
 .collapse-btn:hover i,
 .collapse-btn:focus i {
-    color: #ffffff !important;
+    color: #005a8a !important;
     transform: scale(1.1);
 }
 
@@ -479,13 +462,10 @@ table#allDeparturesFlightTable.dataTable {
 .collapsed .collapse-btn {
     opacity: 1 !important;
     visibility: visible !important;
-    background: linear-gradient(135deg, #0077b6 0%, #005a8a 100%);
-    border-color: #0077b6;
-    box-shadow: 0 6px 20px rgba(0, 119, 182, 0.3);
 }
 
 .collapsed .collapse-btn i {
-    color: #ffffff !important;
+    color: #005a8a !important;
 }
 /* Mobile and touch device adjustments */
 @media (max-width: 991px) {

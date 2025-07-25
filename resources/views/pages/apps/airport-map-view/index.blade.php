@@ -29,7 +29,7 @@
 
                 <button class="collapse-btn position-fixed justify-content-end pe-2" id="arrivals-toggle"
                     title="Collapse/Expand Arrivals Panel"
-                    style="left: -12px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 20;">
+                    style="left: 1px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 20;">
                     <i class="fas fa-chevron-left pe-1" id="arrivals-icon"></i>
                 </button>
                 <div
@@ -331,7 +331,7 @@
 
                     <button class="collapse-btn position-fixed justify-content-start ps-2" id="departures-toggle"
                         title="Collapse/Expand Departures Panel"
-                        style="right: -12px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 20;">
+                        style="right: -1px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 20;">
                         <i class="fas fa-chevron-right ps-1" id="departures-icon"></i>
                     </button>
                     <div
