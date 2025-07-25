@@ -29,7 +29,7 @@
 
                 <button class="collapse-btn position-fixed justify-content-end pe-2" id="arrivals-toggle"
                     title="Collapse/Expand Arrivals Panel"
-                    style="left: 1px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 20;">
+                    style="left: -17px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 20;">
                     <i class="fas fa-chevron-left pe-1" id="arrivals-icon"></i>
                 </button>
                 <div
@@ -42,7 +42,7 @@
                     </div>
                 </div>
 
-                <div class="tab-pane bg-color-white w-100 arrivalFlightTab collapsible-content h-800px flight-section-content"
+                <div class="tab-pane bg-color-white w-100 arrivalFlightTab collapsible-content h-800px flight-section-content ps-1"
                     id="ArrivalsFlightTab">                    
                     <div class="card-body p-1 text-white flight-content" id="kt_chat_contacts_body">
                         <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
@@ -331,7 +331,7 @@
 
                     <button class="collapse-btn position-fixed justify-content-start ps-2" id="departures-toggle"
                         title="Collapse/Expand Departures Panel"
-                        style="right: -1px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 20;">
+                        style="right: -17px; top: 50%; transform: translateY(-50%);border: none; cursor: pointer; z-index: 20;">
                         <i class="fas fa-chevron-right ps-1" id="departures-icon"></i>
                     </button>
                     <div
@@ -344,7 +344,7 @@
                         </div>
                     </div>
 
-                    <div class="tab-pane active bg-color-white w-100 departureFlightTab collapsible-content h-800px flight-section-content"
+                    <div class="tab-pane active bg-color-white w-100 departureFlightTab collapsible-content h-800px flight-section-content pe-2"
                         id="DeparturesFlightTab">  
                         <div class="card-body p-1 flight-content" id="kt_chat_contacts_body">
                             <div class="scroll-y me-n1 h-200px h-lg-auto mh-500px pe-1"
