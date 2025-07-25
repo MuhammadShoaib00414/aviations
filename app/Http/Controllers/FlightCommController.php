@@ -1585,6 +1585,7 @@ class FlightCommController extends Controller
                 'airline_id' => 'required|integer',
                 'flight_id' => 'required|integer',
             ]);
+            
             $date = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
             $airport_id = $request->airport_id;
             $airline_id = $request->airline_id;

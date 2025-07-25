@@ -753,6 +753,10 @@ if (!function_exists('ssr_save')) {
         $flight_id = $request->flight_id;
         $ssrFields = $request->ssr_fields;
 
+        // Created Value Array
+
+        $CreatedValue = [];
+
         if (isset($ssrFields) && count($ssrFields) > 0) {
             ChatSsr::where('flight_id', $flight_id)->delete();
 
@@ -766,9 +770,29 @@ if (!function_exists('ssr_save')) {
                 if (!empty($ssr)) {
 
                     ChatSsr::create($data);
+
+                    $CreatedValue[] = ['key' => (!is_null($key) ? $key : 'N/A'), 'value' => !is_null($ssr) ? $ssr : 'N/A'];
                 }
             }
         }
+
+        // Save User Activity Here
+
+
+
+        $module = Module::where('name', 'SSR')->first();
+        // Get Flight Data Here 
+        $Flight = !is_null($flight_id) ? Flight::find($flight_id, ['flight_info', 'airline_id']) : null;
+
+        SaveUserActivity(
+            [
+                'moduleId' => !is_null($module) ? $module->id : null,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' => !is_null($Flight) && !is_null($Flight->flight_info) ? $Flight->flight_info : '',
+                'airlineId' => !is_null($Flight) && !is_null($Flight->airline_id) ? $Flight->airline_id : null,
+            ]
+        );
 
         //         $notifier->notify($chat);
 
@@ -783,7 +807,80 @@ if (!function_exists('arr_save')) {
         $flight_id = $request->flight_id;
         $arr_exist = Arr::where('flight_id', $flight_id)->first();
 
+        // Get Flight Data Here 
+
+        $Flight = !is_null($flight_id) ? Flight::find($flight_id, ['flight_info', 'airline_id']) : null;
+
         if ($arr_exist) {
+
+            // Save User Activity Here
+
+            $oldValues = [
+                'LOFO' => !is_null($arr_exist->lofo) ? $arr_exist->lofo : 'N/A',
+                'LOFO RMKS' => !is_null($arr_exist->lofo_remarks) ? $arr_exist->lofo_remarks : 'N/A',
+                'Start Time' => !is_null($arr_exist->start_time) ? Carbon::parse($arr_exist->start_time)->format('H:i') : 'N/A',
+                'End Time' => !is_null($arr_exist->end_time) ? Carbon::parse($arr_exist->end_time)->format('H:i') : 'N/A',
+                'MHB AHL' => !is_null($arr_exist->mhb_ahl) ? $arr_exist->mhb_ahl : 'N/A',
+                'OHD' => !is_null($arr_exist->ohd) ? $arr_exist->ohd : 'N/A',
+                'DPR' => !is_null($arr_exist->dpr) ? $arr_exist->dpr : 'N/A',
+            ];
+
+
+
+            $newValues = [
+                'LOFO' => !is_null($request->lofo) ? $request->lofo : 'N/A',
+                'LOFO RMKS' => !is_null($request->lofo_remarks) ? $request->lofo_remarks : 'N/A',
+                'Start Time' => !is_null($request->start_time) ? Carbon::parse($request->start_time)->format('H:i') : 'N/A',
+                'End Time' => !is_null($request->end_time) ? Carbon::parse($request->end_time)->format('H:i') : 'N/A',
+                'MHB AHL' => !is_null($request->mhb_ahl) ? $request->mhb_ahl : 'N/A',
+                'OHD' => !is_null($request->ohd) ? $request->ohd : 'N/A',
+                'DPR' => !is_null($request->dpr) ? $request->dpr : 'N/A',
+            ];
+
+
+            $changedValues = [];
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'ARR')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  !is_null($module) ? $module->id : null,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => !is_null($Flight) && !is_null($Flight->flight_info) ? $Flight->flight_info : '',
+                        'airlineId' => !is_null($Flight) && !is_null($Flight->airline_id) ? $Flight->airline_id : null,
+                    ]
+                );
+            }
+
 
             if (!is_null($request->lofo)) {
                 $arr_exist->lofo = $request->lofo;
@@ -834,6 +931,31 @@ if (!function_exists('arr_save')) {
             $arr->flight_id = $request->flight_id;
 
             $arr->save();
+
+            // Save User Activity Here
+
+            $CreatedValue = [
+                ['key' => 'LOFO', 'value' =>  !is_null($request->lofo) ? $request->lofo : 'N/A'],
+                ['key' => 'LOFO RMKS', 'value' =>  !is_null($request->lofo_remarks) ? $request->lofo_remarks : 'N/A'],
+                ['key' => 'Start Time', 'value' =>  !is_null($request->start_time) ? Carbon::parse($request->start_time)->format('H:i') : 'N/A'],
+                ['key' => 'End Time', 'value' =>  !is_null($request->end_time) ? Carbon::parse($request->end_time)->format('H:i') : 'N/A'],
+                ['key' => 'MHB AHL', 'value' =>  !is_null($request->mhb_ahl) ? $request->mhb_ahl : 'N/A'],
+                ['key' => 'OHD', 'value' =>  !is_null($request->ohd) ? $request->ohd : 'N/A'],
+                ['key' => 'DPR', 'value' =>  !is_null($request->dpr) ? $request->dpr : 'N/A'],
+            ];
+
+            $module = Module::where('name', 'ARR')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' => !is_null($module) ? $module->id : null,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' => !is_null($Flight) && !is_null($Flight->flight_info) ? $Flight->flight_info : '',
+                    'airlineId' => !is_null($Flight) && !is_null($Flight->airline_id) ? $Flight->airline_id : null,
+                ]
+            );
         }
 
         $notifier->notify($flight_id);
@@ -1169,7 +1291,92 @@ if (!function_exists('dsr_save')) {
 
         $dsr_exits = Dsr::where('flight_id', $flight_id)->first();
 
+        // Get Flight Data Here 
+
+        $Flight = !is_null($flight_id) ? Flight::find($flight_id, ['flight_info', 'airline_id']) : null;
+
         if ($dsr_exits) {
+
+            // Save User Activity Here
+
+            $OldFlightNo = !is_null($dsr_exits->flt_no) ? FlightNumber::find($dsr_exits->flt_no, ['flight_info']) : null;
+
+            $oldValues = [
+                'Flight No' => !is_null($OldFlightNo) && !is_null($OldFlightNo->flight_info) ? $OldFlightNo->flight_info : 'N/A',
+                'DOI' => !is_null($dsr_exits->doi) ? Carbon::parse($dsr_exits->doi)->format('Y-m-d') : 'N/A',
+                'Date' => !is_null($dsr_exits->date) ? Carbon::parse($dsr_exits->date)->format('Y-m-d') : 'N/A',
+                'Pax Name' => !is_null($dsr_exits->pax_name) ? $dsr_exits->pax_name : 'N/A',
+                'Currency' => !is_null($dsr_exits->currency) ? $dsr_exits->currency : 'N/A',
+                'Amount' => !is_null($dsr_exits->amount) ? $dsr_exits->amount : 'N/A',
+                'PNR' => !is_null($dsr_exits->pnr) ? $dsr_exits->pnr : 'N/A',
+                'FOP' => !is_null($dsr_exits->fop) ? $dsr_exits->fop : 'N/A',
+                'Service Type' => !is_null($dsr_exits->service_type) ? $dsr_exits->service_type : 'N/A',
+            ];
+
+            $NewFlightNo = !is_null($request->flight_no) ? FlightNumber::find($request->flight_no, ['flight_info']) : null;
+
+            $newValues = [
+                'Flight No' => !is_null($NewFlightNo) && !is_null($NewFlightNo->flight_info)
+                    ? $NewFlightNo->flight_info
+                    : ($oldValues['Flight No'] !== 'N/A' ? $oldValues['Flight No'] : 'N/A'),
+                'DOI' => !is_null($request->doi)
+                    ? Carbon::parse($request->doi)->format('Y-m-d')
+                    : ($oldValues['DOI'] !== 'N/A' ? $oldValues['DOI'] : 'N/A'),
+                'Date' => !is_null($request->date)
+                    ? Carbon::parse($request->date)->format('Y-m-d')
+                    : ($oldValues['Date'] !== 'N/A' ? $oldValues['Date'] : 'N/A'),
+                'Pax Name' => $request->pax_name ?? ($oldValues['Pax Name'] !== 'N/A' ? $oldValues['Pax Name'] : 'N/A'),
+                'Currency' => $request->currency ?? ($oldValues['Currency'] !== 'N/A' ? $oldValues['Currency'] : 'N/A'),
+                'Amount' => $request->amount ?? ($oldValues['Amount'] !== 'N/A' ? $oldValues['Amount'] : 'N/A'),
+                'PNR' => $request->pnr ?? ($oldValues['PNR'] !== 'N/A' ? $oldValues['PNR'] : 'N/A'),
+                'FOP' => $request->fop ?? ($oldValues['FOP'] !== 'N/A' ? $oldValues['FOP'] : 'N/A'),
+                'Service Type' => $request->service_type ?? ($oldValues['Service Type'] !== 'N/A' ? $oldValues['Service Type'] : 'N/A'),
+            ];
+
+            $changedValues = [];
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'DSR')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  !is_null($module) ? $module->id : null,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => !is_null($Flight) && !is_null($Flight->flight_info) ? $Flight->flight_info : '',
+                        'airlineId' => !is_null($Flight) && !is_null($Flight->airline_id) ? $Flight->airline_id : null,
+                    ]
+                );
+            }
+
+
             if (!is_null($request->flight_no)) {
                 $dsr_exits->flt_no = $request->flight_no;
             }
@@ -1231,6 +1438,35 @@ if (!function_exists('dsr_save')) {
             $dsr->flight_id = $request->flight_id;
 
             $dsr->save();
+
+            // Save User Activity Here
+
+            $FlightNo = !is_null($request->flight_no) ? FlightNumber::find($request->flight_no, ['flight_info']) : null;
+
+            $CreatedValue = [
+                ['key' => 'Flight No', 'value' =>  !is_null($FlightNo) && !is_null($FlightNo->flight_info) ? $FlightNo->flight_info : 'N/A'],
+                ['key' => 'DOI', 'value' =>  !is_null($request->doi) ? Carbon::parse($request->doi)->format('Y-m-d') : 'N/A'],
+                ['key' => 'Date', 'value' =>  !is_null($request->date) ? Carbon::parse($request->date)->format('Y-m-d') : 'N/A'],
+                ['key' => 'Pax Name', 'value' =>  !is_null($request->pax_name) ? $request->pax_name : 'N/A'],
+                ['key' => 'Currency', 'value' =>  !is_null($request->currency) ? $request->currency : 'N/A'],
+                ['key' => 'Amount', 'value' =>  !is_null($request->amount) ? $request->amount : 'N/A'],
+                ['key' => 'PNR', 'value' =>  !is_null($request->pnr) ? $request->pnr : 'N/A'],
+                ['key' => 'FOP', 'value' =>  !is_null($request->fop) ? $request->fop : 'N/A'],
+                ['key' => 'Service Type', 'value' =>  !is_null($request->service_type) ? $request->service_type : 'N/A'],
+            ];
+
+            $module = Module::where('name', 'DSR')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' => !is_null($module) ? $module->id : null,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' => !is_null($Flight) && !is_null($Flight->flight_info) ? $Flight->flight_info : '',
+                    'airlineId' => !is_null($Flight) && !is_null($Flight->airline_id) ? $Flight->airline_id : null,
+                ]
+            );
         }
 
         //        $notifier->notify($chat);
@@ -1246,23 +1482,92 @@ if (!function_exists('fhr_save')) {
         $flight_id = $request->flight_id;
         $records = $request->records;
 
+
+        // Get Data Here 
+        $Flight = !is_null($flight_id) ? Flight::find($flight_id, ['flight_info', 'airline_id']) : null;
+        $module = Module::where('name', 'Flight Comms FHR')->first();
+        $createdRecords = [];
+        $updatedRecords = [];
+
         foreach ($records as $record) {
             $normalizedName = str_replace('_', ' ', $record['name']);
             $record['name'] = $normalizedName;
 
             $exist = Fhr::where(['flight_id' => $flight_id, 'name' => $record['name']])->first();
             if (!empty($exist)) {
+
+                // Save Data Here
+
+                if (
+                    $exist->value !== $record['value'] ||
+                    (is_null($exist->value) !== is_null($record['value']))
+                ) {
+                    $updatedRecords[] = [
+                        'key' => !is_null($normalizedName) ? $normalizedName : 'N/A',
+                        'old_value' => !is_null($exist->value) ? $exist->value : 'N/A',
+                        'new_value' => !is_null($record['value']) ? $record['value'] : 'N/A',
+                    ];
+                }
+
+
                 $exist->update([
                     'name' => $normalizedName,
                     'value' => $record['value'],
                 ]);
+                
             } else {
                 Fhr::create([
                     'flight_id' => $flight_id,
                     'name' => $normalizedName,
                     'value' => $record['value'],
                 ]);
+
+                // Save Data Here
+
+                if (!is_null($normalizedName) && !is_null($record['value'])) {
+                    $createdRecords[] = [
+                        'key' => $normalizedName,
+                        'value' => $record['value']
+                    ];
+                }
             }
+        }
+
+        // Save Created Log Here
+
+        if (!empty($createdRecords)) {
+            $createdValues = array_map(function ($record) {
+                return ['key' => $record['key'], 'value' => $record['value']];
+            }, $createdRecords);
+
+            SaveUserActivity([
+                'moduleId' => $module ? $module->id : null,
+                'action' => 'Created',
+                'createdValue' => $createdValues,
+                'name' => !is_null($Flight) && !is_null($Flight->flight_info) ? $Flight->flight_info : '',
+                'airlineId' => !is_null($Flight) && !is_null($Flight->airline_id) ? $Flight->airline_id : null,
+            ]);
+        }
+
+        // Save Updated Log Here
+
+        if (!empty($updatedRecords)) {
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($updatedRecords as $record) {
+                $previousValues[] = ['key' => $record['key'], 'value' => $record['old_value']];
+                $updatedValues[] = ['key' => $record['key'], 'value' => $record['new_value']];
+            }
+
+            SaveUserActivity([
+                'moduleId' => $module ? $module->id : null,
+                'action' => 'Updated',
+                'createdValue' => $previousValues,
+                'updatedValue' => $updatedValues,
+                'name' => !is_null($Flight) && !is_null($Flight->flight_info) ? $Flight->flight_info : '',
+                'airlineId' => !is_null($Flight) && !is_null($Flight->airline_id) ? $Flight->airline_id : null,
+            ]);
         }
 
 
@@ -1378,7 +1683,7 @@ if (!function_exists('occ_save')) {
         $occ->save();
 
         // Save User Activity Here
-
+        $Flight = !is_null($request->flight_id) ? Flight::find($request->flight_id, ['flight_info', 'airline_id']) : null;
         $Airline = !is_null($request->airline) ? Airline::find($request->airline, ['id', 'name']) : null;
         $FlightNumbers = !is_null($flight_no) ? FlightNumber::whereIn('id', $flight_no)->pluck('flight_info')->toArray() : null;
         $Airports = !is_null($airport) ? Airport::whereIn('id', $airport)->pluck('iata_code')->toArray() : null;
@@ -1398,14 +1703,14 @@ if (!function_exists('occ_save')) {
 
         SaveUserActivity(
             [
-                'moduleId' =>  $module->id,
+                'moduleId' => !is_null($module) ? $module->id : null,
                 'action' =>  'Created',
                 'createdValue' =>  $CreatedValue,
-                'name' =>  !is_null($FlightNumbers) && !empty($FlightNumbers) ? implode(', ', $FlightNumbers) : '',
-                'airlineId' => $Airline != null ? $Airline->id : null,
+                'name' =>   $Flight != null && $Flight->flight_info != null ? $Flight->flight_info : '',
+                'airlineId' => $Flight != null && $Flight->airline_id != null ? $Flight->airline_id : null,
             ]
         );
-        
+
         // Save User Activity Here
 
 
