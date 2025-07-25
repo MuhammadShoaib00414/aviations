@@ -1275,12 +1275,7 @@ div.timeline-frame div.WOUT,
     padding: 0 !important;
     border-width: 0 !important;
 }
-.B-COOR,
-div.timeline-frame div.B-COOR {
-    background: #035503 !important;
-    border-width: 0 !important;
-    padding: 0 !important;
-}
+
 div.timeline-frame div.LOFO,
 .LOFO {
     background: #8f8c2b;
