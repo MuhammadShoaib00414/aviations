@@ -510,7 +510,7 @@ class StaffWatchController extends Controller
                         </div>
                             <span class='ms-2'>{$abbr}</span>
                         </span>              
-                        <span style='font-size: 8px;' class='text-center  mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+                        <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             }
         }else{
         $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
@@ -545,7 +545,7 @@ class StaffWatchController extends Controller
                         <span style='font-size: 8px;'>
                             <span class='d-block text-center'>{$displayStdSta}</span>
                         </span>                  
-                        <span style='font-size: 8px;' class='text-center  mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+                        <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
         } elseif ($minutesDifference <= 60 && $minutesDifference > 50) {
             $display = "<span style='font-size: 8px;'>
                             <div class='d-flex'>
@@ -555,17 +555,17 @@ class StaffWatchController extends Controller
                             <span class='ms-2'>{$abbr}</span>
                         </span>              
                             
-                        <span style='font-size: 8px;' class='text-center  mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+                        <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
         } elseif ($minutesDifference <= 50 && $minutesDifference > 30) {
             $display = "<span style='font-size: 8px;'>
                           <div class='d-flex'>
                             <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                             <span class='ms-0.5 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                         </div>
-                            <span class='ms-2'>{$abbr}</span>
+                            <span  class='ms-2'>{$abbr}</span>
                         </span>              
                               
-                        <span style='font-size: 8px;' class='text-center  mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+                        <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
         }}
         $serviceData = '';
         if ($is_info && $staff_sequence) {
@@ -647,7 +647,7 @@ class StaffWatchController extends Controller
         //     // $tooltipText .= "Terminal Walk: {$travelMinutes} min\n";
         //     $display = "<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;' title='{$tooltipText}'>{$display}</div>";
         // }
-        $display = "<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
+        $display = "<div style='font-size: 8px;' class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
 
         return $display;
     }
