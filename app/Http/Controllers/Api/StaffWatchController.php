@@ -382,6 +382,8 @@ class StaffWatchController extends Controller
                 if ($display) {
                     $departureTime      = Carbon::parse($scheduled_times['startTime'])->addSeconds(45);
                     $arrivalTime        = Carbon::parse($scheduled_times['endTime'])->subSeconds(45);
+                    $showDepartureTime      = Carbon::parse($scheduled_times['startTime']);
+                    $showArrivalTime        = Carbon::parse($scheduled_times['endTime']);
                     $arrival_count      = $sla_flight->arr_staff_req ?? 0;
                     $turnaround_count   = $sla_flight->turn_staff_req ?? 0;
                     $departure_count    = $sla_flight->dep_staff_req ?? 0;
@@ -403,7 +405,7 @@ class StaffWatchController extends Controller
                         $displayArrivalTime   = Carbon::parse($sla_flight->sta)->format('H:i');
                         $displayDepartureTime = Carbon::parse($sla_flight->std)->format('H:i');
                     }
-                    $displayStdSta      = "<b>{$departureTime->format('H:i')} - {$arrivalTime->format('H:i')}</b>";
+                    $displayStdSta      = "<b>{$showDepartureTime->format('H:i')} - {$showArrivalTime->format('H:i')}</b>";
                     $minutesDifference        = $arrivalTime->diffInMinutes($departureTime);
 
                     if ($arrival_count > 0) {
