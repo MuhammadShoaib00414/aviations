@@ -520,16 +520,6 @@ class StaffWatchController extends Controller
                                 <span class='d-block text-center'>{$displayStdSta}</span>
                             </span>                  
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-            } elseif ($minutesDifference <= 140 && $minutesDifference > 100) {
-                $display = "<span style='font-size: 8px;'>
-                                <div class='d-flex'>
-                                <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-                                <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
-                            </div>
-                                <span class='ms-2'>{$abbr}</span>
-                            </span>              
-                                
-                            <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } 
         }else{
            if ($minutesDifference > 60 && $condition_name) {
