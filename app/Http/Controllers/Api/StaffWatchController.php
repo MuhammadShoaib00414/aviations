@@ -571,7 +571,7 @@ class StaffWatchController extends Controller
                                 <span class='ms-0.5 mt-1 ps-1 d-block text-center fw-bold'>{$flight_info}</span>
                             </div>
                                 <span  class='ms-2'>{$abbr} </span>
-                                <span  class='ms-2'>{$aircraft_type_name}</span>
+                                <span  class='ms-1'>{$aircraft_type_name}</span>
                             </span>";
             }
         }
