@@ -488,7 +488,7 @@ class StaffWatchController extends Controller
 
         if ($timeline_range == 24) {
            
-           if ($minutesDifference > 60 && $condition_name) {
+           if ($minutesDifference > 70 && $condition_name) {
 
                 $displayClass = $condition_name ? 'd-block' : 'd-flex';
                 $display = "<span class='{$displayClass}'>
@@ -512,7 +512,7 @@ class StaffWatchController extends Controller
                                 <span class='d-block text-center'>{$displayStdSta}</span>
                             </span>                  
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-            } elseif ($minutesDifference <= 70 && $minutesDifference > 50) {
+            } elseif ($minutesDifference <= 60 && $minutesDifference > 50) {
                 $display = "<span style='font-size: 8px;'>
                                 <div class='d-flex'>
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
