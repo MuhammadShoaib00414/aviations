@@ -90,9 +90,12 @@
         font-weight: bold;
         font-size: 8px !important
     }
-    .fc-direction-ltr .fc-daygrid-event.fc-event-end, .fc-direction-ltr .fc-daygrid-event.fc-event-start {
+
+    .fc-direction-ltr .fc-daygrid-event.fc-event-end,
+    .fc-direction-ltr .fc-daygrid-event.fc-event-start {
         margin: 0px !important;
     }
+
     .editSla {
         cursor: pointer;
     }
@@ -349,6 +352,20 @@
                         const formattedDate = info.date.toLocaleDateString('en-CA');
                         const dateNumberElement = info.el.querySelector(
                             '.fc-daygrid-day-number');
+                        const dayCellContent = info.el.querySelector(
+                            '.fc-daygrid-day-frame');
+
+                        // Create a container for the status text
+                        const statusElement = document.createElement('div');
+                        statusElement.style.position = 'absolute';
+                        statusElement.style.bottom = '5px';
+                        statusElement.style.left = '0';
+                        statusElement.style.right = '0';
+                        statusElement.style.textAlign = 'center';
+                        statusElement.style.fontSize = '10px';
+                        statusElement.style.fontWeight = 'bold';
+                        statusElement.style.textTransform = 'uppercase';
+
                         $.each(data['emmployee_service_trisections'], function(index,
                             item) {
                             if (item.date === formattedDate) {
@@ -356,11 +373,15 @@
                                     info.el.classList.add('off-day');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent = 'DAY OFF';
+                                    statusElement.style.color = '#fff';
                                 }
                                 if (item.is_leave === 1) {
                                     info.el.classList.add('emp-leave');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent = 'ON LEAVE';
+                                    statusElement.style.color = '#fff';
                                 }
                                 if (item.is_not_available === 1) {
                                     info.el.classList.add('not-available');
@@ -369,33 +390,35 @@
                                 }
                                 if (item.is_partially_available === 1) {
                                     info.el.classList.add(
-                                        'partially-available');
+                                    'partially-available');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
                                 }
                             }
                         });
+
+                        // Only add status element if we have DAY OFF or ON LEAVE
+                        if (statusElement.textContent) {
+                            dayCellContent.appendChild(statusElement);
+                        }
+
                         const events = [];
                         $.each(data['serviceMinutes'], function(index, item) {
                             if (item.day === formattedDate) {
-                                console.log(item);
                                 events.push({
-                                    // title: formatMinutes(item.total_difference_in_minutes),
                                     title: `${item.first_sla_time_in} - ${item.last_sla_time_out}`,
                                     start: formattedDate,
                                     backgroundColor: '#1fb935',
                                     borderColor: '#1fb935',
                                     textColor: '#fff',
-                                    // start: formattedDate,
-                                    // backgroundColor: 'transparent',
-                                    // borderColor: 'transparent',
-                                    // textColor: '#1fb935',
                                 });
                             }
                         });
+
                         if (info.isToday) {
                             info.el.classList.add('today');
                         }
+
                         if (events.length > 0) {
                             calendar1.addEventSource(events);
                         }
