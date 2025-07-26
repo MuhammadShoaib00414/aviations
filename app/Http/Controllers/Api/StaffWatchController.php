@@ -494,7 +494,7 @@ class StaffWatchController extends Controller
      
         
         if ($timeline_range == 24) {
-            $display = "<span></span><span style='font-size: 7px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
+            $display = "<span></span><span style='font-size: 6px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
            
            if ($minutesDifference > 140 && $condition_name) {
 
