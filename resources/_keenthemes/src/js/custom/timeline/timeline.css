@@ -1713,7 +1713,7 @@ div.timeline-frame div.unassigned,
 }
 
 .table tr.day_off > td {
-    background-color: #ffe3e3 !important;
+    background-color: #ff0000 !important;
 }
 
 .table tr.reported_sick > td {
@@ -1722,7 +1722,7 @@ div.timeline-frame div.unassigned,
 
 div.timeline-frame div.day_off,
 .day_off {
-    background: #ffcfce;
+    background: rgb(240, 166, 64);
     padding: 0 !important;
     border-width: 0 !important;
 }
@@ -1736,7 +1736,7 @@ div.timeline-frame div.reported_sick,
 
 div.timeline-frame div.leave,
 .leave {
-    background: #656565;
+    background: #ff0000;
     padding: 0 !important;
     border-width: 0 !important;
 }

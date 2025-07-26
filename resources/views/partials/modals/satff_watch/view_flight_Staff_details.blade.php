@@ -12,7 +12,7 @@
     }
 
     .off-day {
-        background-color: #d38a2a !important;
+        background-color: rgb(240, 166, 64) !important;
     }
 
     .shift {
@@ -453,7 +453,6 @@
                                     MESSAGE_ERROR);
                             }
                         });
-
                     },
                     eventsSet: function() {
                         setTimeout(() => {

@@ -34,7 +34,7 @@ div.timeline-frame div.SVC-C,
 }
 div.timeline-frame div.leave,
 .leave {
-    background: #656565;
+    background: #ff0000;
     padding: 0 !important;
     border-width: 0 !important;
 }
