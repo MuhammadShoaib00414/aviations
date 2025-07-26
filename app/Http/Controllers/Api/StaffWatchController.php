@@ -403,20 +403,20 @@ class StaffWatchController extends Controller
                         $displayArrivalTime   = Carbon::parse($sla_flight->sta)->format('H:i');
                         $displayDepartureTime = Carbon::parse($sla_flight->std)->format('H:i');
                     }
-
+                    $displayStdSta      = "<b>{$departureTime->format('H:i')} - {$arrivalTime->format('H:i')}</b>";
                     $minutesDifference        = $arrivalTime->diffInMinutes($departureTime);
 
                     if ($arrival_count > 0) {
                         $service_type         = 'A';
-                        $displayStdSta        = "<b> {$displayArrivalTime}</b>";
+                       // $displayStdSta        = "<b> {$displayArrivalTime}</b>";
                         $flight_service_type  = 1;
                     } elseif ($departure_count > 0) {
-                        $displayStdSta        = "<b>{$displayDepartureTime}</b>";
+                       // $displayStdSta        = "<b>{$displayDepartureTime}</b>";
                         $service_type         = 'D';
                         $flight_service_type  = 2;
                     } elseif ($turnaround_count > 0) {
                         $service_type         = 'T';
-                        $displayStdSta        = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
+                     //   $displayStdSta        = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
                         $flight_service_type  = 3;
                     }
                     if ($sla_flight->airline_id) {
