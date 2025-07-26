@@ -228,7 +228,23 @@
                                     O
                                 @endif
                             </span>
-                            <span class="ms-1" style="margin-top: 0.10rem">T-1</span>
+                            @php($airline = app\Models\Admin\Airline::with([
+                                    'airlineHandlingAirports.airlineAirportTerminals',
+                                ])->first())
+                        @if ($airline)
+    
+
+                            @php( $airlineHandlingAirport = $airline->airlineHandlingAirports
+                                    ->where('airport_id', $airport_id)
+                                    ->first())
+                            @php( $assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals)
+                                    @php(  $firstTerminal = $assignedTerminals->last())
+                                    @php($terminal_id = $firstTerminal->airport_terminal_id)
+                                    @php( $terminal = \App\Models\AirportTerminal::find($terminal_id))
+                                    @php(  $terminal_name = $terminal ? $terminal->terminal_name : null)
+                        @endif
+                                
+                            <span class="ms-1" style="margin-top: 0.10rem">{{ $terminal_name ?? '' }}</span>
                         </span>
                         <span
                             class="px-1">{{ $rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '') }}
@@ -390,7 +406,7 @@
                                 }
                                 if (item.is_partially_available === 1) {
                                     info.el.classList.add(
-                                    'partially-available');
+                                        'partially-available');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
                                 }
