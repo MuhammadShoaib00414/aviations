@@ -455,6 +455,8 @@
                         {{ $todayStartTime !== null ? \Carbon\Carbon::parse($todayStartTime)->format('H:i') : '-' }}
                     </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
                         {{ $todayEndTime !== null ? \Carbon\Carbon::parse($todayEndTime)->format('H:i') : '-' }}</span>
+                    <span style="background-color: #F8E500" class="rounded fs-6 text-light p-1 ms-3">Total Duty Time
+                        {{ $TodayformattedDutyTime ? $TodayformattedDutyTime : '-' }}</span>    
                 </div>
             </div>
             <div class="row mb-5">
@@ -747,7 +749,7 @@
                                         </span>
                                         <span
                                             class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">
-                                            Duty Period {{ $day['total_duty_hours'] ?? '0.00' }}hr
+                                            Duty Period {{ $day['total_period_hours'] ?? '0.00' }}hr
                                         </span>
                                     </div>
                                 @else
@@ -797,6 +799,10 @@
                                         </span><span
                                             class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
                                             {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}</span>
+                                        </span><span style="background-color: #F8E500"
+                                            class="rounded fs-6 text-light p-1 ms-3">Total Duty
+                                            Time
+                                            {{ $day['total_duty_hours'] ?? '0' }}</span>
                                     </div>
                                 </div>
 
