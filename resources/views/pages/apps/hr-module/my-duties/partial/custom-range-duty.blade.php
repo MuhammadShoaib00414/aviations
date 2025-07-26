@@ -1,14 +1,13 @@
 @foreach ($weeksData as $week)
     <div class="week">
-         <div class="d-flex justify-content-between">
-                        <h4 class="ms-2 mb-0 mt-5">Week {{ $week['week_number'] }}</h4>
-                        <button class="submitButton w-90px expand-week-btn"
-                            data-week="{{ $week['week_number'] }}">Expand All</button>
-                    </div>
+        <div class="d-flex justify-content-between">
+            <h4 class="ms-2 mb-0 mt-5">Week {{ $week['week_number'] }}</h4>
+            <button class="submitButton w-90px expand-week-btn" data-week="{{ $week['week_number'] }}">Expand All</button>
+        </div>
         <div class="grid-container">
             @foreach ($week['days'] as $dayIndex => $day)
                 <div class="dateBox mt-5 py-2 px-1 collapse-toggle-btn cursor-pointer border border-3 border-light"
-                  data-week="{{ $week['week_number'] }}"
+                    data-week="{{ $week['week_number'] }}"
                     @if ($day['duties']->isNotEmpty()) id="collapseIcon"
                         data-bs-toggle="collapse"
                         data-bs-target="#collapse_roster_{{ $dayIndex }}_{{ $week['week_number'] }}"
@@ -65,7 +64,7 @@
                             </span>
                             <span
                                 class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">
-                                Duty Period {{ $day['total_duty_hours'] ?? '0.00' }}hr
+                                Duty Period {{ $day['total_period_hours'] ?? '0.00' }}hr
                             </span>
                         </div>
                     @else
@@ -88,7 +87,7 @@
         @foreach ($week['days'] as $dayIndex => $day)
             @if ($day['duties']->isNotEmpty())
                 <div class="row mb-5 collapse" id="collapse_roster_{{ $dayIndex }}_{{ $week['week_number'] }}"
-                 data-week="{{ $week['week_number'] }}">
+                    data-week="{{ $week['week_number'] }}">
 
                     <div class="d-flex justify-content-between align-items-center">
                         <h5 class="mt-5 ms-2 mt-5 ms-2 fs-7">
@@ -113,6 +112,9 @@
                                 {{ $day['StartTime'] ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}
                             </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
                                 {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}</span>
+                            <span  style="background-color: #F8E500" class=" rounded fs-6 text-light p-1 ms-3">Total Duty
+                                Time
+                                {{ $day['total_duty_hours'] ?? '0' }}</span>
                         </div>
                     </div>
                     @foreach ($day['duties'] as $duty)
