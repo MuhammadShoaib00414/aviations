@@ -983,6 +983,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::resource('/hr/working-hours', WorkinghourConroller::class);
 
+            Route::post('/hr/update-profile-data', [UserController::class, 'updateProfileData'])->name('update-profile-data');
             Route::post('/hr/update-user-profile', [UserController::class, 'updateUserProfile']);
             Route::post('/hr/edit-profile', [UserController::class, 'editprofile'])->name('update.account');
             Route::post('picture', [UserController::class, 'updatePicture'])->name('update.picture');
