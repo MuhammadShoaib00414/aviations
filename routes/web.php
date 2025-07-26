@@ -11,6 +11,7 @@ use App\Mail\DelayNotificationMail;
 use Flasher\Laravel\Facade\Flasher;
 use App\Models\EmailNotificationFhr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FhrController;
@@ -2570,6 +2571,44 @@ Route::get('/view-log', function () {
     return nl2br(e(File::get($logPath)));
 });
 
-// Route to scrape flight position for a specific flight
-Route::get('/scrape-flight-position/{flightId}', [App\Http\Controllers\FlightPositionController::class, 'scrapeSpecificFlight'])
-    ->name('scrape.flight.position');
+Route::get('/scrape-flight-position/{flight_info}/{flight_id}/{call_sign?}', function ($flight_info, $flight_id, $call_sign = null) {
+    try {
+        // Clean the flight_info parameter
+        $icaoCode = preg_replace('/\s+/', '', $flight_info);
+        
+        // Validate parameters
+        if (empty($icaoCode) || empty($flight_id)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Missing required parameters: flight_info and flight_id are required'
+            ], 400);
+        }
+
+        // Log the job dispatch
+        Log::info("Manual Flight Position scraping job dispatched for flight ID: {$flight_id}, ICAO code: {$icaoCode}" . 
+                 ($call_sign ? ", callsign: {$call_sign}" : ""));
+
+        // Dispatch the job
+        dispatch(new \App\Jobs\ScrapFlightPositionJob($icaoCode, $flight_id, $call_sign))
+            ->onQueue('flight-position-scraping');
+
+        return response()->json([
+            'success' => true,
+            'message' => "Flight position scraping job dispatched successfully for flight ID: {$flight_id}",
+            'data' => [
+                'flight_id' => $flight_id,
+                'flight_info' => $icaoCode,
+                'call_sign' => $call_sign,
+                'queue' => 'flight-position-scraping'
+            ]
+        ]);
+
+    } catch (\Exception $e) {
+        Log::error("Error dispatching flight position scraping job: " . $e->getMessage());
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error dispatching job: ' . $e->getMessage()
+        ], 500);
+    }
+})->name('scrape.flight.position');

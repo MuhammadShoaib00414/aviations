@@ -65,14 +65,7 @@ class ScrapeFlightPosition extends Command
         set_time_limit(0);
         // $this->emptyScreenshotFolder();
 
-        $flightArg = $this->argument('flight');
-        
-        // If specific flight argument is provided, process only that flight
-        if ($flightArg) {
-            $this->processSingleFlight($flightArg);
-            return Command::SUCCESS;
-        }
-
+        $aircraftArg = $this->argument('flight');
         // $date = now()->toDateString(); // gets current date in 'YYYY-MM-DD' format
 
         // First retrieve id and aircraft_id from flights table
@@ -161,39 +154,5 @@ class ScrapeFlightPosition extends Command
         }
 
         //$this->info("Cleared {$count} existing screenshots from: {$screenshotDir}");
-    }
-
-    /**
-     * Process a single flight by ID
-     */
-    protected function processSingleFlight($flightId)
-    {
-        $this->info("Processing single flight with ID: {$flightId}");
-
-        $flight = DB::table('flights')
-            ->where('id', $flightId)
-            ->select('id as flight_id', 'flight_info', 'call_sign')
-            ->first();
-
-        if (!$flight) {
-            $this->error("Flight with ID {$flightId} not found.");
-            return;
-        }
-
-        if (empty($flight->flight_info)) {
-            $this->warn("Skipping flight ID {$flight->flight_id} — ICAO code is missing.");
-            return;
-        }
-
-        $icaoCode = preg_replace('/\s+/', '', $flight->flight_info);
-
-        $this->info("Dispatching Flight Position scraping job for flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
-
-        Log::info("Dispatching Flight Position scraping job for single flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
-
-        dispatch(new ScrapFlightPositionJob($icaoCode, $flight->flight_id, $flight->call_sign))
-            ->onQueue('flight-position-scraping');
-
-        $this->info("Flight scraping job dispatched successfully.");
     }
 }
