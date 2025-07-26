@@ -448,7 +448,7 @@ table#allDeparturesFlightTable.dataTable {
 
 .collapse-btn i {
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    font-size: 1.7rem !important;
+    font-size: 1.9rem !important;
     color: #005a8a !important;
 }
 
@@ -611,8 +611,6 @@ table#allDeparturesFlightTable.dataTable {
 #loader::before {
     content: "";
     position: absolute;
-    background: url('/loading_image-1.png') no-repeat center center;
-    background-size: cover;
     top: 0; left: 0; right: 0; bottom: 0;
     background-color: rgba(255, 255, 255, 0.3);
     z-index: -1;
