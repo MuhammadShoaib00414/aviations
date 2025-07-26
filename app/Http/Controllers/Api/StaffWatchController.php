@@ -494,7 +494,7 @@ class StaffWatchController extends Controller
      
         
         if ($timeline_range == 24) {
-            $display = "<span></span><span style='font-size: 6px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
+            $display = "<span></span><span style='font-size: 7px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
            
            if ($minutesDifference > 140 && $condition_name) {
 
@@ -509,17 +509,17 @@ class StaffWatchController extends Controller
                             <span class='text-center'>{$displayStdSta}</span>
                             <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } elseif ($minutesDifference > 140) {
-                $display = "<span style='font-size: 6px;'>
+                $display = "<span style='font-size: 7px;'>
                             <div class='d-flex'>
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
                                 <span class='ms-2'>{$abbr}</span>
                             </span>              
-                            <span style='font-size: 6px;'>
+                            <span style='font-size: 7px;'>
                                 <span class='d-block text-center'>{$displayStdSta}</span>
                             </span>                  
-                            <span style='font-size: 6px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+                            <span style='font-size: 7px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } 
         }else{
             $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
