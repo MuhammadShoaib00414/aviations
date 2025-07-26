@@ -578,7 +578,7 @@ class StaffWatchController extends Controller
                 $display = "<span style='font-size: 8px;width: 100%;'>
                             <div class='d-flex justify-content-between'>
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-                                <span class='ms-0.5 mt-1 ps-1 d-block text-end fw-bold'>{$flight_info}</span>
+                                <span class='ms-0.5 mt-1 ps-1 pe-1 d-block text-end fw-bold'>{$flight_info}</span>
                             </div>
                                 <span  class='ms-2'>{$abbr} </span>
                                 <span  class='ms-1'>{$aircraft_type_name}</span>
