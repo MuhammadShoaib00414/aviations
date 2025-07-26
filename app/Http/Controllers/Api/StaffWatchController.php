@@ -133,6 +133,8 @@ class StaffWatchController extends Controller
                 if (isset($roster_services) && $roster_services->count() > 0) {
                     // $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
                     $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
+                }else{
+                    $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
                 }
                 $period = CarbonPeriod::create($startDate, $endDate);
                 foreach ($period as $date) {
@@ -970,35 +972,67 @@ class StaffWatchController extends Controller
             ->get();
         return view('partials.modals.satff_watch.view_airline_details', compact('sla', 'airline'));
     }
-    private function generateRegularOffDays($monthYear, $employee_id, $offDays)
-    {
-        $startDate = Carbon::createFromFormat('Y-m', $monthYear)->startOfMonth();
-        $endDate = Carbon::createFromFormat('Y-m', $monthYear)->endOfMonth();
+    // private function generateRegularOffDays($monthYear, $employee_id, $offDays)
+    // {
+    //     $startDate = Carbon::createFromFormat('Y-m', $monthYear)->startOfMonth();
+    //     $endDate = Carbon::createFromFormat('Y-m', $monthYear)->endOfMonth();
 
-        $regularOffDays = [];
+    //     $regularOffDays = [];
 
-        foreach ($offDays as $dayName) {
-            $currentDay = $startDate->copy();
+    //     foreach ($offDays as $dayName) {
+    //         $currentDay = $startDate->copy();
 
-            while ($currentDay <= $endDate) {
-                if ($currentDay->englishDayOfWeek === $dayName) {
-                    $regularOffDays[] = [
-                        'employee_id' => $employee_id,
-                        'date' => $currentDay->format('Y-m-d'),
-                        'is_off' => 1,
-                        'is_leave' => 0,
-                        'is_not_available' => 0,
-                        'is_partially_available' => 0,
-                        'created_at' => now(),
-                        'updated_at' => now()
-                    ];
-                }
-                $currentDay->addDay();
+    //         while ($currentDay <= $endDate) {
+    //             if ($currentDay->englishDayOfWeek === $dayName) {
+    //                 $regularOffDays[] = [
+    //                     'employee_id' => $employee_id,
+    //                     'date' => $currentDay->format('Y-m-d'),
+    //                     'is_off' => 1,
+    //                     'is_leave' => 0,
+    //                     'is_not_available' => 0,
+    //                     'is_partially_available' => 0,
+    //                     'created_at' => now(),
+    //                     'updated_at' => now()
+    //                 ];
+    //             }
+    //             $currentDay->addDay();
+    //         }
+    //     }
+
+    //     return $regularOffDays;
+    // }
+    private function generateRegularOffDays($monthYear, $employee_id, $offDays, $rosterDates)
+{
+    $startDate = Carbon::createFromFormat('Y-m', $monthYear)->startOfMonth();
+    $endDate = Carbon::createFromFormat('Y-m', $monthYear)->endOfMonth();
+    
+    $regularOffDays = [];
+    
+    foreach ($offDays as $dayName) {
+        $currentDay = $startDate->copy();
+        
+        while ($currentDay <= $endDate) {
+            $formattedDate = $currentDay->format('Y-m-d');
+            
+            // Only add as off day if it's not a roster date
+            if ($currentDay->englishDayOfWeek === $dayName && !in_array($formattedDate, $rosterDates)) {
+                $regularOffDays[] = [
+                    'employee_id' => $employee_id,
+                    'date' => $formattedDate,
+                    'is_off' => 1,
+                    'is_leave' => 0,
+                    'is_not_available' => 0,
+                    'is_partially_available' => 0,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ];
             }
+            $currentDay->addDay();
         }
-
-        return $regularOffDays;
     }
+    
+    return $regularOffDays;
+}
     public function getEmployeeShift(Request $request)
     {
         $validated = $request->validate([
@@ -1017,8 +1051,21 @@ class StaffWatchController extends Controller
 
         $offDays = json_decode($employeeOffDays ?? '[]', true);
 
-        $currentMonthRegularOffDays = $this->generateRegularOffDays($currentMonthYear, $employee_id, $offDays);
-        $nextMonthRegularOffDays = $this->generateRegularOffDays($nextMonthYear, $employee_id, $offDays);
+        $rosterDates = RosterServiceClient::where('employee_id', $employee_id)
+            ->whereBetween('date', [
+                Carbon::now()->startOfMonth()->format('Y-m-d'),
+                Carbon::now()->addMonth()->endOfMonth()->format('Y-m-d')
+            ])
+            ->pluck('date')
+            ->map(function ($date) {
+                return Carbon::parse($date)->format('Y-m-d');
+            })
+            ->toArray();
+    // Generate regular off days (excluding roster dates)
+    $currentMonthRegularOffDays = $this->generateRegularOffDays($currentMonthYear, $employee_id, $offDays, $rosterDates);
+    $nextMonthRegularOffDays = $this->generateRegularOffDays($nextMonthYear, $employee_id, $offDays, $rosterDates);
+        // $currentMonthRegularOffDays = $this->generateRegularOffDays($currentMonthYear, $employee_id, $offDays);
+        // $nextMonthRegularOffDays = $this->generateRegularOffDays($nextMonthYear, $employee_id, $offDays);
 
         $employee_service_transactions = DB::table('employee_service_transections')
             ->where('employee_id', $employee_id)
@@ -1053,6 +1100,7 @@ class StaffWatchController extends Controller
             $employee_service_transactions_next,
             $nextMonthRegularOffDays
         );
+
         // $serviceMinutes = RosterServiceClient::where('employee_id', $employee_id)
         //     ->whereBetween('time_in', [$startOfMonth, $endOfMonth])
         //     ->select(
