@@ -90,20 +90,22 @@
                 color: rgb(255, 255, 255) !important
             }
 
-            .Leave {
-                background: rgb(231 127 127);
-                border: 2px solid red;
-            }
+             .Leave {
+            background: rgb(231 127 127);
+            border: 2px solid red;
+            height: 100px !important;
+        }
 
-            .unassign {
-                background: #f8e500;
-                border: 2px solid #f8e500;
-            }
-
-            .dayOff {
-                background: rgb(240, 166, 64);
-                border: 2px solid rgb(255, 149, 0);
-            }
+        .unassign {
+            background: #f8e500;
+            border: 2px solid #f8e500;
+        }
+        
+        .dayOff {
+            background: rgb(240, 166, 64);
+            height: 100px !important;
+            border: 2px solid rgb(255, 149, 0);
+        }
 
 
 
