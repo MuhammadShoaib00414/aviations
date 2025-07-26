@@ -521,7 +521,7 @@ class StaffWatchController extends Controller
                             </span>                  
                             <span style='font-size: 7px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } elseif($minutesDifference <= 45 ){
-                $display = "<span></span><span style='font-size: 6px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
+                $display = "<span></span><span style='font-size: 5px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
             }
         }else{
             $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
