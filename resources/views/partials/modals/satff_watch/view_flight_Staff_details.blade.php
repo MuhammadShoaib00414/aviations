@@ -378,13 +378,18 @@
                         const events = [];
                         $.each(data['serviceMinutes'], function(index, item) {
                             if (item.day === formattedDate) {
+                                console.log(item);
                                 events.push({
                                     // title: formatMinutes(item.total_difference_in_minutes),
                                     title: `${item.first_sla_time_in} - ${item.last_sla_time_out}`,
                                     start: formattedDate,
-                                    backgroundColor: 'transparent',
-                                    borderColor: 'transparent',
-                                    textColor: '#1fb935',
+                                    backgroundColor: '#1fb935',
+                                    borderColor: '#1fb935',
+                                    textColor: '#fff',
+                                    // start: formattedDate,
+                                    // backgroundColor: 'transparent',
+                                    // borderColor: 'transparent',
+                                    // textColor: '#1fb935',
                                 });
                             }
                         });
@@ -501,6 +506,7 @@
                         const events2 = [];
                         $.each(data['serviceMinutesNextMounth'], function(index, item) {
                             if (item.day === formattedDate) {
+                                console.log(item);
                                 events2.push({
                                     // title: formatMinutes(item.total_difference_in_minutes),
                                     title: `${item.first_sla_time_in} - ${item.last_sla_time_out}`,
