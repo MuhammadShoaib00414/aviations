@@ -297,7 +297,9 @@ class StaffWatchController extends Controller
                             // $className = 'bg-' . $abbr;
                             // $bgColor = $color;
                             // $colorMap[$className] = $bgColor;
-
+                            if ($roster_service_data->roster_type_id == 2) {
+                                $abbr = 'office-duty';
+                            }
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
