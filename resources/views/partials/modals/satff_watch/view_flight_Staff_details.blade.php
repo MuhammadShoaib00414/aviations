@@ -230,10 +230,9 @@
                             </span>
                             @php($airline = app\Models\Admin\Airline::with([
                                     'airlineHandlingAirports.airlineAirportTerminals',
-                                ])->first())
-                        @if ($airline)
+                                ])where('airline_id',$rosterService->service->flight->airline_id)->first())
+                            @if ($airline)
     
-
                             @php( $airlineHandlingAirport = $airline->airlineHandlingAirports
                                     ->where('airport_id', $airport_id)
                                     ->first())
