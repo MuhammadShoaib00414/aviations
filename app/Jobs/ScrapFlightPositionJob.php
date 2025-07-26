@@ -104,6 +104,7 @@ class ScrapFlightPositionJob implements ShouldQueue
                 'operator_id' => $detail['operator_id'] ?? null,
                 'last_updated_date' => now(),
             ]);
+            Log::info("Flight position data found and saved using flight_info: {$this->name}");
             $dataFound = true;
         }
             
