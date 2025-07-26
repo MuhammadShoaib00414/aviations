@@ -26,11 +26,13 @@ class ScrapFlightPositionJob implements ShouldQueue
 
     protected $name;
     protected $flightId;
+    protected $callSign;
 
-    public function __construct($name, $flightId = null)
+    public function __construct($name, $flightId = null, $callSign = null)
     {
         $this->name = $name;
         $this->flightId = $flightId;
+        $this->callSign = $callSign;
     }
 
     /**
@@ -77,12 +79,9 @@ class ScrapFlightPositionJob implements ShouldQueue
             return $flight['type'] === 'live';
         });
 
+        $dataFound = false;
         foreach ($liveFlights as $flight) {
             $detail = $flight['detail'] ?? null;
-            // if (!$detail) {
-            //     Log::info("Missing detail data for flight.");
-            //     continue;
-            // }
          if (isset($detail) && ($detail['flight'] == $this->name)) {
 
             FlightPosition::create([
@@ -105,8 +104,15 @@ class ScrapFlightPositionJob implements ShouldQueue
                 'operator_id' => $detail['operator_id'] ?? null,
                 'last_updated_date' => now(),
             ]);
+            $dataFound = true;
         }
             
+        }
+
+        // If no data found with flight_info and callsign is available, try with callsign
+        if (!$dataFound && !empty($this->callSign)) {
+            Log::info("No data found for flight_info: {$this->name}, trying with callsign: {$this->callSign}");
+            $this->tryWithCallsign();
         }
         // dd($this->name);
         // set_time_limit(0);
@@ -269,6 +275,78 @@ class ScrapFlightPositionJob implements ShouldQueue
         //         Log::info('Cleaned up temp directory: ' . $tempUserDataDir);
         //     }
         // }
+    }
+
+    /**
+     * Try to fetch flight data using callsign as fallback
+     */
+    protected function tryWithCallsign()
+    {
+        $curl = curl_init();
+        curl_setopt_array($curl, [
+            CURLOPT_URL => "https://flightradar24-com.p.rapidapi.com/v2/flights/search?query={$this->callSign}",
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => [
+                "x-rapidapi-host: flightradar24-com.p.rapidapi.com",
+                // paid key
+                "x-rapidapi-key: 550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488"
+                // free key
+                // "x-rapidapi-key: d55f1e3125msh941df03a21296c3p155fd1jsn93fb7c1fdf12"
+            ],
+        ]);
+       
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+        curl_close($curl);
+        
+        if ($err) {
+            Log::error("Flight scraping error for callsign {$this->callSign}: $err");
+            return;
+        }
+        
+        $data = json_decode($response, true);
+    
+        if (!isset($data['results']) || !is_array($data['results'])) {
+            Log::warning("Unexpected API response for callsign {$this->callSign}: " . $response);
+            return;
+        }
+        
+        // Filter only 'live' type result
+        $liveFlights = array_filter($data['results'], function ($flight) {
+            return $flight['type'] === 'live';
+        });
+
+        foreach ($liveFlights as $flight) {
+            $detail = $flight['detail'] ?? null;
+            if (isset($detail) && ($detail['flight'] == $this->callSign)) {
+                FlightPosition::create([
+                    'flight_id' => $this->flightId,
+                    'label' => $flight['label'] ?? null,
+                    'fr24_id' => $flight['id'] ?? null,
+                    'type' => $flight['type'] ?? 'live',
+                    'match' => $flight['match'] ?? null,
+                    'lat' => $detail['lat'] ?? null,
+                    'lon' => $detail['lon'] ?? null,
+                    'schd_from' => $detail['schd_from'] ?? null,
+                    'schd_to' => $detail['schd_to'] ?? null,
+                    'ac_type' => $detail['ac_type'] ?? null,
+                    'route' => $detail['route'] ?? null,
+                    'logo' => $detail['logo'] ?? null,
+                    'reg' => $detail['reg'] ?? null,
+                    'callsign' => $detail['callsign'] ?? null,
+                    'flight' => $detail['flight'] ?? null,
+                    'operator' => $detail['operator'] ?? null,
+                    'operator_id' => $detail['operator_id'] ?? null,
+                    'last_updated_date' => now(),
+                ]);
+                Log::info("Flight position data found and saved using callsign: {$this->callSign}");
+            }
+        }
     }
 
     //     protected function takeScreenshot($driver, $step, $icao)
