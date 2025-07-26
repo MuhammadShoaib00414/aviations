@@ -565,7 +565,7 @@ class StaffWatchController extends Controller
                 $display = "<span style='font-size: 8px;'>
                             <div class='d-flex'>
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-                                <span class='ms-0.5 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
+                                
                             </div>
                                 <span  class='ms-2'>{$abbr}</span>
                             </span>              
