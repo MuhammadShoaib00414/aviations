@@ -1035,8 +1035,17 @@ class StaffWatchController extends Controller
             ->groupBy(DB::raw('DATE(time_in)'))
             ->where('is_active', 1)
             ->get();
-
-        $data = ['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next' => $employee_service_transactions_next, 'serviceMinutes' => $firstLastPerDay, 'serviceMinutesNextMounth' => $serviceMinutesNextMounth];
+        $firstLastPerDayNextMont = RosterServiceClient::where('employee_id', $employee_id)
+            ->whereBetween('time_in', [$startOfNextMonth, $endOfNextMonth])
+            ->where('is_active', 1)
+            ->selectRaw('
+        DATE(time_in) as day,
+        TIME_FORMAT(MIN(time_in), "%H:%i") as first_sla_time_in,
+        TIME_FORMAT(MAX(time_out), "%H:%i") as last_sla_time_out
+    ')
+            ->groupBy(DB::raw('DATE(time_in)'))
+            ->get();
+        $data = ['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next' => $employee_service_transactions_next, 'serviceMinutes' => $firstLastPerDay, 'serviceMinutesNextMounth' => $firstLastPerDayNextMont];
         return $data;
     }
 
