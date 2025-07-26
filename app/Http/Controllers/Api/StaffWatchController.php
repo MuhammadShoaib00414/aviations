@@ -126,6 +126,34 @@ class StaffWatchController extends Controller
             $is_unassigned  = true;
             $roster_service = null;
             $employeeId = Crypt::encrypt($employee->id);
+
+            if ($employee->offDays && !empty($employee->offDays->off_days)) {
+                $offDays = $employee->offDays->off_days;
+
+                if (isset($roster_services) && $roster_services->count() > 0) {
+                    // $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
+                    $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
+                }
+                $period = CarbonPeriod::create($startDate, $endDate);
+                foreach ($period as $date) {
+                    if (in_array($date->format('l'), $offDays)) {
+                        $na_start = $date->copy()->setTime(0, 0, 0);
+                        $na_end = $date->copy()->setTime(23, 59, 59);
+                        $jsonData[] = [
+                            'start_date' => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
+                            'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
+                            "group" => "<a {$group} class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+                            'className' => "day_off",
+                            'content' => "<div id='employee-{$employee->id}' data-item='employee' data-location='{$airport_name}' data-department_id='{$department_id}' data-name='{$employee_name}' data-leave='OFF DAY' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline='' class='row fw-flight-item' onclick='openModal(this)'>
+                                <div class='col-12 flightStandard'>
+                                    <span class='staff_watch_box_center_100'>OFF DAY</span>
+                                </div>
+                            </div>"
+                        ];
+                    }
+                }
+                $is_unassigned = false;
+            }
             // Process leaves
             if ($employee->leaves->count() > 0) {
                 foreach ($employee->leaves as $leave) {
@@ -151,34 +179,7 @@ class StaffWatchController extends Controller
                 $is_unassigned = false;
             }
 
-            if ($employee->offDays && !empty($employee->offDays->off_days)) {
-                $offDays = $employee->offDays->off_days;
 
-                if (isset($roster_services) && $roster_services->count() > 0) {
-                    $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
-                } else {
-                    $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
-                }
-                $period = CarbonPeriod::create($startDate, $endDate);
-                foreach ($period as $date) {
-                    if (in_array($date->format('l'), $offDays)) {
-                        $na_start = $date->copy()->setTime(0, 0, 0);
-                        $na_end = $date->copy()->setTime(23, 59, 59);
-                        $jsonData[] = [
-                            'start_date' => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
-                            'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
-                            "group" => "<a {$group} class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
-                            'className' => "day_off",
-                            'content' => "<div id='employee-{$employee->id}' data-item='employee' data-location='{$airport_name}' data-department_id='{$department_id}' data-name='{$employee_name}' data-leave='OFF DAY' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline='' class='row fw-flight-item' onclick='openModal(this)'>
-                                <div class='col-12 flightStandard'>
-                                    <span class='staff_watch_box_center_100'>OFF DAY</span>
-                                </div>
-                            </div>"
-                        ];
-                    }
-                }
-                $is_unassigned = false;
-            }
 
             // Roster Services
             if ($rosters->count() > 0) {
@@ -220,11 +221,11 @@ class StaffWatchController extends Controller
                             }
                             $flight_start        = Carbon::parse($carbonDateIn);
                             $flight_end          = Carbon::parse($carbonDateOut);
-                            if($timeline_range==24){
-                                
+                            if ($timeline_range == 24) {
+
                                 $flight_start        = Carbon::parse($flight_start)->addMinutes(20);
                                 $flight_end          = Carbon::parse($flight_end)->subMinutes(20);
-                            }else{
+                            } else {
                                 $flight_start        = Carbon::parse($flight_start)->addSeconds(45);
                                 $flight_end          = Carbon::parse($flight_end)->subSeconds(45);
                             }
@@ -416,15 +417,15 @@ class StaffWatchController extends Controller
 
                     if ($arrival_count > 0) {
                         $service_type         = 'A';
-                       // $displayStdSta        = "<b> {$displayArrivalTime}</b>";
+                        // $displayStdSta        = "<b> {$displayArrivalTime}</b>";
                         $flight_service_type  = 1;
                     } elseif ($departure_count > 0) {
-                       // $displayStdSta        = "<b>{$displayDepartureTime}</b>";
+                        // $displayStdSta        = "<b>{$displayDepartureTime}</b>";
                         $service_type         = 'D';
                         $flight_service_type  = 2;
                     } elseif ($turnaround_count > 0) {
                         $service_type         = 'T';
-                     //   $displayStdSta        = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
+                        //   $displayStdSta        = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
                         $flight_service_type  = 3;
                     }
                     if ($sla_flight->airline_id) {
@@ -491,12 +492,12 @@ class StaffWatchController extends Controller
 
     public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0)
     {
-     
-        
+
+
         if ($timeline_range == 24) {
             $display = "<span></span><span style='font-size: 6px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
-           
-           if ($minutesDifference > 140 && $condition_name) {
+
+            if ($minutesDifference > 140 && $condition_name) {
 
                 $displayClass = $condition_name ? 'd-block' : 'd-flex';
                 $display = "<span class='{$displayClass}'>
@@ -520,8 +521,8 @@ class StaffWatchController extends Controller
                                 <span class='d-block text-center'>{$displayStdSta}</span>
                             </span>                  
                             <span style='font-size: 7px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-            } 
-        }else{
+            }
+        } else {
             $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
 
             if ($minutesDifference > 90 && $condition_name) {
