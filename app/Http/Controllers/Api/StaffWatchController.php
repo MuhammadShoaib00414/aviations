@@ -222,8 +222,8 @@ class StaffWatchController extends Controller
                             $flight_end          = Carbon::parse($carbonDateOut);
                             if($timeline_range==24){
                                 
-                                $flight_start        = Carbon::parse($flight_start)->addMinutes(20);
-                                $flight_end          = Carbon::parse($flight_end)->subMinutes(20);
+                                $flight_start        = Carbon::parse($flight_start)->addMinutes(25);
+                                $flight_end          = Carbon::parse($flight_end)->subMinutes(25);
                             }else{
                                 $flight_start        = Carbon::parse($flight_start)->addSeconds(45);
                                 $flight_end          = Carbon::parse($flight_end)->subSeconds(45);
