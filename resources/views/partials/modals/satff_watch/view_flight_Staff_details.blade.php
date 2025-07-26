@@ -514,18 +514,36 @@
                         const formattedDate = info.date.toLocaleDateString('en-CA');
                         const dateNumberElement = info.el.querySelector(
                             '.fc-daygrid-day-number');
+                        const dayCellContent = info.el.querySelector(
+                            '.fc-daygrid-day-frame');
+
+                        // Create a container for the status text
+                        const statusElement = document.createElement('div');
+                        statusElement.style.position = 'absolute';
+                        statusElement.style.bottom = '5px';
+                        statusElement.style.left = '0';
+                        statusElement.style.right = '0';
+                        statusElement.style.textAlign = 'center';
+                        statusElement.style.fontSize = '10px';
+                        statusElement.style.fontWeight = 'bold';
+                        statusElement.style.textTransform = 'uppercase';
                         $.each(data['emmployee_service_trisections_next'], function(
                             index, item) {
                             if (item.date === formattedDate) {
+                                console.log(item);
                                 if (item.is_off === 1) {
                                     info.el.classList.add('off-day');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent = 'DAY OFF';
+                                    statusElement.style.color = '#fff';
                                 }
                                 if (item.is_leave === 1) {
                                     info.el.classList.add('emp-leave');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent = 'ON LEAVE';
+                                    statusElement.style.color = '#fff';
                                 }
                                 if (item.is_not_available === 1) {
                                     info.el.classList.add('not-available');
@@ -540,10 +558,12 @@
                                 }
                             }
                         });
+                        if (statusElement.textContent) {
+                            dayCellContent.appendChild(statusElement);
+                        }
                         const events2 = [];
                         $.each(data['serviceMinutesNextMounth'], function(index, item) {
                             if (item.day === formattedDate) {
-                                console.log(item);
                                 events2.push({
                                     // title: formatMinutes(item.total_difference_in_minutes),
                                     title: `${item.first_sla_time_in} - ${item.last_sla_time_out}`,
@@ -560,6 +580,60 @@
                         if (events2.length > 0) {
                             calendar2.addEventSource(events2);
                         }
+                    },
+                                        dateClick: function(info) {
+
+                        $('#loader').show()
+                        let department_id = @json($department_id);
+                        let date = info.dateStr
+                        let airport_id = $('#airport').find(":selected").val()
+                        let airport_name = $('#airport').find(":selected").text();
+                        let employee_name = @json($employee_name);
+                        let employee_id = @json($employee_id);
+                        $.ajax({
+                            url: "{{ url('api/staff-watch/view-flight-staff-details') }}",
+                            method: 'GET',
+                            data: {
+                                'employee_id': employee_id,
+                                'employee_name': employee_name,
+                                'department_id': department_id,
+                                'date': date,
+                                'airport_id': airport_id,
+                                'airport_name': airport_name
+                            },
+                            success: function(data) {
+                                $("#viewStafffFormBody").html(data);
+                                $('select[data-control="select2"]').each(
+                                    function() {
+                                        $(this).select2({
+                                            dropdownParent: $(
+                                                '.viewStaffModalMain'
+                                            ),
+                                            closeOnSelect: $(
+                                                this).data(
+                                                'close-on-select'
+                                            ) === true,
+                                            placeholder: $(this)
+                                                .data(
+                                                    'placeholder'
+                                                ),
+                                            allowClear: $(this)
+                                                .data(
+                                                    'allow-clear'
+                                                ) === true
+                                        });
+                                    });
+                                $('#loader').hide();
+                            },
+                            error: function(xhr, status, error) {
+                                $('#loader').hide();
+                                var errorMessage = xhr.responseJSON && xhr
+                                    .responseJSON.message ? xhr.responseJSON
+                                    .message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage,
+                                    MESSAGE_ERROR);
+                            }
+                        });
                     },
                     eventsSet: function() {
                         setTimeout(() => {
