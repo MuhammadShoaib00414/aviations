@@ -492,9 +492,9 @@ class StaffWatchController extends Controller
     public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0)
     {
      
-        $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
-
+        
         if ($timeline_range == 24) {
+            $display = "<span></span><span style='font-size: 6x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
            
            if ($minutesDifference > 140 && $condition_name) {
 
@@ -509,20 +509,22 @@ class StaffWatchController extends Controller
                             <span class='text-center'>{$displayStdSta}</span>
                             <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } elseif ($minutesDifference > 140) {
-                $display = "<span style='font-size: 8px;'>
+                $display = "<span style='font-size: 6px;'>
                             <div class='d-flex'>
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
                                 <span class='ms-2'>{$abbr}</span>
                             </span>              
-                            <span style='font-size: 8px;'>
+                            <span style='font-size: 6px;'>
                                 <span class='d-block text-center'>{$displayStdSta}</span>
                             </span>                  
-                            <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+                            <span style='font-size: 6px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } 
         }else{
-           if ($minutesDifference > 60 && $condition_name) {
+            $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
+
+            if ($minutesDifference > 60 && $condition_name) {
 
                 $displayClass = $condition_name ? 'd-block' : 'd-flex';
                 $display = "<span class='{$displayClass}'>
