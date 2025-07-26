@@ -4,7 +4,7 @@
     }
 
     .emp-leave {
-        background-color: #00abf1 !important;
+        background-color: rgb(231 127 127) !important;
     }
 
     .today {
