@@ -524,7 +524,7 @@ class StaffWatchController extends Controller
         }else{
             $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
 
-            if ($minutesDifference > 60 && $condition_name) {
+            if ($minutesDifference > 90 && $condition_name) {
 
                 $displayClass = $condition_name ? 'd-block' : 'd-flex';
                 $display = "<span class='{$displayClass}'>
@@ -536,7 +536,7 @@ class StaffWatchController extends Controller
                             </span>
                             <span class='text-center'>{$displayStdSta}</span>
                             <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-            } elseif ($minutesDifference > 60) {
+            } elseif ($minutesDifference > 90) {
                 $display = "<span style='font-size: 8px;'>
                             <div class='d-flex'>
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
@@ -548,7 +548,7 @@ class StaffWatchController extends Controller
                                 <span class='d-block text-center'>{$displayStdSta}</span>
                             </span>                  
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-            } elseif ($minutesDifference <= 60 && $minutesDifference > 50) {
+            } elseif ($minutesDifference <= 90 && $minutesDifference > 50) {
                 $display = "<span style='font-size: 8px;'>
                                 <div class='d-flex'>
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
