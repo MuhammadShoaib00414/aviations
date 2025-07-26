@@ -241,10 +241,10 @@ class StaffWatchController extends Controller
                                 $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
 
                                 // $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
-                                if($condition){
-                                $abbr = "<b>{$condition} {$remark}</b>";
+                                if ($condition) {
+                                    $abbr = "<b>{$condition} {$remark}</b>";
+                                }
                             }
-                        }
                             if ($roster_service_data->dep_service > 0) {
                                 // $displayStdSta = "<b>{$displayArrivalTime}" . ' - ' . "{$displayDepartureTime}</b>";
                                 $service_type        = 'D';
@@ -281,9 +281,9 @@ class StaffWatchController extends Controller
                             }
                             $flight_info = $roster_flight->flight_info ?? '';
                             $aircraft_type = $roster_flight->aircraftType->icao ?? '';
-                            if($roster_service_data->roster_type_id == 1){
-                            $abbr = $service->abbr ?? '';
-                             }
+                            if ($roster_service_data->roster_type_id == 1) {
+                                $abbr = $service->abbr ?? '';
+                            }
                             $airline_id = $roster_flight->airline_id ?? 0;
                             $terminal_name = $terminal_name ?? '';
 
@@ -518,20 +518,20 @@ class StaffWatchController extends Controller
                         </span>              
                         <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             }
-        }else{
-        $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
-        if ($is_info) {
-            $display = "<span></span>
+        } else {
+            $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
+            if ($is_info) {
+                $display = "<span></span>
                 <span class='d-flex justify-content-center align-items-center'>
                     <span class='fw-bold IconCircle'>i</span>
                 </span>
                 <span></span>";
-        } elseif ($is_break || $is_travel) {
-            $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
-        } elseif ($minutesDifference > 60 && $condition_name) {
+            } elseif ($is_break || $is_travel) {
+                $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
+            } elseif ($minutesDifference > 60 && $condition_name) {
 
-            $displayClass = $condition_name ? 'd-block' : 'd-flex';
-            $display = "<span class='{$displayClass}'>
+                $displayClass = $condition_name ? 'd-block' : 'd-flex';
+                $display = "<span class='{$displayClass}'>
                         <span class='d-flex'>
                             <span class='ms-1 IconCircle'>{$service_type}</span>
                             <span class='ms-1'>{$condition_name}</span>
@@ -540,8 +540,8 @@ class StaffWatchController extends Controller
                         </span>
                         <span class='text-center'>{$displayStdSta}</span>
                         <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-        } elseif ($minutesDifference > 60) {
-            $display = "<span style='font-size: 8px;'>
+            } elseif ($minutesDifference > 60) {
+                $display = "<span style='font-size: 8px;'>
                         <div class='d-flex'>
                             <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                             <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
@@ -552,8 +552,8 @@ class StaffWatchController extends Controller
                             <span class='d-block text-center'>{$displayStdSta}</span>
                         </span>                  
                         <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-        } elseif ($minutesDifference <= 60 && $minutesDifference > 50) {
-            $display = "<span style='font-size: 8px;'>
+            } elseif ($minutesDifference <= 60 && $minutesDifference > 50) {
+                $display = "<span style='font-size: 8px;'>
                             <div class='d-flex'>
                             <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                             <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
@@ -562,8 +562,8 @@ class StaffWatchController extends Controller
                         </span>              
                             
                         <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-        } elseif ($minutesDifference <= 50 && $minutesDifference > 30) {
-            $display = "<span style='font-size: 8px;'>
+            } elseif ($minutesDifference <= 50 && $minutesDifference > 30) {
+                $display = "<span style='font-size: 8px;'>
                           <div class='d-flex'>
                             <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                             <span class='ms-0.5 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
@@ -572,7 +572,8 @@ class StaffWatchController extends Controller
                         </span>              
                               
                         <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-        }}
+            }
+        }
         $serviceData = '';
         if ($is_info && $staff_sequence) {
             $breakIn  = $infoData['break']['sla_time_in'] ?? null;
@@ -972,6 +973,35 @@ class StaffWatchController extends Controller
             ->get();
         return view('partials.modals.satff_watch.view_airline_details', compact('sla', 'airline'));
     }
+    private function generateRegularOffDays($monthYear, $employee_id, $offDays)
+    {
+        $startDate = Carbon::createFromFormat('Y-m', $monthYear)->startOfMonth();
+        $endDate = Carbon::createFromFormat('Y-m', $monthYear)->endOfMonth();
+
+        $regularOffDays = [];
+
+        foreach ($offDays as $dayName) {
+            $currentDay = $startDate->copy();
+
+            while ($currentDay <= $endDate) {
+                if ($currentDay->englishDayOfWeek === $dayName) {
+                    $regularOffDays[] = [
+                        'employee_id' => $employee_id,
+                        'date' => $currentDay->format('Y-m-d'),
+                        'is_off' => 1,
+                        'is_leave' => 0,
+                        'is_not_available' => 0,
+                        'is_partially_available' => 0,
+                        'created_at' => now(),
+                        'updated_at' => now()
+                    ];
+                }
+                $currentDay->addDay();
+            }
+        }
+
+        return $regularOffDays;
+    }
     public function getEmployeeShift(Request $request)
     {
         $validated = $request->validate([
@@ -982,30 +1012,50 @@ class StaffWatchController extends Controller
         $endOfMonth   = Carbon::now()->endOfMonth();
 
         $currentMonthYear = Carbon::now()->format('Y-m');
+        $nextMonthYear = Carbon::now()->addMonth()->format('Y-m');
+
+        $employeeOffDays = DB::table('employee_off_days')
+            ->where('employee_id', $employee_id)
+            ->value('off_days');
+
+        $offDays = json_decode($employeeOffDays ?? '[]', true);
+
+        $currentMonthRegularOffDays = $this->generateRegularOffDays($currentMonthYear, $employee_id, $offDays);
+        $nextMonthRegularOffDays = $this->generateRegularOffDays($nextMonthYear, $employee_id, $offDays);
+
         $employee_service_transactions = DB::table('employee_service_transections')
             ->where('employee_id', $employee_id)
             ->whereRaw("DATE_FORMAT(date, '%Y-%m') = ?", [$currentMonthYear])
             ->where(function ($query) {
-                $query->where('is_off', '>', 0)
-                    ->orWhere('is_leave', '>', 0)
+                $query->where('is_leave', '>', 0)
                     ->orWhere('is_not_available', '>', 0)
                     ->orWhere('is_partially_available', '>', 0);
             })
-            ->get();
+            ->get()
+            ->toArray();
 
-        $nextMonthYear = Carbon::now()->addMonth()->format('Y-m');
+        // 5. Merge regular off days with special transactions
+        $employee_service_transactions = array_merge(
+            $employee_service_transactions,
+            $currentMonthRegularOffDays
+        );
 
         $employee_service_transactions_next = DB::table('employee_service_transections')
             ->where('employee_id', $employee_id)
             ->whereRaw("DATE_FORMAT(date, '%Y-%m') = ?", [$nextMonthYear])
             ->where(function ($query) {
-                $query->where('is_off', '>', 0)
-                    ->orWhere('is_leave', '>', 0)
+                $query->where('is_leave', '>', 0)
                     ->orWhere('is_not_available', '>', 0)
                     ->orWhere('is_partially_available', '>', 0);
             })
-            ->get();
+            ->get()
+            ->toArray();
 
+
+        $employee_service_transactions_next = array_merge(
+            $employee_service_transactions_next,
+            $nextMonthRegularOffDays
+        );
         // $serviceMinutes = RosterServiceClient::where('employee_id', $employee_id)
         //     ->whereBetween('time_in', [$startOfMonth, $endOfMonth])
         //     ->select(
