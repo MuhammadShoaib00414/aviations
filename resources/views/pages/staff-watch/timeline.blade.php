@@ -38,6 +38,13 @@ div.timeline-frame div.leave,
     padding: 0 !important;
     border-width: 0 !important;
 }
+
+div.timeline-frame div.office-duty,
+.office-duty {
+    background: #8ebd0e;
+    padding: 0 !important;
+    border-width: 0 !important;
+}
 </style>
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mt-0">
