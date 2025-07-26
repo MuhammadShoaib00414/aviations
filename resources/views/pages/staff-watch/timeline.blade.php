@@ -778,6 +778,7 @@ div.timeline-frame div.office-duty,
 
                 timeline.setVisibleChartRange(formatDateString(start_date), formatDateString(end_date));
                 timeline.redraw();
+                location.reload();
             });
             $(document).on('click', '#manual_entry', function(e) {
                 e.preventDefault();
