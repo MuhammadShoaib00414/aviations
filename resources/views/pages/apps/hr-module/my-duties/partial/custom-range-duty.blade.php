@@ -112,7 +112,7 @@
                                 {{ $day['StartTime'] ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}
                             </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
                                 {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}</span>
-                            <span  style="background-color: #F8E500" class=" rounded fs-6 text-light p-1 ms-3">Total Duty
+                            <span  style="background-color: #eb9a00" class=" rounded fs-6 text-light p-1 ms-3">Total Duty
                                 Time
                                 {{ $day['total_duty_hours'] ?? '0' }}</span>
                         </div>
