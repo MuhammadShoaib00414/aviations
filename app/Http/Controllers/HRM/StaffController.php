@@ -3370,6 +3370,19 @@ class StaffController extends Controller
 
         $todayStartTime = $todayDuties->sortBy('time_in')->first()->time_in ?? null;
         $todayEndTime = $todayDuties->sortByDesc('time_out')->first()->time_out ?? null;
+        $TodaytotalDutyMinutes = 0;
+
+        foreach ($todayDuties as $duty) {
+            if ($duty->time_in && $duty->time_out) {
+                $start = Carbon::parse($duty->time_in);
+                $end = Carbon::parse($duty->time_out);
+                $TodaytotalDutyMinutes += $end->diffInMinutes($start);
+            }
+        }
+
+        $TodaydutyHours = floor($TodaytotalDutyMinutes / 60);
+        $TodaydutyMinutes = $TodaytotalDutyMinutes % 60;
+        $TodayformattedDutyTime = ($TodaydutyHours ? $TodaydutyHours . 'h ' : '') . ($TodaydutyMinutes ? $TodaydutyMinutes . 'min' : '');
 
 
         // Last Four Week Duties Data Fetch Here
@@ -3445,13 +3458,24 @@ class StaffController extends Controller
                     ->exists();
 
 
-                $totalHours = 0;
                 $StartTime = $duties->sortBy('time_in')->first()->time_in ?? null;
                 $EndTime = $duties->sortByDesc('time_out')->first()->time_out ?? null;
+                $totalPeriodHours = 0;
                 $start = Carbon::parse($StartTime);
                 $end = Carbon::parse($EndTime);
-                $totalHours = $start->floatDiffInHours($end);
+                $totalPeriodHours = $start->floatDiffInHours($end);
 
+                $totalDutyMinutes = 0;
+                foreach ($duties as $duty) {
+                    if ($duty->time_in && $duty->time_out) {
+                        $start = Carbon::parse($duty->time_in);
+                        $end = Carbon::parse($duty->time_out);
+                        $totalDutyMinutes += $end->diffInMinutes($start);
+                    }
+                }
+                $dutyHours = floor($totalDutyMinutes / 60);
+                $dutyMinutes = $totalDutyMinutes % 60;
+                $formattedDutyTime = ($dutyHours ? $dutyHours . 'h ' : '') . ($dutyMinutes ? $dutyMinutes . 'min' : '');
 
                 $weekData['days'][] = [
                     'date' => $dateStr,
@@ -3464,7 +3488,8 @@ class StaffController extends Controller
                     'StartTime' => $StartTime,
                     'EndTime' => $EndTime,
                     'is_day_off' => $WeekEmployeeDayOff,
-                    'total_duty_hours' => number_format($totalHours, 2),
+                    'total_duty_hours' => $formattedDutyTime,
+                    'total_period_hours' => number_format($totalPeriodHours, 2),
                     'has_duties' => $duties->isNotEmpty()
                 ];
             }
@@ -3508,6 +3533,7 @@ class StaffController extends Controller
                 "todayDate",
                 "todayStartTime",
                 "todayEndTime",
+                "TodayformattedDutyTime",
                 "todayDuties",
                 "isonLeave",
                 "EmployeeDayOff",
@@ -3608,15 +3634,25 @@ class StaffController extends Controller
                     ->whereJsonContains('off_days', $dayName)
                     ->exists();
 
-                $totalHours = 0;
+
                 $StartTime = $duties->sortBy('time_in')->first()->time_in ?? null;
                 $EndTime = $duties->sortByDesc('time_out')->first()->time_out ?? null;
+                $totalPeriodHours = 0;
+                $start = Carbon::parse($StartTime);
+                $end = Carbon::parse($EndTime);
+                $totalPeriodHours = $start->floatDiffInHours($end);
 
-                if ($StartTime && $EndTime) {
-                    $start = Carbon::parse($StartTime);
-                    $end = Carbon::parse($EndTime);
-                    $totalHours = $start->floatDiffInHours($end);
+                $totalDutyMinutes = 0;
+                foreach ($duties as $duty) {
+                    if ($duty->time_in && $duty->time_out) {
+                        $start = Carbon::parse($duty->time_in);
+                        $end = Carbon::parse($duty->time_out);
+                        $totalDutyMinutes += $end->diffInMinutes($start);
+                    }
                 }
+                $dutyHours = floor($totalDutyMinutes / 60);
+                $dutyMinutes = $totalDutyMinutes % 60;
+                $formattedDutyTime = ($dutyHours ? $dutyHours . 'h ' : '') . ($dutyMinutes ? $dutyMinutes . 'min' : '');
 
                 $weekData['days'][] = [
                     'date' => $dateStr,
@@ -3628,7 +3664,8 @@ class StaffController extends Controller
                     'StartTime' => $StartTime,
                     'EndTime' => $EndTime,
                     'is_day_off' => $isDayOff,
-                    'total_duty_hours' => number_format($totalHours, 2),
+                    'total_duty_hours' => $formattedDutyTime,
+                    'total_period_hours' => number_format($totalPeriodHours, 2),
                     'has_duties' => $duties->isNotEmpty()
                 ];
             }
@@ -5221,6 +5258,19 @@ class StaffController extends Controller
 
         $todayStartTime = $todayDuties->sortBy('time_in')->first()->time_in ?? null;
         $todayEndTime = $todayDuties->sortByDesc('time_out')->first()->time_out ?? null;
+        $TodaytotalDutyMinutes = 0;
+
+        foreach ($todayDuties as $duty) {
+            if ($duty->time_in && $duty->time_out) {
+                $start = Carbon::parse($duty->time_in);
+                $end = Carbon::parse($duty->time_out);
+                $TodaytotalDutyMinutes += $end->diffInMinutes($start);
+            }
+        }
+
+        $TodaydutyHours = floor($TodaytotalDutyMinutes / 60);
+        $TodaydutyMinutes = $TodaytotalDutyMinutes % 60;
+        $TodayformattedDutyTime = ($TodaydutyHours ? $TodaydutyHours . 'h ' : '') . ($TodaydutyMinutes ? $TodaydutyMinutes . 'min' : '');
 
 
         // Last Four Week Duties Data Fetch Here
@@ -5296,13 +5346,27 @@ class StaffController extends Controller
                     ->exists();
 
 
-                $totalHours = 0;
+
+
                 $StartTime = $duties->sortBy('time_in')->first()->time_in ?? null;
                 $EndTime = $duties->sortByDesc('time_out')->first()->time_out ?? null;
+                $totalPeriodHours = 0;
                 $start = Carbon::parse($StartTime);
                 $end = Carbon::parse($EndTime);
-                $totalHours = $start->floatDiffInHours($end);
+                $totalPeriodHours = $start->floatDiffInHours($end);
 
+                $totalDutyMinutes = 0;
+                foreach ($duties as $duty) {
+                    if ($duty->time_in && $duty->time_out) {
+                        $start = Carbon::parse($duty->time_in);
+                        $end = Carbon::parse($duty->time_out);
+                        $totalDutyMinutes += $end->diffInMinutes($start);
+                    }
+                }
+
+                $dutyHours = floor($totalDutyMinutes / 60);
+                $dutyMinutes = $totalDutyMinutes % 60;
+                $formattedDutyTime = ($dutyHours ? $dutyHours . 'h ' : '') . ($dutyMinutes ? $dutyMinutes . 'min' : '');
 
                 $weekData['days'][] = [
                     'date' => $dateStr,
@@ -5315,7 +5379,8 @@ class StaffController extends Controller
                     'StartTime' => $StartTime,
                     'EndTime' => $EndTime,
                     'is_day_off' => $WeekEmployeeDayOff,
-                    'total_duty_hours' => number_format($totalHours, 2),
+                    'total_duty_hours' => $formattedDutyTime,
+                    'total_period_hours' => number_format($totalPeriodHours, 2),
                     'has_duties' => $duties->isNotEmpty()
                 ];
             }
@@ -5324,7 +5389,7 @@ class StaffController extends Controller
             $weeksData[] = $weekData;
         }
 
-        return view('pages.apps.hr-module.my-duties.detail', compact("EmployeeId", "todayDate", "todayStartTime", "todayEndTime", "todayDuties", "isonLeave", "EmployeeDayOff", "weeksData", "services"));
+        return view('pages.apps.hr-module.my-duties.detail', compact("EmployeeId", "todayDate", "todayStartTime", 'TodayformattedDutyTime', "todayEndTime", "todayDuties", "isonLeave", "EmployeeDayOff", "weeksData", "services"));
     }
 
     public function CustomRangeDuties(Request $request)
@@ -5416,15 +5481,26 @@ class StaffController extends Controller
                     ->whereJsonContains('off_days', $dayName)
                     ->exists();
 
-                $totalHours = 0;
+
                 $StartTime = $duties->sortBy('time_in')->first()->time_in ?? null;
                 $EndTime = $duties->sortByDesc('time_out')->first()->time_out ?? null;
+                $totalPeriodHours = 0;
+                $start = Carbon::parse($StartTime);
+                $end = Carbon::parse($EndTime);
+                $totalPeriodHours = $start->floatDiffInHours($end);
 
-                if ($StartTime && $EndTime) {
-                    $start = Carbon::parse($StartTime);
-                    $end = Carbon::parse($EndTime);
-                    $totalHours = $start->floatDiffInHours($end);
+                $totalDutyMinutes = 0;
+                foreach ($duties as $duty) {
+                    if ($duty->time_in && $duty->time_out) {
+                        $start = Carbon::parse($duty->time_in);
+                        $end = Carbon::parse($duty->time_out);
+                        $totalDutyMinutes += $end->diffInMinutes($start);
+                    }
                 }
+
+                $dutyHours = floor($totalDutyMinutes / 60);
+                $dutyMinutes = $totalDutyMinutes % 60;
+                $formattedDutyTime = ($dutyHours ? $dutyHours . 'h ' : '') . ($dutyMinutes ? $dutyMinutes . 'min' : '');
 
                 $weekData['days'][] = [
                     'date' => $dateStr,
@@ -5436,7 +5512,8 @@ class StaffController extends Controller
                     'StartTime' => $StartTime,
                     'EndTime' => $EndTime,
                     'is_day_off' => $isDayOff,
-                    'total_duty_hours' => number_format($totalHours, 2),
+                    'total_duty_hours' => $formattedDutyTime,
+                    'total_period_hours' => number_format($totalPeriodHours, 2),
                     'has_duties' => $duties->isNotEmpty()
                 ];
             }

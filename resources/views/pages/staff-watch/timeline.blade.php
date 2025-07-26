@@ -32,6 +32,19 @@ div.timeline-frame div.SVC-C,
     padding: 0 !important;
     border-width: 0 !important;
 }
+div.timeline-frame div.leave,
+.leave {
+    background: rgb(231 127 127);
+    padding: 0 !important;
+    border-width: 0 !important;
+}
+
+div.timeline-frame div.office-duty,
+.office-duty {
+    background: #8ebd0e;
+    padding: 0 !important;
+    border-width: 0 !important;
+}
 </style>
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mt-0">
@@ -134,23 +147,23 @@ div.timeline-frame div.SVC-C,
                     <label class="user-label">Airline/Operator</label>
                 </div>
             </div>
-            <div class=" col-lg-1 col-xl-1 pe-0 my-2 col-sm-6 ">
-                <div class="input-group">
-                    <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
-                        <option value="" selected disabled>Select Airport</option>
-                        @foreach ($airports as $airport)
-                            <option value="{{ $airport->id }}" class="airport-option"
-                                data-icao="{{ $airport->icao_code ?? 'X' }}"
-                                data-iata="{{ $airport->iata_code ?? 'X' }}"
-                                {{ count($airports) === 1 ? 'selected' : '' }}>>
-                                <span>{{ $airport->iata_code ?? 'X' }}</span> |
-                                <span>{{ $airport->icao_code ?? 'X' }}</span>
-                            </option>
-                        @endforeach
-                    </select>
-                    <label class="user-label">Airport</label>
-                </div>
-            </div>
+           <div class="col-lg-1 col-xl-1 pe-0 my-2 col-sm-6">
+                 <div class="input-group">
+                     <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
+                         <option value="" disabled>Select Airport</option>
+                         @foreach ($airports as $index => $airport)
+                             <option value="{{ $airport->id }}" class="airport-option"
+                                 data-icao="{{ $airport->icao_code ?? 'X' }}"
+                                 data-iata="{{ $airport->iata_code ?? 'X' }}"
+                                 {{ $index === 0 ? 'selected' : '' }}>
+                                 <span>{{ $airport->iata_code ?? 'X' }}</span> |
+                                 <span>{{ $airport->icao_code ?? 'X' }}</span>
+                             </option>
+                         @endforeach
+                     </select>
+                     <label class="user-label">Airport</label>
+                 </div>
+             </div>
         </div>
 
     </div>
@@ -439,10 +452,46 @@ div.timeline-frame div.SVC-C,
 
             return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
         }
+        let cachedBaseDate = null; // Keeps track of last used date
 
         function customMethod(date, airline = [], airport = 0, group_id = 0) {
 
             $('#flightMessages').find('tbody').empty();
+
+            // const timeObj = timeline.getVisibleChartRange();
+            // const momentTimelineStart = moment(timeObj.start);
+            // const timelineDate = momentTimelineStart.format("DD-MMM-YYYY");
+
+            // let momentStart;
+
+            // if (cachedBaseDate !== date) {
+            //     cachedBaseDate = date;
+
+            //     const formattedDate = moment(date).format("DD-MMM-YYYY");
+            //     momentStart = moment(formattedDate + ' ' + momentTimelineStart.format("HH:mm:ss"), "DD-MMM-YYYY HH:mm:ss");
+
+            //     console.log("🟢 Date changed or first load — using provided date:", formattedDate);
+            // } else {
+            //     momentStart = momentTimelineStart;
+            //     console.log("🟡 Same date — using timeline scroll date:", timelineDate);
+            // }
+            // const start_date = momentStart.format("DD-MMM-YYYY HH:mm:ss");
+
+            // // Calculate end date
+            // // const timeline_range = document.getElementById('timeline_range').value;
+            // let end_date;
+
+            // if (staff_timeline_range == 12) {
+            //     end_date = momentStart.clone().add(12, 'hours');
+            // } else if (staff_timeline_range == 16) {
+            //     end_date = momentStart.clone().add(16, 'hours');
+            // } else {
+            //     end_date = momentStart.clone().add(1, 'day');
+            // }
+
+            // console.log("Start Date:", start_date);
+            // console.log("End Date:", end_date.format("DD-MMM-YYYY HH:mm:ss"));
+
             let start_date = date + " 00:00:00";
             let end_date = date + " 23:59:59";
 
@@ -468,7 +517,8 @@ div.timeline-frame div.SVC-C,
                     end_date: formattedEndDate,
                     airline: airline,
                     airport: airport,
-                    group_id: group_id
+                    group_id: group_id,
+                    timeline_range:staff_timeline_range
                 }
             };
             $('#loader').show()
@@ -497,18 +547,18 @@ div.timeline-frame div.SVC-C,
                 $('#loader').hide();
                 handleDragAndDrop(".timeline-event");
 
-                setTimeout(() => {
-                    staffToggleClassOnScrollDirection({
-                        selector: '.staff_header_crName2',
-                        className: '_',
-                        threshold: 220
-                    });
-                    staffToggleClassOnScrollDirection({
-                        selector: '.staff_header_s1',
-                        className: '_',
-                        threshold: 220
-                    });
-                }, 2000);
+                // setTimeout(() => {
+                //     staffToggleClassOnScrollDirection({
+                //         selector: '.staff_header_crName2',
+                //         className: '_',
+                //         threshold: 220
+                //     });
+                //     staffToggleClassOnScrollDirection({
+                //         selector: '.staff_header_s1',
+                //         className: '_',
+                //         threshold: 220
+                //     });
+                // }, 2000);
 
             });
             request.fail(function(jqXHR, textStatus) {
@@ -728,6 +778,7 @@ div.timeline-frame div.SVC-C,
 
                 timeline.setVisibleChartRange(formatDateString(start_date), formatDateString(end_date));
                 timeline.redraw();
+                location.reload();
             });
             $(document).on('click', '#manual_entry', function(e) {
                 e.preventDefault();
