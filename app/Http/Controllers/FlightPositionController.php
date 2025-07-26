@@ -17,6 +17,7 @@ use App\Models\ClientConfiguration;
 use Illuminate\Support\Facades\Http;
 use App\Models\Admin\FlightSequences;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use App\Jobs\SyncFlightPositionDataJob;
 
 
@@ -889,6 +890,58 @@ class FlightPositionController extends Controller
         ]);
     }
 
+
+    /**
+     * Scrape flight position data for a specific flight
+     */
+    public function scrapeSpecificFlight(Request $request, $flightId)
+    {
+        try {
+            // Fetch flight data
+            $flight = DB::table('flights')
+                ->where('id', $flightId)
+                ->select('id as flight_id', 'flight_info', 'call_sign')
+                ->first();
+
+            if (!$flight) {
+                return response()->json([
+                    'success' => false,
+                    'message' => "Flight with ID {$flightId} not found."
+                ], 404);
+            }
+
+            if (empty($flight->flight_info)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => "Flight ID {$flightId} has no ICAO code (flight_info)."
+                ], 400);
+            }
+
+            $icaoCode = preg_replace('/\s+/', '', $flight->flight_info);
+
+            // Dispatch the job
+            dispatch(new \App\Jobs\ScrapFlightPositionJob($icaoCode, $flight->flight_id, $flight->call_sign))
+                ->onQueue('flight-position-scraping');
+
+            return response()->json([
+                'success' => true,
+                'message' => "Flight position scraping job dispatched for flight ID: {$flightId}, ICAO code: {$icaoCode}",
+                'data' => [
+                    'flight_id' => $flight->flight_id,
+                    'icao_code' => $icaoCode,
+                    'call_sign' => $flight->call_sign
+                ]
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error("Error dispatching flight position job for flight {$flightId}: " . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Error dispatching flight position scraping job: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 
     public function syncFlightPositionData()
     {

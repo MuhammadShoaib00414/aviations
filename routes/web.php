@@ -2569,3 +2569,7 @@ Route::get('/view-log', function () {
 
     return nl2br(e(File::get($logPath)));
 });
+
+// Route to scrape flight position for a specific flight
+Route::get('/scrape-flight-position/{flightId}', [App\Http\Controllers\FlightPositionController::class, 'scrapeSpecificFlight'])
+    ->name('scrape.flight.position');
