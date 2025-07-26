@@ -219,9 +219,9 @@ class StaffWatchController extends Controller
                                 $carbonDateOut       =  Carbon::parse($roster_service_data->sla_time_out);
                             }
                             $flight_start        = Carbon::parse($carbonDateIn);
-                            $flight_start        = Carbon::parse($flight_start)->addSeconds(345);
+                            $flight_start        = Carbon::parse($flight_start)->addSeconds(745);
                             $flight_end          = Carbon::parse($carbonDateOut);
-                            $flight_end          = Carbon::parse($flight_end)->subSeconds(345);
+                            $flight_end          = Carbon::parse($flight_end)->subSeconds(745);
                             $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time ?? 0)->format('H:i');
                             $displayDepartureTime = Carbon::parse($roster_flight->scheduled_departure_time ?? 0)->format('H:i');
                             $minutesDifference   = $carbonDateIn->diffInMinutes($carbonDateOut);
