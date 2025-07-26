@@ -582,8 +582,8 @@ class StaffWatchController extends Controller
                             </div>
                                 
                                  <div class='d-flex justify-content-between px-2'>
-                                    <span  class='ms-2'>{$abbr} </span>
-                                    <span  class='ms-1 text-end pe-1'>{$aircraft_type_name}</span>
+                                    <span >{$abbr} </span>
+                                    <span >{$aircraft_type_name}</span>
                                 </div>
                             </span>";
             }
