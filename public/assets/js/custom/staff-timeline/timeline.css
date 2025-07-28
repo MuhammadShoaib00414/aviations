@@ -794,7 +794,7 @@ div.timeline-frame div.unassigned {
 }
 .table tr.day_off > td,
 .table tr.reported_sick > td {
-    background-color:rgb(240, 166, 64) !important;
+    background-color: #ffe3e3 !important;
 }
 .day_off,
 div.timeline-frame div.day_off {
