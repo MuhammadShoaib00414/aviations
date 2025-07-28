@@ -57,7 +57,6 @@
                             data-placeholder="Select A/C Type" data-allow-clear="true" name="aircraft_type_id"
                             id="aircraft_type_id_ckin">
                         <option disabled selected>Select A/C Type</option>
-
                         @foreach ($aircraftTypes as $aircraftType)
                             <option {{ $aircraftType->id == $flight_details['aircraft_type_id'] ? 'selected' : '' }}
                                     value="{{ $aircraftType->id }}" disabled>
@@ -4081,7 +4080,7 @@
                         </td>
 
 
-                        
+
 
                     </tr>
                     </tbody>

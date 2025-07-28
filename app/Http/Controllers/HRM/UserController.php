@@ -316,7 +316,6 @@ class UserController extends Controller
 
     public function updateProfileData(Request $request)
     {
-//      dd($request->all());
         $validator = \Validator::make(
             $request->all(),
             [
@@ -334,13 +333,14 @@ class UserController extends Controller
 
         $employee = Employee::where('id', $request->employee_id)->first();
 
+
         $employee->update([
             'name' => $request->input('name'),
             'first_name' => $request->input('first_name'),
             'last_name' => $request->input('last_name'),
             'email' => $request->input('demail'),
             'shift_id' => $request->input('shift_id'),
-
+            'airport_id' => $request->input('airports_id'),
             'dob' => $request->input('dob'),
             'company_doj' => $request->input('company_doj'),
             'id_card_expiry' => $request->input('id_card_expiry'),
@@ -363,6 +363,14 @@ class UserController extends Controller
             'designation_id' => $request->designation_id,
         ]);
 
+        $employeeUser = User::find($employee->user_id);
+        if($request->airports_id){
+            $employeeUser->airport_id = $request->airports_id;
+            $employeeUser->save();
+        }
+
+
+
         return redirect()->back()->with('success', 'Profile updated.');
     }
 
@@ -376,9 +384,9 @@ class UserController extends Controller
         $oldAirportId = $employee?->airport_id ? $employee?->airport_id : null;
         $OldShiftId =  $employee?->shift_id ? $employee->shift_id : null;
 
-        if ($request->airports_id) {
-            $employee->airport_id = $request->airports_id;
-        }
+//        if ($request->airports_id) {
+//            $employee->airport_id = $request->airports_id;
+//        }
         $employee->shift_id = $request->shift_id;
         $employee->save();
 
@@ -613,9 +621,9 @@ class UserController extends Controller
                 }
             }
 
-            $user->update([
-                'airport_id' => $request->airports_id ?? null,
-            ]);
+//            $user->update([
+//                'airport_id' => $request->airports_id ?? null,
+//            ]);
 
 
             $user->save();
