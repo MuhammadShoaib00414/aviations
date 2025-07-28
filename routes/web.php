@@ -129,18 +129,13 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
 })->middleware('auth');
 
 
-Route::get('/testing', function () {
-    flightNumberVerify();
-    die();
-    $callFrom   =   'UpdateMissingData';
-            updateFlight(7137,$callFrom);
-            die();
-    // flightSequenceByFlightNumber2("2025-07-21");
-    // die();
-    $im = \App\Models\Admin\IMAPMsgs::where('id',80061)->first();
-
-    createFlightSchedule($im);
-    dd(1);
+Route::get('/testing/{date}', function ($date) {
+    // flightNumberVerify();
+    // pairingFlightNumbers();
+    // flightSequenceByFlightNumber($date);
+    futureFlightSequenceByFlightNumber();
+    // $im = \App\Models\Admin\IMAPMsgs::where('id',80061)->first();
+    // createFlightSchedule($im);
 });
 
 //     use Webklex\IMAP\Facades\Client;
