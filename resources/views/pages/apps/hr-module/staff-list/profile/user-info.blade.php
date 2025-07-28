@@ -48,9 +48,9 @@
 @endphp
 
 <div class="card-body">
-{{--    {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}--}}
     <form method="POST" action="{{ route('hr.update-profile-data') }}" >
     @csrf
+{{--        {{dd($userDetail, $designations)}}--}}
         <input type="hidden" name="employee_id" value="{{ $EmployeeId}}">
     <div class="row ps-10">
         <div class=" col-lg-6 col-sm-6">
@@ -124,9 +124,6 @@
                     <label class="text-nowrap text-dark" for="work_type">{{ __('Work Type') }}</label>
                 </div>
                 <div class="col-7">
-                    {{-- <input class="input rounded h-30px" name="work_type" type="text" id="work_type"
-                        placeholder="{{ __('Enter Work Type') }}" value="{{ $userDetail->work_type }}"
-                        autocomplete="off"> --}}
                     <select name="work_type" id="work_type" class="input rounded h-30px ">
                         <option value="" selected>Select Work Type</option>
 
@@ -162,12 +159,15 @@
         <div class="mt-8 col-lg-6 col-sm-6">
             <div class="row w-100">
                 <div class="col-4">
+
                     {{ Form::label('dob', __('Date Of Birth'), ['class' => 'text-nowrap text-dark']) }}
                     {{-- <span class="text-danger pl-1"> *</span> --}}
                 </div>
                 <div class="col-7">
                     <div class="form-icon-user">
-                        {{ Form::text('dob', null, ['class' => 'input rounded h-30px datetimepicker-input', 'autocomplete' => 'off']) }}
+                        <input class="input rounded h-30px datetimepicker-input" name="dob"
+                               placeholder="Enter Date of Birth"
+                               value="{{ $userDetail->dob }}" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -182,7 +182,9 @@
                 </div>
                 <div class="col-7 px-0">
                     <div class="form-icon-user">
-                        {{ Form::text('company_doj', null, ['class' => 'input rounded h-30px datetimepicker-input', 'autocomplete' => 'off']) }}
+                        <input class="input rounded h-30px datetimepicker-input" name="company_doj"
+                               placeholder="Enter Date of Joining"
+                               value="{{ $userDetail->company_doj }}" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -270,7 +272,6 @@
                         class="text-danger pl-1"> *</span>
                 </div>
 
-                {{--                            {{dd($airportData,)}} --}}
                 <div class="col-7">
                     <div class="form-icon-user">
                         <select name="airports_id" id="airports_id" class="input h-30px rounded">
@@ -309,7 +310,13 @@
                 </div>
                 <div class="col-7">
                     <div class="form-icon-user">
-                        {{ Form::select('department_id', $departments, null, ['class' => 'input rounded h-30px department_id', 'placeholder' => 'Department', 'id' => 'department_id']) }}
+                        <select name="department_id" id="department_id" class="input rounded h-30px department_id ">
+                            @foreach ($departments as $id => $name)
+                                <option value="{{ $id }}" {{ $userDetail->department_id == $id ? 'selected' : '' }}>
+                                    {{ $name }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
             </div>
@@ -322,7 +329,13 @@
                 </div>
                 <div class="col-7 px-0">
                     <div class="form-icon-user designation_div">
-                        {{ Form::select('designation_id', $designations, null, ['class' => 'input h-25px rounded designation_id', 'id' => 'designation_id', 'placeholder' => 'Position']) }}
+                        <select name="designation_id" id="designation_id" class="input rounded h-30px designation_id">
+                            @foreach ($designations as $id => $name)
+                                <option value="{{ $id }}" {{ $userDetail->designation_id == $id ? 'selected' : '' }}>
+                                    {{ $name }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
                 </div>
             </div>
@@ -400,18 +413,14 @@
                 </div>
                 <div class="d-flex col-7 px-0" style="gap:15px;">
                     <div class="d-flex justify-content-center align-items-center">
-                        {!! Form::radio('contractor', '1', $userDetail->contractor == 1, [
-                            'class' => 'h-40px',
-                            'id' => 'contractor_yes',
-                        ]) !!}
-                        {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-n2 fs-5 ms-2']) !!}
+                        <input type="radio" name="contractor" value="1" id="contractor_yes" class="h-40px"
+                            {{ $userDetail->contractor == 1 ? 'checked' : '' }}>
+                        <label for="contractor_yes" class="form-check-label bg-transparent mt-n2 fs-5 ms-2">Yes</label>
                     </div>
                     <div class="d-flex justify-content-center align-items-center">
-                        {!! Form::radio('contractor', '0', $userDetail->contractor == 0, [
-                            'class' => 'h-40px',
-                            'id' => 'contractor_no',
-                        ]) !!}
-                        {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-n2 fs-5 ms-2']) !!}
+                        <input type="radio" name="contractor" value="0" id="contractor_no" class="h-40px"
+                            {{ $userDetail->contractor == 0 ? 'checked' : '' }}>
+                        <label for="contractor_no" class="form-check-label bg-transparent mt-n2 fs-5 ms-2">No</label>
                     </div>
                 </div>
             </div>
@@ -423,20 +432,17 @@
                 </div>
                 <div class="d-flex col-7 px-0" style="gap:15px;">
                     <div class="d-flex">
-                        {!! Form::radio('designated_approver', '1', $userDetail->designated_approver == 1, [
-                            'class' => 'h-40px',
-                            'id' => 'designated_approver_yes',
-                        ]) !!}
-                        {!! Form::label('designated_approver_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                        <input type="radio" name="designated_approver" value="1" id="designated_approver_yes" class="h-40px"
+                            {{ $userDetail->designated_approver == 1 ? 'checked' : '' }}>
+                        <label for="designated_approver_yes" class="form-check-label bg-transparent mt-2 fs-5">Yes</label>
                     </div>
                     <div class="d-flex">
-                        {!! Form::radio('designated_approver', '0', $userDetail->designated_approver == 0, [
-                            'class' => 'h-40px',
-                            'id' => 'designated_approver_no',
-                        ]) !!}
-                        {!! Form::label('designated_approver_no', 'No', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                        <input type="radio" name="designated_approver" value="0" id="designated_approver_no" class="h-40px"
+                            {{ $userDetail->designated_approver == 0 ? 'checked' : '' }}>
+                        <label for="designated_approver_no" class="form-check-label bg-transparent mt-2 fs-5">No</label>
                     </div>
                 </div>
+
             </div>
         </div>
                 <div class="mt-8 col-lg-6 col-sm-6">
@@ -446,7 +452,9 @@
                 </div>
                 <div class="col-7">
                     <div class="form-icon-user">
-                        {{ Form::number('annual_leave', $userDetail->annual_leave, ['class' => 'input rounded h-30px', 'placeholder' => __('Enter Annual Leave'), 'step' => '0.01']) }}
+                        <input type="number" class="input h-30px rounded" name="annual_leave"
+                               value="{{ $userDetail->annual_leave }}" placeholder="Enter Annual Leave"
+                               autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -483,7 +491,7 @@
         </div>
     @endcan
     </form>
-{{--    {{ Form::close() }}--}}
+
 </div>
 <!-- jQuery -->
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
