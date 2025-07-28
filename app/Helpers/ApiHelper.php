@@ -40,8 +40,110 @@ if (!function_exists('trc_save')) {
         $flight_update_array = [];
         $flight_seq_update_array = [];
 
+        // Get Flight Data Here 
+
 
         if ($trc_exist) {
+            // Save User Activity Here
+
+            $oldValues = [
+                'Gate' => !is_null($trc_exist->gate_trc) ? $trc_exist->gate_trc : 'N/A',
+                'Stand' => !is_null($flight->pos) ? $flight->pos  : 'N/A',
+                'Baggage Belt' => !is_null($flight->baggage) ?  $flight->baggage : 'N/A',
+                'TRC Name' => !is_null($trc_exist->name) ? $trc_exist->name : 'N/A',
+                'TRC Mobile No' => !is_null($trc_exist->mobile) ? $trc_exist->mobile : 'N/A',
+                'TRC RMKS' => !is_null($trc_exist->remarks) ? $trc_exist->remarks : 'N/A',
+                'Before Arrival' => !is_null($trc_exist->before_arrival) ? Carbon::parse($trc_exist->before_arrival)->format('H:i') : 'N/A',
+                'Before Departure' => !is_null($trc_exist->before_departure) ? Carbon::parse($trc_exist->before_departure)->format('H:i') : 'N/A',
+                'After Departure' => !is_null($trc_exist->after_departure) ? Carbon::parse($trc_exist->after_departure)->format('H:i') : 'N/A',
+                'CREW' => !is_null($trc_exist->crew) ? $trc_exist->crew : 'N/A',
+                'PANTRY' => !is_null($trc_exist->pantry) ? $trc_exist->pantry : 'N/A',
+                'CAPTAIN' => !is_null($trc_exist->captain) ? $trc_exist->captain : 'N/A',
+                'DOW' => !is_null($trc_exist->dow) ? $trc_exist->dow : 'N/A',
+                'DOI' => !is_null($trc_exist->doi_trc) ? $trc_exist->doi_trc : 'N/A',
+                'MTOW' => !is_null($trc_exist->mtow) ? $trc_exist->mtow : 'N/A',
+                'RTOW' => !is_null($trc_exist->rtow) ? $trc_exist->rtow : 'N/A',
+                'TAXI+APU' => !is_null($trc_exist->taxi) ? $trc_exist->taxi : 'N/A',
+                'BLOCK FUEL' => !is_null($trc_exist->block) ? $trc_exist->block : 'N/A',
+                'TRIP' => !is_null($trc_exist->trip) ? $trc_exist->trip : 'N/A',
+                'E,E,T' => !is_null($trc_exist->eet) ? $trc_exist->eet : 'N/A',
+                'TAKE OFF' => !is_null($trc_exist->take_off) ? $trc_exist->take_off : 'N/A',
+                'UPLIFTED' => !is_null($trc_exist->uplifted) ? $trc_exist->uplifted : 'N/A',
+                'ALTN' => !is_null($trc_exist->altn) ? $trc_exist->altn : 'N/A',
+            ];
+
+
+
+            $newValues = [
+                'Gate' => !is_null($request->gate_trc) ? $request->gate_trc : ($oldValues['Gate'] != 'N/A' ? $oldValues['Gate'] : 'N/A'),
+                'Stand' => !is_null($request->stand) ? $request->stand  : ($oldValues['Stand'] != 'N/A' ? $oldValues['Stand'] : 'N/A'),
+                'Baggage Belt' => !is_null($request->baggage_belt_trc) ?  $request->baggage_belt_trc : ($oldValues['Baggage Belt'] != 'N/A' ? $oldValues['Baggage Belt'] : 'N/A'),
+                'TRC Name' => !is_null($request->name) ? $request->name : ($oldValues['TRC Name'] != 'N/A' ? $oldValues['TRC Name'] : 'N/A'),
+                'TRC Mobile No' => !is_null($request->mobile) ? $request->mobile : ($oldValues['TRC Mobile No'] != 'N/A' ? $oldValues['TRC Mobile No'] : 'N/A'),
+                'TRC RMKS' => !is_null($request->remarks) ? $request->remarks : ($oldValues['TRC RMKS'] != 'N/A' ? $oldValues['TRC RMKS'] : 'N/A'),
+                'Before Arrival' => !is_null($request->before_arrival) ? Carbon::parse($request->before_arrival)->format('H:i') : ($oldValues['Before Arrival'] != 'N/A' ? $oldValues['Before Arrival'] : 'N/A'),
+                'Before Departure' => !is_null($request->before_departure) ? Carbon::parse($request->before_departure)->format('H:i') : ($oldValues['Before Departure'] != 'N/A' ? $oldValues['Before Departure'] : 'N/A'),
+                'After Departure' => !is_null($request->after_departure) ? Carbon::parse($request->after_departure)->format('H:i') : ($oldValues['After Departure'] != 'N/A' ? $oldValues['After Departure'] : 'N/A'),
+                'CREW' => !is_null($request->crew) ? $request->crew : ($oldValues['CREW'] != 'N/A' ? $oldValues['CREW'] : 'N/A'),
+                'PANTRY' => !is_null($request->pantry) ? $request->pantry : ($oldValues['PANTRY'] != 'N/A' ? $oldValues['PANTRY'] : 'N/A'),
+                'CAPTAIN' => !is_null($request->captain) ? $request->captain : ($oldValues['CAPTAIN'] != 'N/A' ? $oldValues['CAPTAIN'] : 'N/A'),
+                'DOW' => !is_null($request->dow) ? $request->dow : ($oldValues['DOW'] != 'N/A' ? $oldValues['DOW'] : 'N/A'),
+                'DOI' => !is_null($request->doi_trc) ? $request->doi_trc : ($oldValues['DOI'] != 'N/A' ? $oldValues['DOI'] : 'N/A'),
+                'MTOW' => !is_null($request->mtow) ? $request->mtow : ($oldValues['MTOW'] != 'N/A' ? $oldValues['MTOW'] : 'N/A'),
+                'RTOW' => !is_null($request->rtow) ? $request->rtow : ($oldValues['RTOW'] != 'N/A' ? $oldValues['RTOW'] : 'N/A'),
+                'TAXI+APU' => !is_null($request->taxi) ? $request->taxi : ($oldValues['TAXI+APU'] != 'N/A' ? $oldValues['TAXI+APU'] : 'N/A'),
+                'BLOCK FUEL' => !is_null($request->block) ? $request->block : ($oldValues['BLOCK FUEL'] != 'N/A' ? $oldValues['BLOCK FUEL'] : 'N/A'),
+                'TRIP' => !is_null($request->trip) ? $request->trip : ($oldValues['TRIP'] != 'N/A' ? $oldValues['TRIP'] : 'N/A'),
+                'E,E,T' => !is_null($request->eet) ? $request->eet : ($oldValues['E,E,T'] != 'N/A' ? $oldValues['E,E,T'] : 'N/A'),
+                'TAKE OFF' => !is_null($request->tof_fuel) ? $request->tof_fuel : ($oldValues['TAKE OFF'] != 'N/A' ? $oldValues['TAKE OFF'] : 'N/A'),
+                'UPLIFTED' => !is_null($request->uplifted) ? $request->uplifted : ($oldValues['UPLIFTED'] != 'N/A' ? $oldValues['UPLIFTED'] : 'N/A'),
+                'ALTN' => !is_null($request->altn) ? $request->altn : ($oldValues['ALTN'] != 'N/A' ? $oldValues['ALTN'] : 'N/A'),
+            ];
+
+
+            $changedValues = [];
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'TRC')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  !is_null($module) ? $module->id : null,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => !is_null($flight) && !is_null($flight->flight_info) ? $flight->flight_info : '',
+                        'airlineId' => !is_null($flight) && !is_null($flight->airline_id) ? $flight->airline_id : null,
+                    ]
+                );
+            }
+
             if (!is_null($request->before_arrival)) {
                 $trc_exist->before_arrival = $request->before_arrival;
             }
@@ -274,6 +376,45 @@ if (!function_exists('trc_save')) {
             $trc->flight_id = $request->flight_id;
 
             $trc->save();
+
+            // Save User Activity Here
+
+            $CreatedValue = [
+                ['key' => 'Gate', 'value' =>  !is_null($request->gate_trc) ? $request->gate_trc : 'N/A'],
+                ['key' => 'Stand', 'value' =>  !is_null($request->stand) ? $request->stand : 'N/A'],
+                ['key' => 'Baggage Belt', 'value' =>  !is_null($request->baggage_belt_trc) ? $request->baggage_belt_trc : 'N/A'],
+                ['key' => 'TRC Name', 'value' =>  !is_null($request->name) ? $request->name : 'N/A'],
+                ['key' => 'TRC Mobile No', 'value' =>  !is_null($request->mobile) ? $request->mobile : 'N/A'],
+                ['key' => 'TRC RMKS', 'value' =>  !is_null($request->remarks) ? $request->remarks : 'N/A'],
+                ['key' => 'TRC Before Arrival', 'value' =>  !is_null($request->before_arrival) ? Carbon::parse($request->before_arrival)->format('H:i') : 'N/A'],
+                ['key' => 'TRC Before Departure', 'value' =>  !is_null($request->before_departure) ? Carbon::parse($request->before_departure)->format('H:i') : 'N/A'],
+                ['key' => 'TRC After Departure', 'value' =>  !is_null($request->after_departure) ? Carbon::parse($request->after_departure)->format('H:i') : 'N/A'],
+                ['key' => 'CREW', 'value' =>  !is_null($request->crew) ? $request->crew : 'N/A'],
+                ['key' => 'PANTRY', 'value' =>  !is_null($request->pantry) ? $request->pantry : 'N/A'],
+                ['key' => 'CAPTAIN', 'value' =>  !is_null($request->captain) ? $request->captain : 'N/A'],
+                ['key' => 'DOW', 'value' =>  !is_null($request->dow) ? $request->dow : 'N/A'],
+                ['key' => 'DOI', 'value' =>  !is_null($request->doi_trc) ? $request->doi_trc : 'N/A'],
+                ['key' => 'TAXI+APU', 'value' =>  !is_null($request->taxi) ? $request->taxi : 'N/A'],
+                ['key' => 'BLOCK FUEL', 'value' =>  !is_null($request->block) ? $request->block : 'N/A'],
+                ['key' => 'TRIP', 'value' =>  !is_null($request->trip) ? $request->trip : 'N/A'],
+                ['key' => 'E,E,T', 'value' =>  !is_null($request->eet) ? $request->eet : 'N/A'],
+                ['key' => 'TAKE OFF', 'value' =>  !is_null($request->tof_fuel) ? $request->tof_fuel : 'N/A'],
+                ['key' => 'UPLIFTED', 'value' =>  !is_null($request->uplifted) ? $request->uplifted : 'N/A'],
+                ['key' => 'ALTN', 'value' =>  !is_null($request->altn) ? $request->altn : 'N/A'],
+            ];
+
+            $module = Module::where('name', 'TRC')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' => !is_null($module) ? $module->id : null,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' => !is_null($flight) && !is_null($flight->flight_info) ? $flight->flight_info : '',
+                    'airlineId' => !is_null($flight) && !is_null($flight->airline_id) ? $flight->airline_id : null,
+                ]
+            );
         }
 
 
@@ -968,9 +1109,87 @@ if (!function_exists('pts_save')) {
     {
 
         $flight_id = $request->flight_id;
+        // Get Flight Data Here 
+
+        $Flight = !is_null($flight_id) ? Flight::find($flight_id, ['flight_info', 'airline_id']) : null;
 
         $Pts_exist = Pts::where('flight_id', $flight_id)->first();
         if ($Pts_exist) {
+
+            // Save User Activity Here
+
+            $oldValues = [
+                'JETWAY STEP' => !is_null($Pts_exist->jetway_steps) ? $Pts_exist->jetway_steps : 'N/A',
+                'JETWAY ON' => !is_null($Pts_exist->jetway_on) ? Carbon::parse($Pts_exist->jetway_on)->format('H:i')  : 'N/A',
+                'BACK STEP UESD' => !is_null($Pts_exist->back_steps_used) ?  $Pts_exist->back_steps_used : 'N/A',
+                'FIRST PAX OFF' => !is_null($Pts_exist->first_pax_off) ? Carbon::parse($Pts_exist->first_pax_off)->format('H:i') : 'N/A',
+                'LAST PAX OFF' => !is_null($Pts_exist->last_pax_off) ? Carbon::parse($Pts_exist->last_pax_off)->format('H:i') : 'N/A',
+                'CLEANERS ON BOARD' => !is_null($Pts_exist->clearners_on_board) ? Carbon::parse($Pts_exist->clearners_on_board)->format('H:i') : 'N/A',
+                'GATE BAGS COLLECTS BY LOADING TEAM' => !is_null($Pts_exist->gate_bags_collects_by_loading_team) ? Carbon::parse($Pts_exist->gate_bags_collects_by_loading_team)->format('H:i') : 'N/A',
+                'FIRST BAGS BAGGAGE BELT' => !is_null($Pts_exist->first_bag_baggage_belt) ? Carbon::parse($Pts_exist->first_bag_baggage_belt)->format('H:i') : 'N/A',
+                'LAST BAGS BAGGAGE BELT' => !is_null($Pts_exist->last_bag_baggage_belt) ? Carbon::parse($Pts_exist->last_bag_baggage_belt)->format('H:i') : 'N/A',
+                'MHB AHL' => !is_null($Pts_exist->mhb_ahl) ? $Pts_exist->mhb_ahl : 'N/A',
+            ];
+
+
+
+            $newValues = [
+                'JETWAY STEP' => !is_null($request->jetway_steps) ? $request->jetway_steps : ($oldValues['JETWAY STEP'] != 'N/A' ? $oldValues['JETWAY STEP'] : 'N/A'),
+                'JETWAY ON' => !is_null($request->jetway_on) ? Carbon::parse($request->jetway_on)->format('H:i')  : ($oldValues['JETWAY ON'] != 'N/A' ? $oldValues['JETWAY ON'] : 'N/A'),
+                'BACK STEP UESD' => !is_null($request->back_steps_used) ?  $request->back_steps_used : ($oldValues['BACK STEP UESD'] != 'N/A' ? $oldValues['BACK STEP UESD'] : 'N/A'),
+                'FIRST PAX OFF' => !is_null($request->first_pax_off) ? Carbon::parse($request->first_pax_off)->format('H:i') : ($oldValues['FIRST PAX OFF'] != 'N/A' ? $oldValues['FIRST PAX OFF'] : 'N/A'),
+                'LAST PAX OFF' => !is_null($request->last_pax_off) ? Carbon::parse($request->last_pax_off)->format('H:i') : ($oldValues['LAST PAX OFF'] != 'N/A' ? $oldValues['LAST PAX OFF'] : 'N/A'),
+                'CLEANERS ON BOARD' => !is_null($request->clearners_on_board) ? Carbon::parse($request->clearners_on_board)->format('H:i') : ($oldValues['CLEANERS ON BOARD'] != 'N/A' ? $oldValues['CLEANERS ON BOARD'] : 'N/A'),
+                'GATE BAGS COLLECTS BY LOADING TEAM' => !is_null($request->gate_bags_collects_by_loading_team) ? Carbon::parse($request->gate_bags_collects_by_loading_team)->format('H:i') : ($oldValues['GATE BAGS COLLECTS BY LOADING TEAM'] != 'N/A' ? $oldValues['GATE BAGS COLLECTS BY LOADING TEAM'] : 'N/A'),
+                'FIRST BAGS BAGGAGE BELT' => !is_null($request->first_bag_baggage_belt) ? Carbon::parse($request->first_bag_baggage_belt)->format('H:i') : ($oldValues['FIRST BAGS BAGGAGE BELT'] != 'N/A' ? $oldValues['FIRST BAGS BAGGAGE BELT'] : 'N/A'),
+                'LAST BAGS BAGGAGE BELT' => !is_null($request->last_bag_baggage_belt) ? Carbon::parse($request->last_bag_baggage_belt)->format('H:i') : ($oldValues['LAST BAGS BAGGAGE BELT'] != 'N/A' ? $oldValues['LAST BAGS BAGGAGE BELT'] : 'N/A'),
+                'MHB AHL' => !is_null($request->mhb_ahl) ? $request->mhb_ahl : ($oldValues['MHB AHL'] != 'N/A' ? $oldValues['MHB AHL'] : 'N/A'),
+            ];
+
+
+            $changedValues = [];
+            foreach ($newValues as $key => $newValue) {
+                if ($oldValues[$key] != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValues[$key],
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'PTS')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  !is_null($module) ? $module->id : null,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => !is_null($Flight) && !is_null($Flight->flight_info) ? $Flight->flight_info : '',
+                        'airlineId' => !is_null($Flight) && !is_null($Flight->airline_id) ? $Flight->airline_id : null,
+                    ]
+                );
+            }
+
             if (!is_null($request->utc_or_local)) {
                 $Pts_exist->utc_or_local = $request->utc_or_local;
             }
@@ -1275,6 +1494,34 @@ if (!function_exists('pts_save')) {
             $Pts->flight_id = $request->flight_id;
 
             $Pts->save();
+
+            // Save User Activity Here
+
+            $CreatedValue = [
+                ['key' => 'JETWAY STEPS', 'value' =>  !is_null($request->jetway_steps) ? $request->jetway_steps : 'N/A'],
+                ['key' => 'JETWAY ON', 'value' =>  !is_null($request->jetway_on) ? Carbon::parse($request->jetway_on)->format('H:i') : 'N/A'],
+                ['key' => 'BACK STEP ON', 'value' =>  !is_null($request->back_steps_used) ? $request->back_steps_used : 'N/A'],
+                ['key' => 'FIRST PAX OFF', 'value' =>  !is_null($request->first_pax_off) ? Carbon::parse($request->first_pax_off)->format('H:i') : 'N/A'],
+                ['key' => 'LAST PAX OFF', 'value' =>  !is_null($request->last_pax_off) ? Carbon::parse($request->last_pax_off)->format('H:i') : 'N/A'],
+                ['key' => 'CLEANERS ON BOARD', 'value' =>  !is_null($request->clearners_on_board) ? Carbon::parse($request->clearners_on_board)->format('H:i') : 'N/A'],
+                ['key' => 'GATE BAGS COLLECTS BY LOADING TEAM', 'value' =>  !is_null($request->gate_bags_collects_by_loading_team) ? Carbon::parse($request->gate_bags_collects_by_loading_team)->format('H:i') : 'N/A'],
+                ['key' => 'FIRST BAGS BAGGAGE BELT', 'value' =>  !is_null($request->first_bag_baggage_belt) ? Carbon::parse($request->first_bag_baggage_belt)->format('H:i') : 'N/A'],
+                ['key' => 'LAST BAGS BAGGAGE BELT', 'value' =>  !is_null($request->last_bag_baggage_belt) ? Carbon::parse($request->last_bag_baggage_belt)->format('H:i') : 'N/A'],
+                ['key' => 'MHB AHL', 'value' =>  !is_null($request->mhb_ahl) ? $request->mhb_ahl : 'N/A'],
+            ];
+
+            $module = Module::where('name', 'PTS')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' => !is_null($module) ? $module->id : null,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' => !is_null($Flight) && !is_null($Flight->flight_info) ? $Flight->flight_info : '',
+                    'airlineId' => !is_null($Flight) && !is_null($Flight->airline_id) ? $Flight->airline_id : null,
+                ]
+            );
         }
 
 
@@ -1514,7 +1761,6 @@ if (!function_exists('fhr_save')) {
                     'name' => $normalizedName,
                     'value' => $record['value'],
                 ]);
-                
             } else {
                 Fhr::create([
                     'flight_id' => $flight_id,
