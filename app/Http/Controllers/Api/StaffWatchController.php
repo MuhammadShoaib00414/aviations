@@ -491,184 +491,292 @@ class StaffWatchController extends Controller
 
         return response()->json($response);
     }
-    public function sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0)
+    // public function sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0)
+    // {
+    //     $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
+
+    //     if ($timeline_range == 24) {
+    //         $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
+    //         if ($is_info) {
+    //             $display = "<span></span>
+    //             <span class='d-flex justify-content-center align-items-center'>
+    //                 <span class='fw-bold IconCircle'>i</span>
+    //             </span>
+    //             <span></span>";
+    //         } elseif ($is_break || $is_travel) {
+    //             $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
+    //         } elseif ($minutesDifference > 60 && $condition_name) {
+
+    //             $displayClass = $condition_name ? 'd-block' : 'd-flex';
+    //             $display = "<span class='{$displayClass}'>
+    //                     <span class='d-flex'>
+    //                         <span class='ms-1 IconCircle'>{$service_type}</span>
+    //                         <span class='ms-1'>{$condition_name}</span>
+    //                     </span>
+    //                     <span class='ms-1 text-center'>{$abbr}</span>
+    //                     </span>
+    //                     <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+    //         } elseif ($minutesDifference > 60) {
+    //             $display = "<span style='font-size: 8px;'>
+    //                     <div class='d-flex'>
+    //                         <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
+    //                         <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
+    //                     </div>
+    //                         <span class='ms-2'>{$abbr}</span>
+    //                     </span>              
+    //                     <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+    //         }
+    //     }else{
+    //     $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
+    //     if ($is_info) {
+    //         $display = "<span></span>
+    //             <span class='d-flex justify-content-center align-items-center'>
+    //                 <span class='fw-bold IconCircle'>i</span>
+    //             </span>
+    //             <span></span>";
+    //     } elseif ($is_break || $is_travel) {
+    //         $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
+    //     } elseif ($minutesDifference > 60 && $condition_name) {
+
+    //         $displayClass = $condition_name ? 'd-block' : 'd-flex';
+    //         $display = "<span class='{$displayClass}'>
+    //                     <span class='d-flex'>
+    //                         <span class='ms-1 IconCircle'>{$service_type}</span>
+    //                         <span class='ms-1'>{$condition_name}</span>
+    //                     </span>
+    //                     <span class='ms-1 text-center'>{$abbr}</span>
+    //                     </span>
+    //                     <span class='text-center'>{$displayStdSta}</span>
+    //                     <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+    //     } elseif ($minutesDifference > 60) {
+    //         $display = "<span style='font-size: 8px;'>
+    //                     <div class='d-flex'>
+    //                         <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
+    //                         <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
+    //                     </div>
+    //                         <span class='ms-2'>{$abbr}</span>
+    //                     </span>              
+    //                     <span style='font-size: 8px;'>
+    //                         <span class='d-block text-center'>{$displayStdSta}</span>
+    //                     </span>                  
+    //                     <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+    //     } elseif ($minutesDifference <= 60 && $minutesDifference > 50) {
+    //         $display = "<span style='font-size: 8px;'>
+    //                         <div class='d-flex'>
+    //                         <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
+    //                         <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
+    //                     </div>
+    //                         <span class='ms-2'>{$abbr}</span>
+    //                     </span>              
+                            
+    //                     <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+    //     } elseif ($minutesDifference <= 50 && $minutesDifference > 30) {
+    //         $display = "<span style='font-size: 8px;'>
+    //                       <div class='d-flex'>
+    //                         <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
+    //                         <span class='ms-0.5 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
+    //                     </div>
+    //                         <span  class='ms-2'>{$abbr}</span>
+    //                     </span>              
+                              
+    //                     <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+    //     }}
+    //     // $serviceData = '';
+    //     // if ($is_info && $staff_sequence) {
+    //     //     $breakIn  = $infoData['break']['sla_time_in'] ?? null;
+    //     //     $breakOut = $infoData['break']['sla_time_out'] ?? null;
+    //     //     if ($breakIn && $breakOut) {
+    //     //         $in  = Carbon::createFromFormat('Y-m-d H:i:s', $breakIn);
+    //     //         $out = Carbon::createFromFormat('Y-m-d H:i:s', $breakOut);
+    //     //         $breakMinutes = $in->diffInMinutes($out);
+    //     //     } else {
+    //     //         $breakMinutes = 0; // default if data is incomplete
+    //     //     }
+    //     //     $travelIn  = $infoData['travel']['sla_time_in'] ?? null;
+    //     //     $travelOut = $infoData['travel']['sla_time_out'] ?? null;
+    //     //     if ($travelIn && $travelOut) {
+    //     //         $in  = Carbon::createFromFormat('Y-m-d H:i:s', $travelIn);
+    //     //         $out = Carbon::createFromFormat('Y-m-d H:i:s', $travelOut);
+    //     //         $travelMinutes = $in->diffInMinutes($out);
+    //     //     } else {
+    //     //         $travelMinutes = 0; // default if data is incomplete
+    //     //     }
+    //     //     $tooltipText  = "Total Hours: {$total_time}\n";
+    //     //     $tooltipText .= "Total Gap: {$total_gap}\n";
+    //     //     $tooltipText .= "Working Hours: {$total_working_Hours}\n";
+    //     //     $tooltipText .= "Total Wastage: {$total_gap}\n";
+    //     //     if($breakMinutes){
+    //     //     $tooltipText .= "Total Break: {$breakMinutes} min\n";
+    //     //     }
+    //     //     if($travelMinutes){
+    //     //     $tooltipText .= "Terminal Walk: {$travelMinutes} min\n";
+    //     //     }
+    //     // } elseif ($staff_sequence) {
+    //     //     $timeIn  = Carbon::parse($infoData['time_in'])->format('H:i') ?? null;
+    //     //     $timeOut = Carbon::parse($infoData['time_out'])->format('H:i') ?? null;
+    //     //     if ($timeIn && $timeOut) {
+    //     //         $in  = Carbon::createFromFormat('H:i', $timeIn);
+    //     //         $out = Carbon::createFromFormat('H:i', $timeOut);
+    //     //         $timeMinutes = $in->diffInMinutes($out);
+    //     //     } else {
+    //     //         $breakMinutes = 0; // default if data is incomplete
+    //     //     }
+    //     //     $serviceData = "Starting Time: {$timeIn}\n";
+    //     //     $serviceData .= "Ending Time: {$timeOut}\n";
+    //     //     $serviceData .= "Duration: {$timeMinutes} min\n";
+    //     //     $serviceData .= "Terminal: {$terminal_name}\n";
+    //     // }
+    //     // if ($staff_sequence) {
+    //     //     $tooltip = $is_info ? $tooltipText : ($is_break ?  $serviceData : ($is_travel ?  $serviceData : $serviceData));
+    //     //     $display = "<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'  title='{$tooltip}'>{$display}</div>";
+    //     // } else {
+    //     //     if ($service_type === 'D') {
+    //     //         $service_type_full = 'Departure';
+    //     //     } elseif ($service_type === 'A') {
+    //     //         $service_type_full = 'Arrival';
+    //     //     } elseif ($service_type === 'T') {
+    //     //         $service_type_full = 'Turnaround';
+    //     //     } else {
+    //     //         $service_type_full = $service_type; // fallback
+    //     //     }
+    //     //     $cleanTime = trim(strip_tags($displayStdSta)); // example: "12:00 - 23:00"
+
+    //     //     $timeParts = explode(' - ', $cleanTime);
+
+    //     //     if (count($timeParts) === 2) {
+    //     //         $time_in = $timeParts[0];
+    //     //         $time_out = $timeParts[1];
+    //     //     } else {
+    //     //         $time_in = null;
+    //     //         $time_out = null;
+    //     //     }
+    //     //     $tooltipText  = "Service Type: {$service_type_full}\n";
+    //     //     $tooltipText .= "SLA: {$abbr}\n";
+    //     //     if($time_in && $time_out){
+    //     //     $tooltipText .= "Duration: {$time_in} - {$time_out}\n";
+    //     //     // $tooltipText .= "Time in: {$time_in}\n";
+    //     //     // $tooltipText .= "Time Out: {$time_out}\n";
+    //     //     }
+    //     //     $tooltipText .= "Flight No: {$flight_info}\n";
+    //     //     if($aircraft_type_name){
+    //     //     $tooltipText .= "Aircraft Type: {$aircraft_type_name}\n";
+    //     //     }
+
+    //     //     // $tooltipText .= "Terminal Walk: {$travelMinutes} min\n";
+    //     //     $display = "<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;' title='{$tooltipText}'>{$display}</div>";
+    //     // }
+    //     $display = "<div style='font-size: 8px;' class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
+
+    //     return $display;
+    // }
+     public function sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0)
     {
         $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
 
         if ($timeline_range == 24) {
+            $display = "<span></span><span style='font-size: 8px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
             $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
-            if ($is_info) {
-                $display = "<span></span>
-                <span class='d-flex justify-content-center align-items-center'>
-                    <span class='fw-bold IconCircle'>i</span>
-                </span>
-                <span></span>";
-            } elseif ($is_break || $is_travel) {
+            if ($is_break || $is_travel) {
                 $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
-            } elseif ($minutesDifference > 60 && $condition_name) {
+            }
+            if ($minutesDifference > 140 && $condition_name) {
 
                 $displayClass = $condition_name ? 'd-block' : 'd-flex';
                 $display = "<span class='{$displayClass}'>
-                        <span class='d-flex'>
-                            <span class='ms-1 IconCircle'>{$service_type}</span>
-                            <span class='ms-1'>{$condition_name}</span>
-                        </span>
-                        <span class='ms-1 text-center'>{$abbr}</span>
-                        </span>
-                        <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-            } elseif ($minutesDifference > 60) {
+                            <span class='d-flex'>
+                                <span class='ms-1 IconCircle'>{$service_type}</span>
+                                <span class='ms-1'>{$condition_name}</span>
+                            </span>
+                            <span class='ms-1 text-center'>{$abbr}</span>
+                            </span>
+                            <span class='text-center'>{$displayStdSta}</span>
+                            <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+            } elseif ($minutesDifference > 140) {
                 $display = "<span style='font-size: 8px;'>
-                        <div class='d-flex'>
-                            <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-                            <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
-                        </div>
-                            <span class='ms-2'>{$abbr}</span>
-                        </span>              
-                        <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-            }
-        }else{
-        $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
-        if ($is_info) {
-            $display = "<span></span>
-                <span class='d-flex justify-content-center align-items-center'>
-                    <span class='fw-bold IconCircle'>i</span>
-                </span>
-                <span></span>";
-        } elseif ($is_break || $is_travel) {
-            $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
-        } elseif ($minutesDifference > 60 && $condition_name) {
-
-            $displayClass = $condition_name ? 'd-block' : 'd-flex';
-            $display = "<span class='{$displayClass}'>
-                        <span class='d-flex'>
-                            <span class='ms-1 IconCircle'>{$service_type}</span>
-                            <span class='ms-1'>{$condition_name}</span>
-                        </span>
-                        <span class='ms-1 text-center'>{$abbr}</span>
-                        </span>
-                        <span class='text-center'>{$displayStdSta}</span>
-                        <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-        } elseif ($minutesDifference > 60) {
-            $display = "<span style='font-size: 8px;'>
-                        <div class='d-flex'>
-                            <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-                            <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
-                        </div>
-                            <span class='ms-2'>{$abbr}</span>
-                        </span>              
-                        <span style='font-size: 8px;'>
-                            <span class='d-block text-center'>{$displayStdSta}</span>
-                        </span>                  
-                        <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-        } elseif ($minutesDifference <= 60 && $minutesDifference > 50) {
-            $display = "<span style='font-size: 8px;'>
                             <div class='d-flex'>
-                            <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-                            <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
-                        </div>
-                            <span class='ms-2'>{$abbr}</span>
-                        </span>              
-                            
-                        <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-        } elseif ($minutesDifference <= 50 && $minutesDifference > 30) {
-            $display = "<span style='font-size: 8px;'>
-                          <div class='d-flex'>
-                            <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-                            <span class='ms-0.5 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
-                        </div>
-                            <span  class='ms-2'>{$abbr}</span>
-                        </span>              
-                              
-                        <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-        }}
-        // $serviceData = '';
-        // if ($is_info && $staff_sequence) {
-        //     $breakIn  = $infoData['break']['sla_time_in'] ?? null;
-        //     $breakOut = $infoData['break']['sla_time_out'] ?? null;
-        //     if ($breakIn && $breakOut) {
-        //         $in  = Carbon::createFromFormat('Y-m-d H:i:s', $breakIn);
-        //         $out = Carbon::createFromFormat('Y-m-d H:i:s', $breakOut);
-        //         $breakMinutes = $in->diffInMinutes($out);
-        //     } else {
-        //         $breakMinutes = 0; // default if data is incomplete
-        //     }
-        //     $travelIn  = $infoData['travel']['sla_time_in'] ?? null;
-        //     $travelOut = $infoData['travel']['sla_time_out'] ?? null;
-        //     if ($travelIn && $travelOut) {
-        //         $in  = Carbon::createFromFormat('Y-m-d H:i:s', $travelIn);
-        //         $out = Carbon::createFromFormat('Y-m-d H:i:s', $travelOut);
-        //         $travelMinutes = $in->diffInMinutes($out);
-        //     } else {
-        //         $travelMinutes = 0; // default if data is incomplete
-        //     }
-        //     $tooltipText  = "Total Hours: {$total_time}\n";
-        //     $tooltipText .= "Total Gap: {$total_gap}\n";
-        //     $tooltipText .= "Working Hours: {$total_working_Hours}\n";
-        //     $tooltipText .= "Total Wastage: {$total_gap}\n";
-        //     if($breakMinutes){
-        //     $tooltipText .= "Total Break: {$breakMinutes} min\n";
-        //     }
-        //     if($travelMinutes){
-        //     $tooltipText .= "Terminal Walk: {$travelMinutes} min\n";
-        //     }
-        // } elseif ($staff_sequence) {
-        //     $timeIn  = Carbon::parse($infoData['time_in'])->format('H:i') ?? null;
-        //     $timeOut = Carbon::parse($infoData['time_out'])->format('H:i') ?? null;
-        //     if ($timeIn && $timeOut) {
-        //         $in  = Carbon::createFromFormat('H:i', $timeIn);
-        //         $out = Carbon::createFromFormat('H:i', $timeOut);
-        //         $timeMinutes = $in->diffInMinutes($out);
-        //     } else {
-        //         $breakMinutes = 0; // default if data is incomplete
-        //     }
-        //     $serviceData = "Starting Time: {$timeIn}\n";
-        //     $serviceData .= "Ending Time: {$timeOut}\n";
-        //     $serviceData .= "Duration: {$timeMinutes} min\n";
-        //     $serviceData .= "Terminal: {$terminal_name}\n";
-        // }
-        // if ($staff_sequence) {
-        //     $tooltip = $is_info ? $tooltipText : ($is_break ?  $serviceData : ($is_travel ?  $serviceData : $serviceData));
-        //     $display = "<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'  title='{$tooltip}'>{$display}</div>";
-        // } else {
-        //     if ($service_type === 'D') {
-        //         $service_type_full = 'Departure';
-        //     } elseif ($service_type === 'A') {
-        //         $service_type_full = 'Arrival';
-        //     } elseif ($service_type === 'T') {
-        //         $service_type_full = 'Turnaround';
-        //     } else {
-        //         $service_type_full = $service_type; // fallback
-        //     }
-        //     $cleanTime = trim(strip_tags($displayStdSta)); // example: "12:00 - 23:00"
+                                <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
+                                <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
+                            </div>
+                                <span class='ms-2'>{$abbr}</span>
+                            </span>              
+                            <span style='font-size: 8px;'>
+                                <span class='d-block text-center'>{$displayStdSta}</span>
+                            </span>                  
+                            <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+            }
+            //  elseif($minutesDifference <= 60 ){
+            //     $display = "<span></span><span style='font-size: 5px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
+            // }
+        } else {
+            $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
+            $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
+            if ($is_break || $is_travel) {
+                $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
+            }
+            if ($minutesDifference > 90 && $condition_name) {
 
-        //     $timeParts = explode(' - ', $cleanTime);
+                $displayClass = $condition_name ? 'd-block' : 'd-flex';
+                $display = "<span class='{$displayClass}'>
+                            <span class='d-flex'>
+                                <span class='ms-1 IconCircle'>{$service_type}</span>
+                                <span class='ms-1'>{$condition_name}</span>
+                            </span>
+                            <span class='ms-1 text-center'>{$abbr}</span>
+                            </span>
+                            <span class='text-center'>{$displayStdSta}</span>
+                            <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+            } elseif ($minutesDifference > 90) {
+                $display = "<span style='font-size: 8px;'>
+                            <div class='d-flex'>
+                                <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
+                                <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
+                            </div>
+                                <span class='ms-2'>{$abbr}</span>
+                            </span>              
+                            <span style='font-size: 8px;'>
+                                <span class='d-block text-center'>{$displayStdSta}</span>
+                            </span>                  
+                            <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+            } elseif ($minutesDifference <= 90 && $minutesDifference > 50) {
+                $display = "<span style='font-size: 8px;'>
+                                <div class='d-flex'>
+                                <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
+                                <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
+                            </div>
+                                <span class='ms-2'>{$abbr}</span>
+                            </span>              
+                                
+                            <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+            } elseif ($minutesDifference <= 50 && $minutesDifference > 40) {
+                $display = "<span style='font-size: 8px;'>
+                            <div class='d-flex'>
+                                <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
+                                
+                            </div>
+                                <span  class='ms-2'>{$abbr}</span>
+                            </span>              
+                                
+                            <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+            } elseif ($minutesDifference <= 40 && $minutesDifference > 30) {
+                $display = "<span style='font-size: 8px;width: 100%;'>
+                            <div class='d-flex justify-content-between'>
+                                <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
+                                <span class='ms-0.5 mt-1 ps-1 pe-1 d-block text-end fw-bold'>{$flight_info}</span>
+                            </div>
+                                
+                                 <div class='d-flex justify-content-between px-2'>
+                                    <span >{$abbr} </span>
+                                    <span >{$aircraft_type_name}</span>
+                                </div>
+                            </span>";
+            }
+        }
 
-        //     if (count($timeParts) === 2) {
-        //         $time_in = $timeParts[0];
-        //         $time_out = $timeParts[1];
-        //     } else {
-        //         $time_in = null;
-        //         $time_out = null;
-        //     }
-        //     $tooltipText  = "Service Type: {$service_type_full}\n";
-        //     $tooltipText .= "SLA: {$abbr}\n";
-        //     if($time_in && $time_out){
-        //     $tooltipText .= "Duration: {$time_in} - {$time_out}\n";
-        //     // $tooltipText .= "Time in: {$time_in}\n";
-        //     // $tooltipText .= "Time Out: {$time_out}\n";
-        //     }
-        //     $tooltipText .= "Flight No: {$flight_info}\n";
-        //     if($aircraft_type_name){
-        //     $tooltipText .= "Aircraft Type: {$aircraft_type_name}\n";
-        //     }
-
-        //     // $tooltipText .= "Terminal Walk: {$travelMinutes} min\n";
-        //     $display = "<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;' title='{$tooltipText}'>{$display}</div>";
-        // }
         $display = "<div style='font-size: 8px;' class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
 
         return $display;
     }
+
     public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0)
     {
 
