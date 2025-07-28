@@ -1171,8 +1171,12 @@ class StaffWatchController extends Controller
         $jsonData               = [];
         $airport_id             = $request->get('airport');
 
-        $start_datetime         = [(string)$startDate->year, $startDate->month - 1, (string)$startDate->day, (string)$startDate->hour, $startDate->minute, 0];
-        $unassigned_end_datetime           = [(string)$endDate->year, $endDate->month - 1, (string)$endDate->day, 23, $endDate->minute, 0];
+        $newStart = $startDate->copy()->startOfDay(); // sets time to 00:00:00
+        $newEnd   = $endDate->copy()->endOfDay();     // sets time to 23:59:59
+        // dd($startDate,$newStart,$endDate,$newEnd);
+
+        $start_datetime         = [(string)$newStart->year, $newStart->month - 1, (string)$newStart->day, (string)$newStart->hour, $newStart->minute, 0];
+        $unassigned_end_datetime           = [(string)$newEnd->year, $newEnd->month - 1, (string)$newEnd->day, 23, $newEnd->minute, 0];
         $roster_services = StaffSequence::with('shift')->where('is_active', 1)
             ->where('airport_id', $airport_id)
             // ->where('shift_id', '!=', null)
@@ -1364,26 +1368,59 @@ class StaffWatchController extends Controller
                 ->orderBy('row')
                 ->get();
 
+             if ($employee->offDays && !empty($employee->offDays->off_days)) {
+                $offDays = $employee->offDays->off_days;
+
+                if (isset($roster_services) && $roster_services->count() > 0) {
+                    // $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
+                    $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
+                }else{
+                    $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
+                }
+                $period = CarbonPeriod::create($startDate, $endDate);
+                foreach ($period as $date) {
+                    if (in_array($date->format('l'), $offDays)) {
+                        $na_start = $date->copy()->setTime(0, 0, 0);
+                        $na_end = $date->copy()->setTime(23, 59, 59);
+                        $jsonData[] = [
+                            'start_date' => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
+                            'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
+                            "group" => "<a {$group} class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+                            'className' => "day_off",
+                            'content' => "<div id='employee-{$employee->id}' data-item='employee' data-location='{$airport_name}' data-department_id='{$department_id}' data-name='{$employee_name}' data-leave='OFF DAY' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline='' class='row fw-flight-item' onclick='openModal(this)'>
+                                <div class='col-12 flightStandard'>
+                                    <span class='staff_watch_box_center_100'>OFF DAY</span>
+                                </div>
+                            </div>"
+                        ];
+                    }
+                }
+                $is_unassigned = false;
+            }               
             // Process leaves
             if ($employee->leaves->count() > 0) {
                 foreach ($employee->leaves as $leave) {
                     $leaveStart     = Carbon::parse($leave->start_date);
                     $leaveEnd       = Carbon::parse($leave->end_date);
-                    $jsonData[]     = [
-                        'start_date'    => [$leaveStart->year, $leaveStart->month - 1, $leaveStart->day, 0, 0, 0],
-                        'end_date'      => [$leaveEnd->year, $leaveEnd->month - 1, $leaveEnd->day, 23, 59, 0],
-                        "group"         => "<span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$employee_name}</span>",
-                        'className'     => "leave",
-                        'content'       => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='DAY OFF' data-from='{$leave->start_date} 00:00:00' data-to='{$leave->end_date} 23:59:00' data-rmks='{$leave->leave_reason}' data-airline=''>
+
+                    $leaveStart = $leaveStart->copy()->greaterThan($startDate) ? $leaveStart : $startDate;
+                    $leaveEnd   = $leaveEnd->copy()->lessThan($endDate) ? $leaveEnd : $endDate;
+                    if ($leaveStart <= $leaveEnd) {
+                        $jsonData[]     = [
+                            'start_date'    => [$leaveStart->year, $leaveStart->month - 1, $leaveStart->day, 0, 0, 0],
+                            'end_date'      => [$leaveEnd->year, $leaveEnd->month - 1, $leaveEnd->day, 23, 59, 0],
+                            "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+                            'className'     => "leave",
+                            'content'       => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='DAY OFF' data-from='{$leave->start_date} 00:00:00' data-to='{$leave->end_date} 23:59:00' data-rmks='{$leave->leave_reason}' data-airline=''>
                                         <div class='col-12 flightStandard'>
                                             <span class='staff_watch_box_center_100'>LEAVE</span>
                                         </div>
                                     </div>"
-                    ];
+                        ];
+                    }
                 }
                 $is_unassigned = false;
             }
-
 
 
 
