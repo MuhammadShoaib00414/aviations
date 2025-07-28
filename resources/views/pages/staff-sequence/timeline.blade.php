@@ -109,6 +109,12 @@
         transform: translateX(-50%);
         border-color: #333 transparent transparent transparent;
     }
+    div.timeline-frame div.leave,
+.leave {
+    background: rgb(231 127 127);
+    padding: 0 !important;
+    border-width: 0 !important;
+}
 </style>
 
 <script>
