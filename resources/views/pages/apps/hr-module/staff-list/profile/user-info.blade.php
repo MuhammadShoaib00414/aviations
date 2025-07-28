@@ -50,7 +50,7 @@
 <div class="card-body">
     <form method="POST" action="{{ route('hr.update-profile-data') }}" >
     @csrf
-{{--        {{dd($userDetail, $departments)}}--}}
+{{--        {{dd($userDetail, $designations)}}--}}
         <input type="hidden" name="employee_id" value="{{ $EmployeeId}}">
     <div class="row ps-10">
         <div class=" col-lg-6 col-sm-6">
@@ -331,7 +331,7 @@
                     <div class="form-icon-user designation_div">
                         <select name="designation_id" id="designation_id" class="input rounded h-30px designation_id">
                             @foreach ($designations as $id => $name)
-                                <option value="{{ $id }}" {{ $userDetail->position_id == $id ? 'selected' : '' }}>
+                                <option value="{{ $id }}" {{ $userDetail->designation_id == $id ? 'selected' : '' }}>
                                     {{ $name }}
                                 </option>
                             @endforeach
