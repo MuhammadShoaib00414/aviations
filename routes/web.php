@@ -2584,14 +2584,41 @@ Route::get('/scrape-flight-position/{flight_info}/{flight_id}/{call_sign?}', fun
             ], 400);
         }
 
-        // Log the API call
-        Log::info("Manual Flight Position API call for flight ID: {$flight_id}, ICAO code: {$icaoCode}" . 
+        // Log the job dispatch
+        Log::info("Manual Flight Position scraping job dispatched for flight ID: {$flight_id}, ICAO code: {$icaoCode}" . 
                  ($call_sign ? ", callsign: {$call_sign}" : ""));
 
-        // Call API directly to get flight data
+        // Dispatch the job
+        dispatch(new \App\Jobs\ScrapFlightPositionJob($icaoCode, $flight_id, $call_sign))
+            ->onQueue('flight-position-scraping');
+
+        return response()->json([
+            'success' => true,
+            'message' => "Flight position scraping job dispatched successfully for flight ID: {$flight_id}",
+            'data' => [
+                'flight_id' => $flight_id,
+                'flight_info' => $icaoCode,
+                'call_sign' => $call_sign,
+                'queue' => 'flight-position-scraping'
+            ]
+        ]);
+
+    } catch (\Exception $e) {
+        Log::error("Error dispatching flight position scraping job: " . $e->getMessage());
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error dispatching job: ' . $e->getMessage()
+        ], 500);
+    }
+})->name('scrape.flight.position');
+
+// Test route for callsign functionality
+Route::get('/test-callsign/{callsign?}', function ($callsign = 'DAL123') {
+    try {
         $curl = curl_init();
         curl_setopt_array($curl, [
-            CURLOPT_URL => "https://flightradar24-com.p.rapidapi.com/v2/flights/search?query={$icaoCode}",
+            CURLOPT_URL => "https://flightradar24-com.p.rapidapi.com/v2/flights/search?query={$callsign}",
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => "",
             CURLOPT_MAXREDIRS => 10,
@@ -2600,87 +2627,78 @@ Route::get('/scrape-flight-position/{flight_info}/{flight_id}/{call_sign?}', fun
             CURLOPT_CUSTOMREQUEST => "GET",
             CURLOPT_HTTPHEADER => [
                 "x-rapidapi-host: flightradar24-com.p.rapidapi.com",
+                // paid key
                 "x-rapidapi-key: 550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488"
+                // free key
+                // "x-rapidapi-key: d55f1e3125msh941df03a21296c3p155fd1jsn93fb7c1fdf12"
             ],
         ]);
-       
+
         $response = curl_exec($curl);
         $err = curl_error($curl);
         curl_close($curl);
         
         if ($err) {
-            Log::error("Flight API error for {$icaoCode}: $err");
+            Log::error("Flight scraping error for callsign {$callsign}: $err");
             return response()->json([
                 'success' => false,
-                'message' => 'API call failed: ' . $err
+                'error' => $err,
+                'callsign' => $callsign
             ], 500);
         }
         
-        $apiData = json_decode($response, true);
+        $data = json_decode($response, true);
         
-        if (!isset($apiData['results']) || !is_array($apiData['results'])) {
-            Log::warning("Unexpected API response for {$icaoCode}: " . $response);
-            
-            // Try with callsign if provided and no results found
-            if (!empty($call_sign)) {
-                Log::info("No data found for flight_info: {$icaoCode}, trying with callsign: {$call_sign}");
-                
-                $curl = curl_init();
-                curl_setopt_array($curl, [
-                    CURLOPT_URL => "https://flightradar24-com.p.rapidapi.com/v2/flights/search?query={$call_sign}",
-                    CURLOPT_RETURNTRANSFER => true,
-                    CURLOPT_ENCODING => "",
-                    CURLOPT_MAXREDIRS => 10,
-                    CURLOPT_TIMEOUT => 30,
-                    CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                    CURLOPT_CUSTOMREQUEST => "GET",
-                    CURLOPT_HTTPHEADER => [
-                        "x-rapidapi-host: flightradar24-com.p.rapidapi.com",
-                        "x-rapidapi-key: 550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488"
+        
+        // Parse and format the response
+        $flights = [];
+        if (isset($data['result']) && isset($data['result']['response']) && isset($data['result']['response']['data'])) {
+            foreach ($data['result']['response']['data'] as $flight) {
+                $flights[] = [
+                    'callsign' => $flight['identification']['callsign'] ?? null,
+                    'flight_number' => $flight['identification']['number']['default'] ?? null,
+                    'aircraft_type' => $flight['aircraft']['model']['code'] ?? null,
+                    'aircraft_registration' => $flight['aircraft']['registration'] ?? null,
+                    'airline' => [
+                        'name' => $flight['airline']['name'] ?? null,
+                        'icao' => $flight['airline']['code']['icao'] ?? null,
+                        'iata' => $flight['airline']['code']['iata'] ?? null,
                     ],
-                ]);
-               
-                $response = curl_exec($curl);
-                $err = curl_error($curl);
-                curl_close($curl);
-                
-                if (!$err) {
-                    $apiData = json_decode($response, true);
-                }
+                    'origin' => [
+                        'airport' => $flight['airport']['origin']['name'] ?? null,
+                        'iata' => $flight['airport']['origin']['code']['iata'] ?? null,
+                        'icao' => $flight['airport']['origin']['code']['icao'] ?? null,
+                    ],
+                    'destination' => [
+                        'airport' => $flight['airport']['destination']['name'] ?? null,
+                        'iata' => $flight['airport']['destination']['code']['iata'] ?? null,
+                        'icao' => $flight['airport']['destination']['code']['icao'] ?? null,
+                    ],
+                    'status' => $flight['status']['text'] ?? null,
+                    'scheduled_departure' => $flight['time']['scheduled']['departure'] ?? null,
+                    'scheduled_arrival' => $flight['time']['scheduled']['arrival'] ?? null,
+                    'actual_departure' => $flight['time']['real']['departure'] ?? null,
+                    'actual_arrival' => $flight['time']['real']['arrival'] ?? null,
+                ];
             }
         }
-
-        // Filter only 'live' type results
-        $liveFlights = [];
-        if (isset($apiData['results']) && is_array($apiData['results'])) {
-            $liveFlights = array_filter($apiData['results'], function ($flight) {
-                return $flight['type'] === 'live';
-            });
-        }
-
-        // Also dispatch the job to save data to database
-        dispatch(new \App\Jobs\ScrapFlightPositionJob($icaoCode, $flight_id, $call_sign))
-            ->onQueue('flight-position-scraping');
-
-        return response()->json([
-            'success' => true,
-            'message' => "Flight position data retrieved successfully for flight ID: {$flight_id}",
-            'data' => [
-                'flight_id' => $flight_id,
-                'flight_info' => $icaoCode,
-                'call_sign' => $call_sign,
-                'api_response' => $apiData,
-                'live_flights' => $liveFlights,
-                'live_flights_count' => count($liveFlights)
-            ]
-        ]);
-
-    } catch (\Exception $e) {
-        Log::error("Error in flight position API call: " . $e->getMessage());
         
         return response()->json([
+            'success' => true,
+            'callsign' => $callsign,
+            'total_flights' => count($flights),
+            'flights' => $flights,
+            'raw_response' => $data // For debugging
+        ]);
+        
+    } catch (\Exception $e) {
+        Log::error("Test callsign error: " . $e->getMessage());
+        return response()->json([
             'success' => false,
-            'message' => 'Error: ' . $e->getMessage()
+            'error' => $e->getMessage(),
+            'callsign' => $callsign
         ], 500);
     }
-})->name('scrape.flight.position');
+})->name('test.callsign');
+
+
