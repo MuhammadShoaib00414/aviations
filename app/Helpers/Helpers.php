@@ -248,10 +248,8 @@ if (!function_exists('getRosterServices')) {
         if (isset($employee_id) && $employee_id != 0) {
             $rosterService = $rosterService->where('employee_id', $employee_id);
         }
-        $rosterService = $rosterService->get();
+        $rosterService = $rosterService->orderBy('sla_time_in')->get();
         $rosterService = json_decode($rosterService);
-
-//        dd($rosterService);
         return $rosterService;
     }
 }

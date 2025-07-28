@@ -49,6 +49,21 @@
                 border: 3px solid red !important;
             }
 
+            /* Maintain color borders for Leave and DayOff */
+            .leave-highlight {
+                border-radius: 5px;
+                transition: background 0.2s ease;
+                border: 3px solid red !important;
+            }
+
+            .dayoff-highlight {
+                border-radius: 5px;
+                transition: background 0.2s ease;
+                border: 3px solid rgb(255, 149, 0) !important;
+            }
+
+
+
             .breakTime {
                 background-color: #2e43b5
             }
@@ -75,20 +90,22 @@
                 color: rgb(255, 255, 255) !important
             }
 
-            .Leave {
-                background: rgb(231 127 127);
-                border: 2px solid red;
-            }
+             .Leave {
+            background: rgb(231 127 127);
+            border: 2px solid red;
+            height: 100px !important;
+        }
 
-            .unassign {
-                background: #f8e500;
-                border: 2px solid #f8e500;
-            }
-
-            .dayOff {
-                background: rgb(240, 166, 64);
-                border: 2px solid rgb(255, 149, 0);
-            }
+        .unassign {
+            background: #f8e500;
+            border: 2px solid #f8e500;
+        }
+        
+        .dayOff {
+            background: rgb(240, 166, 64);
+            height: 100px !important;
+            border: 2px solid rgb(255, 149, 0);
+        }
 
 
 
@@ -440,6 +457,8 @@
                         {{ $todayStartTime !== null ? \Carbon\Carbon::parse($todayStartTime)->format('H:i') : '-' }}
                     </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
                         {{ $todayEndTime !== null ? \Carbon\Carbon::parse($todayEndTime)->format('H:i') : '-' }}</span>
+                    <span style="background-color: #eb9a00" class="rounded fs-6 text-light p-1 ms-3">Total Duty Time
+                        {{ $TodayformattedDutyTime ? $TodayformattedDutyTime : '-' }}</span>    
                 </div>
             </div>
             <div class="row mb-5">
@@ -644,9 +663,9 @@
                         class="w-150px markedDuties h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Marked
                         Duties</span>
                     <span
-                        class="w-150px Leave h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Leave</span>
+                        class="w-150px Leave h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center" style="height: 25px !important">Leave</span>
                     <span
-                        class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Day
+                        class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center" style="height: 25px !important">Day
                         Off</span>
                     <span
                         class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
@@ -732,7 +751,7 @@
                                         </span>
                                         <span
                                             class="label-warning-slaStaff rounded fs-8 text-light p-1 text-center d-inline-block w-125px">
-                                            Duty Period {{ $day['total_duty_hours'] ?? '0.00' }}hr
+                                            Duty Period {{ $day['total_period_hours'] ?? '0.00' }}hr
                                         </span>
                                     </div>
                                 @else
@@ -782,6 +801,10 @@
                                         </span><span
                                             class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
                                             {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}</span>
+                                        </span><span style="background-color: #eb9a00"
+                                            class="rounded fs-6 text-light p-1 ms-3">Total Duty
+                                            Time
+                                            {{ $day['total_duty_hours'] ?? '0' }}</span>
                                     </div>
                                 </div>
 
@@ -958,9 +981,9 @@
                         class="w-150px markedDuties h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Marked
                         Duties</span>
                     <span
-                        class="w-150px Leave h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Leave</span>
+                        class="w-150px Leave h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center" style="height: 25px !important">Leave</span>
                     <span
-                        class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Day
+                        class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center" style="height: 25px !important">Day
                         Off</span>
                     <span
                         class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
@@ -991,7 +1014,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card-footer py-3 px-5">
+                    <div class="card-footer py-3 px-1">
                         <div class="col-sm-12 mt-1 ">
                             <div class="d-flex justify-content-end">
                                 <button id="ResetButton" type="button"
@@ -1232,18 +1255,28 @@
                     });
 
                     if (anyOpen) {
-                        $boxes.not('.highlight-box').addClass('disabled-box');
+                        $boxes.not('.highlight-box').each(function() {
+                            const $btn = $(this);
+
+                            // Skip adding disabled-box if the box contains .Leave or .unassign class
+                            if (
+                                $btn.find('.Leave').length === 0 &&
+                                $btn.find('.dayOff').length === 0
+                            ) {
+                                $btn.addClass('disabled-box');
+                            }
+                        });
                     }
                 }
+
                 $(document).on('click', '.expand-week-btn', function() {
                     const weekNumber = $(this).data('week');
                     const $button = $(this);
                     const isExpanded = $button.data('expanded');
-
                     const $collapsibles = $(`[data-week='${weekNumber}'].collapse`);
+                    const $boxes = $(`.collapse-toggle-btn[data-week='${weekNumber}']`);
 
                     if (!isExpanded) {
-                        // Expand all
                         $collapsibles.each(function() {
                             if (!$(this).hasClass('show')) {
                                 $(this).collapse('show');
@@ -1252,8 +1285,28 @@
 
                         $button.text('Collapse All');
                         $button.data('expanded', true);
+
+                        requestAnimationFrame(() => {
+                            $boxes.each(function() {
+                                const $box = $(this);
+                                const $target = $($box.attr('data-bs-target'));
+
+                                if ($target.length === 0 || $target.hasClass('show')) {
+                                    $box.addClass('highlight-box');
+
+                                    // Deep search for .dayOff or .Leave
+                                    if ($box.find('.dayOff').length > 0) {
+                                        console.log('✅ dayOff found in box');
+                                        $box.addClass('dayoff-highlight');
+                                    } else if ($box.find('.Leave').length > 0) {
+                                        console.log('✅ Leave found in box');
+                                        $box.addClass('leave-highlight');
+                                    }
+                                }
+                            });
+                        });
+
                     } else {
-                        // Collapse all
                         $collapsibles.each(function() {
                             if ($(this).hasClass('show')) {
                                 $(this).collapse('hide');
@@ -1262,8 +1315,14 @@
 
                         $button.text('Expand All');
                         $button.data('expanded', false);
+
+                        $boxes.removeClass('highlight-box leave-highlight dayoff-highlight disabled-box');
                     }
                 });
+
+
+
+
 
 
 

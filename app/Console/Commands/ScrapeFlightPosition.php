@@ -95,7 +95,7 @@ class ScrapeFlightPosition extends Command
             ->whereTime('scheduled_departure_time', '<=', $now->toTimeString())
             ->whereTime('scheduled_arrival_time', '>=', $now->toTimeString())
             // ->where('airline_id', '=', 49)
-            ->select('id as flight_id', 'flight_info')
+            ->select('id as flight_id', 'flight_info', 'call_sign')
             // ->limit(1)
             ->where(function ($query) use ($h_airports) {
                 $query->whereIn('departure_airport_id', $h_airports)
@@ -110,12 +110,6 @@ class ScrapeFlightPosition extends Command
         Log::info("Flights count: " . count($flights));
         foreach ($flights as $flight) {
 
-            // Look up aircraft_id in the aircraft table to get name
-            // $aircraft = DB::table('aircraft')
-            //     ->where('id', $flight->aircraft_id)
-            //     ->select('name')
-            //     ->first();
-
             if (!$flight || empty($flight->flight_info)) {
                 $this->warn("Skipping flight ID {$flight->flight_id} — ICAO code is missing.");
                 continue;
@@ -127,7 +121,7 @@ class ScrapeFlightPosition extends Command
 
             Log::info("Dispatching Flight Position scraping job for flight ID: {$flight->flight_id}, ICAO code: {$icaoCode}");
 
-            dispatch(new ScrapFlightPositionJob($icaoCode, $flight->flight_id))
+            dispatch(new ScrapFlightPositionJob($icaoCode, $flight->flight_id, $flight->call_sign))
                 ->onQueue(queue: 'flight-position-scraping');
         }
 

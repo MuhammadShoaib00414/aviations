@@ -48,8 +48,10 @@
 @endphp
 
 <div class="card-body">
-    {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
+{{--    {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}--}}
+    <form method="POST" action="{{ route('hr.update-profile-data') }}" >
     @csrf
+        <input type="hidden" name="employee_id" value="{{ $EmployeeId}}">
     <div class="row ps-10">
         <div class=" col-lg-6 col-sm-6">
             <div class="row w-100">
@@ -480,7 +482,8 @@
                 class="submitButton submitButton-green" style="width: 8rem !important">
         </div>
     @endcan
-    {{ Form::close() }}
+    </form>
+{{--    {{ Form::close() }}--}}
 </div>
 <!-- jQuery -->
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>

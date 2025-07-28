@@ -794,11 +794,11 @@ div.timeline-frame div.unassigned {
 }
 .table tr.day_off > td,
 .table tr.reported_sick > td {
-    background-color: #ffe3e3 !important;
+    background-color:rgb(240, 166, 64) !important;
 }
 .day_off,
 div.timeline-frame div.day_off {
-    background: #ffcfce;
+    background: rgb(240, 166, 64);
     border-width: 0 !important;
     padding: 0 !important;
 }
@@ -810,7 +810,7 @@ div.timeline-frame div.reported_sick {
 }
 .leave,
 div.timeline-frame div.leave {
-    background: #656565;
+    background: #ff0000;
     border-width: 0 !important;
     padding: 0 !important;
 }
@@ -910,12 +910,6 @@ div.timeline-frame div.LOFO {
 }
 .SECS,
 div.timeline-frame div.SECS {
-    background: #035503 !important;
-    border-width: 0 !important;
-    padding: 0 !important;
-}
-.B-COOR,
-div.timeline-frame div.B-COOR {
     background: #035503 !important;
     border-width: 0 !important;
     padding: 0 !important;
@@ -1280,7 +1274,8 @@ body {
     max-width: 890px;
 }
 div.timeline-groups-text {
-    font-weight: 500 !important;
+    font-weight: 700 !important;
+    font-size: 10px !important;
 }
 a.left_sidebar:hover,
 th.checkbox-column:hover {

@@ -4,7 +4,7 @@
     }
 
     .emp-leave {
-        background-color: #00abf1 !important;
+        background-color: rgb(231 127 127) !important;
     }
 
     .today {
@@ -12,7 +12,7 @@
     }
 
     .off-day {
-        background-color: #d38a2a !important;
+        background-color: rgb(240, 166, 64) !important;
     }
 
     .shift {
@@ -90,9 +90,12 @@
         font-weight: bold;
         font-size: 8px !important
     }
-    .fc-direction-ltr .fc-daygrid-event.fc-event-end, .fc-direction-ltr .fc-daygrid-event.fc-event-start {
+
+    .fc-direction-ltr .fc-daygrid-event.fc-event-end,
+    .fc-direction-ltr .fc-daygrid-event.fc-event-start {
         margin: 0px !important;
     }
+
     .editSla {
         cursor: pointer;
     }
@@ -197,7 +200,7 @@
 @php($rosterServices = getRosterServices($roster->id ?? 0, null, $employee_id))
 <div class="d-flex justify-content-between">
     <h4 class="mb-0">Assigned Services</h4>
-    <h4 class="mb-0">Date : {{ $date }} &nbsp; &nbsp; Total Time : <b class="totaltime"></b></h4>
+    <h4 class="mb-0">Date : {{ $date }} &nbsp; &nbsp; Total Duty Time : <b class="totaltime"></b></h4>
 </div>
 <div class="row SlaRow gx-10">
     @php($totaltime = 0)
@@ -225,7 +228,22 @@
                                     O
                                 @endif
                             </span>
-                            <span class="ms-1" style="margin-top: 0.10rem">T-1</span>
+                            @php($airline = app\Models\Admin\Airline::with([
+                                    'airlineHandlingAirports.airlineAirportTerminals',
+                                ])->where('id',$rosterService->service->flight->airline_id)->first())
+                            @if ($airline)
+    
+                            @php( $airlineHandlingAirport = $airline->airlineHandlingAirports
+                                    ->where('airport_id', $airport_id)
+                                    ->first())
+                            @php( $assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals)
+                                    @php(  $firstTerminal = $assignedTerminals->last())
+                                    @php($terminal_id = $firstTerminal->airport_terminal_id)
+                                    @php( $terminal = \App\Models\AirportTerminal::find($terminal_id))
+                                    @php(  $terminal_name = $terminal ? $terminal->terminal_name : null)
+                        @endif
+                                
+                            <span class="ms-1" style="margin-top: 0.10rem">{{ $terminal_name ?? '' }}</span>
                         </span>
                         <span
                             class="px-1">{{ $rosterService->service->flight->flight_info ?? ($rosterService->empflight->flight_info ?? '') }}
@@ -349,6 +367,20 @@
                         const formattedDate = info.date.toLocaleDateString('en-CA');
                         const dateNumberElement = info.el.querySelector(
                             '.fc-daygrid-day-number');
+                        const dayCellContent = info.el.querySelector(
+                            '.fc-daygrid-day-frame');
+
+                        // Create a container for the status text
+                        const statusElement = document.createElement('div');
+                        statusElement.style.position = 'absolute';
+                        statusElement.style.bottom = '5px';
+                        statusElement.style.left = '0';
+                        statusElement.style.right = '0';
+                        statusElement.style.textAlign = 'center';
+                        statusElement.style.fontSize = '10px';
+                        statusElement.style.fontWeight = 'bold';
+                        statusElement.style.textTransform = 'uppercase';
+
                         $.each(data['emmployee_service_trisections'], function(index,
                             item) {
                             if (item.date === formattedDate) {
@@ -356,11 +388,15 @@
                                     info.el.classList.add('off-day');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent = 'DAY OFF';
+                                    statusElement.style.color = '#fff';
                                 }
                                 if (item.is_leave === 1) {
                                     info.el.classList.add('emp-leave');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent = 'ON LEAVE';
+                                    statusElement.style.color = '#fff';
                                 }
                                 if (item.is_not_available === 1) {
                                     info.el.classList.add('not-available');
@@ -375,22 +411,29 @@
                                 }
                             }
                         });
+
+                        // Only add status element if we have DAY OFF or ON LEAVE
+                        if (statusElement.textContent) {
+                            dayCellContent.appendChild(statusElement);
+                        }
+
                         const events = [];
                         $.each(data['serviceMinutes'], function(index, item) {
                             if (item.day === formattedDate) {
                                 events.push({
-                                    // title: formatMinutes(item.total_difference_in_minutes),
                                     title: `${item.first_sla_time_in} - ${item.last_sla_time_out}`,
                                     start: formattedDate,
-                                    backgroundColor: 'transparent',
-                                    borderColor: 'transparent',
-                                    textColor: '#1fb935',
+                                    backgroundColor: '#1fb935',
+                                    borderColor: '#1fb935',
+                                    textColor: '#fff',
                                 });
                             }
                         });
+
                         if (info.isToday) {
                             info.el.classList.add('today');
                         }
+
                         if (events.length > 0) {
                             calendar1.addEventSource(events);
                         }
@@ -448,7 +491,6 @@
                                     MESSAGE_ERROR);
                             }
                         });
-
                     },
                     eventsSet: function() {
                         setTimeout(() => {
@@ -472,18 +514,36 @@
                         const formattedDate = info.date.toLocaleDateString('en-CA');
                         const dateNumberElement = info.el.querySelector(
                             '.fc-daygrid-day-number');
+                        const dayCellContent = info.el.querySelector(
+                            '.fc-daygrid-day-frame');
+
+                        // Create a container for the status text
+                        const statusElement = document.createElement('div');
+                        statusElement.style.position = 'absolute';
+                        statusElement.style.bottom = '5px';
+                        statusElement.style.left = '0';
+                        statusElement.style.right = '0';
+                        statusElement.style.textAlign = 'center';
+                        statusElement.style.fontSize = '10px';
+                        statusElement.style.fontWeight = 'bold';
+                        statusElement.style.textTransform = 'uppercase';
                         $.each(data['emmployee_service_trisections_next'], function(
                             index, item) {
                             if (item.date === formattedDate) {
+                                console.log(item);
                                 if (item.is_off === 1) {
                                     info.el.classList.add('off-day');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent = 'DAY OFF';
+                                    statusElement.style.color = '#fff';
                                 }
                                 if (item.is_leave === 1) {
                                     info.el.classList.add('emp-leave');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
+                                    statusElement.textContent = 'ON LEAVE';
+                                    statusElement.style.color = '#fff';
                                 }
                                 if (item.is_not_available === 1) {
                                     info.el.classList.add('not-available');
@@ -498,6 +558,9 @@
                                 }
                             }
                         });
+                        if (statusElement.textContent) {
+                            dayCellContent.appendChild(statusElement);
+                        }
                         const events2 = [];
                         $.each(data['serviceMinutesNextMounth'], function(index, item) {
                             if (item.day === formattedDate) {
@@ -517,6 +580,60 @@
                         if (events2.length > 0) {
                             calendar2.addEventSource(events2);
                         }
+                    },
+                                        dateClick: function(info) {
+
+                        $('#loader').show()
+                        let department_id = @json($department_id);
+                        let date = info.dateStr
+                        let airport_id = $('#airport').find(":selected").val()
+                        let airport_name = $('#airport').find(":selected").text();
+                        let employee_name = @json($employee_name);
+                        let employee_id = @json($employee_id);
+                        $.ajax({
+                            url: "{{ url('api/staff-watch/view-flight-staff-details') }}",
+                            method: 'GET',
+                            data: {
+                                'employee_id': employee_id,
+                                'employee_name': employee_name,
+                                'department_id': department_id,
+                                'date': date,
+                                'airport_id': airport_id,
+                                'airport_name': airport_name
+                            },
+                            success: function(data) {
+                                $("#viewStafffFormBody").html(data);
+                                $('select[data-control="select2"]').each(
+                                    function() {
+                                        $(this).select2({
+                                            dropdownParent: $(
+                                                '.viewStaffModalMain'
+                                            ),
+                                            closeOnSelect: $(
+                                                this).data(
+                                                'close-on-select'
+                                            ) === true,
+                                            placeholder: $(this)
+                                                .data(
+                                                    'placeholder'
+                                                ),
+                                            allowClear: $(this)
+                                                .data(
+                                                    'allow-clear'
+                                                ) === true
+                                        });
+                                    });
+                                $('#loader').hide();
+                            },
+                            error: function(xhr, status, error) {
+                                $('#loader').hide();
+                                var errorMessage = xhr.responseJSON && xhr
+                                    .responseJSON.message ? xhr.responseJSON
+                                    .message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage,
+                                    MESSAGE_ERROR);
+                            }
+                        });
                     },
                     eventsSet: function() {
                         setTimeout(() => {
