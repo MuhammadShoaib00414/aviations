@@ -772,7 +772,6 @@ class StaffWatchController extends Controller
                             </span>";
             }
         }
-
         $display = "<div style='font-size: 8px;' class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
 
         return $display;
@@ -785,6 +784,7 @@ class StaffWatchController extends Controller
             $display = "<span></span><span style='font-size: 8px; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
 
             if ($minutesDifference > 140 && $condition_name) {
+
 
                 $displayClass = $condition_name ? 'd-block' : 'd-flex';
                 $display = "<span class='{$displayClass}'>
@@ -803,10 +803,10 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
                                 <span class='ms-2'>{$abbr}</span>
-                            </span>              
+                            </span>
                             <span style='font-size: 8px;'>
                                 <span class='d-block text-center'>{$displayStdSta}</span>
-                            </span>                  
+                            </span>
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             }
             //  elseif($minutesDifference <= 60 ){
@@ -834,10 +834,10 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
                                 <span class='ms-2'>{$abbr}</span>
-                            </span>              
+                            </span>
                             <span style='font-size: 8px;'>
                                 <span class='d-block text-center'>{$displayStdSta}</span>
-                            </span>                  
+                            </span>
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } elseif ($minutesDifference <= 90 && $minutesDifference > 50) {
                 $display = "<span style='font-size: 8px;'>
@@ -846,18 +846,18 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
                             </div>
                                 <span class='ms-2'>{$abbr}</span>
-                            </span>              
-                                
+                            </span>
+
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } elseif ($minutesDifference <= 50 && $minutesDifference > 40) {
                 $display = "<span style='font-size: 8px;'>
                             <div class='d-flex'>
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-                                
+
                             </div>
                                 <span  class='ms-2'>{$abbr}</span>
-                            </span>              
-                                
+                            </span>
+
                             <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
             } elseif ($minutesDifference <= 40 && $minutesDifference > 30) {
                 $display = "<span style='font-size: 8px;width: 100%;'>
@@ -865,7 +865,7 @@ class StaffWatchController extends Controller
                                 <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
                                 <span class='ms-0.5 mt-1 ps-1 pe-1 d-block text-end fw-bold'>{$flight_info}</span>
                             </div>
-                                
+
                                  <div class='d-flex justify-content-between px-2'>
                                     <span >{$abbr} </span>
                                     <span >{$aircraft_type_name}</span>
@@ -1333,6 +1333,7 @@ class StaffWatchController extends Controller
 
         return $regularOffDays;
     }
+
     public function getEmployeeShift(Request $request)
     {
         $validated = $request->validate([
@@ -1752,8 +1753,8 @@ class StaffWatchController extends Controller
                         'start_date'    => $start_datetime,
                         'end_date'      => $unassigned_end_datetime,
                         "group"         => "<span class='tooltip-wrapper' tabindex='0'>
-                            <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
-                                
+                            <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>
+
                                 <a class='view-trigger' href='#'>
                                 <i class='fa fa-user'></i>
                                 </a>
@@ -4588,6 +4589,7 @@ class StaffWatchController extends Controller
         $this->generateTravelTimeForRows($airportId, $date);
         $this->updateShortRowsTo498($airportId, $date);
 
+
         $this->moveLofosToOneRow($airportId, $date);
         $this->updateTotalHoursByRow($airportId, $date);
 
@@ -6658,6 +6660,7 @@ class StaffWatchController extends Controller
         ]);
     }
     function updateShortRowsTo498($airportId, $date)
+
     {
         $rows = StaffSequence::with(['slaService.airlineSla', 'shift'])
             ->whereNotNull('row')
@@ -6883,7 +6886,7 @@ class StaffWatchController extends Controller
     //                             $continuousWorkSinceLastBreak = 0;
     //                         }
     //                         // Case 2: Exactly after 6h continuous (including short gaps)
-    //                         elseif ($continuousWorkSinceLastBreak >= 360 && 
+    //                         elseif ($continuousWorkSinceLastBreak >= 360 &&
     //                                $continuousWorkSinceLastBreak - $slaDuration <= 360) {
     //                             $hasBreak = true;
     //                             Log::info("Eligible: Break exactly after 6h continuous work");
@@ -7513,7 +7516,7 @@ class StaffWatchController extends Controller
     //     //     $service_id = $service->slaService->airlineSla->service_id;
 
     //     //     $availableEmployee = $get_new_emp->first(function ($emp) use ($airline_id, $service_id, $assignedEmployees) {
-    //     //         return !in_array($emp->id, $assignedEmployees) && 
+    //     //         return !in_array($emp->id, $assignedEmployees) &&
     //     //             $emp->user->staffAirlineServices()
     //     //                 ->where('airline_id', $airline_id)
     //     //                 ->where('service_id', $service_id)
@@ -8694,7 +8697,7 @@ class StaffWatchController extends Controller
     {
         $user = User::find($request->user_id); // or auth()->user()
         $device_token = $user->fcm_token;
-        // $device_token= 'eNvl_-NE_CxIpn7W6QGR6_:APA91bHiu5VOR2xESIHCJumQ-89P9kIJLKxZsg9EWrtEXad_yd5YQ-IA9TX4fm4uPdIe0_IfEUsZrDBqniBUeAtLFN4MLijunVVbRzCyJjMJU40fHVBPMCE';        
+        // $device_token= 'eNvl_-NE_CxIpn7W6QGR6_:APA91bHiu5VOR2xESIHCJumQ-89P9kIJLKxZsg9EWrtEXad_yd5YQ-IA9TX4fm4uPdIe0_IfEUsZrDBqniBUeAtLFN4MLijunVVbRzCyJjMJU40fHVBPMCE';
         $response = $this->firebaseService->sendNotification('Hello Users', 'This is a test notification for all users.', $device_token);
         return response()->json($response);
     }
