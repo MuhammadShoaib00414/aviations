@@ -1490,7 +1490,6 @@ class StaffWatchController extends Controller
 
                     // $employee_name    = $employee->first_name . ' ' . $employee->last_name;
                     $department_id  = $employee->department_id ?? 0;
-                    $employeeId = Crypt::encrypt($employee->id);
 
                     $formattedTime = $this->formatDecimalHoursToTime($roster_service->total_hours); // if inside the same class
                     $formattedworktime = $this->formatDecimalHoursToTime($roster_service->working_hours); // if inside the same class
@@ -1619,15 +1618,17 @@ class StaffWatchController extends Controller
                 $total_time = $total_time ?? 0;
                 $total_gap = $total_gap ?? 0;
                 $total_working_Hours = $total_working_Hours ?? 0;
+                $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
+
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                     // "group"      => "<span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}' >{$employee_name}</span>",
-                    "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
-
                     // "group"         => "<span class='tooltip-wrapper' tabindex='0'>
                     //         <span data-id='{$row_id}' data-uname='{$employee_name}' class='color-green context-menu-two {$line_type}' >{$employee_name}</span>  
                     //         ",
+                            "group" => "<a {$group} class='color-green' target='_blank' href=" .  ">{$employee_name}</a>",
+
                     'className'  => $abbr,
                     'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_terminal='{$roster_service->is_travel}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
@@ -4588,7 +4589,7 @@ class StaffWatchController extends Controller
         $this->generateBreaksForRows($airportId, $date);
 
         $this->generateTravelTimeForRows($airportId, $date);
-$this->updateShortRowsTo498($airportId, $date);
+        $this->updateShortRowsTo498($airportId, $date);
 
         $this->moveLofosToOneRow($airportId, $date);
         $this->updateTotalHoursByRow($airportId, $date);
