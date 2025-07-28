@@ -6452,27 +6452,49 @@ $this->updateShortRowsTo498($airportId, $date);
             ->keyBy('row');
 
         // Get available employees by work type priority
-        $employeeTypes = [
+        // $employeeTypes = [
+        //     'Full Time (F)' => Employee::where('work_type', 'Full Time (F)')
+        //         ->where('is_active', 1)
+        //         ->whereHas('staffAirlineServices', fn($q) => $q->where('airport_id', $airportId)->whereNotNull('service_id'))
+        //         ->get(),
+
+        //     'Part Time (P)' => Employee::where('work_type', 'Part Time (P)')
+        //         ->where('is_active', 1)
+        //         ->whereHas('staffAirlineServices', fn($q) => $q->where('airport_id', $airportId)->whereNotNull('service_id'))
+        //         ->get(),
+
+        //     'Mini Jobber (M)' => Employee::where('work_type', 'Mini Jobber (M)')
+        //         ->where('is_active', 1)
+        //         ->whereHas('staffAirlineServices', fn($q) => $q->where('airport_id', $airportId)->whereNotNull('service_id'))
+        //         ->get(),
+
+        //     'Student (S)' => Employee::where('work_type', 'Student (S)')
+        //         ->where('is_active', 1)
+        //         ->whereHas('staffAirlineServices', fn($q) => $q->where('airport_id', $airportId)->whereNotNull('service_id'))
+        //         ->get()
+        // ];
+         $employeeTypes = [
             'Full Time (F)' => Employee::where('work_type', 'Full Time (F)')
                 ->where('is_active', 1)
-                ->whereHas('staffAirlineServices', fn($q) => $q->where('airport_id', $airportId)->whereNotNull('service_id'))
+                ->where('airport_id', $airportId)
                 ->get(),
 
             'Part Time (P)' => Employee::where('work_type', 'Part Time (P)')
                 ->where('is_active', 1)
-                ->whereHas('staffAirlineServices', fn($q) => $q->where('airport_id', $airportId)->whereNotNull('service_id'))
+                ->where('airport_id', $airportId)
                 ->get(),
 
             'Mini Jobber (M)' => Employee::where('work_type', 'Mini Jobber (M)')
                 ->where('is_active', 1)
-                ->whereHas('staffAirlineServices', fn($q) => $q->where('airport_id', $airportId)->whereNotNull('service_id'))
+                ->where('airport_id', $airportId)
                 ->get(),
 
             'Student (S)' => Employee::where('work_type', 'Student (S)')
                 ->where('is_active', 1)
-                ->whereHas('staffAirlineServices', fn($q) => $q->where('airport_id', $airportId)->whereNotNull('service_id'))
-                ->get()
+                ->where('airport_id', $airportId)
+                ->get(),
         ];
+
 
         $assignments = [];
         $unassignedRows = [];
