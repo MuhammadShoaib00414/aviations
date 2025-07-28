@@ -2264,6 +2264,7 @@
                 if (response.success === false) {
                     return;
                 }
+                console.log(ptsData);
 
                 (async () => {
                     try {

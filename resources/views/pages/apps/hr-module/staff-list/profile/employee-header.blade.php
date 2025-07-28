@@ -357,6 +357,7 @@
                                     $positions = DB::table('positions')
                                         ->where('id', $employeesReportingTo->designation_id)
                                         ->select('name')
+                                         ->whereNull('deleted_at')
                                         ->first();
                                 }
                             @endphp
