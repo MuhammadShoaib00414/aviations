@@ -316,7 +316,7 @@ class UserController extends Controller
 
     public function updateProfileData(Request $request)
     {
-
+//      dd($request->all());
         $validator = \Validator::make(
             $request->all(),
             [

@@ -2612,3 +2612,93 @@ Route::get('/scrape-flight-position/{flight_info}/{flight_id}/{call_sign?}', fun
         ], 500);
     }
 })->name('scrape.flight.position');
+
+// Test route for callsign functionality
+Route::get('/test-callsign/{callsign?}', function ($callsign = 'DAL123') {
+    try {
+        $curl = curl_init();
+        curl_setopt_array($curl, [
+            CURLOPT_URL => "https://flightradar24-com.p.rapidapi.com/v2/flights/search?query={$callsign}",
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => "",
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => [
+                "x-rapidapi-host: flightradar24-com.p.rapidapi.com",
+                // paid key
+                "x-rapidapi-key: 550a1cda1fmsh2b9e04f44b24353p104a7cjsn52fc97fc0488"
+                // free key
+                // "x-rapidapi-key: d55f1e3125msh941df03a21296c3p155fd1jsn93fb7c1fdf12"
+            ],
+        ]);
+
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+        curl_close($curl);
+        
+        if ($err) {
+            Log::error("Flight scraping error for callsign {$callsign}: $err");
+            return response()->json([
+                'success' => false,
+                'error' => $err,
+                'callsign' => $callsign
+            ], 500);
+        }
+        
+        $data = json_decode($response, true);
+        
+        
+        // Parse and format the response
+        $flights = [];
+        if (isset($data['result']) && isset($data['result']['response']) && isset($data['result']['response']['data'])) {
+            foreach ($data['result']['response']['data'] as $flight) {
+                $flights[] = [
+                    'callsign' => $flight['identification']['callsign'] ?? null,
+                    'flight_number' => $flight['identification']['number']['default'] ?? null,
+                    'aircraft_type' => $flight['aircraft']['model']['code'] ?? null,
+                    'aircraft_registration' => $flight['aircraft']['registration'] ?? null,
+                    'airline' => [
+                        'name' => $flight['airline']['name'] ?? null,
+                        'icao' => $flight['airline']['code']['icao'] ?? null,
+                        'iata' => $flight['airline']['code']['iata'] ?? null,
+                    ],
+                    'origin' => [
+                        'airport' => $flight['airport']['origin']['name'] ?? null,
+                        'iata' => $flight['airport']['origin']['code']['iata'] ?? null,
+                        'icao' => $flight['airport']['origin']['code']['icao'] ?? null,
+                    ],
+                    'destination' => [
+                        'airport' => $flight['airport']['destination']['name'] ?? null,
+                        'iata' => $flight['airport']['destination']['code']['iata'] ?? null,
+                        'icao' => $flight['airport']['destination']['code']['icao'] ?? null,
+                    ],
+                    'status' => $flight['status']['text'] ?? null,
+                    'scheduled_departure' => $flight['time']['scheduled']['departure'] ?? null,
+                    'scheduled_arrival' => $flight['time']['scheduled']['arrival'] ?? null,
+                    'actual_departure' => $flight['time']['real']['departure'] ?? null,
+                    'actual_arrival' => $flight['time']['real']['arrival'] ?? null,
+                ];
+            }
+        }
+        
+        return response()->json([
+            'success' => true,
+            'callsign' => $callsign,
+            'total_flights' => count($flights),
+            'flights' => $flights,
+            'raw_response' => $data // For debugging
+        ]);
+        
+    } catch (\Exception $e) {
+        Log::error("Test callsign error: " . $e->getMessage());
+        return response()->json([
+            'success' => false,
+            'error' => $e->getMessage(),
+            'callsign' => $callsign
+        ], 500);
+    }
+})->name('test.callsign');
+
+
