@@ -34,7 +34,14 @@ div.timeline-frame div.SVC-C,
 }
 div.timeline-frame div.leave,
 .leave {
-    background: #656565;
+    background: rgb(231 127 127);
+    padding: 0 !important;
+    border-width: 0 !important;
+}
+
+div.timeline-frame div.office-duty,
+.office-duty {
+    background: #8ebd0e;
     padding: 0 !important;
     border-width: 0 !important;
 }
@@ -771,6 +778,7 @@ div.timeline-frame div.leave,
 
                 timeline.setVisibleChartRange(formatDateString(start_date), formatDateString(end_date));
                 timeline.redraw();
+                location.reload();
             });
             $(document).on('click', '#manual_entry', function(e) {
                 e.preventDefault();

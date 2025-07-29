@@ -10,7 +10,7 @@
         <style>
             .day_off,
             div.timeline-frame div.day_off {
-                background: #ffcfce;
+                background: rgb(240, 166, 64);
                 border-width: 0 !important;
                 padding: 0 !important;
             }

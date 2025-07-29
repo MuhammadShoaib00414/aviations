@@ -4382,9 +4382,17 @@ class FlightCommController extends Controller
             if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
                 return null;
             }
+            $departureAirport = Airport::where('id',$item->departure_airport_id)->select('id','iata_code')->first();
+            $arrivalAirport = Airport::where('id',$item->arrival_airport_id)->select('id','iata_code')->first();
 
+            return [
+                'id' => $item->id,
+                'flight_info' => $item->flight_info,
+                'departure_airport' => $departureAirport?->iata_code,
+                'arrival_airport' => $arrivalAirport?->iata_code,
+            ];
 
-            return $item;
+//            return $item;
         })->filter()->values();
 
 

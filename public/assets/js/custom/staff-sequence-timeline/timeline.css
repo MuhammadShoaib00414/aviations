@@ -798,7 +798,7 @@ div.timeline-frame div.unassigned {
 }
 .day_off,
 div.timeline-frame div.day_off {
-    background: #ffcfce;
+    background: rgb(240, 166, 64);
     border-width: 0 !important;
     padding: 0 !important;
 }
@@ -816,7 +816,7 @@ div.timeline-frame div.leave {
 }
 .GTMP,
 div.timeline-frame div.GTMP {
-    background: #6e823d;
+    background: #ff0000;
     border-width: 0 !important;
     padding: 0 !important;
 }
