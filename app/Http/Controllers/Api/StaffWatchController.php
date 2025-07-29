@@ -1535,7 +1535,10 @@ class StaffWatchController extends Controller
                     } 
                     elseif($roster_service->row == 491){
                     $employee_name = 'GBAG';
-                    }                                           
+                    }   
+                    elseif($roster_service->row == 490){
+                    $employee_name = 'SVC-C';
+                    }                                          
 
                     // . ' (T.H: ' . $formattedTime . ')' . ' (T.G: ' . $formattedGapTime . ')' . ' (W.H: ' . $formattedworktime . ')';
                     $total_time = $formattedTime;
@@ -4650,7 +4653,8 @@ class StaffWatchController extends Controller
         75 => 492,
         81 => 491,
         34 => 497,  // Keeping your previous mappings
-        35 => 496   // Keeping your previous mappings
+        35 => 496,  // Keeping your previous mappings
+        82 => 490,
     ];
 
     // Group IDs by their target rows
@@ -4659,11 +4663,15 @@ class StaffWatchController extends Controller
         $updates[$targetRow] = [];
     }
 
-    // Collect IDs for each target row
-    foreach ($records as $record) {
-        $serviceId = optional($record->slaService->airlineSla)->service_id;
-        
-        if (isset($serviceMappings[$serviceId])) {
+       foreach ($records as $record) {
+        // Safely get the service ID
+        $serviceId = null;
+        if ($record->slaService && $record->slaService->airlineSla) {
+            $serviceId = $record->slaService->airlineSla->service_id;
+        }
+
+        // If we got a service ID and it's in our mappings
+        if ($serviceId && isset($serviceMappings[$serviceId])) {
             $targetRow = $serviceMappings[$serviceId];
             $updates[$targetRow][] = $record->id;
         }
@@ -5988,7 +5996,7 @@ class StaffWatchController extends Controller
         $rows = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotNull('row')
-            ->whereNotIn('row', [300, 499])
+            ->whereNotIn('row', [498,300,499,495,494,493,492,491,497,496,490])
             ->where('shift_id', '!=', 11)
             ->where('is_travel', '!=', true)
             // ->where('is_break', '!=', true)
@@ -6675,7 +6683,7 @@ class StaffWatchController extends Controller
         $rows = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotNull('row')
-            ->whereNotIn('row', [300, 499,495,494,493,492,491,497,496,498]) // Exclude special rows
+            ->whereNotIn('row', [300, 499,495,494,493,492,491,497,496,498,490]) // Exclude special rows
             ->select('row', 'total_hours')
             ->groupBy('row', 'total_hours') // Group by both to get unique rows
             ->get()
