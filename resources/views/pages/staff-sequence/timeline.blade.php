@@ -167,54 +167,54 @@ div.timeline-frame div.SVC-C,
                 Time Now: <span class="timeNow" id="timeNow" style="color: #ff0400"></span>
             </h4>
         </div>
-        <div class="row justify-content-end rounded"
-            style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
+        <div style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
+            <div class="row justify-content-between rounded">
+                <div class="col-lg-3 col-xl-3 col-sm-12 d-flex">
+                    <div class="upperDateCol mt-1">
+                        <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
+                            <div class="input-group input-group-sm upperDate">
+                                <span class="input-group-text nextBtn"style="background: #016064d6 !important">
+                                    <button id="btn_prev_date" class="btn fw-bold p-0" type="button">
+                                        {!! getSvgIcon('duotune/arrows/arr022.svg', 'svg-icon svg-icon-light') !!}
+                                    </button>
+                                </span>
 
-            <div class="col-lg-2 col-xl-2 col-sm-12 px-0 d-flex justify-content-center">
-                <div class="upperDateCol mt-1">
-                    <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
-                        <div class="input-group input-group-sm upperDate">
-                            <span class="input-group-text nextBtn"style="background: #016064d6 !important">
-                                <button id="btn_prev_date" class="btn fw-bold p-0" type="button">
-                                    {!! getSvgIcon('duotune/arrows/arr022.svg', 'svg-icon svg-icon-light') !!}
-                                </button>
-                            </span>
-
-                            <input
-                                class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
-                                value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
-                            {{-- <input
+                                <input
+                                    class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
+                                    value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
+                                {{-- <input
                                 class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
                                 value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text"> --}}
 
-                            <span class="input-group-text rounded-end nextBtn" style="background: #016064d6 !important">
-                                <button id="btn_next_date" class="btn fw-bold p-0" type="button">
-                                    {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
-                                </button>
-                            </span>
-                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit"
-                                style="background: #016064d6 !important" value="submit">Submit</button>
-                        </div>
-                    </form>
-
-                </div>
-            </div>
-            <div class="col-lg-7 col-xl-7 col-sm-12 mt-md-2 displaynone">
-                <div class="d-flex flex-row weeklyDates">
-                    <div class="d-flex gap-4 justify-content-center flex-grow-1">
-                        @foreach ($dates as $date)
-                            <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2' : '' }}"
-                                style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6;">
-                                <a href="#" class="custom_date_selector" id="{{ $date }}"
-                                    style="color:#016064d6">
-                                    <p class="m-0 p-0 fw-bold">{{ $date }}</p>
-                                </a>
+                                <span class="input-group-text rounded-end nextBtn"
+                                    style="background: #016064d6 !important">
+                                    <button id="btn_next_date" class="btn fw-bold p-0" type="button">
+                                        {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
+                                    </button>
+                                </span>
+                                <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit"
+                                    style="background: #016064d6 !important" value="submit">Submit</button>
                             </div>
-                        @endforeach
+                        </form>
+
                     </div>
                 </div>
-            </div>
-            {{-- <div class=" col-lg-2 col-xl-2 my-2 col-sm-6 ">
+                <div class="col-lg-6 col-xl-6 col-sm-12 displaynone">
+                    <div class="d-flex flex-row weeklyDates">
+                        <div class="d-flex gap-4 justify-content-center flex-grow-1">
+                            @foreach ($dates as $date)
+                                <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2' : '' }}"
+                                    style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6;">
+                                    <a href="#" class="custom_date_selector" id="{{ $date }}"
+                                        style="color:#016064d6">
+                                        <p class="m-0 p-0 fw-bold">{{ $date }}</p>
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+                {{-- <div class=" col-lg-2 col-xl-2 my-2 col-sm-6 ">
                 <div class="input-group">
                     <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
                         @foreach ($departments as $department)
@@ -224,59 +224,33 @@ div.timeline-frame div.SVC-C,
                     <label class="user-label">Department</label>
                 </div> 
             </div> --}}
-            <div class=" col-lg-3 col-xl-3 px-0 my-2 col-sm-6">
-
-                <button id="autoEmployee" type="submit"
-                    class="submitButton h-35px submitButton-blue d-flex justify-content-center align-items-center float-end"
-                    style="width: 180px;">
-                    <i class="fa-solid fa-user-check me-2"></i> Allocate Employee
-                </button>
-
-                <!-- Generate Button -->
-                <button id="autoGenerate" type="submit"
-                    class="submitButton h-35px submitButton-green d-flex justify-content-center align-items-center float-end"
-                    style="width: 100px;">
-                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Staff Planning
-                </button>
-
-                <button id="" type="button"
-                    class="submitButton h-35px submitButton-red d-flex justify-content-center align-items-center float-end"
-                    style="width: 120px;">
-                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Emp Details
-                </button>
-                {{-- <div class="input-group">
-                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
-                        @foreach ($airlines as $airline)
-                            <option value="{{ $airline->id }}" class="airline-option" data-full-name="{{ $airline->full_name }}">
-                                <span>{{ $airline->full_name }}</span> 
-                            </option>
-                        @endforeach
-                    </select>
-                    <label class="user-label">Airline/Operator</label>
-                </div> --}}
-            </div>
-            <div class=" col-lg-1 col-xl-1 pe-0 my-2 col-sm-6 ">
-                <div class="input-group">
-                    <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
-                        <option value="" selected disabled>Select Airport</option>
-                        @foreach ($airports as $airport)
-                            <option value="{{ $airport->id }}" class="airport-option"
-                                data-icao="{{ $airport->icao_code ?? 'X' }}"
-                                data-iata="{{ $airport->iata_code ?? 'X' }}">
-                                <span>{{ $airport->iata_code ?? 'X' }}</span> |
-                                <span>{{ $airport->icao_code ?? 'X' }}</span>
-                            </option>
-                        @endforeach
-                    </select>
-                    <label class="user-label">Airport</label>
+                <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex justify-content-end">
+                    <div class="input-group w-150px">
+                        <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false"
+                            id="airport">
+                            <option value="" selected disabled>Select Airport</option>
+                            @foreach ($airports as $airport)
+                                <option value="{{ $airport->id }}" class="airport-option"
+                                    data-icao="{{ $airport->icao_code ?? 'X' }}"
+                                    data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                    <span>{{ $airport->iata_code ?? 'X' }}</span> |
+                                    <span>{{ $airport->icao_code ?? 'X' }}</span>
+                                </option>
+                            @endforeach
+                        </select>
+                        <label class="user-label">Airport</label>
+                    </div>
                 </div>
             </div>
+            {{-- <div class="row justify-content-end">
+               
+            </div> --}}
         </div>
-
     </div>
     <div class="row align-items-center align-self-center">
-
-        <div class="d-flex justify-content-between align-items-center w-100">
+        <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex float-end">
+        </div>
+        <div class="col-lg-6 col-xl-6 my-2 col-sm-6 d-flex justify-content-between align-items-center">
 
             <!-- <button id="resetCopy" type="submit" class="submitButton h-30px submitButton-red d-flex align-items-center">
     Reset <i class="fa-solid fa-copy ms-2"></i>
@@ -291,6 +265,25 @@ div.timeline-frame div.SVC-C,
             </select>
 
             <div></div>
+        </div>
+        <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex justify-content-end">
+
+            <button id="autoEmployee" type="submit"
+                class="submitButton h-30px submitButton-green d-flex justify-content-center align-items-center mx-1 w-125px">
+                Allocate Staff
+            </button>
+
+            <!-- Generate Button -->
+            <button id="autoGenerate" type="submit"
+                class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-125px">
+                Staff Planning
+            </button>
+
+            <button id="" type="button"
+                class="submitButton h-30px submitButton-info d-flex justify-content-center align-items-center ms-1 me-0"
+                style="width: 120px;">
+                Emp Details
+            </button>
         </div>
     </div>
     {{-- <div id="fleetwatch_message_block" style="clear: both"></div> --}}
