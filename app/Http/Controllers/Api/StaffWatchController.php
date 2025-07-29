@@ -1511,8 +1511,32 @@ class StaffWatchController extends Controller
                     $employee_name = 'Line ' . $roster_service->row;
                     if($roster_service->row == 499){
                     $employee_name = 'TRC';
-
                     }
+                    elseif($roster_service->row == 498){
+                    $employee_name = 'LOFO';
+                    }
+                    elseif($roster_service->row == 497){
+                    $employee_name = 'CKIN';
+                    }
+                    elseif($roster_service->row == 496){
+                    $employee_name = 'GATE';
+                    }
+                    elseif($roster_service->row == 495){
+                    $employee_name = 'C-COOR';
+                    }
+                    elseif($roster_service->row == 494){
+                    $employee_name = 'B-COOR';
+                    } 
+                    elseif($roster_service->row == 493){
+                    $employee_name = 'ARR-A';
+                    }
+                    elseif($roster_service->row == 492){
+                    $employee_name = 'LDCL';
+                    } 
+                    elseif($roster_service->row == 491){
+                    $employee_name = 'GBAG';
+                    }                                           
+
                     // . ' (T.H: ' . $formattedTime . ')' . ' (T.G: ' . $formattedGapTime . ')' . ' (W.H: ' . $formattedworktime . ')';
                     $total_time = $formattedTime;
                     $total_gap = $formattedGapTime;
@@ -4595,7 +4619,8 @@ class StaffWatchController extends Controller
         $this->generateBreaksForRows($airportId, $date);
 
         $this->generateTravelTimeForRows($airportId, $date);
-        // $this->updateShortRowsTo498($airportId, $date);
+        $this->updateShortRowsTo498($airportId, $date);
+        $this->rowForEachSla($airportId, $date);
 
         $this->moveLofosToOneRow($airportId, $date);
         $this->updateTotalHoursByRow($airportId, $date);
@@ -4605,6 +4630,52 @@ class StaffWatchController extends Controller
         return response()->json([
             'message' => 'Staff sequences assigned to rows without overlaps ()',
         ]);
+    }
+        public function rowForEachSla($airportId, $date)
+    {
+  // Get all records in row 498 with their service relationships
+    $records = StaffSequence::with('slaService.airlineSla')
+        ->where('airport_id', $airportId)
+        ->whereDate('date', $date)
+        ->where('row', 498)
+        ->where('is_info', false)
+        ->get();
+
+    // Define service to row mappings
+    $serviceMappings = [
+        77 => 495,
+        76 => 494,
+        78 => 493,
+        75 => 492,
+        81 => 491,
+        34 => 497,  // Keeping your previous mappings
+        35 => 496   // Keeping your previous mappings
+    ];
+
+    // Group IDs by their target rows
+    $updates = [];
+    foreach ($serviceMappings as $serviceId => $targetRow) {
+        $updates[$targetRow] = [];
+    }
+
+    // Collect IDs for each target row
+    foreach ($records as $record) {
+        $serviceId = optional($record->slaService->airlineSla)->service_id;
+        
+        if (isset($serviceMappings[$serviceId])) {
+            $targetRow = $serviceMappings[$serviceId];
+            $updates[$targetRow][] = $record->id;
+        }
+    }
+
+    // Process updates in batches
+    foreach ($updates as $targetRow => $ids) {
+        if (!empty($ids)) {
+            StaffSequence::whereIn('id', $ids)
+                ->update(['row' => $targetRow]);
+        }
+    }
+
     }
     public function checkAndRemoveExcessSlaGaps($airportId, $date)
     {
