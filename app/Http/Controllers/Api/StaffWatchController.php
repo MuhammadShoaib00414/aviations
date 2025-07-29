@@ -107,13 +107,14 @@ class StaffWatchController extends Controller
             ->where('status', '1')
             ->get();
 
+        $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+
         $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffAirports', 'offDays'])
             ->where('airport_id', $airportId_id)
             ->where('is_active', 1)
+            ->whereNotIn('name', $excludedNames)
             ->orderBy('name')
-            // ->where('id', 565)
             ->get();
-
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $i = 0;
