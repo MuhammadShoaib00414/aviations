@@ -226,8 +226,7 @@ div.timeline-frame div.SVC-C,
             </div> --}}
                 <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex justify-content-end">
                     <div class="input-group w-150px">
-                        <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false"
-                            id="airport">
+                        {{-- <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
                             <option value="" selected disabled>Select Airport</option>
                             @foreach ($airports as $airport)
                                 <option value="{{ $airport->id }}" class="airport-option"
@@ -237,7 +236,19 @@ div.timeline-frame div.SVC-C,
                                     <span>{{ $airport->icao_code ?? 'X' }}</span>
                                 </option>
                             @endforeach
-                        </select>
+                        </select> --}}
+                         <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
+                         <option value="" disabled>Select Airport</option>
+                         @foreach ($airports as $index => $airport)
+                             <option value="{{ $airport->id }}" class="airport-option"
+                                 data-icao="{{ $airport->icao_code ?? 'X' }}"
+                                 data-iata="{{ $airport->iata_code ?? 'X' }}"
+                                 {{ $index === 0 ? 'selected' : '' }}>
+                                 <span>{{ $airport->iata_code ?? 'X' }}</span> |
+                                 <span>{{ $airport->icao_code ?? 'X' }}</span>
+                             </option>
+                         @endforeach
+                     </select>
                         <label class="user-label">Airport</label>
                     </div>
                 </div>
