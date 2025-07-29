@@ -266,7 +266,7 @@ div.timeline-frame div.SVC-C,
 
             <div></div>
         </div>
-        <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex float-end">
+        <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex justify-content-end">
 
             <button id="autoEmployee" type="submit"
                 class="submitButton h-30px submitButton-green d-flex justify-content-center align-items-center mx-1 w-125px">
