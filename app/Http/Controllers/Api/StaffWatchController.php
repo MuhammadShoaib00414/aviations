@@ -1536,6 +1536,7 @@ class StaffWatchController extends Controller
                     elseif($roster_service->row == 491){
                     $employee_name = 'GBAG';
                     }                                           
+
                     // . ' (T.H: ' . $formattedTime . ')' . ' (T.G: ' . $formattedGapTime . ')' . ' (W.H: ' . $formattedworktime . ')';
                     $total_time = $formattedTime;
                     $total_gap = $formattedGapTime;
