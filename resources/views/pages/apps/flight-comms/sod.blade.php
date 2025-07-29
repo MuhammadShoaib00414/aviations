@@ -316,35 +316,33 @@
                                           ->first();
                         @endphp
 
-
-
                         <tr class="bgLightYellow ">
                             <td class="fw-bold d-flex justify-content-center fs-6">
                                 <div style="background: {{ $dataService->color ?? '' }}; border-width: 0 !important; padding: 0 !important;"
-                                     class="text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center">
+                                     class="text-white rounded h-25px fs-7 d-flex w-90px justify-content-center align-items-center text-center">
                                     {{$flight->abbr}}
                                 </div>
                             </td>
                             <td class="fw-bold text-center fs-6"
                                 style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                 <span
-                                    class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 me-0">SLA</span>
-                                <span class="label fw-bold fs-9 text-dark ps-0">
+                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-8 me-0" style="border-radius: 0.2rem;">SLA</span>
+                                <span class="label fw-bold fs-8 text-dark ps-0">
                                    {{dateTimeFormate($times['startTime'],'d M Y H:i')}}
                                 </span>
                             </td>
-                            <td class="fw-bold text-center fs-6"
+                            <td class="fw-bold text-center fs-8"
                                 style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                 <span
-                                    class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 me-0">SLA</span>
-                                <span class="label fw-bold fs-9 text-dark ps-0">
+                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-8 me-0" style="border-radius: 0.2rem;">SLA</span>
+                                <span class="label fw-bold fs-8 text-dark ps-0">
                                     {{ dateTimeFormate($times['endTime'],'d M Y H:i') }}
                                 </span>
                             </td>
                             <td class="fw-bold text-center fs-6"
                                 style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
 
-                                <span class="label fw-bold fs-9 text-dark ps-0">
+                                <span class="label fw-bold fs-8 text-dark ps-0">
                                     {{ \Carbon\Carbon::createFromFormat('H:i', dateTimeFormate($times['startTime'], 'H:i'))->diff(\Carbon\Carbon::createFromFormat('H:i', dateTimeFormate($times['endTime'], 'H:i')))->format('%H:%I') }}
                                 </span>
                             </td>
