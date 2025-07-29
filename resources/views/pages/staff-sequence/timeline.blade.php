@@ -226,8 +226,7 @@ div.timeline-frame div.SVC-C,
             </div> --}}
                 <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex justify-content-end">
                     <div class="input-group w-150px">
-                        <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false"
-                            id="airport">
+                        {{-- <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
                             <option value="" selected disabled>Select Airport</option>
                             @foreach ($airports as $airport)
                                 <option value="{{ $airport->id }}" class="airport-option"
@@ -237,7 +236,19 @@ div.timeline-frame div.SVC-C,
                                     <span>{{ $airport->icao_code ?? 'X' }}</span>
                                 </option>
                             @endforeach
-                        </select>
+                        </select> --}}
+                         <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
+                         <option value="" disabled>Select Airport</option>
+                         @foreach ($airports as $index => $airport)
+                             <option value="{{ $airport->id }}" class="airport-option"
+                                 data-icao="{{ $airport->icao_code ?? 'X' }}"
+                                 data-iata="{{ $airport->iata_code ?? 'X' }}"
+                                 {{ $index === 0 ? 'selected' : '' }}>
+                                 <span>{{ $airport->iata_code ?? 'X' }}</span> |
+                                 <span>{{ $airport->icao_code ?? 'X' }}</span>
+                             </option>
+                         @endforeach
+                     </select>
                         <label class="user-label">Airport</label>
                     </div>
                 </div>
@@ -266,7 +277,7 @@ div.timeline-frame div.SVC-C,
 
             <div></div>
         </div>
-        <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex float-end">
+        <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex justify-content-end">
 
             <button id="autoEmployee" type="submit"
                 class="submitButton h-30px submitButton-green d-flex justify-content-center align-items-center mx-1 w-125px">
@@ -824,18 +835,18 @@ div.timeline-frame div.SVC-C,
                 handleDragAndDropSidebar(".timeline-groups-text");
                 handleTooltip();
 
-                setTimeout(() => {
-                    toggleClassOnScrollDirection({
-                        selector: '.crName2',
-                        className: '_',
-                        threshold: 220
-                    });
-                    toggleClassOnScrollDirection({
-                        selector: '.s1',
-                        className: '_',
-                        threshold: 220
-                    });
-                }, 2000);
+                // setTimeout(() => {
+                //     toggleClassOnScrollDirection({
+                //         selector: '.crName2',
+                //         className: '_',
+                //         threshold: 220
+                //     });
+                //     toggleClassOnScrollDirection({
+                //         selector: '.s1',
+                //         className: '_',
+                //         threshold: 220
+                //     });
+                // }, 2000);
             });
             request.fail(function(jqXHR, textStatus) {
                 $('#loader').hide();
@@ -1788,84 +1799,84 @@ div.timeline-frame div.SVC-C,
 
 
 
-        function toggleClassOnScrollDirection({
-            selector,
-            className = 'active',
-            threshold = 0,
-            repeatClone = true
-        }) {
-            const original = document.querySelector(selector);
-            if (!original) {
-                console.warn(`Element not found for selector: ${selector}`);
-                return;
-            }
+        // function toggleClassOnScrollDirection({
+        //     selector,
+        //     className = 'active',
+        //     threshold = 0,
+        //     repeatClone = true
+        // }) {
+        //     const original = document.querySelector(selector);
+        //     if (!original) {
+        //         console.warn(`Element not found for selector: ${selector}`);
+        //         return;
+        //     }
 
-            let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
-            let clone = null;
-            let cloneInterval = null;
+        //     let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
+        //     let clone = null;
+        //     let cloneInterval = null;
 
-            const rect = original.getBoundingClientRect();
-            const leftPos = rect.left + window.scrollX;
-            const widthPos = rect.width;
+        //     const rect = original.getBoundingClientRect();
+        //     const leftPos = rect.left + window.scrollX;
+        //     const widthPos = rect.width;
 
-            const createClone = () => {
-                const newClone = original.cloneNode(true); // deep clone
-                newClone.classList.add(className);
-                newClone.classList.add('isclone');
-                newClone.style.position = 'fixed';
-                newClone.style.top = '0';
-                newClone.style.left = `${leftPos}px`;
-                newClone.style.width = `${widthPos}px`;
-                newClone.style.zIndex = '100';
-                newClone.style.color = 'red';
-                newClone.style.overflow = 'hidden';
-                newClone.style.pointerEvents = 'none';
-                document.body.appendChild(newClone);
-            };
+        //     const createClone = () => {
+        //         const newClone = original.cloneNode(true); // deep clone
+        //         newClone.classList.add(className);
+        //         newClone.classList.add('isclone');
+        //         newClone.style.position = 'fixed';
+        //         newClone.style.top = '0';
+        //         newClone.style.left = `${leftPos}px`;
+        //         newClone.style.width = `${widthPos}px`;
+        //         newClone.style.zIndex = '100';
+        //         newClone.style.color = 'red';
+        //         newClone.style.overflow = 'hidden';
+        //         newClone.style.pointerEvents = 'none';
+        //         document.body.appendChild(newClone);
+        //     };
 
-            const removeAllClones = () => {
-                document.querySelectorAll('.isclone').forEach(el => el.remove());
-                clone = null;
-            };
+        //     const removeAllClones = () => {
+        //         document.querySelectorAll('.isclone').forEach(el => el.remove());
+        //         clone = null;
+        //     };
 
-            window.addEventListener('scroll', () => {
-                const currentScroll = window.scrollY || document.documentElement.scrollTop;
+        //     window.addEventListener('scroll', () => {
+        //         const currentScroll = window.scrollY || document.documentElement.scrollTop;
 
-                if (currentScroll > lastScrollTop && currentScroll > threshold) {
-                    // Scrolling down - create a clone if it doesn't exist
-                    if (!clone) {
-                        clone = original.cloneNode(true);
-                        clone.classList.add(className);
-                        clone.classList.add('isclone');
-                        clone.style.position = 'fixed';
-                        clone.style.top = '0';
-                        clone.style.left = `${leftPos}px`;
-                        clone.style.width = `${widthPos}px`;
-                        clone.style.zIndex = '100';
-                        clone.style.color = 'red';
-                        clone.style.overflow = 'hidden';
-                        clone.style.pointerEvents = 'none';
-                        document.body.appendChild(clone);
+        //         if (currentScroll > lastScrollTop && currentScroll > threshold) {
+        //             // Scrolling down - create a clone if it doesn't exist
+        //             if (!clone) {
+        //                 clone = original.cloneNode(true);
+        //                 clone.classList.add(className);
+        //                 clone.classList.add('isclone');
+        //                 clone.style.position = 'fixed';
+        //                 clone.style.top = '0';
+        //                 clone.style.left = `${leftPos}px`;
+        //                 clone.style.width = `${widthPos}px`;
+        //                 clone.style.zIndex = '100';
+        //                 clone.style.color = 'red';
+        //                 clone.style.overflow = 'hidden';
+        //                 clone.style.pointerEvents = 'none';
+        //                 document.body.appendChild(clone);
 
-                        // Start interval cloning if enabled
-                        if (repeatClone && !cloneInterval) {
-                            cloneInterval = setInterval(() => {
-                                createClone();
-                            }, 100);
-                        }
-                    }
-                } else if (currentScroll <= threshold) {
-                    // Scrolling up or back to threshold - remove all clones
-                    removeAllClones();
+        //                 // Start interval cloning if enabled
+        //                 if (repeatClone && !cloneInterval) {
+        //                     cloneInterval = setInterval(() => {
+        //                         createClone();
+        //                     }, 100);
+        //                 }
+        //             }
+        //         } else if (currentScroll <= threshold) {
+        //             // Scrolling up or back to threshold - remove all clones
+        //             removeAllClones();
 
-                    if (cloneInterval) {
-                        clearInterval(cloneInterval);
-                        cloneInterval = null;
-                    }
-                }
+        //             if (cloneInterval) {
+        //                 clearInterval(cloneInterval);
+        //                 cloneInterval = null;
+        //             }
+        //         }
 
-                lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-            });
-        }
+        //         lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+        //     });
+        // }
     </script>
 @endpush

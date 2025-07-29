@@ -1029,21 +1029,21 @@ class StaffWatchController extends Controller
         //                         ->where('is_active', 1)
         //                     ->orderBy('first_name')
         //                     ->get();
+        $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+        
         $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'airport:id,iata_code,icao_code'])
             ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
                 $query->where('airline_id', $airline_id)
                     ->whereNotNull('service_id');
             })
-            // ->whereHas('user', function ($query) use ($airport_id) {
-            //     $query->where('airport_id', $airport_id); // base airport
-            // })
             ->whereHas('staffAirports', function ($query) use ($airline_id) {
                 $query->where('airline_id', $airline_id);
             })
+            ->whereNotIn('name', $excludedNames)
             ->where('is_active', 1)
             ->orderBy('first_name')
             ->get();
-        // dd($employees);
+
 
         return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
     }
@@ -1509,6 +1509,34 @@ class StaffWatchController extends Controller
                     $formattedGapTime = $this->formatMinutesToTime($roster_service->total_gap_minutes);
 
                     $employee_name = 'Line ' . $roster_service->row;
+                    if($roster_service->row == 499){
+                    $employee_name = 'TRC';
+                    }
+                    elseif($roster_service->row == 498){
+                    $employee_name = 'LOFO';
+                    }
+                    elseif($roster_service->row == 497){
+                    $employee_name = 'CKIN';
+                    }
+                    elseif($roster_service->row == 496){
+                    $employee_name = 'GATE';
+                    }
+                    elseif($roster_service->row == 495){
+                    $employee_name = 'C-COOR';
+                    }
+                    elseif($roster_service->row == 494){
+                    $employee_name = 'B-COOR';
+                    } 
+                    elseif($roster_service->row == 493){
+                    $employee_name = 'ARR-A';
+                    }
+                    elseif($roster_service->row == 492){
+                    $employee_name = 'LDCL';
+                    } 
+                    elseif($roster_service->row == 491){
+                    $employee_name = 'GBAG';
+                    }                                           
+
                     // . ' (T.H: ' . $formattedTime . ')' . ' (T.G: ' . $formattedGapTime . ')' . ' (W.H: ' . $formattedworktime . ')';
                     $total_time = $formattedTime;
                     $total_gap = $formattedGapTime;
@@ -1641,9 +1669,12 @@ class StaffWatchController extends Controller
         //     })
         //     ->where('is_active', 1)
         //     ->get();
-        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffAirports'])
+        $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+
+        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirports', 'offDays'])
             ->where('airport_id', $airport_id)
             ->where('is_active', 1)
+            ->whereNotIn('name', $excludedNames)
             ->orderBy('name')
             ->get();
 
@@ -4589,6 +4620,8 @@ class StaffWatchController extends Controller
 
         $this->generateTravelTimeForRows($airportId, $date);
         $this->updateShortRowsTo498($airportId, $date);
+        $this->rowForEachSla($airportId, $date);
+        $this->rowForlofo($airportId, $date);
 
         $this->moveLofosToOneRow($airportId, $date);
         $this->updateTotalHoursByRow($airportId, $date);
@@ -4598,6 +4631,92 @@ class StaffWatchController extends Controller
         return response()->json([
             'message' => 'Staff sequences assigned to rows without overlaps ()',
         ]);
+    }
+        public function rowForEachSla($airportId, $date)
+    {
+  // Get all records in row 498 with their service relationships
+    $records = StaffSequence::with('slaService.airlineSla')
+        ->where('airport_id', $airportId)
+        ->whereDate('date', $date)
+        ->where('row', 498)
+        ->where('is_info', false)
+        ->get();
+
+    // Define service to row mappings
+    $serviceMappings = [
+        77 => 495,
+        76 => 494,
+        78 => 493,
+        75 => 492,
+        81 => 491,
+        34 => 497,  // Keeping your previous mappings
+        35 => 496   // Keeping your previous mappings
+    ];
+
+    // Group IDs by their target rows
+    $updates = [];
+    foreach ($serviceMappings as $serviceId => $targetRow) {
+        $updates[$targetRow] = [];
+    }
+
+    // Collect IDs for each target row
+    foreach ($records as $record) {
+        $serviceId = optional($record->slaService->airlineSla)->service_id;
+        
+        if (isset($serviceMappings[$serviceId])) {
+            $targetRow = $serviceMappings[$serviceId];
+            $updates[$targetRow][] = $record->id;
+        }
+    }
+
+    // Process updates in batches
+    foreach ($updates as $targetRow => $ids) {
+        if (!empty($ids)) {
+            StaffSequence::whereIn('id', $ids)
+                ->update(['row' => $targetRow]);
+        }
+    }
+
+    }
+   public function rowForlofo($airportId, $date)
+    {
+  // Get all records in row 498 with their service relationships
+    $records = StaffSequence::with('slaService.airlineSla')
+        ->where('airport_id', $airportId)
+        ->whereDate('date', $date)
+        ->where('row', 499)
+        ->where('is_info', false)
+        ->get();
+
+    // Define service to row mappings
+    $serviceMappings = [
+        56 => 498,
+    ];
+
+    // Group IDs by their target rows
+    $updates = [];
+    foreach ($serviceMappings as $serviceId => $targetRow) {
+        $updates[$targetRow] = [];
+    }
+
+    // Collect IDs for each target row
+    foreach ($records as $record) {
+        $serviceId = optional($record->slaService->airlineSla)->service_id;
+        
+        if (isset($serviceMappings[$serviceId])) {
+            $targetRow = $serviceMappings[$serviceId];
+            $updates[$targetRow][] = $record->id;
+        }
+    }
+
+    // Process updates in batches
+    foreach ($updates as $targetRow => $ids) {
+        if (!empty($ids)) {
+            StaffSequence::whereIn('id', $ids)
+                ->update(['row' => $targetRow]);
+        }
+    }
+
     }
     public function checkAndRemoveExcessSlaGaps($airportId, $date)
     {
@@ -6556,7 +6675,7 @@ class StaffWatchController extends Controller
         $rows = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotNull('row')
-            ->whereNotIn('row', [300, 499]) // Exclude special rows
+            ->whereNotIn('row', [300, 499,495,494,493,492,491,497,496,498]) // Exclude special rows
             ->select('row', 'total_hours')
             ->groupBy('row', 'total_hours') // Group by both to get unique rows
             ->get()
@@ -6584,25 +6703,31 @@ class StaffWatchController extends Controller
         //         ->whereHas('staffAirlineServices', fn($q) => $q->where('airport_id', $airportId)->whereNotNull('service_id'))
         //         ->get()
         // ];
+        $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+
          $employeeTypes = [
             'Full Time (F)' => Employee::where('work_type', 'Full Time (F)')
                 ->where('is_active', 1)
                 ->where('airport_id', $airportId)
+                ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Part Time (P)' => Employee::where('work_type', 'Part Time (P)')
                 ->where('is_active', 1)
                 ->where('airport_id', $airportId)
+                ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Mini Jobber (M)' => Employee::where('work_type', 'Mini Jobber (M)')
                 ->where('is_active', 1)
                 ->where('airport_id', $airportId)
+                ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Student (S)' => Employee::where('work_type', 'Student (S)')
                 ->where('is_active', 1)
                 ->where('airport_id', $airportId)
+                ->whereNotIn('name', $excludedNames)
                 ->get(),
         ];
 
