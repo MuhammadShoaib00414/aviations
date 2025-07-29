@@ -4621,6 +4621,7 @@ class StaffWatchController extends Controller
         $this->generateTravelTimeForRows($airportId, $date);
         $this->updateShortRowsTo498($airportId, $date);
         $this->rowForEachSla($airportId, $date);
+        $this->rowForlofo($airportId, $date);
 
         $this->moveLofosToOneRow($airportId, $date);
         $this->updateTotalHoursByRow($airportId, $date);
@@ -4650,6 +4651,46 @@ class StaffWatchController extends Controller
         81 => 491,
         34 => 497,  // Keeping your previous mappings
         35 => 496   // Keeping your previous mappings
+    ];
+
+    // Group IDs by their target rows
+    $updates = [];
+    foreach ($serviceMappings as $serviceId => $targetRow) {
+        $updates[$targetRow] = [];
+    }
+
+    // Collect IDs for each target row
+    foreach ($records as $record) {
+        $serviceId = optional($record->slaService->airlineSla)->service_id;
+        
+        if (isset($serviceMappings[$serviceId])) {
+            $targetRow = $serviceMappings[$serviceId];
+            $updates[$targetRow][] = $record->id;
+        }
+    }
+
+    // Process updates in batches
+    foreach ($updates as $targetRow => $ids) {
+        if (!empty($ids)) {
+            StaffSequence::whereIn('id', $ids)
+                ->update(['row' => $targetRow]);
+        }
+    }
+
+    }
+   public function rowForlofo($airportId, $date)
+    {
+  // Get all records in row 498 with their service relationships
+    $records = StaffSequence::with('slaService.airlineSla')
+        ->where('airport_id', $airportId)
+        ->whereDate('date', $date)
+        ->where('row', 499)
+        ->where('is_info', false)
+        ->get();
+
+    // Define service to row mappings
+    $serviceMappings = [
+        56 => 498,
     ];
 
     // Group IDs by their target rows
