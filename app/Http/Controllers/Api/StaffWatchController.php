@@ -1671,7 +1671,7 @@ class StaffWatchController extends Controller
         //     ->get();
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
 
-        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffAirports', 'offDays'])
+        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirports', 'offDays'])
             ->where('airport_id', $airport_id)
             ->where('is_active', 1)
             ->whereNotIn('name', $excludedNames)
@@ -6675,7 +6675,7 @@ class StaffWatchController extends Controller
         $rows = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotNull('row')
-            ->whereNotIn('row', [300, 499]) // Exclude special rows
+            ->whereNotIn('row', [300, 499,495,494,493,492,491,497,496,498]) // Exclude special rows
             ->select('row', 'total_hours')
             ->groupBy('row', 'total_hours') // Group by both to get unique rows
             ->get()
@@ -6703,25 +6703,31 @@ class StaffWatchController extends Controller
         //         ->whereHas('staffAirlineServices', fn($q) => $q->where('airport_id', $airportId)->whereNotNull('service_id'))
         //         ->get()
         // ];
+        $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+
          $employeeTypes = [
             'Full Time (F)' => Employee::where('work_type', 'Full Time (F)')
                 ->where('is_active', 1)
                 ->where('airport_id', $airportId)
+                ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Part Time (P)' => Employee::where('work_type', 'Part Time (P)')
                 ->where('is_active', 1)
                 ->where('airport_id', $airportId)
+                ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Mini Jobber (M)' => Employee::where('work_type', 'Mini Jobber (M)')
                 ->where('is_active', 1)
                 ->where('airport_id', $airportId)
+                ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Student (S)' => Employee::where('work_type', 'Student (S)')
                 ->where('is_active', 1)
                 ->where('airport_id', $airportId)
+                ->whereNotIn('name', $excludedNames)
                 ->get(),
         ];
 
