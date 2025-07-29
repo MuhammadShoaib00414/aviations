@@ -1509,6 +1509,10 @@ class StaffWatchController extends Controller
                     $formattedGapTime = $this->formatMinutesToTime($roster_service->total_gap_minutes);
 
                     $employee_name = 'Line ' . $roster_service->row;
+                    if($roster_service->row == 499){
+                    $employee_name = 'TRC';
+
+                    }
                     // . ' (T.H: ' . $formattedTime . ')' . ' (T.G: ' . $formattedGapTime . ')' . ' (W.H: ' . $formattedworktime . ')';
                     $total_time = $formattedTime;
                     $total_gap = $formattedGapTime;
