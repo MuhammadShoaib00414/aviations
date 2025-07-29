@@ -1429,4 +1429,40 @@ class UserController extends Controller
 
         return response()->json(['message' => 'FCM token updated']);
     }
+
+   // Change Password
+    public function changePasswordBlade(Request $request)
+    {
+        return view('pages.auth.change-password');
+    }
+
+        public function saveChangePasswordForm(Request $request)
+        {
+
+            $validator = \Validator::make(
+                $request->all(),
+                [
+                    'old_password' => 'required',
+                    'new_password' => 'required',
+                ]
+            );
+            if ($validator->fails()) {
+                $messages = $validator->getMessageBag();
+
+                return redirect()->back()->with('error', $messages->first());
+            }
+
+            $user = Auth::user();
+
+            if (!Hash::check($request->old_password, $user->password)) {
+                return redirect()->back()->with('error', 'Old password is incorrect.');
+            }
+
+            $user->password = Hash::make($request->new_password);
+            $user->save();
+
+            return redirect()->route('dashboard')->with('success', 'Password changed successfully!');
+
+        }
+
 }

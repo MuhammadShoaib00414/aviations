@@ -69,6 +69,7 @@ use App\Http\Controllers\Occ\PtsReportController;
 use App\Http\Controllers\StaffLocationController;
 use App\Http\Controllers\AccountSettingController;
 use App\Http\Controllers\Admin\PositionController;
+use App\Http\Controllers\Auth\RegisteredUserController;
 
 
 use App\Http\Controllers\AdminDelayCodeController;
@@ -423,6 +424,12 @@ Route::get('/Auto-Deploy', [autoDeploymentController::class, 'index']);
 Route::post('/Auto-Deploy', [autoDeploymentController::class, 'deploy']);
 Route::post('/Auto-Deploy-Npm', [autoDeploymentController::class, 'npmdeploy']);
 
+Route::get('/forget-password', [RegisteredUserController::class, 'forgetPassword'])->name('forget-password');
+Route::post('/otp-send', [RegisteredUserController::class, 'sendOtp'])->name('otp.send');
+Route::get('/verify-otp', [RegisteredUserController::class, 'showOtpForm'])->name('otp.verify');
+Route::post('/verify-otp', [RegisteredUserController::class, 'verifyOtp'])->name('otp.check');
+Route::post('/resend-otp', [RegisteredUserController::class, 'resendOtp'])->name('otp.resend');
+
 
 Route::get('/add-capacity-data', [AircraftController::class, 'addCapacityFromFlight']);
 
@@ -752,7 +759,8 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::post('/get-role-permissions', [UserManagementController::class, 'getRolePermissions'])->name('get-role-permissions');
 
-        Route::get('password/reset', 'Auth\ForgotPasswordController@showLinkRequestForm')->name('password.request');
+
+
         Route::post('password/email', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('password.email');
         Route::get('password/reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('password.reset');
         Route::post('password/reset', 'Auth\ResetPasswordController@reset')->name('password.update');
@@ -825,6 +833,9 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::post('/staff-reports/expiry-summary-data', [StaffReportController::class, 'getExpirySummaryData'])->name('staff.expiry.summary.data');
                 Route::post('/staff-reports/expiry-report', [StaffReportController::class, 'ExpiryReportData'])->name('expiry-report-data');
             });
+
+            Route::get('change-password', [UserController::class, 'changePasswordBlade'])->name('change-password');
+            Route::post('hit-password-change', [UserController::class, 'saveChangePasswordForm'])->name('hit-password-change');
 
             Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
             Route::get('/hr/getreportouser', [StaffController::class, 'getreportouser'])->name('getreportouser');
@@ -2575,7 +2586,7 @@ Route::get('/scrape-flight-position/{flight_info}/{flight_id}/{call_sign?}', fun
     try {
         // Clean the flight_info parameter
         $icaoCode = preg_replace('/\s+/', '', $flight_info);
-        
+
         // Validate parameters
         if (empty($icaoCode) || empty($flight_id)) {
             return response()->json([
@@ -2585,7 +2596,7 @@ Route::get('/scrape-flight-position/{flight_info}/{flight_id}/{call_sign?}', fun
         }
 
         // Log the job dispatch
-        Log::info("Manual Flight Position scraping job dispatched for flight ID: {$flight_id}, ICAO code: {$icaoCode}" . 
+        Log::info("Manual Flight Position scraping job dispatched for flight ID: {$flight_id}, ICAO code: {$icaoCode}" .
                  ($call_sign ? ", callsign: {$call_sign}" : ""));
 
         // Dispatch the job
@@ -2605,7 +2616,7 @@ Route::get('/scrape-flight-position/{flight_info}/{flight_id}/{call_sign?}', fun
 
     } catch (\Exception $e) {
         Log::error("Error dispatching flight position scraping job: " . $e->getMessage());
-        
+
         return response()->json([
             'success' => false,
             'message' => 'Error dispatching job: ' . $e->getMessage()
@@ -2637,7 +2648,7 @@ Route::get('/test-callsign/{callsign?}', function ($callsign = 'DAL123') {
         $response = curl_exec($curl);
         $err = curl_error($curl);
         curl_close($curl);
-        
+
         if ($err) {
             Log::error("Flight scraping error for callsign {$callsign}: $err");
             return response()->json([
@@ -2646,10 +2657,10 @@ Route::get('/test-callsign/{callsign?}', function ($callsign = 'DAL123') {
                 'callsign' => $callsign
             ], 500);
         }
-        
+
         $data = json_decode($response, true);
-        
-        
+
+
         // Parse and format the response
         $flights = [];
         if (isset($data['result']) && isset($data['result']['response']) && isset($data['result']['response']['data'])) {
@@ -2682,7 +2693,7 @@ Route::get('/test-callsign/{callsign?}', function ($callsign = 'DAL123') {
                 ];
             }
         }
-        
+
         return response()->json([
             'success' => true,
             'callsign' => $callsign,
@@ -2690,7 +2701,7 @@ Route::get('/test-callsign/{callsign?}', function ($callsign = 'DAL123') {
             'flights' => $flights,
             'raw_response' => $data // For debugging
         ]);
-        
+
     } catch (\Exception $e) {
         Log::error("Test callsign error: " . $e->getMessage());
         return response()->json([

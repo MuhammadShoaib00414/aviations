@@ -61,7 +61,13 @@
 
         <a href="{{ route('hr.profile.user', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
             class="menu-link px-5">My Profile</a>
-        {{-- <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}" class="menu-link px-5">My Profile</a> --}}
+
+    </div>
+    <div class="menu-item px-5">
+        <a href="{{ route('hr.change-password') }}"
+           class="menu-link px-5"
+           target="_blank">Change Password</a>
+
     </div>
     <div class="menu-item px-5" data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
         data-kt-menu-placement="left-start" data-kt-menu-offset="-15px, 0">
@@ -88,6 +94,36 @@
         </a>
     </div>
 </div>
+
+<div class="modal fade" id="resetPasswordModal" tabindex="-1" aria-labelledby="resetPasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="resetPasswordModalLabel">Reset Password</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form action="" method="POST">
+                @csrf
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Send Reset Link</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
 @php
     $loginTime = session('login_time');
 @endphp
