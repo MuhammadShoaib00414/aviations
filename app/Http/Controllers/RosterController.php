@@ -1274,7 +1274,7 @@ class RosterController extends Controller
 
             $employeeData = Employee::where('id', $employee_id)->where('is_active', 1)->select('department_id')->first();
 
-         
+
 
 
 
@@ -1317,57 +1317,57 @@ class RosterController extends Controller
             // $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $flight_id)->pluck('id');
             // RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
 
-                    if ($employee_id) {
-                        // $newStart = Carbon::parse($startTimeSla);
-                        // $newEnd   = Carbon::parse($releaseTimeSla);
+            if ($employee_id) {
+                // $newStart = Carbon::parse($startTimeSla);
+                // $newEnd   = Carbon::parse($releaseTimeSla);
 
-                        // $findAssignedRoaster = RosterServiceClient::where('employee_id', $employee_id)
-                        //     ->whereDate('date', $date)
-                        //     ->orderBy('time_in')
-                        //     ->get();
+                // $findAssignedRoaster = RosterServiceClient::where('employee_id', $employee_id)
+                //     ->whereDate('date', $date)
+                //     ->orderBy('time_in')
+                //     ->get();
 
-                        // if ($findAssignedRoaster->isEmpty()) {
-                        //     // dd('No assigned rosters found.');
-                        // }else{
-                        // $firstIn  = Carbon::parse($findAssignedRoaster->first()->time_in);
-                        // $lastOut  = Carbon::parse($findAssignedRoaster->last()->time_out);
+                // if ($findAssignedRoaster->isEmpty()) {
+                //     // dd('No assigned rosters found.');
+                // }else{
+                // $firstIn  = Carbon::parse($findAssignedRoaster->first()->time_in);
+                // $lastOut  = Carbon::parse($findAssignedRoaster->last()->time_out);
 
-                        // // Include the new service in the duration calculation
-                        // $earliestStart = $newStart < $firstIn ? $newStart : $firstIn;
-                        // $latestEnd     = $newEnd > $lastOut ? $newEnd : $lastOut;
+                // // Include the new service in the duration calculation
+                // $earliestStart = $newStart < $firstIn ? $newStart : $firstIn;
+                // $latestEnd     = $newEnd > $lastOut ? $newEnd : $lastOut;
 
-                        // $totalDuration = $earliestStart->diffInMinutes($latestEnd);
+                // $totalDuration = $earliestStart->diffInMinutes($latestEnd);
 
-                        // if ($totalDuration > 600) {
-                        //     return response()->json([
-                        //         'success' => false,
-                        //         'message' => 'Roster exceeding 10 hours. Assignment not allowed.'
-                        //     ], 500);
-                        // }
+                // if ($totalDuration > 600) {
+                //     return response()->json([
+                //         'success' => false,
+                //         'message' => 'Roster exceeding 10 hours. Assignment not allowed.'
+                //     ], 500);
+                // }
 
-                        // // Existing relation check (optional)
-                        // if ($newEnd <= $firstIn) {
-                        //     $relation = 'Starts before existing assigned time'; // Early
-                        // } elseif ($newStart >= $lastOut) {
-                        //     $relation = 'Starts after existing assigned time';  // Latest
-                        // } elseif (
-                        //     ($newStart < $lastOut && $newEnd > $firstIn)
-                        // ) {
-                        //     $relation = 'Overlapping with existing time';
-                        // } else {
-                        //     $relation = 'Unrelated'; // Shouldn't happen in most cases
-                        // }
+                // // Existing relation check (optional)
+                // if ($newEnd <= $firstIn) {
+                //     $relation = 'Starts before existing assigned time'; // Early
+                // } elseif ($newStart >= $lastOut) {
+                //     $relation = 'Starts after existing assigned time';  // Latest
+                // } elseif (
+                //     ($newStart < $lastOut && $newEnd > $firstIn)
+                // ) {
+                //     $relation = 'Overlapping with existing time';
+                // } else {
+                //     $relation = 'Unrelated'; // Shouldn't happen in most cases
+                // }
 
-                        // // dd([
-                        // //     'new_start'       => $newStart->toDateTimeString(),
-                        // //     'new_end'         => $newEnd->toDateTimeString(),
-                        // //     'first_time_in'   => $firstIn->toDateTimeString(),
-                        // //     'last_time_out'   => $lastOut->toDateTimeString(),
-                        // //     'total_minutes'   => $totalDuration,
-                        // //     'total_hours'     => round($totalDuration / 60, 2),
-                        // //     'relation'        => $relation
-                        // // ]);
-                        // }
+                // // dd([
+                // //     'new_start'       => $newStart->toDateTimeString(),
+                // //     'new_end'         => $newEnd->toDateTimeString(),
+                // //     'first_time_in'   => $firstIn->toDateTimeString(),
+                // //     'last_time_out'   => $lastOut->toDateTimeString(),
+                // //     'total_minutes'   => $totalDuration,
+                // //     'total_hours'     => round($totalDuration / 60, 2),
+                // //     'relation'        => $relation
+                // // ]);
+                // }
                 $rosterService = RosterService::updateOrCreate(
                     ['roster_id' => $roster->id, 'flight_id' => $flight_id, 'service_id' => $service_id],
                     [
@@ -1391,7 +1391,7 @@ class RosterController extends Controller
                     'airline_id' => $airline_id,
                     'flight_id' => $flight_id,
                     'airport_id' => $airport_id,
-                    'department_id' => $employeeData->department_id, 
+                    'department_id' => $employeeData->department_id,
                     'roster_type_id' => 1,
                     'sla_id' => $service_id,
                     'is_active' => 1,
@@ -1461,11 +1461,19 @@ class RosterController extends Controller
             }
 
 
+            // $staffSequences = StaffSequence::where('airport_id', $airport_id)
+            //     ->where('date', $date)
+            //     ->where('employee_id', '!=', null)
+            //     ->whereNotIn('row', [300, 499,495,494,493,492,491,497,496,498]) // Exclude special rows
+            //     ->get();
             $staffSequences = StaffSequence::where('airport_id', $airport_id)
-                ->where('date', $date)
-                ->where('employee_id', '!=', null)
+                ->whereDate('date', $date)
+                ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498]) // Exclude special rows
+                ->where('is_break', 0)
+                ->where('is_info', 0)
+                ->where('is_travel', 0)
+                ->whereNotNull('sla_id')
                 ->get();
-
             foreach ($staffSequences as $key => $staffSequence) {
                 $airline_id = $staffSequence->airline_id;
                 $flight_id = $staffSequence->flight_id;
@@ -1475,6 +1483,8 @@ class RosterController extends Controller
                 $departure_service = $staffSequence->dep_service;
                 $arrival_service = $staffSequence->arr_service;
                 $turnaround_service = $staffSequence->turn_around_service;
+                $start = $staffSequence->sla_time_in;
+                $end = $staffSequence->sla_time_out;
                 $startTimeSla = $staffSequence->sla_time_in;
                 $releaseTimeSla = $staffSequence->sla_time_out;
 
@@ -1536,8 +1546,8 @@ class RosterController extends Controller
                         'sla_id' => $service_id,
                         'is_active' => 1,
                         'date' => $formattedDate,
-                        'time_in' => $start_time_pln ?? Null,
-                        'time_out' => $release_time_pln ?? Null,
+                        'time_in' => $start ?? Null,
+                        'time_out' => $end ?? Null,
                         'actual_time_in' => $start_time_act ?? Null,
                         'actual_time_out' => $release_time_act ?? Null,
                         'dep_service' => $departure_service ?? 0,

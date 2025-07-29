@@ -279,15 +279,21 @@ div.timeline-frame div.SVC-C,
         </div>
         <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex justify-content-end">
 
-            <button id="autoEmployee" type="submit"
-                class="submitButton h-30px submitButton-green d-flex justify-content-center align-items-center mx-1 w-125px">
-                Allocate Staff
-            </button>
 
             <!-- Generate Button -->
             <button id="autoGenerate" type="submit"
                 class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-125px">
                 Staff Planning
+            </button>
+
+            <button id="autoEmployee" type="submit"
+                class="submitButton h-30px submitButton-green d-flex justify-content-center align-items-center mx-1 w-125px">
+                Allocate Staff
+            </button>
+            
+            <button id="publishData" type="submit"
+                class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-125px">
+                Publish
             </button>
 
             <button id="" type="button"
