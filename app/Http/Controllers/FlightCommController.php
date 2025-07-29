@@ -44,6 +44,7 @@ use App\Models\HRM\RosterServiceClient;
 use Yajra\DataTables\Facades\DataTables;
 use App\Jobs\SendFavoriteFlightNotification;
 use App\Http\Resources\FlightCommModalResource;
+use App\Models\Module;
 
 class FlightCommController extends Controller
 {
@@ -172,10 +173,10 @@ class FlightCommController extends Controller
                 });
             });
 
-            // ->where(function ($query) use ($now) {
-            //    $query->whereTime('scheduled_departure_time', '>', $now->toTimeString())
-            //    ->whereTime('scheduled_arrival_time', '>', $now->toTimeString());
-            // });
+        // ->where(function ($query) use ($now) {
+        //    $query->whereTime('scheduled_departure_time', '>', $now->toTimeString())
+        //    ->whereTime('scheduled_arrival_time', '>', $now->toTimeString());
+        // });
 
         // Filter flights based on airport
         if ($airport_id == 2738) {
@@ -188,9 +189,8 @@ class FlightCommController extends Controller
             // For specific airport, only show departure or arrival flights
             $query->where(function ($q) use ($airport_id) {
                 $q->where('departure_airport_id', $airport_id)
-                  ->orWhere('arrival_airport_id', $airport_id);
+                    ->orWhere('arrival_airport_id', $airport_id);
             });
-
         } else {
             // Default case: show all handling airport flights
             $query->where(function ($query) use ($h_airports) {
@@ -415,18 +415,18 @@ class FlightCommController extends Controller
             ])
             ->where(function ($q) {
                 $q->whereNotNull('departure_airport_id')
-                  ->where('departure_airport_id', '!=', '')
-                  ->where('departure_airport_id', '<>', 0);
+                    ->where('departure_airport_id', '!=', '')
+                    ->where('departure_airport_id', '<>', 0);
             })
             ->where(function ($q) {
                 $q->whereNotNull('arrival_airport_id')
-                  ->where('arrival_airport_id', '!=', '')
-                  ->where('arrival_airport_id', '<>', 0);
+                    ->where('arrival_airport_id', '!=', '')
+                    ->where('arrival_airport_id', '<>', 0);
             })
             ->where(function ($q) {
                 $q->whereNotNull('airline_id')
-                  ->where('airline_id', '!=', '')
-                  ->where('airline_id', '<>', 0);
+                    ->where('airline_id', '!=', '')
+                    ->where('airline_id', '<>', 0);
             })
             // ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
             ->where('status', '<>', 'Removed')
@@ -918,7 +918,7 @@ class FlightCommController extends Controller
             ]);
         }
 
-        trc_save($request ,$notifier);
+        trc_save($request, $notifier);
 
         $aircraft_type_icao = optional(AircraftType::find($request->aircraft_type_id))->icao ?? '';
 
@@ -936,7 +936,7 @@ class FlightCommController extends Controller
 
     public function check_in_save(Request $request, FlightChatNotifier $notifier)
     {
-//        dd($request->all());
+        //        dd($request->all());
         $data = $request->all();
 
         // ❌ Block processing if only flight_id and ckin_web are received (no actual check-in data)
@@ -948,7 +948,7 @@ class FlightCommController extends Controller
 
         $flight_id = $request->flight_id;
 
-        ckin_save($request ,$notifier );
+        ckin_save($request, $notifier);
 
         $aircraft_type_icao = optional(AircraftType::find($request->aircraft_type_id))->icao ?? '';
         $aircraft_icao = Aircraft::find($request->aircraft_id)?->icao_code ?? '';
@@ -1044,7 +1044,7 @@ class FlightCommController extends Controller
 
         $flight_id = $request->flight_id;
         $chats = Chat::with('user', 'user.airport')->where('flight_id', $flight_id)
-           ->orderBy('created_at')->get();
+            ->orderBy('created_at')->get();
         // $data=[];
         // foreach($chat_flight as $item){
 
@@ -1127,7 +1127,7 @@ class FlightCommController extends Controller
 
 
 
-//            $notifier->notify($chat);
+            //            $notifier->notify($chat);
         }
         return response()->json(['message' => 'Chat sent',]);
     }
@@ -1151,13 +1151,13 @@ class FlightCommController extends Controller
             ]);
         }
 
-        ssr_save($request ,$notifier );
+        ssr_save($request, $notifier);
         return response()->json(['status' => 'success']);
     }
 
     public function arr_save(Request $request, FlightChatNotifier $notifier)
     {
-        arr_save($request ,$notifier );
+        arr_save($request, $notifier);
         return response()->json(['status' => 'success']);
     }
 
@@ -1165,8 +1165,9 @@ class FlightCommController extends Controller
     {
         $flight_info = FlightNumber::where('id', $request->flight_no)->value('flight_info');
 
-        dsr_save($request ,$notifier);
-        return response()->json(['status' => 'success',
+        dsr_save($request, $notifier);
+        return response()->json([
+            'status' => 'success',
             'flight_info' => $flight_info,
         ]);
     }
@@ -1181,20 +1182,19 @@ class FlightCommController extends Controller
                 'success' => false,
             ]);
         }
-        fhr_save($request ,$notifier);
+        fhr_save($request, $notifier);
         return response()->json(['status' => 'success']);
     }
 
     public function occ_save(Request $request, FlightChatNotifier $notifier)
     {
         $flight_id = $request->flight_id;
-        $flight_ids  = occ_save($request,$notifier);
+        $flight_ids  = occ_save($request, $notifier);
 
         return response()->json([
             'status' => true,
             'flight_ids' => $flight_ids,
         ]);
-
     }
 
     public function pts_save(Request $request, FlightChatNotifier $notifier)
@@ -1209,7 +1209,7 @@ class FlightCommController extends Controller
         }
 
         $flight_id = $request->flight_id;
-        pts_save($request ,$notifier);
+        pts_save($request, $notifier);
         return response()->json($flight_id);
     }
 
@@ -1477,8 +1477,7 @@ class FlightCommController extends Controller
 
         return view('pages.apps.flight-comms.sod', compact(
             'groupedFlightRosters',
-            'flight_id'
-            ,
+            'flight_id',
             'flights',
             'startDate',
             'endDate'
@@ -1585,7 +1584,7 @@ class FlightCommController extends Controller
                 'airline_id' => 'required|integer',
                 'flight_id' => 'required|integer',
             ]);
-            
+
             $date = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
             $airport_id = $request->airport_id;
             $airline_id = $request->airline_id;
@@ -1700,26 +1699,78 @@ class FlightCommController extends Controller
 
             $responseServices = [];
 
-                $grouped = collect($request->services)->groupBy('service_id');
+            $grouped = collect($request->services)->groupBy('service_id');
 
-                foreach ($grouped as $service_id => $entries) {
-                    $service = AirlineSlaService::find($service_id);
-                    $serviceAbbr = $service ? $service->abbr : 'Unknown';
+            foreach ($grouped as $service_id => $entries) {
+                $service = AirlineSlaService::find($service_id);
+                $serviceAbbr = $service ? $service->abbr : 'Unknown';
 
-                    $employeeNames = [];
+                $employeeNames = [];
 
-                    foreach ($entries as $entry) {
-                        $employee = Employee::find($entry['employee_id']);
-                        if ($employee) {
-                            $employeeNames[] = trim($employee->first_name . ' ' . $employee->last_name);
-                        }
+                foreach ($entries as $entry) {
+                    $employee = Employee::find($entry['employee_id']);
+                    if ($employee) {
+                        $employeeNames[] = trim($employee->first_name . ' ' . $employee->last_name);
                     }
-
-                    $responseServices[] = [
-                        'service' => $serviceAbbr,
-                        'employeeNames' => implode(', ', $employeeNames),
-                    ];
                 }
+
+                $responseServices[] = [
+                    'service' => $serviceAbbr,
+                    'employeeNames' => implode(', ', $employeeNames),
+                ];
+            }
+
+
+            // Save User Activity Here
+            if (!is_null($services)) {
+                $Flight = !is_null($flight_id) ? Flight::find($flight_id, ['flight_info', 'airline_id', 'departure_airport_id', 'arrival_airport_id']) : null;
+                $DepAirport = !is_null($Flight) && !is_null($Flight->departure_airport_id) ? Airport::find($Flight->departure_airport_id, ['iata_code']) : null;
+                $ArrAirport = !is_null($Flight) && !is_null($Flight->arrival_airport_id) ? Airport::find($Flight->arrival_airport_id, ['iata_code']) : null;
+                $depCode = optional($DepAirport)->iata_code ?? 'N/A';
+                $arrCode = optional($ArrAirport)->iata_code ?? 'N/A';
+                $sector = $depCode . '-' . $arrCode;
+
+
+                $groupedServices = collect($services)
+                    ->groupBy('service_id')
+                    ->map(function ($group, $serviceId) {
+                        $employeeNames = $group->map(function ($item) {
+                            $employee = $item['employee_id'] ? Employee::find($item['employee_id'], ['name']) : null;
+                            return $employee->name ?? 'N/A';
+                        })
+                            ->unique()
+                            ->filter()
+                            ->implode(', ');
+
+                        $service = !is_null($serviceId) ? AirlineSlaService::find($serviceId) : null;
+                        $serviceAbbr = $service ? $service->abbr : 'N/A';
+
+                        return [
+                            'key' => $serviceAbbr,
+                            'value' => $employeeNames ?  $employeeNames : 'N/A'
+                        ];
+                    })
+                    ->values()
+                    ->toArray();
+
+
+                $CreatedValue = array_merge([['key' => 'Sector', 'value' => $sector]], $groupedServices);
+
+                $module = Module::where('name', 'Flight Comms STAFF')->first();
+
+
+                SaveUserActivity(
+                    [
+                        'moduleId' => !is_null($module) ? $module->id : null,
+                        'action' =>  'Created',
+                        'createdValue' =>  $CreatedValue,
+                        'name' => !is_null($Flight) && !is_null($Flight->flight_info) ? $Flight->flight_info : '',
+                        'airlineId' => !is_null($Flight) && !is_null($Flight->airline_id) ? $Flight->airline_id : null,
+                    ]
+                );
+            }
+
+
 
 
 
