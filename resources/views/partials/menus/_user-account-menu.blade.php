@@ -165,6 +165,12 @@
             });
         }
     }
+
+    {{--window.addEventListener("beforeunload", function (e) {--}}
+    {{--   --}}
+    {{--    navigator.sendBeacon("{{ route('autoLogout') }}");--}}
+    {{--});--}}
+
 </script>
 <script>
     function timeIn() {
