@@ -144,6 +144,11 @@ div.timeline-frame div.SVC-C,
     padding: 0 !important;
     border-width: 0 !important;
 }
+
+.current-date2 {
+    background-color: #016064d6 !important;
+    color: white !important;
+}
 </style>
 
 <script>
@@ -679,17 +684,19 @@ div.timeline-frame div.SVC-C,
                 customMethod(inputDate, airlines, airport, group_id);
             });
 
-            jQuery('.custom_date_selector').on('click', function(e) {
-                e.preventDefault();
-                let selected_date = jQuery(this).attr('id');
-                var currentDate = new Date(selected_date);
-                formatedDate = formatDate(currentDate)
-                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                var airlines = jQuery('#airline').val();
-                var airport = jQuery('#airport').val();
-                var group_id = jQuery('#group_id').val();
-                customMethod(formatedDate, airlines, airport, group_id);
-            })
+jQuery('.custom_date_selector').on('click', function(e) {
+    e.preventDefault();
+    jQuery('.custom_date_selector').parent().removeClass('current-date2');
+    jQuery(this).parent().addClass('current-date2');
+    let selected_date = jQuery(this).attr('id');
+    let currentDate = new Date(selected_date);
+    let formatedDate = formatDate(currentDate);
+    $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+    let airlines = jQuery('#airline').val();
+    let airport = jQuery('#airport').val();
+    let group_id = jQuery('#group_id').val();
+    customMethod(formatedDate, airlines, airport, group_id);
+});
 
             $('#btn_next_date').on('click', function() {
                 var currentDate = new Date($('.dateFilter').val());
@@ -737,7 +744,7 @@ div.timeline-frame div.SVC-C,
 
             return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
         }
-        let cachedBaseDate = null; // Keeps track of last used date
+        let cachedBaseDate = null;
 
         function customMethod(date, airline = [], airport = 0, group_id = 0) {
             $('#flightMessages').find('tbody').empty();
@@ -828,12 +835,6 @@ div.timeline-frame div.SVC-C,
                     timeline.setData(flights);
                     timeline.redraw();
                     updateFlightTracker(data);
-
-                    if (data.styles) {
-                        var styleTag = document.createElement('style');
-                        styleTag.innerHTML = data.styles;
-                        document.head.appendChild(styleTag);
-                    }
 
                 }
                 $('#loader').hide();
