@@ -4623,7 +4623,7 @@ class StaffWatchController extends Controller
         $this->updateTotalHoursByRow($airportId, $date);
 
         $this->informationSlaBar($airportId, $date);
-        $this->fitLeftData($airportId, $date);
+        // $this->fitLeftData($airportId, $date);
 
         return response()->json([
             'message' => 'Staff sequences assigned to rows without overlaps ()',
@@ -4683,94 +4683,88 @@ class StaffWatchController extends Controller
             $leftStart = Carbon::parse($left->sla_time_in);
             $leftEnd   = Carbon::parse($left->sla_time_out);
             $leftDuration = $leftStart->diffInMinutes($leftEnd);
-$bestRow = null;
-$bestFitGap = PHP_INT_MAX;
-$bestInsertDuration = 0;
 
-foreach ($existingData as $row => $rowSLAs) {
-    $rowSLAs = $rowSLAs->sortBy('sla_time_in')->values();
-    $totalDuration =  ($rowDurations[$row] ?? 0) + $leftDuration;
+            foreach ($existingData as $row => $rowSLAs) {
+                $rowSLAs = $rowSLAs->sortBy('sla_time_in')->values();
+                $totalDuration =  ($rowDurations[$row] ?? 0) + $leftDuration;
+                \Log::info("Row {$row}: updated duration after assigning SLA {$left->id} is {$rowDurations[$row]}");
 
-    if ($totalDuration > $maxRowDuration) {
-        continue;
-    }
+                if ($totalDuration > $maxRowDuration) {
+                    // dd($totalDuration ,$leftDuration,$rowDurations[$row]);
+                    continue;
+                }
 
-    // 1. Initial placement
-    $firstSLA = $rowSLAs->first();
-    if ($firstSLA) {
-        $firstStart = Carbon::parse($firstSLA->sla_time_in);
-        $gapBefore = $firstStart->diffInMinutes($leftEnd);
+                $canFit = false;
 
-        if (
-            $leftEnd <= $firstStart &&
-            $gapBefore >= 15 && $gapBefore <= $maxGapToFit &&
-            !$rowSLAs->contains(fn($s) => $s->sla_time_in == $left->sla_time_in)
-        ) {
-            if ($gapBefore < $bestFitGap) {
-                $bestFitGap = $gapBefore;
-                $bestRow = $row;
-                $bestInsertDuration = $leftDuration;
-            }
-        }
-    }
+                // Check before first SLA (initial placement)
+                $firstSLA = $rowSLAs->first();
+                if ($firstSLA) {
+                    $firstStart = Carbon::parse($firstSLA->sla_time_in);
+                    $gapBefore = $firstStart->diffInMinutes($leftEnd);
 
-    // 2. End placement
-    $lastSLA = $rowSLAs->last();
-    if ($lastSLA) {
-        $lastEnd = Carbon::parse($lastSLA->sla_time_out);
-        $gapAfter = $leftStart->diffInMinutes($lastEnd);
+                    if (
+                        $leftEnd <= $firstStart &&
+                        $gapBefore >= 15 && $gapBefore <= $maxGapToFit &&
+                        !$rowSLAs->contains(function ($s) use ($left) {
+                            return $s->sla_time_in == $left->sla_time_in; // Avoid duplicate times
+                        })
+                    ) {
+                        $canFit = true;
+                    }
+                }
 
-        if (
-            $leftStart >= $lastEnd &&
-            $gapAfter >= 15 && $gapAfter <= $maxGapToFit &&
-            !$rowSLAs->contains(fn($s) => $s->sla_time_in == $left->sla_time_in)
-        ) {
-            if ($gapAfter < $bestFitGap) {
-                $bestFitGap = $gapAfter;
-                $bestRow = $row;
-                $bestInsertDuration = $leftDuration;
-            }
-        }
-    }
+                // Check after last SLA (end placement)
+                $lastSLA = $rowSLAs->last();
+                if (!$canFit && $lastSLA) {
+                    $lastEnd = Carbon::parse($lastSLA->sla_time_out);
+                    $gapAfter = $leftStart->diffInMinutes($lastEnd);
 
-    // 3. Middle placement
-    if ($rowSLAs->count() >= 2) {
-        for ($i = 0; $i < $rowSLAs->count() - 1; $i++) {
-            $currentEnd = Carbon::parse($rowSLAs[$i]->sla_time_out);
-            $nextStart = Carbon::parse($rowSLAs[$i + 1]->sla_time_in);
-            $gap = $nextStart->diffInMinutes($currentEnd);
+                    if (
+                        $leftStart >= $lastEnd &&
+                        $gapAfter >= 15 && $gapAfter <= 60 &&
+                        !$rowSLAs->contains(function ($s) use ($left) {
+                            return $s->sla_time_in == $left->sla_time_in; // Avoid duplicate times
+                        })
+                    ) {
+                        $canFit = true;
+                    }
+                }
 
-            if ($leftStart >= $currentEnd && $leftEnd <= $nextStart && $gap >= $leftDuration) {
-                $overlapWithPrev = max(0, min($leftEnd, $currentEnd)->diffInMinutes(max($leftStart, Carbon::parse($rowSLAs[$i]->sla_time_in))));
-                $overlapWithNext = max(0, min($leftEnd, Carbon::parse($rowSLAs[$i + 1]->sla_time_out))->diffInMinutes(max($leftStart, $nextStart)));
-                $prevTerminal = $rowSLAs[$i]->terminal_name;
-                $nextTerminal = $rowSLAs[$i + 1]->terminal_name;
+                // Check between existing SLAs
+                if (!$canFit && $rowSLAs->count() >= 2) {
+                    for ($i = 0; $i < $rowSLAs->count() - 1; $i++) {
+                        $currentEnd = Carbon::parse($rowSLAs[$i]->sla_time_out);
+                        $nextStart = Carbon::parse($rowSLAs[$i + 1]->sla_time_in);
 
-                if (
-                    $left->terminal_name === $prevTerminal ||
-                    $left->terminal_name === $nextTerminal
-                ) {
-                    if ($overlapWithPrev <= $maxOverlap && $overlapWithNext <= $maxOverlap) {
-                        if ($gap < $bestFitGap) {
-                            $bestFitGap = $gap;
-                            $bestRow = $row;
-                            $bestInsertDuration = $leftDuration;
+                        $gap = $nextStart->diffInMinutes($currentEnd);
+                        if ($leftStart >= $currentEnd && $leftEnd <= $nextStart && $gap >= $leftDuration) {
+                            // Check overlap with the neighbors
+                            $overlapWithPrev = max(0, min($leftEnd, $currentEnd)->diffInMinutes(max($leftStart, Carbon::parse($rowSLAs[$i]->sla_time_in))));
+                            $overlapWithNext = max(0, min($leftEnd, Carbon::parse($rowSLAs[$i + 1]->sla_time_out))->diffInMinutes(max($leftStart, $nextStart)));
+                            $prevTerminal = $rowSLAs[$i]->terminal_name;
+                            $nextTerminal = $rowSLAs[$i + 1]->terminal_name;
+                            if (
+                                $left->terminal_name === $prevTerminal ||
+                                $left->terminal_name === $nextTerminal
+                            ) {
+                                if ($overlapWithPrev <= $maxOverlap && $overlapWithNext <= $maxOverlap) {
+                                    $canFit = true;
+                                    break;
+                                }
+                            }
                         }
                     }
                 }
+
+                if ($canFit) {
+                    $left->row = $row;
+                    $left->save();
+
+                    $existingData[$row]->push($left);
+                    $rowDurations[$row] += $leftDuration;
+                    break;
+                }
             }
-        }
-    }
-}
-
-// 🔁 After evaluating ALL rows
-if ($bestRow !== null) {
-    $left->row = $bestRow;
-    $left->save();
-    $existingData[$bestRow]->push($left);
-    $rowDurations[$bestRow] += $bestInsertDuration;
-}
-
         }
 
         return response()->json(['message' => 'Smart reassignment complete with 8h and overlap/gap rules']);
