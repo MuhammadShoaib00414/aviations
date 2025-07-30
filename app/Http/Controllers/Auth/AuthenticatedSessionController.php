@@ -28,7 +28,7 @@ class AuthenticatedSessionController extends Controller
         $isBlocked = DB::table('blocked_ips')->where('ip_address', $userIp)
                       ->where('blocked_until', '>', Carbon::now())
                       ->exists();
-        
+
         if ($isBlocked) {
             return redirect()->back()
                 ->withErrors(['message' => 'Your IP address is blocked. Please try again later.']);
@@ -37,7 +37,7 @@ class AuthenticatedSessionController extends Controller
         // Check for VPN only during login attempt
         try {
             $isVpn = $this->checkVpnUsage($userIp);
-            
+
             if ($isVpn) {
                 return redirect()->back()
                     ->withErrors(['message' => 'VPN usage is not allowed. Please disable VPN and try again.']);
@@ -71,26 +71,26 @@ class AuthenticatedSessionController extends Controller
     {
         // Debug line to see the IP
         \Log::info('Checking IP: ' . $ip);
-        
+
         // Check if cached result exists
         $cachedResult = Cache::get('vpn_check_' . $ip);
         \Log::info('Cached Result: ', ['result' => $cachedResult]);
-    
+
         return Cache::remember('vpn_check_' . $ip, 60, function () use ($ip) {
             try {
                 // Debug API call
                 \Log::info('Making API call for IP: ' . $ip);
-                
+
                 $response = Http::get("https://www.ipqualityscore.com/api/json/ip/5tDA59h7ECl58YaJ6rfKf25d7w4xyLIO/" . $ip, [
                     'strictness' => 1,
                     'allow_public_access_points' => 'true'
                 ]);
-                
+
                 $result = $response->json();
                 \Log::info('API Response: ', $result);
-                
+
                 return false; // Temporarily return false to allow all access
-                
+
             } catch (\Exception $e) {
                 \Log::error('VPN check failed: ' . $e->getMessage());
                 return false;
@@ -119,12 +119,12 @@ class AuthenticatedSessionController extends Controller
     public function destroy(Request $request)
     {
         $user = Auth::user();
-        $ip = request()->ip();
-        
+//        $ip = request()->ip();
+
         // For testing, use a fixed IP
-        // $ip = '72.229.28.185';
+         $ip = '72.229.28.185';
         $location = Location::get($ip);
-    
+
         try {
             // Log logout event with debug info
             DB::table('user_logs')->insert([
@@ -135,22 +135,39 @@ class AuthenticatedSessionController extends Controller
                 'longitude' => $location ? $location->longitude : null,
                 'created_at' => now()
             ]);
-    
+
             \Log::info('Logout logged for user: ' . $user->id);
         } catch (\Exception $e) {
             \Log::error('Error logging logout: ' . $e->getMessage());
         }
-    
+
         Auth::guard('web')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         session()->forget('lastVisited');
 
-        return redirect('/');
+//        return redirect('/');
     }
 
     public function autoLogout()
     {
+
+        $user = Auth::user();
+        $ip = request()->ip();
+
+        // For testing, use a fixed IP
+//        $ip = '72.229.28.185';
+        $location = Location::get($ip);
+
+        DB::table('user_logs')->insert([
+            'user_id' => $user->id,
+            'event' => 'logout',  // Make sure this is exactly 'logout'
+            'ip_address' => $ip,
+            'latitude' => $location ? $location->latitude : null,
+            'longitude' => $location ? $location->longitude : null,
+            'created_at' => now()
+        ]);
+
         Auth::logout();
     }
 }

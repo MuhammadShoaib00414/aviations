@@ -813,7 +813,7 @@
                     var selectElement = $(this);
 
                     if (selectedAction === 'View Logs') {
-                        window.location.href = '/user/' + userId + '/logs';
+                        window.open('/user/' + userId + '/logs', '_blank');
                         return;
                     }
 
@@ -898,7 +898,7 @@
                 //             alert('An error occurred.');
                 //         },
                 //     });
-                // }); 
+                // });
             });
         </script>
     @endpush
