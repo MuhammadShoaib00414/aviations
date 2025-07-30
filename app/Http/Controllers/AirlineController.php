@@ -4858,17 +4858,17 @@ class AirlineController extends Controller
 
                     // Check if the user has permission to edit
                     if (auth()->user()->can('Airline Operator Edit')) {
-                        $actions .= '<a target="_blank" tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn w-45px rounded-start text-white" style=" padding:1px 5px;line-height:2">Edit</a>';
+                        $actions .= '<a target="_blank" tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn w-45px rounded-start text-white" style=" padding:3px 5px;line-height:2">Edit</a>';
                     }
 
                     if (auth()->user()->can('Airline Operator View')) {
-                        $actions .= '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="blueBtn text-light w-45px" style=" padding:1px 4px;line-height:2">View</a>';
+                        $actions .= '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="blueBtn text-light w-45px" style=" padding:3px 4px;line-height:2">View</a>';
                     }
 
 
                     // Check if the user has permission to delete
                     if (auth()->user()->can('Airline Operator Delete')) {
-                        $actions .= '<a href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn w-45px rounded-end" id="AirlineDelete" style=" padding:1px 4px;line-height:2;color:white;">Delete</a>';
+                        $actions .= '<a href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn w-45px rounded-end" id="AirlineDelete" style=" padding:3px 4px;line-height:2;color:white;">Delete</a>';
                     }
 
                     $actions .= '</div>';

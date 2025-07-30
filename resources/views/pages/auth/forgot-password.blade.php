@@ -31,8 +31,8 @@
                     <input type="text" placeholder="Email" name="email" autocomplete="off" class="form-control bg-transparent" value=""/>
                 </div>
                 <div class="d-flex flex-wrap justify-content-center pb-lg-0">
+                    <a href="{{ route('login') }}" class="btn btn-secondary me-3" style="background-color: #757575"> Go Back</a>
                     <button class="btn btn-primary" type="submit">Send OTP</button>
-                    <a href="{{ route('login') }}" class="btn btn-light"><i class="fa fa-arrow-left"></i> Go Back</a>
                 </div>
             </div>
         </div>

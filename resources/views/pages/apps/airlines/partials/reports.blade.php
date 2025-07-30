@@ -45,13 +45,6 @@
             </div>
             <div class="col-lg-2 col-sm-6 mt-4 ">
                 <label class="mb-0 ps-2 w-65px">Airport</label>
-                {{-- <select class="multiselect" name="airport[]" multiple="multiple">
-                    @foreach ($airports as $airport)
-                        <option value="{{ $airport->id }}" {{ in_array($airport->id, (array) request('airport')) ? 'selected' : '' }}>
-                            {{ $airport->iata_code }} | {{ $airport->icao_code }}
-                        </option>
-                    @endforeach
-                </select> --}}
                 <select class="input rounded h-25px" id="airport_field" name="airport[]" data-close-on-select="false"
                     data-placeholder="Select Airport" data-allow-clear="true" multiple="multiple">
                     <option value="select-all">Select All</option>
@@ -126,47 +119,6 @@
                     </select>
                 </div>
             </div>
-
-            {{--
-            <div class="col-lg-2 col-sm-6 mt-4 from_to_show_none d-none">
-                <div>
-                    <label class="mb-0 ps-8">Month</label>
-                </div>
-                <div class="d-flex">
-                    <input id="monthYearRadio" class="form-check-input me-2 w-18px h-15px mt-1-3" type="radio"
-                        name="filterType" checked>
-                    <select id="monthSelect" name="month[]" class="multiselect input rounded h-25px" multiple>
-                        <option value="1">January</option>
-                        <option value="2">February</option>
-                        <option value="3">March</option>
-                        <option value="4">April</option>
-                        <option value="5">May</option>
-                        <option value="6">June</option>
-                        <option value="7">July</option>
-                        <option value="8">August</option>
-                        <option value="9">September</option>
-                        <option value="10">October</option>
-                        <option value="11">November</option>
-                        <option value="12">December</option>
-                    </select>
-
-                </div>
-            </div>
-
-            <div class="col-lg-2 col-sm-6 mt-4 from_to_show_none d-none">
-                <div>
-                    <label class="mb-0 ps-2 w-65px">Year</label>
-                </div>
-                <div class="d-flex">
-                    <select id="yearSelect" name="year[]" class="multiselect input rounded h-25px" multiple>
-                        @for ($year = 2018; $year <= date('Y'); $year++)
-                            <option value="{{ $year }}" {{ $year == date('Y') ? 'selected' : '' }}>{{ $year }}</option>
-                        @endfor
-                    </select>
-                </div>
-            </div>
-            --}}
-
             <div class="col-lg-2 col-sm-6 mt-4">
                 <div>
                     <label class="mb-0 ps-2">Period</label>
@@ -188,10 +140,10 @@
     </div>
 
     <div class="card-footer py-3 px-5">
-        <div class="row">
+        <div class="row align-items-center">
             <div class="col">
                 <div class="form-check">
-                    <input class="w-15px h-15px ms-2" type="checkbox" id="flexCheckChecked">
+                    <input class="w-15px h-15px ms-0" type="checkbox" id="flexCheckChecked">
                     <label class="mb-0 fs-5 ms-n3" for="flexCheckChecked"
                         style="transform: translateY(-8%) scale(0.8);">
                         Group by Airport

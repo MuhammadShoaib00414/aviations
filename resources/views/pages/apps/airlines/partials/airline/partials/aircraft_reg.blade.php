@@ -358,36 +358,36 @@
                         <div class="row d-flex">
                             <div class="col-sm-12 col-lg-5">
                                 <div class="row">
-                                    <div class="col-sm-10 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <input type="hidden" id="editAcreg">
-                                        <label class=" w-325px">Name</label>
-                                        <div class="input-group ">
+                                        <label class="w-175px">Name</label>
+                                        <div class="input-group w-200px ">
                                             <input type="text" id="name" name="text" autocomplete="off"
                                                    class="input rounded w-200px" value="">
                                         </div>
 
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
-                                        <label class=" w-325px">MVT Name</label>
-                                        <div class="input-group ">
+                                        <label class="w-175px">MVT Name</label>
+                                        <div class="input-group w-200px ">
                                             <input type="text" id="mvt_name" name="text" autocomplete="off"
                                                    class="input rounded w-200px" value="">
                                         </div>
 
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
-                                        <label class=" w-325px">HEX Code</label>
-                                        <div class="input-group ">
+                                        <label class="w-175px">HEX Code</label>
+                                        <div class="input-group w-200px ">
                                             <input type="Email" id="hex_code" name="text" autocomplete="off"
                                                    class="input rounded w-200px" value="">
                                         </div>
 
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
-                                        <label class=" w-325px">Owner Operator</label>
-                                        <div class="input-group">
+                                    <div class="col-sm-11 d-flex mt-6">
+                                        <label class="w-175px">Owner Operator</label>
+                                        <div class="input-group w-200px">
 
                                             <select class="input rounded w-200px" id="owner_operator_id"
                                                     data-control="select2" data-placeholder="Select Owner Operator">
@@ -405,9 +405,9 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-sm-10 d-flex mt-4">
-                                        <label class=" w-325px">Airline</label>
-                                        <div class="input-group">
+                                    <div class="col-sm-11 d-flex mt-6">
+                                        <label class="w-175px">Airline</label>
+                                        <div class="input-group w-200px">
                                             <select class="input rounded w-200px" id="airline_aircraft_id"
                                                     data-control="select2" data-placeholder="Select airline">
                                                 <option value=""></option>
@@ -422,19 +422,19 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
-                                        <label class="w-325px">Type</label>
-                                        <div class="input-group">
+                                    <div class="col-sm-11 d-flex mt-6">
+                                        <label class="w-175px">Type</label>
+                                        <div class="input-group w-200px">
                                             <select id="aircraft_type" class="input rounded w-200px"
                                                     data-control="select2">
                                                 <option value="" selected disabled="">Select Type</option>
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
-                                        <label class=" w-325px">Engine</label>
-                                        <div class="input-group">
+                                        <label class="w-175px">Engine</label>
+                                        <div class="input-group w-200px">
                                             <select type="text" class="input rounded w-200px"
                                                     data-control="select2" id="engine_id">
                                                 <option value="" selected="" disabled="">Select Engine
@@ -447,51 +447,51 @@
 
                                     </div>
 
-                                    <div class="col-sm-10 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
-                                        <label class=" w-325px">Delivery Date</label>
-                                        <div class="input-group ">
+                                        <label class="w-175px">Delivery Date</label>
+                                        <div class="input-group w-200px ">
                                             <input type="text" id="delivery_date" name="text"
                                                    autocomplete="off" class="input rounded w-200px datepicker"
                                                    value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
-                                        <label class=" w-325px">Description</label>
-                                        <div class="input-group ">
+                                        <label class="w-175px">Description</label>
+                                        <div class="input-group w-200px ">
                                             <textarea type="text area" id="description" name="text" autocomplete="off"
                                                       class="input rounded w-200px"
                                                       value=""></textarea>
                                         </div>
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
-                                        <label class=" w-325px">Construction Number MSN</label>
-                                        <div class="input-group ">
+                                        <label class="w-175px">Construction Number MSN</label>
+                                        <div class="input-group w-200px ">
                                             <input type="text" id="msn" name="text" autocomplete="off"
                                                    class="input rounded w-200px" value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
 
-                                        <label class=" w-325px">Line Number</label>
-                                        <div class="input-group">
+                                        <label class="w-175px">Line Number</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" id="line_number" name="text" autocomplete="off"
                                                    class="input rounded w-200px" value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
-                                        <label class=" w-325px">First Flight</label>
-                                        <div class="input-group">
+                                    <div class="col-sm-11 d-flex mt-6">
+                                        <label class="w-175px">First Flight</label>
+                                        <div class="input-group w-200px">
                                             <input type="text" id="first_flight" name="text"
                                                    autocomplete="off" class="input rounded w-200px datepicker"
                                                    value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
-                                        <label class=" w-325px">Airline Status</label>
-                                        <div class="input-group">
+                                    <div class="col-sm-11 d-flex mt-6">
+                                        <label class="w-175px">Airline Status</label>
+                                        <div class="input-group w-200px">
                                             <select id="status_select" data-control="select2" type="text"
                                                     class="input rounded w-200px">
                                                 <option value="" selected="" disabled="">Select Status
@@ -500,49 +500,49 @@
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
-                                        <label class=" w-325px">Noise Category</label>
-                                        <div class="input-group ">
+                                    <div class="col-sm-11 d-flex mt-6">
+                                        <label class="w-175px">Noise Category</label>
+                                        <div class="input-group w-200px ">
                                             <input type="text" id="noise_category" name="text"
                                                    autocomplete="off" class="input rounded w-200px" value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
-                                        <label class=" w-325px">Cargo Compartments
+                                    <div class="col-sm-11 d-flex mt-6">
+                                        <label class="w-175px">Cargo Compartments
                                         </label>
-                                        <div class="input-group ">
+                                        <div class="input-group w-200px ">
                                             <input type="text" id="cargo_compartments" name="text"
                                                    autocomplete="off" class="input rounded w-200px" value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
-                                        <label class=" w-325px">Total Cargo Volume
+                                    <div class="col-sm-11 d-flex mt-6">
+                                        <label class="w-175px">Total Cargo Volume
                                         </label>
-                                        <div class="input-group ">
+                                        <div class="input-group w-200px ">
                                             <input type="text" id="cargo_volume" name="text"
                                                    autocomplete="off" class="input rounded w-200px" value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
-                                        <label class=" w-325px">Hourly Feul Consumption
+                                    <div class="col-sm-11 d-flex mt-6">
+                                        <label class="w-175px">Hourly Feul Consumption
                                         </label>
-                                        <div class="input-group ">
+                                        <div class="input-group w-200px ">
                                             <input type="text" id="hourly_fuel_consumption" name="text"
                                                    autocomplete="off" class="input rounded w-200px" value="">
                                         </div>
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
-                                        <label class=" w-325px">Email Recipients
+                                    <div class="col-sm-11 d-flex mt-6">
+                                        <label class="w-175px">Email Recipients
                                         </label>
-                                        <div class="input-group ">
+                                        <div class="input-group w-200px ">
                                             <textarea type="text area" id="email_recipients" name="text"
                                                       autocomplete="off" class="input rounded w-200px"
                                                       value=""></textarea>
                                         </div>
                                     </div>
-                                    <div class="col-sm-10 d-flex mt-4">
+                                    <div class="col-sm-11 d-flex mt-6">
                                         <label class="w-325px">Stop Email Forwarding</label>
-                                        <div class="input-group">
+                                        <div class="input-group w-200px">
                                             <span class="d-flex">
                                                 <input type="checkbox" id="stop_emails" name="text"
                                                        class="input rounded w-20px h-20px">
@@ -578,49 +578,49 @@
                                                        id="{{ strtolower(str_replace(' ', '_', array_search($class, $typeMap))) }}"
                                                        value="{{ strtolower(str_replace(' ', '_', array_search($class, $typeMap))) }}">
 
-                                                <div class="col-sm-10 d-flex mt-4">
-                                                    <label class="w-375px">Capacity</label>
-                                                    <div class="input-group">
+                                                <div class="col-sm-10 d-flex mt-6">
+                                                    <label class="w-175px">Capacity</label>
+                                                    <div class="input-group w-200px">
                                                         <input type="text" id="{{ $class['prefix'] }}capacity"
                                                                name="text" autocomplete="off"
                                                                class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
-                                                <div class="col-sm-10 d-flex mt-4">
-                                                    <label class="w-375px">Row Starts</label>
-                                                    <div class="input-group">
+                                                <div class="col-sm-10 d-flex mt-6">
+                                                    <label class="w-175px">Row Starts</label>
+                                                    <div class="input-group w-200px">
                                                         <input type="text" id="{{ $class['prefix'] }}row_starts"
                                                                name="text" autocomplete="off"
                                                                class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
-                                                <div class="col-sm-10 d-flex mt-4">
-                                                    <label class="w-375px">Row End</label>
-                                                    <div class="input-group">
+                                                <div class="col-sm-10 d-flex mt-6">
+                                                    <label class="w-175px">Row End</label>
+                                                    <div class="input-group w-200px">
                                                         <input type="text" id="{{ $class['prefix'] }}row_end"
                                                                name="text" autocomplete="off"
                                                                class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
-                                                <div class="col-sm-10 d-flex mt-4">
-                                                    <label class="w-225px">Seat Letters</label>
-                                                    <div class="d-flex align-items-center">
+                                                <div class="col-sm-10 d-flex mt-6">
+                                                    <label class="w-175px">Seat Letters</label>
+                                                    <div class="d-flex align-items-center w-200px">
                                                         <div class="input-group w-80px">
                                                             <input type="text"
                                                                    id="{{ $class['prefix'] }}seat_letters_1"
                                                                    name="text" autocomplete="off"
                                                                    class="input rounded h-25px w-40px" value="">
                                                         </div>
-                                                        <div class="input-group w-80px">
+                                                        <div class="input-group w-80px justify-content-center">
                                                             <input type="text"
                                                                    id="{{ $class['prefix'] }}seat_letters_2"
                                                                    name="text" autocomplete="off"
                                                                    class="input rounded h-25px w-40px" value="">
                                                         </div>
-                                                        <div class="input-group w-80px">
+                                                        <div class="input-group w-80px justify-content-center">
                                                             <input type="text"
                                                                    id="{{ $class['prefix'] }}seat_letters_3"
                                                                    name="text" autocomplete="off"
@@ -629,35 +629,35 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="col-sm-10 d-flex mt-4">
-                                                    <label class="w-375px">Empty Rows</label>
-                                                    <div class="input-group">
+                                                <div class="col-sm-10 d-flex mt-6">
+                                                    <label class="w-175px">Empty Rows</label>
+                                                    <div class="input-group w-200px">
                                                         <input type="text" id="{{ $class['prefix'] }}empty_rows"
                                                                name="text" autocomplete="off"
                                                                class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
-                                                <div class="col-sm-10 d-flex mt-4">
-                                                    <label class="w-375px">Empty Seats</label>
-                                                    <div class="input-group">
+                                                <div class="col-sm-10 d-flex mt-6">
+                                                    <label class="w-175px">Empty Seats</label>
+                                                    <div class="input-group w-200px">
                                                         <input type="text" id="{{ $class['prefix'] }}empty_seats"
                                                                name="text" autocomplete="off"
                                                                class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
-                                                <div class="col-sm-10 d-flex mt-4">
-                                                    <label class="w-375px">Extra Space</label>
-                                                    <div class="input-group">
+                                                <div class="col-sm-10 d-flex mt-6">
+                                                    <label class="w-175px">Extra Space</label>
+                                                    <div class="input-group w-200px">
                                                         <input type="text" id="{{ $class['prefix'] }}extra_seat"
                                                                name="text" autocomplete="off"
                                                                class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
-                                                <div class="col-sm-10 d-flex mt-4">
-                                                    <label class="w-225px">Flexi Config</label>
+                                                <div class="col-sm-10 d-flex mt-6">
+                                                    <label class="w-175px">Flexi Config</label>
                                                     <div class="form-check form-switch">
                                                         <input class="form-check-input"
                                                                id="{{ $class['prefix'] }}flexi_config" type="checkbox"
@@ -665,19 +665,19 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="col-sm-10 d-flex mt-4">
-                                                    <label class="w-375px">Number Of Decks</label>
-                                                    <div class="input-group">
+                                                <div class="col-sm-10 d-flex mt-6">
+                                                    <label class="w-175px">Number Of Decks</label>
+                                                    <div class="input-group w-200px">
                                                         <input type="text" id="{{ $class['prefix'] }}number_decks"
                                                                name="text" autocomplete="off"
                                                                class="input rounded w-200px" value="">
                                                     </div>
                                                 </div>
 
-                                                <div class="col-sm-10 d-flex mt-4">
-                                                    <label class="w-375px">Set As Aircraft Default
+                                                <div class="col-sm-10 d-flex mt-6">
+                                                    <label class="w-175px">Set As Aircraft Default
                                                         Configuration</label>
-                                                    <div class="input-group">
+                                                    <div class="input-group w-200px">
                                                         <input type="checkbox"
                                                                id="{{ $class['prefix'] }}default_configuration"
                                                                name="text" class="input rounded w-20px h-20px">
