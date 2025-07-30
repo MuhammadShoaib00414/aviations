@@ -50,7 +50,7 @@
                 <th rowspan="2" class="px-1 align-middle">Id</th>
                 <th rowspan="1" class="px-5 align-middle" colspan="5">Aircraft Type</th>
                 <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
-                <th rowspan="1" class="px-5 align-middle" colspan="{{ count($symbols) ?: 1 }}">Default Configuration
+                <th rowspan="1" class="px-5 align-middle text-nowrap" colspan="{{ count($symbols) ?: 1 }}">Default Configuration
                 </th>
                 <th rowspan="2" class="px-5 align-middle">Body Type</th>
                 <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Config</th>

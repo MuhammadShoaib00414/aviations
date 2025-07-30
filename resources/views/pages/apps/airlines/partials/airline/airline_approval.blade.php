@@ -185,7 +185,7 @@
                         },
                         {
                             "data": "name",
-                            "class": "text-nowrap"
+                            "class": "text-nowrap text-start"
                         },
                         {
                             "data": "abbr",

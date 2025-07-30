@@ -82,11 +82,11 @@
 
         <!--begin::Actions-->
         <div class="d-flex flex-wrap justify-content-center pb-lg-0">
-            <button type="button" id="kt_new_password_submit" class="btn btn-primary me-4">
+            <a href="{{ route('login') }}" class="btn btn-secondary me-3" style="background-color: #757575">Go Back</a>
+            <button type="button" id="kt_new_password_submit" class="btn btn-primary">
                 @include('partials/general/_button-indicator', ['label' => 'Submit'])
             </button>
 
-            <a href="{{ route('login') }}" class="btn btn-light">Cancel</a>
         </div>
         <!--end::Actions-->
     </form>
