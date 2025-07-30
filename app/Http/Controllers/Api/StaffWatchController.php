@@ -4623,7 +4623,7 @@ class StaffWatchController extends Controller
         $this->updateTotalHoursByRow($airportId, $date);
 
         $this->informationSlaBar($airportId, $date);
-        // $this->fitLeftData($airportId, $date);
+        $this->fitLeftData($airportId, $date);
 
         return response()->json([
             'message' => 'Staff sequences assigned to rows without overlaps ()',
