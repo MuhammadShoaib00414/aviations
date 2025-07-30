@@ -428,8 +428,9 @@ Route::get('/forget-password', [RegisteredUserController::class, 'forgetPassword
 Route::post('/otp-send', [RegisteredUserController::class, 'sendOtp'])->name('otp.send');
 Route::get('/verify-otp', [RegisteredUserController::class, 'showOtpForm'])->name('otp.verify');
 Route::post('/verify-otp', [RegisteredUserController::class, 'verifyOtp'])->name('otp.check');
-Route::post('/resend-otp', [RegisteredUserController::class, 'resendOtp'])->name('otp.resend');
-
+Route::get('/resend-otp', [RegisteredUserController::class, 'resendOtp'])->name('otp.resend');
+Route::get('/reset-password', [RegisteredUserController::class, 'showResetPassword'])->name('reset.password.form');
+Route::post('/reset-password', [RegisteredUserController::class, 'submitResetPasswordForm'])->name('reset.password');
 
 Route::get('/add-capacity-data', [AircraftController::class, 'addCapacityFromFlight']);
 
