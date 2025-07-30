@@ -493,8 +493,8 @@
                             columns: [{
                                     data: 'DT_RowIndex',
                                     searchable: false,
-                                    sortable: false,
-                                    class: 'fw-bold'
+                                    sortable: true,
+                                    // class: 'fw-bold'
                                 },
                                 {
                                     data: 'module',
@@ -530,6 +530,11 @@
                                 },
 
                             ],
+                            "order": [],
+                            "columnDefs": [{
+                                "orderable": true, // Columns sortable hain
+                                "sorting": false, // Initial state me sorting off
+                            }],
                             initComplete: function() {
                                 const $tableWrapper = $('#LogTable').closest(
                                     '.dataTables_wrapper');
