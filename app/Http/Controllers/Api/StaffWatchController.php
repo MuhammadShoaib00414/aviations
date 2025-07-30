@@ -4622,13 +4622,191 @@ class StaffWatchController extends Controller
         $this->moveLofosToOneRow($airportId, $date);
         $this->updateTotalHoursByRow($airportId, $date);
 
-        $this->informationSlaBar($airportId, $date);
+        // $this->informationSlaBar($airportId, $date);
         $this->fitLeftData($airportId, $date);
-
+        $this->reassignSpecificRowsToNewSequences($airportId, $date);
         return response()->json([
             'message' => 'Staff sequences assigned to rows without overlaps ()',
         ]);
     }
+    // public function reassignSpecificRowsToNewSequences($airportId, $date)
+    // {
+    //     $fromRows = [300, 495, 494, 493, 491, 497, 496, 498, 490];
+    //     $maxDailyDuration = 480; // 8 hours in minutes
+
+    //     // Step 1: Get all SLAs from specified rows, ordered by time
+    //     $slas = StaffSequence::where('airport_id', $airportId)
+    //         ->whereDate('date', $date)
+    //         ->whereIn('row', $fromRows)
+    //         ->orderBy('sla_time_in')
+    //         ->get();
+
+    //     // Step 2: Start from a new row number
+    //     $newRow = StaffSequence::max('row') + 1;
+
+    //     $currentRowDuration = 0;
+
+    //     foreach ($slas as $sla) {
+    //         $slaStart = Carbon::parse($sla->sla_time_in);
+    //         $slaEnd   = Carbon::parse($sla->sla_time_out);
+    //         $duration = $slaEnd->diffInMinutes($slaStart);
+
+    //         // If adding this SLA exceeds 8 hours, move to next row
+    //         if ($currentRowDuration + $duration > $maxDailyDuration) {
+    //             $newRow++;
+    //             $currentRowDuration = 0;
+    //         }
+
+    //         // Assign SLA to current row
+    //         $sla->row = $newRow;
+    //         $sla->save();
+
+    //         // Update current row's duration
+    //         $currentRowDuration += $duration;
+    //     }
+    // }
+
+    public function reassignSpecificRowsToNewSequences($airportId, $date)
+    {
+        $fromRows = [300, 495, 494, 493, 491, 497, 496, 498, 490];
+
+        $unassignedSequences = StaffSequence::with(['slaService.airlineSla.services']) // Assuming 'terminal' relation gives terminal_name
+            ->whereNull('employee_id')
+            ->where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->whereIn('row', $fromRows)
+            ->whereNotNull('sla_id')
+            ->orderBy('sla_time_in')
+            ->get();
+
+        $ignoredRows = [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492];
+
+        $lastRow = StaffSequence::where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->whereNotIn('row', $ignoredRows)
+            ->max('row');
+        $newRow = $lastRow + 1;
+        $startingRow = $newRow;
+        $currentRow = $startingRow;
+        $allowedOverlap = 5;       // in minutes
+        $maxAllowedGap = 120;      // in minutes
+        $minTotalRowDuration = 180; // in minutes (3 hours)
+        $maxTotalRowDuration = 540; // in minutes (9 hours)
+        $minTerminalSwitchGap = 15; // in minutes
+
+        $rowAssignments = []; // temporarily store SLAs per row before finalizing
+        $rowTerminals = [];   // store terminal history for each row
+
+        foreach ($unassignedSequences as $sequence) {
+            $sequenceStart = Carbon::parse($sequence->sla_time_in);
+            $sequenceEnd = Carbon::parse($sequence->sla_time_out);
+            $currentTerminal = optional($sequence)->terminal_name ?? null;
+
+            $assigned = false;
+
+            // Try to fit into existing row
+            for ($row = $startingRow; $row <= $currentRow; $row++) {
+                $slasInRow = $rowAssignments[$row] ?? [];
+
+                if (empty($slasInRow)) {
+                    // Empty row — assign first SLA
+                    $rowAssignments[$row][] = $sequence;
+                    $rowTerminals[$row] = [
+                        'terminal_history' => [$currentTerminal],
+                        'switch_count' => 0,
+                        'last_terminal' => $currentTerminal,
+                    ];
+                    $assigned = true;
+                    break;
+                } else {
+                    $firstStart = Carbon::parse($slasInRow[0]->sla_time_in);
+                    $lastEnd = Carbon::parse(end($slasInRow)->sla_time_out);
+                    $lastTerminal = $rowTerminals[$row]['last_terminal'];
+                    $terminalSwitchCount = $rowTerminals[$row]['switch_count'];
+
+                    $gap = $lastEnd->diffInMinutes($sequenceStart, false); // negative = overlap
+                    $newTotalDuration = $sequenceEnd->diffInMinutes($firstStart);
+
+                    // Terminal switching logic
+                    $isSwitchingTerminal = $lastTerminal !== $currentTerminal;
+
+                    // Terminal switch not allowed more than once
+                    if ($isSwitchingTerminal && $terminalSwitchCount >= 1) {
+                        continue;
+                    }
+
+                    // Terminal switch requires 15-min gap
+                    if ($isSwitchingTerminal && $gap < $minTerminalSwitchGap) {
+                        continue;
+                    }
+
+                    // Overlap/gap/time checks
+                    if (
+                        $gap < -$allowedOverlap ||
+                        $gap > $maxAllowedGap ||
+                        $newTotalDuration > $maxTotalRowDuration
+                    ) {
+                        continue;
+                    }
+
+                    // Valid assignment
+                    $rowAssignments[$row][] = $sequence;
+                    $rowTerminals[$row]['last_terminal'] = $currentTerminal;
+
+                    if ($isSwitchingTerminal) {
+                        $rowTerminals[$row]['switch_count']++;
+                        $rowTerminals[$row]['terminal_history'][] = $currentTerminal;
+                    }
+
+                    $assigned = true;
+                    break;
+                }
+            }
+
+            // If not assigned to any existing row, create a new one
+            if (!$assigned) {
+                $currentRow++;
+                $rowAssignments[$currentRow][] = $sequence;
+                $rowTerminals[$currentRow] = [
+                    'terminal_history' => [$currentTerminal],
+                    'switch_count' => 0,
+                    'last_terminal' => $currentTerminal,
+                ];
+            }
+        }
+
+        // Finalize rows (only those with duration ≥ 3 hours and ≤ 9 hours)
+        $finalAssignedCount = 0;
+        foreach ($rowAssignments as $row => $sequences) {
+            $firstStart = Carbon::parse($sequences[0]->sla_time_in);
+            $lastEnd   = Carbon::parse(end($sequences)->sla_time_out);
+            $totalDuration = $lastEnd->diffInMinutes($firstStart);
+
+            if ($totalDuration >= $minTotalRowDuration && $totalDuration <= $maxTotalRowDuration) {
+                foreach ($sequences as $sequence) {
+                    $sequence->row = $row;
+                    $sequence->save();
+                    $finalAssignedCount++;
+                }
+            }
+        }
+
+        return response()->json([
+            'message' => "SLAs assigned with full rules",
+            'assigned_count' => $finalAssignedCount,
+            'rows_used' => count(array_filter($rowAssignments, function ($slas) use ($minTotalRowDuration, $maxTotalRowDuration) {
+                $first = Carbon::parse($slas[0]->sla_time_in);
+                $last  = Carbon::parse(end($slas)->sla_time_out);
+                $duration = $last->diffInMinutes($first);
+                return $duration >= $minTotalRowDuration && $duration <= $maxTotalRowDuration;
+            })),
+        ]);
+    }
+
+
+
+
+
 
     public function fitLeftData($airportId, $date)
     {
