@@ -34,10 +34,8 @@
                     <button class="btn btn-primary" type="submit">Verify</button>
                 </div>
 
-                <form method="POST" action="{{ route('otp.resend') }}">
-                    @csrf
-                    <button class="btn btn-primary mt-3">Resend OTP</button>
-                </form>
+                <a href="{{ route('otp.resend') }}" > Resend OTP</a>
+
             </div>
 
 

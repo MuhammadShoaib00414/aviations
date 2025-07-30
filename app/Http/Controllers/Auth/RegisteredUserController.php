@@ -117,9 +117,7 @@ class RegisteredUserController extends Controller
 
         session(['email_for_reset' => $request->email]);
 
-//        return redirect()->route('otp.verify')->with('success', 'OTP sent successfully!');
-
-        return redirect()->route('otp.verify')->with('email', $request->email);
+        return redirect()->route('otp.verify')->with('success', 'OTP sent successfully Check Your Email!');
     }
 
     public function showOtpForm()
@@ -130,39 +128,31 @@ class RegisteredUserController extends Controller
 
     public function verifyOtp(Request $request)
     {
+        $validator = \Validator::make(
+            $request->all(),
+            [
+                'otp' => 'required|digits:6',
+            ]
+        );
+        if ($validator->fails()) {
+            $messages = $validator->getMessageBag();
 
-
-//        $validator = \Validator::make(
-//            $request->all(),
-//            [
-//                'otp' => 'required|digits:6',
-//            ]
-//        );
-//        if ($validator->fails()) {
-//            $messages = $validator->getMessageBag();
-//
-//            return redirect()->back()->with('error', $messages->first());
-//        }
+            return redirect()->back()->with('error', $messages->first());
+        }
 
         $email = session('email_for_reset');
 
-//        $record = DB::table('password_otps')
-//            ->where('email', $request->email)
-//            ->where('otp', $request->otp)
-//            ->first();
+
         $record = DB::table('password_otps')->where('email', $email)->first();
         if (!$record || $record->otp !== $request->otp || Carbon::parse($record->expires_at)->isPast()) {
             return back()->with('error', 'Invalid or expired OTP');
         }
 
-//        if (!$record || Carbon::parse($record->expires_at)->isPast()) {
-//            return back()->withErrors(['otp' => 'Invalid or expired OTP']);
-//        }
-
         session(['otp_verified' => true]);
 
         return redirect()->route('reset.password.form');
     }
+
 
     public function resendOtp(Request $request) {
         $email = session('email_for_reset');
@@ -173,7 +163,37 @@ class RegisteredUserController extends Controller
             return back()->with('error', 'Please wait before requesting again.');
         }
 
-        return $this->sendOtp(new Request(['email' => $email]));
+        return $this->sendOtp(new Request(['email' => $email]))->with('success', 'OTP resent successfully Check Your Email!');
+    }
+
+    public function showResetPassword() {
+        if (!session('otp_verified')) return redirect()->route('forget-password');
+
+        return view('pages.auth.forgot-reset-password');
+    }
+
+    public function submitResetPasswordForm(Request $request) {
+
+
+        $validator = \Validator::make(
+            $request->all(),
+            [
+                'password' => 'required|confirmed'
+            ]
+        );
+        if ($validator->fails()) {
+            $messages = $validator->getMessageBag();
+
+            return redirect()->back()->with('error', $messages->first());
+        }
+
+        $email = session('email_for_reset');
+        $user = User::where('email', $email)->first();
+        $user->password = Hash::make($request->password);
+        $user->save();
+
+        session()->forget(['otp_verified', 'email_for_reset']);
+        return redirect('/login')->with('success', 'Password reset successfully!');
     }
 
 
