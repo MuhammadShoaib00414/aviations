@@ -69,9 +69,9 @@
 
         <!--begin::Actions-->
         <div class="d-flex flex-wrap justify-content-center pb-lg-0">
+            <a href="{{ route('login') }}" class="btn btn-secondary me-3" style="background-color: #757575">Back</a>
             <button class="btn btn-primary" type="submit">Submit</button>
 
-            <a href="{{ route('login') }}" class="btn btn-light">Cancel</a>
         </div>
         <!--end::Actions-->
     </form>

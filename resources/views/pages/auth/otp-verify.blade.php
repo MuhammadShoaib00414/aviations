@@ -1,6 +1,6 @@
 <x-auth-layout>
     @section('title')
-        Forgot Password
+        Verify OTP
     @endsection
     <form class="form w-100" method="POST" action="{{ route('otp.check') }}">
         @csrf
@@ -41,5 +41,26 @@
 
         </div>
     </form>
-
+    <script>
+        (function() {
+            'use strict';
+            var timezone        = 'UTC';
+            var current_time    = document.getElementById('current-time');
+            var current_date    = document.getElementById('current-date');
+            var current_day     = document.getElementById('current-day');
+            var setTime = function() {
+                var time = new Date();
+                var options = { timeZone: timezone, hour12: false };
+                current_time.innerHTML = time.toLocaleTimeString('en-US', options);
+                current_date.innerHTML = time.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                }) + ' (UTC)';
+                current_day.innerHTML = time.toLocaleDateString('en-US', { weekday: 'short' });
+            }
+            setTime();
+            setInterval(setTime, 1000);
+        })();
+    </script>
 </x-auth-layout>

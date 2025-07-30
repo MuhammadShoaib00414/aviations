@@ -261,7 +261,7 @@
                     <div aria-label="Breadcrumb" class="steps rounded">
                         <ul class="d-flex mb-0 list-style-none ps-0">
                             <li><a href="#">Admin</a></li>
-                            <li><a href="#" class="secondStep">Library</a></li>
+                            <li><a href="{{ url('/open-library') }}" target="_blank" class="secondStep">Library</a></li>
                         </ul>
                     </div>
                 </div>
@@ -290,7 +290,7 @@
                         </div>
                     </div>
                     <div class="col-2 pe-0">
-                        <a href="{{ url('/Library') }}"
+                        <a href="{{ url('/Library') }}" target="_blank"
                             class="settings-button btn BlueBg text-white rounded setting py-1 px-3 mt-1 w-125px float-end"><svg
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor" class="w-6 h-6 h-25px w-25px">

@@ -1094,6 +1094,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             // staff turnover
             // Route::view('/Staff-Turnover', 'pages.apps.hr-module.staff-turnover.index');
+            Route::view('/SLA-Report', 'pages.apps.hr-module.SLA-report');
             Route::get('/Staff-Turnover', [StaffReportController::class, 'staff_turnover_index'])->name('staff_turnover_index')->middleware('can:Staff Turnover');
 
             // web.php
