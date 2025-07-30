@@ -111,7 +111,7 @@ div.timeline-frame div.office-duty,
                     <div class="d-flex gap-3 justify-content-center flex-grow-1">
                         @foreach ($dates as $date)
                             <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2' : '' }}"
-                                style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6;">
+                                style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6; {{now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'margin: 0 35px !important' : '' }}">
                                 <a href="#" class="custom_date_selector" id="{{ $date }}"
                                     style="color:#016064d6">
                                     <p class="m-0 p-0 fw-bold">{{ $date }}</p>
