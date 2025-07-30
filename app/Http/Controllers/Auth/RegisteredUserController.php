@@ -142,18 +142,11 @@ class RegisteredUserController extends Controller
 
         $email = session('email_for_reset');
 
-//        $record = DB::table('password_otps')
-//            ->where('email', $request->email)
-//            ->where('otp', $request->otp)
-//            ->first();
+
         $record = DB::table('password_otps')->where('email', $email)->first();
         if (!$record || $record->otp !== $request->otp || Carbon::parse($record->expires_at)->isPast()) {
             return back()->with('error', 'Invalid or expired OTP');
         }
-
-//        if (!$record || Carbon::parse($record->expires_at)->isPast()) {
-//            return back()->withErrors(['otp' => 'Invalid or expired OTP']);
-//        }
 
         session(['otp_verified' => true]);
 
