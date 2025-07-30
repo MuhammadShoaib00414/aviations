@@ -1449,7 +1449,12 @@
                                                                                                                                                                                                                             </div>`;
                             }
                         }
-                    ]
+                    ],
+                    "order": [],
+                    "columnDefs": [{
+                        "orderable": true, 
+                        "sorting": false, 
+                    }],
                 });
                 // Export to CSV
                 $('.exportCsv').on('click', function() {
