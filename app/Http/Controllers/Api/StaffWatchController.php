@@ -1747,34 +1747,34 @@ class StaffWatchController extends Controller
 
 
             // Process Not Available
-            if ($employee->notAvailable->count() > 0) {
-                if (isset($roster_services) && $roster_services->count() > 0) {
-                    $group = "data-id='{$employee->id}' data-uname='{$employee_name}'";
-                    $numb = $a = $a + 1;
-                } else {
-                    $numb = $a = $a + 1;
-                    $group = "data-uname='{$employee_name}' data-id='{$employee->id}'";
-                }
-                foreach ($employee->notAvailable as $not_avilable) {
-                    $na_start_time = Carbon::parse($not_avilable->from);
-                    $na_end_time = Carbon::parse($not_avilable->to);
-                    $na_start = Carbon::parse($startDate)->setTime($na_start_time->hour, $na_start_time->minute, $na_start_time->second);
-                    $na_end = Carbon::parse($endDate)->setTime($na_end_time->hour, $na_end_time->minute, $na_end_time->second);
+            // if ($employee->notAvailable->count() > 0) {
+            //     if (isset($roster_services) && $roster_services->count() > 0) {
+            //         $group = "data-id='{$employee->id}' data-uname='{$employee_name}'";
+            //         $numb = $a = $a + 1;
+            //     } else {
+            //         $numb = $a = $a + 1;
+            //         $group = "data-uname='{$employee_name}' data-id='{$employee->id}'";
+            //     }
+            //     foreach ($employee->notAvailable as $not_avilable) {
+            //         $na_start_time = Carbon::parse($not_avilable->from);
+            //         $na_end_time = Carbon::parse($not_avilable->to);
+            //         $na_start = Carbon::parse($startDate)->setTime($na_start_time->hour, $na_start_time->minute, $na_start_time->second);
+            //         $na_end = Carbon::parse($endDate)->setTime($na_end_time->hour, $na_end_time->minute, $na_end_time->second);
 
-                    $jsonData[] = [
-                        'start_date' => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
-                        'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
-                        "group" => "<span {$group} class='color-green item-employee' >{$numb} {$employee_name}</span>",
-                        'className' => "leave",
-                        'content' => "<div id='employee-{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' data-name='{$employee_name}' data-leave='NOT AVAILABLE' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline='' class='row fw-flight-item' >
-                                        <div class='col-12 flightStandard'>
-                                            <span class='staff_watch_box_center_100'>NOT AVAILABLE</span>
-                                        </div>
-                                    </div>"
-                    ];
-                }
-                $is_unassigned = false;
-            }
+            //         $jsonData[] = [
+            //             'start_date' => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
+            //             'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
+            //             "group" => "<span {$group} class='color-green item-employee' >{$numb} {$employee_name}</span>",
+            //             'className' => "leave",
+            //             'content' => "<div id='employee-{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' data-name='{$employee_name}' data-leave='NOT AVAILABLE' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline='' class='row fw-flight-item' >
+            //                             <div class='col-12 flightStandard'>
+            //                                 <span class='staff_watch_box_center_100'>NOT AVAILABLE</span>
+            //                             </div>
+            //                         </div>"
+            //         ];
+            //     }
+            //     $is_unassigned = false;
+            // }
 
 
             if ($is_unassigned === true) {
