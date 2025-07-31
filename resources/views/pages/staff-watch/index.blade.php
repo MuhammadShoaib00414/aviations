@@ -403,8 +403,7 @@
             .current-date2 {
                 background-color: #016064d6 !important;
                 border-radius: 5px !important;
-                border: 1px solid #ececec !important;
-                margin: 0 35px !important;
+                border: 1px solid #016064d6 !important;
             }
 
             .current-date2 a {

@@ -316,7 +316,6 @@ class UserController extends Controller
 
     public function updateProfileData(Request $request)
     {
-//      dd($request->all());
         $validator = \Validator::make(
             $request->all(),
             [
@@ -334,13 +333,14 @@ class UserController extends Controller
 
         $employee = Employee::where('id', $request->employee_id)->first();
 
+
         $employee->update([
             'name' => $request->input('name'),
             'first_name' => $request->input('first_name'),
             'last_name' => $request->input('last_name'),
             'email' => $request->input('demail'),
             'shift_id' => $request->input('shift_id'),
-
+            'airport_id' => $request->input('airports_id'),
             'dob' => $request->input('dob'),
             'company_doj' => $request->input('company_doj'),
             'id_card_expiry' => $request->input('id_card_expiry'),
@@ -363,6 +363,14 @@ class UserController extends Controller
             'designation_id' => $request->designation_id,
         ]);
 
+        $employeeUser = User::find($employee->user_id);
+        if($request->airports_id){
+            $employeeUser->airport_id = $request->airports_id;
+            $employeeUser->save();
+        }
+
+
+
         return redirect()->back()->with('success', 'Profile updated.');
     }
 
@@ -376,18 +384,15 @@ class UserController extends Controller
         $oldAirportId = $employee?->airport_id ? $employee?->airport_id : null;
         $OldShiftId =  $employee?->shift_id ? $employee->shift_id : null;
 
-        if ($request->airports_id) {
-            $employee->airport_id = $request->airports_id;
-        }
+//        if ($request->airports_id) {
+//            $employee->airport_id = $request->airports_id;
+//        }
         $employee->shift_id = $request->shift_id;
         $employee->save();
 
         //        $id = $employee['id'];
         $userDetail = \Auth::user();
 
-        if ($request->demail) {
-            $employeeUser->email = $request->demail;
-        }
         //        $employeeUser->email = $request->demail;
         $employeeUser->save();
 
@@ -554,34 +559,7 @@ class UserController extends Controller
                 $company = null;
             }
 
-            $employee->update([
-                'name' => $request->input('name'),
-                'first_name' => $request->input('first_name'),
-                'last_name' => $request->input('last_name'),
-                // 'name' =>  $name,
-                'shift_id' => $request->input('shift_id'),
 
-                'dob' => $request->input('dob'),
-                'company_doj' => $request->input('company_doj'),
-                'id_card_expiry' => $request->input('id_card_expiry'),
-                'work_type' => $request->input('work_type'),
-                'phone' => $request->input('phone'),
-                'personal_mobile' => $request->input('personal_mobile'),
-                'mobile_company' => $request->input('mobile_company'),
-                'company' => $request->contractor == 0 ? $request->input('company') : null,
-                'company_id' => $request->contractor == 1 ? $request->input('company_id') : null,
-                'contractor' => $request->input('contractor'),
-                'gender' => $request->input('gender'),
-                'report_id' => $request->input('report_id'),
-                'alternate_report_to' => $request->input('alternate_report_to'),
-                'designated_approver' => $request->input('designated_approver'),
-                'emergency_contact_name' => $request->input('emergency_contact_name'),
-                'emergency_contact_number' => $request->input('emergency_contact_number'),
-                'annual_leave' => $request['annual_leave'],
-                'branch_id' => $request->branch_id,
-                'department_id' => $request->department_id,
-                'designation_id' => $request->designation_id,
-            ]);
 
 
             $user = User::find($employee->user_id);
@@ -613,9 +591,9 @@ class UserController extends Controller
                 }
             }
 
-            $user->update([
-                'airport_id' => $request->airports_id ?? null,
-            ]);
+//            $user->update([
+//                'airport_id' => $request->airports_id ?? null,
+//            ]);
 
 
             $user->save();
@@ -707,27 +685,27 @@ class UserController extends Controller
                     ]
                 );
             }
-//            $employee->update([
-//
-//                'tax_code' => $request->tax_code,
-//                'passport_no' => $request->passport_no,
-//                'passport_doi' => $request->passport_doi,
-//                'passport_dex' => $request->passport_dex,
-//                'staff_no' => $request->staff_no,
-//                'id_card_no' => $request->id_card_no,
-//                'cost_center' => $request->cost_center,
-//                'nationality' => $request->nationality,
-//                'place_of_birth' => $request->place_of_birth,
-//                'city' => $request->city,
-//                'address' => $request->address,
-//                'min_hours' => $request->min_hours,
-//                'max_hours' => $request->max_hours,
-//                'date_of_termination' => $request->date_of_termination,
-//                'reason_of_termination' => $request->reason_of_termination,
-//                'preferred_days_off' => $request->preferred_days_off,
-//                'user_profile' => $request->user_profile,
-//
-//            ]);
+            $employee->update([
+
+                'tax_code' => $request->tax_code,
+                'passport_no' => $request->passport_no,
+                'passport_doi' => $request->passport_doi,
+                'passport_dex' => $request->passport_dex,
+                'staff_no' => $request->staff_no,
+                'id_card_no' => $request->id_card_no,
+                'cost_center' => $request->cost_center,
+                'nationality' => $request->nationality,
+                'place_of_birth' => $request->place_of_birth,
+                'city' => $request->city,
+                'address' => $request->address,
+                'min_hours' => $request->min_hours,
+                'max_hours' => $request->max_hours,
+                'date_of_termination' => $request->date_of_termination,
+                'reason_of_termination' => $request->reason_of_termination,
+                'preferred_days_off' => $request->preferred_days_off,
+                'user_profile' => $request->user_profile,
+
+            ]);
             return redirect($previousUrl)->with('success', 'Profile details updated.');
         } else if ($employee && $request->user_profile == 'not_work_availability') {
 
@@ -1451,4 +1429,40 @@ class UserController extends Controller
 
         return response()->json(['message' => 'FCM token updated']);
     }
+
+   // Change Password
+    public function changePasswordBlade(Request $request)
+    {
+        return view('pages.auth.change-password');
+    }
+
+        public function saveChangePasswordForm(Request $request)
+        {
+
+            $validator = \Validator::make(
+                $request->all(),
+                [
+                    'old_password' => 'required',
+                    'new_password' => 'required',
+                ]
+            );
+            if ($validator->fails()) {
+                $messages = $validator->getMessageBag();
+
+                return redirect()->back()->with('error', $messages->first());
+            }
+
+            $user = Auth::user();
+
+            if (!Hash::check($request->old_password, $user->password)) {
+                return redirect()->back()->with('error', 'Old password is incorrect.');
+            }
+
+            $user->password = Hash::make($request->new_password);
+            $user->save();
+
+            return redirect()->route('dashboard')->with('success', 'Password changed successfully!');
+
+        }
+
 }

@@ -117,11 +117,12 @@
             '</div></div><div class="ps-2 text-dark fs-xxl-8 fs-9 w-75px fw-semibold time-position mt-1"><span class="time-span-position">' .
             $obo_time .
             '</span></div>';
-
-        $outbound_html .=
+          
+            $outbound_html .=
             '<div class="text-danger fw-semibold fs-xxl-8 fs-9 align-items ms-2"><span style="position:absolute;bottom:1px">' .
             $flight_delays .
             '</span></div>';
+        
 
         if (!empty($delayTime)) {
             $outbound_html .=
@@ -236,7 +237,7 @@
         // $inbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7  align-items ms-2"><span style="position:absolute;bottom:1px">'.$delay_title.'</span></div>';
 
         if (!empty($delay)) {
-            if ($delay_color == 'text-danger') {
+            if ($delay_color == 'text-danger' && !request()->is('*flight-position*')) {
                 $inbound_html .=
                     '<div class="text-danger fw-semibold fs-xxl-8 fs-9  align-items ms-2"><span style="position:absolute;bottom:1px">' .
                     $flight_delays .

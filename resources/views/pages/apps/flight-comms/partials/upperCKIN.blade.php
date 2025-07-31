@@ -1065,7 +1065,7 @@
                                     class="text-center border-bottom border-dark fs-xxl-7 fs-9 py-0 fw-semibold">
                                     TRANSIT
                                 </th>
-                                <th colspan="1"
+                                <th colspan="2"
                                     class="text-center border-bottom border-dark fs-xxl-7 fs-9 py-0 fw-semibold">
                                     TOTAL
                                 </th>
@@ -1143,7 +1143,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="input-field w-55px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
+                                    <div class="input-field w-40px h-20px border-0 ms-1 greysmallFeild fs-xxl-7 fs-9 text-center">
                                         @php
                                             $cargo_pcs = $flight_details['flight']['cargo_pcs'] ?? 0;
                                             $baggage_pcs = $flight_details['flight']['baggage_pcs'] ?? 0;

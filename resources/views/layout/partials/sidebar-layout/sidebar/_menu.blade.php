@@ -715,8 +715,19 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
 
         </div>
         @php
-            }
-            @endphp
+    }
+    @endphp
+    <div class="menu-item pt-1">
+
+        <a target="_blank" class="menu-link border border-light pe-2 rounded-0 {{ request()->is('SLA-Report') ? 'active' : '' }}"
+            href="{{url('SLA-Report')}}">
+            <span class="menu-bullet ms-8">
+                <span class="bullet bullet-dot"></span>
+            </span>
+            <span class="menu-title">SLA Report</span>
+        </a>
+
+    </div>
 
         @php
             $module = \App\Models\Module::where('name','Staff Roster')->with(['childModules.permission'])->first();
@@ -1943,7 +1954,24 @@ if($hasPermission){
 @php
 }
 @endphp
-
+@php
+$module = \App\Models\Module::where('name','My Duties')->with(['childModules.permission'])->first();
+$user = auth()->user();
+$hasPermission = $user->hasPermissionTo($module->name) ||
+$module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+if($hasPermission){
+@endphp
+<div class="menu-item pt-1 pe-1">
+    <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/staff-sequence')}}" target="_blank">
+        <span class="menu-icon">
+            <i class="fa fa-lg fa-fw fa fa-user-check"></i>
+        </span>
+        <span class="menu-title">Staff-Planning</span>
+    </a>
+</div>
+@php
+}
+@endphp
 </div>
 </div>
 </div>

@@ -127,8 +127,8 @@
                 color: #cf9561 !important;
 
             }
-.w-73px{
-    width: 73px;
+.w-81px{
+    width: 81px;
 }
             .chat-body .answer.left .avatar .status {
                 right: 4px;

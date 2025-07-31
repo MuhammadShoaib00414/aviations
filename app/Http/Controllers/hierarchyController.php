@@ -83,6 +83,10 @@ class hierarchyController extends Controller
 
     private function buildTree($employees, $employeesByPosition, $positions)
     {
+        $employees = $employees->sortBy(function ($employee) {
+            return $employee->airport->iata_code;
+        });
+
         return $employees->map(function ($employee) use ($employeesByPosition, $positions) {
             // Find child positions that report to this employee's position
             $childPositionIds = $positions->filter(function ($position) use ($employee) {
@@ -104,7 +108,7 @@ class hierarchyController extends Controller
 
             // Recursively build subtree
             $employee->subordinates = $this->buildTree($subordinates, $employeesByPosition, $positions);
-
+            
             return $employee;
         });
     }

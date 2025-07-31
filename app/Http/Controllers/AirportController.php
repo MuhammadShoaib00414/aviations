@@ -84,9 +84,19 @@ class AirportController extends Controller
                     return $row->city ?: '--';
                 })
                 ->editColumn('timezone', function ($row) {
+//                    $timezone = "--";
+//                    if ($row->timezone) {
+//                        $timezone = "UTC " . decimalToTime($row->timezone);
+//                    }
+//                    return $timezone;
+
                     $timezone = "--";
                     if ($row->timezone) {
-                        $timezone = "UTC " . decimalToTime($row->timezone);
+                        $timezone = decimalToTime($row->timezone);
+                        if ($timezone > 0) {
+                            $timezone = '+' . $timezone;
+                        }
+                        $timezone = "UTC " . $timezone;
                     }
                     return $timezone;
                 })
@@ -1941,7 +1951,7 @@ class AirportController extends Controller
             'message' => 'Distances saved or updated successfully.',
         ]);
     }
-    
+
     public function fetchByAirport($airport_id)
     {
         $distances = TerminalDistance::where('airport_id', $airport_id)->get();

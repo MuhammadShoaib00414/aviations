@@ -3,6 +3,9 @@
         .ck.ck-toolbar>.ck-toolbar__items>:not(.ck-toolbar__line-break) {
             margin-right: 0px !important;
         }
+         .ck.ck-reset.ck-editor.ck-rounded-corners {
+            width: 100% !important;
+        }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title', 'Delay Diversion')

@@ -144,6 +144,11 @@ div.timeline-frame div.SVC-C,
     padding: 0 !important;
     border-width: 0 !important;
 }
+
+.current-date2 {
+    background-color: #016064d6 !important;
+    color: white !important;
+}
 </style>
 
 <script>
@@ -167,54 +172,54 @@ div.timeline-frame div.SVC-C,
                 Time Now: <span class="timeNow" id="timeNow" style="color: #ff0400"></span>
             </h4>
         </div>
-        <div class="row justify-content-end rounded"
-            style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
+        <div style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
+            <div class="row justify-content-between rounded">
+                <div class="col-lg-3 col-xl-3 col-sm-12 d-flex">
+                    <div class="upperDateCol mt-1">
+                        <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
+                            <div class="input-group input-group-sm upperDate">
+                                <span class="input-group-text nextBtn"style="background: #016064d6 !important">
+                                    <button id="btn_prev_date" class="btn fw-bold p-0" type="button">
+                                        {!! getSvgIcon('duotune/arrows/arr022.svg', 'svg-icon svg-icon-light') !!}
+                                    </button>
+                                </span>
 
-            <div class="col-lg-2 col-xl-2 col-sm-12 px-0 d-flex justify-content-center">
-                <div class="upperDateCol mt-1">
-                    <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
-                        <div class="input-group input-group-sm upperDate">
-                            <span class="input-group-text nextBtn"style="background: #016064d6 !important">
-                                <button id="btn_prev_date" class="btn fw-bold p-0" type="button">
-                                    {!! getSvgIcon('duotune/arrows/arr022.svg', 'svg-icon svg-icon-light') !!}
-                                </button>
-                            </span>
-
-                            <input
-                                class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
-                                value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
-                            {{-- <input
+                                <input
+                                    class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
+                                    value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
+                                {{-- <input
                                 class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
                                 value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text"> --}}
 
-                            <span class="input-group-text rounded-end nextBtn" style="background: #016064d6 !important">
-                                <button id="btn_next_date" class="btn fw-bold p-0" type="button">
-                                    {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
-                                </button>
-                            </span>
-                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit"
-                                style="background: #016064d6 !important" value="submit">Submit</button>
-                        </div>
-                    </form>
-
-                </div>
-            </div>
-            <div class="col-lg-7 col-xl-7 col-sm-12 mt-md-2 displaynone">
-                <div class="d-flex flex-row weeklyDates">
-                    <div class="d-flex gap-4 justify-content-center flex-grow-1">
-                        @foreach ($dates as $date)
-                            <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2' : '' }}"
-                                style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6;">
-                                <a href="#" class="custom_date_selector" id="{{ $date }}"
-                                    style="color:#016064d6">
-                                    <p class="m-0 p-0 fw-bold">{{ $date }}</p>
-                                </a>
+                                <span class="input-group-text rounded-end nextBtn"
+                                    style="background: #016064d6 !important">
+                                    <button id="btn_next_date" class="btn fw-bold p-0" type="button">
+                                        {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
+                                    </button>
+                                </span>
+                                <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit"
+                                    style="background: #016064d6 !important" value="submit">Submit</button>
                             </div>
-                        @endforeach
+                        </form>
+
                     </div>
                 </div>
-            </div>
-            {{-- <div class=" col-lg-2 col-xl-2 my-2 col-sm-6 ">
+                <div class="col-lg-6 col-xl-6 col-sm-12 displaynone">
+                    <div class="d-flex flex-row weeklyDates">
+                        <div class="d-flex gap-4 justify-content-center align-items-center flex-grow-1">
+                            @foreach ($dates as $date)
+                                <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2 h-40px py-3' : 'h-35px' }}"
+                                    style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6; {{now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'margin: 0 35px !important' : '' }}">
+                                    <a href="#" class="custom_date_selector" id="{{ $date }}"
+                                        style="color:#016064d6">
+                                        <p class="m-0 p-0 fw-bold">{{ $date }}</p>
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+                {{-- <div class=" col-lg-2 col-xl-2 my-2 col-sm-6 ">
                 <div class="input-group">
                     <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
                         @foreach ($departments as $department)
@@ -224,59 +229,44 @@ div.timeline-frame div.SVC-C,
                     <label class="user-label">Department</label>
                 </div> 
             </div> --}}
-            <div class=" col-lg-3 col-xl-3 px-0 my-2 col-sm-6">
-
-                <button id="autoEmployee" type="submit"
-                    class="submitButton h-35px submitButton-blue d-flex justify-content-center align-items-center float-end"
-                    style="width: 180px;">
-                    <i class="fa-solid fa-user-check me-2"></i> Allocate Employee
-                </button>
-
-                <!-- Generate Button -->
-                <button id="autoGenerate" type="submit"
-                    class="submitButton h-35px submitButton-green d-flex justify-content-center align-items-center float-end"
-                    style="width: 100px;">
-                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Staff Planning
-                </button>
-
-                <button id="" type="button"
-                    class="submitButton h-35px submitButton-red d-flex justify-content-center align-items-center float-end"
-                    style="width: 120px;">
-                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Emp Details
-                </button>
-                {{-- <div class="input-group">
-                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
-                        @foreach ($airlines as $airline)
-                            <option value="{{ $airline->id }}" class="airline-option" data-full-name="{{ $airline->full_name }}">
-                                <span>{{ $airline->full_name }}</span> 
-                            </option>
-                        @endforeach
-                    </select>
-                    <label class="user-label">Airline/Operator</label>
-                </div> --}}
-            </div>
-            <div class=" col-lg-1 col-xl-1 pe-0 my-2 col-sm-6 ">
-                <div class="input-group">
-                    <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
-                        <option value="" selected disabled>Select Airport</option>
-                        @foreach ($airports as $airport)
-                            <option value="{{ $airport->id }}" class="airport-option"
-                                data-icao="{{ $airport->icao_code ?? 'X' }}"
-                                data-iata="{{ $airport->iata_code ?? 'X' }}">
-                                <span>{{ $airport->iata_code ?? 'X' }}</span> |
-                                <span>{{ $airport->icao_code ?? 'X' }}</span>
-                            </option>
-                        @endforeach
-                    </select>
-                    <label class="user-label">Airport</label>
+                <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex justify-content-end">
+                    <div class="input-group w-150px">
+                        {{-- <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
+                            <option value="" selected disabled>Select Airport</option>
+                            @foreach ($airports as $airport)
+                                <option value="{{ $airport->id }}" class="airport-option"
+                                    data-icao="{{ $airport->icao_code ?? 'X' }}"
+                                    data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                    <span>{{ $airport->iata_code ?? 'X' }}</span> |
+                                    <span>{{ $airport->icao_code ?? 'X' }}</span>
+                                </option>
+                            @endforeach
+                        </select> --}}
+                         <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
+                         <option value="" disabled>Select Airport</option>
+                         @foreach ($airports as $index => $airport)
+                             <option value="{{ $airport->id }}" class="airport-option"
+                                 data-icao="{{ $airport->icao_code ?? 'X' }}"
+                                 data-iata="{{ $airport->iata_code ?? 'X' }}"
+                                 {{ $index === 0 ? 'selected' : '' }}>
+                                 <span>{{ $airport->iata_code ?? 'X' }}</span> |
+                                 <span>{{ $airport->icao_code ?? 'X' }}</span>
+                             </option>
+                         @endforeach
+                     </select>
+                        <label class="user-label">Airport</label>
+                    </div>
                 </div>
             </div>
+            {{-- <div class="row justify-content-end">
+               
+            </div> --}}
         </div>
-
     </div>
     <div class="row align-items-center align-self-center">
-
-        <div class="d-flex justify-content-between align-items-center w-100">
+        <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex float-end">
+        </div>
+        <div class="col-lg-6 col-xl-6 my-2 col-sm-6 d-flex justify-content-between align-items-center">
 
             <!-- <button id="resetCopy" type="submit" class="submitButton h-30px submitButton-red d-flex align-items-center">
     Reset <i class="fa-solid fa-copy ms-2"></i>
@@ -291,6 +281,31 @@ div.timeline-frame div.SVC-C,
             </select>
 
             <div></div>
+        </div>
+        <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex justify-content-end">
+
+
+            <!-- Generate Button -->
+            <button id="autoGenerate" type="submit"
+                class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-125px">
+                Staff Planning
+            </button>
+
+            <button id="autoEmployee" type="submit"
+                class="submitButton h-30px submitButton-green d-flex justify-content-center align-items-center mx-1 w-125px">
+                Allocate Staff
+            </button>
+            
+            <button id="publishData" type="submit"
+                class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-125px">
+                Publish
+            </button>
+
+            <button id="" type="button"
+                class="submitButton h-30px submitButton-info d-flex justify-content-center align-items-center ms-1 me-0"
+                style="width: 120px;">
+                Emp Details
+            </button>
         </div>
     </div>
     {{-- <div id="fleetwatch_message_block" style="clear: both"></div> --}}
@@ -669,17 +684,19 @@ div.timeline-frame div.SVC-C,
                 customMethod(inputDate, airlines, airport, group_id);
             });
 
-            jQuery('.custom_date_selector').on('click', function(e) {
-                e.preventDefault();
-                let selected_date = jQuery(this).attr('id');
-                var currentDate = new Date(selected_date);
-                formatedDate = formatDate(currentDate)
-                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                var airlines = jQuery('#airline').val();
-                var airport = jQuery('#airport').val();
-                var group_id = jQuery('#group_id').val();
-                customMethod(formatedDate, airlines, airport, group_id);
-            })
+jQuery('.custom_date_selector').on('click', function(e) {
+    e.preventDefault();
+    jQuery('.custom_date_selector').parent().removeClass('current-date2');
+    jQuery(this).parent().addClass('current-date2');
+    let selected_date = jQuery(this).attr('id');
+    let currentDate = new Date(selected_date);
+    let formatedDate = formatDate(currentDate);
+    $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+    let airlines = jQuery('#airline').val();
+    let airport = jQuery('#airport').val();
+    let group_id = jQuery('#group_id').val();
+    customMethod(formatedDate, airlines, airport, group_id);
+});
 
             $('#btn_next_date').on('click', function() {
                 var currentDate = new Date($('.dateFilter').val());
@@ -727,7 +744,7 @@ div.timeline-frame div.SVC-C,
 
             return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
         }
-        let cachedBaseDate = null; // Keeps track of last used date
+        let cachedBaseDate = null;
 
         function customMethod(date, airline = [], airport = 0, group_id = 0) {
             $('#flightMessages').find('tbody').empty();
@@ -819,30 +836,24 @@ div.timeline-frame div.SVC-C,
                     timeline.redraw();
                     updateFlightTracker(data);
 
-                    if (data.styles) {
-                        var styleTag = document.createElement('style');
-                        styleTag.innerHTML = data.styles;
-                        document.head.appendChild(styleTag);
-                    }
-
                 }
                 $('#loader').hide();
                 handleDragAndDropSequenceBar(".timeline-event");
                 handleDragAndDropSidebar(".timeline-groups-text");
                 handleTooltip();
 
-                setTimeout(() => {
-                    toggleClassOnScrollDirection({
-                        selector: '.crName2',
-                        className: '_',
-                        threshold: 220
-                    });
-                    toggleClassOnScrollDirection({
-                        selector: '.s1',
-                        className: '_',
-                        threshold: 220
-                    });
-                }, 2000);
+                // setTimeout(() => {
+                //     toggleClassOnScrollDirection({
+                //         selector: '.crName2',
+                //         className: '_',
+                //         threshold: 220
+                //     });
+                //     toggleClassOnScrollDirection({
+                //         selector: '.s1',
+                //         className: '_',
+                //         threshold: 220
+                //     });
+                // }, 2000);
             });
             request.fail(function(jqXHR, textStatus) {
                 $('#loader').hide();
@@ -1795,84 +1806,84 @@ div.timeline-frame div.SVC-C,
 
 
 
-        function toggleClassOnScrollDirection({
-            selector,
-            className = 'active',
-            threshold = 0,
-            repeatClone = true
-        }) {
-            const original = document.querySelector(selector);
-            if (!original) {
-                console.warn(`Element not found for selector: ${selector}`);
-                return;
-            }
+        // function toggleClassOnScrollDirection({
+        //     selector,
+        //     className = 'active',
+        //     threshold = 0,
+        //     repeatClone = true
+        // }) {
+        //     const original = document.querySelector(selector);
+        //     if (!original) {
+        //         console.warn(`Element not found for selector: ${selector}`);
+        //         return;
+        //     }
 
-            let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
-            let clone = null;
-            let cloneInterval = null;
+        //     let lastScrollTop = window.scrollY || document.documentElement.scrollTop;
+        //     let clone = null;
+        //     let cloneInterval = null;
 
-            const rect = original.getBoundingClientRect();
-            const leftPos = rect.left + window.scrollX;
-            const widthPos = rect.width;
+        //     const rect = original.getBoundingClientRect();
+        //     const leftPos = rect.left + window.scrollX;
+        //     const widthPos = rect.width;
 
-            const createClone = () => {
-                const newClone = original.cloneNode(true); // deep clone
-                newClone.classList.add(className);
-                newClone.classList.add('isclone');
-                newClone.style.position = 'fixed';
-                newClone.style.top = '0';
-                newClone.style.left = `${leftPos}px`;
-                newClone.style.width = `${widthPos}px`;
-                newClone.style.zIndex = '100';
-                newClone.style.color = 'red';
-                newClone.style.overflow = 'hidden';
-                newClone.style.pointerEvents = 'none';
-                document.body.appendChild(newClone);
-            };
+        //     const createClone = () => {
+        //         const newClone = original.cloneNode(true); // deep clone
+        //         newClone.classList.add(className);
+        //         newClone.classList.add('isclone');
+        //         newClone.style.position = 'fixed';
+        //         newClone.style.top = '0';
+        //         newClone.style.left = `${leftPos}px`;
+        //         newClone.style.width = `${widthPos}px`;
+        //         newClone.style.zIndex = '100';
+        //         newClone.style.color = 'red';
+        //         newClone.style.overflow = 'hidden';
+        //         newClone.style.pointerEvents = 'none';
+        //         document.body.appendChild(newClone);
+        //     };
 
-            const removeAllClones = () => {
-                document.querySelectorAll('.isclone').forEach(el => el.remove());
-                clone = null;
-            };
+        //     const removeAllClones = () => {
+        //         document.querySelectorAll('.isclone').forEach(el => el.remove());
+        //         clone = null;
+        //     };
 
-            window.addEventListener('scroll', () => {
-                const currentScroll = window.scrollY || document.documentElement.scrollTop;
+        //     window.addEventListener('scroll', () => {
+        //         const currentScroll = window.scrollY || document.documentElement.scrollTop;
 
-                if (currentScroll > lastScrollTop && currentScroll > threshold) {
-                    // Scrolling down - create a clone if it doesn't exist
-                    if (!clone) {
-                        clone = original.cloneNode(true);
-                        clone.classList.add(className);
-                        clone.classList.add('isclone');
-                        clone.style.position = 'fixed';
-                        clone.style.top = '0';
-                        clone.style.left = `${leftPos}px`;
-                        clone.style.width = `${widthPos}px`;
-                        clone.style.zIndex = '100';
-                        clone.style.color = 'red';
-                        clone.style.overflow = 'hidden';
-                        clone.style.pointerEvents = 'none';
-                        document.body.appendChild(clone);
+        //         if (currentScroll > lastScrollTop && currentScroll > threshold) {
+        //             // Scrolling down - create a clone if it doesn't exist
+        //             if (!clone) {
+        //                 clone = original.cloneNode(true);
+        //                 clone.classList.add(className);
+        //                 clone.classList.add('isclone');
+        //                 clone.style.position = 'fixed';
+        //                 clone.style.top = '0';
+        //                 clone.style.left = `${leftPos}px`;
+        //                 clone.style.width = `${widthPos}px`;
+        //                 clone.style.zIndex = '100';
+        //                 clone.style.color = 'red';
+        //                 clone.style.overflow = 'hidden';
+        //                 clone.style.pointerEvents = 'none';
+        //                 document.body.appendChild(clone);
 
-                        // Start interval cloning if enabled
-                        if (repeatClone && !cloneInterval) {
-                            cloneInterval = setInterval(() => {
-                                createClone();
-                            }, 100);
-                        }
-                    }
-                } else if (currentScroll <= threshold) {
-                    // Scrolling up or back to threshold - remove all clones
-                    removeAllClones();
+        //                 // Start interval cloning if enabled
+        //                 if (repeatClone && !cloneInterval) {
+        //                     cloneInterval = setInterval(() => {
+        //                         createClone();
+        //                     }, 100);
+        //                 }
+        //             }
+        //         } else if (currentScroll <= threshold) {
+        //             // Scrolling up or back to threshold - remove all clones
+        //             removeAllClones();
 
-                    if (cloneInterval) {
-                        clearInterval(cloneInterval);
-                        cloneInterval = null;
-                    }
-                }
+        //             if (cloneInterval) {
+        //                 clearInterval(cloneInterval);
+        //                 cloneInterval = null;
+        //             }
+        //         }
 
-                lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
-            });
-        }
+        //         lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+        //     });
+        // }
     </script>
 @endpush
