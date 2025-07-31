@@ -229,7 +229,7 @@ div.timeline-frame div.SVC-C,
                             <option value=" " class="group-option">SEC  </option> --}}
 
                         @foreach ($departments as $department)
-                            <option value="{{ $department->abbr == 'OPS' ? 37 : ($department->abbr == 'PSVCS' ? 75 : '') }}" class="group-option">{{ $department->abbr }}
+                            <option value="{{ $department->abbr == 'OPS' ? 37 : ($department->abbr == 'PSVCS' ? 75 : $department->id) }}" class="group-option">{{ $department->abbr }}
                             </option>
                         @endforeach
                     </select>
