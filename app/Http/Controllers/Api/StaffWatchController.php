@@ -1776,7 +1776,7 @@ class StaffWatchController extends Controller
                 $is_unassigned = false;
             }
 
-            $is_unassigned  = true;
+
             if ($is_unassigned === true) {
                 if (isset($roster_services) && $roster_services->count() == 0) {
                     $conut = $a + 1;
