@@ -1720,29 +1720,29 @@ class StaffWatchController extends Controller
                 $is_unassigned = false;
             }
             // Process leaves
-            if ($employee->leaves->count() > 0) {
-                foreach ($employee->leaves as $leave) {
-                    $leaveStart     = Carbon::parse($leave->start_date);
-                    $leaveEnd       = Carbon::parse($leave->end_date);
+            // if ($employee->leaves->count() > 0) {
+            //     foreach ($employee->leaves as $leave) {
+            //         $leaveStart     = Carbon::parse($leave->start_date);
+            //         $leaveEnd       = Carbon::parse($leave->end_date);
 
-                    $leaveStart = $leaveStart->copy()->greaterThan($startDate) ? $leaveStart : $startDate;
-                    $leaveEnd   = $leaveEnd->copy()->lessThan($endDate) ? $leaveEnd : $endDate;
-                    if ($leaveStart <= $leaveEnd) {
-                        $jsonData[]     = [
-                            'start_date'    => [$leaveStart->year, $leaveStart->month - 1, $leaveStart->day, 0, 0, 0],
-                            'end_date'      => [$leaveEnd->year, $leaveEnd->month - 1, $leaveEnd->day, 23, 59, 0],
-                            "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
-                            'className'     => "leave",
-                            'content'       => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='DAY OFF' data-from='{$leave->start_date} 00:00:00' data-to='{$leave->end_date} 23:59:00' data-rmks='{$leave->leave_reason}' data-airline=''>
-                                        <div class='col-12 flightStandard'>
-                                            <span class='staff_watch_box_center_100'>LEAVE</span>
-                                        </div>
-                                    </div>"
-                        ];
-                    }
-                }
-                $is_unassigned = false;
-            }
+            //         $leaveStart = $leaveStart->copy()->greaterThan($startDate) ? $leaveStart : $startDate;
+            //         $leaveEnd   = $leaveEnd->copy()->lessThan($endDate) ? $leaveEnd : $endDate;
+            //         if ($leaveStart <= $leaveEnd) {
+            //             $jsonData[]     = [
+            //                 'start_date'    => [$leaveStart->year, $leaveStart->month - 1, $leaveStart->day, 0, 0, 0],
+            //                 'end_date'      => [$leaveEnd->year, $leaveEnd->month - 1, $leaveEnd->day, 23, 59, 0],
+            //                 "group"         => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+            //                 'className'     => "leave",
+            //                 'content'       => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='DAY OFF' data-from='{$leave->start_date} 00:00:00' data-to='{$leave->end_date} 23:59:00' data-rmks='{$leave->leave_reason}' data-airline=''>
+            //                             <div class='col-12 flightStandard'>
+            //                                 <span class='staff_watch_box_center_100'>LEAVE</span>
+            //                             </div>
+            //                         </div>"
+            //             ];
+            //         }
+            //     }
+            //     $is_unassigned = false;
+            // }
 
 
 
