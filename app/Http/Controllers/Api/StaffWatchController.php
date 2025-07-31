@@ -7243,7 +7243,7 @@ public function assigningToEmployee(Request $request)
                     'service_id' => $sequence->slaService->airlineSla->service_id
                 ];
             }else{
-                    dd($sequence->slaService);
+                    dd($sequence);
             }
         })->unique();
 
