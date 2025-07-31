@@ -7195,6 +7195,7 @@ public function assigningToEmployee(Request $request)
     $rawRows = StaffSequence::with(['slaService.airlineSla'])
         ->where('airport_id', $airportId)
         ->whereDate('date', $date)
+        ->where('sla_id', '!=',null)
         ->whereNotNull('row')
         ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490])
         ->get();
@@ -7237,14 +7238,11 @@ public function assigningToEmployee(Request $request)
 
         // Precompute required services for the row
         $requiredServices = $rowGroup->map(function ($sequence) {
-            if(isset($sequence->slaService->airlineSla)){   
                 return [
                     'airline_id' => $sequence->slaService->airlineSla->airline_id,
                     'service_id' => $sequence->slaService->airlineSla->service_id
                 ];
-            }else{
-                    dd($sequence);
-            }
+            
         })->unique();
 
         // Determine employee type priority
