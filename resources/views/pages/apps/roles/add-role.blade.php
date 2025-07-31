@@ -59,13 +59,13 @@
 
     <form method="POST" action="{{ route('admin.roles.store') }}">
         @csrf
-        <div class="row align-items-center">
-            <div class="col-lg-1 col-sm-2 mt-4 pt-1">Role Name</div>
-            <div class="col-lg-3 col-sm-4 mt-4">
+        <div class="row mt-3">
+            <div class="col-lg-1 col-sm-2 pt-1">Role Name</div>
+            <div class="col-lg-3 col-sm-4">
                 <input type="text" name="name" class="input rounded h-25px" required>
             </div>
-            <div class="col-lg-1 col-sm-2 mt-4 pt-1">Role Level</div>
-            <div class="col-lg-3 col-sm-4 mt-4">
+            <div class="col-lg-1 col-sm-2 pt-1">Role Level</div>
+            <div class="col-lg-3 col-sm-4">
                 <select name="role_level" id="" class="input rounded h-25px" required>
                     <option value="">Select an option</option>
                     <option value="1">1</option>
@@ -83,18 +83,18 @@
             <x-input-error-field class="" :messages="$errors->get('name')" />
             {{-- <button class="submitButton" id="actionBtn">Add Role</button> --}}
 
-            <div class="col-lg-4 col-sm-6 d-flex justify-content-end mt-2 align-items-center">
+            <div class="col-lg-4 col-sm-6 d-flex justify-content-end align-items-center">
                 <a href="{{ url('/roles-permissions-name-change') }}" target="_blank">
-                    <button type="button" class="submitButton h-30px mt-0 w-150px me-5">
+                    <button type="button" style="height: 27px" class="submitButton my-0 w-150px me-5">
                         Edit Permission Name
                     </button>
                 </a>
                 <button type="reset"
-                    class="submitButton h-30px submitButton-orange d-flex justify-content-between mt-0 align-items-center w-95px me-5">
+                    style="height: 27px" class="submitButton submitButton-orange d-flex justify-content-between my-0 align-items-center w-95px me-5">
                     Reset <i class="fa-refresh  fa-solid"></i>
                 </button>
                 <button type="submit"
-                    class="submitButton h-30px submitButton-green d-flex justify-content-between mt-0 ms-0 align-items-center w-95px me-0">Save
+                    style="height: 27px" class="submitButton submitButton-green d-flex justify-content-between my-0 ms-0 align-items-center w-95px me-0">Save
                     <i class="fa-save fa-solid"></i>
                 </button>
             </div>
