@@ -7457,7 +7457,7 @@ public function assigningToEmployee(Request $request)
 
             $durationMinutes = $firstSlaTimeIn->diffInMinutes($lastSlaTimeOut);
 
-            if ($durationMinutes < 180) {
+            if ($durationMinutes < 60) {
                 // Update all rows with this row number to 498
                 StaffSequence::where('row', $row)
                     ->where('airport_id', $airportId)
