@@ -4474,7 +4474,9 @@ class StaffWatchController extends Controller
         $sequences = StaffSequence::with('slaService.airlineSla', 'flight')
             ->whereNull('employee_id')
             ->whereNotNull('sla_id')
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->orderBy('sla_time_in', 'asc') // Ensure sequences are ordered by time
@@ -4625,6 +4627,8 @@ class StaffWatchController extends Controller
         // $this->informationSlaBar($airportId, $date);
         $this->fitLeftData($airportId, $date);
         $this->reassignSpecificRowsToNewSequences($airportId, $date);
+                $this->rearrangeRowsBySlaTimeIn($airportId, $date);
+
         return response()->json([
             'message' => 'Staff sequences assigned to rows without overlaps ()',
         ]);
@@ -5083,7 +5087,9 @@ class StaffWatchController extends Controller
         try {
             $shiftedSlas = StaffSequence::whereNull('employee_id')
                 ->whereNotNull('sla_id')
-                ->where('shift_id', '!=', 11)
+                ->whereHas('shift', function ($query) {
+                    $query->where('shift_name', '!=', 'Temp_shift');
+                })
                 ->where('airport_id', $airportId)
                 ->whereDate('date', $date)
                 ->whereNotIn('row', [300, 499])
@@ -5183,7 +5189,9 @@ class StaffWatchController extends Controller
         $allSequences = StaffSequence::with('slaService.airlineSla', 'flight.airline')
             ->whereNull('employee_id')
             ->whereNotNull('sla_id')
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotIn('row', [300, 499])
@@ -5341,7 +5349,9 @@ class StaffWatchController extends Controller
         $allSequences = StaffSequence::with('slaService.airlineSla', 'flight.airline')
             ->whereNull('employee_id')
             ->whereNotNull('sla_id')
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotIn('row', [300, 499])
@@ -5765,7 +5775,9 @@ class StaffWatchController extends Controller
         $newRowSequences = StaffSequence::with('slaService.airlineSla', 'flight')
             ->whereNull('employee_id')
             ->whereNotNull('sla_id')
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereIn('row', $newRows)
@@ -5778,7 +5790,9 @@ class StaffWatchController extends Controller
         // Get all existing sequences excluding 499 and 300
         $existingSequences = StaffSequence::whereNull('employee_id')
             ->whereNotNull('sla_id')
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotIn('row', array_merge($newRows, [300, 499]))
@@ -5839,9 +5853,11 @@ class StaffWatchController extends Controller
         // Step 1: Fetch all relevant sequences with current row info
         $sequences = StaffSequence::with('slaService.airlineSla')
             ->whereNull('employee_id')
-            ->whereNotNull('sla_id')
-            ->where('shift_id', '!=', 11)
-            ->whereNotIn('row', [300, 499])
+            // ->whereNotNull('sla_id')
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
+            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492])
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->get();
@@ -5908,7 +5924,9 @@ class StaffWatchController extends Controller
         $sequences = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             // ->whereNotNull('sla_id')
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->get();
 
         $grouped = $sequences->groupBy('shift_id')->map(function ($group) {
@@ -5950,7 +5968,9 @@ class StaffWatchController extends Controller
         $sequences = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotNull('row')
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->orderBy('row')
             ->orderBy('sla_time_in')
             ->get();
@@ -5992,7 +6012,9 @@ class StaffWatchController extends Controller
         $sequences = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotNull('row')
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->orderBy('row')
             ->orderBy('sla_time_in')
             ->get();
@@ -6264,7 +6286,9 @@ class StaffWatchController extends Controller
             ->whereDate('date', $date)
             ->whereNotNull('row')
             ->whereNotIn('row', [300, 499])
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->orderBy('shift_id')
             ->orderBy('row')
             ->orderBy('sla_time_in')
@@ -6345,7 +6369,9 @@ class StaffWatchController extends Controller
             ->whereDate('date', $date)
             ->whereNotNull('row')
             ->whereNotIn('row', [498, 300, 499, 495, 494, 493, 492, 491, 497, 496, 490])
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->where('is_travel', '!=', true)
             // ->where('is_break', '!=', true)
             ->orderBy('shift_id')
@@ -6475,7 +6501,9 @@ class StaffWatchController extends Controller
         $lofos = StaffSequence::with('slaService.airlineSla')
             ->whereNull('employee_id')
             ->whereNotNull('sla_id')
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->whereHas('slaService.airlineSla', fn($q) => $q->where('service_id', $lofoServiceId))
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
@@ -6492,7 +6520,9 @@ class StaffWatchController extends Controller
             ->whereNotNull('row')
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->orderBy('row')
             ->orderBy('sla_time_in')
             ->get()
@@ -6698,7 +6728,9 @@ class StaffWatchController extends Controller
         $lofos = StaffSequence::with('slaService.airlineSla')
             ->whereNull('employee_id')
             ->whereNotNull('sla_id')
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->where('row', '=', 499)
             ->whereHas('slaService.airlineSla', fn($q) => $q->where('service_id', $lofoServiceId))
             ->where('airport_id', $airportId)
@@ -6778,7 +6810,9 @@ class StaffWatchController extends Controller
             ->whereNotNull('row')
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
-            ->where('shift_id', '!=', 11)
+            ->whereHas('shift', function ($query) {
+                $query->where('shift_name', '!=', 'Temp_shift');
+            })
             ->whereNotIn('row', [300, 499])
             ->orderBy('row')
             ->orderBy('sla_time_in')
@@ -6941,7 +6975,9 @@ class StaffWatchController extends Controller
                         $Allrows = StaffSequence::whereNotNull('row')
                             ->where('airport_id', $airportId)
                             ->whereDate('date', $date)
-                            ->where('shift_id', '!=', 11)
+                            ->whereHas('shift', function ($query) {
+                                $query->where('shift_name', '!=', 'Temp_shift');
+                            })
                             ->orderBy('row')
                             ->orderBy('sla_time_in')
                             ->get()
