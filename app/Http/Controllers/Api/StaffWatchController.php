@@ -1672,7 +1672,7 @@ class StaffWatchController extends Controller
 
         $employees = Employee::with(['leaves', 'notAvailable', 'staffAirports', 'offDays'])
             ->where('airport_id', $airport_id)
-            ->where('is_active', 1)
+            //->where('is_active', 1)
             ->whereNotIn('name', $excludedNames)
             ->orderBy('name')
             ->get();
