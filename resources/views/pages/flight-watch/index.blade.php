@@ -107,6 +107,9 @@
     .select2-container .select2-selection--single .select2-selection__rendered {
     font-size: 11px !important;
 }
+.w-72px{
+    width: 72px;
+}
 </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
