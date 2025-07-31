@@ -219,16 +219,21 @@ div.timeline-frame div.SVC-C,
                         </div>
                     </div>
                 </div>
-                {{-- <div class=" col-lg-2 col-xl-2 my-2 col-sm-6 ">
+              <div class=" col-lg-1 col-xl-1 my-2 col-sm-12 ">
                 <div class="input-group">
-                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
-                        @foreach ($departments as $department)
-                            <option value="{{ $department->id }}" class="group-option" >{{ $department->name }}</option>
-                        @endforeach
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
+                        data-allow-clear="true" id="group_id" multiple="multiple">
+                            <option value="75" class="group-option">LDCL  </option>
+                            <option value="37" class="group-option">TRC  </option>
+
+                        {{-- @foreach ($departments as $department)
+                            <option value="{{ $department->id }}" class="group-option">{{ $department->name }}
+                            </option>
+                        @endforeach --}}
                     </select>
                     <label class="user-label">Department</label>
-                </div> 
-            </div> --}}
+                </div>
+            </div>
                 <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex justify-content-end">
                     <div class="input-group w-150px">
                         {{-- <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
