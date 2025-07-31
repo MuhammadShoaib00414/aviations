@@ -124,6 +124,7 @@ use App\Http\Controllers\Admin\LogsController;
 use App\Http\Controllers\GenderController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
+use App\Http\Controllers\HRM\SLAReportController;
 use App\Http\Controllers\Occ\PaxReportController;
 
 Route::get('/realtime-chat/{flightId}', function ($flightId) {
@@ -1089,7 +1090,12 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             // staff turnover
             // Route::view('/Staff-Turnover', 'pages.apps.hr-module.staff-turnover.index');
-            Route::view('/SLA-Report', 'pages.apps.hr-module.SLA-report');
+            // Route::view('/SLA-Report', 'pages.apps.hr-module.SLA-report');
+
+            // SlA Report Route
+            Route::get('/SLA-Report', [SLAReportController::class, 'index'])->name('slaReport');
+            Route::post('/SLA-Report-Data', [SLAReportController::class, 'data'])->name('slaReportData');
+
             Route::get('/Staff-Turnover', [StaffReportController::class, 'staff_turnover_index'])->name('staff_turnover_index')->middleware('can:Staff Turnover');
 
             // web.php
