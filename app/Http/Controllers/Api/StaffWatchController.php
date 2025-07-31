@@ -1672,7 +1672,7 @@ class StaffWatchController extends Controller
 
         $employees = Employee::with(['leaves', 'notAvailable', 'staffAirports', 'offDays'])
             ->where('airport_id', $airport_id)
-            //->where('is_active', 1)
+            ->where('is_active', 1)
             ->whereNotIn('name', $excludedNames)
             ->orderBy('name')
             ->get();
@@ -1776,7 +1776,7 @@ class StaffWatchController extends Controller
                 $is_unassigned = false;
             }
 
-
+            $is_unassigned  = true;
             if ($is_unassigned === true) {
                 if (isset($roster_services) && $roster_services->count() == 0) {
                     $conut = $a + 1;
