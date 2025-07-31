@@ -1690,35 +1690,35 @@ class StaffWatchController extends Controller
                 ->orderBy('row')
                 ->get();
 
-            // if ($employee->offDays && !empty($employee->offDays->off_days)) {
-            //     $offDays = $employee->offDays->off_days;
+            if ($employee->offDays && !empty($employee->offDays->off_days)) {
+                $offDays = $employee->offDays->off_days;
 
-            //     if (isset($roster_services) && $roster_services->count() > 0) {
-            //         // $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
-            //         $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
-            //     } else {
-            //         $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
-            //     }
-            //     $period = CarbonPeriod::create($startDate, $endDate);
-            //     foreach ($period as $date) {
-            //         if (in_array($date->format('l'), $offDays)) {
-            //             $na_start = $date->copy()->setTime(0, 0, 0);
-            //             $na_end = $date->copy()->setTime(23, 59, 59);
-            //             $jsonData[] = [
-            //                 'start_date' => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
-            //                 'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
-            //                 "group" => "<a {$group} class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
-            //                 'className' => "day_off",
-            //                 'content' => "<div id='employee-{$employee->id}' data-item='employee' data-location='{$airport_name}' data-department_id='{$department_id}' data-name='{$employee_name}' data-leave='OFF DAY' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline='' class='row fw-flight-item' onclick='openModal(this)'>
-            //                     <div class='col-12 flightStandard'>
-            //                         <span class='staff_watch_box_center_100'>OFF DAY</span>
-            //                     </div>
-            //                 </div>"
-            //             ];
-            //         }
-            //     }
-            //     $is_unassigned = false;
-            // }
+                if (isset($roster_services) && $roster_services->count() > 0) {
+                    // $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
+                    $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
+                } else {
+                    $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
+                }
+                $period = CarbonPeriod::create($startDate, $endDate);
+                foreach ($period as $date) {
+                    if (in_array($date->format('l'), $offDays)) {
+                        $na_start = $date->copy()->setTime(0, 0, 0);
+                        $na_end = $date->copy()->setTime(23, 59, 59);
+                        $jsonData[] = [
+                            'start_date' => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
+                            'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
+                            "group" => "<a {$group} class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+                            'className' => "day_off",
+                            'content' => "<div id='employee-{$employee->id}' data-item='employee' data-location='{$airport_name}' data-department_id='{$department_id}' data-name='{$employee_name}' data-leave='OFF DAY' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline='' class='row fw-flight-item' onclick='openModal(this)'>
+                                <div class='col-12 flightStandard'>
+                                    <span class='staff_watch_box_center_100'>OFF DAY</span>
+                                </div>
+                            </div>"
+                        ];
+                    }
+                }
+                $is_unassigned = false;
+            }
             // Process leaves
             if ($employee->leaves->count() > 0) {
                 foreach ($employee->leaves as $leave) {
