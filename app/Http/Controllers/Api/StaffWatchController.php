@@ -7258,7 +7258,7 @@ public function assigningToEmployee(Request $request)
                     $serviceMatch = $employee->staffAirlineServices
                         ->where('airport_id', $airportId)
                         ->where('airline_id', $service['airline_id'])
-                        ->where('service_id', $service['service_id'])
+                       // ->where('service_id', $service['service_id'])
                         ->isNotEmpty();
 
                     if (!$serviceMatch) {
