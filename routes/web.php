@@ -729,7 +729,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
         Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff')->middleware('can:Staff Watch View');
-        Route::get('/staff-sequence', [FlightStaffController::class, 'staffSequence'])->name('staff-sequence');
+        Route::get('/staff-planning', [FlightStaffController::class, 'staffSequence'])->name('staff-planning');
         Route::get('/staff-sequence-create', [FlightStaffController::class, 'staffSequenceCreate'])->name('staff-sequence-create');
         Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
 
