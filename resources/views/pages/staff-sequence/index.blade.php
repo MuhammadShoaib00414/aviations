@@ -1,6 +1,6 @@
 <x-fullscreen-layout>
     @section('title')
-        Staff Sequence
+        Staff Planning
     @endsection
     @push('styles')
         <style>
