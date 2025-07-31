@@ -7237,10 +7237,12 @@ public function assigningToEmployee(Request $request)
 
         // Precompute required services for the row
         $requiredServices = $rowGroup->map(function ($sequence) {
-            return [
-                'airline_id' => $sequence->slaService->airlineSla->airline_id,
-                'service_id' => $sequence->slaService->airlineSla->service_id
-            ];
+            if($sequence->slaService->airlineSla){   
+                return [
+                    'airline_id' => $sequence->slaService->airlineSla->airline_id,
+                    'service_id' => $sequence->slaService->airlineSla->service_id
+                ];
+            }
         })->unique();
 
         // Determine employee type priority
