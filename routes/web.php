@@ -133,8 +133,8 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
 Route::get('/testing/{date}', function ($date) {
     // flightNumberVerify();
     // pairingFlightNumbers();
-    // flightSequenceByFlightNumber($date);
-    futureFlightSequenceByFlightNumber();
+    flightSequenceByFlightNumber($date);
+    // futureFlightSequenceByFlightNumber();
     // $im = \App\Models\Admin\IMAPMsgs::where('id',80061)->first();
     // createFlightSchedule($im);
 });

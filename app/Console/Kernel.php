@@ -54,7 +54,7 @@ class Kernel extends ConsoleKernel
         //     $schedule->command('update-flight-position')->everyTwoMinutes();
 
         // }
-        $schedule->command('app:future-flight-sequences')->everyThirtyMinutes();
+        $schedule->command('app:future-flight-sequences')->everyTwoHours();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(1)->toDateString())->everyFiveMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(2)->toDateString())->everyThirtyMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(3)->toDateString())->everyThirtyMinutes();
@@ -68,9 +68,10 @@ class Kernel extends ConsoleKernel
         // $schedule->command('app:update-missing-data-flightaware')->everyTwoMinutes();
 
         if (config("app.CLIENT_ID") == 3) {
-            $schedule->command('app:flight-aware-s-d-t15-min')->everyMinute();
-            $schedule->command('app:flight-aware-s-a-t15-min')->everyTwoMinutes();
+            // $schedule->command('app:flight-aware-s-d-t15-min')->everyMinute();
+            // $schedule->command('app:flight-aware-s-a-t15-min')->everyTwoMinutes();
         } 
+            $schedule->command('app:easyjet-flighs-update')->everyFiveMinutes();
 
 
         $schedule->command('app:update-missing-data-12am')->dailyAt('00:01');
@@ -94,10 +95,10 @@ class Kernel extends ConsoleKernel
         $schedule->command('app:adjust-flight-timings')->everyMinute();
         // $schedule->command('app:etd-adjust-flight-timings')->everyMinute();
 
-        $schedule->command('app:update-flight-numbers')->everyThirtyMinutes();
         $schedule->command('app:flight-colors-process')->everyMinute();
 
-        $schedule->command('app:flight-numbers-pairing')->everyThirtyMinutes();
+        $schedule->command('app:update-flight-numbers')->everyThirtyMinutes();
+        $schedule->command('app:flight-numbers-pairing')->everyTwoHours();
 
         // $schedule->command('app:flight-number-verify')->everyTwoHours();
 
