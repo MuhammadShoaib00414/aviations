@@ -757,9 +757,52 @@ PX180";
 
     public function flightAware($flightId)
     {
+        /*$flightNumbers = FlightNumber::whereNotNull('airline_id')->get();
 
-        // updateFlightData12AM();
-        // die();
+        if ($flightNumbers->isNotEmpty()) {
+            // All flight numbers' IDs
+            $masterIds = $flightNumbers->pluck('id')->toArray();
+
+            // Fetch all latest relevant flights grouped by master_id
+            $flights = Flight::select('id', 'master_id', 'departure_airport_id', 'arrival_airport_id')
+                ->whereIn('master_id', $masterIds)
+                ->whereNotNull('aircraft_id')
+                ->whereNotNull('airline_id')
+                ->whereNotNull('departure_airport_id')
+                ->whereNotNull('arrival_airport_id')
+                ->orderByDesc('id')
+                ->get()
+                ->groupBy('master_id');
+            foreach ($flightNumbers as $flightNumber) {
+                $latestFlight = $flights[$flightNumber->id][0] ?? null;
+
+                if ($latestFlight) {
+                    $flightNumber->update([
+                        'departure_airport_id' => $latestFlight->departure_airport_id,
+                        'arrival_airport_id'   => $latestFlight->arrival_airport_id,
+                    ]);
+                }
+            }
+        }*/
+        
+        // $duplicateFlights = DB::table('flight_numbers')
+        //         ->select(
+        //             'flight_info',
+        //             'departure_airport_id',
+        //             'arrival_airport_id',
+        //             'airline_id',
+        //             DB::raw('GROUP_CONCAT(id) as duplicate_ids'),
+        //             DB::raw('COUNT(*) as total')
+        //         )
+        //         ->groupBy(
+        //             'flight_info',
+        //             'departure_airport_id',
+        //             'arrival_airport_id',
+        //             'airline_id'
+        //         )
+        //         ->having('total', '>', 1)
+        //         ->get();
+        // dd($duplicateFlights);
         updateFlightByFlightAwareJob($flightId);
     }
 
