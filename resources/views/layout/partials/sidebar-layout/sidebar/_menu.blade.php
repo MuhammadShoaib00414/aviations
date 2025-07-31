@@ -1951,7 +1951,7 @@ $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
 if($hasPermission){
 @endphp
 <div class="menu-item pt-1 pe-1">
-    <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/staff-sequence')}}" target="_blank">
+    <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/staff-planning')}}" target="_blank">
         <span class="menu-icon">
             <i class="fa fa-lg fa-fw fa fa-user-check"></i>
         </span>
