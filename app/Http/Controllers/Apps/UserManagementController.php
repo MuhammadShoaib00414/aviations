@@ -17,6 +17,7 @@ use App\Mail\ResetPasswordEmail;
 use App\Models\Admin\Department;
 use App\Models\BlockedIP;
 use App\Models\Module;
+use App\Models\UserDevice;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\Models\Permission;
@@ -175,7 +176,7 @@ class UserManagementController extends Controller
         $filteredRoles = Role::select('id', 'name')->orderBy('name', 'asc')->whereNotNull('role_level')->get();
 
         // Pre-filter roles once before passing to view
-        
+
 
         // Build efficient query with eager loading
 
@@ -305,7 +306,7 @@ class UserManagementController extends Controller
                                     data-user-id="' . $employee->user->id . '">
                                     <option value="">Select an action</option>
                                     <option value="Delete staff">Delete staff</option>
-                                    <option value="Bypass Proxy">Bypass Proxy</option>
+//                                    <option value="Bypass Proxy">Bypass Proxy</option>
                                     <option value="Permanent delete staff">Permanent delete staff</option>
                                     <option value="Activate staff">Activate staff</option>
                                     <option value="Reset password">Reset password</option>
@@ -869,7 +870,7 @@ class UserManagementController extends Controller
 
         if (!$selectedAction) {
             Flasher::addError('No action selected.');
-            return response()->json(['success' => false, 'flash' => true]);
+            return response()->json(['success' => false, 'flash' => Flasher::render()]);
         }
 
         return $this->handleSpecialActions($employee, $selectedAction, $request);
@@ -881,11 +882,12 @@ class UserManagementController extends Controller
 
     private function handleSpecialActions($employee, $action, $request)
     {
-        // dd($employee . '  '. $action . '  '. $request);
+//        dd($action);
         if ($action === 'Reset password') {
             try {
-                $this->resetPassword($employee);
+                $email = $employee->email ?? null;
                 Flasher::addSuccess('Password reset email sent');
+                $this->sendResetPasswordEmail($email);
             } catch (\Exception $e) {
                 Flasher::addError($e->getMessage());
                 return response()->json(['success' => false, 'message' => $e->getMessage()]);
@@ -916,19 +918,36 @@ class UserManagementController extends Controller
             $employee->bypass_proxy = 1;
             $employee->save();
             Flasher::addSuccess('Bypass Proxy activated');
+        } elseif($action === 'Forget device'){
+            $userDevices = UserDevice::where('user_id', $employee->user_id)->get();
+
+            foreach ($userDevices as $device) {
+                $device->delete();
+
+            }
+            Flasher::addSuccess('User devices forgotten');
+
         }
 
         return response()->json(['success' => true, 'flash' => true]);
     }
-    private function resetPassword($employee)
+
+    private function sendResetPasswordEmail($email)
     {
-        if (!$employee->user || !$employee->user->email) {
-            throw new \Exception('User or email not found.');
+        if(!$email) {
+            throw new \Exception('Email not found for the user.');
         }
 
-        // Use Laravel's Password Reset functionality
-        \Password::broker()->sendResetLink(['email' => $employee->user->email]);
+        $name = optional(User::where('email', $email)->first())->name ?? 'User';
+        Mail::send('email.password_reset', [
+            'name' => $name,
+            'resetUrl' => route('password.reset.form', ['email' => $email]) // adjust your route as needed
+        ], function ($message) use ($email) {
+            $message->to($email)->subject('Reset Your Password');
+        });
     }
+
+
 
 
     public function showLoginMap()
