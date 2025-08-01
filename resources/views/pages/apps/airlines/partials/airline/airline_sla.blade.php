@@ -48,7 +48,7 @@
 
 @if ($mode === 'edit')
     <div class="row justify-content-between">
-        <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
+        <div class="add-button px-1 col-11 col-lg-3 text-md-start">
                 @can('Airline Detail SLA Create')
                 <button class="rounded border-0 py-2 px-5 px-lg-4 text-nowrap fw-medium mt-md-1 mt-2"
                     id="addServicesToAirport">

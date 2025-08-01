@@ -2,7 +2,7 @@
     @section('title')
         Forgot Password
     @endsection
-    <form class="form w-100" novalidate="novalidate" id="kt_password_reset_form" data-kt-redirect-url="{{ route('login') }}" action="{{ route('password.request') }}">
+    <form class="form w-100" method="POST"  action="{{ route('otp.send') }}">
         @csrf
         <div class="row">
             <div class="col-12 text-center">
@@ -31,10 +31,8 @@
                     <input type="text" placeholder="Email" name="email" autocomplete="off" class="form-control bg-transparent" value=""/>
                 </div>
                 <div class="d-flex flex-wrap justify-content-center pb-lg-0">
-                    <button type="button" id="kt_password_reset_submit" class="btn btn-primary me-4">
-                        @include('partials/general/_button-indicator', ['label' => 'Submit'])
-                    </button>
-                    <a href="{{ route('login') }}" class="btn btn-light"><i class="fa fa-arrow-left"></i> Go Back</a>
+                    <a href="{{ route('login') }}" class="btn btn-secondary me-3" style="background-color: #757575"> Go Back</a>
+                    <button class="btn btn-primary" type="submit">Send OTP</button>
                 </div>
             </div>
         </div>

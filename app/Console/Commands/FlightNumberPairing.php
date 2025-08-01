@@ -29,7 +29,6 @@ class FlightNumberPairing extends Command
        
         if(function_exists('pairingFlightNumbers')) {
             pairingFlightNumbers();
-            Log::info("FlightNumberPairing");
         }
         return Command::SUCCESS;
     }

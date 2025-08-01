@@ -505,7 +505,7 @@
                     </div>
                 </div>
                 <input type="hidden" id="editModuleId">
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button id="actionBtn" onclick="Modules_save()"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                         <i class="fa-save fa-solid"></i></button>
@@ -597,7 +597,7 @@
                     </div>
                 </div>
                 <input type="hidden" id="moduleId" value="">
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button id="UpdateModuleChanges"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
                         Changes<i class="fa-save fa-solid"></i></button>
@@ -642,7 +642,7 @@
                     </div>
                 </div>
                 <input type="hidden" id="moduleIdforupdate" name="moduleId" value="">
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button id="savePermissionsBtn"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
                         Changes<i class="fa-save fa-solid"></i></button>
@@ -677,7 +677,7 @@
                 </div>
                 <!-- Hidden input to store the moduleId -->
                 <input type="hidden" id="moduleIdforupdate" name="moduleId" value="">
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button type="button"
                         class="submitButton submitButton-info d-flex justify-content-between align-items-center"
                         data-bs-target="#editPermissions" data-bs-toggle="modal"><i
@@ -1449,7 +1449,12 @@
                                                                                                                                                                                                                             </div>`;
                             }
                         }
-                    ]
+                    ],
+                    "order": [],
+                    "columnDefs": [{
+                        "orderable": true, 
+                        "sorting": false, 
+                    }],
                 });
                 // Export to CSV
                 $('.exportCsv').on('click', function() {

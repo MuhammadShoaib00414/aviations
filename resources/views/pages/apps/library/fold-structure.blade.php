@@ -148,9 +148,9 @@
                         <div class="col-sm-12 d-flex">
                             <label class="w-175px">Parent Folder</label>
                             <div class="input-group">
-                                <select required name="parent_id" id="parent_id" class="input rounded folder_select"
+                                <select required name="parent_id" id="edit_parent_id" class="input rounded folder_select"
                                     data-control="select2">
-
+                                    <option value="">Select a parent folder</option>
                                     @foreach ($folders as $folder)
                                         @if ($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>
@@ -174,20 +174,20 @@
                             <label class=" w-175px">Folder</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded" value="" id="folder_name">
+                                    class="input rounded" value="" id="edit_folder_name">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-6">
                             <label class=" w-175px">Description</label>
                             <div class="input-group">
                                 <textarea required="" type="text" name="text" autocomplete="off" class="input rounded" value=""
-                                    id="description"></textarea>
+                                    id="edit_description"></textarea>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer pt-1">
-                    <button onclick="folder_save()"
+                    <button onclick="folder_save2()"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0">Save
                         <i class="fa-save fa-solid"></i></button>
                 </div>
@@ -307,7 +307,6 @@
                 width: '100%',
 
             });
-
             $('.addfolder').select2({
                 dropdownParent: $('#Create-Folder'),
             });
@@ -410,9 +409,11 @@
                     $('#Create-Folder2').modal('show');
 
                     $('#folder_id').val(response.id);
-                    $('#parent_id').val(response.parent_id).trigger('change');
-                    $('#folder_name').val(response.name);
-                    $('#description').val(response.description);
+                    if (response.parent_id != null) {
+                        $('#edit_parent_id').val(response.parent_id).trigger('change');
+                    }
+                    $('#edit_folder_name').val(response.name);
+                    $('#edit_description').val(response.description);
 
                 },
                 error: function() {
@@ -456,12 +457,11 @@
             }
         }
 
-        function folder_save() {
+        function folder_save2() {
             var folder_id = document.getElementById('folder_id').value;
-            var name = document.getElementById('folder_name').value;
-            var parent_id = document.getElementById('parent_id').value;
-
-            var description = document.getElementById('description').value;
+            var name = document.getElementById('edit_folder_name').value;
+            var parent_id = document.getElementById('edit_parent_id').value;
+            var description = document.getElementById('edit_description').value;
 
             $.ajax({
                 type: 'POST',

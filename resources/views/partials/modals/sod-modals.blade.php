@@ -52,10 +52,12 @@
 
                                 // Get the required, minimum, and actual staff counts
                                 $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->get();
-                                foreach ($roster_services as $roster_service) {
-                                    $service = \DB::table('airline_sla_services')->find($roster_service->service_id);
-                                    $totalStaffReq += $service->dep_staff_req ?? 0;
-                                    $totalStaffMin += $service->dep_staff_min ?? 0;
+                               foreach ($roster_services as $roster_service) {
+                                    $ser = \DB::table('airline_sla_services')->select('id', 'dep_staff_req', 'dep_staff_min')
+                                        ->where('id', $roster_service->service_id)->first();
+
+                                    $totalStaffReq += $ser->dep_staff_req ?? 0;
+                                    $totalStaffMin += $ser->dep_staff_min ?? 0;
                                     $staffAct = \DB::table('roster_service_employee')
                                         ->where('roster_service_id', $roster_service->id)
                                         ->count();
@@ -68,12 +70,16 @@
                                 @endphp
                                 @foreach ($employeeRosters as $flightt)
                                     @php
-                                        $service_name = \DB::table('airline_sla_services')
-                                            ->where('id', $flightt->service_id)
-                                            ->first();
-                                        $service_sla_data = \DB::table('airline_sla_services')
-                                            ->where('id', $flightt->service_id)
-                                            ->first();
+                                        $service_sla_data = \DB::table('airline_sla_services')->select('id', 'airline_sla_id', 'abbr', 'dep_report_time', 'dep_release_time')
+                                           ->where('id', $flightt->service_id)
+                                           ->first();
+                                         $sla = \DB::table('airline_sla')->select('id', 'service_id')
+                                           ->where('id', $service_sla_data?->airline_sla_id)
+                                           ->first();
+
+                                           $data = \DB::table('services')->select('id', 'color')
+                                           ->where('id', $sla?->service_id)
+                                           ->first();
 
                                         $depReportTime = intval($service_sla_data?->dep_report_time);
                                         $depReleaseTime = intval($service_sla_data?->dep_release_time);
@@ -93,51 +99,59 @@
                                             ->where('roster_service_id', $flightt->id)
                                             ->count();
 
-                                        $employeeroster = \DB::table('roster_service_employee')
-                                            ->where('roster_service_id', $flightt->id)
-                                            ->first();
+                                         $employeeroster = \DB::table('roster_service_employee')
+                                           ->where('roster_service_id', $flightt->id)
+                                           ->where('is_active', 1)
+                                           ->first();
 
                                         // Total hours in a day
 
                                     @endphp
                                     @php
                                         $employees = \DB::table('roster_service_employee')
+                                            ->select('id', 'employee_id', 'sla_time_in', 'sla_time_out', 'time_in', 'time_out', 'actual_time_in', 'actual_time_out')
                                             ->where('roster_service_id', $flightt->id)
+                                            ->where('is_active', 1)
                                             ->get();
                                     @endphp
                                     <tr class="bgLightYellow ">
-                                        <td class="fw-bold text-center fs-6" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;"><span
-                                                class="label font-sm label-warning-ActStaff rounded px-1 text-light fw-normal fs-9">
-                                                {{ $service_name->abbr ?? 'N/A' }}</span>
+                                        <td>
+                                            <div style="background: {{ $data->color ?? '' }}; border-width: 0 !important; padding: 0 !important;"
+                                                 class="text-white rounded h-20px fs-9 d-flex justify-content-center align-items-center text-center">
+                                                {{ $service_sla_data->abbr ?? 'N/A' }}
+                                            </div>
                                         </td>
                                         <td class="fw-bold fs-6">
 
                                             <span
-                                                class="label label-warning-ActStaff rounded px-1 text-light fw-normal fs-9 darkbluebg text-light rounded">
+                                                class="label label-warning-ActStaff rounded p-1 lh-base h-20px d-inline-flex text-light fw-normal fs-9 darkbluebg text-light rounded">
                                                 {{ $service?->arrival_service == 1 ? 'ARRIVAL' : 'DEPARTURE' }}</span>
                                             <span class="label fw-bold fs-9 text-dark ps-3">Required :
                                                 {{ count($employees) }}</span>
                                         </td>
-                                        <td class="fw-bold text-center fs-6" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
+                                        <td class="fw-bold text-center fs-6"
+                                            style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                             <span
-                                                class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 ms-2">SLA</span>
+                                                class="label label-warning-slaStaff p-1 text-light fw-normal fs-9 me-0 ms-2" style="border-radius: 0.2rem;">SLA</span>
                                             <span class="label fw-bold fs-9 text-dark ps-0">
                                                 {{ $employeeroster && $employeeroster->sla_time_in
                                                     ? \Carbon\Carbon::parse($employeeroster->sla_time_in)->format('j-M-y H:i')
                                                     : '' }}
                                             </span>
                                         </td>
-                                        <td class="fw-bold text-center fs-6" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
+                                        <td class="fw-bold text-center fs-6"
+                                            style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                             <span
-                                                class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 ms-2">SLA</span>
+                                                class="label label-warning-slaStaff p-1 text-light fw-normal fs-9 me-0 ms-2" style="border-radius: 0.2rem;">SLA</span>
                                             <span
                                                 class="label fw-bold fs-9 text-dark ps-0">{{ $employeeroster && $employeeroster->sla_time_out
                                                     ? \Carbon\Carbon::parse($employeeroster->sla_time_out)->format('j-M-y H:i')
                                                     : '' }}</span>
                                         </td>
-                                        <td class="fw-bold text-center fs-6" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
+                                        <td class="fw-bold text-center fs-6"
+                                            style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                             <!-- <span
-                                                                                                                                                                                                                class="label label-warning-ActStaff rounded px-1 text-light fw-normal fs-9 ms-10">ACT</span> -->
+                                                                                                                                                                                                            class="label label-warning-ActStaff p-1 text-light fw-normal fs-9 ms-10 style="border-radius: 0.2rem"">ACT</span> -->
                                             <span class="label fw-bold fs-9 text-dark ps-0">
                                                 {{ $durationDifference ?? '0' }}</span>
                                         </td>
@@ -145,8 +159,10 @@
 
 
                                     <tr class="cursor-pointer" style="display:none">
-                                        <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">{{ $j++ }}</td>
-                                        <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">{{ $service_name->abbr ?? 'N/A' }}</td>
+                                        <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
+                                            {{ $j++ }}</td>
+                                        <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
+                                            {{ $service_sla_data->abbr ?? 'N/A' }}</td>
                                         <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
 
 
@@ -161,7 +177,8 @@
                                                 : '' }}
                                         </td>
 
-                                        <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">{{ $durationDifference ?? '0' }}</td>
+                                        <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
+                                            {{ $durationDifference ?? '0' }}</td>
                                         <!-- <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">{{ $service_sla_data->dep_staff_req ?? '0' }}</td>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 <td>{{ $service_sla_data->dep_staff_min ?? '0' }}</td>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 <td>{{ $employeeCount ?? '0' }}</td> -->
@@ -174,7 +191,7 @@
                                     @foreach ($employees as $index => $emp)
                                         <tr>
                                             @php
-                                                $employee = \DB::table('hrm_employees')
+                                                $employee = \DB::table('hrm_employees')->select('id', 'first_name', 'last_name')
                                                     ->where('id', $emp->employee_id)
                                                     ->first();
                                                 $timeInSla = Carbon::parse($emp->sla_time_in);
@@ -187,16 +204,22 @@
                                                 // Get the difference in hours and minutes
                                                 $diffInHoursAndMinutesPLN = $timeOut->diff($timeIn)->format('%h:%i');
 
-                                                $timeInACT = Carbon::parse($emp->time_in);
-                                                $timeOutACT = Carbon::parse($emp->time_out);
-                                                // Get the difference in hours and minutes
-                                                $diffInHoursAndMinutesACT = $timeOutACT
-                                                    ->diff($timeInACT)
-                                                    ->format('%h:%i');
+
+                                                if ($emp->actual_time_in && $emp->actual_time_out) {
+                                                    $timeInACT = Carbon::parse($emp->actual_time_in);
+                                                    $timeOutACT = Carbon::parse($emp->actual_time_out);
+                                                    $diffInHoursAndMinutesACT = $timeOutACT->diff($timeInACT)->format('%h:%i');
+                                                } else {
+                                                    $diffInHoursAndMinutesACT = ''; // or 'N/A'
+                                                }
+
+
                                             @endphp
 
-                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;" class="text-center  text-center text-nowrap">{{ $index + 1 }}</td>
-                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;" class="text-nowrap">
+                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;"
+                                                class="text-center  text-center text-nowrap">{{ $index + 1 }}</td>
+                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;"
+                                                class="text-nowrap">
 
                                                 {{ $airport_name->iata_code ?? 'N/A' }} -
 
@@ -205,37 +228,40 @@
 
 
                                             </td>
-                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;" class="text-center text-nowrap">
+                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;padding: 4px 11px !important;"
+                                                class="text-center text-nowrap">
 
                                                 <div class="fs-9 ">
                                                     <span
-                                                        class="label label-warning-PlnStaff rounded px-1 text-light fw-normal me-0 fs-9">PLN</span>
+                                                        class="label label-warning-PlnStaff p-1 text-light fw-normal me-0 fs-9" style="border-radius: 0.2rem">PLN</span>
                                                     {{ $emp && $emp->time_in ? \Carbon\Carbon::parse($emp->time_in)->format('j-M-y H:i') : '' }}
                                                 </div>
-                                                <div class="fs-9 mt-1">
+                                                <div class="fs-9 mt-2">
                                                     <span
-                                                        class="label label-warning-ActStaff mt-2 rounded px-1 text-light fw-normal me-0 fs-9">ACT</span>
-                                                    {{ $emp && $emp->actual_time_in ? \Carbon\Carbon::parse($emp->actual_time_in)->format('j-M-y H:i') : '' }}
+                                                        class="label label-warning-ActStaff mt-2 p-1 text-light fw-normal me-0 fs-9" style="border-radius: 0.2rem">ACT</span>
+                                                    <span class="w-72px d-inline-flex">{{ $emp && $emp->actual_time_in ? \Carbon\Carbon::parse($emp->actual_time_in)->format('j-M-y H:i') : '' }}</span>
                                                 </div>
                                             </td>
-                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;" class="text-center text-nowrap">
+                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;padding: 4px 11px !important;"
+                                                class="text-center text-nowrap">
                                                 <div class="fs-9 ">
                                                     <span
-                                                        class="label label-warning-PlnStaff rounded px-1 text-light fw-normal me-0 fs-9">PLN</span>
+                                                        class="label label-warning-PlnStaff p-1 text-light fw-normal me-0 fs-9" style="border-radius: 0.2rem">PLN</span>
                                                     {{ $emp && $emp->time_out ? \Carbon\Carbon::parse($emp->time_out)->format('j-M-y H:i') : '' }}
                                                 </div>
-                                                <div class="fs-9 mt-1">
+                                                <div class="fs-9 mt-2">
                                                     <span
-                                                        class="label label-warning-ActStaff mt-2 rounded px-1 text-light fw-normal me-0 fs-9">ACT</span>
-                                                    {{ $emp && $emp->actual_time_out ? \Carbon\Carbon::parse($emp->actual_time_out)->format('j-M-y H:i') : '' }}
+                                                        class="label label-warning-ActStaff mt-2 p-1 text-light fw-normal me-0 fs-9" style="border-radius: 0.2rem">ACT</span>
+                                                    <span class="w-72px d-inline-flex">{{ $emp && $emp->actual_time_out ? \Carbon\Carbon::parse($emp->actual_time_out)->format('j-M-y H:i') : '' }}</span>
                                                 </div>
                                             </td>
-                                            </td>
-                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;" class="text-center text-nowrap">
+
+                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;"
+                                                class="text-center text-nowrap">
                                                 <div class="fs-9 ">
                                                     {{ $diffInHoursAndMinutesPLN }}
                                                 </div>
-                                                <div class="fs-9 mt-1">
+                                                <div class="fs-9 mt-2">
                                                     {{ $diffInHoursAndMinutesACT }}
                                                 </div>
                                             </td>
@@ -269,36 +295,41 @@
                     </thead>
                     <tbody>
                     @foreach ($flights as $key => $flight)
-                        @if($flight->turnaround_service==1)
-                            @php
+                        @php
+                            if($flight->turnaround_service==1){
                                 $turn_paired = app()->make('App\Services\FilghtSlaService')->getTurnPaired($flight->flight_info, $startDate, $endDate);
-                               if($turn_paired){
-                                   $times = calculate_flight_turnaround_time($flight->std, $turn_paired->sta, $turn_paired->turn_report_type, $turn_paired->turn_release_type, $flight->turn_report_type, $flight->turn_release_type, $flight->turn_release_time, $flight->turn_report_time, $turn_paired->turn_report_time , $turn_paired->turn_release_time);
-                                }
-                            @endphp
-                        @else
-                            @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
-                        @endif
+                                 if($turn_paired){
+                                     $times = calculate_flight_turnaround_time($flight->std, $turn_paired->sta, $turn_paired->turn_report_type, $turn_paired->turn_release_type, $flight->turn_report_type, $flight->turn_release_type, $flight->turn_release_time, $flight->turn_report_time, $turn_paired->turn_report_time , $turn_paired->turn_release_time);
+                                  }
+                            }else{
+                                  $times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service);
 
+                            }
 
+                            $dataService = \DB::table('services')->select('color')
+                                            ->where('abbr', $flight->abbr)
+                                            ->first();
+                        @endphp
 
                         <tr class="bgLightYellow ">
-                            <td class="fw-bold  d-flex justify-content-center fs-6"><span
-                                    class="label font-sm {{ $flight->abbr }} rounded p-1 h-15px text-center text-light w-55px d-block fw-normal fs-9" style="line-height: 1.55">
-                                    {{$flight->abbr}}</span>
+                            <td class="fw-bold d-flex justify-content-center fs-6">
+                                <div style="background: {{ $dataService->color ?? '' }}; border-width: 0 !important; padding: 0 !important;"
+                                     class="text-white rounded h-20px fs-9 d-flex w-90px justify-content-center align-items-center text-center">
+                                    {{$flight->abbr}}
+                                </div>
                             </td>
                             <td class="fw-bold text-center fs-6"
                                 style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                 <span
-                                    class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 me-0">SLA</span>
+                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 me-0" style="border-radius: 0.2rem;">SLA</span>
                                 <span class="label fw-bold fs-9 text-dark ps-0">
                                    {{dateTimeFormate($times['startTime'],'d M Y H:i')}}
                                 </span>
                             </td>
-                            <td class="fw-bold text-center fs-6"
+                            <td class="fw-bold text-center fs-9"
                                 style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                 <span
-                                    class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 me-0">SLA</span>
+                                    class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 me-0" style="border-radius: 0.2rem;">SLA</span>
                                 <span class="label fw-bold fs-9 text-dark ps-0">
                                     {{ dateTimeFormate($times['endTime'],'d M Y H:i') }}
                                 </span>
@@ -311,7 +342,6 @@
                                 </span>
                             </td>
                         </tr>
-
                     @endforeach
                     </tbody>
                 </table>

@@ -12,6 +12,10 @@
             background-color: green !important;
             color: green !important;
         }
+
+        #commentsTable_wrapper .dataTables_length {
+            padding-right: 0.75rem !important;
+        }
     </style>
 
     <div class=" d-flex align-items-start">
@@ -100,7 +104,7 @@
 
         </div>
         <div class="col ">
-            <div class="d-flex justify-content-end exportBtns">
+            <div class="d-flex justify-content-end exportBtns pe-3">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
@@ -179,8 +183,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Comment
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -739,7 +744,7 @@
                     // Parse the deadline date from the data
                     var deadlineDate = new Date(data.deadline);
                     deadlineDate.setHours(0, 0, 0,
-                    0); // Set time to midnight to ignore time differences
+                        0); // Set time to midnight to ignore time differences
 
                     // Debugging: Log the parsed dates
                     console.log('Current Date:', currentDate, 'Deadline Date:', deadlineDate);
