@@ -11952,12 +11952,12 @@ if (!function_exists('spacesNew')) {
 }
 
 if (!function_exists('futureFlightSequenceByFlightNumber')) {
-    function futureFlightSequenceByFlightNumber()
+    function futureFlightSequenceByFlightNumber($startDate,$endDate)
     {
         set_time_limit(500);
-        $last_date_flight = Flight::select("flight_datetime")->orderBy('flight_datetime', 'DESC')->first();
-        $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
-        $endDate = Carbon::parse($last_date_flight->flight_datetime)->format('Y-m-d');
+        // $last_date_flight = Flight::select("flight_datetime")->orderBy('flight_datetime', 'DESC')->first();
+        // $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
+        // $endDate = Carbon::parse($last_date_flight->flight_datetime)->format('Y-m-d');
 
         //Wrong flight_datetime update
         DB::statement("
@@ -13836,7 +13836,10 @@ if (!function_exists('insertCRFFlight')) {
                             \Log::info($flight_info.' '.$flight_date.' csrf flight already exist');
                         }
                     }
-                    dispatch(new \App\Jobs\UpdateFutureFlightJob())->onQueue('update-future-flights');
+                    
+                    $startDate = Carbon::now()->format('Y-m-d');
+                    $endDate = Carbon::now()->addDays(8)->format('Y-m-d');
+                    dispatch(new \App\Jobs\UpdateFutureFlightJob($startDate, $endDate))->onQueue('update-future-flights');
                 }
             }
         } catch (Exception $e) {
