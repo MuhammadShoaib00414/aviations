@@ -204,7 +204,7 @@ div.timeline-frame div.SVC-C,
 
                     </div>
                 </div>
-                <div class="col-lg-6 col-xl-6 col-sm-12 displaynone">
+                <div class="col-lg-7 col-xl-7 col-sm-12 displaynone">
                     <div class="d-flex flex-row weeklyDates">
                         <div class="d-flex gap-4 justify-content-center align-items-center flex-grow-1">
                             @foreach ($dates as $date)
@@ -219,17 +219,24 @@ div.timeline-frame div.SVC-C,
                         </div>
                     </div>
                 </div>
-                {{-- <div class=" col-lg-2 col-xl-2 my-2 col-sm-6 ">
+             <div class=" col-lg-1 col-xl-1 my-2 col-sm-6 d-flex justify-content-end">
                 <div class="input-group">
-                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
+                        data-allow-clear="true" id="group_id" multiple="multiple">
+                            {{-- <option value=" " class="group-option">OCC  </option>
+                            <option value="75" class="group-option">PHS  </option>
+                            <option value="37" class="group-option">OPS  </option>
+                            <option value=" " class="group-option">SEC  </option> --}}
+
                         @foreach ($departments as $department)
-                            <option value="{{ $department->id }}" class="group-option" >{{ $department->name }}</option>
+                            <option value="{{ $department->abbr == 'OPS' ? 37 : ($department->abbr == 'PSVCS' ? 75 : $department->id) }}" class="group-option">{{ $department->abbr }}
+                            </option>
                         @endforeach
                     </select>
                     <label class="user-label">Department</label>
-                </div> 
-            </div> --}}
-                <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex justify-content-end">
+                </div>
+            </div>
+                <div class=" col-lg-1 col-xl-1 my-2 col-sm-6 d-flex justify-content-end">
                     <div class="input-group w-150px">
                         {{-- <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
                             <option value="" selected disabled>Select Airport</option>
@@ -553,6 +560,8 @@ div.timeline-frame div.SVC-C,
             });
             jQuery('#autoGenerate').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
+                let group_id = jQuery('#group_id').val();
+
                 let date = $('.dateFilter').val();
                 if (airport_id) {
                     $('#loader').show()
@@ -561,6 +570,7 @@ div.timeline-frame div.SVC-C,
                         method: 'post',
                         data: {
                             'airport_id': airport_id,
+                            'group_id': group_id,
                             'date': date,
                         },
                         success: function(data) {
@@ -587,6 +597,8 @@ div.timeline-frame div.SVC-C,
             jQuery('#autoEmployee').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let date = $('.dateFilter').val();
+                let group_id = jQuery('#group_id').val();
+
                 if (airport_id) {
                     $('#loader').show()
                     $.ajax({
@@ -595,6 +607,7 @@ div.timeline-frame div.SVC-C,
                         data: {
                             'airport_id': airport_id,
                             'date': date,
+                            'group_id': group_id,
                         },
                         success: function(data) {
                             var inputDate = $(".dateFilter").val();

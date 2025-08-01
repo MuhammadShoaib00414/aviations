@@ -222,9 +222,19 @@ class LogsController extends Controller
             return [
                 'module' => $mainModule->subname ?? '-',
                 'subModule' => $subModule->subname ?? '-',
-                'detail' => $detail,
-                'previous_value' => $updatedValueFormattedData ? $createdValueFormattedData : '-',
-                'new_value' => !empty($updatedValueFormattedData) ? $updatedValueFormattedData : (!empty($createdValueFormattedData) ? $createdValueFormattedData : '-'),
+                'detail' => '<div style="width: 200px; white-space: normal; word-wrap: break-word;">' . $detail . '</div>',
+
+                'previous_value' => $updatedValueFormattedData
+                    ? '<div style="width: 300px; white-space: normal; word-wrap: break-word;">' . $createdValueFormattedData . '</div>'
+                    : '-',
+
+                'new_value' => !empty($updatedValueFormattedData)
+                    ? '<div style="width: 300px; white-space: normal; word-wrap: break-word;">' . $updatedValueFormattedData . '</div>'
+                    : (!empty($createdValueFormattedData)
+                        ? '<div style="width: 300px; white-space: normal; word-wrap: break-word;">' . $createdValueFormattedData . '</div>'
+                        : '-'),
+
+
                 'action' => $action,
                 'user' => ucwords($user->name),
                 'time' => $log->time  ? Carbon::parse($log->time)->format('Y-m-d H:i') : '-',
@@ -233,7 +243,7 @@ class LogsController extends Controller
 
         return datatables()->of($data)
             ->addIndexColumn()
-            ->rawColumns(['action', 'previous_value', 'new_value'])
+            ->rawColumns(['action', 'detail', 'previous_value', 'new_value'])
             ->make(true);
     }
 }

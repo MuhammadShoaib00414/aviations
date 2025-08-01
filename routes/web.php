@@ -124,6 +124,7 @@ use App\Http\Controllers\Admin\LogsController;
 use App\Http\Controllers\GenderController;
 use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
+use App\Http\Controllers\HRM\SLAReportController;
 use App\Http\Controllers\Occ\PaxReportController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 
@@ -132,18 +133,13 @@ Route::get('/realtime-chat/{flightId}', function ($flightId) {
 })->middleware('auth');
 
 
-Route::get('/testing', function () {
-    flightNumberVerify();
-    die();
-    $callFrom   =   'UpdateMissingData';
-            updateFlight(7137,$callFrom);
-            die();
-    // flightSequenceByFlightNumber2("2025-07-21");
-    // die();
-    $im = \App\Models\Admin\IMAPMsgs::where('id',80061)->first();
-
-    createFlightSchedule($im);
-    dd(1);
+Route::get('/testing/{date}', function ($date) {
+    // flightNumberVerify();
+    // pairingFlightNumbers();
+    flightSequenceByFlightNumber($date);
+    // futureFlightSequenceByFlightNumber();
+    // $im = \App\Models\Admin\IMAPMsgs::where('id',80061)->first();
+    // createFlightSchedule($im);
 });
 
 //     use Webklex\IMAP\Facades\Client;
@@ -740,7 +736,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
         Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff')->middleware('can:Staff Watch View');
-        Route::get('/staff-sequence', [FlightStaffController::class, 'staffSequence'])->name('staff-sequence');
+        Route::get('/staff-planning', [FlightStaffController::class, 'staffSequence'])->name('staff-planning');
         Route::get('/staff-sequence-create', [FlightStaffController::class, 'staffSequenceCreate'])->name('staff-sequence-create');
         Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
 
@@ -1099,7 +1095,12 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             // staff turnover
             // Route::view('/Staff-Turnover', 'pages.apps.hr-module.staff-turnover.index');
-            Route::view('/SLA-Report', 'pages.apps.hr-module.SLA-report');
+            // Route::view('/SLA-Report', 'pages.apps.hr-module.SLA-report');
+
+            // SlA Report Route
+            Route::get('/SLA-Report', [SLAReportController::class, 'index'])->name('slaReport');
+            Route::post('/SLA-Report-Data', [SLAReportController::class, 'data'])->name('slaReportData');
+
             Route::get('/Staff-Turnover', [StaffReportController::class, 'staff_turnover_index'])->name('staff_turnover_index')->middleware('can:Staff Turnover');
 
             // web.php

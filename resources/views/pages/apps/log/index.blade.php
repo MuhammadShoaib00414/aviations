@@ -271,7 +271,7 @@
                                 },
                                 {
                                     data: 'new_value',
-                                    class: 'text-nowrap  text-start'
+                                    class: 'text-start'
                                 },
                                 {
                                     data: 'action',
