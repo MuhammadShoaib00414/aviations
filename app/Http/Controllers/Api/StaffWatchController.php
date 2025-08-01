@@ -4497,12 +4497,18 @@ class StaffWatchController extends Controller
 
         $excludedServices = [36, 56, 38, 57, 37, 53, 75]; // SLA IDs to skip
         $priorityServices = [34, 35, 39];
+
         if (!empty($department)) {
-            // Remove department services from excluded list
-            $excludedServices = array_diff($excludedServices, $department);
+            // Remove department services from excluded list, EXCEPT 75
+            $excludedServices = array_diff($excludedServices, array_diff($department, [75]));
 
             // Merge department services into priority list
             $priorityServices = array_unique(array_merge($priorityServices, $department));
+        }
+
+        // Ensure 75 is always in excludedServices
+        if (!in_array(75, $excludedServices)) {
+            $excludedServices[] = 75;
         }
         // Step 2: Get all unassigned sequences (with SLA) ordered by time
         $sequences = StaffSequence::with('slaService.airlineSla', 'flight')
@@ -4523,8 +4529,10 @@ class StaffWatchController extends Controller
 
         foreach ($sequences as $seq) {
             $serviceId = optional($seq->slaService->airlineSla)->service_id;
-
-            if (in_array($serviceId, $excludedServices)) {
+            if ($serviceId == 75 && in_array($serviceId, $excludedServices)) {
+                $seq->row = 492;
+                $seq->save();
+            } elseif (in_array($serviceId, $excludedServices)) {
                 $seq->row = 499;
                 $seq->save();
             }
@@ -4663,7 +4671,7 @@ class StaffWatchController extends Controller
         $this->moveLofosToOneRow($airportId, $date, $department);
         $this->updateTotalHoursByRow($airportId, $date);
 
-        // // $this->informationSlaBar($airportId, $date);
+        // $this->informationSlaBar($airportId, $date);
         $this->fitLeftData($airportId, $date, $department);
         $this->reassignSpecificRowsToNewSequences($airportId, $date, $department);
         $this->rearrangeRowsBySlaTimeIn($airportId, $date, $department);
@@ -4752,13 +4760,22 @@ class StaffWatchController extends Controller
         $rowAssignments = []; // temporarily store SLAs per row before finalizing
         $rowTerminals = [];   // store terminal history for each row
 
+
+
         foreach ($unassignedSequences as $sequence) {
             $sequenceStart = Carbon::parse($sequence->sla_time_in);
             $sequenceEnd = Carbon::parse($sequence->sla_time_out);
             $currentTerminal = optional($sequence)->terminal_name ?? null;
 
             $assigned = false;
+            // Check if this is a 75 department LoFo
+            $isLoFo75 = optional($sequence->slaService->airlineSla)->service_id == 75;
 
+            $assigned = false;
+
+            if ($isLoFo75) {
+                continue; // Skip the normal SLA logic for LoFo
+            }
             // Try to fit into existing row
             for ($row = $startingRow; $row <= $currentRow; $row++) {
                 $slasInRow = $rowAssignments[$row] ?? [];
@@ -4845,7 +4862,7 @@ class StaffWatchController extends Controller
                 }
             }
         }
-
+        $this->ldclData($airportId, $date, $department);
         return response()->json([
             'message' => "SLAs assigned with full rules",
             'assigned_count' => $finalAssignedCount,
@@ -4858,10 +4875,128 @@ class StaffWatchController extends Controller
         ]);
     }
 
+    public function ldclData($airportId, $date, $department)
+    {
+
+        $fromRows = [300, 495, 494, 493, 491, 497, 496, 498, 490];
+        // Override rows based on department
+        if ($department && is_array($department)) {
+
+            if (in_array(75, $department)) {
+                $fromRows = [492];
+            }
+            if (in_array(37, $department)) {
+                $fromRows = array_unique(array_merge($fromRows, [499]));
+            }
+            if (in_array(75, $department) && in_array(37, $department)) {
+                $fromRows = [492, 499];
+            }
+        }
 
 
+        $unassignedLoFos = collect();
 
+        if (is_array($department) && in_array(75, $department)) {
+            $unassignedLoFos = StaffSequence::with(['slaService.airlineSla.services'])
+                ->whereNull('employee_id')
+                ->where('airport_id', $airportId)
+                ->when($department, function ($query) use ($department) {
+                    $query->whereHas('slaService.airlineSla', function ($q) use ($department) {
+                        $q->whereIn('service_id', $department);
+                    });
+                })
+                ->whereDate('date', $date)
+                ->where('row', 492)
+                ->whereNotNull('sla_id')
+                ->orderBy('sla_time_in')
+                ->get();
+        }
 
+        $ignoredRows = [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492];
+
+        $lastRow = StaffSequence::where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->whereNotIn('row', $ignoredRows)
+            ->max('row');
+        $newRow = $lastRow + 1;
+        $startingRow = $newRow;
+        $currentRow = $startingRow;
+        $allowedOverlap = 5;       // in minutes
+        $maxAllowedGap = 120;      // in minutes
+        $minTotalRowDuration = 180; // in minutes (3 hours)
+        $maxTotalRowDuration = 540; // in minutes (9 hours)
+        $minTerminalSwitchGap = 15; // in minutes
+
+        $rowAssignments = []; // temporarily store SLAs per row before finalizing
+        $rowTerminals = [];   // store terminal history for each row
+
+        if ($unassignedLoFos->isNotEmpty()) {
+            $lofoRow = $currentRow + 3;
+
+            foreach ($unassignedLoFos as $lofo) {
+                $lofoStart = Carbon::parse($lofo->sla_time_in);
+                $lofoEnd   = Carbon::parse($lofo->sla_time_out);
+                $lofoTerminal = $lofo->terminal_name;
+
+                $assigned = false;
+
+                for ($row = $startingRow; $row <= $currentRow; $row++) {
+                    $lofosInRow = $rowAssignments[$row] ?? [];
+
+                    if (empty($lofosInRow)) {
+                        $rowAssignments[$row][] = $lofo;
+                        $rowTerminals[$row] = [
+                            'terminal_history' => [$lofoTerminal],
+                            'switch_count' => 0,
+                            'last_terminal' => $lofoTerminal,
+                        ];
+                        $assigned = true;
+                        break;
+                    } else {
+                        $firstStart = Carbon::parse($lofosInRow[0]->sla_time_in);
+                        $lastEnd    = Carbon::parse(end($lofosInRow)->sla_time_out);
+                        $lastTerminal = $rowTerminals[$row]['last_terminal'];
+                        $gap = $lastEnd->diffInMinutes($lofoStart, false);
+                        $totalDuty = $lofoEnd->diffInMinutes($firstStart);
+
+                        if ($lastTerminal !== $lofoTerminal || $gap > 120 || $totalDuty > 540) {
+                            continue;
+                        }
+
+                        $rowAssignments[$row][] = $lofo;
+                        $rowTerminals[$row]['last_terminal'] = $lofoTerminal;
+                        $assigned = true;
+                        break;
+                    }
+                }
+
+                if (!$assigned) {
+                    $currentRow++;
+                    $rowAssignments[$currentRow][] = $lofo;
+                    $rowTerminals[$currentRow] = [
+                        'terminal_history' => [$lofoTerminal],
+                        'switch_count' => 0,
+                        'last_terminal' => $lofoTerminal,
+                    ];
+                }
+            }
+        }
+        // Finalize rows (only those with duration ≥ 3 hours and ≤ 9 hours)
+        $finalAssignedCount = 0;
+        foreach ($rowAssignments as $row => $sequences) {
+            $firstStart = Carbon::parse($sequences[0]->sla_time_in);
+            $lastEnd   = Carbon::parse(end($sequences)->sla_time_out);
+            $totalDuration = $lastEnd->diffInMinutes($firstStart);
+
+            if ($totalDuration >= $minTotalRowDuration && $totalDuration <= $maxTotalRowDuration) {
+                foreach ($sequences as $sequence) {
+                    $sequence->row = $row;
+                    $sequence->save();
+                    $finalAssignedCount++;
+                }
+            }
+        }
+    }
 
     public function fitLeftData($airportId, $date, $department)
     {
@@ -6670,65 +6805,48 @@ class StaffWatchController extends Controller
                         $service    = $currentSla->service_code ?? 'N/A';
                         $terminal   = $currentSla->terminal_name ?? 'N/A';
 
-                        Log::info("First SLA => Time In: $slaTimeIn | Time Out: $slaTimeOut | Flight: $flight | Service: $service | Terminal: $terminal");
+                        // Log::info("🔹 Checking before first SLA — Row: {$row} | Flight: {$flight} | Time In: {$slaTimeIn} | Terminal: {$terminal}");
 
                         $gapEnd = Carbon::parse($currentSla->sla_time_in);
-                        $combined = $slas;
 
-                        $gapEnd = Carbon::parse($currentSla->sla_time_in);
-                        $combined = $slas;
+                        // Only include SLAs in combined (exclude already assigned LoFos)
+                        $combined = $slas->filter(fn($s) => $s->slaService?->airlineSla?->service_id != $lofoServiceId)->values();
 
-                        foreach ($lofos as $index => $lofo) {
-                            $lofoIn  = Carbon::parse($lofo->sla_time_in);
-                            $lofoOut = Carbon::parse($lofo->sla_time_out);
-                            $gap = $lofoOut->diffInMinutes($gapEnd, false); // can be negative
+                        $looping = true;
+                        while ($looping) {
+                            $assignedInLoop = false;
 
-                            if (
-                                $gap <= 30 && $gap >= -5 &&
-                                $lofo->terminal_name === $currentSla->terminal_name &&
-                                !$this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name)
-                            ) {
-                                $lofo->row = $row;
-                                $lofo->shift_id = $shiftId;
-                                $lofo->save();
+                            foreach ($lofos as $index => $lofo) {
+                                $lofoIn  = Carbon::parse($lofo->sla_time_in);
+                                $lofoOut = Carbon::parse($lofo->sla_time_out);
+                                $gap     = $lofoOut->diffInMinutes($gapEnd, false);
 
-                                Log::info("✅ LoFo ID {$lofo->id} assigned before first SLA | In: {$lofoIn->format('H:i')} | Out: {$lofoOut->format('H:i')} | Gap: {$gap} mins");
+                                // Log::info("🔍 Trying LoFo ID {$lofo->id} | In: {$lofoIn->format('H:i')} | Out: {$lofoOut->format('H:i')} | Terminal: {$lofo->terminal_name} | Gap: {$gap} mins");
 
-                                $lofos->forget($index);
-                                break;
+                                if (
+                                    $gap <= 60 && $gap >= -5 &&
+                                    $lofo->terminal_name === $currentSla->terminal_name &&
+                                    !$this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name)
+                                ) {
+                                    $lofo->row = $row;
+                                    $lofo->shift_id = $shiftId;
+                                    $lofo->save();
+
+                                    // Log::info("✅ Assigned LoFo ID {$lofo->id} to Row {$row} before first SLA | Gap: {$gap} mins");
+
+                                    $lofos->forget($index);
+                                    $assignedInLoop = true;
+                                    break; // break inner foreach, re-evaluate
+                                } else {
+                                    // Log::info("❌ Cannot assign LoFo ID {$lofo->id} | Conditions not met.");
+                                }
+                            }
+
+                            if (!$assignedInLoop) {
+                                $looping = false;
                             }
                         }
                     }
-                    //     $gapStart = $shiftStart;
-                    //     $gapEnd   = Carbon::parse($currentSla->sla_time_in);
-
-                    //     foreach ($lofos as $index => $lofo) {
-                    //         $lofoIn  = Carbon::parse($lofo->sla_time_in);
-                    //         $lofoOut = Carbon::parse($lofo->sla_time_out);
-
-                    //         // ❌ Skip if LoFo starts before shift
-                    //         if ($lofoIn->lessThan($gapStart)) continue;
-
-                    //         // ❌ Skip if LoFo too far from first SLA
-                    //         if ($gapStart->diffInMinutes($lofoIn) > 60) continue;
-                    //         if ($gapEnd->diffInMinutes($lofoOut) > 60) continue;
-
-                    //         // ❌ Skip if LoFo is in a different terminal than the first SLA
-                    //         if ($lofo->terminal_name !== $currentSla->terminal_name) continue;
-
-                    //         $combined = $slas->concat($assignedLoFos);
-                    //         if (
-                    //             $lofoIn->greaterThanOrEqualTo($gapStart) &&
-                    //             !$this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name)
-                    //         ) {
-                    //             $lofo->row = $row;
-                    //             $lofo->shift_id = $shiftId;
-                    //             $lofo->save();
-                    //             $assignedLoFos->push($lofo);
-                    //             $lofos->forget($index);
-                    //         }
-                    //     }
-                    // }
 
 
                     // 2. Between current SLA and next
@@ -6789,35 +6907,50 @@ class StaffWatchController extends Controller
                             }
                         }
                     }
-                    // 3. After the last SLA
+                    // // // 3. After the last SLA
                     if ($i === $slas->count() - 1) {
                         $lastEnd = Carbon::parse($currentSla->sla_time_out);
+                        // Log::info("🔚 Last SLA in Row #{$row} ends at: {$lastEnd->format('H:i')}");
 
                         foreach ($lofos as $index => $lofo) {
                             $lofoIn  = Carbon::parse($lofo->sla_time_in);
                             $lofoOut = Carbon::parse($lofo->sla_time_out);
+                            $lofoDuration = $lofoIn->diffInMinutes($lofoOut);
+                            $gapFromLastSla = $lastEnd->diffInMinutes($lofoIn, false); // now can be negative
 
-                            // Skip if terminals differ AND gap is less than 15 minutes
+                            // Log::info("🔍 Evaluating LoFo ID {$lofo->id} | In: {$lofoIn->format('H:i')} | Out: {$lofoOut->format('H:i')} | Duration: {$lofoDuration} mins | Terminal: {$lofo->terminal_name}");
+
+                            // Terminal mismatch
                             if ($lofo->terminal_name !== $currentSla->terminal_name) {
-                                $gap = $lastEnd->diffInMinutes($lofoIn);
-                                // if ($gap < 15) {
-                                // \Log::info("❌ Skipping LoFo {$lofo->id} due to terminal switch with insufficient gap ({$gap} mins)");
+                                // Log::info("⚠️ Terminal mismatch: SLA [{$currentSla->terminal_name}] vs LoFo [{$lofo->terminal_name}]");
                                 continue;
+                                // // Skip if duration too short
+                                // if ($lofoDuration < 40) {
+                                //     // Log::info("❌ Skipping LoFo ID {$lofo->id} due to short service duration ({$lofoDuration} mins)");
+                                //     continue;
                                 // }
-                                $serviceDuration = $lofoIn->diffInMinutes($lofoOut);
-                                if ($serviceDuration < 40) {
-                                    \Log::info("❌ Skipping LoFo {$lofo->id} due to short service duration ({$serviceDuration} mins)");
-                                    continue;
-                                }
-                                // continue;
+
+                                // $distance = TerminalDistance::where('airport_id', $airportId)
+                                //     ->where('terminal_from', $currentSla->terminal_name)
+                                //     ->where('terminal_to', $lofo->terminal_name)
+                                //     ->value('distance');
+                                // // Skip if too close with different terminal
+                                // if ($gapFromLastSla < $distance) {
+                                //     // Log::info("❌ Skipping LoFo ID {$lofo->id} due to insufficient gap ({$gapFromLastSla} mins) between terminal switch");
+                                //     continue;
+                                // }
                             }
 
-                            if ($lastEnd->diffInMinutes($lofoIn) > 60) continue;
+                            if ($gapFromLastSla > 60) {
+                                // Log::info("❌ Skipping LoFo ID {$lofo->id} due to large gap from last SLA: {$gapFromLastSla} mins");
+                                continue;
+                            }
 
                             $firstSlaStart = Carbon::parse($slas->first()->sla_time_in);
                             $totalDutyHours = $firstSlaStart->diffInMinutes($lofoOut) / 60;
 
-                            $combined = $slas->concat($assignedLoFos);
+                            $combined = $slas;
+
                             if (
                                 $lofoIn->greaterThanOrEqualTo($lastEnd) &&
                                 !$this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name) &&
@@ -6829,6 +6962,19 @@ class StaffWatchController extends Controller
 
                                 $assignedLoFos->push($lofo);
                                 $lofos->forget($index);
+
+                                // Log::info("✅ LoFo ID {$lofo->id} assigned AFTER last SLA in row #{$row} | In: {$lofoIn->format('H:i')} | Total Duty: {$totalDutyHours} hrs");
+                            } else {
+                                // Log::info("❌ Not assigning LoFo ID {$lofo->id} — Conditions failed:");
+                                if (!$lofoIn->greaterThanOrEqualTo($lastEnd)) {
+                                    // Log::info("↪️ Start time is before end of last SLA");
+                                }
+                                if ($this->isOverlapSwaps($lofoIn, $lofoOut, $combined, 5, $lofo->terminal_name)) {
+                                    // Log::info("↪️ Overlaps with existing SLAs or LoFos");
+                                }
+                                if ($totalDutyHours > $maxDutyHours) {
+                                    // Log::info("↪️ Total duty hours would exceed limit ({$totalDutyHours} > {$maxDutyHours})");
+                                }
                             }
                         }
                     }
@@ -7179,17 +7325,17 @@ class StaffWatchController extends Controller
         ]);
     }
 
-public function assigningToEmployee(Request $request)
-{
-    $request->validate([
-        'date' => 'required',
-        'airport_id' => 'required|exists:airports,id',
-    ]);
+    public function assigningToEmployee(Request $request)
+    {
+        $request->validate([
+            'date' => 'required',
+            'airport_id' => 'required|exists:airports,id',
+        ]);
 
-    // ... [department processing code remains unchanged] ...
+        // ... [department processing code remains unchanged] ...
 
-    $airportId = $request->get('airport_id');
-    $date = Carbon::parse($request->get('date'))->toDateString();
+        $airportId = $request->get('airport_id');
+        $date = Carbon::parse($request->get('date'))->toDateString();
 
     // Get all SLAs grouped by row
     $rawRows = StaffSequence::with(['slaService.airlineSla'])
@@ -7200,7 +7346,7 @@ public function assigningToEmployee(Request $request)
         ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490])
         ->get();
 
-    $groupedRows = $rawRows->groupBy('row');
+        $groupedRows = $rawRows->groupBy('row');
 
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
 
@@ -7229,15 +7375,16 @@ public function assigningToEmployee(Request $request)
                 ->whereNotIn('name', $excludedNames)
                 ->get(),
         ];
-    $assignments = [];
-    $unassignedRows = [];
+        $assignments = [];
+        $unassignedRows = [];
 
-    foreach ($groupedRows as $row => $rowGroup) {
-        $totalHours = $rowGroup->first()->total_hours;
-        $assigned = false;
+        foreach ($groupedRows as $row => $rowGroup) {
+            $totalHours = $rowGroup->first()->total_hours;
+            $assigned = false;
 
-        // Precompute required services for the row
-        $requiredServices = $rowGroup->map(function ($sequence) {
+            // Precompute required services for the row
+            $requiredServices = $rowGroup->map(function ($sequence) {
+
                 return [
                     'airline_id' => $sequence->slaService->airlineSla->airline_id,
                     'service_id' => $sequence->slaService->airlineSla->service_id
@@ -7265,46 +7412,45 @@ public function assigningToEmployee(Request $request)
                         $canHandleAll = false;
                         break;
                     }
+
+                    if ($canHandleAll) {
+                        // Assign employee to all sequences in this row
+                        StaffSequence::where('row', $row)
+                            ->where('airport_id', $airportId)
+                            ->whereDate('date', $date)
+                            ->update(['employee_id' => $employee->id]);
+
+                        $assignments[] = [
+                            'row' => $row,
+                            'total_hours' => $totalHours,
+                            'employee_id' => $employee->id,
+                            'employee_name' => $employee->name,
+                            'work_type' => $type
+                        ];
+
+                        // Remove employee from pool
+                        $employeeTypes[$type]->forget($index);
+                        $assigned = true;
+                        break 2; // Exit both loops
+                    }
                 }
+            }
 
-                if ($canHandleAll) {
-                    // Assign employee to all sequences in this row
-                    StaffSequence::where('row', $row)
-                        ->where('airport_id', $airportId)
-                        ->whereDate('date', $date)
-                        ->update(['employee_id' => $employee->id]);
-
-                    $assignments[] = [
-                        'row' => $row,
-                        'total_hours' => $totalHours,
-                        'employee_id' => $employee->id,
-                        'employee_name' => $employee->name,
-                        'work_type' => $type
-                    ];
-
-                    // Remove employee from pool
-                    $employeeTypes[$type]->forget($index);
-                    $assigned = true;
-                    break 2; // Exit both loops
-                }
+            if (!$assigned) {
+                $unassignedRows[] = [
+                    'row' => $row,
+                    'total_hours' => $totalHours,
+                    'reason' => 'No available employees with required service permissions'
+                ];
             }
         }
 
-        if (!$assigned) {
-            $unassignedRows[] = [
-                'row' => $row,
-                'total_hours' => $totalHours,
-                'reason' => 'No available employees with required service permissions'
-            ];
-        }
-    }
-
-    return response()->json([
+        return response()->json([
             'success' => true,
             'assignments' => $assignments,
             'unassigned_rows' => $unassignedRows,
         ]);
-}
+    }
     // public function assigningToEmployee(Request $request)
     // {
     //     $request->validate([
@@ -7336,7 +7482,7 @@ public function assigningToEmployee(Request $request)
     //         ->get()
     //         ->keyBy('row');
 
-    
+
     //     $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
 
     //     $employeeTypes = [
