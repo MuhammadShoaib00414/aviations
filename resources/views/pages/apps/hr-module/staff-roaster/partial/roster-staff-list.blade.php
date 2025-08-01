@@ -205,7 +205,7 @@
         <td style="padding: 3px 8px!important;" class=" text-center">
             {{ $indexData }}</td>
         <td style="padding: 3px 8px!important;">
-            <div class="deleteBtn rounded py-1 w-75px text-center">Night</div>
+            <div class="deleteBtn rounded py-1 lh-lg w-75px text-center">Night</div>
         </td>
         <td style="padding: 3px 8px!important;" class="text-nowrap">
 
