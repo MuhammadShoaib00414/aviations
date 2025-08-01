@@ -621,9 +621,10 @@ Route::middleware(['authenticate.both'])->group(function () {
 
         Route::get('/Logs', [LogsController::class, 'index'])->name('admin.logs');
         Route::post('/Logs-data', [LogsController::class, 'LogData'])->name('admin.logs.data');
+        Route::post('/Page-Logs-data', [LogsController::class, 'PageLogData'])->name('admin.pageLog.data');
         // Route::view('/announcement', 'pages.apps.announcement.index');
         // Route::view('/Logs', 'pages.apps.log.index');
-        Route::view('/Safety', 'pages.apps.safety.index');
+        // Route::view('/Safety', 'pages.apps.safety.index');
         Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
         Route::view('/Create-Schedule', 'pages.apps.flight-schedule.Create-Schedule');
         Route::view('/Upload-Schedule', 'pages.apps.flight-schedule.Upload-Schedule');
@@ -2600,7 +2601,7 @@ Route::get('/scrape-flight-position/{flight_info}/{flight_id}/{call_sign?}', fun
 
         // Log the job dispatch
         Log::info("Manual Flight Position scraping job dispatched for flight ID: {$flight_id}, ICAO code: {$icaoCode}" .
-                 ($call_sign ? ", callsign: {$call_sign}" : ""));
+            ($call_sign ? ", callsign: {$call_sign}" : ""));
 
         // Dispatch the job
         dispatch(new \App\Jobs\ScrapFlightPositionJob($icaoCode, $flight_id, $call_sign))
@@ -2616,7 +2617,6 @@ Route::get('/scrape-flight-position/{flight_info}/{flight_id}/{call_sign?}', fun
                 'queue' => 'flight-position-scraping'
             ]
         ]);
-
     } catch (\Exception $e) {
         Log::error("Error dispatching flight position scraping job: " . $e->getMessage());
 
@@ -2704,7 +2704,6 @@ Route::get('/test-callsign/{callsign?}', function ($callsign = 'DAL123') {
             'flights' => $flights,
             'raw_response' => $data // For debugging
         ]);
-
     } catch (\Exception $e) {
         Log::error("Test callsign error: " . $e->getMessage());
         return response()->json([
@@ -2714,5 +2713,3 @@ Route::get('/test-callsign/{callsign?}', function ($callsign = 'DAL123') {
         ], 500);
     }
 })->name('test.callsign');
-
-
