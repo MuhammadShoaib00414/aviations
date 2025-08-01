@@ -8,6 +8,7 @@ use App\Models\HRM\Employee;
 use App\Models\Module;
 use App\Models\User;
 use App\Models\UserActivity;
+use App\Models\UserVisitActivity;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -244,6 +245,59 @@ class LogsController extends Controller
         return datatables()->of($data)
             ->addIndexColumn()
             ->rawColumns(['action', 'detail', 'previous_value', 'new_value'])
+            ->make(true);
+    }
+
+    public function PageLogData(Request $request)
+    {
+        $query = UserVisitActivity::latest()->with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent']);
+
+        $Logs = $query->get();
+
+        $data = $Logs->map(function ($log) {
+            $mainModule = null;
+
+            if ($log->module) {
+                $current = $log->module;
+                while ($current) {
+                    if (!$current->parent) {
+                        $mainModule = $current;
+                        break;
+                    }
+
+                    if (!$current->parent->parent) {
+                        $mainModule = $current->parent;
+                        break;
+                    }
+
+                    $current = $current->parent;
+                }
+            }
+
+
+
+
+            $action = '<span class="text-success">' . $log->action . '</span>';
+
+            $user = User::find($log->user_id);
+
+            $employee = Employee::where('user_id', $user->id)->with('airport')->first();
+
+            return [
+                'first_name' => $employee->first_name ? ucwords($employee->first_name) : '-',
+                'last_name' => $employee->last_name ? ucwords($employee->last_name) : '-',
+                'base' => $employee?->airport?->iata_code ?? '-',
+                'module' => $mainModule->subname ? ucwords($mainModule->subname) : '-',
+                'path' => $log->path ? '/' . $log->path : '-',
+                'action' => $action,
+                'user_role' => $user->type ? ucwords($user->type) :  '-',
+                'time' => $log->date  ? Carbon::parse($log->date)->format('Y-m-d H:i') : '-',
+            ];
+        });
+
+        return datatables()->of($data)
+            ->addIndexColumn()
+            ->rawColumns(['action'])
             ->make(true);
     }
 }

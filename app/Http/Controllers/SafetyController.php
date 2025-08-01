@@ -13,8 +13,20 @@ use Yajra\DataTables\Facades\DataTables;
 class SafetyController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
+
+        // Save User Visit Activity Here
+
+        $module = Module::where('name', 'Safety Security')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
 
         return view("pages.apps.safety.index");
     }
