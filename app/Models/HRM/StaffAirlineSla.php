@@ -15,15 +15,19 @@ class StaffAirlineSla extends Model
 
     protected $table = 'staff_airline_slas';
 
-    protected $fillable = ['staff_id', 'service_id', 'airline_id', 'airport_id','deleted_at'];
+    protected $fillable = ['staff_id', 'service_id', 'airline_id', 'airport_id', 'deleted_at'];
 
     public function airline()
     {
         return $this->belongsTo(Airline::class, 'airline_id');
     }
-    
     public function airlineSla()
     {
         return $this->belongsTo(Service::class, 'service_id');
+    }
+
+    public function employee()
+    {
+        return $this->belongsTo(Employee::class, 'staff_id');
     }
 }

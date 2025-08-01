@@ -1,12 +1,12 @@
 <x-auth-layout>
 
     <!--begin::Form-->
-    <form class="form w-100" novalidate="novalidate" id="kt_new_password_form" data-kt-redirect-url="{{ route('login') }}" action="{{ route('password.update') }}">
+    <!--begin::Form-->
+    <form class="form w-100" method="POST"  action="{{ route('store.reset.form') }}">
         @csrf
 
         <!-- Password Reset Token -->
-        <input type="hidden" name="token" value="{{ $request->token }}">
-        <input type="hidden" name="email" value="{{ old('email', $request->email) }}">
+        <input type="hidden" name="email" value="{{ $email }}">
 
         <!--begin::Heading-->
         <div class="text-center mb-10">
@@ -66,30 +66,16 @@
         </div>
         <!--end::Input group--->
 
-        <!--begin::Input group--->
-        <div class="fv-row mb-10">
-            <div class="form-check form-check-custom form-check-solid form-check-inline">
-                <input class="form-check-input" type="checkbox" name="toc" value="1"/>
 
-                <label class="form-check-label fw-semibold text-gray-700 fs-6">
-                    I Agree &
-
-                    <a href="#" class="ms-1 link-primary">Terms and conditions</a>.
-                </label>
-            </div>
-        </div>
-        <!--end::Input group--->
 
         <!--begin::Actions-->
         <div class="d-flex flex-wrap justify-content-center pb-lg-0">
-            <a href="{{ route('login') }}" class="btn btn-secondary me-3" style="background-color: #757575">Go Back</a>
-            <button type="button" id="kt_new_password_submit" class="btn btn-primary">
-                @include('partials/general/_button-indicator', ['label' => 'Submit'])
-            </button>
+            <button class="btn btn-primary" type="submit">Submit</button>
 
         </div>
         <!--end::Actions-->
     </form>
+    <!--end::Form-->
     <!--end::Form-->
 
 </x-auth-layout>
