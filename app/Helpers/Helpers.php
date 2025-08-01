@@ -56,7 +56,6 @@ use Symfony\Component\DomCrawler\Crawler;
 use App\Jobs\SendFlightUpdateNotification;
 use App\Models\AircraftRegistrationPrefix;
 use App\Models\UserActivity;
-use App\Models\UserVisitActivity;
 use GuzzleHttp\Exception\RequestException;
 
 //if (!function_exists('getCabinSymbolsByAirline')) {
@@ -14270,29 +14269,6 @@ function SaveUserActivity(array $params)
         'name' => $mergedParams['name'],
         'staff_id' => $mergedParams['staffId'],
         'airline_id' => $mergedParams['airlineId'],
-    ]);
-}
-
-function SaveUserVisitActivity(array $params)
-{
-
-    $defaults = [
-        'moduleId' => null,
-        'action' => null,
-        'ipAddress' => null,
-        'path' => null,
-    ];
-
-
-    $mergedParams = array_merge($defaults, $params);
-
-    UserVisitActivity::create([
-        'module_id' => $mergedParams['moduleId'],
-        'user_id' => auth()->user()->id,
-        'action' => $mergedParams['action'],
-        'date' => now(),
-        'path' => $mergedParams['path'],
-        'ip_address' => $mergedParams['ipAddress'],
     ]);
 }
 

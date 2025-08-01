@@ -68,7 +68,7 @@ class Kernel extends ConsoleKernel
         $startDate3 = Carbon::now()->addMonthsNoOverflow(2)->startOfMonth()->format('Y-m-d');
         $endDate3   = Carbon::now()->addMonthsNoOverflow(2)->endOfMonth()->format('Y-m-d');
         $schedule->command("app:future-flight-sequences {$startDate3} {$endDate3}")
-                 ->everyThreeHours()
+                 ->everyThreeHours();
 
         
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(1)->toDateString())->everyFiveMinutes();

@@ -31,6 +31,10 @@ class FutureFlightSequences extends Command
     {
         $startDate = $this->argument('startDate');
         $endDate  = $this->argument('endDate');
+        if (empty($startDate) && empty($endDate)) {
+            $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
+            $endDate = Carbon::now()->addMonthsNoOverflow(6)->format('Y-m-d');
+        }
         \Log::info("FutureFlightSequences working from {$startDate} to {$endDate}");
         futureFlightSequenceByFlightNumber($startDate,$endDate);
         return Command::SUCCESS;
