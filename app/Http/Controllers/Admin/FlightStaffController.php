@@ -85,7 +85,7 @@ class FlightStaffController extends Controller
         }
 
         $all_airport            = Airport::select('id','iata_code','icao_code','name','handling_airport')->orderby('name')->get();
-        $departments            = DB::table('services_groups')->select('id','name')->orderby('name')->get();
+        $departments            = DB::table('departments')->select('id','abbr')->where('deleted_at',null)->orderby('abbr')->get();
         $airports               = collect($all_airport)->filter(function ($airport) {
             return $airport->handling_airport == 1;
         });
