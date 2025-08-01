@@ -7582,36 +7582,72 @@ class StaffWatchController extends Controller
     //     ]);
     // }
     function updateShortRowsTo498($airportId, $date)
-    {
-        $rows = StaffSequence::with(['slaService.airlineSla', 'shift'])
-            ->whereNotNull('row')
-            ->where('airport_id', $airportId)
-            ->whereDate('date', $date)
-            ->whereNotIn('row', [300, 499, 498]) // 🔄 Avoid already excluded rows
-            ->where('is_info', false)
-            ->whereHas('shift', function ($query) {
-                $query->where('shift_name', '!=', 'Temp_shift');
-            })
-            ->orderBy('row')
-            ->orderBy('sla_time_in')
-            ->get()
-            ->groupBy('row');
+{
+    $rows = StaffSequence::with(['slaService.airlineSla', 'shift'])
+        ->whereNotNull('row')
+        ->where('airport_id', $airportId)
+        ->whereDate('date', $date)
+        ->whereNotIn('row', [300, 499, 498]) // 🔄 Avoid already excluded rows
+        ->where('is_info', false)
+        ->whereHas('shift', function ($query) {
+            $query->where('shift_name', '!=', 'Temp_shift');
+        })
+        ->orderBy('row')
+        ->orderBy('sla_time_in')
+        ->get()
+        ->groupBy('row');
 
-        foreach ($rows as $row => $groupedRows) {
-            $firstSlaTimeIn = Carbon::parse($groupedRows->first()->sla_time_in);
-            $lastSlaTimeOut = Carbon::parse($groupedRows->last()->sla_time_out);
+    foreach ($rows as $row => $groupedRows) {
+        $firstSlaTimeIn = Carbon::parse($groupedRows->first()->sla_time_in);
+        $lastSlaTimeOut = Carbon::parse($groupedRows->last()->sla_time_out);
 
-            $durationMinutes = $firstSlaTimeIn->diffInMinutes($lastSlaTimeOut);
+        $durationMinutes = $firstSlaTimeIn->diffInMinutes($lastSlaTimeOut);
 
-            if ($durationMinutes < 30) {
-                // Update all rows with this row number to 498
-                StaffSequence::where('row', $row)
-                    ->where('airport_id', $airportId)
-                    ->whereDate('date', $date)
-                    ->update(['row' => 498]);
+        if ($durationMinutes < 180) {
+            foreach ($groupedRows as $sequence) {
+                if ($sequence->is_travel || $sequence->is_break) {
+                    // Delete SLA instead of moving to 498
+                    $sequence->delete();
+                } else {
+                    // Move the rest to row 498
+                    $sequence->update(['row' => 498]);
+                }
             }
         }
     }
+}
+
+    // function updateShortRowsTo498($airportId, $date)
+    // {
+    //     $rows = StaffSequence::with(['slaService.airlineSla', 'shift'])
+    //         ->whereNotNull('row')
+    //         ->where('airport_id', $airportId)
+    //         ->whereDate('date', $date)
+    //         ->whereNotIn('row', [300, 499, 498]) // 🔄 Avoid already excluded rows
+    //         ->where('is_info', false)
+    //         ->whereHas('shift', function ($query) {
+    //             $query->where('shift_name', '!=', 'Temp_shift');
+    //         })
+    //         ->orderBy('row')
+    //         ->orderBy('sla_time_in')
+    //         ->get()
+    //         ->groupBy('row');
+
+    //     foreach ($rows as $row => $groupedRows) {
+    //         $firstSlaTimeIn = Carbon::parse($groupedRows->first()->sla_time_in);
+    //         $lastSlaTimeOut = Carbon::parse($groupedRows->last()->sla_time_out);
+
+    //         $durationMinutes = $firstSlaTimeIn->diffInMinutes($lastSlaTimeOut);
+
+    //         if ($durationMinutes < 180) {
+    //             // Update all rows with this row number to 498
+    //             StaffSequence::where('row', $row)
+    //                 ->where('airport_id', $airportId)
+    //                 ->whereDate('date', $date)
+    //                 ->update(['row' => 498]);
+    //         }
+    //     }
+    // }
     public function informationSlaBar($airportId, $date)
     {
         // $rows = StaffSequence::with(['slaService.airlineSla', 'shift'])
