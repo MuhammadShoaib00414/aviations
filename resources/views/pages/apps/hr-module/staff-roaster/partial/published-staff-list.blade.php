@@ -105,57 +105,57 @@
                                             </p>
                                         </div>
 
-                                        <div class="col-10">
-                                            <div class="row">
-                                                <div class="col-lg-5 col-sm-6 ps-5">
-                                                    <div class="fs-8 text-start text-wrap">
-                                                        <p class="mb-0">{{ $employee?->first_name }}
-                                                            {{ $employee?->last_name }}</p>
-                                                        Max Weekly:
-                                                        <div class="text-warning fw-bold">{{ $employee?->max_hours / 4 }}
-                                                            Hrs</div>
-                                                        Shifts:
-                                                        <span class="text-warning fw-bold">3</span>
+                                        <div class="col-lg-10 col-sm-12">
+                                        <div class="row">
+                                            <div class="col-lg-5 col-sm-12 ps-5">
+                                                <div class="fs-8 text-start text-wrap">
+                                                    <p class="mb-0">{{ $employee?->first_name }}
+                                                        {{ $employee?->last_name }}</p>
+                                                    Max Weekly:
+                                                    <div class="text-warning fw-bold">{{ $employee?->max_hours / 4 }}:00
                                                     </div>
+                                                    Shifts:
+                                                    <span class="text-warning fw-bold">3</span>
                                                 </div>
-                                                <div class="col-lg-7 col-sm-6">
-                                                    <div class="d-flex flex-column align-items-center w-100">
-                                                        <div class="d-flex justify-content-between w-100">
-                                                            <div class="h-40px fs-8">
-                                                                Max Monthly:
-                                                                <div class="text-warning fw-bold  text-center">
-                                                                    {{ $employee?->max_hours }}:00
-                                                                </div>
-                                                            </div>
-                                                            <div class="h-40px fs-8">
-                                                                Actual:
-                                                                <div class="text-warning fw-bold  text-center">00:00</div>
+                                            </div>
+                                            <div class="col-lg-7 col-sm-12 d-flex justify-content-end">
+                                                <div class="d-flex flex-column align-items-center w-150px">
+                                                    <div class="d-flex justify-content-between w-100">
+                                                        <div class="h-40px fs-8">
+                                                            Max Monthly:
+                                                            <div class="text-warning fw-bold  text-center">
+                                                                {{ $employee?->max_hours }}:00
                                                             </div>
                                                         </div>
-                                                        <div class="d-flex align-items-center flex-column mt-3 w-150px">
-                                                            @php
-                                                                $progressPercentage = min(
-                                                                    10,
-                                                                    ($employee?->max_hours / 100) * 4,
-                                                                );
-                                                            @endphp
-                                                            <div
-                                                                class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-150px mt-auto mb-2 fs-8">
-                                                                <span>Monthly Progress</span>
-                                                                <span>{{ $progressPercentage }}%</span>
-                                                            </div>
-                                                            <div class="h-8px mx-3 w-150px bg-dark bg-opacity-50 rounded">
-                                                                <div class="bg-warning rounded h-8px" role="progressbar"
-                                                                    style="width: {{ $progressPercentage }}%;"
-                                                                    aria-valuenow="{{ $progressPercentage }}"
-                                                                    aria-valuemin="0" aria-valuemax="100"></div>
-                                                            </div>
+                                                        <div class="h-40px fs-8">
+                                                            Actual:
+                                                            <div class="text-warning fw-bold  text-center">00:00</div>
                                                         </div>
-
                                                     </div>
+                                                    <div class="d-flex align-items-center flex-column mt-3 w-150px">
+                                                        @php
+                                                            $progressPercentage = min(
+                                                                10,
+                                                                ($employee?->max_hours / 100) * 4,
+                                                            );
+                                                        @endphp
+                                                        <div
+                                                            class="d-flex justify-content-between fw-bold fs-8 text-dark opacity-75 w-150px mt-auto mb-2">
+                                                            <span>Monthly Progress</span>
+                                                            <span>{{ $progressPercentage }}%</span>
+                                                        </div>
+                                                        <div class="h-8px mx-3 w-150px bg-dark bg-opacity-50 rounded">
+                                                            <div class="bg-warning rounded h-8px" role="progressbar"
+                                                                style="width: {{ $progressPercentage }}%;"
+                                                                aria-valuenow="{{ $progressPercentage }}"
+                                                                aria-valuemin="0" aria-valuemax="100"></div>
+                                                        </div>
+                                                    </div>
+
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
                                     </div>
                                 </td>
                                 <td style="padding: 3px 0px!important;" class="p-0">
@@ -365,7 +365,7 @@
                                                     <td style="padding: 3px 8px!important;" class=" text-center">
                                                         {{ $index }}</td>
                                                     <td style="padding: 3px 8px!important;">
-                                                        <div class="deleteBtn rounded py-1 w-75px  text-center">Night</div>
+                                                        <div class="deleteBtn rounded py-1 w-75px lh-lg text-center">Night</div>
                                                     </td>
                                                     <td style="padding: 3px 8px!important;"
                                                         class="text-nowrap text-center">
@@ -408,14 +408,14 @@
                                                                 <thead>
                                                                     <tr>
 
-                                                                        <th>No</th>
-                                                                        <th>Flight Number</th>
-                                                                        <th>Sector</th>
-                                                                        <th>Departure Arrival</th>
-                                                                        <th>Service</th>
-                                                                        <th>Report Time</th>
-                                                                        <th>Release Time</th>
-                                                                        <th>Duration</th>
+                                                                        <th class="align-middle">No</th>
+                                                                        <th class="align-middle">Flight Number</th>
+                                                                        <th class="align-middle">Sector</th>
+                                                                        <th class="align-middle">Departure Arrival</th>
+                                                                        <th class="align-middle">Service</th>
+                                                                        <th class="align-middle">Report Time</th>
+                                                                        <th class="align-middle">Release Time</th>
+                                                                        <th class="align-middle">Duration</th>
 
                                                                     </tr>
                                                                 </thead>

@@ -51,14 +51,14 @@
                     </li>
                 @endcan
             @endif
-            @can('Trainigs And Office Dutie')
+            {{-- @can('Trainigs And Office Dutie')
                 <li class="nav-item-inner ms-3" role="presentation">
                     <a role="tab" aria-selected="false" href="#TrainingsandOfficeDuties" data-bs-toggle="tab"
                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
                         Trainings and Office Duties
                     </a>
                 </li>
-            @endcan
+            @endcan --}}
             @can('Load And Publish')
                 <li class="nav-item-inner ms-3" role="presentation">
                     <a role="tab" aria-selected="{{ request()->has('key') ? 'true' : 'false' }}" href="#LoadAndPublish"
@@ -83,14 +83,6 @@
                                     Airport
                                 </div>
                                 <div class="input-group">
-                                    {{-- <select class="input rounded h-25px" name="airport_id" required>
-                                        <option value="">Select Airport</option>
-                                        @foreach ($airports as $airport)
-                                            <option value="{{ $airport->id }}">
-                                                {{ $airport->iata_code }}  | {{ $airport->icao_code }}
-                                            </option>
-                                        @endforeach
-                                    </select> --}}
                                     <select autocomplete="off" name="airport_id" class="input rounded h-25px"
                                         data-close-on-select="false" id="airport-drop">
                                         <option value="" selected disabled>Select Airport</option>
@@ -111,13 +103,6 @@
                                     Airline
                                 </div>
                                 <div class="input-group">
-                                    {{-- <select name="airline_ids[]" multiple class="input rounded multiselect h-20px" required>
-                                        @foreach ($airlines as $airline)
-                                            <option value="{{ $airline->id }}">
-                                                {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
-                                            </option>
-                                        @endforeach
-                                    </select> --}}
                                     <select autocomplete="off" class="input rounded" name="airline_ids[]"
                                         data-close-on-select="false" data-placeholder="Select Options"
                                         data-allow-clear="true" id="airline_id_drop" multiple="multiple">
@@ -331,38 +316,6 @@
                                     <button type="button"
                                         class="submitButton h-30px submitButton-info w-90px d-flex justify-content-between align-items-center ps-3">Load
                                         Flights
-                                        {{-- <div
-                                            class="icon-box bg-white rounded-circle p-1  d-flex justify-content-center align-items-center ms-1">
-                                            <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-15px h-15px"  viewBox="0 0 512.000000 512.000000"
-                                            preserveAspectRatio="xMidYMid meet">
-
-                                        <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-                                        fill="#000000" stroke="none">
-                                        <path d="M2525 5105 c-225 -49 -410 -234 -461 -462 -21 -96 -15 -240 15 -334
-                                        81 -255 349 -434 622 -415 153 10 267 59 378 162 129 119 193 263 194 439 1
-                                        118 -13 183 -60 284 -49 104 -168 224 -273 275 -128 62 -279 81 -415 51z"/>
-                                        <path d="M1051 4424 c-90 -30 -162 -77 -228 -147 -106 -112 -153 -228 -153
-                                        -379 0 -169 48 -286 165 -403 112 -113 236 -165 392 -165 158 0 286 53 399
-                                        166 112 111 164 238 164 397 0 156 -52 280 -165 392 -117 118 -234 165 -405
-                                        165 -75 0 -111 -6 -169 -26z"/>
-                                        <path d="M4028 4136 c-48 -13 -62 -21 -111 -65 -99 -89 -100 -259 -2 -356 57
-                                        -58 117 -79 203 -73 135 10 231 113 232 248 0 166 -162 291 -322 246z"/>
-                                        <path d="M511 2959 c-197 -35 -375 -225 -400 -429 -27 -212 55 -386 243 -513
-                                        104 -70 297 -89 428 -43 149 53 281 191 323 340 20 68 22 212 5 277 -30 110
-                                        -127 239 -229 303 -95 60 -247 87 -370 65z"/>
-                                        <path d="M4584 2736 c-188 -87 -238 -331 -99 -484 20 -23 62 -54 93 -69 76
-                                        -37 182 -39 257 -5 248 113 238 461 -17 567 -59 24 -172 20 -234 -9z"/>
-                                        <path d="M1094 1465 c-191 -60 -324 -241 -324 -440 0 -129 48 -241 141 -330
-                                        103 -98 244 -145 377 -125 118 18 179 48 262 129 247 242 148 651 -186 765
-                                        -57 19 -209 20 -270 1z"/>
-                                        <path d="M3968 1357 c-150 -63 -234 -194 -226 -351 6 -131 82 -244 204 -306
-                                        37 -18 69 -25 134 -28 118 -5 183 19 266 102 83 83 107 148 102 266 -5 97 -27
-                                        154 -91 226 -90 102 -265 143 -389 91z"/>
-                                        <path d="M2565 806 c-75 -19 -132 -52 -192 -112 -232 -232 -102 -630 225 -686
-                                        130 -22 256 19 352 115 81 80 120 173 120 282 0 268 -247 465 -505 401z"/>
-                                        </g>
-                                        </svg>
-                                        </div> --}}
                                     </button>
                                     <button type="button"
                                         class="submitButton h-30px submitButton w-100px d-flex justify-content-between align-items-center">Add
@@ -385,8 +338,6 @@
                                         Changes
                                         <i class="fa-save fa-solid"></i>
                                     </button>
-                                    {{-- <button type="button" class="submitButton h-30px w-100px" id="saveReportButton">Save Changes</button> --}}
-
                                 </div>
                             </div>
                         </div>

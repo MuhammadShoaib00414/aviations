@@ -113,12 +113,23 @@ class AnnouncementController extends Controller
         return true;
     }
 
-    public function index()
+    public function index(Request $request)
     {
 
         $departments = Department::orderBy('name', "ASC")->get();
         $positions = Position::orderBy('name', 'ASC')->get();
         $airports = Airport::where('handling_airport', 1)->orderBy('name', "ASC")->get();
+
+        // Save User Visit Activity Here
+
+        $module = Module::where('name', 'General Announcement')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         return view('pages.apps.announcement.index', compact('departments', 'airports', 'positions'));
     }
