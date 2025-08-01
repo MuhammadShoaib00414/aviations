@@ -4493,15 +4493,19 @@ class StaffWatchController extends Controller
 
         $excludedServices = [36, 56, 38, 57, 37, 53, 75]; // SLA IDs to skip
         $priorityServices = [34, 35, 39];
+
         if (!empty($department)) {
-            // Remove department services from excluded list
-            $excludedServices = array_diff($excludedServices, $department);
+            // Remove department services from excluded list, EXCEPT 75
+            $excludedServices = array_diff($excludedServices, array_diff($department, [75]));
 
             // Merge department services into priority list
             $priorityServices = array_unique(array_merge($priorityServices, $department));
         }
-        $excludedServices = [75]; // SLA IDs to skip
 
+        // Ensure 75 is always in excludedServices
+        if (!in_array(75, $excludedServices)) {
+            $excludedServices[] = 75;
+        }
         // Step 2: Get all unassigned sequences (with SLA) ordered by time
         $sequences = StaffSequence::with('slaService.airlineSla', 'flight')
             ->whereNull('employee_id')
@@ -4734,23 +4738,6 @@ class StaffWatchController extends Controller
             ->orderBy('sla_time_in')
             ->get();
 
-        $unassignedLoFos = collect();
-
-        if (in_array(75, $department)) {
-            $unassignedLoFos = StaffSequence::with(['slaService.airlineSla.services'])
-                ->whereNull('employee_id')
-                ->where('airport_id', $airportId)
-                ->when($department, function ($query) use ($department) {
-                    $query->whereHas('slaService.airlineSla', function ($q) use ($department) {
-                        $q->whereIn('service_id', $department);
-                    });
-                })
-                ->whereDate('date', $date)
-                ->whereNotNull('sla_id')
-                ->orderBy('sla_time_in')
-                ->get();
-        }
-
         $ignoredRows = [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492];
 
         $lastRow = StaffSequence::where('airport_id', $airportId)
@@ -4871,7 +4858,7 @@ class StaffWatchController extends Controller
                 }
             }
         }
-$this->ldclData($airportId, $date, $department);
+        $this->ldclData($airportId, $date, $department);
         return response()->json([
             'message' => "SLAs assigned with full rules",
             'assigned_count' => $finalAssignedCount,
@@ -4884,7 +4871,8 @@ $this->ldclData($airportId, $date, $department);
         ]);
     }
 
-public function ldclData($airportId, $date, $department){
+    public function ldclData($airportId, $date, $department)
+    {
 
         $fromRows = [300, 495, 494, 493, 491, 497, 496, 498, 490];
         // Override rows based on department
@@ -4904,7 +4892,7 @@ public function ldclData($airportId, $date, $department){
 
         $unassignedLoFos = collect();
 
-        if (in_array(75, $department)) {
+        if (is_array($department) && in_array(75, $department)) {
             $unassignedLoFos = StaffSequence::with(['slaService.airlineSla.services'])
                 ->whereNull('employee_id')
                 ->where('airport_id', $airportId)
@@ -4948,7 +4936,7 @@ public function ldclData($airportId, $date, $department){
 
                 $assigned = false;
 
-            for ($row = $startingRow; $row <= $currentRow; $row++) {
+                for ($row = $startingRow; $row <= $currentRow; $row++) {
                     $lofosInRow = $rowAssignments[$row] ?? [];
 
                     if (empty($lofosInRow)) {
@@ -5004,7 +4992,7 @@ public function ldclData($airportId, $date, $department){
                 }
             }
         }
-}
+    }
 
     public function fitLeftData($airportId, $date, $department)
     {
