@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Employee;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 
 class PasswordResetLinkController extends Controller
@@ -46,4 +49,35 @@ class PasswordResetLinkController extends Controller
                     : back()->withInput($request->only('email'))
                             ->withErrors(['email' => __($status)]);
     }
+
+    public function showResetForm(Request $request)
+    {
+        $email = $request->query('email');
+        return view('pages.auth.reset-password', compact('email'));
+    }
+
+    public function submitResetForm(Request $request) {
+
+
+        $validator = \Validator::make(
+            $request->all(),
+            [
+                'password' => 'required|confirmed'
+            ]
+        );
+        if ($validator->fails()) {
+            $messages = $validator->getMessageBag();
+
+            return redirect()->back()->with('error', $messages->first());
+        }
+
+        $email = $request->email;
+        $user = User::where('email', $email)->first();
+        $user->password = Hash::make($request->password);
+        $user->save();
+
+        return redirect('/dashboard')->with('success', 'Password reset successfully!');
+    }
+
+
 }
