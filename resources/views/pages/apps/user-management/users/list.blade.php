@@ -818,16 +818,9 @@
                     }
 
                     if (selectedAction !== "") {
-                        Swal.fire({
-                            title: 'Are you sure?',
-                            text: "Do you want to perform the '" + selectedAction + "' action?",
-                            icon: 'warning',
-                            showCancelButton: true,
-                            confirmButtonColor: '#3085d6',
-                            cancelButtonColor: '#d33',
-                            confirmButtonText: 'Yes, do it!'
-                        }).then((result) => {
-                            if (result.isConfirmed) {
+                        let result = confirm("Are you sure you want to perform the '" + selectedAction + "' action?");
+
+                            if (result) {
                                 $.ajax({
                                     url: '/handle-user-action/' + employeeId,
                                     type: 'POST',
@@ -841,26 +834,18 @@
                                         if (response.success === true) {
                                             location.reload();
                                         } else {
-                                            Swal.fire(
-                                                'Error!',
-                                                'Something went wrong. Please try again.',
-                                                'error'
-                                            );
+                                            $('#flash-message-container').html(response.flasher);
                                         }
                                     },
                                     error: function(error) {
                                         console.error(error);
-                                        Swal.fire(
-                                            'Error!',
-                                            'An unexpected error occurred.',
-                                            'error'
-                                        );
+                                         alert('An error occurred while processing the action.');
                                     }
                                 });
                             } else {
                                 selectElement.val(''); // Reset select value if cancelled
                             }
-                        });
+
                     }
                 });
 

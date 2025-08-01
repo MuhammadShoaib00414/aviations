@@ -126,6 +126,7 @@ use App\Http\Controllers\LicenseApprovalEmailNotifiController;
 use App\Http\Controllers\HRM\DepartmentController as HRMDepartmentController;
 use App\Http\Controllers\HRM\SLAReportController;
 use App\Http\Controllers\Occ\PaxReportController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
 
 Route::get('/realtime-chat/{flightId}', function ($flightId) {
     return view('chat.realtime', compact('flightId'));
@@ -427,6 +428,12 @@ Route::post('/verify-otp', [RegisteredUserController::class, 'verifyOtp'])->name
 Route::get('/resend-otp', [RegisteredUserController::class, 'resendOtp'])->name('otp.resend');
 Route::get('/reset-password', [RegisteredUserController::class, 'showResetPassword'])->name('reset.password.form');
 Route::post('/reset-password', [RegisteredUserController::class, 'submitResetPasswordForm'])->name('reset.password');
+
+//User Admin Password Change
+Route::get('password/reset', [PasswordResetLinkController::class, 'showResetForm'])->name('password.reset.form');
+Route::post('password/reset', [PasswordResetLinkController::class, 'submitResetForm'])->name('store.reset.form');
+
+
 
 Route::get('/add-capacity-data', [AircraftController::class, 'addCapacityFromFlight']);
 
@@ -758,9 +765,7 @@ Route::middleware(['authenticate.both'])->group(function () {
 
 
 
-        Route::post('password/email', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('password.email');
-        Route::get('password/reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('password.reset');
-        Route::post('password/reset', 'Auth\ResetPasswordController@reset')->name('password.update');
+
 
 
         Route::post('/save-contacts', [AirlineController::class, 'saveContacts'])->name('admin.save.contacts');
