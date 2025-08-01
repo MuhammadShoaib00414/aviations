@@ -30,7 +30,9 @@
                 visibility: visible;
                 opacity: 1;
             }
-
+.dtfh-floatingparenthead {
+    top: 0px !important;
+}
             .table-loader {
                 width: 50px;
                 height: 50px;
