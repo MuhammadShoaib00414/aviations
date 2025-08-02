@@ -15,7 +15,7 @@ class FutureFlightSequences extends Command
      *
      * @var string
      */
-    protected $signature = 'app:future-flight-sequences';
+    protected $signature = 'app:future-flight-sequences {startDate?} {endDate?}';
 
     /**
      * The console command description.
@@ -28,6 +28,26 @@ class FutureFlightSequences extends Command
      * Execute the console command.
      */
     public function handle()
+    {
+        $startDate = $this->argument('startDate');
+        $endDate  = $this->argument('endDate');
+        if (empty($startDate) && empty($endDate)) {
+            $startDate = Carbon::now()->addDays(2)->format('Y-m-d');
+            $endDate = Carbon::now()->addMonthsNoOverflow(6)->format('Y-m-d');
+        }
+        \Log::info("FutureFlightSequences working from {$startDate} to {$endDate}");
+        futureFlightSequenceByFlightNumber($startDate,$endDate);
+        return Command::SUCCESS;
+    }
+
+    /**
+     * Validate the format of a date.
+     *
+     * @param  string  $format
+     * @param  string  $date
+     * @return bool
+     */
+    protected function validateDateFormat($format, $date)
     {
         /*$last_flight = Flight::select("updated_at")
             ->whereNotNull("updated_at")
@@ -54,20 +74,6 @@ class FutureFlightSequences extends Command
         } else {
             Log::info("No flight found in the database.");
         }*/
-        futureFlightSequenceByFlightNumber();
-
-        return Command::SUCCESS;
-    }
-
-    /**
-     * Validate the format of a date.
-     *
-     * @param  string  $format
-     * @param  string  $date
-     * @return bool
-     */
-    protected function validateDateFormat($format, $date)
-    {
         $parsed = date_parse_from_format($format, $date);
         // Check for a correct format and if the date actually exists.
         return $parsed['error_count'] === 0 && $parsed['warning_count'] === 0 && checkdate($parsed['month'], $parsed['day'], $parsed['year']);

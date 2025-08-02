@@ -39,9 +39,9 @@
             <table class="table tableStandard table-bordered border-dark mt-2 align-top">
                 <thead class="">
                     <tr>
-                        <th class="px-5">No</th>
-                        <th nowrap="nowrap" class="px-5">Details</th>
-                        <th class="w-75">Roster</th>
+                        <th class="px-5 align-middle">No</th>
+                        <th nowrap="nowrap" class="px-5 align-middle">Details</th>
+                        <th class="w-75 align-middle">Roster</th>
                     </tr>
                 </thead>
                 <tbody>
