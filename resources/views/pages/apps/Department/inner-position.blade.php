@@ -219,10 +219,10 @@
                                             type="checkbox" name="is_head" value="1" id="editIsHead">
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-7">
+                                <div class="col-sm-12 d-flex mt-7 mb-4">
                                     <label class="w-175px">Color</label>
                                     <div class="input-group w-75">
-                                        <input type="color" name="color" id="color">
+                                        <input type="color" name="color" id="color" class="p-0">
                                     </div>
                                 </div>
                             </div>
@@ -305,10 +305,10 @@
                                             type="checkbox" name="is_head" value="1" id="defaultCheck1">
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-7">
+                                <div class="col-sm-12 d-flex mt-7 mb-4">
                                     <label class="w-175px">Color</label>
                                     <div class="input-group w-75">
-                                        <input type="color" name="color" id="color">
+                                        <input type="color" name="color" id="color" class="p-0">
                                     </div>
                                 </div>
 

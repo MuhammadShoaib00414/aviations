@@ -201,7 +201,7 @@
                                         @csrf
                                         @method('PUT')
                                         <div class="row">
-                                            <div class="col-sm-12 d-flex mt-4">
+                                            <div class="col-sm-12 d-flex mt-2">
                                                 <label class="w-175px">Name</label>
                                                 <div class="input-group">
                                                     <input required type="text" name="name" autocomplete="off"
@@ -297,7 +297,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-7">
+                            <div class="col-sm-12 d-flex mt-2">
                                 <label class="w-175px">Name</label>
                                 <div class="input-group">
                                     <input required type="text" name="name" autocomplete="off"
