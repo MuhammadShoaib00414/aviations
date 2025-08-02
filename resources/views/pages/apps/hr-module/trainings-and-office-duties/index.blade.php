@@ -239,14 +239,14 @@
 
                                     <div class="modal-body py-2">
                                         <div class="row">
-                                            <div class="col-sm-12 d-flex mt-7">
+                                            <div class="col-sm-12 d-flex mt-5">
                                                 <label class="w-175px">Name</label>
                                                 <div class="input-group">
                                                     <input required="" name="condition_name" id="condition_name"
                                                         type="text" autocomplete="off" class="input rounded">
                                                 </div>
                                             </div>
-                                            <div class="col-sm-12 d-flex mt-7">
+                                            <div class="col-sm-12 d-flex mt-7 mb-4">
                                                 <label class="w-175px">Abbr</label>
                                                 <div class="input-group">
                                                     <input required="" name="condition_abbr" id="condition_abbr"
