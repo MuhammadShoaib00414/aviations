@@ -981,6 +981,8 @@ class UserManagementController extends Controller
             })
             ->get();
 
+//        dd($loginLocations);
+
         return view('login-map', compact('loginLocations'));
     }
 

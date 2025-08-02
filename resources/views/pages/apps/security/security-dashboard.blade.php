@@ -333,94 +333,261 @@
                 }
             ]
         });
-        var loginLocations = @json($loginLocations);
-        var map = L.map('map').setView([0, 0], 2);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+        {{--var loginLocations = @json($loginLocations);--}}
+        {{--var map = L.map('map').setView([0, 0], 2);--}}
+        {{--L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);--}}
 
-        var greenIcon = L.icon({
-            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
-            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-            iconSize: [25, 41],
-            iconAnchor: [12, 41],
-            popupAnchor: [1, -34],
-            shadowSize: [41, 41]
-        });
+        {{--var greenIcon = L.icon({--}}
+        {{--    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',--}}
+        {{--    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',--}}
+        {{--    iconSize: [25, 41],--}}
+        {{--    iconAnchor: [12, 41],--}}
+        {{--    popupAnchor: [1, -34],--}}
+        {{--    shadowSize: [41, 41]--}}
+        {{--});--}}
 
-        var redIcon = L.icon({
-            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
-            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-            iconSize: [25, 41],
-            iconAnchor: [12, 41],
-            popupAnchor: [1, -34],
-            shadowSize: [41, 41]
-        });
+        {{--var redIcon = L.icon({--}}
+        {{--    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',--}}
+        {{--    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',--}}
+        {{--    iconSize: [25, 41],--}}
+        {{--    iconAnchor: [12, 41],--}}
+        {{--    popupAnchor: [1, -34],--}}
+        {{--    shadowSize: [41, 41]--}}
+        {{--});--}}
 
-        // Group locations by user and get only the latest entry
-        var userLatestLocations = {};
-        var markers = {};
+        {{--// Group locations by user and get only the latest entry--}}
+        {{--var userLatestLocations = {};--}}
+        {{--var markers = {};--}}
 
-        loginLocations.forEach(function(location) {
-            var locationDate = new Date(location.created_at);
+        {{--loginLocations.forEach(function(location) {--}}
+        {{--    var locationDate = new Date(location.created_at);--}}
 
-            if (!userLatestLocations[location.user_name] ||
-                locationDate > new Date(userLatestLocations[location.user_name].created_at)) {
-                userLatestLocations[location.user_name] = location;
-            }
-        });
+        {{--    if (!userLatestLocations[location.user_name] ||--}}
+        {{--        locationDate > new Date(userLatestLocations[location.user_name].created_at)) {--}}
+        {{--        userLatestLocations[location.user_name] = location;--}}
+        {{--    }--}}
+        {{--});--}}
 
-        // Add markers for latest location of each user
-        Object.values(userLatestLocations).forEach(function(location) {
-            var isLoggedIn = location.last_event === 'login';
+        {{--// Add markers for latest location of each user--}}
+        {{--Object.values(userLatestLocations).forEach(function(location) {--}}
+        {{--    var isLoggedIn = location.last_event === 'login';--}}
 
-            var marker = L.marker([location.latitude, location.longitude], {
-                    icon: isLoggedIn ? greenIcon : redIcon
-                })
-                .bindPopup(
-                    '<b>User:</b> ' + location.user_name +
-                    '<br><b>Status:</b> ' + (isLoggedIn ? 'Online' : 'Offline') +
-                    '<br><b>Last Activity:</b> ' + new Date(location.created_at).toLocaleString() +
-                    '<br><b>Last Event:</b> ' + location.last_event
-                )
-                .addTo(map);
+        {{--    var marker = L.marker([location.latitude, location.longitude], {--}}
+        {{--            icon: isLoggedIn ? greenIcon : redIcon--}}
+        {{--        })--}}
+        {{--        .bindPopup(--}}
+        {{--            '<b>User:</b> ' + location.user_name +--}}
+        {{--            '<br><b>Status:</b> ' + (isLoggedIn ? 'Online' : 'Offline') +--}}
+        {{--            '<br><b>Last Activity:</b> ' + new Date(location.created_at).toLocaleString() +--}}
+        {{--            '<br><b>Last Event:</b> ' + location.last_event--}}
+        {{--        )--}}
+        {{--        .addTo(map);--}}
 
-            markers[location.user_name] = {
-                marker: marker,
-                timestamp: new Date(location.created_at),
-                status: location.last_event
-            };
-        });
+        {{--    markers[location.user_name] = {--}}
+        {{--        marker: marker,--}}
+        {{--        timestamp: new Date(location.created_at),--}}
+        {{--        status: location.last_event--}}
+        {{--    };--}}
+        {{--});--}}
 
-        // Add legend
-        var legend = L.control({
-            position: 'bottomright'
-        });
-        legend.onAdd = function(map) {
-            var div = L.DomUtil.create('div', 'legend');
-            div.innerHTML =
-                '<i style="background: #72b026"></i> Online Users<br>' +
-                '<i style="background: #d43e2a"></i> Offline Users (Last 30 min)';
-            return div;
-        };
-        legend.addTo(map);
+        {{--// Add legend--}}
+        {{--var legend = L.control({--}}
+        {{--    position: 'bottomright'--}}
+        {{--});--}}
+        {{--legend.onAdd = function(map) {--}}
+        {{--    var div = L.DomUtil.create('div', 'legend');--}}
+        {{--    div.innerHTML =--}}
+        {{--        '<i style="background: #72b026"></i> Online Users<br>' +--}}
+        {{--        '<i style="background: #d43e2a"></i> Offline Users (Last 30 min)';--}}
+        {{--    return div;--}}
+        {{--};--}}
+        {{--legend.addTo(map);--}}
 
-        // Auto-center map
-        if (Object.keys(userLatestLocations).length > 0) {
-            var bounds = L.latLngBounds(Object.values(userLatestLocations).map(loc => [loc.latitude, loc.longitude]));
-            map.fitBounds(bounds);
-        }
+        {{--// Auto-center map--}}
+        {{--if (Object.keys(userLatestLocations).length > 0) {--}}
+        {{--    var bounds = L.latLngBounds(Object.values(userLatestLocations).map(loc => [loc.latitude, loc.longitude]));--}}
+        {{--    map.fitBounds(bounds);--}}
+        {{--}--}}
 
-        // Remove offline markers after 30 minutes
-        setInterval(function() {
-            var now = new Date();
-            var thirtyMinutesAgo = new Date(now.getTime() - (30 * 60 * 1000));
+        {{--// Remove offline markers after 30 minutes--}}
+        {{--setInterval(function() {--}}
+        {{--    var now = new Date();--}}
+        {{--    var thirtyMinutesAgo = new Date(now.getTime() - (30 * 60 * 1000));--}}
 
-            Object.entries(markers).forEach(function([username, data]) {
-                if (data.status === 'logout' && data.timestamp < thirtyMinutesAgo) {
-                    map.removeLayer(data.marker);
-                    delete markers[username];
-                }
-            });
-        }, 60000); // Check every minute
+        {{--    Object.entries(markers).forEach(function([username, data]) {--}}
+        {{--        if (data.status === 'logout' && data.timestamp < thirtyMinutesAgo) {--}}
+        {{--            map.removeLayer(data.marker);--}}
+        {{--            delete markers[username];--}}
+        {{--        }--}}
+        {{--    });--}}
+        {{--}, 60000); // Check every minute--}}
     </script>
-    @endpush
+
+{{--            <script>--}}
+{{--                // Get data from Laravel--}}
+{{--                var loginLocations = @json($loginLocations);--}}
+
+{{--                // Initialize map--}}
+{{--                var map = L.map('map').setView([30.3753, 69.3451], 6);--}}
+{{--                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);--}}
+
+{{--                var onlineIcon = L.icon({--}}
+{{--                    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',--}}
+{{--                    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',--}}
+{{--                    iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]--}}
+{{--                });--}}
+
+{{--                var offlineIcon = L.icon({--}}
+{{--                    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',--}}
+{{--                    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',--}}
+{{--                    iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]--}}
+{{--                });--}}
+
+{{--                var markers = [];--}}
+{{--                var userLatestLocations = {};--}}
+
+{{--                function processData() {--}}
+{{--                    // Clear markers--}}
+{{--                    markers.forEach(marker => map.removeLayer(marker));--}}
+{{--                    markers = [];--}}
+{{--                    userLatestLocations = {};--}}
+
+{{--                    // Get latest location per user--}}
+{{--                    loginLocations.forEach(location => {--}}
+{{--                        var locationDate = new Date(location.created_at);--}}
+{{--                        if (!userLatestLocations[location.user_name] ||--}}
+{{--                            locationDate > new Date(userLatestLocations[location.user_name].created_at)) {--}}
+{{--                            userLatestLocations[location.user_name] = location;--}}
+{{--                        }--}}
+{{--                    });--}}
+
+{{--                    // Add markers--}}
+{{--                    Object.values(userLatestLocations).forEach(location => {--}}
+{{--                        var isOnline = location.last_event === 'login';--}}
+{{--                        var marker = L.marker([location.latitude, location.longitude], {--}}
+{{--                            icon: isOnline ? onlineIcon : offlineIcon--}}
+{{--                        }).bindPopup(`--}}
+{{--                    <b>${location.user_name}</b><br>--}}
+{{--                    Status: ${isOnline ? 'Online' : 'Offline'}<br>--}}
+{{--                    Location: ${location.city}, ${location.country}<br>--}}
+{{--                    Time: ${new Date(location.created_at).toLocaleString()}<br>--}}
+{{--                    IP: ${location.ip_address}--}}
+{{--                `).addTo(map);--}}
+{{--                        markers.push(marker);--}}
+{{--                    });--}}
+
+{{--                    // Fit map bounds--}}
+{{--                    if (markers.length > 0) {--}}
+{{--                        var group = new L.featureGroup(markers);--}}
+{{--                        map.fitBounds(group.getBounds().pad(0.1));--}}
+{{--                    }--}}
+
+{{--                    updateStats();--}}
+{{--                    updateTable();--}}
+{{--                }--}}
+
+{{--                function updateStats() {--}}
+{{--                    var total = Object.keys(userLatestLocations).length;--}}
+{{--                    var online = Object.values(userLatestLocations).filter(u => u.last_event === 'login').length;--}}
+{{--                    document.getElementById('totalUsers').textContent = total;--}}
+{{--                    document.getElementById('onlineUsers').textContent = online;--}}
+{{--                    document.getElementById('offlineUsers').textContent = total - online;--}}
+{{--                }--}}
+
+{{--                function updateTable() {--}}
+{{--                    var tbody = document.getElementById('userTableBody');--}}
+{{--                    tbody.innerHTML = '';--}}
+{{--                    Object.values(userLatestLocations).forEach(user => {--}}
+{{--                        var row = tbody.insertRow();--}}
+{{--                        var isOnline = user.last_event === 'login';--}}
+{{--                        row.innerHTML = `--}}
+{{--                    <td>${user.user_name}</td>--}}
+{{--                    <td class="${isOnline ? 'status-online' : 'status-offline'}">${isOnline ? 'Online' : 'Offline'}</td>--}}
+{{--                    <td>${new Date(user.created_at).toLocaleString()}</td>--}}
+{{--                    <td>${user.city}, ${user.country}</td>--}}
+{{--                    <td>${user.ip_address}</td>--}}
+{{--                `;--}}
+{{--                    });--}}
+{{--                }--}}
+
+{{--                // Initialize--}}
+{{--                processData();--}}
+
+{{--                // Auto refresh every 5 minutes--}}
+{{--                setInterval(refreshData, 300000);--}}
+{{--            </script>--}}
+
+            <script>
+                var loginLocations = @json($loginLocations);
+
+                var map = L.map('map').setView([30.3753, 69.3451], 6);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+                var onlineIcon = L.icon({
+                    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+                    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+                    iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
+                });
+
+                var offlineIcon = L.icon({
+                    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+                    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+                    iconSize: [25, 41], iconAnchor: [12, 41], popupAnchor: [1, -34], shadowSize: [41, 41]
+                });
+
+                var markers = [];
+
+                function processData() {
+                    markers.forEach(marker => map.removeLayer(marker));
+                    markers = [];
+
+                    var userLatestLocations = {};
+
+                    loginLocations.forEach(location => {
+                        userLatestLocations[location.user_name] = location;
+                    });
+
+                    Object.values(userLatestLocations).forEach(location => {
+                        var isOnline = location.event === 'login';
+                        var marker = L.marker([location.latitude, location.longitude], {
+                            icon: isOnline ? onlineIcon : offlineIcon
+                        }).bindPopup(`
+                <b>${location.user_name}</b><br>
+                Status: ${isOnline ? 'Online' : 'Offline'}<br>
+                Location: ${location.city}, ${location.country}<br>
+                Time: ${new Date(location.created_at).toLocaleString()}<br>
+                IP: ${location.ip_address}
+            `).addTo(map);
+
+                        markers.push(marker);
+                    });
+
+                    if (markers.length > 0) {
+                        var group = new L.featureGroup(markers);
+                        map.fitBounds(group.getBounds().pad(0.1));
+                    }
+
+                    updateStats(userLatestLocations);
+                    updateTable(userLatestLocations);
+                }
+
+                function updateStats(users) {
+                    var total = Object.keys(users).length;
+                    var online = Object.values(users).filter(u => u.event === 'login').length;
+                    document.getElementById('totalUsers').textContent = total;
+                    document.getElementById('onlineUsers').textContent = online;
+                    document.getElementById('offlineUsers').textContent = total - online;
+                }
+
+                // Init
+                processData();
+
+                // Optional: Refresh every 5 mins
+                function refreshData() {
+                    location.reload(); // reload page to re-fetch updated data
+                }
+                setInterval(refreshData, 300000); // 5 min = 300000 ms
+            </script>
+
+        @endpush
 </x-default-layout>
