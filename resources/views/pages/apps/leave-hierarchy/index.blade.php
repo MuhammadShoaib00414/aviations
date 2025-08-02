@@ -164,7 +164,7 @@
                                             <input type="hidden" name="id" id="positionId"
                                                 value="{{ $position->id }}">
                                             <div class="row">
-                                                <div class="col-sm-12 d-flex mt-4">
+                                                <div class="col-sm-12 d-flex my-4">
                                                     <label class="w-175px">Name</label>
                                                     <div class="input-group w-75">
                                                         <input required type="text" name="name"
@@ -172,10 +172,9 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="modal-footer py-0 pe-0">
-                                                <button type="button" class="submitButton submitButton-red"
-                                                    data-bs-dismiss="modal">Back</button>
-                                                <button type="submit" class="submitButton">Update</button>
+                                            <div class="modal-footer py-4 pe-0">
+                                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                    Changes<i class="fa-save fa-solid"></i></button>
                                             </div>
                                         </form>
                                     </div>

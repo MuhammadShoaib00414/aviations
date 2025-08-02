@@ -87,7 +87,7 @@
     </div>
     <div class="row-mt-2">
         @can('Attendance Create')
-            <div class="add-button col-12 col-lg-2 text-md-start ps-5">
+            <div class="add-button col-12 col-lg-2 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
                     data-bs-target="#manualEntry">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -220,7 +220,7 @@
                                     <input class=" input  rounded h-25px" name="reason">
                                 </div>
                             </div>
-                            <div class="col-sm-12 d-flex mt-7">
+                            <div class="col-sm-12 d-flex mt-7 mb-4">
                                 <label class="w-175px">Remarks</label>
                                 <div class="input-group">
                                     <textarea class=" input  rounded " name="remarks"></textarea>

@@ -89,7 +89,7 @@
                     @csrf
                     <div class="modal-body py-2">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex my-4">
                                 <label class="w-175px">Name</label>
                                 <div class="input-group w-75">
                                     <input type="text" name="name" id="name" class="input rounded h-25px">
@@ -126,7 +126,7 @@
                     @csrf
                     <div class="modal-body py-2">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex my-4">
                                 <label class="w-175px">Name</label>
                                 <div class="input-group w-75">
                                     <input type="text" name="name" id="name"

@@ -131,6 +131,7 @@ use App\Http\Controllers\Occ\PaxTransferReportController;
 use App\Http\Controllers\Occ\SCMReportController;
 use App\Http\Controllers\Occ\ULDReportController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\HRM\RosterReportController;
 
 Route::get('/realtime-chat/{flightId}', function ($flightId) {
     return view('chat.realtime', compact('flightId'));
@@ -1119,13 +1120,15 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/hr/leave-management/{id}', [LeaveController::class, 'show']);
             Route::post('/hr/leave-management/{id}', [LeaveController::class, 'update']);
 
-            // staff turnover
-            // Route::view('/Staff-Turnover', 'pages.apps.hr-module.staff-turnover.index');
-            // Route::view('/SLA-Report', 'pages.apps.hr-module.SLA-report');
-
             // SlA Report Route
             Route::get('/SLA-Report', [SLAReportController::class, 'index'])->name('slaReport');
             Route::post('/SLA-Report-Data', [SLAReportController::class, 'data'])->name('slaReportData');
+
+            // Roster Report Route
+            Route::get('/Roster-Report', [RosterReportController::class, 'index'])->name('rosterReport');
+            Route::get('/Roster-Report-Data', [RosterReportController::class, 'RosterReport'])->name('rosterReportData');
+
+
 
             Route::get('/Staff-Turnover', [StaffReportController::class, 'staff_turnover_index'])->name('staff_turnover_index')->middleware('can:Staff Turnover');
 
