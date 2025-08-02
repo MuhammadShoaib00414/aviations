@@ -11,7 +11,7 @@ class SystemSecurityController extends Controller
     public function index()
     {
         $thirtyMinutesAgo = now()->subMinutes(30);
-        
+
         $loginLocations = DB::table('user_logs as l1')
             ->join('users', 'l1.user_id', '=', 'users.id')
             ->select(
@@ -20,12 +20,14 @@ class SystemSecurityController extends Controller
                 'l1.ip_address',
                 'l1.created_at',
                 'l1.event',
+                'l1.city',
+                'l1.country',
                 'users.name as user_name',
                 DB::raw('(
-                    SELECT event 
-                    FROM user_logs as l2 
-                    WHERE l2.user_id = l1.user_id 
-                    ORDER BY l2.created_at DESC 
+                    SELECT event
+                    FROM user_logs as l2
+                    WHERE l2.user_id = l1.user_id
+                    ORDER BY l2.created_at DESC
                     LIMIT 1
                 ) as last_event')
             )
@@ -39,7 +41,42 @@ class SystemSecurityController extends Controller
                       });
             })
             ->get();
-                
+
+
+//        $thirtyMinutesAgo = now()->subMinutes(30);
+//
+//        $userLogs = DB::table('user_logs as l1')
+//            ->join('users', 'l1.user_id', '=', 'users.id')
+//            ->select(
+//                'l1.latitude',
+//                'l1.longitude',
+//                'l1.ip_address',
+//                'l1.created_at',
+//                'l1.event',
+//                'l1.city',
+//                'l1.country',
+//                'users.name as user_name',
+//                'l1.user_id'
+//            )
+//            ->whereNotNull('l1.latitude')
+//            ->whereNotNull('l1.longitude')
+//            ->where('l1.created_at', '>=', $thirtyMinutesAgo)
+//            ->orderBy('l1.user_id')
+//            ->orderByDesc('l1.created_at')
+//            ->get()
+//            ->groupBy('user_id')
+//            ->map(function ($logs) {
+//                return $logs->first(); // latest log per user
+//            })
+//            ->sortByDesc('created_at') // 👈 Sort by latest activity
+//            ->values();
+//
+//        return view('pages.apps.security.security-dashboard', [
+//            'loginLocations' => $userLogs
+//        ]);
+
+
+
         return view('pages.apps.security.security-dashboard', compact('loginLocations'));
     }
 

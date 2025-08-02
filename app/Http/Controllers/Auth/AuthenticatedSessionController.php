@@ -22,7 +22,9 @@ class AuthenticatedSessionController extends Controller
 
     public function store(LoginRequest $request)
     {
+        dd($request->all());
         $userIp = $request->ip();
+//          $userIp = '39.63.242.174';
 
         // Check if IP is blocked
         $isBlocked = DB::table('blocked_ips')->where('ip_address', $userIp)
@@ -46,9 +48,9 @@ class AuthenticatedSessionController extends Controller
             // Proceed with normal authentication
             $request->authenticate();
             $request->session()->regenerate();
-
-            // Log successful login
-            $this->logLoginAttempt($request->user(), $userIp, true);
+//
+//            // Log successful login
+//            $this->logLoginAttempt($request->user(), $userIp, true);
 
             // Update last login details
             $request->user()->update([
@@ -98,15 +100,17 @@ class AuthenticatedSessionController extends Controller
         });
     }
 
-    private function logLoginAttempt($user, $ip, $success)
-    {
-        DB::table('user_logs')->insert([
-            'user_id' => $user ? $user->id : null,
-            'event' => $success ? 'login_success' : 'login_failed',
-            'ip_address' => $ip,
-            'created_at' => Carbon::now(),
-        ]);
-    }
+//    private function logLoginAttempt($user, $ip, $success)
+//    {
+//        $location = Location::get($ip);
+//        dd($location);
+//        DB::table('user_logs')->insert([
+//            'user_id' => $user ? $user->id : null,
+//            'event' => $success ? 'login_success' : 'login_failed',
+//            'ip_address' => $ip,
+//            'created_at' => Carbon::now(),
+//        ]);
+//    }
 
     // public function destroy(Request $request)
     // {
@@ -119,10 +123,10 @@ class AuthenticatedSessionController extends Controller
     public function destroy(Request $request)
     {
         $user = Auth::user();
-//        $ip = request()->ip();
+        $ip = request()->ip();
 
         // For testing, use a fixed IP
-         $ip = '72.229.28.185';
+//         $ip = '72.229.28.185';
         $location = Location::get($ip);
 
         try {
@@ -133,6 +137,8 @@ class AuthenticatedSessionController extends Controller
                 'ip_address' => $ip,
                 'latitude' => $location ? $location->latitude : null,
                 'longitude' => $location ? $location->longitude : null,
+                'city' => $location ? $location->cityName : null,
+                'country' => $location ? $location->countryName : null,
                 'created_at' => now()
             ]);
 
@@ -156,7 +162,7 @@ class AuthenticatedSessionController extends Controller
         $ip = request()->ip();
 
         // For testing, use a fixed IP
-//        $ip = '72.229.28.185';
+//        $ip = '39.63.242.174';
         $location = Location::get($ip);
 
         DB::table('user_logs')->insert([
@@ -165,6 +171,8 @@ class AuthenticatedSessionController extends Controller
             'ip_address' => $ip,
             'latitude' => $location ? $location->latitude : null,
             'longitude' => $location ? $location->longitude : null,
+            'city' => $location ? $location->cityName : null,
+            'country' => $location ? $location->countryName : null,
             'created_at' => now()
         ]);
 
