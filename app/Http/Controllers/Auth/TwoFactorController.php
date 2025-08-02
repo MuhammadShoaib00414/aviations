@@ -40,7 +40,6 @@ class TwoFactorController extends Controller
 
     public function store(Request $request)
     {
-//        dd('add');
         $request->validate([
             'email' => 'required|email',
             'password' => 'required|string',

@@ -22,7 +22,7 @@ class AuthenticatedSessionController extends Controller
 
     public function store(LoginRequest $request)
     {
-//        dd($request->all());
+        dd($request->all());
         $userIp = $request->ip();
 //          $userIp = '39.63.242.174';
 
