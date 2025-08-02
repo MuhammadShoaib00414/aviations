@@ -51,7 +51,57 @@
         #LeaveSummaryTable_wrapper .dataTables_length {
             padding-right: 1.25rem !important;
         }
+
+        .loader-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(95, 95, 95, 0.6);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .plane-animation {
+            width: 200px;
+            height: 200px;
+            background-image: url('/storage/uploads/sample/loader-blue.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: fly-plane 1s linear infinite;
+            /* Faster speed (1s instead of 2s) */
+        }
+
+        @keyframes fly-plane {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(90deg);
+                /* Negative values for anti-clockwise */
+            }
+
+            50% {
+                transform: rotate(180deg);
+            }
+
+            75% {
+                transform: rotate(270deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+                /* Full anti-clockwise rotation */
+            }
+        }
     </style>
+    <div id="plane-loader" class="loader-overlay">
+        <div class="plane-animation"></div>
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -532,6 +582,8 @@
                 // Update Table Head Here
 
                 function loadMonthButtonsAndThead() {
+                    document.getElementById('plane-loader').style.display = 'flex';
+
                     let data = {
                         filterOption: $("input[name='filterOption']:checked").val(),
                         fromDate: $('#fromDate').val(),
@@ -548,7 +600,7 @@
                     $('#tableContainer').html('');
 
                     $.ajax({
-                        url: '{{ route('hrm.getMonthButtonsAndThead') }}',
+                        url: '{{ route('hr.rosterReportData') }}',
                         type: 'GET',
                         data: data,
                         success: function(response) {
@@ -559,6 +611,7 @@
 
                             RosterTable();
 
+                            document.getElementById('plane-loader').style.display = 'none';
 
 
                         },
@@ -577,6 +630,7 @@
                     $(this).addClass('active');
 
 
+                    document.getElementById('plane-loader').style.display = 'flex';
 
                     let data = {
                         department: $("#department").val(),
@@ -593,7 +647,7 @@
                     $('#tableContainer').html('');
 
                     $.ajax({
-                        url: '{{ route('hrm.getMonthButtonsAndThead') }}',
+                        url: '{{ route('hr.rosterReportData') }}',
                         type: 'GET',
                         data: data,
                         success: function(response) {
@@ -602,6 +656,7 @@
                             $('#tableContainer').html(response['table']);
 
                             RosterTable();
+                            document.getElementById('plane-loader').style.display = 'none';
 
                         },
                         error: function(xhr) {

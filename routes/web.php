@@ -1130,6 +1130,8 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             // Roster Report Route
             Route::get('/Roster-Report', [RosterReportController::class, 'index'])->name('rosterReport');
+            Route::get('/Roster-Report-Data', [RosterReportController::class, 'RosterReport'])->name('rosterReportData');
+
 
 
             Route::get('/Staff-Turnover', [StaffReportController::class, 'staff_turnover_index'])->name('staff_turnover_index')->middleware('can:Staff Turnover');
