@@ -46,7 +46,7 @@
                             <span>|</span>
                             <span class="airline-option-icao">{{ $item['airline_icao'] }}</span>
                             <span>|</span>
-                            <span>{{ $item['airline_name'] }}</span>
+                            {{-- <span>{{ $item['airline_name'] }}</span> --}}
                         </div>
                     </td>
                     <td class="text-center align-middle">{{ $item['airport_code'] }}</td>

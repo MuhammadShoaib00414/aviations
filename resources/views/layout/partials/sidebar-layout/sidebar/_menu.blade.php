@@ -796,6 +796,18 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
         @php
             }
             @endphp
+
+            <div class="menu-item pt-1">
+
+                <a target="_blank" class="menu-link border border-light pe-2 rounded-0 {{ request()->is('Roster-Report') ? 'active' : '' }}"
+                    href="{{url('Roster-Report')}}">
+                    <span class="menu-bullet ms-8">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title">Roster Report</span>
+                </a>
+
+            </div>
             @php
             $module = \App\Models\Module::where('name','Attendance')->with(['childModules.permission'])->first();
             $user = auth()->user();
