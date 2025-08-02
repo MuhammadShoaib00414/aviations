@@ -1120,10 +1120,6 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/hr/leave-management/{id}', [LeaveController::class, 'show']);
             Route::post('/hr/leave-management/{id}', [LeaveController::class, 'update']);
 
-            // staff turnover
-            // Route::view('/Staff-Turnover', 'pages.apps.hr-module.staff-turnover.index');
-            // Route::view('/SLA-Report', 'pages.apps.hr-module.SLA-report');
-
             // SlA Report Route
             Route::get('/SLA-Report', [SLAReportController::class, 'index'])->name('slaReport');
             Route::post('/SLA-Report-Data', [SLAReportController::class, 'data'])->name('slaReportData');

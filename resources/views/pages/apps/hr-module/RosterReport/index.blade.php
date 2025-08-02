@@ -160,6 +160,34 @@
                             <label class="fhrLabel my-0 ms-2">To </label>
                             <input type="text" class="datepicker input rounded h-25px" id="toDate">
                         </div>
+                        <div class="col-lg-2 col-sm-6 mt-4  ">
+                            <div>
+                                <label class="fhrLabel fs-7 my-0 ms-9">Year</label>
+                            </div>
+                            <?php
+                            $currentYear = date('Y');
+                            ?>
+                            <div class="d-flex">
+                                <input class="form-check-input w-17px h-15px mt-1 radio-filter1 me-2" type="radio"
+                                    name="filterOption" id="exportradio1" value="YearMonth">
+    
+    
+                                <select name="year" id="yearSelect" class="input rounded multiselect h-25px"
+                                    multiple>
+                                    @for ($year = $currentYear; $year >= $currentYear - 3; $year--)
+                                        <option value="{{ $year }}">{{ $year }}</option>
+                                    @endfor
+                                </select>
+    
+                            </div>
+                        </div>
+                        <div class="col-lg-2 mt-4  ">
+                            <label class="ms-2 mb-0">Status</label>
+                            <select class="input rounded h-25px" id="status" name="status">
+                                <option value="approved">Approved</option>
+                                <option value="approved-pending">Approved & Pending</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="row">
 
@@ -193,34 +221,6 @@
                                     </select>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-6 mt-4  ">
-                            <div>
-                                <label class="fhrLabel fs-7 my-0 ms-9">Year</label>
-                            </div>
-                            <?php
-                            $currentYear = date('Y');
-                            ?>
-                            <div class="d-flex">
-                                <input class="form-check-input w-17px h-15px mt-1 radio-filter1 me-2" type="radio"
-                                    name="filterOption" id="exportradio1" value="YearMonth">
-
-
-                                <select name="year" id="yearSelect" class="input rounded multiselect h-25px"
-                                    multiple>
-                                    @for ($year = $currentYear; $year >= $currentYear - 3; $year--)
-                                        <option value="{{ $year }}">{{ $year }}</option>
-                                    @endfor
-                                </select>
-
-                            </div>
-                        </div>
-                        <div class="col-lg-2 mt-4  ">
-                            <label class="ms-2 mb-0">Status</label>
-                            <select class="input rounded h-25px" id="status" name="status">
-                                <option value="approved">Approved</option>
-                                <option value="approved-pending">Approved & Pending</option>
-                            </select>
                         </div>
                     </div>
                 </div>

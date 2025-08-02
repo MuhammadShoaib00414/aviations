@@ -110,12 +110,12 @@
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>
                                 </div>
-                                <div class="modal-body">
+                                <div class="modal-body pb-0">
                                     <form action="{{ route('hr.leaveType-update', $leavetype->id) }}" method="POST">
                                         @csrf
 
                                         <div class="row">
-                                            <div class="col-sm-12 d-flex mt-4">
+                                            <div class="col-sm-12 d-flex mt-2">
                                                 <label class="w-175px">Name</label>
                                                 <div class="input-group w-75">
                                                     <input type="text" name="title" class="input rounded"
@@ -131,17 +131,17 @@
                                                         min="0" required>
                                                 </div>
                                             </div>
-                                            <div class="col-sm-12 d-flex mt-7">
+                                            <div class="col-sm-12 d-flex mt-7 mb-4">
                                                 <label class="w-175px">Color</label>
                                                 <div class="input-group w-75">
-                                                    <input type="color" name="color" id="color"
+                                                    <input type="color" name="color" id="color" class="p-0"
                                                         value="{{ $leavetype->color }}">
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="modal-footer px-0">
+                                        <div class="modal-footer px-0 py-4">
                                             <button type="submit"
-                                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1 me-0">Save
                                                 Changes<i class="fa-save fa-solid"></i></button>
                                         </div>
                                     </form>
@@ -175,7 +175,7 @@
 
                     <div class="modal-body">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-2">
                                 <label class="w-175px">Name</label>
                                 <div class="input-group w-75">
                                     {{ Form::text('title', null, ['class' => 'input rounded', 'placeholder' => __('Enter Leave Type Name')]) }}
@@ -192,14 +192,14 @@
                             <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px">Color</label>
                                 <div class="input-group w-75">
-                                    <input type="color" name="color" id="color">
+                                    <input type="color" name="color" id="color" class="p-0">
                                 </div>
                             </div>
 
                         </div>
                     </div>
 
-                    <div class="modal-footer pt-2">
+                    <div class="modal-footer py-4">
                         <button type="submit"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1">Save<i class="fa-save fa-solid"></i></button>
                     </div>
