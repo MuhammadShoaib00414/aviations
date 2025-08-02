@@ -22,48 +22,48 @@ class LogSuccessfulLogin
     /**
      * Handle the event.
      */
-//    public function handle(Login $event)
-//    {
-//        // Use a real IP for testing
-//        // $ip = '8.8.8.8'; // Google's DNS IP for testing
-//        $ip = request()->ip();
-//        // $ip = '72.229.28.185';
-//        $location = Location::get($ip);
-//        // dd($location);
-//        if ($location) {
-//            DB::table('user_logs')->insert([
-//                'user_id' => auth()->id(),
-//                'event' => 'login',
-//                'ip_address' => $ip,
-//                'latitude' => $location->latitude,
-//                'longitude' => $location->longitude,
-//                'city' => $location->cityName,
-//                'country' => $location->countryName,
-//                'created_at' => now()
-//            ]);
-//        }
-//    }
-//    public function destroy(Request $request)
-//    {
-//        $user = Auth::user();
-//        $ip = request()->ip();
-//        // $ip = '8.8.8.8';
-//        $location = Location::get($ip);
-//
-//        // Log logout event
-//        DB::table('user_logs')->insert([
-//            'user_id' => $user->id,
-//            'event' => 'logout',
-//            'ip_address' => $ip,
-//            'latitude' => $location ? $location->latitude : null,
-//            'longitude' => $location ? $location->longitude : null,
-//            'created_at' => now()
-//        ]);
-//
-//        Auth::guard('web')->logout();
-//        $request->session()->invalidate();
-//        $request->session()->regenerateToken();
-//
-//        return redirect('/');
-//    }
+    public function handle(Login $event)
+    {
+        // Use a real IP for testing
+        // $ip = '8.8.8.8'; // Google's DNS IP for testing
+        $ip = request()->ip();
+        // $ip = '72.229.28.185';
+        $location = Location::get($ip);
+        // dd($location);
+        if ($location) {
+            DB::table('user_logs')->insert([
+                'user_id' => auth()->id(),
+                'event' => 'login',
+                'ip_address' => $ip,
+                'latitude' => $location->latitude,
+                'longitude' => $location->longitude,
+                'city' => $location->cityName,
+                'country' => $location->countryName,
+                'created_at' => now()
+            ]);
+        }
+    }
+    public function destroy(Request $request)
+    {
+        $user = Auth::user();
+        $ip = request()->ip();
+        // $ip = '8.8.8.8';
+        $location = Location::get($ip);
+
+        // Log logout event
+        DB::table('user_logs')->insert([
+            'user_id' => $user->id,
+            'event' => 'logout',
+            'ip_address' => $ip,
+            'latitude' => $location ? $location->latitude : null,
+            'longitude' => $location ? $location->longitude : null,
+            'created_at' => now()
+        ]);
+
+        Auth::guard('web')->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/');
+    }
 }

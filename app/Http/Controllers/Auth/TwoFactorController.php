@@ -59,7 +59,7 @@ class TwoFactorController extends Controller
 
              $userIp = $request->ip();
 //            $userIp = '39.63.242.174';
-            $this->logLoginAttempt($user, $userIp);
+
 
             Auth::login($user);
             $fingerprintdata = app(DeviceFingerprintService::class)->createFingerprint($request);
@@ -137,22 +137,6 @@ class TwoFactorController extends Controller
         // return redirect()->back()->withErrors(['email' => 'Invalid login credentials.']);
     }
 
-    private function logLoginAttempt($user, $ip)
-    {
-
-        $location = Location::get($ip);
-
-        DB::table('user_logs')->insert([
-            'user_id' => $user ? $user->id : null,
-            'event' => 'login',
-            'ip_address' => $ip,
-            'latitude' => $location ? $location->latitude : null,
-            'longitude' => $location ? $location->longitude : null,
-            'city' => $location ? $location->cityName : null,
-            'country' => $location ? $location->countryName : null,
-            'created_at' => Carbon::now(),
-        ]);
-    }
 
     protected function generateDeviceName($platformData)
     {
