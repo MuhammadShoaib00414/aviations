@@ -5,8 +5,13 @@ namespace App\Http\Controllers\HRM;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Department;
+use App\Models\HRM\Employee;
+use App\Models\HRM\Leave;
+use App\Models\HRM\LeaveType;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
 
 class RosterReportController extends Controller
 {
@@ -18,59 +23,398 @@ class RosterReportController extends Controller
         return view('pages.apps.hr-module.RosterReport.index', compact('departments', 'handling'));
     }
 
-    private function LeaveReportData($startDate, $endDate, $request)
+    public function RosterReport(Request $request)
     {
-        $allLeaveTypes = LeaveType::whereNull("deleted_at")->get(['id', 'title', 'days', 'color']);
+        $filterOption = $request->filterOption;
+        $fromDate = $request->fromDate;
+        $toDate = $request->toDate;
+        $months = $request->months ?? [];
+        $years = $request->year;
+        $period = $request->period;
+        $SelectedMonth = $request->SelectedMonth;
+        $SelectedYear = $request->SelectedYear;
 
-        $leavesQuery = Leave::with([
-            'employee:id,name,airport_id,department_id,designation_id',
-            'employee.department:id,name',
-            'employee.position:id,name',
-            'employee.airport:id,iata_code',
-            'HRMleaveType:id,title,days,color'
-        ])
-            ->whereHas('employee')
-            ->whereHas('HRMleaveType');
+        $leaveTypes = LeaveType::where("deleted_at", null)->get();
 
-        if ($request->filled('status')) {
-            $status = Str::lower($request->status);
+        $monthList = [];
+        $periodData = [];
+        $leaveData = [];
 
-            if ($status === "approved") {
-                $leavesQuery->whereRaw('LOWER(status) = ?', ['approved']);
-            } else if ($status === "approved-pending") {
-                $leavesQuery->where(function ($query) {
-                    $query->whereRaw('LOWER(status) = ?', ['approved'])
-                        ->orWhereRaw('LOWER(status) = ?', ['pending']);
-                });
+        if ($SelectedMonth && $SelectedYear) {
+            $clickedMonth = (int)$SelectedMonth;
+            $clickedYear = (int)$SelectedYear;
+
+            // FromToDate filter active?
+
+            if ($filterOption === 'FromToDate' && $fromDate && $toDate) {
+                $globalFrom = Carbon::parse($fromDate);
+                $globalTo = Carbon::parse($toDate);
+
+
+                $monthStart = Carbon::createFromDate($clickedYear, $clickedMonth, 1)->startOfDay();
+                $monthEnd = $monthStart->copy()->endOfMonth()->endOfDay();
+
+                // Adjust start and end dates inside global range
+
+                $start = $monthStart->greaterThan($globalFrom) ? $monthStart : $globalFrom;
+                $end = $monthEnd->lessThan($globalTo) ? $monthEnd : $globalTo;
+            } else {
+                // YearMonth Filter case: full month range
+
+                $start = Carbon::createFromDate($clickedYear, $clickedMonth, 1)->startOfMonth();
+                $end = $start->copy()->endOfMonth();
+            }
+
+            $monthList[] = [
+                'month' => $clickedMonth,
+                'year' => $clickedYear,
+                'sort_key' => $start->format('Y-m-d')
+            ];
+
+
+
+            $leaveData = $this->RosterReportData($start, $end, $request);
+            $periodData = $this->generatePeriodData($start, $end, $period);
+
+            $table = view('pages.apps.hr-module.RosterReport.partial.table', [
+                'data' => [
+                    'periodData' => $periodData,
+                    'periodType' => $period,
+                    'leavesData' => $leaveData,
+                    'leaveTypes' => $leaveTypes,
+                    'status' => $request->status,
+                ]
+            ])->render();
+
+
+            return response()->json([
+                'table' => $table,
+            ]);
+        }
+
+
+        // --- CASE 1: FromToDate Filter ---
+
+        if ($filterOption === 'FromToDate' && $fromDate && $toDate) {
+            $start = Carbon::parse($fromDate)->startOfMonth();
+            $end = Carbon::parse($toDate)->endOfMonth();
+            // Get all months between start and end
+
+            while ($start <= $end) {
+                $monthList[] = ['month' => $start->month, 'year' => $start->year];
+                $start->addMonth();
+            }
+
+
+            if ($period === 'monthly') {
+                $firstMonth = $monthList[0] ?? null;
+
+                if ($firstMonth) {
+                    $month = $firstMonth['month'];
+                    $year = $firstMonth['year'];
+
+                    $firstDay = Carbon::createFromDate($year, $month, 1);
+                    $lastDay = $firstDay->copy()->endOfMonth();
+
+                    // Adjust for custom from/to dates
+                    if ($month == Carbon::parse($fromDate)->month && $year == Carbon::parse($fromDate)->year) {
+                        $firstDay = Carbon::parse($fromDate);
+                    }
+
+                    if ($month == Carbon::parse($toDate)->month && $year == Carbon::parse($toDate)->year) {
+                        $lastDay = Carbon::parse($toDate);
+                    }
+                    $leaveData = $this->RosterReportData($firstDay, $lastDay, $request);
+                    $periodData = $this->generatePeriodData($firstDay, $lastDay, $period);
+                }
             }
         }
 
-        if ($request->filled('department')) {
-            $leavesQuery->whereHas('employee', function ($q) use ($request) {
-                $q->whereIn('department_id', (array)$request->department);
+        // --- CASE 2: YearMonth Filter ---
+        if ($filterOption === 'YearMonth' && !empty($months) && !empty($years)) {
+
+            foreach ($years as $year) {
+                foreach ($months as $month) {
+                    $monthList[] = [
+                        'month' => (int)$month,
+                        'year' => (int)$year,
+                        'sort_key' => Carbon::createFromDate($year, $month, 1)->format('Y-m-d')
+                    ];
+                }
+            }
+
+            // Sort monthList by date
+            usort($monthList, function ($a, $b) {
+                return strtotime($a['sort_key']) - strtotime($b['sort_key']);
             });
+
+            if ($period === 'monthly') {
+                $firstMonth = $monthList[0] ?? null;
+                if ($firstMonth) {
+                    $date = Carbon::create($firstMonth['year'], $firstMonth['month'], 1);
+                    $start = $date->copy();
+                    $end = $date->copy()->endOfMonth();
+
+
+                    $leaveData = $this->RosterReportData($start, $end, $request);
+                    $periodData = $this->generatePeriodData($start, $end, $period);
+                }
+            }
+        }
+
+
+        // --- Load Blade Partials ---
+
+        if ($period === 'monthly') {
+            $button = $button = view('pages.apps.hr-module.RosterReport.partial.button', compact('monthList'))->render();
+        }
+
+
+
+        $table = view('pages.apps.hr-module.RosterReport.partial.table', [
+            'data' => [
+                'periodData' => $periodData,
+                'periodType' => $period,
+                'leavesData' => $leaveData,
+                'leaveTypes' => $leaveTypes,
+                'status' => $request->status,
+            ]
+        ])->render();
+
+
+
+        return response()->json([
+            'monthButtonsHtml' => $button,
+            'table' => $table,
+            'firstMonth' => $monthList[0] ?? null
+        ]);
+    }
+
+    // private function RosterReportData($startDate, $endDate, $request)
+    // {
+    //     $allLeaveTypes = LeaveType::whereNull("deleted_at")->get(['id', 'title', 'days', 'color']);
+
+    //     $leavesQuery = Leave::with([
+    //         'employee:id,name,airport_id,department_id,designation_id',
+    //         'employee.department:id,name',
+    //         'employee.position:id,name',
+    //         'employee.airport:id,iata_code',
+    //         'employee.offDays',
+    //         'HRMleaveType:id,title,days,color',
+    //     ])
+    //         ->whereHas('employee')
+    //         ->whereHas('HRMleaveType');
+
+    //     if ($request->filled('status')) {
+    //         $status = Str::lower($request->status);
+
+    //         if ($status === "approved") {
+    //             $leavesQuery->whereRaw('LOWER(status) = ?', ['approved']);
+    //         } else if ($status === "approved-pending") {
+    //             $leavesQuery->where(function ($query) {
+    //                 $query->whereRaw('LOWER(status) = ?', ['approved'])
+    //                     ->orWhereRaw('LOWER(status) = ?', ['pending']);
+    //             });
+    //         }
+    //     }
+
+    //     if ($request->filled('department')) {
+    //         $leavesQuery->whereHas('employee', function ($q) use ($request) {
+    //             $q->whereIn('department_id', (array)$request->department);
+    //         });
+    //     }
+
+    //     if ($request->filled('station')) {
+    //         $leavesQuery->whereHas('employee.airport', function ($q) use ($request) {
+    //             $q->whereIn('iata_code', (array)$request->station);
+    //         });
+    //     }
+
+    //     $groupedLeaves = $leavesQuery->get()->groupBy('employee_id');
+
+    //     $reportData = $groupedLeaves->map(function ($employeeLeaves) use ($startDate, $endDate, $request, $allLeaveTypes) {
+    //         $employee = $employeeLeaves->first()->employee;
+
+    //         $sortedLeaves = $employeeLeaves->sortBy('date');
+
+    //         $dateWiseLeaves = [];
+    //         $leaveDates = [];
+    //         $weeklyDetails = [];
+    //         $leaveTypeStats = [];
+    //         $leaveStatuses = [];
+    //         $totalBalance = 0;
+    //         $totalPendingLeaves = 0;
+
+    //         // Initialize leave type stats
+    //         foreach ($allLeaveTypes as $type) {
+    //             $leaveTypeStats[$type->id] = [
+    //                 'title' => $type->title,
+    //                 'color' => $type->color,
+    //                 'allocated_days' => $type->days,
+    //                 'used_days' => 0,
+    //                 'remaining_days' => $type->days,
+    //                 'processed_dates' => []
+    //             ];
+    //             $totalBalance += $type->days;
+    //         }
+
+    //         $start = Carbon::parse($startDate);
+    //         $end = Carbon::parse($endDate);
+
+    //         // Initialize date structure based on period
+    //         if ($request->period === 'monthly') {
+    //             for ($date = $start->copy(); $date->lte($end); $date->addDay()) {
+    //                 $dateWiseLeaves[$date->format('Y-m-d')] = null;
+    //             }
+    //         }
+
+
+    //         // Track all processed dates to prevent duplicates
+    //         $allProcessedDates = [];
+
+    //         foreach ($sortedLeaves as $leave) {
+    //             $leaveStatuses[$leave->id] = [
+    //                 'leave_id' => $leave->id,
+    //                 'status' => $leave->status,
+    //                 'start_date' => $leave->start_date,
+    //                 'end_date' => $leave->end_date,
+    //                 'type' => $leave->HRMleaveType->title,
+    //                 'applied_date' => $leave->date
+    //             ];
+
+    //             $leaveTypeId = $leave->HRMleaveType->id;
+    //             $leaveStart = Carbon::parse($leave->start_date);
+    //             $leaveEnd = Carbon::parse($leave->end_date);
+
+    //             if ($request->period === 'monthly') {
+    //                 for ($date = $leaveStart->copy(); $date->lte($leaveEnd); $date->addDay()) {
+    //                     $dateStr = $date->format('Y-m-d');
+
+    //                     // Only process if date is in range and not already processed
+    //                     if ($date->between($start, $end) && !in_array($dateStr, $allProcessedDates)) {
+    //                         $allProcessedDates[] = $dateStr;
+    //                         $dateWiseLeaves[$dateStr] = $leaveTypeId;
+
+    //                         // Update leave type stats if not already counted
+    //                         if (!isset($leaveTypeStats[$leaveTypeId]['processed_dates'][$dateStr])) {
+    //                             $leaveTypeStats[$leaveTypeId]['used_days']++;
+    //                             $leaveTypeStats[$leaveTypeId]['remaining_days']--;
+    //                             $leaveTypeStats[$leaveTypeId]['processed_dates'][$dateStr] = true;
+
+    //                             if (strtolower($leave->status) == "pending") {
+    //                                 $totalPendingLeaves++;
+    //                             }
+    //                         }
+    //                     }
+    //                 }
+    //             }
+    //         }
+
+    //         // Calculate totals
+    //         $totalUsedDays = count($allProcessedDates);
+    //         $totalRemainingDays = $totalBalance - $totalUsedDays;
+
+    //         // Prepare final output
+    //         return [
+    //             'employee_id' => $employee->id,
+    //             'employee_name' => $employee->name,
+    //             'department' => $employee->department->name ?? 'N/A',
+    //             'position' => $employee->position->name ?? 'N/A',
+    //             'station' => $employee->airport->iata_code ?? 'N/A',
+    //             'totalPendingLeaves' => $totalPendingLeaves,
+    //             'leaveStatus' => $leaveStatuses,
+    //             'date_wise_leaves' => $dateWiseLeaves,
+    //             'leave_dates' => array_unique($allProcessedDates),
+    //             'weekly_details' => $weeklyDetails,
+    //             'leave_type_stats' => $leaveTypeStats,
+    //             'total_used_days' => $totalUsedDays,
+    //             'total_remaining_days' => $totalRemainingDays
+    //         ];
+    //     });
+
+    //     return [
+    //         'report_data' => $reportData->values(),
+    //         'leave_types' => $allLeaveTypes->pluck('title', 'id'),
+    //         'meta' => [
+    //             'start_date' => $startDate,
+    //             'end_date' => $endDate,
+    //             'period_type' => $request->period,
+    //             'filters' => $request->only(['department', 'station'])
+    //         ]
+    //     ];
+    // }
+
+    private function RosterReportData($startDate, $endDate, $request)
+    {
+        $allLeaveTypes = LeaveType::whereNull("deleted_at")->get(['id', 'title', 'days', 'color']);
+
+        // Get ALL employees with required relationships
+        $employeesQuery = Employee::with([
+            'department:id,name',
+            'position:id,name',
+            'airport:id,iata_code',
+            'offDays',
+            'rosterServices' => function ($q) use ($startDate, $endDate) {
+                $q->whereBetween('date', [$startDate, $endDate])
+                    ->where('is_active', 1)
+                    ->where('deleted_at', null)
+                    ->orderBy('time_in');
+            },
+            'leaves' => function ($q) use ($startDate, $endDate, $request) {
+                $q->where(function ($query) use ($startDate, $endDate) {
+                    $query->whereBetween('start_date', [$startDate, $endDate])
+                        ->orWhereBetween('end_date', [$startDate, $endDate])
+                        ->orWhere(function ($q) use ($startDate, $endDate) {
+                            $q->where('start_date', '<=', $startDate)
+                                ->where('end_date', '>=', $endDate);
+                        });
+                })
+                    ->whereHas('HRMleaveType')
+                    ->with('HRMleaveType:id,title,color');
+                if ($request->filled('status')) {
+                    $status = Str::lower($request->status);
+
+                    if ($status === "approved") {
+                        $q->whereRaw('LOWER(status) = ?', ['approved']);
+                    } else if ($status === "approved-pending") {
+                        $q->whereRaw('LOWER(status) = ?', ['approved'])
+                            ->orWhereRaw('LOWER(status) = ?', ['pending']);
+                    }
+                }
+            }
+        ]);
+
+        // Apply filters
+        if ($request->filled('department')) {
+            $employeesQuery->whereIn('department_id', (array)$request->department);
         }
 
         if ($request->filled('station')) {
-            $leavesQuery->whereHas('employee.airport', function ($q) use ($request) {
+            $employeesQuery->whereHas('airport', function ($q) use ($request) {
                 $q->whereIn('iata_code', (array)$request->station);
             });
         }
 
-        $groupedLeaves = $leavesQuery->get()->groupBy('employee_id');
+        $employees = $employeesQuery->get();
 
-        $reportData = $groupedLeaves->map(function ($employeeLeaves) use ($startDate, $endDate, $request, $allLeaveTypes) {
-            $employee = $employeeLeaves->first()->employee;
+        $reportData = $employees->map(function ($employee) use ($startDate, $endDate, $request, $allLeaveTypes) {
+            $start = Carbon::parse($startDate);
+            $end = Carbon::parse($endDate);
 
-            $sortedLeaves = $employeeLeaves->sortBy('date');
+            // dd($employee);
+            $weeklyOffDays = $employee?->offDays?->off_days != null ? $employee?->offDays?->off_days : [];
 
-            $dateWiseLeaves = [];
-            $leaveDates = [];
-            $weeklyDetails = [];
+            $weeklyOffDays = array_map('strtolower', $weeklyOffDays);
+            $leaves = $employee->leaves ?? collect();
+            $duties = $employee->rosterServices ?? collect();
+
+            $dateWiseData = [];
             $leaveTypeStats = [];
-            $leaveStatuses = [];
-            $totalBalance = 0;
             $totalPendingLeaves = 0;
+            $totalApprovedLeaves = 0;
+            $totalDaysOff = 0;
+            $totalBalance = 0;
+            $totalDutyHours = 0;
 
             // Initialize leave type stats
             foreach ($allLeaveTypes as $type) {
@@ -79,227 +423,118 @@ class RosterReportController extends Controller
                     'color' => $type->color,
                     'allocated_days' => $type->days,
                     'used_days' => 0,
+                    'approved_days' => 0,
+                    'pending_days' => 0,
                     'remaining_days' => $type->days,
                     'processed_dates' => []
                 ];
                 $totalBalance += $type->days;
             }
 
-            $start = Carbon::parse($startDate);
-            $end = Carbon::parse($endDate);
+            // Initialize date structure
+            for ($date = $start->copy(); $date->lte($end); $date->addDay()) {
+                $dateStr = $date->format('Y-m-d');
+                $dayOfWeek = strtolower($date->format('l'));
 
-            // Initialize date structure based on period
-            if ($request->period === 'monthly') {
-                for ($date = $start->copy(); $date->lte($end); $date->addDay()) {
-                    $dateWiseLeaves[$date->format('Y-m-d')] = null;
+                $dateWiseData[$dateStr] = [
+                    'leave_type' => null,
+                    'leave_id' => null,
+                    'leave_status' => null,
+                    'is_day_off' => in_array($dayOfWeek, $weeklyOffDays),
+                    'duties' => [],
+                    'first_duty_start' => null,
+                    'last_duty_end' => null,
+                    'has_duty' => false
+                ];
+            }
+
+            for ($date = $start->copy(); $date->lte($end); $date->addDay()) {
+                $dateStr = $date->format('Y-m-d');
+                $dayOfWeek = strtolower($date->format('l'));
+                $isDayOff = in_array($dayOfWeek, $weeklyOffDays);
+
+                if ($isDayOff) {
+                    $totalDaysOff++;
                 }
-            } elseif ($request->period === 'weekly') {
-                $dateWiseLeaves = [];
 
-                if ($request->filterOption === 'FromToDate') {
-                    $currentWeek = $start->copy()->startOfWeek();
-                    while ($currentWeek->lte($end)) {
-                        $weekEnd = $currentWeek->copy()->endOfWeek();
-                        $weekKey = $currentWeek->format('Y-m-d') . '|' . $weekEnd->format('Y-m-d');
-                        $dateWiseLeaves[$weekKey] = [];
-                        $currentWeek->addWeek();
-                    }
-                } elseif ($request->filterOption === 'YearMonth' && !empty($request->year) && !empty($request->months)) {
-                    foreach ($request->year as $year) {
-                        foreach ($request->months as $month) {
-                            $monthStart = Carbon::create($year, $month, 1)->startOfMonth();
-                            $monthEnd = $monthStart->copy()->endOfMonth();
+                $dateWiseData[$dateStr] = [
+                    'leave_type' => null,
+                    'leave_id' => null,
+                    'leave_status' => null,
+                    'is_day_off' => $isDayOff,
+                    'duties' => [],
+                    'first_duty_start' => null,
+                    'last_duty_end' => null,
+                    'has_duty' => false,
+                    'daily_duty_hours' => 0
+                ];
+            }
 
-                            $currentWeek = $monthStart->copy()->startOfWeek();
-                            while ($currentWeek->lte($monthEnd)) {
-                                $weekEnd = $currentWeek->copy()->endOfWeek();
-                                $weekKey = $currentWeek->format('Y-m-d') . '|' . $weekEnd->format('Y-m-d');
+            // Process duties
+            foreach ($duties as $duty) {
+                $dateStr = Carbon::parse($duty->date)->format('Y-m-d');
 
-                                if (!isset($dateWiseLeaves[$weekKey])) {
-                                    $dateWiseLeaves[$weekKey] = [];
-                                }
-                                $currentWeek->addWeek();
-                            }
-                        }
-                    }
-                    uksort($dateWiseLeaves, function ($a, $b) {
-                        $aStart = explode('|', $a)[0];
-                        $bStart = explode('|', $b)[0];
-                        return strcmp($aStart, $bStart);
-                    });
-                }
-            } elseif ($request->period === 'yearly') {
-                $dateWiseLeaves = [];
+                if (isset($dateWiseData[$dateStr])) {
+                    $startTime = Carbon::parse($duty->time_in);
+                    $endTime = Carbon::parse($duty->time_out);
+                    $hours = $endTime->diffInMinutes($startTime) / 60;
 
-                if ($request->filterOption === 'FromToDate') {
-                    $currentMonth = $start->copy()->startOfMonth();
-                    while ($currentMonth->lte($end)) {
-                        $monthEnd = $currentMonth->copy()->endOfMonth();
-                        $monthKey = $currentMonth->format('n-Y');
-                        $dateWiseLeaves[$monthKey] = null;
-                        $currentMonth->addMonth();
+                    $dateWiseData[$dateStr]['duties'][] = [
+                        'start_time' => $duty->time_in,
+                        'end_time' => $duty->time_out,
+                        'hours' => $hours
+                    ];
+
+                    if (
+                        empty($dateWiseData[$dateStr]['first_duty_start']) ||
+                        $duty->time_in < $dateWiseData[$dateStr]['first_duty_start']
+                    ) {
+                        $dateWiseData[$dateStr]['first_duty_start'] = $duty->time_in;
                     }
-                } elseif ($request->filterOption === 'YearMonth' && !empty($request->year) && !empty($request->months)) {
-                    foreach ($request->year as $year) {
-                        foreach ($request->months as $month) {
-                            $monthStart = Carbon::create($year, $month, 1)->startOfMonth();
-                            $monthEnd = $monthStart->copy()->endOfMonth();
-                            $monthKey = $monthStart->format('n-Y');
-                            $dateWiseLeaves[$monthKey] = null;
-                        }
+
+                    if (
+                        empty($dateWiseData[$dateStr]['last_duty_end']) ||
+                        $duty->time_out > $dateWiseData[$dateStr]['last_duty_end']
+                    ) {
+                        $dateWiseData[$dateStr]['last_duty_end'] = $duty->time_out;
                     }
-                    uksort($dateWiseLeaves, function ($a, $b) {
-                        list($aMonth, $aYear) = explode('-', $a);
-                        list($bMonth, $bYear) = explode('-', $b);
-                        return $aYear == $bYear ? $aMonth <=> $bMonth : $aYear <=> $bYear;
-                    });
+
+                    $dateWiseData[$dateStr]['has_duty'] = true;
+                    $dateWiseData[$dateStr]['daily_duty_hours'] += $hours;
+                    $totalDutyHours += $hours;
                 }
             }
 
-            // Track all processed dates to prevent duplicates
-            $allProcessedDates = [];
 
-            foreach ($sortedLeaves as $leave) {
-                $leaveStatuses[$leave->id] = [
-                    'leave_id' => $leave->id,
-                    'status' => $leave->status,
-                    'start_date' => $leave->start_date,
-                    'end_date' => $leave->end_date,
-                    'type' => $leave->HRMleaveType->title,
-                    'applied_date' => $leave->date
-                ];
-
-                $leaveTypeId = $leave->HRMleaveType->id;
+            // Process leaves
+            foreach ($leaves as $leave) {
                 $leaveStart = Carbon::parse($leave->start_date);
                 $leaveEnd = Carbon::parse($leave->end_date);
+                $leaveTypeId = $leave->HRMleaveType->id;
 
-                if ($request->period === 'monthly') {
-                    for ($date = $leaveStart->copy(); $date->lte($leaveEnd); $date->addDay()) {
-                        $dateStr = $date->format('Y-m-d');
+                for ($date = $leaveStart->copy(); $date->lte($leaveEnd); $date->addDay()) {
+                    $dateStr = $date->format('Y-m-d');
 
-                        // Only process if date is in range and not already processed
-                        if ($date->between($start, $end) && !in_array($dateStr, $allProcessedDates)) {
-                            $allProcessedDates[] = $dateStr;
-                            $dateWiseLeaves[$dateStr] = $leaveTypeId;
+                    if ($date->between($start, $end) && isset($dateWiseData[$dateStr])) {
+                        // Only mark as leave if not already marked
+                        if ($dateWiseData[$dateStr]['leave_type'] === null) {
+                            $dateWiseData[$dateStr]['leave_type'] = $leaveTypeId;
+                            $dateWiseData[$dateStr]['leave_id'] = $leave->id;
+                            $dateWiseData[$dateStr]['leave_status'] = $leave->status;
 
-                            // Update leave type stats if not already counted
+                            // Update leave type stats
                             if (!isset($leaveTypeStats[$leaveTypeId]['processed_dates'][$dateStr])) {
                                 $leaveTypeStats[$leaveTypeId]['used_days']++;
                                 $leaveTypeStats[$leaveTypeId]['remaining_days']--;
                                 $leaveTypeStats[$leaveTypeId]['processed_dates'][$dateStr] = true;
 
                                 if (strtolower($leave->status) == "pending") {
+                                    $leaveTypeStats[$leaveTypeId]['pending_days']++;
                                     $totalPendingLeaves++;
+                                } else if (strtolower($leave->status) == "approved") {
+                                    $leaveTypeStats[$leaveTypeId]['approved_days']++;
+                                    $totalApprovedLeaves++;
                                 }
-                            }
-                        }
-                    }
-                } else if ($request->period === 'weekly') {
-                    foreach ($dateWiseLeaves as $weekKey => &$weekData) {
-                        list($weekStart, $weekEnd) = explode('|', $weekKey);
-                        $weekStart = Carbon::parse($weekStart);
-                        $weekEnd = Carbon::parse($weekEnd);
-
-                        if ($leaveStart->lte($weekEnd) && $leaveEnd->gte($weekStart)) {
-                            $overlapStart = max($leaveStart, $weekStart);
-                            $overlapEnd = min($leaveEnd, $weekEnd);
-
-                            $leaveDatesInWeek = [];
-                            $currentDay = $overlapStart->copy();
-
-                            while ($currentDay->lte($overlapEnd)) {
-                                $dateStr = $currentDay->format('Y-m-d');
-
-                                if ($currentDay->between($start, $end) && !in_array($dateStr, $allProcessedDates)) {
-                                    $leaveDatesInWeek[] = $dateStr;
-                                    $allProcessedDates[] = $dateStr;
-
-                                    if (!in_array($leaveTypeId, $weekData)) {
-                                        $weekData[] = $leaveTypeId;
-                                    }
-
-                                    // Update leave type stats
-                                    if (!isset($leaveTypeStats[$leaveTypeId]['processed_dates'][$dateStr])) {
-                                        $leaveTypeStats[$leaveTypeId]['used_days']++;
-                                        $leaveTypeStats[$leaveTypeId]['remaining_days']--;
-                                        $leaveTypeStats[$leaveTypeId]['processed_dates'][$dateStr] = true;
-
-                                        if (strtolower($leave->status) == "pending") {
-                                            $totalPendingLeaves++;
-                                        }
-                                    }
-                                }
-                                $currentDay->addDay();
-                            }
-
-                            // Store weekly details for each leave type
-                            if (!empty($leaveDatesInWeek)) {
-                                if (!isset($weeklyDetails[$weekKey][$leaveTypeId])) {
-                                    $weeklyDetails[$weekKey][$leaveTypeId] = [
-                                        'days_count' => 0,
-                                        'dates' => []
-                                    ];
-                                }
-
-                                $weeklyDetails[$weekKey][$leaveTypeId]['days_count'] += count($leaveDatesInWeek);
-                                $weeklyDetails[$weekKey][$leaveTypeId]['dates'] = array_merge(
-                                    $weeklyDetails[$weekKey][$leaveTypeId]['dates'],
-                                    $leaveDatesInWeek
-                                );
-                            }
-                        }
-                    }
-                } elseif ($request->period === 'yearly') {
-                    foreach ($dateWiseLeaves as $monthKey => &$monthData) {
-                        list($monthNumber, $year) = explode('-', $monthKey);
-                        $monthStartDate = Carbon::create($year, $monthNumber, 1)->startOfMonth();
-                        $monthEndDate = $monthStartDate->copy()->endOfMonth();
-
-                        if ($leaveStart->lte($monthEndDate) && $leaveEnd->gte($monthStartDate)) {
-                            $overlapStart = max($leaveStart, $monthStartDate);
-                            $overlapEnd = min($leaveEnd, $monthEndDate);
-
-                            $currentDay = $overlapStart->copy();
-                            while ($currentDay->lte($overlapEnd)) {
-                                $dateStr = $currentDay->format('Y-m-d');
-
-                                // Only process if date is in range and not already processed
-                                if ($currentDay->between($start, $end) && !in_array($dateStr, $allProcessedDates)) {
-                                    $allProcessedDates[] = $dateStr;
-
-                                    if ($monthData === null) {
-                                        $monthData = [
-                                            'total_days' => 0,
-                                            'leave_types' => [],
-                                            'unique_dates' => []
-                                        ];
-                                    }
-
-                                    $monthData['total_days']++;
-                                    $monthData['unique_dates'][] = $dateStr;
-
-                                    if (!isset($monthData['leave_types'][$leaveTypeId])) {
-                                        $monthData['leave_types'][$leaveTypeId] = [
-                                            'days' => 0,
-                                            'dates' => []
-                                        ];
-                                    }
-
-                                    $monthData['leave_types'][$leaveTypeId]['days']++;
-                                    $monthData['leave_types'][$leaveTypeId]['dates'][] = $dateStr;
-
-                                    // Update leave type stats if not already counted
-                                    if (!isset($leaveTypeStats[$leaveTypeId]['processed_dates'][$dateStr])) {
-                                        $leaveTypeStats[$leaveTypeId]['used_days']++;
-                                        $leaveTypeStats[$leaveTypeId]['remaining_days']--;
-                                        $leaveTypeStats[$leaveTypeId]['processed_dates'][$dateStr] = true;
-
-                                        if (strtolower($leave->status) == "pending") {
-                                            $totalPendingLeaves++;
-                                        }
-                                    }
-                                }
-                                $currentDay->addDay();
                             }
                         }
                     }
@@ -307,24 +542,31 @@ class RosterReportController extends Controller
             }
 
             // Calculate totals
-            $totalUsedDays = count($allProcessedDates);
+            $totalUsedDays = array_reduce($leaveTypeStats, function ($carry, $item) {
+                return $carry + $item['used_days'];
+            }, 0);
+
             $totalRemainingDays = $totalBalance - $totalUsedDays;
 
-            // Prepare final output
+            $dutyHours = floor($totalDutyHours);
+            $dutyMinutes = round(($totalDutyHours - $dutyHours) * 60);
+            $formattedDutyTime = ($dutyHours ? $dutyHours . ' h ' : '') . ($dutyMinutes ? $dutyMinutes . ' min' : '');
+
             return [
                 'employee_id' => $employee->id,
                 'employee_name' => $employee->name,
                 'department' => $employee->department->name ?? 'N/A',
                 'position' => $employee->position->name ?? 'N/A',
                 'station' => $employee->airport->iata_code ?? 'N/A',
-                'totalPendingLeaves' => $totalPendingLeaves,
-                'leaveStatus' => $leaveStatuses,
-                'date_wise_leaves' => $dateWiseLeaves,
-                'leave_dates' => array_unique($allProcessedDates),
-                'weekly_details' => $weeklyDetails,
+                'total_days_off' => $totalDaysOff,
+                'total_pending_leaves' => $totalPendingLeaves,
+                'total_approved_leaves' => $totalApprovedLeaves,
+                'date_wise_data' => $dateWiseData,
                 'leave_type_stats' => $leaveTypeStats,
                 'total_used_days' => $totalUsedDays,
-                'total_remaining_days' => $totalRemainingDays
+                'total_remaining_days' => $totalRemainingDays,
+                'total_duty_hours' => $totalDutyHours,
+                'formatted_duty_time' => $formattedDutyTime
             ];
         });
 
@@ -357,144 +599,7 @@ class RosterReportController extends Controller
                     'day_name' => $date->format('D'),
                 ];
             }
-        } elseif ($period === 'weekly') {
-            $current = $startDate->copy()->startOfWeek(Carbon::MONDAY);
-            $loopUntil = $endDate->copy()->endOfWeek(Carbon::SUNDAY);
-            $useFilter = !empty($selectedYears) && !empty($selectedMonths);
-
-            while ($current <= $loopUntil) {
-                $weekStart = $current->copy();
-                $weekEnd = $current->copy()->endOfWeek(Carbon::SUNDAY);
-
-                if ($weekEnd >= $startDate && $weekStart <= $endDate) {
-                    $labelMonth = $this->determineWeekMonth($weekStart, $weekEnd, $startDate, $endDate, $useFilter, $selectedYears, $selectedMonths);
-
-                    if ($labelMonth) {
-                        if (!isset($data[$labelMonth])) {
-                            $data[$labelMonth] = [];
-                        }
-
-                        $daysInRange = $this->getDaysInRange($weekStart, $weekEnd, $startDate, $endDate);
-                        if (count($daysInRange) > 0) {
-                            $data[$labelMonth][] = [
-                                'week' => $weekStart->isoWeek(),
-                                'week_start' => $weekStart->format('Y-m-d'),
-                                'week_end' => $weekEnd->format('Y-m-d'),
-                                'days_in_range' => $daysInRange
-                            ];
-                        }
-                    }
-                }
-                $current->addWeek();
-            }
-
-            // Add empty months if filter is used
-            if ($useFilter) {
-                $this->addEmptyMonths($data, $selectedYears, $selectedMonths);
-            }
-        } elseif ($period === 'yearly') {
-
-            $useFilter = !empty($selectedYears) && !empty($selectedMonths);
-
-            if ($useFilter) {
-                // YearMonth filter case - use only selected years and months
-                foreach ($selectedYears as $year) {
-                    foreach ($selectedMonths as $month) {
-                        $monthDate = Carbon::create($year, $month, 1);
-                        $monthKey = $monthDate->format('M Y'); // "Jan 2025" format
-                        $monthEnd = $monthDate->copy()->endOfMonth();
-
-                        // Adjust start/end if they fall within our global range
-                        $monthStart = $monthDate->greaterThan($startDate) ? $monthDate : $startDate;
-                        $monthEnd = $monthEnd->lessThan($endDate) ? $monthEnd : $endDate;
-
-                        if ($monthStart <= $monthEnd) {
-                            $data[$monthKey] = [
-                                'label' => $monthKey,
-                                'start_date' => $monthStart->format('Y-m-d'),
-                                'end_date' => $monthEnd->format('Y-m-d'),
-                                'year' => $year,
-                                'month' => $month
-                            ];
-                        }
-                    }
-                }
-            } else {
-                // FromToDate filter case - include all months in range
-                $current = $startDate->copy()->startOfMonth();
-                while ($current <= $endDate) {
-                    $monthKey = $current->format('M Y'); // "Jan 2025" format
-                    $monthEnd = $current->copy()->endOfMonth();
-
-                    // Adjust start/end if they fall within our global range
-                    $monthStart = $current->greaterThan($startDate) ? $current : $startDate;
-                    $monthEnd = $monthEnd->lessThan($endDate) ? $monthEnd : $endDate;
-
-                    if ($monthStart <= $monthEnd) {
-                        $data[$monthKey] = [
-                            'label' => $monthKey,
-                            'start_date' => $monthStart->format('Y-m-d'),
-                            'end_date' => $monthEnd->format('Y-m-d'),
-                            'year' => $current->year,
-                            'month' => $current->month
-                        ];
-                    }
-                    $current->addMonth();
-                }
-            }
-
-            // Sort the data chronologically
-            uasort($data, function ($a, $b) {
-                $dateA = Carbon::create($a['year'], $a['month'], 1);
-                $dateB = Carbon::create($b['year'], $b['month'], 1);
-                return $dateA <=> $dateB;
-            });
         }
-
         return $data;
-    }
-
-    private function determineWeekMonth($weekStart, $weekEnd, $startDate, $endDate, $useFilter, $selectedYears, $selectedMonths)
-    {
-        // Find the first day of this week that falls in selected range
-        $day = $weekStart->copy();
-        while ($day <= $weekEnd) {
-            if ($day >= $startDate && $day <= $endDate) {
-                if (
-                    !$useFilter ||
-                    (in_array($day->format('Y'), $selectedYears) &&
-                        in_array($day->format('m'), $selectedMonths))
-                ) {
-                    return $day->format('F Y');
-                }
-            }
-            $day->addDay();
-        }
-        return null;
-    }
-
-    private function getDaysInRange($weekStart, $weekEnd, $startDate, $endDate)
-    {
-        $days = [];
-        $day = $weekStart->copy();
-        while ($day <= $weekEnd) {
-            if ($day >= $startDate && $day <= $endDate) {
-                $days[] = $day->format('Y-m-d');
-            }
-            $day->addDay();
-        }
-        return $days;
-    }
-
-    private function addEmptyMonths(&$data, $selectedYears, $selectedMonths)
-    {
-        foreach ($selectedYears as $year) {
-            foreach ($selectedMonths as $month) {
-                $label = Carbon::createFromDate($year, $month, 1)->format('F Y');
-                if (!isset($data[$label])) {
-                    $data[$label] = [];
-                }
-            }
-        }
     }
 }
