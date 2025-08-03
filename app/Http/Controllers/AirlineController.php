@@ -5017,7 +5017,6 @@ class AirlineController extends Controller
                         </a>
                     </div>
                 </td>';
-                    
                 })
                 ->addColumn('h_airports', function ($row) use ($h_airports) {
                     $handling_airports = [];
@@ -6117,6 +6116,7 @@ class AirlineController extends Controller
 
             $checkedServices = DB::table('staff_airline_slas')
                 ->where('airline_id', $airline_id ?? 0)
+                ->where('deleted_at', null)
                 ->get()
                 ->groupBy(function ($item) {
                     return $item->staff_id . '_' . $item->airport_id . '_' . $item->service_id;
