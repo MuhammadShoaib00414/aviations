@@ -53,49 +53,37 @@
         }
 
         .loader-overlay {
+            text-align: center;
+            background: rgb(0 0 0 / 31%);
             position: fixed;
-            top: 0;
-            left: 0;
+            z-index: 100000;
+            height: 100vh;
             width: 100%;
-            height: 100%;
-            background: rgba(95, 95, 95, 0.6);
-            z-index: 9999;
-            display: none;
-            justify-content: center;
-            align-items: center;
+            top: 0;
+            backdrop-filter: blur(3px);
+            left: 0
         }
 
         .plane-animation {
-            width: 200px;
-            height: 200px;
-            background-image: url('/storage/uploads/sample/loader-blue.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            animation: fly-plane 1s linear infinite;
-            /* Faster speed (1s instead of 2s) */
+            width: 85px;
+            padding: 17px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #3378b9;
+            --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+            -webkit-mask: var(--_m);
+            mask: var(--_m);
+            -webkit-mask-composite: source-out;
+            mask-composite: subtract;
+            animation: 1s linear infinite l3;
+            margin: auto;
+            position: relative;
+            top: 50%
         }
 
-        @keyframes fly-plane {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            25% {
-                transform: rotate(90deg);
-                /* Negative values for anti-clockwise */
-            }
-
-            50% {
-                transform: rotate(180deg);
-            }
-
-            75% {
-                transform: rotate(270deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-                /* Full anti-clockwise rotation */
+        @keyframes l3 {
+            to {
+                transform: rotate(1turn)
             }
         }
     </style>
@@ -170,15 +158,15 @@
                             <div class="d-flex">
                                 <input class="form-check-input w-17px h-15px mt-1 radio-filter1 me-2" type="radio"
                                     name="filterOption" id="exportradio1" value="YearMonth">
-    
-    
+
+
                                 <select name="year" id="yearSelect" class="input rounded multiselect h-25px"
                                     multiple>
                                     @for ($year = $currentYear; $year >= $currentYear - 3; $year--)
                                         <option value="{{ $year }}">{{ $year }}</option>
                                     @endfor
                                 </select>
-    
+
                             </div>
                         </div>
                         <div class="col-lg-2 mt-4  ">
