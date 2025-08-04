@@ -1,6 +1,8 @@
 <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
 
-<div id="flash-message-container"></div>
+<div id="flash-message-container">
+    {!! Flasher::render() !!}
+</div>
 <div class="row">
     <div class="col-xl-12">
         <div class="card p-5">
@@ -81,7 +83,7 @@
                                         <th class="align-middle w-1">No</th>
                                         <th class="align-middle">Airline</th>
                                         <th class="align-middle">Airports</th>
-                                        {{--                                    <th>Action</th> --}}
+                                        <th>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -202,7 +204,13 @@
                             data: 'airports',
                             name: 'airports'
                         },
-                        // { data: 'action', name: 'action', orderable: false, searchable: false, className: 'text-center' }
+                        {
+                            data: 'action',
+                            name: 'action',
+                            orderable: false,
+                            searchable: false,
+                            className: 'text-center'
+                        }
                     ],
 
                 });
@@ -214,16 +222,16 @@
 
 
 
-            $(document).on('click', '.delete-btn', function() {
+            $(document).on('click', '.AirportDeleteBtn', function() {
                 var id = $(this).data('id');
-                alert(id);
                 if (confirm('Are you sure you want to delete this record?')) {
                     $.ajax({
                         url: '/employee-airlines/delete/' + id,
                         type: 'GET',
                         success: function(response) {
-                            alert('Record deleted successfully!');
                             $('#modulePermissionTable').DataTable().ajax.reload();
+                            $('#flash-message-container').html(response.flasher);
+
                         },
                         error: function() {
                             alert('Error deleting record!');

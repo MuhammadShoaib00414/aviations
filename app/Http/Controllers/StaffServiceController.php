@@ -370,9 +370,18 @@ class StaffServiceController extends Controller
             ]);
             // return response()->json(['message' => 'Service assigned.']);
         } else {
-            if ($record && !$record->trashed()) {
-                $record->delete(); // Soft delete
+            $deletedRecord = StaffAirlineSla::withTrashed()
+                ->where('staff_id', $staff_id->id)
+                ->where('service_id', $request->service_id)
+                ->where('airline_id', $request->airline_id)
+                ->where('airport_id', $request->airport_id)
+                ->get();
+            foreach ($deletedRecord as $item) {
+                if ($item && !$item->trashed()) {
+                    $item->delete(); // Soft delete
+                }
             }
+
             Flasher::addSuccess("Service unassigned");
 
             return response()->json([
@@ -426,11 +435,19 @@ class StaffServiceController extends Controller
                         }
                         $results['assigned']++;
                     } else {
-                        if ($record && !$record->trashed()) {
-                            $record->delete();
-                            $results['unassigned']++;
-                        } else {
-                            $results['failed']++;
+                        $deletedRecord = StaffAirlineSla::withTrashed()
+                            ->where('staff_id', $staff->id)
+                            ->where('service_id', $update['service_id'])
+                            ->where('airline_id', $update['airline_id'])
+                            ->where('airport_id', $update['airport_id'])
+                            ->get();
+                        foreach ($deletedRecord as $item) {
+                            if ($item && !$item->trashed()) {
+                                $item->delete(); // Soft delete
+                                $results['unassigned']++;
+                            } else {
+                                $results['failed']++;
+                            }
                         }
                     }
                 } catch (\Exception $e) {

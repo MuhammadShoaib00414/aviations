@@ -93,7 +93,7 @@
             background: #f8e500;
             border: 2px solid #f8e500;
         }
-        
+
         .dayOff {
             background: rgb(240, 166, 64);
             height: 100px !important;
@@ -387,49 +387,37 @@
         }
 
         .loader-overlay {
+            text-align: center;
+            background: rgb(0 0 0 / 31%);
             position: fixed;
-            top: 0;
-            left: 0;
+            z-index: 100000;
+            height: 100vh;
             width: 100%;
-            height: 100%;
-            background: rgba(95, 95, 95, 0.6);
-            z-index: 9999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            top: 0;
+            backdrop-filter: blur(3px);
+            left: 0
         }
 
         .plane-animation {
-            width: 200px;
-            height: 200px;
-            background-image: url('/storage/uploads/sample/loader-blue.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            animation: fly-plane 1s linear infinite;
-            /* Faster speed (1s instead of 2s) */
+            width: 85px;
+            padding: 17px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #3378b9;
+            --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+            -webkit-mask: var(--_m);
+            mask: var(--_m);
+            -webkit-mask-composite: source-out;
+            mask-composite: subtract;
+            animation: 1s linear infinite l3;
+            margin: auto;
+            position: relative;
+            top: 50%
         }
 
-        @keyframes fly-plane {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            25% {
-                transform: rotate(90deg);
-                /* Negative values for anti-clockwise */
-            }
-
-            50% {
-                transform: rotate(180deg);
-            }
-
-            75% {
-                transform: rotate(270deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-                /* Full anti-clockwise rotation */
+        @keyframes l3 {
+            to {
+                transform: rotate(1turn)
             }
         }
     </style>
@@ -837,7 +825,8 @@
                                     </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End
                                         Time
                                         {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}</span>
-                                    <span style="background-color: #eb9a00" class="rounded fs-6 text-light p-1 ms-3">Total Duty
+                                    <span style="background-color: #eb9a00"
+                                        class="rounded fs-6 text-light p-1 ms-3">Total Duty
                                         Time
                                         {{ $day['total_duty_hours'] ?? '0' }}</span>
                                 </div>
@@ -1015,9 +1004,11 @@
                     class="w-150px markedDuties h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Marked
                     Duties</span>
                 <span
-                    class="w-150px Leave h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center" style="height: 25px !important">Leave</span>
+                    class="w-150px Leave h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center"
+                    style="height: 25px !important">Leave</span>
                 <span
-                    class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center" style="height: 25px !important">Day
+                    class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center"
+                    style="height: 25px !important">Day
                     Off</span>
                 <span
                     class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
