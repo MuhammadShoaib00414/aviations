@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\FlightCommController;
 use App\Http\Controllers\Api\V1\LeaveController;
 use App\Http\Controllers\Api\V1\AttendanceController;
+use App\Http\Controllers\Api\V1\MyRosterController;
 //
 
 /*
@@ -90,6 +91,12 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
         Route::post('get-leave-types', [LeaveController::class, 'getLeaveTypes']);
         Route::post('calculate-totalDays', [LeaveController::class, 'calculateLeaveTotalDays']);
         Route::post('request-leave', [LeaveController::class, 'requestLeave']);
+
+    });
+
+    Route::prefix('my-roster')->group(function () {
+        Route::post('services', [MyRosterController::class, 'services']);
+        Route::post('today-roster', [MyRosterController::class, 'todayRoster']);
 
     });
 });
