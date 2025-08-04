@@ -128,12 +128,24 @@ class StaffModulePermissionController extends Controller
     public function deleteEmployeeAirline($id)
     {
         $staffAirport = StaffAirport::find($id);
+
         if (!$staffAirport) {
-            return response()->json(['error' => 'Record not found'], 404);
+            Flasher::addError('Record Not Found');
+            return response()->json(['error' => 'Record not found', 'flasher' => Flasher::render()], 404);
+        }
+
+        $staffServices = StaffAirlineSla::where(['staff_id' => $staffAirport->employee_id, 'airline_id' => $staffAirport->airline_id, 'airport_id' => $staffAirport->airport_id, 'deleted_at' => null])->get();
+
+        if (!empty($staffServices)) {
+            foreach ($staffServices as $item) {
+                $item->delete();
+            }
         }
 
         $staffAirport->delete();
-        return response()->json(['success' => 'Record deleted']);
+
+        Flasher::addSuccess('Employee Airport Deleted');
+        return response()->json(['success' => 'Employee Airline Deleted', 'flasher' => Flasher::render()]);
     }
 
     // public function saveAirlinesAndAirports(Request $request)
@@ -335,7 +347,7 @@ class StaffModulePermissionController extends Controller
                 $first = $group->first();
                 return [
                     'airline_name' => $first && $first->airline
-                        ? $first->airline->name . ' | ' . $first->airline->iata_code . ' | ' . $first->airline->icao_code 
+                        ? $first->airline->name . ' | ' . $first->airline->iata_code . ' | ' . $first->airline->icao_code
                         : 'Unknown Airline',
                     'airports' => $group->map(function ($item) {
                         return $item->airport ? $item->airport->iata_code : 'Unknown Airport';
