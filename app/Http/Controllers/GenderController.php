@@ -13,8 +13,17 @@ use Illuminate\Support\Facades\Validator;
 
 class GenderController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+
+        $module = Module::where('name', 'Gender Setting')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         return view('pages.apps.hr-module.genderSetting.index');
     }
