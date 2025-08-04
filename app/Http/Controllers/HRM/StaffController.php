@@ -3932,19 +3932,17 @@ class StaffController extends Controller
     {
         $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
             ->where('employee_id', $id)
-            ->get()
-            ->groupBy('airline_id')
-            ->values(); // Ensure indexed array
+            ->get();
 
         $data = [];
-        foreach ($employeeAirlineAirport as $index => $group) {
-            $first = $group->first();
+        foreach ($employeeAirlineAirport as $index => $item) {
 
-            if (!$first || !$first->airline) {
+
+            if (!$item->airline) {
                 continue; // or log and skip invalid entry
             }
 
-            $airline = $first->airline;
+            $airline = $item->airline;
             $airlineName = '
                     <div class="airline-option" style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;">
                         <span class="airline-option-iata">' . $airline->iata . '</span>
@@ -3958,23 +3956,21 @@ class StaffController extends Controller
             // $airlineName =  $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
             // $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . e($airlineName) . '</a>';
 
-            $airports = $group->map(function ($item) {
-                return $item->airport ? $item->airport->iata_code : null;
-            })->filter()->unique()->toArray();
+
 
             $data[] = [
-                'id' => $first->id,
+                'id' => $item->id,
                 'no' => $index + 1,
                 'airline_name' => $airlineNameWithUrl,
-                'airports' => implode(', ', $airports),
+                'airports' => $item?->airport?->iata_code ?? '-',
             ];
         }
 
         return DataTables::of($data)
-            ->rawColumns(['airline_name'])
-            //            ->addColumn('action', function ($row) {
-            //                return '<button class="btn btn-danger btn-sm delete-btn" data-id="' . $row['id'] . '">Delete</button>';
-            //            })
+            ->addColumn('action', function ($row) {
+                return '<button class="deleteBtn AirportDeleteBtn rounded-end w-45px" data-id="' . $row['id'] . '">Delete</button>';
+            })
+            ->rawColumns(['airline_name', 'action'])
             //            ->rawColumns(['action'])
             ->toJson();
     }
