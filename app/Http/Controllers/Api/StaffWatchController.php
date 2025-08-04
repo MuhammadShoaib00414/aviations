@@ -1692,7 +1692,6 @@ class StaffWatchController extends Controller
 
             if ($employee->offDays && !empty($employee->offDays->off_days)) {
                 $offDays = $employee->offDays->off_days;
-
                 if (isset($roster_services) && $roster_services->count() > 0) {
                     // $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
                     $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
@@ -1765,7 +1764,7 @@ class StaffWatchController extends Controller
                         'start_date' => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
                         'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
                         "group" => "<span {$group} class='color-green item-employee' >{$numb} {$employee_name}</span>",
-                        'className' => "leave",
+                        'className' => "not-available",
                         'content' => "<div id='employee-{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' data-name='{$employee_name}' data-leave='NOT AVAILABLE' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline='' class='row fw-flight-item' >
                                         <div class='col-12 flightStandard'>
                                             <span class='staff_watch_box_center_100'>NOT AVAILABLE</span>
@@ -7381,7 +7380,7 @@ class StaffWatchController extends Controller
             $requiredServices = $rowGroup->map(function ($sequence) {
                 return [
                     'airline_id' => $sequence->slaService->airlineSla->airline_id,
-                    'service_id' => $sequence->slaService->airlineSla->service_id
+                    // 'service_id' => $sequence->slaService->airlineSla->service_id
                 ];
             })->unique();
 
@@ -7398,7 +7397,7 @@ class StaffWatchController extends Controller
                         $serviceMatch = $employee->staffAirlineServices
                             ->where('airport_id', $airportId)
                             ->where('airline_id', $service['airline_id'])
-                            ->where('service_id', $service['service_id'])
+                            // ->where('service_id', $service['service_id'])
                             ->isNotEmpty();
 
                         if (!$serviceMatch) {

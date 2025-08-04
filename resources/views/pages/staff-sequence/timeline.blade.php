@@ -108,7 +108,9 @@ div.timeline-frame div.SVC-C,
         border-width: 0 !important;
         padding: 0 !important;
     }
-
+.not-available {
+    background-color: #eb2e31 !important;
+}
     /* 👉 IMPORTANT: hover to show tooltip
 
 .tooltip-wrapper .tooltip-trigger:hover + .tooltip-content {
@@ -819,9 +821,9 @@ jQuery('.custom_date_selector').on('click', function(e) {
 
             let formattedStartDate = formatDateString(start_date);
             let formattedEndDate = formatDateString(end_date);
-            timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
-            timeline.redraw();
-            var request, loading = $("#loading-fleetwatch-data");
+            // timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
+            // timeline.redraw();
+            // var request, loading = $("#loading-fleetwatch-data");
             var requestData = {
                 type: "GET",
                 dataType: "JSON",
@@ -834,7 +836,7 @@ jQuery('.custom_date_selector').on('click', function(e) {
                     group_id: group_id
                 }
             };
-            $('#loader').hide();
+            // $('#loader').hide();
             request = $.ajax(requestData);
             request.done(function(data) {
                 if (typeof data.success !== "undefined") {
