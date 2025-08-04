@@ -32,7 +32,7 @@
         request()->is('Logs') ||
         request()->routeIs('admin-list')
     ) && !request()->routeIs('admin.flight-tracker.flightTrackerHistory') &&  !request()->routeIs('admin.department-postion-sep') &&!request()->is('Delay-codes') &&!request()->routeIs('admin.flight-type.index')
-    &&!request()->is('trainings-and-other-duties') &&!request()->is('roster-load-and-publish') &&!request()->routeIs('admin.licence-approval.index') &&!request()->routeIs('admin.admin-flight-number.index') &&!request()->is('admin/upload-delay-codes') &&!request()->routeIs('admin.license-approval-log');
+    &&!request()->is('trainings-and-other-duties') &&!request()->is('roster-load-and-publish') &&!request()->routeIs('admin.licence-approval.index') &&!request()->routeIs('admin.admin-flight-number.index') &&!request()->is('admin/upload-delay-codes') &&!request()->routeIs('admin.license-approval-log') &&!request()->is('Safety*');
 @endphp
         <div data-kt-menu-trigger="click"
             class="menu-item pt-1 menu-accordion pe-1 {{ $isActive ? 'here show' : '' }}">
@@ -1817,20 +1817,6 @@ if($hasPermission){
         @endphp
     </div>
 </div>
-{{-- <div class="menu-item pt-1 pe-1 pt-5">
-                <div class="menu-content border-bottom border-light">
-                    <span class="menu-heading fw-bold text-uppercase fs-7">HRM System Setup</span>
-                </div>
-            </div>
-            <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('hr.location.index') }}"
-target="_blank">
-<span class="menu-icon">
-    <i class="fa fa-lg fa-fw fa fa-envelope"></i>
-</span>
-<span class="menu-title">HRM Setting</span>
-</a>
-</div> --}}
 @canany(['Flight Comms', 'Flight Tracker', 'Flight Watch', 'Turnaround Watch', 'Staff Watch', 'My Duties'])
     <div class="menu-item pt-1 pe-1 pt-5">
         <div class="menu-content border-bottom border-light">
