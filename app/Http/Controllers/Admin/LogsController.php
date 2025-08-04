@@ -252,6 +252,48 @@ class LogsController extends Controller
     {
         $query = UserVisitActivity::latest()->with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent']);
 
+        if ($request->has('module_id')) {
+            $query->where(function ($q) use ($request) {
+                $filterIds = collect();
+
+                if ($request->has('module_id')) {
+                    $mainIds = (array)$request->module_id;
+
+                    // Get all descendants recursively
+                    $getHierarchyIds = function ($parentIds) use (&$getHierarchyIds) {
+                        $children = Module::whereIn('parent_id', $parentIds)->pluck('id');
+                        return $children->merge(
+                            $children->isNotEmpty() ? $getHierarchyIds($children) : collect()
+                        );
+                    };
+
+                    $hierarchyIds = $getHierarchyIds($mainIds);
+                    $filterIds = $filterIds->merge($mainIds)->merge($hierarchyIds);
+                }
+
+
+                // Apply the final filter
+                if ($filterIds->isNotEmpty()) {
+                    $q->whereIn('module_id', $filterIds->unique()->toArray());
+                }
+            });
+        }
+
+
+        if ($request->has('user_id')) {
+            $query->whereIn('user_id', $request->user_id);
+        }
+
+        if ($request->filled('action')) {
+            $query->where('action', $request->action);
+        }
+
+        if ($request->filled('fromDate') && $request->filled('toDate')) {
+            $query->whereDate('date', '>=', $request->fromDate)
+                ->whereDate('date', '<=', $request->toDate);
+        }
+
+
         $Logs = $query->get();
 
         $data = $Logs->map(function ($log) {

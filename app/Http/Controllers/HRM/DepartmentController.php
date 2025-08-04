@@ -465,8 +465,17 @@ class DepartmentController extends Controller
             'message' => 'New Condition Added'
         ]);
     }
-    public function getConditionsData()
+    public function getConditionsData(Request $request)
     {
+        $module = Module::where('name', 'Condition')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'trainings-and-other-duties/condition',
+        ]);
+
         $conditions = Condition::select('id', 'name', 'abbr')->get();
         return response()->json(['data' => $conditions]);
     }

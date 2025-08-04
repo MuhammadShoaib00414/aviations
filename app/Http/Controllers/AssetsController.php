@@ -46,7 +46,7 @@ class AssetsController extends Controller
     // }
 
 
-    public function index()
+    public function index(Request $request)
     {
 
         $assetTypes = AssetType::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
@@ -54,6 +54,19 @@ class AssetsController extends Controller
         $positions = Position::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $employees = Employee::where('deleted_at', null)->orderBy('name', 'asc')->with(['airport:id,name,iata_code', 'position:id,name'])->get();
         $handling = Airport::select('id', 'iata_code')->where('handling_airport', 1)->get();
+
+        // Save User Visit Activity Here
+
+        $module = Module::where('name', 'Assets')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
+
         return view('pages.apps.assets.index', compact('assetTypes', 'departments', 'positions', 'employees', 'handling'));
     }
 
@@ -129,9 +142,21 @@ class AssetsController extends Controller
         }
     }
 
-    public function AssetTypeShow()
+    public function AssetTypeShow(Request $request)
     {
         $assettype = AssetType::latest()->get();
+
+        // Save User Visit Activity Here
+
+        $module = Module::where('name', 'Asset Type')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
 
         $formattedassettype = $assettype->map(function ($assettype) {
             $CreatedByEmployee = HRMEmployee::where("user_id", $assettype->created_by)->first(["id", "name"]);
@@ -1426,6 +1451,17 @@ class AssetsController extends Controller
 
     public function getAssignments(Request $request)
     {
+        // Save User Visit Activity Here
+
+        $module = Module::where('name', 'Asset List')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $assets = Asset::with(['assignment.department', 'assignment.position', 'assignment.employee', 'assignment.empdepdartment', 'assignment.emppostion', 'assetType'])
             ->latest()->get()
             ->map(function ($asset) {
@@ -1953,10 +1989,10 @@ class AssetsController extends Controller
     {
         // Find and delete the asset
         $asset = Asset::findOrFail($id);
-        
+
         // Save User Activity Here
 
-        
+
         $module = Module::where('name', 'Asset')->first();
 
 

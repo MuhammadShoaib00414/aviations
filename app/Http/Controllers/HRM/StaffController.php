@@ -1205,10 +1205,22 @@ class StaffController extends Controller
 
 
 
-    public function create()
+    public function create(Request $request)
     {
         // dd('sa');
         // if (\Auth::user()->can('Create Employee')) {
+        // Save User Visit Activity Here
+
+        $module = Module::where('name', 'Add New Staff')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
+
         $company_settings = Utility::settings();
         $documents = Document::where('created_by', \Auth::user()->id)->get();
         $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
