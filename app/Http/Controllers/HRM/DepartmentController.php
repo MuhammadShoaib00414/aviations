@@ -21,10 +21,19 @@ use Spatie\Permission\Models\Role as ModelsRole;
 
 class DepartmentController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         // dd('sa');
         // if (\Auth::user()->can('Manage Department')) {
+        $module = Module::where('name', 'Department')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $departments = Department::orderBy('name', 'asc')->get();
         $department = Department::first();
         $branch = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
@@ -247,8 +256,17 @@ class DepartmentController extends Controller
     }
 
 
-    public function shift_index()
+    public function shift_index(Request $request)
     {
+        $module = Module::where('name', 'Shifts')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         // Fetch all the shift records from the database
         $shifts = Shift::orderBy('shift_name', 'asc')->get();
         return view('pages.apps.hr-module.shifts.index', compact('shifts'));
@@ -465,8 +483,17 @@ class DepartmentController extends Controller
             'message' => 'New Condition Added'
         ]);
     }
-    public function getConditionsData()
+    public function getConditionsData(Request $request)
     {
+        $module = Module::where('name', 'Condition')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'trainings-and-other-duties/condition',
+        ]);
+
         $conditions = Condition::select('id', 'name', 'abbr')->get();
         return response()->json(['data' => $conditions]);
     }
@@ -668,10 +695,18 @@ class DepartmentController extends Controller
             ->make(true);
     }
 
-    public function leave_settings()
+    public function leave_settings(Request $request)
     {
         $logo = ClientConfiguration::first();
 
+        $module = Module::where('name', 'Leave Setting')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         return view('pages.apps.hr-module.leaveSetting.index', compact('logo'));
     }
@@ -764,9 +799,18 @@ class DepartmentController extends Controller
         ]);
     }
 
-    public function attendance_settings()
+    public function attendance_settings(Request $request)
     {
         $logo = ClientConfiguration::first();
+
+        $module = Module::where('name', 'Attendance Setting')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         return view('pages.apps.hr-module.attendanceSetting.index', compact('logo'));
     }

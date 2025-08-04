@@ -136,6 +136,70 @@
                 </div>
             </div>
             <div class="tab-pane" id="pageView">
+                <form id="PageFilterForm">
+                    <div class="card my-2">
+                        <div class="card-body py-3 px-5">
+                            <div class="row ">
+                                <div class="col-lg-2 mt-4">
+                                    <label class="mb-0 ms-2">Module</label>
+                                    <select autocomplete="off" class="input rounded h-25px" id="page_module_id"
+                                        name="module_id[]" data-allow-clear="true" data-close-on-select="false"
+                                        data-placeholder="Select Module" multiple="multiple">
+                                        <option value="select-all">Select all</option>
+                                        @foreach ($modules as $module)
+                                            <option value="{{ $module->id }}">{{ ucwords($module->subname) }}
+                                            </option>
+                                        @endforeach
+
+                                    </select>
+                                </div>
+                                <div class="col-lg-2 mt-4">
+                                    <label class="mb-0 ms-2">User</label>
+                                    <select class="input rounded h-25px " id="page_user_id" name="user_id[]"
+                                        data-allow-clear="true" data-close-on-select="false"
+                                        data-placeholder="Select User" multiple="multiple">
+                                        <option value="select-all">Select all</option>
+                                        @foreach ($users as $user)
+                                            <option value="{{ $user->id }}">{{ ucwords($user->name) }}</option>
+                                        @endforeach
+
+                                    </select>
+                                </div>
+                                <div class="col-lg-2 mt-4">
+                                    <label class="mb-0 ms-2">Actions</label>
+                                    <select class="input rounded h-25px " id="page_action" name="action">
+                                        <option value="">Select Action</option>
+                                        <option value="View">View</option>
+                                        <option value="Edit">Edit</option>
+                                    </select>
+                                </div>
+                                <div class="col-lg-2 mt-4">
+                                    <label class="mb-0 ms-2">From</label>
+                                    <input name="fromDate" id="page_fromDate"
+                                        class="input rounded h-25px datepicker">
+                                </div>
+                                <div class="col-lg-2 mt-4">
+                                    <label class="mb-0 ms-2">To</label>
+                                    <input name="toDate" id="page_toDate" class="input rounded h-25px datepicker">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer p-3">
+
+                            <div class=" mt-2 d-flex justify-content-end">
+                                <button type="button" id="PageResetBtn"
+                                    class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5">
+                                    Reset
+                                    <i class="fa-refresh  fa-solid"></i> </button>
+                                <button type="submit"
+                                    class="submitButton generateBtn h-30px d-flex justify-content-between align-items-center w-95px ms-0">
+                                    Search
+                                    <i class="fa-search  fa-solid"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
                 <div class="row mt-2">
                     <div class="col-sm-5 mt-1 m-t-1">
                         <div class="d-flex justify-content-end exportBtns pe-9">
@@ -169,17 +233,18 @@
                     </div>
                 </div>
                 <div class="table-responsive">
+
                     <table class="table tableStandard mt-2" id="PageLogTable">
                         <thead class="h-20px">
                             <tr>
-                                <th  class="text-center align-middle text-nowrap px-5">No</th>
-                                <th  class="text-center align-middle text-nowrap px-5">Name</th>
-                                <th  class="text-center align-middle text-nowrap px-5">Station</th>
-                                <th  class="text-center align-middle text-nowrap px-5">Module</th>
-                                <th  class="text-center align-middle text-nowrap px-5">URL</th>
-                                <th  class="text-center align-middle text-nowrap px-5">Action</th>
-                                <th  class="text-center align-middle text-nowrap px-5">User Role</th>
-                                <th  class="text-center align-middle text-nowrap px-5">Log Date</th>
+                                <th class="text-center align-middle text-nowrap px-5">No</th>
+                                <th class="text-center align-middle text-nowrap px-5">Name</th>
+                                <th class="text-center align-middle text-nowrap px-5">Station</th>
+                                <th class="text-center align-middle text-nowrap px-5">Module</th>
+                                <th class="text-center align-middle text-nowrap px-5">URL</th>
+                                <th class="text-center align-middle text-nowrap px-5">Action</th>
+                                <th class="text-center align-middle text-nowrap px-5">User Role</th>
+                                <th class="text-center align-middle text-nowrap px-5">Log Date</th>
                             </tr>
 
                         </thead>
@@ -397,6 +462,12 @@
                     MultiSelect2('#user_id')
                     $('#action').select2()
 
+                    MultiSelect2('#page_module_id')
+                    MultiSelect2('#page_user_id')
+                    $('#page_action').select2()
+
+
+
 
                     const allSubModules = $('#sub_module_id option').clone();
 
@@ -574,6 +645,11 @@
                                 url: "{{ route('admin.pageLog.data') }}",
                                 data: {
                                     filter_status: 'Y',
+                                    module_id: $('#page_odule_id').val(),
+                                    user_id: $('#page_user_id').val(),
+                                    action: $('#page_action').val(),
+                                    fromDate: $('#page_fromDate').val(),
+                                    toDate: $('#page_toDate').val(),
                                     _token: $('meta[name="csrf-token"]').attr('content'),
                                 },
                                 type: "POST",
@@ -588,7 +664,7 @@
                                     data: 'name',
                                     class: 'text-nowrap text-start'
                                 },
-                        
+
                                 {
                                     data: 'base',
                                     class: 'text-nowrap text-start'
@@ -644,6 +720,36 @@
                             PageLogDataFetch();
                         }
                     });
+
+                    $('#PageFilterForm').submit(function(e) {
+                        e.preventDefault();
+
+                        var table = $('#PageLogTable').DataTable();
+
+                        if ($.fn.DataTable.isDataTable('#PageLogTable')) {
+                            table.destroy();
+                            $('#PageLogTable tbody').empty();
+                        }
+
+                        PageLogDataFetch();
+
+                    })
+
+                    $('#PageResetBtn').on('click', function() {
+                        $('#PageFilterForm')[0].reset();
+
+                        $('#page_module_id').val('').trigger('change')
+                        $('#page_user_id').val('').trigger('change')
+                        $('#page_action').val('').trigger('change')
+
+                        var table = $('#PageLogTable').DataTable();
+
+                        if ($.fn.DataTable.isDataTable('#PageLogTable')) {
+                            table.destroy();
+                            $('#PageLogTable tbody').empty();
+                        }
+
+                    })
                 })
             </script>
         @endpush

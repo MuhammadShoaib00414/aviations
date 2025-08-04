@@ -12,12 +12,24 @@ use Illuminate\Support\Facades\DB;
 use App\Exports\AirlineDataExport1;
 use App\Exports\MonthlyDataExport2;
 use App\Exports\BillingReportExport;
+use App\Models\Module;
 use Maatwebsite\Excel\Facades\Excel;
 
 class BillingReportController extends Controller
 {
-    public function index2()
+    public function index2(Request $request)
     {
+        // Save User Visit Activity Here
+
+        $module = Module::where('name', 'View 2')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $handling = DB::table('airports')
             ->select('id', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
@@ -255,8 +267,19 @@ class BillingReportController extends Controller
         return response()->json(['data' => $flightsData]);
     }
 
-    public function index()
+    public function index(Request $request)
     {
+        // Save User Visit Activity Here
+
+        $module = Module::where('name', 'View 1')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $handling = DB::table('airports')
             ->select('id', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
