@@ -6196,7 +6196,8 @@ if (!function_exists('flightCreateByFlightInfo')) {
         )
             ->whereNotNull('airline_id')
             ->whereBetween('flight_datetime', [$startDate, $endDate])
-
+            ->whereNotNull('departure_airport_id')
+            ->whereNotNull('arrival_airport_id')
             ->where(function ($query) use ($h_airports) {
                 $query->whereIn('departure_airport_id', $h_airports)
                     ->orWhereIn('arrival_airport_id', $h_airports);
