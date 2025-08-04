@@ -167,7 +167,7 @@
                                 </div>
                                 <div class="col-lg-2 mt-4">
                                     <label class="mb-0 ms-2">Actions</label>
-                                    <select class="input rounded h-25px " id="action" name="page_action">
+                                    <select class="input rounded h-25px " id="page_action" name="action">
                                         <option value="">Select Action</option>
                                         <option value="View">View</option>
                                         <option value="Edit">Edit</option>
@@ -735,7 +735,7 @@
 
                     })
 
-                     $('#PageResetBtn').on('click', function() {
+                    $('#PageResetBtn').on('click', function() {
                         $('#PageFilterForm')[0].reset();
 
                         $('#page_module_id').val('').trigger('change')

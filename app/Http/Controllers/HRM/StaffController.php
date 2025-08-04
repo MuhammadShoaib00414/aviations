@@ -4815,6 +4815,15 @@ class StaffController extends Controller
     public function myDuties(Request $request)
     {
 
+        $module = Module::where('name', 'My Duties Report')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'hr/my-duties-report',
+        ]);
+
         $user_id = Auth::user()->id;
         $employee = Employee::where('user_id', $user_id)->first();
 
@@ -4947,8 +4956,17 @@ class StaffController extends Controller
 
     // Upload Staff
 
-    public function uploadStaff()
+    public function uploadStaff(Request $request)
     {
+        $module = Module::where('name', 'Upload Staff List')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         return view('pages.apps.hr-module.staff-list.upload-staff');
     }
 
@@ -5221,8 +5239,17 @@ class StaffController extends Controller
 
 
 
-    public function MyDutiesReport()
+    public function MyDutiesReport(Request $request)
     {
+
+        $module = Module::where('name', 'My Duties')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         $user_id = Auth::user()->id;
         $employee = Employee::where('user_id', $user_id)->first();
@@ -5424,6 +5451,16 @@ class StaffController extends Controller
                 'flasher' => Flasher::render(),
             ]);
         }
+
+
+        $module = Module::where('name', 'Load And Publish')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'My-duties/custome-range/' . $request->fromDate . '-' . $request->toDate,
+        ]);
 
         $user_id = Auth::user()->id;
         $employee = Employee::where('user_id', $user_id)->first();

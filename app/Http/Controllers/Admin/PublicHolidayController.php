@@ -17,8 +17,17 @@ class PublicHolidayController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $module = Module::where('name', 'Public Holiday')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $publicHolidays = PublicHoliday::orderBy('name', 'asc')->get();
         $airports = Airport::where('handling_airport', 1)->get();
         return view('pages.apps.public-holiday.publicholiday', compact('publicHolidays', 'airports'));

@@ -2140,6 +2140,15 @@ class RosterController extends Controller
 
         $rosterdata = RosterService::with('roster')->get();
 
+        $module = Module::where('name', 'Load And Publish')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         // Check if a key is provided in the request
         if ($request->has('key')) {
             try {

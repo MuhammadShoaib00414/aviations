@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\LeaveHierarchy;
 use App\Models\Department;
+use App\Models\Module;
 use App\Models\Position;
 
 
@@ -15,8 +16,17 @@ class LeaveHierarchyController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+
+        $module = Module::where('name', 'Leave Hierarchy')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         // $positions = Position::with('department', 'employees')->get();
         // $departments = Department::all(); // Assuming you need to pass departments for the dropdown
