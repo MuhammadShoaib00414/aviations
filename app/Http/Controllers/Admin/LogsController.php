@@ -284,8 +284,7 @@ class LogsController extends Controller
             $employee = Employee::where('user_id', $user->id)->with('airport')->first();
 
             return [
-                'first_name' => $employee->first_name ? ucwords($employee->first_name) : '-',
-                'last_name' => $employee->last_name ? ucwords($employee->last_name) : '-',
+                'name' => $employee->name ? ucwords($employee->name) : '-',
                 'base' => $employee?->airport?->iata_code ?? '-',
                 'module' => $mainModule->subname ? ucwords($mainModule->subname) : '-',
                 'path' => $log->path ? '/' . $log->path : '-',

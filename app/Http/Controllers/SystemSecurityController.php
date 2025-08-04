@@ -10,36 +10,43 @@ class SystemSecurityController extends Controller
 {
     public function index()
     {
+
         $thirtyMinutesAgo = now()->subMinutes(30);
-        
+
         $loginLocations = DB::table('user_logs as l1')
             ->join('users', 'l1.user_id', '=', 'users.id')
             ->select(
+                'l1.id',
+                'l1.user_id',
                 'l1.latitude',
                 'l1.longitude',
                 'l1.ip_address',
                 'l1.created_at',
                 'l1.event',
+                'l1.city',
+                'l1.country',
                 'users.name as user_name',
                 DB::raw('(
-                    SELECT event 
-                    FROM user_logs as l2 
-                    WHERE l2.user_id = l1.user_id 
-                    ORDER BY l2.created_at DESC 
-                    LIMIT 1
-                ) as last_event')
+                SELECT event
+                FROM user_logs as l2
+                WHERE l2.user_id = l1.user_id
+                ORDER BY l2.created_at DESC
+                LIMIT 1
+            ) as last_event')
             )
             ->whereNotNull('l1.latitude')
             ->whereNotNull('l1.longitude')
             ->where(function($query) use ($thirtyMinutesAgo) {
                 $query->where('l1.event', '=', 'login')
-                      ->orWhere(function($q) use ($thirtyMinutesAgo) {
-                          $q->where('l1.event', '=', 'logout')
+                    ->orWhere(function($q) use ($thirtyMinutesAgo) {
+                        $q->where('l1.event', '=', 'logout')
                             ->where('l1.created_at', '>=', $thirtyMinutesAgo);
-                      });
+                    });
             })
+            ->orderBy('l1.created_at', 'desc')
             ->get();
-                
+
+
         return view('pages.apps.security.security-dashboard', compact('loginLocations'));
     }
 

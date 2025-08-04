@@ -25,6 +25,7 @@ use Spatie\Permission\Models\Role as ModelsRole;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
+use Stevebauman\Location\Facades\Location;
 
 class UserManagementController extends Controller
 {
@@ -894,7 +895,8 @@ class UserManagementController extends Controller
             }
         } elseif ($action === 'Delete session') {
             try {
-                $this->deleteUserSessions($employee);
+                $user_id = $employee->user_id ?? null;
+                $this->deleteUserSessions($user_id, $request);
                 Flasher::addSuccess('User logged out from all sessions');
             } catch (\Exception $e) {
                 Flasher::addError($e->getMessage());
@@ -981,23 +983,52 @@ class UserManagementController extends Controller
             })
             ->get();
 
+//        dd($loginLocations);
+
         return view('login-map', compact('loginLocations'));
     }
 
 
-    private function deleteUserSessions($employee)
+    public function deleteUserSessions($user_id, $request)
     {
-        $user = $employee->user;
+        // Find all sessions in DB
+        if ($user_id) {
+            DB::table('sessions')->where('user_id', $user_id)->delete();
 
-        if ($user) {
-            // Delete only sessions belonging to the specific user
-            DB::table('sessions')->where('user_id', $user->id)->delete();
+//            $ip = request()->ip();
+//
+//
+//            $location = Location::get($ip);
+//
+//            DB::table('user_logs')->insert([
+//                'user_id' => $user_id,
+//                'event' => 'logout',  // Make sure this is exactly 'logout'
+//                'ip_address' => $ip,
+//                'latitude' => $location ? $location->latitude : null,
+//                'longitude' => $location ? $location->longitude : null,
+//                'city' => $location ? $location->cityName : null,
+//                'country' => $location ? $location->countryName : null,
+//                'created_at' => now()
+//            ]);
 
             return true;
         }
 
-        throw new \Exception("User not found.");
     }
+
+//    private function deleteUserSessions($employee)
+//    {
+//        $user = $employee->user;
+//
+//        if ($user) {
+//            // Delete only sessions belonging to the specific user
+//            DB::table('sessions')->where('user_id', $user->id)->delete();
+//
+//            return true;
+//        }
+//
+//        throw new \Exception("User not found.");
+//    }
 
     private function blockUserIp($employee, $request)
     {

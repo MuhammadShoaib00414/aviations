@@ -1,10 +1,13 @@
 <x-default-layout>
     @section('title')
-    Security Dashboard
+        Security Dashboard
     @endsection
     <?php
     // dd($loginLocations);
     ?>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+
     <style>
         .card-primary.card-outline {
             border-top: 3px solid #007bff;
@@ -81,22 +84,22 @@
             position: relative;
         }
 
-        .small-box>.inner {
+        .small-box > .inner {
             padding: 10px;
         }
 
-        .small-box .icon>i.fa,
-        .small-box .icon>i.fab,
-        .small-box .icon>i.fad,
-        .small-box .icon>i.fal,
-        .small-box .icon>i.far,
-        .small-box .icon>i.fas,
-        .small-box .icon>i.ion {
+        .small-box .icon > i.fa,
+        .small-box .icon > i.fab,
+        .small-box .icon > i.fad,
+        .small-box .icon > i.fal,
+        .small-box .icon > i.far,
+        .small-box .icon > i.fas,
+        .small-box .icon > i.ion {
             font-size: 70px;
             top: 20px;
         }
 
-        .small-box .icon>i {
+        .small-box .icon > i {
             font-size: 90px;
             position: absolute;
             right: 15px;
@@ -109,7 +112,7 @@
             font-weight: 900;
         }
 
-        .small-box>.small-box-footer {
+        .small-box > .small-box-footer {
             background-color: rgba(0, 0, 0, .1);
             color: rgba(255, 255, 255, .8);
             display: block;
@@ -120,17 +123,34 @@
             z-index: 10;
         }
 
-        #map {
-            height: 500px;
-        }
+        /*#map {*/
+        /*    height: 500px;*/
+        /*}*/
 
+        /*.legend {*/
+        /*    padding: 10px;*/
+        /*    background: white;*/
+        /*    border-radius: 5px;*/
+        /*    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);*/
+        /*}*/
+
+        /*.legend i {*/
+        /*    width: 18px;*/
+        /*    height: 18px;*/
+        /*    float: left;*/
+        /*    margin-right: 8px;*/
+        /*    opacity: 0.7;*/
+        /*}*/
+
+        #map { height: 600px; width: 100%; }
         .legend {
             padding: 10px;
             background: white;
+            background: rgba(255,255,255,0.8);
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
             border-radius: 5px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            line-height: 1.5;
         }
-
         .legend i {
             width: 18px;
             height: 18px;
@@ -139,6 +159,8 @@
             opacity: 0.7;
         }
     </style>
+
+
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -222,14 +244,14 @@
                 <div class="data-table table-responsive">
                     <table class="table dataTable no-footer mt-4 tableStandard" id="login-table">
                         <thead>
-                            <tr>
-                                <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                                <th class="text-center align-middle text-nowrap px-5">Username</th>
-                                <th class="text-center align-middle text-nowrap px-5">IP Address</th>
-                                <th class="text-center align-middle text-nowrap px-5">Date & Time</th>
-                                <th class="text-center align-middle text-nowrap px-5">Login Status</th>
-                                <th class="text-center align-middle text-nowrap px-5">Action</th>
-                            </tr>
+                        <tr>
+                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                            <th class="text-center align-middle text-nowrap px-5">Username</th>
+                            <th class="text-center align-middle text-nowrap px-5">IP Address</th>
+                            <th class="text-center align-middle text-nowrap px-5">Date & Time</th>
+                            <th class="text-center align-middle text-nowrap px-5">Login Status</th>
+                            <th class="text-center align-middle text-nowrap px-5">Action</th>
+                        </tr>
                         </thead>
                     </table>
                 </div>
@@ -244,14 +266,14 @@
                 <div class="data-table table-responsive">
                     <table class="table dataTable no-footer mt-4 tableStandard" id="logout-table">
                         <thead>
-                            <tr>
-                                <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                                <th class="text-center align-middle text-nowrap px-5">Username</th>
-                                <th class="text-center align-middle text-nowrap px-5">IP Address</th>
-                                <th class="text-center align-middle text-nowrap px-5">Date & Time</th>
-                                <th class="text-center align-middle text-nowrap px-5">Logout Status</th>
-                                <th class="text-center align-middle text-nowrap px-5">Action</th>
-                            </tr>
+                        <tr>
+                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                            <th class="text-center align-middle text-nowrap px-5">Username</th>
+                            <th class="text-center align-middle text-nowrap px-5">IP Address</th>
+                            <th class="text-center align-middle text-nowrap px-5">Date & Time</th>
+                            <th class="text-center align-middle text-nowrap px-5">Logout Status</th>
+                            <th class="text-center align-middle text-nowrap px-5">Action</th>
+                        </tr>
                         </thead>
                     </table>
                 </div>
@@ -261,166 +283,285 @@
 
     </div>
     @push('scripts')
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-    <script>
-        $('#login-table').DataTable({
-            processing: true,
-            serverSide: true,
-            ajax: "{{ route('admin.security.login-data') }}",
-            columns: [{
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"/>
+        <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+        <script>
+            $('#login-table').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('admin.security.login-data') }}",
+                columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
                     orderable: false,
                     searchable: false
                 },
-                {
-                    data: 'user_name',
-                    name: 'user_name'
-                },
-                {
-                    data: 'ip_address',
-                    name: 'ip_address'
-                },
-                {
-                    data: 'created_at',
-                    name: 'created_at'
-                },
-                {
-                    data: 'login_status',
-                    name: 'login_status'
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    orderable: false,
-                    searchable: false
-                }
-            ]
-        });
+                    {
+                        data: 'user_name',
+                        name: 'user_name'
+                    },
+                    {
+                        data: 'ip_address',
+                        name: 'ip_address'
+                    },
+                    {
+                        data: 'created_at',
+                        name: 'created_at'
+                    },
+                    {
+                        data: 'login_status',
+                        name: 'login_status'
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
 
-        $('#logout-table').DataTable({
-            processing: true,
-            serverSide: true,
-            ajax: "{{ route('admin.security.logout-data') }}",
-            columns: [{
+            $('#logout-table').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('admin.security.logout-data') }}",
+                columns: [{
                     data: 'DT_RowIndex',
                     name: 'DT_RowIndex',
                     orderable: false,
                     searchable: false
                 },
-                {
-                    data: 'user_name',
-                    name: 'user_name'
-                },
-                {
-                    data: 'ip_address',
-                    name: 'ip_address'
-                },
-                {
-                    data: 'created_at',
-                    name: 'created_at'
-                },
-                {
-                    data: 'logout_status',
-                    name: 'logout_status'
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    orderable: false,
-                    searchable: false
+                    {
+                        data: 'user_name',
+                        name: 'user_name'
+                    },
+                    {
+                        data: 'ip_address',
+                        name: 'ip_address'
+                    },
+                    {
+                        data: 'created_at',
+                        name: 'created_at'
+                    },
+                    {
+                        data: 'logout_status',
+                        name: 'logout_status'
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            {{--var loginLocations = @json($loginLocations);--}}
+            {{--var map = L.map('map').setView([0, 0], 2);--}}
+            {{--L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);--}}
+
+            {{--var greenIcon = L.icon({--}}
+            {{--    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',--}}
+            {{--    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',--}}
+            {{--    iconSize: [25, 41],--}}
+            {{--    iconAnchor: [12, 41],--}}
+            {{--    popupAnchor: [1, -34],--}}
+            {{--    shadowSize: [41, 41]--}}
+            {{--});--}}
+
+            {{--var redIcon = L.icon({--}}
+            {{--    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',--}}
+            {{--    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',--}}
+            {{--    iconSize: [25, 41],--}}
+            {{--    iconAnchor: [12, 41],--}}
+            {{--    popupAnchor: [1, -34],--}}
+            {{--    shadowSize: [41, 41]--}}
+            {{--});--}}
+
+            {{--// Group locations by user and get only the latest entry--}}
+            {{--var userLatestLocations = {};--}}
+            {{--var markers = {};--}}
+
+            {{--loginLocations.forEach(function(location) {--}}
+            {{--    var locationDate = new Date(location.created_at);--}}
+
+            {{--    if (!userLatestLocations[location.user_name] ||--}}
+            {{--        locationDate > new Date(userLatestLocations[location.user_name].created_at)) {--}}
+            {{--        userLatestLocations[location.user_name] = location;--}}
+            {{--    }--}}
+            {{--});--}}
+
+            {{--// Add markers for latest location of each user--}}
+            {{--Object.values(userLatestLocations).forEach(function(location) {--}}
+            {{--    var isLoggedIn = location.last_event === 'login';--}}
+
+            {{--    var marker = L.marker([location.latitude, location.longitude], {--}}
+            {{--            icon: isLoggedIn ? greenIcon : redIcon--}}
+            {{--        })--}}
+            {{--        .bindPopup(--}}
+            {{--            '<b>User:</b> ' + location.user_name +--}}
+            {{--            '<br><b>Status:</b> ' + (isLoggedIn ? 'Online' : 'Offline') +--}}
+            {{--            '<br><b>Last Activity:</b> ' + new Date(location.created_at).toLocaleString() +--}}
+            {{--            '<br><b>Last Event:</b> ' + location.last_event--}}
+            {{--        )--}}
+            {{--        .addTo(map);--}}
+
+            {{--    markers[location.user_name] = {--}}
+            {{--        marker: marker,--}}
+            {{--        timestamp: new Date(location.created_at),--}}
+            {{--        status: location.last_event--}}
+            {{--    };--}}
+            {{--});--}}
+
+            {{--// Add legend--}}
+            {{--var legend = L.control({--}}
+            {{--    position: 'bottomright'--}}
+            {{--});--}}
+            {{--legend.onAdd = function(map) {--}}
+            {{--    var div = L.DomUtil.create('div', 'legend');--}}
+            {{--    div.innerHTML =--}}
+            {{--        '<i style="background: #72b026"></i> Online Users<br>' +--}}
+            {{--        '<i style="background: #d43e2a"></i> Offline Users (Last 30 min)';--}}
+            {{--    return div;--}}
+            {{--};--}}
+            {{--legend.addTo(map);--}}
+
+            {{--// Auto-center map--}}
+            {{--if (Object.keys(userLatestLocations).length > 0) {--}}
+            {{--    var bounds = L.latLngBounds(Object.values(userLatestLocations).map(loc => [loc.latitude, loc.longitude]));--}}
+            {{--    map.fitBounds(bounds);--}}
+            {{--}--}}
+
+            {{--// Remove offline markers after 30 minutes--}}
+            {{--setInterval(function() {--}}
+            {{--    var now = new Date();--}}
+            {{--    var thirtyMinutesAgo = new Date(now.getTime() - (30 * 60 * 1000));--}}
+
+            {{--    Object.entries(markers).forEach(function([username, data]) {--}}
+            {{--        if (data.status === 'logout' && data.timestamp < thirtyMinutesAgo) {--}}
+            {{--            map.removeLayer(data.marker);--}}
+            {{--            delete markers[username];--}}
+            {{--        }--}}
+            {{--    });--}}
+            {{--}, 60000); // Check every minute--}}
+        </script>
+
+        <script>
+            var loginLocations = @json($loginLocations);
+            var map = L.map('map').setView([0, 0], 2);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+            // Custom icons
+            var greenIcon = L.icon({
+                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize: [41, 41]
+            });
+
+            var redIcon = L.icon({
+                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+                shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize: [41, 41]
+            });
+
+            // Group locations by coordinates
+            var locationGroups = {};
+
+            loginLocations.forEach(function(location) {
+                var locationKey = location.latitude + ',' + location.longitude;
+
+                if (!locationGroups[locationKey]) {
+                    locationGroups[locationKey] = {
+                        latitude: location.latitude,
+                        longitude: location.longitude,
+                        city: location.city,
+                        country: location.country,
+                        users: [],
+                        hasOnlineUser: false
+                    };
                 }
-            ]
-        });
-        var loginLocations = @json($loginLocations);
-        var map = L.map('map').setView([0, 0], 2);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
 
-        var greenIcon = L.icon({
-            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
-            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-            iconSize: [25, 41],
-            iconAnchor: [12, 41],
-            popupAnchor: [1, -34],
-            shadowSize: [41, 41]
-        });
+                // Check if user already exists in this location group
+                var userExists = locationGroups[locationKey].users.some(user => user.user_id === location.user_id);
 
-        var redIcon = L.icon({
-            iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
-            shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-            iconSize: [25, 41],
-            iconAnchor: [12, 41],
-            popupAnchor: [1, -34],
-            shadowSize: [41, 41]
-        });
+                if (!userExists) {
+                    locationGroups[locationKey].users.push({
+                        user_id: location.user_id,
+                        name: location.user_name,
+                        last_event: location.last_event,
+                        created_at: location.created_at,
+                        ip_address: location.ip_address
+                    });
 
-        // Group locations by user and get only the latest entry
-        var userLatestLocations = {};
-        var markers = {};
-
-        loginLocations.forEach(function(location) {
-            var locationDate = new Date(location.created_at);
-
-            if (!userLatestLocations[location.user_name] ||
-                locationDate > new Date(userLatestLocations[location.user_name].created_at)) {
-                userLatestLocations[location.user_name] = location;
-            }
-        });
-
-        // Add markers for latest location of each user
-        Object.values(userLatestLocations).forEach(function(location) {
-            var isLoggedIn = location.last_event === 'login';
-
-            var marker = L.marker([location.latitude, location.longitude], {
-                    icon: isLoggedIn ? greenIcon : redIcon
-                })
-                .bindPopup(
-                    '<b>User:</b> ' + location.user_name +
-                    '<br><b>Status:</b> ' + (isLoggedIn ? 'Online' : 'Offline') +
-                    '<br><b>Last Activity:</b> ' + new Date(location.created_at).toLocaleString() +
-                    '<br><b>Last Event:</b> ' + location.last_event
-                )
-                .addTo(map);
-
-            markers[location.user_name] = {
-                marker: marker,
-                timestamp: new Date(location.created_at),
-                status: location.last_event
-            };
-        });
-
-        // Add legend
-        var legend = L.control({
-            position: 'bottomright'
-        });
-        legend.onAdd = function(map) {
-            var div = L.DomUtil.create('div', 'legend');
-            div.innerHTML =
-                '<i style="background: #72b026"></i> Online Users<br>' +
-                '<i style="background: #d43e2a"></i> Offline Users (Last 30 min)';
-            return div;
-        };
-        legend.addTo(map);
-
-        // Auto-center map
-        if (Object.keys(userLatestLocations).length > 0) {
-            var bounds = L.latLngBounds(Object.values(userLatestLocations).map(loc => [loc.latitude, loc.longitude]));
-            map.fitBounds(bounds);
-        }
-
-        // Remove offline markers after 30 minutes
-        setInterval(function() {
-            var now = new Date();
-            var thirtyMinutesAgo = new Date(now.getTime() - (30 * 60 * 1000));
-
-            Object.entries(markers).forEach(function([username, data]) {
-                if (data.status === 'logout' && data.timestamp < thirtyMinutesAgo) {
-                    map.removeLayer(data.marker);
-                    delete markers[username];
+                    if (location.last_event === 'login') {
+                        locationGroups[locationKey].hasOnlineUser = true;
+                    }
                 }
             });
-        }, 60000); // Check every minute
-    </script>
+
+            // Add markers for each location group
+            Object.values(locationGroups).forEach(function(location) {
+                // Sort users by latest activity
+                location.users.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+                // Create popup content
+                var popupContent = `<div style="max-width: 250px;">
+        <b>Location:</b> ${location.city || 'Unknown'}, ${location.country || 'Unknown'}<br><br>
+        <b>Users at this location (${location.users.length}):</b><ul style="padding-left: 15px; margin: 5px 0;">`;
+
+                location.users.forEach(function(user) {
+                    var status = user.last_event === 'login' ?
+                        '<span style="color: green;">Online</span>' :
+                        '<span style="color: red;">Offline</span>';
+
+                    popupContent += `<li style="margin-bottom: 3px;">
+            <b>${user.name}</b> - ${status}<br>
+            <small>Last activity: ${new Date(user.created_at).toLocaleString()}</small>
+            </li>`;
+                });
+
+                popupContent += `</ul></div>`;
+
+                // Create marker
+                var marker = L.marker([location.latitude, location.longitude], {
+                    icon: location.hasOnlineUser ? greenIcon : redIcon
+                })
+                    .bindPopup(popupContent)
+                    .addTo(map);
+            });
+
+            // Add legend
+            var legend = L.control({ position: 'bottomright' });
+            legend.onAdd = function(map) {
+                var div = L.DomUtil.create('div', 'legend');
+                div.innerHTML = `
+                <i style="background: #72b026"></i> Online Users<br>
+                <i style="background: #d43e2a"></i> Offline Users (Last 30 min)`;
+                return div;
+            };
+            legend.addTo(map);
+
+            // Auto-center map with all markers
+            if (Object.keys(locationGroups).length > 0) {
+                var bounds = L.latLngBounds(Object.values(locationGroups).map(loc => [loc.latitude, loc.longitude]));
+                map.fitBounds(bounds, { padding: [50, 50] });
+            }
+
+            // Function to update marker status
+            function updateMarkerStatus() {
+                Object.values(locationGroups).forEach(function(location) {
+                    location.hasOnlineUser = location.users.some(user => user.last_event === 'login');
+                });
+            }
+        </script>
+
+
+
+
     @endpush
 </x-default-layout>

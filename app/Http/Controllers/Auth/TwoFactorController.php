@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use GuzzleHttp\Client;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use ipinfo\ipinfo\IPinfo;
 use App\Models\UserDevice;
 use Illuminate\Support\Str;
@@ -50,9 +52,16 @@ class TwoFactorController extends Controller
 
 
         if ($user && Hash::check($request->password, $user->password)) {
-            Auth::login($user);
+
             $reply  =   1;
-            
+
+
+
+             $userIp = $request->ip();
+//            $userIp = '39.63.242.174';
+
+
+            Auth::login($user);
             $fingerprintdata = app(DeviceFingerprintService::class)->createFingerprint($request);
             $fingerprint = $fingerprintdata['fingerprint'];
             // Check if this fingerprint already exists for the current user
@@ -60,7 +69,7 @@ class TwoFactorController extends Controller
             ->where('device_fingerprint', $fingerprint)
             ->whereNull('deleted_at')
             ->first();
-            
+
             if ($existingDevice) {
                 if ($existingDevice->device_approved) {
                     $reply  =   1;
@@ -72,12 +81,12 @@ class TwoFactorController extends Controller
                     session()->put('lastVisited', $lastVisited);
                     $controller = app(\App\Http\Controllers\NotificationController::class);
                     $response = $controller->getUserNotifications(); // this returns a JsonResponse
-                    
+
                     // $notifications = $response->getData();
-                    
+
                     // session()->put('general_notifications', $notifications->general);
                     // session()->put('flight_notifications', $notifications->flight);
-                    
+
                     $unreadCount = Notification::where('user_id', auth()->id())
                         ->whereNull('read_at') // Only count unread notifications
                         ->count();
@@ -110,7 +119,7 @@ class TwoFactorController extends Controller
             session(['fingerprint' => $fingerprint]);
             session(['login_time' => now()]);
 
-          
+
 
         } else {
             $msg    =   "Invalid login credentials.";
@@ -127,12 +136,14 @@ class TwoFactorController extends Controller
         // Return error if login credentials are invalid
         // return redirect()->back()->withErrors(['email' => 'Invalid login credentials.']);
     }
+
+
     protected function generateDeviceName($platformData)
     {
         $browser = $platformData['browser'];
         $platform = $platformData['simplified_platform'];
         $type = $platformData['device_type'];
-        
+
         return ucfirst($platform) . ' ' . ucfirst($type) . ' on ' . $browser;
     }
 

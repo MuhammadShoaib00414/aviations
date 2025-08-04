@@ -172,19 +172,16 @@
                     <table class="table tableStandard mt-2" id="PageLogTable">
                         <thead class="h-20px">
                             <tr>
-                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">No</th>
-                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">First Name</th>
-                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Last Name</th>
-                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Base</th>
-                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Module</th>
-                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">URL</th>
-                                <th colspan="2" class="text-center align-middle text-nowrap px-5">Required</th>
-                                <th rowspan="2" class="text-center align-middle text-nowrap px-5">Log Date</th>
+                                <th  class="text-center align-middle text-nowrap px-5">No</th>
+                                <th  class="text-center align-middle text-nowrap px-5">Name</th>
+                                <th  class="text-center align-middle text-nowrap px-5">Station</th>
+                                <th  class="text-center align-middle text-nowrap px-5">Module</th>
+                                <th  class="text-center align-middle text-nowrap px-5">URL</th>
+                                <th  class="text-center align-middle text-nowrap px-5">Action</th>
+                                <th  class="text-center align-middle text-nowrap px-5">User Role</th>
+                                <th  class="text-center align-middle text-nowrap px-5">Log Date</th>
                             </tr>
-                            <tr>
-                                <th class="text-center align-middle text-nowrap px-5">Permissions</th>
-                                <th class="text-center align-middle text-nowrap px-5">User Role</th>
-                            </tr>
+
                         </thead>
                         <tbody>
                             {{-- <tr>
@@ -588,13 +585,10 @@
                                     // class: 'fw-bold'
                                 },
                                 {
-                                    data: 'first_name',
+                                    data: 'name',
                                     class: 'text-nowrap text-start'
                                 },
-                                {
-                                    data: 'last_name',
-                                    class: 'text-nowrap text-start'
-                                },
+                        
                                 {
                                     data: 'base',
                                     class: 'text-nowrap text-start'
