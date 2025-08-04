@@ -821,6 +821,123 @@ jQuery('.custom_date_selector').on('click', function(e) {
 
             let formattedStartDate = formatDateString(start_date);
             let formattedEndDate = formatDateString(end_date);
+            timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
+            timeline.redraw();
+            var request, loading = $("#loading-fleetwatch-data");
+            var requestData = {
+                type: "GET",
+                dataType: "JSON",
+                url: baseUrl + "/api/staff-sequence/ajax-get-range",
+                data: {
+                    start_date: formattedStartDate,
+                    end_date: formattedEndDate,
+                    airline: airline,
+                    airport: airport,
+                    group_id: group_id
+                }
+            };
+            // $('#loader').hide();
+            request = $.ajax(requestData);
+            request.done(function(data) {
+                if (typeof data.success !== "undefined") {
+
+                    var flights = [],
+                        flightItem, maintenanceItem, flt, jsonData = data.jsonData,
+                        flight_message = data.flight_messages,
+                        flight_message = data.flight_messages;
+
+                    flights = prepareDataForTimeline(jsonData, true);
+                    timeline.setData(flights);
+                    timeline.redraw();
+                    updateFlightTracker(data);
+
+                }
+                $('#loader').hide();
+                handleDragAndDropSequenceBar(".timeline-event");
+                handleDragAndDropSidebar(".timeline-groups-text");
+                handleTooltip();
+
+                // setTimeout(() => {
+                //     toggleClassOnScrollDirection({
+                //         selector: '.crName2',
+                //         className: '_',
+                //         threshold: 220
+                //     });
+                //     toggleClassOnScrollDirection({
+                //         selector: '.s1',
+                //         className: '_',
+                //         threshold: 220
+                //     });
+                // }, 2000);
+            });
+            request.fail(function(jqXHR, textStatus) {
+                $('#loader').hide();
+                showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+            });
+            request.always(function() {
+                loading.delay(2000).fadeOut(500);
+            });
+        }
+       function customMethodDrag(date, airline = [], airport = 0, group_id = 0) {
+            $('#flightMessages').find('tbody').empty();
+
+            const timeObj = timeline.getVisibleChartRange();
+            const momentTimelineStart = moment(timeObj.start);
+            const timelineDate = momentTimelineStart.format("DD-MMM-YYYY");
+
+            let momentStart;
+
+            if (cachedBaseDate !== date) {
+                cachedBaseDate = date;
+
+                const formattedDate = moment(date).format("DD-MMM-YYYY");
+                momentStart = moment(formattedDate + ' ' + momentTimelineStart.format("HH:mm:ss"), "DD-MMM-YYYY HH:mm:ss");
+
+                console.log("🟢 Date changed or first load — using provided date:", formattedDate);
+            } else {
+                momentStart = momentTimelineStart;
+                console.log("🟡 Same date — using timeline scroll date:", timelineDate);
+            }
+
+            const start_date = momentStart.format("DD-MMM-YYYY HH:mm:ss");
+
+            // Calculate end date
+            const timeline_range = document.getElementById('timeline_range').value;
+            let end_date;
+
+            if (timeline_range == 12) {
+                end_date = momentStart.clone().add(12, 'hours');
+            } else if (timeline_range == 16) {
+                end_date = momentStart.clone().add(16, 'hours');
+            } else {
+                end_date = momentStart.clone().add(1, 'day');
+            }
+
+            console.log("Start Date:", start_date);
+            console.log("End Date:", end_date.format("DD-MMM-YYYY HH:mm:ss"));
+
+            // if (timeline_range === 12) {
+            //     start_date = `${timelineBaseDate} 00:00:00`;
+            //     end_date = `${timelineBaseDate} 11:59:59`;
+            // } else if (timeline_range === 16) {
+            //     start_date = `${timelineBaseDate} 00:00:00`;
+            //     end_date = `${timelineBaseDate} 15:59:59`;
+            // }
+
+
+            // let start_date = date + " 00:00:00";
+            // let end_date = date + " 23:59:59";
+
+            // if (staff_timeline_range === 12) {
+            //     start_date = date + " 00:00:00";
+            //     end_date = date + " 11:59:59";
+            // } else if (staff_timeline_range === 16) {
+            //     start_date = date + " 00:00:00";
+            //     end_date = date + " 15:59:59";
+            // }
+
+            let formattedStartDate = formatDateString(start_date);
+            let formattedEndDate = formatDateString(end_date);
             // timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
             // timeline.redraw();
             // var request, loading = $("#loading-fleetwatch-data");
@@ -878,7 +995,6 @@ jQuery('.custom_date_selector').on('click', function(e) {
                 loading.delay(2000).fadeOut(500);
             });
         }
-
         function _date_format(dateString) {
             const date = new Date(dateString);
             const year = date.getFullYear();
@@ -1315,7 +1431,7 @@ jQuery('.custom_date_selector').on('click', function(e) {
                                         const inputDate = $(".dateFilter").val();
                                         const airlines = $('#airline').val();
                                         const airport = $('#airport').val();
-                                        customMethod(inputDate, airlines, airport);
+                                        customMethodDrag(inputDate, airlines, airport);
                                         renderFlasher(
                                             'success', // Type (success/error/warning/info)
                                             'Success', // Title
