@@ -1808,7 +1808,6 @@ class StaffWatchController extends Controller
                     </div>"
                         ];
                     $is_unassigned = false;
-
                     }
                 }
             }
