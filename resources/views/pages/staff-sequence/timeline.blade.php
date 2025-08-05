@@ -1486,22 +1486,75 @@
                                 type: "POST",
                                 url,
                                 data: commonPayload,
+                                // success: function(response) {
+                                //     if (response.success) {
+                                //         const inputDate = $(".dateFilter").val();
+                                //         const airlines = $('#airline').val();
+                                //         const airport = $('#airport').val();
+                                //         customMethodDrag(inputDate, airlines, airport);
+                                //         renderFlasher(
+                                //             'success', // Type (success/error/warning/info)
+                                //             'Success', // Title
+                                //             `${response.message}` // Message
+                                //         );
+                                //     } else {
+                                //         // toastr.error(`${response.message}`);
+                                //             renderFlasher(
+                                //             'warning', // Type (success/error/warning/info)
+                                //             'Warning', // Title
+                                //             `${response.message}` // Message
+                                //         );
+                                //     }
+                                //     $('#loader').hide();
+                                // }
                                 success: function(response) {
-                                    if (response.success) {
-                                        const inputDate = $(".dateFilter").val();
-                                        const airlines = $('#airline').val();
-                                        const airport = $('#airport').val();
-                                        customMethodDrag(inputDate, airlines, airport);
-                                        renderFlasher(
-                                            'success', // Type (success/error/warning/info)
-                                            'Success', // Title
-                                            `${response.message}` // Message
-                                        );
-                                    } else {
-                                        toastr.error(`${response.message}`);
-                                    }
-                                    $('#loader').hide();
-                                },
+    if (response.success) {
+        const inputDate = $(".dateFilter").val();
+        const airlines = $('#airline').val();
+        const airport = $('#airport').val();
+        customMethodDrag(inputDate, airlines, airport);
+        renderFlasher('success', 'Success', `${response.message}`);
+    } else if (response.warning) {
+        // Show confirmation dialog
+        if (confirm(response.message)) {
+            // User clicked YES -> force the request
+            commonPayload.force = true;
+
+            $.ajax({
+                type: "POST",
+                url,
+                data: commonPayload,
+                success: function(response) {
+                    if (response.success) {
+                        const inputDate = $(".dateFilter").val();
+                        const airlines = $('#airline').val();
+                        const airport = $('#airport').val();
+                        customMethodDrag(inputDate, airlines, airport);
+                        renderFlasher('success', 'Success', `${response.message}`);
+                    } else {
+                        renderFlasher('error', 'Error', `${response.message}`);
+                    }
+                    $('#loader').hide();
+                },
+                error: function() {
+                    toastr.error("Error", "Service Doesnot Match", 'Error');
+                    $('#loader').hide();
+                    $("#btn_go_to_date").click();
+                }
+            });
+        } else {
+            renderFlasher('info', 'Cancelled', 'Operation cancelled by user.');
+            const inputDate = $(".dateFilter").val();
+            const airlines = $('#airline').val();
+            const airport = $('#airport').val();
+            customMethodDrag(inputDate, airlines, airport);
+            $('#loader').hide();
+        }
+    } else {
+        renderFlasher('error', 'Error', `${response.message}`);
+        $('#loader').hide();
+    }
+},
                                 error: function() {
                                     toastr.error("Error", "Service Doesnot Match", 'Error');
                                     $('#loader').hide();
