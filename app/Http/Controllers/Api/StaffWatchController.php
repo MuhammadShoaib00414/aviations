@@ -26,9 +26,10 @@ use Illuminate\Support\Facades\DB;
 use App\Models\HRM\StaffAirlineSla;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+use App\Services\SlaDurationService;
+
+
 use Illuminate\Support\Facades\Auth;
-
-
 use App\Models\Admin\FlightSequences;
 use Illuminate\Support\Facades\Crypt;
 use App\Models\HRM\RosterServiceClient;
@@ -1776,13 +1777,13 @@ class StaffWatchController extends Controller
                         </div>
                     </div>"
                                 ];
-                    $is_unassigned = false;
+                                $is_unassigned = false;
                             }
                         }
                     } else {
-                        $currentDay = strtolower(Carbon::parse($startDate)->format('l')); 
+                        $currentDay = strtolower(Carbon::parse($startDate)->format('l'));
                         if (strtolower($not_avilable->days) !== $currentDay) {
-                            continue; 
+                            continue;
                         }
                         $na_start_time = Carbon::parse($not_avilable->from ?? '00:00:00');
                         $na_end_time = Carbon::parse($not_avilable->to ?? '23:59:00');
@@ -1808,7 +1809,7 @@ class StaffWatchController extends Controller
                         </div>
                     </div>"
                         ];
-                    $is_unassigned = false;
+                        $is_unassigned = false;
                     }
                 }
             }
@@ -3986,27 +3987,56 @@ class StaffWatchController extends Controller
         }
     }
 
-    public function sequenceServiceDragLine(Request $request)
+    public function sequenceServiceDragLine(Request $request, SlaDurationService $slaDurationService)
     {
-        // dd($request->all());
         $request->validate([
             'employee_id'        => 'required',
             'staff_sequences'    => 'required|exists:staff_sequences,id',
         ]);
+
         $employee_id         = $request->get('employee_id');
         $staff_sequences_id  = $request->get('staff_sequences');
-        $data = StaffSequence::where('id', $staff_sequences_id)->first(['date', 'airport_id']);
+        $data = StaffSequence::where('id', $staff_sequences_id)->first(['date', 'airport_id', 'sla_time_in', 'sla_time_out']);
+
+        $row = $employee_id;
+
+        $result = $slaDurationService->calculateTotalDurationWithNewSla(
+            $row,
+            $data->sla_time_in,
+            $data->sla_time_out
+        );
+
+        if (!$result['success']) {
+            return response()->json(['success' => false, 'message' => $result['message']]);
+        }
+
+        $totalDuration = $result['totalDuration'];
+        $force = $request->input('force', false);
+
+        if ($totalDuration > 10 && !$force) {
+            return response()->json([
+                'success' => false,
+                'warning' => true,
+                'message' => "Warning: Total duration exceeds 10 hours ($totalDuration hrs).",
+                'details' => $result['details'],
+            ]);
+        }
         if ($data) {
             $date = $data->date;
             $airportId = $data->airport_id;
 
             StaffSequence::where('id', $staff_sequences_id)->update(['row' => $employee_id]);
 
-            $this->updateTotalHoursByRow($airportId, $date);
-
-            $this->informationSlaBar($airportId, $date);
+            // Optional: Recalculate after reassigning
+            // $this->updateTotalHoursByRow($airportId, $date);
+            // $this->informationSlaBar($airportId, $date);
         }
-        return response()->json(['success' => true, 'message' => 'Services attached. ']);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Services attached successfully.',
+            'total_duration' => $totalDuration
+        ]);
     }
 
     public function sequenceServiceMultiAssign(Request $request)
