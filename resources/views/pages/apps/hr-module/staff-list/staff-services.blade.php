@@ -18,9 +18,10 @@
         z-index: 100000;
         height: 100vh;
         width: 100%;
-        top: 0;
+        top: 0px;
         backdrop-filter: blur(3px);
-        left: 0
+        left: 0;
+        display: none;
     }
 
     .plane-animation {
@@ -34,10 +35,10 @@
         mask: var(--_m);
         -webkit-mask-composite: source-out;
         mask-composite: subtract;
-        animation: 1s linear infinite l3;
+        animation: l3 1s infinite linear;
         margin: auto;
         position: relative;
-        top: 50%
+        top: 10%;
     }
 
     @keyframes l3 {
