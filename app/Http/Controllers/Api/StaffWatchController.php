@@ -26,9 +26,10 @@ use Illuminate\Support\Facades\DB;
 use App\Models\HRM\StaffAirlineSla;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+use App\Services\SlaDurationService;
+
+
 use Illuminate\Support\Facades\Auth;
-
-
 use App\Models\Admin\FlightSequences;
 use Illuminate\Support\Facades\Crypt;
 use App\Models\HRM\RosterServiceClient;
@@ -3986,7 +3987,7 @@ class StaffWatchController extends Controller
         }
     }
 
-    public function sequenceServiceDragLine(Request $request)
+    public function sequenceServiceDragLine(Request $request, SlaDurationService $slaDurationService)
     {
         $request->validate([
             'employee_id'        => 'required',
@@ -3997,24 +3998,19 @@ class StaffWatchController extends Controller
         $staff_sequences_id  = $request->get('staff_sequences');
         $data = StaffSequence::where('id', $staff_sequences_id)->first(['date', 'airport_id', 'sla_time_in', 'sla_time_out']);
 
-        $slas = StaffSequence::where('row', $employee_id)->get();
+        $row = $employee_id;
 
-        if ($slas->isEmpty()) {
-            return response()->json(['success' => false, 'message' => 'No SLAs found for this row']);
+        $result = $slaDurationService->calculateTotalDurationWithNewSla(
+            $row,
+            $data->sla_time_in,
+            $data->sla_time_out
+        );
+
+        if (!$result['success']) {
+            return response()->json(['success' => false, 'message' => $result['message']]);
         }
 
-        $earliest = Carbon::parse($slas->min('sla_time_in'));
-        $latest = Carbon::parse($slas->max('sla_time_out'));
-
-        $newSlaStart = Carbon::parse($data->sla_time_in);
-        $newSlaEnd = Carbon::parse($data->sla_time_out);
-
-        $finalStart = $newSlaStart->lt($earliest) ? $newSlaStart : $earliest;
-        $finalEnd = $newSlaEnd->gt($latest) ? $newSlaEnd : $latest;
-
-        $totalMinutes = $finalStart->diffInMinutes($finalEnd);
-        $totalDuration = round($totalMinutes / 60, 2); // in hours
-
+        $totalDuration = $result['totalDuration'];
         $force = $request->input('force', false);
 
         if ($totalDuration > 10 && !$force) {
@@ -4022,18 +4018,9 @@ class StaffWatchController extends Controller
                 'success' => false,
                 'warning' => true,
                 'message' => "Warning: Total duration exceeds 10 hours ($totalDuration hrs).",
-                'details' => [
-                    'Existing Start' => $earliest->format('H:i'),
-                    'Existing End' => $latest->format('H:i'),
-                    'New SLA Start' => $newSlaStart->format('H:i'),
-                    'New SLA End' => $newSlaEnd->format('H:i'),
-                    'Final Start' => $finalStart->format('H:i'),
-                    'Final End' => $finalEnd->format('H:i'),
-                    'Total Duration (hours)' => $totalDuration
-                ]
+                'details' => $result['details'],
             ]);
         }
-
         if ($data) {
             $date = $data->date;
             $airportId = $data->airport_id;
