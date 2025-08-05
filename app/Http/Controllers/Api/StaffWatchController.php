@@ -3999,11 +3999,13 @@ class StaffWatchController extends Controller
         $data = StaffSequence::where('id', $staff_sequences_id)->first(['date', 'airport_id', 'sla_time_in', 'sla_time_out']);
 
         $row = $employee_id;
-
+        
         $result = $slaDurationService->calculateTotalDurationWithNewSla(
             $row,
             $data->sla_time_in,
-            $data->sla_time_out
+            $data->sla_time_out,
+            $data->date,
+            $data->airport_id,
         );
 
         if (!$result['success']) {
