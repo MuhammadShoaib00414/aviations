@@ -777,9 +777,19 @@
             const timeObj = timeline.getVisibleChartRange();
             const momentTimelineStart = moment(timeObj.start);
             const timelineDate = momentTimelineStart.format("DD-MMM-YYYY");
-
+            console.log("Raw date:", date); // e.g., 05-Aug-2025
+            let momentDate;
+            if (moment(date, 'DD-MMM-YYYY', true).isValid()) {
+                momentDate = moment(date, 'DD-MMM-YYYY');
+            } else if (moment(date, 'YYYY-MM-DD', true).isValid()) {
+                momentDate = moment(date, 'YYYY-MM-DD');
+            } else {
+                console.warn("❌ Unknown date format:", date);
+                momentDate = moment(date); // fallback
+            }
+            const dateRange = momentDate.format('DD-MMM-YYYY');
+            
             let momentStart;
-
             if (cachedBaseDate !== date) {
                 cachedBaseDate = date;
 
@@ -791,16 +801,17 @@
             } else {
                 momentStart = momentTimelineStart;
                 console.log("🟡 Same date — using timeline scroll date:", timelineDate, "date is", date);
+                // const formattedDate = moment(date, 'YYYY-MM-DD').format('DD-MMM-YYYY');
             }
 
             let start_date = momentStart.format("DD-MMM-YYYY HH:mm:ss");
             const start_date_only = momentStart.format("DD-MMM-YYYY");
 
-            if (start_date_only !== date) {
-                start_date = date + ' 00:00:00';
+            if (start_date_only !== dateRange) {
+                start_date = moment(date, 'DD-MMM-YYYY').format('DD-MMM-YYYY') + ' 00:00:00';
             }
 
-            // console.log(date, start_date_only, start_date, start_date);
+            console.log(dateRange);
 
             // Calculate end date
             const timeline_range = document.getElementById('timeline_range').value;
@@ -815,9 +826,10 @@
             }
 
             const end_date_only = end_date.format("DD-MMM-YYYY");
+            // console.log("end Date:", end_date_only,dateRange);
 
-            if (end_date_only !== date) {
-                end_date = moment(date + ' 23:59:00', 'DD-MMM-YYYY HH:mm:ss');
+            if (end_date_only !== dateRange) {
+                end_date = moment(moment(dateRange, 'DD-MMM-YYYY').format('DD-MMM-YYYY') + ' 23:59:00', 'DD-MMM-YYYY HH:mm:ss');           
             }
 
             console.log("Start Date:", start_date);
@@ -909,27 +921,40 @@
             const timeObj = timeline.getVisibleChartRange();
             const momentTimelineStart = moment(timeObj.start);
             const timelineDate = momentTimelineStart.format("DD-MMM-YYYY");
-
+            console.log("Raw date:", date); // e.g., 05-Aug-2025
+            let momentDate;
+            if (moment(date, 'DD-MMM-YYYY', true).isValid()) {
+                momentDate = moment(date, 'DD-MMM-YYYY');
+            } else if (moment(date, 'YYYY-MM-DD', true).isValid()) {
+                momentDate = moment(date, 'YYYY-MM-DD');
+            } else {
+                console.warn("❌ Unknown date format:", date);
+                momentDate = moment(date); // fallback
+            }
+            const dateRange = momentDate.format('DD-MMM-YYYY');
+            
             let momentStart;
-
             if (cachedBaseDate !== date) {
                 cachedBaseDate = date;
 
                 const formattedDate = moment(date).format("DD-MMM-YYYY");
-                momentStart = moment(formattedDate + ' ' + momentTimelineStart.format("HH:mm:ss"), "DD-MMM-YYYY HH:mm:ss");
+                // momentStart = moment(formattedDate + ' ' + momentTimelineStart.format("HH:mm:ss"), "DD-MMM-YYYY HH:mm:ss");
+                momentStart = moment(formattedDate + ' 00:00:00', "DD-MMM-YYYY HH:mm:ss");
 
                 console.log("🟢 Date changed or first load — using provided date:", formattedDate);
             } else {
                 momentStart = momentTimelineStart;
-                console.log("🟡 Same date — using timeline scroll date:", timelineDate);
+                console.log("🟡 Same date — using timeline scroll date:", timelineDate, "date is", date);
+                // const formattedDate = moment(date, 'YYYY-MM-DD').format('DD-MMM-YYYY');
             }
 
             let start_date = momentStart.format("DD-MMM-YYYY HH:mm:ss");
             const start_date_only = momentStart.format("DD-MMM-YYYY");
 
-            if (start_date_only !== date) {
-                start_date = date + ' 00:00:00';
+            if (start_date_only !== dateRange) {
+                start_date = moment(date, 'DD-MMM-YYYY').format('DD-MMM-YYYY') + ' 00:00:00';
             }
+
 
             // Calculate end date
             const timeline_range = document.getElementById('timeline_range').value;
@@ -1461,22 +1486,75 @@
                                 type: "POST",
                                 url,
                                 data: commonPayload,
+                                // success: function(response) {
+                                //     if (response.success) {
+                                //         const inputDate = $(".dateFilter").val();
+                                //         const airlines = $('#airline').val();
+                                //         const airport = $('#airport').val();
+                                //         customMethodDrag(inputDate, airlines, airport);
+                                //         renderFlasher(
+                                //             'success', // Type (success/error/warning/info)
+                                //             'Success', // Title
+                                //             `${response.message}` // Message
+                                //         );
+                                //     } else {
+                                //         // toastr.error(`${response.message}`);
+                                //             renderFlasher(
+                                //             'warning', // Type (success/error/warning/info)
+                                //             'Warning', // Title
+                                //             `${response.message}` // Message
+                                //         );
+                                //     }
+                                //     $('#loader').hide();
+                                // }
                                 success: function(response) {
-                                    if (response.success) {
-                                        const inputDate = $(".dateFilter").val();
-                                        const airlines = $('#airline').val();
-                                        const airport = $('#airport').val();
-                                        customMethodDrag(inputDate, airlines, airport);
-                                        renderFlasher(
-                                            'success', // Type (success/error/warning/info)
-                                            'Success', // Title
-                                            `${response.message}` // Message
-                                        );
-                                    } else {
-                                        toastr.error(`${response.message}`);
-                                    }
-                                    $('#loader').hide();
-                                },
+    if (response.success) {
+        const inputDate = $(".dateFilter").val();
+        const airlines = $('#airline').val();
+        const airport = $('#airport').val();
+        customMethodDrag(inputDate, airlines, airport);
+        renderFlasher('success', 'Success', `${response.message}`);
+    } else if (response.warning) {
+        // Show confirmation dialog
+        if (confirm(response.message)) {
+            // User clicked YES -> force the request
+            commonPayload.force = true;
+
+            $.ajax({
+                type: "POST",
+                url,
+                data: commonPayload,
+                success: function(response) {
+                    if (response.success) {
+                        const inputDate = $(".dateFilter").val();
+                        const airlines = $('#airline').val();
+                        const airport = $('#airport').val();
+                        customMethodDrag(inputDate, airlines, airport);
+                        renderFlasher('success', 'Success', `${response.message}`);
+                    } else {
+                        renderFlasher('error', 'Error', `${response.message}`);
+                    }
+                    $('#loader').hide();
+                },
+                error: function() {
+                    toastr.error("Error", "Service Doesnot Match", 'Error');
+                    $('#loader').hide();
+                    $("#btn_go_to_date").click();
+                }
+            });
+        } else {
+            renderFlasher('info', 'Cancelled', 'Operation cancelled by user.');
+            const inputDate = $(".dateFilter").val();
+            const airlines = $('#airline').val();
+            const airport = $('#airport').val();
+            customMethodDrag(inputDate, airlines, airport);
+            $('#loader').hide();
+        }
+    } else {
+        renderFlasher('error', 'Error', `${response.message}`);
+        $('#loader').hide();
+    }
+},
                                 error: function() {
                                     toastr.error("Error", "Service Doesnot Match", 'Error');
                                     $('#loader').hide();
