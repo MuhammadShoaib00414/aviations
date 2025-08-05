@@ -7373,6 +7373,7 @@ class StaffWatchController extends Controller
         $rawRows = StaffSequence::with(['slaService.airlineSla'])
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
+            ->whereNotNull('sla_id')
             ->whereNotNull('row')
             ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490])
             ->get();
