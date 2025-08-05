@@ -14,32 +14,30 @@
         </tr>
     </thead>
     <tbody>
+        @php
+            $count = 1;
+        @endphp
         @foreach ($groupedData as $index => $row)
             @foreach ($row['airport_records'] as $i => $item)
                 <tr>
-                    @if ($i === 0)
-                        <td class="text-center align-middle">
-                            {{ $index + 1 }}
-                        </td>
-                        <td class="align-middle">
-                            <a href="{{ $row['profile_link'] }}" target="_blank">{{ $row['staff_name'] }}</a>
-                        </td>
-                        <td class="align-middle">
-                            {{ $row['station'] }}
-                        </td>
-                        <td class="align-middle">
-                            {{ $row['department'] }}
-                        </td>
-                        <td class="align-middle">
-                            {{ $row['position'] }}
-                        </td>
-                    @else
-                        <td class="align-middle"></td>
-                        <td class="align-middle"></td>
-                        <td class="align-middle"></td>
-                        <td class="align-middle"></td>
-                        <td class="align-middle"></td>
-                    @endif
+
+                    <td class="text-center align-middle">
+                        {{ $count }}
+                    </td>
+                    <td class="align-middle">
+                        <a href="{{ $row['profile_link'] }}" target="_blank">{{ $row['staff_name'] }}</a>
+                    </td>
+                    <td class="align-middle">
+                        {{ $row['station'] }}
+                    </td>
+                    <td class="align-middle">
+                        {{ $row['department'] }}
+                    </td>
+                    <td class="align-middle">
+                        {{ $row['position'] }}
+                    </td>
+
+
                     <td class="align-middle">
                         <div class="airline-option" style="display: inline-flex; align-items: center; gap: 3px; ">
                             <span class="airline-option-iata">{{ $item['airline_iata'] }}</span>
@@ -61,6 +59,9 @@
                         </td>
                     @endforeach
                 </tr>
+                @php
+                    $count++
+                @endphp
             @endforeach
         @endforeach
     </tbody>
