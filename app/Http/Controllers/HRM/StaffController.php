@@ -1413,7 +1413,7 @@ class StaffController extends Controller
         $user->syncRoles([$newRole->name]);
         $user->save();
 
-        // Save User Activity Here 
+        // Save User Activity Here
 
         // Save User Activity Here
         $Gender = $request->filled('gender') ? Gender::find($request->gender) : null;
