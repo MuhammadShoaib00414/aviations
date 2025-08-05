@@ -7384,25 +7384,25 @@ class StaffWatchController extends Controller
         $employeeTypes = [
             'Full Time (F)' => Employee::where('work_type', 'Full Time (F)')
                 ->where('is_active', 1)
-                ->where('airport_id', $airportId)
+                // ->where('airport_id', $airportId)
                 ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Part Time (P)' => Employee::where('work_type', 'Part Time (P)')
                 ->where('is_active', 1)
-                ->where('airport_id', $airportId)
+                // ->where('airport_id', $airportId)
                 ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Mini Jobber (M)' => Employee::where('work_type', 'Mini Jobber (M)')
                 ->where('is_active', 1)
-                ->where('airport_id', $airportId)
+                // ->where('airport_id', $airportId)
                 ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Student (S)' => Employee::where('work_type', 'Student (S)')
                 ->where('is_active', 1)
-                ->where('airport_id', $airportId)
+                // ->where('airport_id', $airportId)
                 ->whereNotIn('name', $excludedNames)
                 ->get(),
         ];
@@ -7420,11 +7420,10 @@ class StaffWatchController extends Controller
                     'service_id' => $sequence->slaService->airlineSla->service_id
                 ];
             })->unique();
-
             // Determine employee type priority
             $typesToTry = $totalHours > 6
-                ? ['Full Time (F)', 'Mini Jobber (M)', 'Student (S)']
-                : ['Part Time (P)', 'Student (S)', 'Mini Jobber (M)'];
+                ? ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)']
+                : ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)'];
 
             foreach ($typesToTry as $type) {
                 foreach ($employeeTypes[$type] as $index => $employee) {
@@ -7436,7 +7435,6 @@ class StaffWatchController extends Controller
                             ->where('airline_id', $service['airline_id'])
                             ->where('service_id', $service['service_id'])
                             ->isNotEmpty();
-
                         if (!$serviceMatch) {
                             $canHandleAll = false;
                             break;

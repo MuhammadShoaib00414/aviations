@@ -882,7 +882,7 @@ PX180";
     {
         set_time_limit(300);
 
-        $d_flights = Flight::query()
+        /*$d_flights = Flight::query()
             ->select([
                 DB::raw('MIN(id) as id'), // Faster than ANY_VALUE in MySQL with index
                 'flight_info',
@@ -928,7 +928,7 @@ PX180";
                 }
             }
         }
-        die();
+        die();*/
 
         // syncAircraft();
         /*
@@ -968,6 +968,7 @@ PX180";
         // die();
 
         $airlines = Airline::with('airlineHandlingAirports')->select('id','name')->get();
+        dd($airlines);
         foreach ($airlines as $key => $airline) {
             $h_airports = [];
             if (isset($airline->airlineHandlingAirports) && count($airline->airlineHandlingAirports) > 0) {
@@ -994,7 +995,6 @@ PX180";
                 foreach ($flight_numbers as $key => $flight_number) {
                     $flights = Flight::where('master_id',$flight_number->id)->orderBy('id','DESC')->get();
                     if (isset($flights) && count($flights) > 0) {
-                        dd($flights);
                         foreach ($flights as $key => $flight) {
                             \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
                             \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();

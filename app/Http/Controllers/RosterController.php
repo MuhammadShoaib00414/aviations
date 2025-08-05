@@ -67,6 +67,16 @@ class RosterController extends Controller
     }
     public function searchListReport(Request $request)
     {
+        $module = Module::where('name', 'Office Dutie List')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'trainings-and-other-duties/list',
+        ]);
+
+
         $listData = RosterServiceClient::with(['shift', 'airline'])
             ->leftJoin('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
             ->leftJoin('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
@@ -515,6 +525,15 @@ class RosterController extends Controller
     // Search Query Report
     public function searchQueryReport(Request $request)
     {
+
+        $module = Module::where('name', 'Query')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'trainings-and-other-duties/query',
+        ]);
 
         $time_in = $request->start ? date('Y-m-d', strtotime($request->start)) : Carbon::today()->format('Y-m-d');
         $time_out = $request->end ? date('Y-m-d', strtotime($request->end)) : Carbon::today()->addDays(7)->format('Y-m-d');
@@ -2120,6 +2139,15 @@ class RosterController extends Controller
     {
 
         $rosterdata = RosterService::with('roster')->get();
+
+        $module = Module::where('name', 'Load And Publish')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         // Check if a key is provided in the request
         if ($request->has('key')) {
