@@ -6,9 +6,11 @@ use Carbon\Carbon;
 
 class SlaDurationService
 {
-    public function calculateTotalDurationWithNewSla($row, $newSlaTimeIn, $newSlaTimeOut)
+    public function calculateTotalDurationWithNewSla($row, $newSlaTimeIn, $newSlaTimeOut, $date, $airport)
     {
-        $slas = StaffSequence::where('row', $row)->get();
+        $slas = StaffSequence::where('date',$date)
+        ->where('airport_id',$airport)
+        ->where('row', $row)->get();
 
         if ($slas->isEmpty()) {
             return [
