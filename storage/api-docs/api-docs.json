@@ -3472,6 +3472,53 @@
                     }
                 ]
             }
+        },
+        "/api/v1/my-roster/today-roster": {
+            "post": {
+                "tags": [
+                    "My Roster"
+                ],
+                "summary": "Get Today Roster",
+                "description": "Get Today Roster.",
+                "operationId": "todayRoster",
+                "responses": {
+                    "200": {
+                        "description": "Data Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Data Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
         }
     },
     "components": {
