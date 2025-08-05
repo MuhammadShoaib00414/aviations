@@ -11,6 +11,8 @@ class PayRollHourController extends Controller
 {
     public  function index(Request $request)
     {
+        // Save User Page Visit Activity
+
         $module = Module::where('name', 'Payroll Hours Report')->first();
 
         SaveUserVisitActivity([
