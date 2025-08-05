@@ -124,7 +124,13 @@ class PDFController extends Controller
         if (!empty($flightData['flight_id'])) {
             // Try to find existing FlightCommPDF record
             $existingRecord = FlightCommPDF::where('flight_id', $flightData['flight_id'])->first();
-            
+
+
+            $UpdateFlight = Flight::where('id', $flightData['flight_id'])->first();
+
+            $UpdateFlight['crew'] = $flightData['crew'] ?? null;
+            $UpdateFlight->save();
+
             if ($existingRecord) {
                 // Update existing record
                 $existingRecord->update($flightData);
@@ -138,6 +144,7 @@ class PDFController extends Controller
             $trcData = [
                 'flight_id' => $flightData['flight_id'],
                 'pantry' => $flightData['smlaa_pantry_code'] ?? null,
+                'crew' => $flightData['crew'] ?? null,
                 'dow' => $flightData['dry_operating_weight'] ?? null,
                 'doi_trc' => $flightData['doi'] ?? null,
                 'mtow' => $flightData['mtow'] ?? null,
@@ -158,6 +165,7 @@ class PDFController extends Controller
                 // Create new record
                 TRC::create(array_filter($trcData));
             }
+            
             
             return back()->with('success', 'Flight data saved and updated successfully');
         }
