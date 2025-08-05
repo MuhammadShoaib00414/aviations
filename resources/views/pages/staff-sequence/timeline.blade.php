@@ -23,36 +23,41 @@
     .isclone .timeline-axis-grid.timeline-axis-grid-minor {
         height: 27px !important;
     }
+
     .B-COOR,
-div.timeline-frame div.B-COOR {
-    background: #035503 !important;
-    border-width: 0 !important;
-    padding: 0 !important;
-}
-div.timeline-frame div.C-COOR,
-.C-COOR {
-    background: #a18f68;
-    padding: 0 !important;
-    border-width: 0 !important;
-}
-div.timeline-frame div.ARR-A,
-.ARR-A {
-    background: #a14a73;
-    padding: 0 !important;
-    border-width: 0 !important;
-}
-div.timeline-frame div.GBAG,
-.GBAG {
-    background: #92438c;
-    padding: 0 !important;
-    border-width: 0 !important;
-}
-div.timeline-frame div.SVC-C,
-.SVC-C {
-    background: #11545c;
-    padding: 0 !important;
-    border-width: 0 !important;
-}
+    div.timeline-frame div.B-COOR {
+        background: #035503 !important;
+        border-width: 0 !important;
+        padding: 0 !important;
+    }
+
+    div.timeline-frame div.C-COOR,
+    .C-COOR {
+        background: #a18f68;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
+    div.timeline-frame div.ARR-A,
+    .ARR-A {
+        background: #a14a73;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
+    div.timeline-frame div.GBAG,
+    .GBAG {
+        background: #92438c;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
+    div.timeline-frame div.SVC-C,
+    .SVC-C {
+        background: #11545c;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
 
     .tooltip-wrapper {
         display: flex;
@@ -108,9 +113,11 @@ div.timeline-frame div.SVC-C,
         border-width: 0 !important;
         padding: 0 !important;
     }
-.not-available {
-    background-color: #eb2e31 !important;
-}
+
+    .not-available {
+        background-color: #eb2e31 !important;
+    }
+
     /* 👉 IMPORTANT: hover to show tooltip
 
 .tooltip-wrapper .tooltip-trigger:hover + .tooltip-content {
@@ -140,17 +147,18 @@ div.timeline-frame div.SVC-C,
         transform: translateX(-50%);
         border-color: #333 transparent transparent transparent;
     }
-    div.timeline-frame div.leave,
-.leave {
-    background: rgb(231 127 127);
-    padding: 0 !important;
-    border-width: 0 !important;
-}
 
-.current-date2 {
-    background-color: #016064d6 !important;
-    color: white !important;
-}
+    div.timeline-frame div.leave,
+    .leave {
+        background: rgb(231 127 127);
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
+    .current-date2 {
+        background-color: #016064d6 !important;
+        color: white !important;
+    }
 </style>
 
 <script>
@@ -211,7 +219,7 @@ div.timeline-frame div.SVC-C,
                         <div class="d-flex gap-4 justify-content-center align-items-center flex-grow-1">
                             @foreach ($dates as $date)
                                 <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2 h-40px py-3' : 'h-35px' }}"
-                                    style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6; {{now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'margin: 0 35px !important' : '' }}">
+                                    style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6; {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'margin: 0 35px !important' : '' }}">
                                     <a href="#" class="custom_date_selector" id="{{ $date }}"
                                         style="color:#016064d6">
                                         <p class="m-0 p-0 fw-bold">{{ $date }}</p>
@@ -221,23 +229,25 @@ div.timeline-frame div.SVC-C,
                         </div>
                     </div>
                 </div>
-             <div class=" col-lg-1 col-xl-1 my-2 col-sm-6 d-flex justify-content-end">
-                <div class="input-group">
-                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
-                        data-allow-clear="true" id="group_id" multiple="multiple">
+                <div class=" col-lg-1 col-xl-1 my-2 col-sm-6 d-flex justify-content-end">
+                    <div class="input-group">
+                        <select autocomplete="off" class="input rounded" data-close-on-select="false"
+                            data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
                             {{-- <option value=" " class="group-option">OCC  </option>
                             <option value="75" class="group-option">PHS  </option>
                             <option value="37" class="group-option">OPS  </option>
                             <option value=" " class="group-option">SEC  </option> --}}
 
-                        @foreach ($departments as $department)
-                            <option value="{{ $department->abbr == 'OPS' ? 37 : ($department->abbr == 'PSVCS' ? 75 : $department->id) }}" class="group-option">{{ $department->abbr }}
-                            </option>
-                        @endforeach
-                    </select>
-                    <label class="user-label">Department</label>
+                            @foreach ($departments as $department)
+                                <option
+                                    value="{{ $department->abbr == 'OPS' ? 37 : ($department->abbr == 'PSVCS' ? 75 : $department->id) }}"
+                                    class="group-option">{{ $department->abbr }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <label class="user-label">Department</label>
+                    </div>
                 </div>
-            </div>
                 <div class=" col-lg-1 col-xl-1 my-2 col-sm-6 d-flex justify-content-end">
                     <div class="input-group w-150px">
                         {{-- <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
@@ -251,18 +261,18 @@ div.timeline-frame div.SVC-C,
                                 </option>
                             @endforeach
                         </select> --}}
-                         <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
-                         <option value="" disabled>Select Airport</option>
-                         @foreach ($airports as $index => $airport)
-                             <option value="{{ $airport->id }}" class="airport-option"
-                                 data-icao="{{ $airport->icao_code ?? 'X' }}"
-                                 data-iata="{{ $airport->iata_code ?? 'X' }}"
-                                 {{ $index === 0 ? 'selected' : '' }}>
-                                 <span>{{ $airport->iata_code ?? 'X' }}</span> |
-                                 <span>{{ $airport->icao_code ?? 'X' }}</span>
-                             </option>
-                         @endforeach
-                     </select>
+                        <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false"
+                            id="airport">
+                            <option value="" disabled>Select Airport</option>
+                            @foreach ($airports as $index => $airport)
+                                <option value="{{ $airport->id }}" class="airport-option"
+                                    data-icao="{{ $airport->icao_code ?? 'X' }}"
+                                    data-iata="{{ $airport->iata_code ?? 'X' }}" {{ $index === 0 ? 'selected' : '' }}>
+                                    <span>{{ $airport->iata_code ?? 'X' }}</span> |
+                                    <span>{{ $airport->icao_code ?? 'X' }}</span>
+                                </option>
+                            @endforeach
+                        </select>
                         <label class="user-label">Airport</label>
                     </div>
                 </div>
@@ -304,7 +314,7 @@ div.timeline-frame div.SVC-C,
                 class="submitButton h-30px submitButton-green d-flex justify-content-center align-items-center mx-1 w-125px">
                 Allocate Staff
             </button>
-            
+
             <button id="publishData" type="submit"
                 class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-125px">
                 Publish
@@ -616,7 +626,7 @@ div.timeline-frame div.SVC-C,
                             var airlines = '';
                             var airport = jQuery('#airport').val();
                             customMethod(inputDate, airlines, airport);
-                            toastr.success("Success", response.message, 'Success');
+                            // toastr.success("Success", response.message, 'Success');
                             $('#loader').hide();
                         },
                         error: function(xhr, status, error) {
@@ -699,19 +709,19 @@ div.timeline-frame div.SVC-C,
                 customMethod(inputDate, airlines, airport, group_id);
             });
 
-jQuery('.custom_date_selector').on('click', function(e) {
-    e.preventDefault();
-    jQuery('.custom_date_selector').parent().removeClass('current-date2');
-    jQuery(this).parent().addClass('current-date2');
-    let selected_date = jQuery(this).attr('id');
-    let currentDate = new Date(selected_date);
-    let formatedDate = formatDate(currentDate);
-    $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-    let airlines = jQuery('#airline').val();
-    let airport = jQuery('#airport').val();
-    let group_id = jQuery('#group_id').val();
-    customMethod(formatedDate, airlines, airport, group_id);
-});
+            jQuery('.custom_date_selector').on('click', function(e) {
+                e.preventDefault();
+                jQuery('.custom_date_selector').parent().removeClass('current-date2');
+                jQuery(this).parent().addClass('current-date2');
+                let selected_date = jQuery(this).attr('id');
+                let currentDate = new Date(selected_date);
+                let formatedDate = formatDate(currentDate);
+                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                let airlines = jQuery('#airline').val();
+                let airport = jQuery('#airport').val();
+                let group_id = jQuery('#group_id').val();
+                customMethod(formatedDate, airlines, airport, group_id);
+            });
 
             $('#btn_next_date').on('click', function() {
                 var currentDate = new Date($('.dateFilter').val());
@@ -774,15 +784,23 @@ jQuery('.custom_date_selector').on('click', function(e) {
                 cachedBaseDate = date;
 
                 const formattedDate = moment(date).format("DD-MMM-YYYY");
-                momentStart = moment(formattedDate + ' ' + momentTimelineStart.format("HH:mm:ss"), "DD-MMM-YYYY HH:mm:ss");
+                // momentStart = moment(formattedDate + ' ' + momentTimelineStart.format("HH:mm:ss"), "DD-MMM-YYYY HH:mm:ss");
+                momentStart = moment(formattedDate + ' 00:00:00', "DD-MMM-YYYY HH:mm:ss");
 
                 console.log("🟢 Date changed or first load — using provided date:", formattedDate);
             } else {
                 momentStart = momentTimelineStart;
-                console.log("🟡 Same date — using timeline scroll date:", timelineDate);
+                console.log("🟡 Same date — using timeline scroll date:", timelineDate, "date is", date);
             }
 
-            const start_date = momentStart.format("DD-MMM-YYYY HH:mm:ss");
+            let start_date = momentStart.format("DD-MMM-YYYY HH:mm:ss");
+            const start_date_only = momentStart.format("DD-MMM-YYYY");
+
+            if (start_date_only !== date) {
+                start_date = date + ' 00:00:00';
+            }
+
+            // console.log(date, start_date_only, start_date, start_date);
 
             // Calculate end date
             const timeline_range = document.getElementById('timeline_range').value;
@@ -794,6 +812,12 @@ jQuery('.custom_date_selector').on('click', function(e) {
                 end_date = momentStart.clone().add(16, 'hours');
             } else {
                 end_date = momentStart.clone().add(1, 'day');
+            }
+
+            const end_date_only = end_date.format("DD-MMM-YYYY");
+
+            if (end_date_only !== date) {
+                end_date = moment(date + ' 23:59:00', 'DD-MMM-YYYY HH:mm:ss');
             }
 
             console.log("Start Date:", start_date);
@@ -878,7 +902,8 @@ jQuery('.custom_date_selector').on('click', function(e) {
                 loading.delay(2000).fadeOut(500);
             });
         }
-       function customMethodDrag(date, airline = [], airport = 0, group_id = 0) {
+
+        function customMethodDrag(date, airline = [], airport = 0, group_id = 0) {
             $('#flightMessages').find('tbody').empty();
 
             const timeObj = timeline.getVisibleChartRange();
@@ -899,7 +924,12 @@ jQuery('.custom_date_selector').on('click', function(e) {
                 console.log("🟡 Same date — using timeline scroll date:", timelineDate);
             }
 
-            const start_date = momentStart.format("DD-MMM-YYYY HH:mm:ss");
+            let start_date = momentStart.format("DD-MMM-YYYY HH:mm:ss");
+            const start_date_only = momentStart.format("DD-MMM-YYYY");
+
+            if (start_date_only !== date) {
+                start_date = date + ' 00:00:00';
+            }
 
             // Calculate end date
             const timeline_range = document.getElementById('timeline_range').value;
@@ -912,7 +942,11 @@ jQuery('.custom_date_selector').on('click', function(e) {
             } else {
                 end_date = momentStart.clone().add(1, 'day');
             }
+            const end_date_only = end_date.format("DD-MMM-YYYY");
 
+            if (end_date_only !== date) {
+                end_date = moment(date + ' 23:59:00', 'DD-MMM-YYYY HH:mm:ss');
+            }
             console.log("Start Date:", start_date);
             console.log("End Date:", end_date.format("DD-MMM-YYYY HH:mm:ss"));
 
@@ -995,6 +1029,7 @@ jQuery('.custom_date_selector').on('click', function(e) {
                 loading.delay(2000).fadeOut(500);
             });
         }
+
         function _date_format(dateString) {
             const date = new Date(dateString);
             const year = date.getFullYear();
