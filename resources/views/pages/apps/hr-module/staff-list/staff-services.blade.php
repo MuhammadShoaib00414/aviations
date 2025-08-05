@@ -12,49 +12,38 @@
     }
 
     .loader-overlay {
+        text-align: center;
+        background: rgb(0 0 0 / 31%);
         position: fixed;
-        top: 0;
-        left: 0;
+        z-index: 100000;
+        height: 100vh;
         width: 100%;
-        height: 100%;
-        background: rgba(95, 95, 95, 0.6);
-        z-index: 9999;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        top: 0px;
+        backdrop-filter: blur(3px);
+        left: 0;
+        display: none;
     }
 
     .plane-animation {
-        width: 200px;
-        height: 200px;
-        background-image: url('/storage/uploads/sample/loader-blue.png');
-        background-size: contain;
-        background-repeat: no-repeat;
-        animation: fly-plane 2s linear infinite;
-        /* Faster speed (1s instead of 2s) */
+        width: 85px;
+        padding: 17px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #3378b9;
+        --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+        -webkit-mask: var(--_m);
+        mask: var(--_m);
+        -webkit-mask-composite: source-out;
+        mask-composite: subtract;
+        animation: l3 1s infinite linear;
+        margin: auto;
+        position: relative;
+        top: 10%;
     }
 
-    @keyframes fly-plane {
-        0% {
-            transform: rotate(0deg);
-        }
-
-        25% {
-            transform: rotate(90deg);
-            /* Negative values for anti-clockwise */
-        }
-
-        50% {
-            transform: rotate(180deg);
-        }
-
-        75% {
-            transform: rotate(270deg);
-        }
-
-        100% {
-            transform: rotate(360deg);
-            /* Full anti-clockwise rotation */
+    @keyframes l3 {
+        to {
+            transform: rotate(1turn)
         }
     }
 
@@ -84,6 +73,7 @@
     #kt_table_handling_airline_service .checkbox-container:has(> input:disabled:checked)::after {
         line-height: 15px !important
     }
+
     .custom-tooltip {
         background-color: transparent !important;
     }

@@ -7,15 +7,28 @@ use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Flight;
 use App\Models\Admin\FlightNumber;
+use App\Models\Module;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
-class PaxReportController extends Controller
+class
+PaxReportController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+
+        // Save User Page Activity
+
+        $module = Module::where('name', 'Pax Report')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         $airlines = Airline::select('id', 'name', 'icao', 'iata')->get();
         $flightno = FlightNumber::select('id', 'flight_info')->get();
@@ -359,6 +372,17 @@ class PaxReportController extends Controller
     {
         $date = $request->query('date');
         $aircraftId = $request->query('aircraft_id');
+
+        // Save User Page Activity
+
+        $module = Module::where('name', 'PAX Report Detail')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path() . '/' . $date ,
+        ]);
 
         $airlines = Airline::select('id', 'name', 'icao', 'iata')->get();
         $flightno = FlightNumber::select('id', 'flight_info')->get();

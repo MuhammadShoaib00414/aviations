@@ -86,9 +86,20 @@ class EquipmentsController extends Controller
         }
     }
 
-    public function EquipmentTypeShow()
+    public function EquipmentTypeShow(Request $request)
     {
         $equipmentTypes = EquipmentType::latest()->get();
+
+        // Save User Visit Activity Here
+
+        $module = Module::where('name', 'Equipment Type')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
 
 
@@ -1143,6 +1154,17 @@ class EquipmentsController extends Controller
 
     public function getAssignments(Request $request)
     {
+        // Save User Visit Activity Here
+
+        $module = Module::where('name', 'Equipment List')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $equipments = Equipment::with(['authorisedBy', 'orderBy', 'receiveBy', 'EquipmentsAssign.department', 'EquipmentsAssign.position', 'EquipmentsAssign.employee', 'equipmentType'])
             ->latest()->get()
 

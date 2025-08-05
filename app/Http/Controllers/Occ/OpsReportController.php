@@ -12,11 +12,24 @@ use App\Models\Admin\FlightNumber;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\FlightSequences;
+use App\Models\Module;
 
 class OpsReportController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        // Save User Page Activity
+
+        $module = Module::where('name', 'Ops Report')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
+
         $airlines = Airline::select('id', 'name', 'icao', 'iata')->get();
         $flightno = FlightNumber::select('id', 'flight_info')->get();
         $handling = airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
@@ -112,7 +125,7 @@ class OpsReportController extends Controller
         if ($request->has('monthly') && !empty($request->monthly)) {
             $flights->whereMonth('flight_datetime', $request->monthly);
         }
-        
+
         // if ($request->has('monthly') && $request->has('singleyear')) {
         //     $flights->whereMonth('flight_datetime', $request->monthly)
         //             ->whereYear('flight_datetime', $request->singleyear);
@@ -129,20 +142,20 @@ class OpsReportController extends Controller
                 3 => [7, 8, 9],
                 4 => [10, 11, 12],
             ];
-        
+
             if (isset($quarters[$request->quarterly])) {
                 $flights->whereIn(DB::raw('MONTH(flight_datetime)'), $quarters[$request->quarterly])
-                        ->whereYear('flight_datetime', $request->singleyear);
+                    ->whereYear('flight_datetime', $request->singleyear);
             }
         }
         if ($request->has('weekly') && !empty($request->weekly)) {
             $year = $request->singleyear ?? date('Y', strtotime($request->fromDate));
             $weekNumber = $request->weekly;
-        
+
             // Calculate the start and end dates of the week using ISO week dates
             $startOfWeek = (new DateTime())->setISODate($year, $weekNumber)->format('Y-m-d');
             $endOfWeek = (new DateTime($startOfWeek))->modify('+7 days')->format('Y-m-d');
-        
+
             // Filter flights between the start and end dates of the week
             $flights->whereBetween('flight_datetime', [$startOfWeek, $endOfWeek]);
         }
@@ -227,7 +240,7 @@ class OpsReportController extends Controller
                 // 'tdn' => $flight->flightSequence?->pairedFlight?->tdn ? \Carbon\Carbon::parse($flight->tdn)->format('H:i') : 'N/A',
                 // 'sta' => $flight->flightSequence?->pairedFlight?->sta ? \Carbon\Carbon::parse($flight->std)->format('H:i') : 'N/A',
                 'dep' => $flight->flightSequence?->pairedFlight?->flight_info ?? '', // Paired flight STA
-                
+
             ];
         });
 
@@ -332,7 +345,7 @@ class OpsReportController extends Controller
 
         return response()->json($availablePeriods);
     }
-        private function getQuarterMonths($quarter)
+    private function getQuarterMonths($quarter)
     {
         return match ($quarter) {
             1 => "Jan-Mar",

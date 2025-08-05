@@ -300,6 +300,15 @@ class AttendaceController extends Controller
 
     public function attendanceReport(Request $request)
     {
+        $module = Module::where('name', 'Attendance')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $employees = Employee::where('deleted_at', null)->select('id', 'name')->get();
         $airports = Airport::where('handling_airport', 1)->select('id', 'icao_code', 'iata_code')->get();
         //        dd($airports);
@@ -475,7 +484,7 @@ class AttendaceController extends Controller
                 'moduleId' =>  $module->id,
                 'action' =>  'Deleted',
                 'name' =>  '',
-                'staffId' => $attendance->employee_id ? $attendance->employee_id : null, 
+                'staffId' => $attendance->employee_id ? $attendance->employee_id : null,
             ]
         );
 

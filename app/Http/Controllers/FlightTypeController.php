@@ -15,8 +15,17 @@ class FlightTypeController extends Controller
 {
     const FLIGHT_TYPE_ADDED_SUCCESSFULLY = "Flight type added";
 
-    public function index()
+    public function index(Request $request)
     {
+        $module = Module::where('name', 'Flight Type')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         return view('pages.apps.flight-type.index');
     }
 

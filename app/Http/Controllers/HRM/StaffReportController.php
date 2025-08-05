@@ -24,6 +24,7 @@ use App\Models\HRM\Service;
 use App\Models\Admin\Sla;
 use App\Models\HRM\StaffBreak;
 use App\Models\HRM\User;
+use App\Models\Module;
 use App\Models\Position;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
@@ -45,7 +46,7 @@ class StaffReportController extends Controller
         $airports = Airport::where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 
         // Show Airlines
-        $airlines = Airline::orderBy('name','asc')->get();
+        $airlines = Airline::orderBy('name', 'asc')->get();
 
         // Show Sla Service
         $sla_services = AirlineSlaService::all();
@@ -1706,6 +1707,15 @@ class StaffReportController extends Controller
     // Updated Controller Method
     public function staff_turnover_index(Request $request)
     {
+
+        $module = Module::where('name', 'Staff Turnover')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         $handling_airlines = Airport::where('handling_airport', 1)->get();
         $staff_turnover = Employee::with(['user.airport', 'designation']);
