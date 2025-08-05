@@ -1452,8 +1452,9 @@ class StaffWatchController extends Controller
 
         $startDate              = Carbon::parse($request->get('start_date'));
         $endDate                = Carbon::parse($request->get('end_date'));
-        $startDateOnly = Carbon::parse($request->get('start_date'))->toDateString();
-        $endDateOnly = Carbon::parse($request->get('end_date'))->toDateString();
+        $startDateOnly          = Carbon::parse($request->get('start_date'))->toDateString();
+        $endDateOnly            = Carbon::parse($request->get('end_date'))->toDateString();
+        // dd($startDate,$endDate,$startDateOnly,$endDateOnly);
         $jsonData               = [];
         $airport_id             = $request->get('airport');
 
