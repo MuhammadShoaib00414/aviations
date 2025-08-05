@@ -3964,7 +3964,7 @@ class StaffController extends Controller
                         <span>' . $airline->name . '</span>
                     </div>';
 
-            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airlineName . '</a>';
+            $airlineNameWithUrl = '<a href="' . route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit'])  . '">' . $airlineName . '</a>';
             // $airlineName =  $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
             // $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . e($airlineName) . '</a>';
 

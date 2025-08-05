@@ -10,44 +10,47 @@
         .callout {
             border-left: 5px solid #e9ecef;
         }
+
         .airline-option {
             width: auto !important;
         }
 
         .loader-overlay {
-          text-align: center;
-                background: rgb(0 0 0 / 31%);
-                position: fixed;
-                z-index: 100000;
-                height: 100vh;
-                width: 100%;
-                top: 0;
-                backdrop-filter: blur(3px);
-                left: 0
+            text-align: center;
+            background: rgb(0 0 0 / 31%);
+            position: fixed;
+            z-index: 100000;
+            height: 100vh;
+            width: 100%;
+            top: 0px;
+            backdrop-filter: blur(3px);
+            left: 0;
+            display: none;
+
         }
 
         .plane-animation {
-       width: 85px;
-                padding: 17px;
-                aspect-ratio: 1;
-                border-radius: 50%;
-                background: #3378b9;
-                --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
-                -webkit-mask: var(--_m);
-                mask: var(--_m);
-                -webkit-mask-composite: source-out;
-                mask-composite: subtract;
-                animation: 1s linear infinite l3;
-                margin: auto;
-                position: relative;
-                top: 50%
-            }
+            width: 85px;
+            padding: 17px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #3378b9;
+            --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+            -webkit-mask: var(--_m);
+            mask: var(--_m);
+            -webkit-mask-composite: source-out;
+            mask-composite: subtract;
+            animation: l3 1s infinite linear;
+            margin: auto;
+            position: relative;
+            top: 10%;
+        }
 
-            @keyframes l3 {
-                to {
-                    transform: rotate(1turn)
-                }
+        @keyframes l3 {
+            to {
+                transform: rotate(1turn)
             }
+        }
 
         #ServiceTable_wrapper .dataTables_length {
             padding-right: 1.25rem !important;
