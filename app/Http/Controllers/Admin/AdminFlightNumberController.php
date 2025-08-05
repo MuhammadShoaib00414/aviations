@@ -22,6 +22,17 @@ class AdminFlightNumberController extends Controller
 
     public function index(Request $request)
     {
+        // Save User Page Activity
+        
+        $module = Module::where('name', 'Flight Numbers')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $role = Role::findByName('Super Admin');
         $permissions = $role->permissions;
 

@@ -15,14 +15,28 @@ use App\Exports\WeeklyFhrExport;
 use App\Exports\MonthlyFhrExport;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Models\Module;
+
 use function Laravel\Prompts\select;
 use Maatwebsite\Excel\Facades\Excel;
 
 class MonthlyStaticsController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
+
+        // Save User Page Activity
+
+        $module = Module::where('name', 'Monthly Statics')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $handling = DB::table('airports')
             ->select('id', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
@@ -34,7 +48,7 @@ class MonthlyStaticsController extends Controller
         return view('pages.apps.occ.monthly-statics', [
             'handling' => $handling,
             'airlines' => $airlines,
-        ]); 
+        ]);
     }
 
     public function getMonthlyStaticsData(Request $request)
@@ -445,7 +459,7 @@ class MonthlyStaticsController extends Controller
         if ($request->has('monthly') && !empty($request->monthly)) {
             $flights->whereMonth('flight_datetime', $request->monthly);
         }
-        
+
         // if ($request->has('monthly') && $request->has('singleyear')) {
         //     $flights->whereMonth('flight_datetime', $request->monthly)
         //             ->whereYear('flight_datetime', $request->singleyear);
@@ -462,10 +476,10 @@ class MonthlyStaticsController extends Controller
                 3 => [7, 8, 9],
                 4 => [10, 11, 12],
             ];
-        
+
             if (isset($quarters[$request->quarterly])) {
                 $flights->whereIn(DB::raw('MONTH(flight_datetime)'), $quarters[$request->quarterly])
-                        ->whereYear('flight_datetime', $request->singleyear);
+                    ->whereYear('flight_datetime', $request->singleyear);
             }
         }
         if ($request->has('weekly') && !empty($request->weekly)) {

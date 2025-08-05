@@ -53,6 +53,17 @@ class LeaveController extends Controller
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
 
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Leave Management')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $airports = Airport::where('handling_airport', 1)->pluck('iata_code', 'id');
         return view('pages.apps.hr-module.leave-management.index', compact('airports'));
     }
@@ -90,6 +101,33 @@ class LeaveController extends Controller
     public function entitlementData(Request $request)
     {
         $airportId = $request->input('airport_id');
+
+        // Save User Visit Activity
+
+        if ($request->has('airport_id') && $request->input('airport_id') == null) {
+            $module = Module::where('name', 'Entitlements')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'hr/leave-management/Entitlements/All',
+            ]);
+        }
+
+        if ($request->filled('airport_id')) {
+            // Save User Visit Activity
+
+            $Airport = Airport::find($request->airport_id, ['iata_code']);
+            $module = Module::where('name', 'Entitlements')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'hr/leave-management/Entitlements/' . ($Airport != null ? $Airport->iata_code : "")
+            ]);
+        }
 
         // Get all leave types
         $leaveTypes = LeaveType::all();
@@ -2173,6 +2211,16 @@ class LeaveController extends Controller
             $userId = $user->id;
         }
 
+        // Save User Visit Activity
+
+        $module = Module::where('name', 'Leave Requests')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => '/hr/leave-management/leave-requests/pending',
+        ]);
 
         $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
             $query
@@ -2312,6 +2360,17 @@ class LeaveController extends Controller
             $userId = $user->id;
         }
 
+        // Save User Visit Activity
+
+        $module = Module::where('name', 'Leave Requests')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => '/hr/leave-management/leave-requests/review-overriden',
+        ]);
+
         $isOverrideApprover = LeaveApproval::where('leave_override', $userId)->exists();
 
 
@@ -2419,6 +2478,17 @@ class LeaveController extends Controller
         $fromDate = $request->input('from_date');
         $toDate = $request->input('to_date');
 
+        // Save User Visit Activity
+
+        $module = Module::where('name', 'Leave Requests')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => '/hr/leave-management/leave-requests/in-line',
+        ]);
+
         // Role checks
         $inlineLeaves = LeaveApproval::where(function ($query) use ($user) {
             $query->where('final_approver', $user->id);
@@ -2514,6 +2584,17 @@ class LeaveController extends Controller
             $user = auth()->user();
             $userId = $user->id;
         }
+
+        // Save User Visit Activity
+
+        $module = Module::where('name', 'Leave Requests')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => '/hr/leave-management/leave-requests/approved',
+        ]);
 
         $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
             $query
@@ -2632,6 +2713,17 @@ class LeaveController extends Controller
             $userId = $user->id;
         }
 
+        // Save User Visit Activity
+
+        $module = Module::where('name', 'Leave Requests')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => '/hr/leave-management/leave-requests/declined',
+        ]);
+
         $leaveApprovals = LeaveApproval::where(function ($query) use ($userId) {
             $query
 
@@ -2748,6 +2840,17 @@ class LeaveController extends Controller
         } else {
             $user = auth()->user();
         }
+
+        // Save User Visit Activity
+
+        $module = Module::where('name', 'Leave Requests')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => '/hr/leave-management/leave-requests/cancelled',
+        ]);
 
         $voidLeaves = LeaveApproval::where(function ($query) use ($user) {
             $query->where('leave_approved_by', $user->id)
@@ -2880,6 +2983,17 @@ class LeaveController extends Controller
             $user = auth()->user();
             $userId = $user->id;
         }
+
+        // Save User Visit Activity
+
+        $module = Module::where('name', 'Leave Requests')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => '/hr/leave-management/leave-requests/All',
+        ]);
 
         // Check if user is involved in approvals
         $currentApproval = LeaveApproval::where('leave_approved_by', $userId)->exists();
