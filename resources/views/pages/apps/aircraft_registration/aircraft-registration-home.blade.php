@@ -1084,8 +1084,8 @@
                     deferRender: true,
                     
                     // Processing indicator settings
-    loadingRecords: "Loading...",
-    processing: true,
+                    loadingRecords: "Loading...",
+                    processing: true,
 
                     // Pagination settings
                     paging: true,

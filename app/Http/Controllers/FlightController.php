@@ -37,6 +37,171 @@ class FlightController extends Controller
 
         if ($request->ajax()) {
             $hAirportIds = $airports->pluck('id')->toArray();
+            $query = Flight::with([
+                'flightNumber:id,call_sign',
+                'departureAirport:id,iata_code',
+                'arrivalAirport:id,iata_code',
+                'aircraftType:id,icao,iata_name',
+                'aircraft:id,name',
+                'updatedBy:id,name',
+                'createdBy:id,name',
+                'messages' => fn($q) => $q->select('flight_id', 'message_type', 'is_arrival')
+                    ->groupBy('flight_id', 'message_type', 'is_arrival')
+            ]);
+            $this->applyFilters($query, $request, $hAirportIds);
+         
+            // Date filtering
+            $this->applyDateFilters($query, $request);
+
+            $query
+                ->orderBy('scheduled_departure_time')
+                ->select([
+                'id',
+                'airline_id',
+                'flight_info',
+                'master_id',
+                'status',
+                'std',
+                'etd',
+                'atd',
+                'abn',
+                'sta',
+                'eta',
+                'tdn',
+                'ata',
+                'note_1',
+                'note_2',
+                'updated_at',
+                'created_at',
+                'departure_airport_id',
+                'arrival_airport_id',
+                'aircraft_type_id',
+                'aircraft_id',
+                'flight_datetime',
+                'scheduled_departure_time',
+                'call_sign',
+                'created_by_email',
+                'updated_by_id'
+            ]);
+            return DataTables::of($query)
+                ->addIndexColumn()
+                ->addColumn('sel', function ($row) {
+                    return '<input type="checkbox" flight-for="' . request('flightsFor') . '"
+                       class="' . request('flightsFor') . '-select-checkbox select-checkbox"
+                       value="' . $row->id . '">';
+                })
+                ->addColumn('flight', function ($row) {
+                    return $row->flight_info ?? '-';
+                    return '<a href="' . url('/flight-tracker-history/' . $row->id) . '" target="_blank">' . e($flight_number) . '</a>';
+                })
+                ->filterColumn('flight', function ($query, $keyword) {
+                    $query->where('flight_info', 'like', "%{$keyword}%");
+                })
+                ->addColumn('call_sign', fn($row) => $row->call_sign ?$row->call_sign: (!empty($row->flightNumber) ? $row->flightNumber->call_sign : '-'))
+
+                // Show iata_code for Departure Airport
+                ->addColumn('departure_airport', function($row) {
+                    return optional($row->departureAirport)->iata_code ?? '-';
+                })
+                ->filterColumn('departure_airport', function($query, $keyword) {
+                    $query->whereHas('departureAirport', function($q) use ($keyword) {
+                        $q->where('iata_code', 'like', "%{$keyword}%");
+                    });
+                })
+
+                // Show iata_code for Arrival Airport
+                ->addColumn('arrival_airport', function($row) {
+                    return optional($row->arrivalAirport)->iata_code ?? '-';
+                })
+                ->filterColumn('arrival_airport', function($query, $keyword) {
+                    $query->whereHas('arrivalAirport', function($q) use ($keyword) {
+                        $q->where('iata_code', 'like', "%{$keyword}%");
+                    });
+                })
+
+                ->addColumn('aircraft_type', fn($row) => optional($row->aircraftType)->icao ?? optional($row->aircraftType)->iata_name ?? '-')
+                ->filterColumn('aircraft_type', function($query, $keyword) {
+                    $query->whereHas('aircraftType', function($q) use ($keyword) {
+                        $q->where('icao', 'like', "%{$keyword}%")->orWhere('iata_name', 'like', "%{$keyword}%");
+                    });
+                })
+
+                ->addColumn('aircraft', fn($row) => optional($row->aircraft)->name ?? '-')
+                ->filterColumn('aircraft', function($query, $keyword) {
+                    $query->whereHas('aircraft', function($q) use ($keyword) {
+                        $q->where('name', 'like', "%{$keyword}%");
+                    });
+                })
+
+                ->addColumn('svc_type', fn($row) => '-')
+
+                ->addColumn('std', fn($row) => isset($row->std) ? Carbon::parse($row->std)->format('Y-m-d H:i') : '-')
+                ->filterColumn('std', function ($query, $keyword) {
+                    $query->whereRaw("DATE_FORMAT(std, '%Y-%m-%d %H:%i') LIKE ?", ["%{$keyword}%"]);
+                })
+
+                ->addColumn('etd', fn($row) => isset($row->etd) ? Carbon::parse($row->etd)->format('Y-m-d H:i') : '-')
+                ->filterColumn('etd', function ($query, $keyword) {
+                    $query->whereRaw("DATE_FORMAT(etd, '%Y-%m-%d %H:%i') LIKE ?", ["%{$keyword}%"]);
+                })
+
+                ->addColumn('atd', fn($row) => isset($row->atd) ? Carbon::parse($row->atd)->format('Y-m-d H:i') : '-')
+                ->filterColumn('atd', function ($query, $keyword) {
+                    $query->whereRaw("DATE_FORMAT(atd, '%Y-%m-%d %H:%i') LIKE ?", ["%{$keyword}%"]);
+                })
+
+                ->addColumn('abn', fn($row) => isset($row->abn) ? Carbon::parse($row->abn)->format('Y-m-d H:i') : '-')
+                ->filterColumn('abn', function ($query, $keyword) {
+                    $query->whereRaw("DATE_FORMAT(abn, '%Y-%m-%d %H:%i') LIKE ?", ["%{$keyword}%"]);
+                })
+
+                ->addColumn('sta', fn($row) => isset($row->sta) ? Carbon::parse($row->sta)->format('Y-m-d H:i') : '-')
+                ->filterColumn('sta', function ($query, $keyword) {
+                    $query->whereRaw("DATE_FORMAT(sta, '%Y-%m-%d %H:%i') LIKE ?", ["%{$keyword}%"]);
+                })
+
+                ->addColumn('eta', fn($row) => isset($row->eta) ? Carbon::parse($row->eta)->format('Y-m-d H:i') : '-')
+                ->filterColumn('eta', function ($query, $keyword) {
+                    $query->whereRaw("DATE_FORMAT(eta, '%Y-%m-%d %H:%i') LIKE ?", ["%{$keyword}%"]);
+                })
+
+                ->addColumn('tdn', fn($row) => isset($row->tdn) ? Carbon::parse($row->tdn)->format('Y-m-d H:i') : '-')
+                ->filterColumn('tdn', function ($query, $keyword) {
+                    $query->whereRaw("DATE_FORMAT(tdn, '%Y-%m-%d %H:%i') LIKE ?", ["%{$keyword}%"]);
+                })
+
+                ->addColumn('ata', fn($row) => isset($row->ata) ? Carbon::parse($row->ata)->format('Y-m-d H:i') : '-')
+                ->filterColumn('ata', function ($query, $keyword) {
+                    $query->whereRaw("DATE_FORMAT(ata, '%Y-%m-%d %H:%i') LIKE ?", ["%{$keyword}%"]);
+                })
+
+                ->addColumn('messages', function ($row) {
+                    return $this->formatMessages($row->messages);
+                })
+
+                ->addColumn('notes', function ($row) {
+                    return collect([$row->note_1, $row->note_2])
+                        ->filter()
+                        ->implode('<br>');
+                })
+
+                ->addColumn('last_updated_user', fn($row) => optional($row->updatedBy)->name ?? '-')
+                ->addColumn('last_updated_at', fn($row) => $row->updated_at ?? '-')
+
+                ->addColumn('schedule', fn($row) => '-')
+
+                ->addColumn('created_by_user', fn($row) => optional($row->createdBy)->name ?? '-')
+                ->addColumn('created_at', fn($row) => $row->created_at ?? '-')
+
+                ->addColumn('actions', function ($row) {
+                    return $this->getActionButtons($row);
+                })
+                ->addColumn('staff_assigned', fn($row) => '-')
+                ->rawColumns(['sel','flight','messages','actions'])
+                ->make(true);
+        }
+            
+            /*$hAirportIds = $airports->pluck('id')->toArray();
 
             // Base query with eager loading
             $query = Flight::with([
@@ -135,8 +300,7 @@ class FlightController extends Controller
                 ->addColumn('created_by_user', fn($row) => optional($row->createdBy)->name ?? '-')
                 ->addColumn('created_at', fn($row) => $row->created_at ?? '-')
                 ->rawColumns(['sel', 'messages', 'flight', 'actions'])
-                ->make(true);
-        }
+                ->make(true);*/
 
         return view('pages.apps.flights.index', compact('airlines', 'airports'));
     }
@@ -145,15 +309,13 @@ class FlightController extends Controller
     private function applyFilters($query, $request, $hAirportIds)
     {
         // dd($request->all());
-        $query->when($request->filled('airline_id'), function ($q) use ($request) {
-            $q->whereIn('airline_id', (array)$request->airline_id);
-        })
+            $query->when($request->filled('airline_id'), function ($q) use ($request) {
+                $q->whereIn('airline_id', (array)$request->airline_id);
+            })
             ->when($request->filled('type') && $request->type !== 'all', function ($q) use ($request, $hAirportIds) {
                 $q->whereIn($request->type, $hAirportIds);
             })
-            ->when($request->filled('flight'), function ($q) use ($request) {
-                $q->where('flight_info', 'LIKE', '%' . $request->flight . '%');
-            })
+           
             ->when($request->filled('airport_id'), function ($q) use ($request) {
                 $q->where(function ($q) use ($request) {
                     $q->whereIn('departure_airport_id', (array)$request->airport_id)
