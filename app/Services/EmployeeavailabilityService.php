@@ -6,10 +6,10 @@ use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use App\Models\HRM\StaffSequence;
 
-class UnavailabilityService
+class EmployeeAvailabilityService
 {
     // NOT AVAILABLE EMPLOYEE
-    public function buildNotAvailableData($employee, $startDate, $endDate, $roster_services, $employeeId, $employee_name, $airport_name, $department_id)
+    public function employeeNotAvailable($employee, $startDate, $endDate, $roster_services, $employeeId, $employee_name, $airport_name, $department_id)
     {
         $jsonData = [];
         $is_unassigned = true;
@@ -36,7 +36,7 @@ class UnavailabilityService
                             continue;
                         }
 
-                        $jsonData[] = $this->buildJsonRow(
+                        $jsonData[] = $this->employeeNotAvailableJson(
                             $employee,
                             $na_start,
                             $na_end,
@@ -70,7 +70,7 @@ class UnavailabilityService
                     $na_end_time->second
                 );
 
-                $jsonData[] = $this->buildJsonRow(
+                $jsonData[] = $this->employeeNotAvailableJson(
                     $employee,
                     $na_start,
                     $na_end,
@@ -87,7 +87,7 @@ class UnavailabilityService
         return [$jsonData, $is_unassigned];
     }
 
-    private function buildJsonRow($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $airport_name, $department_id)
+    private function employeeNotAvailableJson($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $airport_name, $department_id)
     {
         return [
             'start_date' => [
@@ -120,7 +120,7 @@ class UnavailabilityService
     }
 
     // LEAVE EMPLOYEE
-    public function buildLeaveData($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name)
+    public function employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name)
     {
         $jsonData = [];
         $is_unassigned = true;
@@ -174,7 +174,7 @@ class UnavailabilityService
     }
 
     // DAY OFF EMPLOYEE
-    public function buildOffDayData($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id)
+    public function employeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id)
     {
         $jsonData = [];
         $is_unassigned = true;
