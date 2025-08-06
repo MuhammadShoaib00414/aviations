@@ -1884,18 +1884,43 @@ class RosterController extends Controller
 
             $airlineId = $request->airline_id[$index] === "null" ? null : $request->airline_id[$index];
             $flight_id = $request->flight_id[$index] === "null" ? null : $request->flight_id[$index];
-
-            // Create Roster (per employee)
-            $roster = Roster::create([
-                'from' => $timeIn,
-                'to' => $timeOut,
-                'airline_id' => json_encode([$airlineId]),
-                'type' => '2',
-                'status' => 1,
-                'created_at' => now(),
-                'updated_at' => now(),
-                'airport_id' => $request->airport_id,
-            ]);
+          
+          
+            $roster = Roster::whereDate('from', $date)
+                ->whereDate('to', $date)
+                ->where('airport_id', $airlineId)
+                ->first();
+            if ($roster) {
+                $airline_ids = json_decode($roster['airline_id'], true);
+                if (!in_array($airlineId, $airline_ids)) {
+                    $airline_ids[] = $airlineId;
+                }
+                $roster->update(['airline_id' => json_encode($airline_ids), 'status' => 1]);
+            } else {
+                $roster = Roster::create([
+                    'airport_id' => $request->airport_id,
+                    'airline_id' => json_encode([$airlineId]),
+                    'from' => $date,
+                    'to' => $date,
+                    'airport_license' => 1,
+                    'airline_license' => 1,
+                    'status' => 1,
+                    'type' => 1,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+            // // Create Roster (per employee)
+            // $roster = Roster::create([
+            //     'from' => $timeIn,
+            //     'to' => $timeOut,
+            //     'airline_id' => json_encode([$airlineId]),
+            //     'type' => '2',
+            //     'status' => 1,
+            //     'created_at' => now(),
+            //     'updated_at' => now(),
+            //     'airport_id' => $request->airport_id,
+            // ]);
 
             // Create RosterService for this Roster
             $rosterService = RosterService::updateOrCreate(
