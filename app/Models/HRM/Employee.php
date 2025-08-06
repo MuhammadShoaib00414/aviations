@@ -424,6 +424,14 @@ class Employee extends Model
             // ->whereNotNull('to');
     }
 
+    public function employeeNotAvailable(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(EmployeeNotAvailability::class, 'employee_id')
+            ->whereNotNull('employee_id')
+         ->whereNotNull('from')
+         ->whereNotNull('to');
+    }
+
     public function offDays()
     {
         return $this->hasOne(EmployeeOffDay::class);
