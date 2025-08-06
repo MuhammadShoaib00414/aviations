@@ -128,132 +128,137 @@
             }
 
             DataTables = $('#kt_table_remove_flights').DataTable({
-                processing: true,
-                serverSide: false,
+                "ajax": {
+                    "url": "{{ route('flights.index') }}",
+                    "type": "GET",
+                    "data": function(d) {
+                        return {
+                            flightsFor : "Remove",
+                            type : $('[name="type"]').val() ?? "departure_airport_id",
+                            airline_id : $('[name="airline_id"]').val() ?? "",
+                            airport_id : $('[name="airport_id"]').val()??"",
+                            from_date : $('[name="from_date"]').val(),
+                            to_date : $('[name="to_date"]').val(),
+
+                            draw: d.draw,
+                            start: d.start,
+                            length: d.length,
+                            search: d.search,
+                            order: d.order,
+                            columns: d.columns,
+                        };
+                    }
+                },
+                serverSide: true,
                 searching: true,
-                enableExport: true,
+                deferRender: true,
+                
+                // Processing indicator settings
+                loadingRecords: "Loading...",
+                processing: true,
+
+                // Pagination settings
                 paging: true,
-                reportName: "Export Airline Handling Airports",
                 pageLength: 500,
                 lengthMenu: [
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                
+                // Remove virtual scrolling for pagination
+                scrollY: false,
+                scrollX: true,
+                scrollCollapse: false,
+                scroller: false,
+                
                 dom: 'lfrtip',
                 fixedHeader: true,
-                scrollX: true,
                 fixedColumns: {
                     leftColumns: 4,
                 },
-                ajax: {
-                    url: "{{ route('flights.index') }}",
-                    type: "GET",
-                    beforeSend: function() {
-                        $('#loader').show();
-                    },
-                    data: function(d) {
-                        d.flightsFor = "Remove";
-                        // d.filter_status = $('[name="filter_status"]').val();
-                        d.airline_id = $('[name="airline_id"]').val();
-                        d.airport_id = $('[name="airport_id"]').val();
-                        d.from_date = $('[name="from_date"]').val();
-                        d.to_date = $('[name="to_date"]').val();
-                        d.flight = $('[name="flight"]').val();
-                        d.otp = $('[name="otp"]').val();
-                        d.search = $("#remove-flight-search").val();
-                    },
-                    error: function(error) {
-                        console.error("Error fetching data", error);
-                        $('#loader').hide();
-                    },
-                    complete: function() {
-                        $('#loader').hide();
-                    }
-                },
-                buttons: [{
+                buttons: [
+                    {
                         extend: 'excelHtml5',
-                        title: () => "Removed Flights",
-                        filename: 'Removed_Flights_' + new Date().toISOString().slice(0, 10),
+                        title: () => "Flights",
+                        filename: 'Flights_' + new Date().toISOString().slice(0, 10),
                         exportOptions: {
-                            columns: ':visible' // Export only visible columns
+                            columns: ':visible',
+                            modifier: {
+                                search: 'applied',
+                                order: 'applied'
+                            }
                         }
                     },
                     {
                         extend: 'csvHtml5',
                         text: 'CSV',
-                        title: () => "Removed Flights"
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        title: () => "Removed Flights",
-                        orientation: 'landscape',
-                        pageSize: 'A2',
-                        customize: (doc) => {
-                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                            doc.content[1].layout = {
-                                hLineWidth: () => 0.5,
-                                vLineWidth: () => 0.1,
-                                paddingLeft: () => 4,
-                                paddingRight: () => 4
-                            };
-                        }
-                    },
-                    {
-                        extend: 'copyHtml5', // Add Copy Button
-                        text: 'Copy to Clipboard', // Customize button text
+                        title: () => "Flights",
                         exportOptions: {
-                            columns: ':visible' // Export only visible columns
+                            columns: ':visible'
                         }
                     }
                 ],
-                columns: [{
+                
+                columns: [
+                    {
                         data: 'sel',
+                        class: 'py-1',
                         searchable: false,
                         sortable: false
                     },
                     {
                         data: 'DT_RowIndex',
                         searchable: false,
-                        sortable: false,
-                        class: 'fw-bold'
+                        orderable: false,
+                        className: 'fw-bold',
+                        width: "50px"
                     },
                     {
                         data: 'actions',
+                        class: 'py-1 text-start text-nowrap',
                         searchable: false,
-                        sortable: false,
-                        class: 'text-start text-nowrap'
+                        sortable: false
                     },
                     {
-                        data: 'flight',
-                        class: 'text-start text-nowrap'
+                        data: 'flight_info',
+                        class: 'py-1 text-start text-nowrap',
+                        render: function(data, type, row) {
+                            if (!data) return '-';
+                            return `<a href="/flight-tracker-history/${row.id}" target="_blank">${data}</a>`;
+                        }
                     },
                     {
                         data: 'call_sign',
-                        class: 'text-start text-nowrap'
+                        class: 'py-1 text-start text-nowrap',
                     },
                     {
-                        data: 'staff_assigned'
+                        data: 'staff_assigned',
+                        class: 'py-1'
                     },
                     {
-                        data: 'departure'
+                        data: 'departure_airport',
+                        class: 'py-1 text-start'
                     },
                     {
-                        data: 'arrival'
+                        data: 'arrival_airport',
+                        class: 'py-1 text-start'
                     },
                     {
-                        data: 'aircraft_type'
+                        data: 'aircraft_type',
+                        class: 'py-1'
                     },
                     {
-                        data: 'aircraft'
+                        data: 'aircraft',
+                        class: 'py-1'
                     },
                     {
-                        data: 'svc_type'
+                        data: 'svc_type',
+                        class: 'py-1'
                     },
                     {
                         data: 'std',
                         class: 'text-nowrap'
                     },
-                    // { data: 'ptd',class: 'text-nowrap' },
                     {
                         data: 'etd',
                         class: 'text-nowrap'
@@ -266,15 +271,10 @@
                         data: 'abn',
                         class: 'text-nowrap'
                     },
-                    // {
-                    //     data: 'dep_otp',
-                    //     class: 'text-nowrap'
-                    // },
                     {
                         data: 'sta',
                         class: 'text-nowrap'
                     },
-                    // { data: 'pta',class: 'text-nowrap' },
                     {
                         data: 'eta',
                         class: 'text-nowrap'
@@ -287,10 +287,6 @@
                         data: 'ata',
                         class: 'text-nowrap'
                     },
-                    // {
-                    //     data: 'arr_otp',
-                    //     class: 'text-nowrap'
-                    // },
                     {
                         data: 'messages',
                         class: 'text-start text-nowrap'
@@ -318,25 +314,15 @@
                     {
                         data: 'created_at',
                         class: 'text-nowrap'
-                    },
-                ],
-                drawCallback: function(settings) {
-                        // Force renumbering after every draw (sorting, pagination, etc.)
-                        var api = this.api();
-                        api.column(1, {
-                            page: 'current'
-                        }).nodes().each(function(cell, i) {
-                            cell.innerHTML = i + 1;
-                        });
-                    },
-                    initComplete: function() {
-                        const $tableWrapper = $('#kt_table_remove_flights').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                    .first(); // Use first to avoid multiple matches
-                        enableHorizontalScrollOnDrag($scrollBody);
                     }
+                ],
+
+                stateSave: false,
+                retrieve: false,
+                destroy: false,
+                
             });
+            
             // Export to CSV
             $('.exportCsv3').on('click', function() {
                 DataTables.button('.buttons-csv').trigger(); // Trigger CSV export
@@ -356,26 +342,7 @@
             $('.copyToClipboard3').on('click', function() {
                 DataTables.button('.buttons-copy').trigger();
             });
-            $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
-                const btn = $(e.currentTarget);
-                const filter_status = $('[name="filter_status"]');
-
-                if (btn.is('.btn-filter-apply')) {
-                    DataTables.settings()[0].ajax.data.filter_status = filter_status.val();
-                }
-
-                if (btn.is('.btn-filter-reset')) {
-                    DataTables.settings()[0].ajax.data.filter_status = 'Y';
-                    filter_status.eq(1).prop('selected', true);
-                }
-
-                DataTables.ajax.reload();
-            });
-
-            $('#remove-flight-search').on('input', function() {
-                DataTables.ajax.reload();
-            });
-
+            
             $(document).on('submit', '#searchForm', function() {
                 if ($("#removeFlightsTab").hasClass("active")) {
                     DataTables.ajax.reload();
