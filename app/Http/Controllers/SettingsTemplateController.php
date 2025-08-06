@@ -11,8 +11,19 @@ use Spatie\Permission\Models\Role as ModelsRole;
 
 class SettingsTemplateController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        // Save User Page Activity
+        $module = Module::where('name', 'Setting')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
+
         $templates = SettingsTemplate::with('role')->latest()->get();
         $logo = ClientConfiguration::first();
         return view('pages.apps.settings.index', [
@@ -21,7 +32,7 @@ class SettingsTemplateController extends Controller
         ]);
     }
 
-    public function create()
+    public function create(Request $request)
     {
 
         // Get used role IDs
@@ -31,6 +42,16 @@ class SettingsTemplateController extends Controller
             $role->has_template = in_array($role->id, $usedRoleIds);
             return $role;
         });
+
+        // Save User Page Activity
+        $module = Module::where('name', 'Setting')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'Create',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         // Filter roles as before, but keep all roles
         // $filteredRoles = $roles->filter(function ($role) {
@@ -138,11 +159,21 @@ class SettingsTemplateController extends Controller
             ->with('success', 'Template created');
     }
 
-    public function edit($id)
+    public function edit($id, Request $request)
     {
         $template = SettingsTemplate::findOrFail($id);
 
         // $roles = ModelsRole::all();
+
+        // Save User Page Activity
+        $module = Module::where('name', 'Setting')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'Edit',
+            'ipAddress' => $request->ip(),
+            'path' => 'setting/' . ($template != null ? $template->template_name : '') . '/edit',
+        ]);
 
 
 

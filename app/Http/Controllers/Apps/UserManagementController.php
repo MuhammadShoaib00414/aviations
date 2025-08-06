@@ -177,6 +177,16 @@ class UserManagementController extends Controller
 
         //        dd($employees);
 
+        // Save User Page Activity
+        $module = Module::where('name', 'User Admin')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $departments = Department::where('deleted_at', null)->orderBy('name', 'asc')->get();
         $filteredRoles = Role::select('id', 'name')->orderBy('name', 'asc')->whereNotNull('role_level')->get();
 
@@ -335,11 +345,11 @@ class UserManagementController extends Controller
             ->make(true);
     }
 
-    public function assignPermission($id, $user_id)
+    public function assignPermission($id, $user_id, Request $request)
     {
 
         $employeeId = $id;
-        $employee = Employee::select(['id', 'report_id', 'first_name', 'last_name', 'user_id', 'airport_id', 'department_id', 'gender_id', 'designation_id', 'email'])
+        $employee = Employee::select(['id', 'report_id', 'name', 'first_name', 'last_name', 'user_id', 'airport_id', 'department_id', 'gender_id', 'designation_id', 'email'])
             ->with([
                 'user:id,type,avatar',
                 'department:id,name',
@@ -348,6 +358,17 @@ class UserManagementController extends Controller
                 'gender:id,name'
             ])
             ->findOrFail($employeeId);
+
+        // Save User Page Activity
+        $module = Module::where('name', 'User Admin')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'Edit',
+            'ipAddress' => $request->ip(),
+            'path' => 'assign-permissions/' . ($employee != null ? $employee->name : ''),
+        ]);
+
         $reportToPositionId = $employee->report_id;
         $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)->where('airport_id', $employee->airport_id)->select(
             'id',
@@ -1064,15 +1085,15 @@ class UserManagementController extends Controller
         $modules = Module::where('parent_id', 0)->orderBy('subname')->get();
         $submodules = Module::orderBy('subname')->get();
 
-        return view('pages.user-logs', compact('logs', 'modules', 'submodules','id'));
+        return view('pages.user-logs', compact('logs', 'modules', 'submodules', 'id'));
     }
 
     public function LogData(Request $request)
     {
 
-        $query = UserActivity::where('user_id',$request->user_id)->latest()->with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent']);
+        $query = UserActivity::where('user_id', $request->user_id)->latest()->with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent']);
 
-        
+
 
         if ($request->has('module_id') || $request->has('submodule_id')) {
             $query->where(function ($q) use ($request) {
@@ -1259,7 +1280,7 @@ class UserManagementController extends Controller
 
     public function PageLogData(Request $request)
     {
-        $query = UserVisitActivity::where('user_id',$request->user_id)->latest()->with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent']);
+        $query = UserVisitActivity::where('user_id', $request->user_id)->latest()->with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent']);
 
         if ($request->has('module_id')) {
             $query->where(function ($q) use ($request) {
@@ -1289,7 +1310,7 @@ class UserManagementController extends Controller
         }
 
 
-        
+
 
         if ($request->filled('action')) {
             $query->where('action', $request->action);
