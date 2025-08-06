@@ -163,7 +163,6 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
-                
                 // Remove virtual scrolling for pagination
                 scrollY: false,
                 scrollX: true,
@@ -172,7 +171,8 @@
                 fixedColumns: {
                     leftColumns: 4,
                 },
-                dom: 'lfrtip',
+                {{-- dom: 'lfrtip', --}}
+                dom: '<"top d-flex justify-content-between align-items-center" <"d-flex align-items-center gap-2" f> <"text-center w-50" i> <"text-end" l>> rt <"bottom d-flex justify-content-between align-items-center" ilp><"clear">',
                 fixedHeader: true,
               
                 buttons: [
