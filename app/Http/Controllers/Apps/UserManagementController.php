@@ -14,10 +14,14 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password; // Add this at the top if not included
 use Illuminate\Support\Facades\Mail;     // For sending email
 use App\Mail\ResetPasswordEmail;
+use App\Models\Admin\Airline;
 use App\Models\Admin\Department;
 use App\Models\BlockedIP;
 use App\Models\Module;
+use App\Models\UserActivity;
 use App\Models\UserDevice;
+use App\Models\UserVisitActivity;
+use Carbon\Carbon;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\Models\Permission;
@@ -883,7 +887,7 @@ class UserManagementController extends Controller
 
     private function handleSpecialActions($employee, $action, $request)
     {
-//        dd($action);
+        //        dd($action);
         if ($action === 'Reset password') {
             try {
                 $email = $employee->email ?? null;
@@ -920,15 +924,13 @@ class UserManagementController extends Controller
             $employee->bypass_proxy = 1;
             $employee->save();
             Flasher::addSuccess('Bypass Proxy activated');
-        } elseif($action === 'Forget device'){
+        } elseif ($action === 'Forget device') {
             $userDevices = UserDevice::where('user_id', $employee->user_id)->get();
 
             foreach ($userDevices as $device) {
                 $device->delete();
-
             }
             Flasher::addSuccess('User devices forgotten');
-
         }
 
         return response()->json(['success' => true, 'flash' => true]);
@@ -936,7 +938,7 @@ class UserManagementController extends Controller
 
     private function sendResetPasswordEmail($email)
     {
-        if(!$email) {
+        if (!$email) {
             throw new \Exception('Email not found for the user.');
         }
 
@@ -983,7 +985,7 @@ class UserManagementController extends Controller
             })
             ->get();
 
-//        dd($loginLocations);
+        //        dd($loginLocations);
 
         return view('login-map', compact('loginLocations'));
     }
@@ -995,40 +997,39 @@ class UserManagementController extends Controller
         if ($user_id) {
             DB::table('sessions')->where('user_id', $user_id)->delete();
 
-//            $ip = request()->ip();
-//
-//
-//            $location = Location::get($ip);
-//
-//            DB::table('user_logs')->insert([
-//                'user_id' => $user_id,
-//                'event' => 'logout',  // Make sure this is exactly 'logout'
-//                'ip_address' => $ip,
-//                'latitude' => $location ? $location->latitude : null,
-//                'longitude' => $location ? $location->longitude : null,
-//                'city' => $location ? $location->cityName : null,
-//                'country' => $location ? $location->countryName : null,
-//                'created_at' => now()
-//            ]);
+            //            $ip = request()->ip();
+            //
+            //
+            //            $location = Location::get($ip);
+            //
+            //            DB::table('user_logs')->insert([
+            //                'user_id' => $user_id,
+            //                'event' => 'logout',  // Make sure this is exactly 'logout'
+            //                'ip_address' => $ip,
+            //                'latitude' => $location ? $location->latitude : null,
+            //                'longitude' => $location ? $location->longitude : null,
+            //                'city' => $location ? $location->cityName : null,
+            //                'country' => $location ? $location->countryName : null,
+            //                'created_at' => now()
+            //            ]);
 
             return true;
         }
-
     }
 
-//    private function deleteUserSessions($employee)
-//    {
-//        $user = $employee->user;
-//
-//        if ($user) {
-//            // Delete only sessions belonging to the specific user
-//            DB::table('sessions')->where('user_id', $user->id)->delete();
-//
-//            return true;
-//        }
-//
-//        throw new \Exception("User not found.");
-//    }
+    //    private function deleteUserSessions($employee)
+    //    {
+    //        $user = $employee->user;
+    //
+    //        if ($user) {
+    //            // Delete only sessions belonging to the specific user
+    //            DB::table('sessions')->where('user_id', $user->id)->delete();
+    //
+    //            return true;
+    //        }
+    //
+    //        throw new \Exception("User not found.");
+    //    }
 
     private function blockUserIp($employee, $request)
     {
@@ -1060,7 +1061,292 @@ class UserManagementController extends Controller
             ->orderBy('l.created_at', 'desc')
             ->get();
 
-        return view('pages.user-logs', compact('logs'));
+        $modules = Module::where('parent_id', 0)->orderBy('subname')->get();
+        $submodules = Module::orderBy('subname')->get();
+
+        return view('pages.user-logs', compact('logs', 'modules', 'submodules','id'));
+    }
+
+    public function LogData(Request $request)
+    {
+
+        $query = UserActivity::where('user_id',$request->user_id)->latest()->with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent']);
+
+        
+
+        if ($request->has('module_id') || $request->has('submodule_id')) {
+            $query->where(function ($q) use ($request) {
+                $filterIds = collect();
+
+                // 1. Handle Main Module Filter
+                if ($request->has('module_id')) {
+                    $mainIds = (array)$request->module_id;
+
+                    // Get all descendants recursively
+                    $getHierarchyIds = function ($parentIds) use (&$getHierarchyIds) {
+                        $children = Module::whereIn('parent_id', $parentIds)->pluck('id');
+                        return $children->merge(
+                            $children->isNotEmpty() ? $getHierarchyIds($children) : collect()
+                        );
+                    };
+
+                    $hierarchyIds = $getHierarchyIds($mainIds);
+                    $filterIds = $filterIds->merge($mainIds)->merge($hierarchyIds);
+                }
+
+                // 2. Handle Submodule Filter (EXACT matches only)
+                if ($request->has('submodule_id')) {
+                    $submoduleIds = (array)$request->submodule_id;
+
+                    // Get only valid submodules (must have parent_id)
+                    $validSubmodules = Module::whereIn('id', $submoduleIds)
+                        ->whereNotNull('parent_id')
+                        ->pluck('id');
+
+                    $filterIds = $filterIds->merge($validSubmodules);
+                }
+
+                // Apply the final filter
+                if ($filterIds->isNotEmpty()) {
+                    $q->whereIn('module_id', $filterIds->unique()->toArray());
+                }
+            });
+        }
+
+
+        if ($request->filled('action')) {
+            $query->where('action', $request->action);
+        }
+
+        if ($request->filled('fromDate') && $request->filled('toDate')) {
+            $query->whereDate('time', '>=', $request->fromDate)
+                ->whereDate('time', '<=', $request->toDate);
+        }
+
+
+        $Logs = $query->get();
+
+        $data = $Logs->map(function ($log) {
+            $subModule = null;
+            $mainModule = null;
+
+            if ($log->module) {
+                $current = $log->module;
+                while ($current) {
+                    if (!$current->parent) {
+                        $mainModule = $current;
+                        break;
+                    }
+
+                    if (!$current->parent->parent) {
+                        $subModule = $current;
+                        $mainModule = $current->parent;
+                        break;
+                    }
+
+                    $current = $current->parent;
+                }
+            }
+
+
+            $createdValue = json_decode($log->created_value, true);
+            $updatedValue = json_decode($log->updated_value, true);
+            $createdValueFormattedData = "";
+            $updatedValueFormattedData = "";
+
+            if (is_array($createdValue)) {
+                foreach ($createdValue as $item) {
+                    if (isset($item['key']) && isset($item['value'])) {
+                        $key = str_replace('_', ' ', $item['key']);
+                        $value = $item['value'];
+
+                        if (is_bool($value)) {
+                            $value = $value ? 'True' : 'False';
+                        }
+
+                        if ($value !== "" && $value !== null) {
+                            if (preg_match('/^#([a-f0-9]{3}){1,2}$/i', $value)) {
+                                $createdValueFormattedData .= strtoupper($key) . ": <div style='display: inline-block; width: 20px; height: 10px; background-color: " . $value . ";'></div><br>";
+                            } else {
+                                $createdValueFormattedData .= strtoupper($key) . ": " . $value . "<br>";
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (is_array($updatedValue)) {
+                foreach ($updatedValue as $item) {
+                    if (isset($item['key']) && isset($item['value'])) {
+                        $key = str_replace('_', ' ', $item['key']);
+                        $value = $item['value'];
+
+
+                        if (is_bool($value)) {
+                            $value = $value ? 'True' : 'False';
+                        }
+
+
+                        if ($value !== "" && $value !== null) {
+                            if (preg_match('/^#([a-f0-9]{3}){1,2}$/i', $value)) {
+
+                                $updatedValueFormattedData .= strtoupper($key) . ": <div style='display: inline-block; width: 20px; height: 10px; background-color: " . $value . ";'></div><br>";
+                            } else {
+
+                                $updatedValueFormattedData .= strtoupper($key) . ": " . $value . "<br>";
+                            }
+                        }
+                    }
+                }
+            }
+
+            $action = '';
+
+            if ($log->action == 'Created') {
+                $action = '<span class="text-success">Created</span>';
+            } else if ($log->action == 'Updated') {
+                $action = '<span class="text-info">Updated</span>';
+            } else if ($log->action == 'Deleted') {
+                $action = '<span class="text-danger">Deleted</span>';
+            }
+
+            $user = User::find($log->user_id);
+
+            $name = $log->name ? ucwords($log->name) : '-';
+            $staffName = $log->staff_id ? ucwords(Employee::find($log->staff_id)?->name) : '';
+            $airlineName = $log->airline_id ? ucwords(Airline::find($log->airline_id)?->name) : '';
+            $moduleName =  $log->module_id ? ucwords(Module::find($log->module_id)?->name) : '';
+
+
+            $detail = $name;
+            if ($staffName && $staffName != '-') {
+                $detail .= ', ' . $staffName;
+            }
+            if ($airlineName && $airlineName != '-') {
+                $detail .= ', ' . $airlineName;
+            }
+            if ($moduleName && $moduleName != '-') {
+                $detail .= ', ' . $moduleName;
+            }
+
+            return [
+                'module' => $mainModule->subname ?? '-',
+                'subModule' => $subModule->subname ?? '-',
+                'detail' => '<div style="width: 200px; white-space: normal; word-wrap: break-word;">' . $detail . '</div>',
+
+                'previous_value' => $updatedValueFormattedData
+                    ? '<div style="width: 300px; white-space: normal; word-wrap: break-word;">' . $createdValueFormattedData . '</div>'
+                    : '-',
+
+                'new_value' => !empty($updatedValueFormattedData)
+                    ? '<div style="width: 300px; white-space: normal; word-wrap: break-word;">' . $updatedValueFormattedData . '</div>'
+                    : (!empty($createdValueFormattedData)
+                        ? '<div style="width: 300px; white-space: normal; word-wrap: break-word;">' . $createdValueFormattedData . '</div>'
+                        : '-'),
+
+
+                'action' => $action,
+                'user' => ucwords($user->name),
+                'time' => $log->time  ? Carbon::parse($log->time)->format('Y-m-d H:i') : '-',
+            ];
+        });
+
+        return datatables()->of($data)
+            ->addIndexColumn()
+            ->rawColumns(['action', 'detail', 'previous_value', 'new_value'])
+            ->make(true);
+    }
+
+    public function PageLogData(Request $request)
+    {
+        $query = UserVisitActivity::where('user_id',$request->user_id)->latest()->with(['module', 'module.parent', 'module.parent.parent', 'module.parent.parent.parent']);
+
+        if ($request->has('module_id')) {
+            $query->where(function ($q) use ($request) {
+                $filterIds = collect();
+
+                if ($request->has('module_id')) {
+                    $mainIds = (array)$request->module_id;
+
+                    // Get all descendants recursively
+                    $getHierarchyIds = function ($parentIds) use (&$getHierarchyIds) {
+                        $children = Module::whereIn('parent_id', $parentIds)->pluck('id');
+                        return $children->merge(
+                            $children->isNotEmpty() ? $getHierarchyIds($children) : collect()
+                        );
+                    };
+
+                    $hierarchyIds = $getHierarchyIds($mainIds);
+                    $filterIds = $filterIds->merge($mainIds)->merge($hierarchyIds);
+                }
+
+
+                // Apply the final filter
+                if ($filterIds->isNotEmpty()) {
+                    $q->whereIn('module_id', $filterIds->unique()->toArray());
+                }
+            });
+        }
+
+
+        
+
+        if ($request->filled('action')) {
+            $query->where('action', $request->action);
+        }
+
+        if ($request->filled('fromDate') && $request->filled('toDate')) {
+            $query->whereDate('date', '>=', $request->fromDate)
+                ->whereDate('date', '<=', $request->toDate);
+        }
+
+
+        $Logs = $query->get();
+
+        $data = $Logs->map(function ($log) {
+            $mainModule = null;
+
+            if ($log->module) {
+                $current = $log->module;
+                while ($current) {
+                    if (!$current->parent) {
+                        $mainModule = $current;
+                        break;
+                    }
+
+                    if (!$current->parent->parent) {
+                        $mainModule = $current->parent;
+                        break;
+                    }
+
+                    $current = $current->parent;
+                }
+            }
+
+
+
+
+            $action = '<span class="text-success">' . $log->action . '</span>';
+
+            $user = User::find($log->user_id);
+
+            $employee = Employee::where('user_id', $user->id)->with('airport')->first();
+
+            return [
+                'name' => $employee->name ? ucwords($employee->name) : '-',
+                'base' => $employee?->airport?->iata_code ?? '-',
+                'module' => $mainModule->subname ? ucwords($mainModule->subname) : '-',
+                'path' => $log->path ? '/' . $log->path : '-',
+                'action' => $action,
+                'user_role' => $user->type ? ucwords($user->type) :  '-',
+                'time' => $log->date  ? Carbon::parse($log->date)->format('Y-m-d H:i') : '-',
+            ];
+        });
+
+        return datatables()->of($data)
+            ->addIndexColumn()
+            ->rawColumns(['action'])
+            ->make(true);
     }
 
     /**
