@@ -232,7 +232,7 @@
                                 </a>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-7">
+                        <div class="col-sm-12 d-flex mt-7 mb-4">
                             <label class=" w-200px">Email Notification</label>
                             <div class="input-group">
                                 <select id="emailNotificationGroupsDropdown" name="email_notification_group_id"
@@ -248,7 +248,7 @@
 
                     </div>
                 </div>
-                <div class="modal-footer">
+                <div class="modal-footer py-4">
                     <button type="button" id="add-btn"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
                         Save
@@ -361,7 +361,7 @@
                             </div>
                         </div>
                         <!-- Email Notification Group Dropdown -->
-                        <div class="col-sm-12 d-flex mt-7">
+                        <div class="col-sm-12 d-flex mt-7 mb-4">
                             <label class="w-200px">Email Notification</label>
                             <div class="input-group">
                                 <select id="editemailNotificationGroupsDropdown"
@@ -375,7 +375,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer pt-0">
+                <div class="modal-footer py-4">
                     <button type="button" id="edit-btndelay"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">
                         Save Changes

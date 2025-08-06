@@ -28,7 +28,7 @@ display: none;
             @endcan
 
             @can('Upload Schedule Create')
-                <a href="{{ route('occ.uploadFlightSchedule') }}" class="text-dark">
+                <a href="{{ route('occ.uploadFlightSchedule') }}" class="text-dark" target="_blank">
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2">
                         Upload Schedule
                     </button>
@@ -89,7 +89,7 @@ display: none;
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px" for="airline_id">Airline <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <select name="airline_id" id="airline_id" class="input rounded required">
@@ -103,7 +103,7 @@ display: none;
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px" for="from_date">From</label>
                                 <div class="input-group">
                                     <input name="from_date" id="from_date" autocomplete="off" class="input rounded required datepicker">
@@ -112,7 +112,7 @@ display: none;
                                 </div>
                             </div>
 
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-7">
                                 <label class="w-175px" for="to_date">To</label>
                                 <div class="input-group">
                                     <input  id="to_date" name="to_date" autocomplete="off"
@@ -123,7 +123,7 @@ display: none;
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer pt-0">
+                    <div class="modal-footer py-4">
                         <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
                     </div>
                 </form>

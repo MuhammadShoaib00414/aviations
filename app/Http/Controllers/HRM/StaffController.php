@@ -1205,10 +1205,22 @@ class StaffController extends Controller
 
 
 
-    public function create()
+    public function create(Request $request)
     {
         // dd('sa');
         // if (\Auth::user()->can('Create Employee')) {
+        // Save User Visit Activity Here
+
+        $module = Module::where('name', 'Add New Staff')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
+
         $company_settings = Utility::settings();
         $documents = Document::where('created_by', \Auth::user()->id)->get();
         $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
@@ -3932,19 +3944,17 @@ class StaffController extends Controller
     {
         $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
             ->where('employee_id', $id)
-            ->get()
-            ->groupBy('airline_id')
-            ->values(); // Ensure indexed array
+            ->get();
 
         $data = [];
-        foreach ($employeeAirlineAirport as $index => $group) {
-            $first = $group->first();
+        foreach ($employeeAirlineAirport as $index => $item) {
 
-            if (!$first || !$first->airline) {
+
+            if (!$item->airline) {
                 continue; // or log and skip invalid entry
             }
 
-            $airline = $first->airline;
+            $airline = $item->airline;
             $airlineName = '
                     <div class="airline-option" style="display: inline-flex; align-items: center;  gap: 3px; width:fit-content;">
                         <span class="airline-option-iata">' . $airline->iata . '</span>
@@ -3954,27 +3964,25 @@ class StaffController extends Controller
                         <span>' . $airline->name . '</span>
                     </div>';
 
-            $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airlineName . '</a>';
+            $airlineNameWithUrl = '<a href="' . route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit'])  . '">' . $airlineName . '</a>';
             // $airlineName =  $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
             // $airlineNameWithUrl = '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . e($airlineName) . '</a>';
 
-            $airports = $group->map(function ($item) {
-                return $item->airport ? $item->airport->iata_code : null;
-            })->filter()->unique()->toArray();
+
 
             $data[] = [
-                'id' => $first->id,
+                'id' => $item->id,
                 'no' => $index + 1,
                 'airline_name' => $airlineNameWithUrl,
-                'airports' => implode(', ', $airports),
+                'airports' => $item?->airport?->iata_code ?? '-',
             ];
         }
 
         return DataTables::of($data)
-            ->rawColumns(['airline_name'])
-            //            ->addColumn('action', function ($row) {
-            //                return '<button class="btn btn-danger btn-sm delete-btn" data-id="' . $row['id'] . '">Delete</button>';
-            //            })
+            ->addColumn('action', function ($row) {
+                return '<button class="deleteBtn AirportDeleteBtn rounded-end w-45px" data-id="' . $row['id'] . '">Delete</button>';
+            })
+            ->rawColumns(['airline_name', 'action'])
             //            ->rawColumns(['action'])
             ->toJson();
     }
@@ -4807,6 +4815,15 @@ class StaffController extends Controller
     public function myDuties(Request $request)
     {
 
+        $module = Module::where('name', 'My Duties Report')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'hr/my-duties-report',
+        ]);
+
         $user_id = Auth::user()->id;
         $employee = Employee::where('user_id', $user_id)->first();
 
@@ -4939,8 +4956,17 @@ class StaffController extends Controller
 
     // Upload Staff
 
-    public function uploadStaff()
+    public function uploadStaff(Request $request)
     {
+        $module = Module::where('name', 'Upload Staff List')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         return view('pages.apps.hr-module.staff-list.upload-staff');
     }
 
@@ -5213,8 +5239,17 @@ class StaffController extends Controller
 
 
 
-    public function MyDutiesReport()
+    public function MyDutiesReport(Request $request)
     {
+
+        $module = Module::where('name', 'My Duties')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         $user_id = Auth::user()->id;
         $employee = Employee::where('user_id', $user_id)->first();
@@ -5416,6 +5451,16 @@ class StaffController extends Controller
                 'flasher' => Flasher::render(),
             ]);
         }
+
+
+        $module = Module::where('name', 'Load And Publish')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'My-duties/custome-range/' . $request->fromDate . '-' . $request->toDate,
+        ]);
 
         $user_id = Auth::user()->id;
         $employee = Employee::where('user_id', $user_id)->first();

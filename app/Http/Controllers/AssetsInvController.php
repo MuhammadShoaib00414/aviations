@@ -9,6 +9,7 @@ use App\Models\AssetType;
 use App\Models\Department;
 use App\Models\Admin\Airport;
 use App\Models\HRM\Employee as HRMEmployee;
+use App\Models\Module;
 use Illuminate\Http\Request;
 
 class AssetsInvController extends Controller
@@ -27,6 +28,16 @@ class AssetsInvController extends Controller
     public function getAssignments(Request $request)
     {
 
+        // Save User Visit Activity Here
+
+        $module = Module::where('name', 'Inventory Report')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         $query = Asset::latest()->with(['assignment.department', 'assignment.position', 'assignment.employee', 'assetType']);
 
@@ -107,7 +118,7 @@ class AssetsInvController extends Controller
         });
 
         return datatables()->of($assets)
-            ->rawColumns(['authorised_by', 'order_by', 'receive_by','employee_assigned_to'])
+            ->rawColumns(['authorised_by', 'order_by', 'receive_by', 'employee_assigned_to'])
             ->make(true);
     }
 }

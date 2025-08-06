@@ -18,8 +18,17 @@ class PositionController extends Controller
      * Display a listing of the resource.
      */
 
-    public function index()
+    public function index(Request $request)
     {
+
+        $module = Module::where('name', 'Positions')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         $positions = Position::with('department', 'role')->orderBy('name')->get();
         $departments = Department::orderBy('name')->get(); // Assuming you need to pass departments for the dropdown

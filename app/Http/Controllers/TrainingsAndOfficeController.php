@@ -34,6 +34,15 @@ class TrainingsAndOfficeController extends Controller
     public function index(Request $request)
     {
 
+        $module = Module::where('name', 'Trainigs And Office Dutie')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $conditions = Condition::where('deleted_at', null)->orderBy('name')->get()->map(function ($item) {
             $item->name = strtoupper($item->name);
             return $item;
@@ -110,10 +119,19 @@ class TrainingsAndOfficeController extends Controller
 
     // Trainings and Office Duties Log Data 
 
-    public function TrainingsAndOfficeDutiesLogs()
+    public function TrainingsAndOfficeDutiesLogs(Request $request)
     {
         $modules = Module::whereIn('name', ['Condition', 'Query', 'Office Dutie Create'])->pluck('id', 'subname')->toArray();
         $Logs = UserActivity::whereIn('module_id', array_values($modules))->with(['module'])->get();
+
+        $module = Module::where('name', 'Trainigs And Office Duties Log')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         $data = $Logs->map(function ($log) {
 

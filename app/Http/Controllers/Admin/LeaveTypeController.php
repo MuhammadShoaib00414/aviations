@@ -20,12 +20,21 @@ use Yajra\DataTables\Facades\DataTables;
 
 class LeaveTypeController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         if (\Auth::user()->can('Leave Type View')) {
 
             //            $leaveTypes = LeaveType::where('created_by', '=', \Auth::user()->id)->get();
-            $leaveTypes = LeaveType::orderBy('title','asc')->get();
+            $leaveTypes = LeaveType::orderBy('title', 'asc')->get();
+
+            $module = Module::where('name', 'Leave Type')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => $request->path(),
+            ]);
 
             return view('pages.apps.leave-type.index', compact('leaveTypes'));
         } else {
@@ -293,7 +302,7 @@ class LeaveTypeController extends Controller
             })
             ->addColumn('status', function ($row) {
                 $leaveApproval = LeaveApproval::where('leave_id', $row->id)->first();
-//                                dd($leaveApproval);
+                //                                dd($leaveApproval);
 
                 $status = $row->status;
 

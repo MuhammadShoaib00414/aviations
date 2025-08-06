@@ -6,6 +6,7 @@ use App\Models\Position;
 use App\Models\HRM\Employee;
 use Illuminate\Http\Request;
 use App\Models\Admin\Department;
+use App\Models\Module;
 
 class hierarchyController extends Controller
 {
@@ -14,6 +15,16 @@ class hierarchyController extends Controller
         if ($request) {
             $dep_id = $request->department_id;
         }
+        
+        $module = Module::where('name', 'Organisation')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         // Get all positions with their parent relationships
         $positions = Position::all()
             ->sortBy('name')
@@ -108,7 +119,7 @@ class hierarchyController extends Controller
 
             // Recursively build subtree
             $employee->subordinates = $this->buildTree($subordinates, $employeesByPosition, $positions);
-            
+
             return $employee;
         });
     }
