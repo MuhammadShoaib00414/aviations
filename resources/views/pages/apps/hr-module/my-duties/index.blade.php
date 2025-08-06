@@ -451,7 +451,7 @@
 
                             </div>
                         </div>
-                        <div class="row mt-7">
+                        <div class="row mt-7 mb-4">
                             <div class="col-sm-12 d-flex">
                                 <label class="w-95px">Remarks</label>
                                 <div class="input-group w-300px ps-2">

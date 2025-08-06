@@ -2,49 +2,61 @@
     .isclone .timeline-axis-grid.timeline-axis-grid-minor {
         height: 27px !important;
     }
-    .B-COOR,
-div.timeline-frame div.B-COOR {
-    background: #035503 !important;
-    border-width: 0 !important;
-    padding: 0 !important;
-}
-div.timeline-frame div.C-COOR,
-.C-COOR {
-    background: #a18f68;
-    padding: 0 !important;
-    border-width: 0 !important;
-}
-div.timeline-frame div.ARR-A,
-.ARR-A {
-    background: #a14a73;
-    padding: 0 !important;
-    border-width: 0 !important;
-}
-div.timeline-frame div.GBAG,
-.GBAG {
-    background: #92438c;
-    padding: 0 !important;
-    border-width: 0 !important;
-}
-div.timeline-frame div.SVC-C,
-.SVC-C {
-    background: #11545c;
-    padding: 0 !important;
-    border-width: 0 !important;
-}
-div.timeline-frame div.leave,
-.leave {
-    background: rgb(231 127 127);
-    padding: 0 !important;
-    border-width: 0 !important;
-}
 
-div.timeline-frame div.office-duty,
-.office-duty {
-    background: #8ebd0e;
-    padding: 0 !important;
-    border-width: 0 !important;
-}
+    .B-COOR,
+    div.timeline-frame div.B-COOR {
+        background: #035503 !important;
+        border-width: 0 !important;
+        padding: 0 !important;
+    }
+
+    div.timeline-frame div.C-COOR,
+    .C-COOR {
+        background: #a18f68;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
+    div.timeline-frame div.ARR-A,
+    .ARR-A {
+        background: #a14a73;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
+    div.timeline-frame div.GBAG,
+    .GBAG {
+        background: #92438c;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
+    div.timeline-frame div.SVC-C,
+    .SVC-C {
+        background: #11545c;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
+    div.timeline-frame div.leave,
+    .leave {
+        background: rgb(231 127 127);
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
+    div.timeline-frame div.office-duty,
+    .office-duty {
+        background: #8ebd0e;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
+    .not-available {
+        background-color: #eb2e31 !important;
+        border-width: 0 !important;
+        padding: 0 !important;
+    }
 </style>
 <div class="flight_watch_container">
     <div id="form_and_time_container" class="mt-0">
@@ -111,7 +123,7 @@ div.timeline-frame div.office-duty,
                     <div class="d-flex gap-3 justify-content-center flex-grow-1">
                         @foreach ($dates as $date)
                             <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2' : '' }}"
-                                style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6; {{now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'margin: 0 35px !important' : '' }}">
+                                style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6; {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'margin: 0 35px !important' : '' }}">
                                 <a href="#" class="custom_date_selector" id="{{ $date }}"
                                     style="color:#016064d6">
                                     <p class="m-0 p-0 fw-bold">{{ $date }}</p>
@@ -147,23 +159,22 @@ div.timeline-frame div.office-duty,
                     <label class="user-label">Airline/Operator</label>
                 </div>
             </div>
-           <div class="col-lg-1 col-xl-1 pe-0 my-2 col-sm-6">
-                 <div class="input-group">
-                     <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
-                         <option value="" disabled>Select Airport</option>
-                         @foreach ($airports as $index => $airport)
-                             <option value="{{ $airport->id }}" class="airport-option"
-                                 data-icao="{{ $airport->icao_code ?? 'X' }}"
-                                 data-iata="{{ $airport->iata_code ?? 'X' }}"
-                                 {{ $index === 0 ? 'selected' : '' }}>
-                                 <span>{{ $airport->iata_code ?? 'X' }}</span> |
-                                 <span>{{ $airport->icao_code ?? 'X' }}</span>
-                             </option>
-                         @endforeach
-                     </select>
-                     <label class="user-label">Airport</label>
-                 </div>
-             </div>
+            <div class="col-lg-1 col-xl-1 pe-0 my-2 col-sm-6">
+                <div class="input-group">
+                    <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
+                        <option value="" disabled>Select Airport</option>
+                        @foreach ($airports as $index => $airport)
+                            <option value="{{ $airport->id }}" class="airport-option"
+                                data-icao="{{ $airport->icao_code ?? 'X' }}"
+                                data-iata="{{ $airport->iata_code ?? 'X' }}" {{ $index === 0 ? 'selected' : '' }}>
+                                <span>{{ $airport->iata_code ?? 'X' }}</span> |
+                                <span>{{ $airport->icao_code ?? 'X' }}</span>
+                            </option>
+                        @endforeach
+                    </select>
+                    <label class="user-label">Airport</label>
+                </div>
+            </div>
         </div>
 
     </div>
@@ -518,7 +529,7 @@ div.timeline-frame div.office-duty,
                     airline: airline,
                     airport: airport,
                     group_id: group_id,
-                    timeline_range:staff_timeline_range
+                    timeline_range: staff_timeline_range
                 }
             };
             $('#loader').show()
@@ -1029,14 +1040,15 @@ div.timeline-frame div.office-duty,
                                             'Staff Watch', // Title
                                             'Roster exceeding 10 hours. Assignment not allowed.' // Message
                                         );
-                                    }else{
-                                    // toastr.error("Error", "Service Doesnot Match ", 'Error');
-                                      renderFlasher(
+                                    } else {
+                                        // toastr.error("Error", "Service Doesnot Match ", 'Error');
+                                        renderFlasher(
                                             'error', // Type (success/error/warning/info)
                                             'Staff Watch', // Title
                                             'Service Doesnot Match.' // Message
                                         );
-                                }}
+                                    }
+                                }
                             });
 
                         }

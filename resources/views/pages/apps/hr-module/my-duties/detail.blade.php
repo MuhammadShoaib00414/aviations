@@ -972,7 +972,7 @@
                 </div>
             @endforeach
 
-            <div class="row">
+            <div class="row mb-5">
                 <div class="col-sm-12 d-flex flex-wrap">
                     <span
                         class="w-150px officeDuties h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Office
