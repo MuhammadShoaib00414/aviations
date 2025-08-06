@@ -544,7 +544,7 @@
                             url: "{{ route('usercheck.PageLogData') }}",
                             data: {
                                 filter_status: 'Y',
-                                module_id: $('#page_odule_id').val(),
+                                module_id: $('#page_module_id').val(),
                                 user_id: "{{ $id }}",
                                 action: $('#page_action').val(),
                                 fromDate: $('#page_fromDate').val(),
