@@ -87,6 +87,14 @@ class StaffController extends Controller
             $departments = Department::get()->pluck('abbr', 'id');
         }
 
+        $module = Module::where('name', 'Staff List')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         $authUser = Auth::user()->load([
             'role:id,name,role_level',
@@ -592,12 +600,64 @@ class StaffController extends Controller
                 ->where('airport_id', $airportId);
         }
 
-        if ($request->filled('airport_id')) {
-            $employeesQuery->where('airport_id', $request->airport_id);
+        // Save User Visit Activity
+
+        if ($request->has('airport_id') && $request->input('airport_id') == null) {
+            $module = Module::where('name', 'Staff By Station')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'hr/staff/by-station/All',
+            ]);
         }
+
+        if ($request->filled('airport_id')) {
+
+            $employeesQuery->where('airport_id', $request->airport_id);
+
+            // Save User Visit Activity
+
+            $Airport = Airport::find($request->airport_id, ['iata_code']);
+            $module = Module::where('name', 'Staff By Station')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'hr/staff/by-station/' . ($Airport != null ? $Airport->iata_code : "")
+            ]);
+        }
+
+        // Save User Visit Activity
+
+        if ($request->has('department_id') && $request->input('department_id') == null) {
+            $module = Module::where('name', 'Staff By Department')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'hr/staff/by-department/All',
+            ]);
+        }
+
 
         if ($request->filled('department_id')) {
             $employeesQuery->where('department_id', $request->department_id);
+
+            // Save User Visit Activity
+            $Department = Department::find($request->department_id, ['abbr']);
+
+            $module = Module::where('name', 'Staff By Department')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'hr/staff/by-department/' . ($Department != null ? $Department->abbr : "")
+            ]);
         }
 
         $employees = $employeesQuery->paginate(500);
@@ -1007,6 +1067,16 @@ class StaffController extends Controller
 
         $employees = $employeesQuery->get();
 
+        // Save User Page Activity
+
+        $module = Module::where('name', 'Deleted Staff')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'hr/staff/deleted-staff',
+        ]);
 
         return DataTables::of($employees)
             ->addIndexColumn()
@@ -1119,6 +1189,16 @@ class StaffController extends Controller
 
         $employees = $employeesQuery->get();
 
+        // Save User Page Activity
+
+        $module = Module::where('name', 'Terminated Staff')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'hr/staff/terminated-staff',
+        ]);
 
         return DataTables::of($employees)
             ->addIndexColumn()
@@ -1413,7 +1493,7 @@ class StaffController extends Controller
         $user->syncRoles([$newRole->name]);
         $user->save();
 
-        // Save User Activity Here 
+        // Save User Activity Here
 
         // Save User Activity Here
         $Gender = $request->filled('gender') ? Gender::find($request->gender) : null;

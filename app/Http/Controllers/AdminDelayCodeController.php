@@ -16,8 +16,21 @@ class AdminDelayCodeController extends Controller
 {
     public function index(Request $request)
     {
+        $module = Module::where('name', 'Delay Codes')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         if ($request->ajax()) {
             // Remove airline_id filter to get all DelayCode records
+            // Save User Page Visit Activity
+
+
+
             $data = DelayCode::with(['delayCodeGroup', 'emailNotificationGroup'])
                 ->select('*')
                 ->get();

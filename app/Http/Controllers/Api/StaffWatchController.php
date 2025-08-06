@@ -110,7 +110,7 @@ class StaffWatchController extends Controller
 
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
 
-        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'staffAirports', 'offDays'])
+        $employees = Employee::with(['leaves', 'employeeNotAvailable', 'staffAirlineServices', 'staffAirports', 'offDays'])
             ->where('airport_id', $airportId_id)
             ->where('is_active', 1)
             ->whereNotIn('name', $excludedNames)
@@ -323,13 +323,13 @@ class StaffWatchController extends Controller
             }
 
             // Process Not Available
-            if ($employee->notAvailable->count() > 0) {
+            if ($employee->employeeNotAvailable->count() > 0) {
                 if (isset($roster_services) && $roster_services->count() > 0) {
                     $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
                 } else {
                     $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
                 }
-                foreach ($employee->notAvailable as $not_avilable) {
+                foreach ($employee->employeeNotAvailable as $not_avilable) {
                     $na_start_time = Carbon::parse($not_avilable->from);
                     $na_end_time = Carbon::parse($not_avilable->to);
                     $na_start = Carbon::parse($startDate)->setTime($na_start_time->hour, $na_start_time->minute, $na_start_time->second);

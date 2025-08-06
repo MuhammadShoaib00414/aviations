@@ -10,11 +10,23 @@ use App\Models\Admin\Airport;
 use App\Models\Admin\FlightNumber;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Models\Module;
 
 class PtsReportController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+
+        // Save User Page Activity
+
+        $module = Module::where('name', 'Pts Report')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         $airlines = Airline::select('id', 'name', 'icao', 'iata')->get();
         $flightno = FlightNumber::select('id', 'flight_info')->get();

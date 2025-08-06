@@ -45,10 +45,11 @@
         <thead class="text-center h-20px">
             <tr class="align-middle">
                 <th nowrap="nowrap" class="px-5" rowspan="2">Sel</th>
-                <th nowrap="nowrap" class="px-5" class="align-middle text-center" rowspan="2">No.</th>
-
+                <th nowrap="nowrap" class="px-5" rowspan="2" class="align-middle text-center">No.</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Flight</th>
+
                 <th nowrap="nowrap" class="px-5" rowspan="2">Call sign</th>
+                
                 <th nowrap="nowrap" class="px-5 text-center" rowspan="2">
                     Staff Assigned
                 </th>
@@ -76,27 +77,20 @@
             <tr>
                 <th nowrap="nowrap" class="px-13 py-0">STD
                 </th>
-                <!-- <th nowrap="nowrap" class="px-13 py-0">PTD</th> -->
                 <th nowrap="nowrap" class="px-13 py-0">ETD
                 </th>
                 <th nowrap="nowrap" class="px-13 py-0">ATD
                 </th>
                 <th nowrap="nowrap" class="px-13 py-0">ABN
                 </th>
-                {{-- <th nowrap="nowrap" class="px-13 py-0">OTP
-                </th> --}}
                 <th nowrap="nowrap" class="px-13 py-0">STA
                 </th>
-                <!-- <th nowrap="nowrap" class="px-13 py-0">PTA</th> -->
-
                 <th nowrap="nowrap" class="px-13 py-0">ETA
                 </th>
                 <th nowrap="nowrap" class="px-13 py-0">TDN
                 </th>
                 <th nowrap="nowrap" class="px-13 py-0">ATA
                 </th>
-                {{-- <th nowrap="nowrap" class="px-13 py-0">OTP
-                </th> --}}
                 <th nowrap="nowrap" class="px-13 py-0">User
                 </th>
                 <th nowrap="nowrap" class="px-13 py-0">Date
@@ -130,9 +124,212 @@
             if ($.fn.DataTable.isDataTable('#kt_table_live_flights')) {
                 $('#kt_table_live_flights').DataTable().destroy();
             }
-            let rowCount = 1;
 
+            // Frontend DataTable Configuration
             DataTables = $('#kt_table_live_flights').DataTable({
+                "ajax": {
+                    "url": "{{ route('flights.index') }}",
+                    "type": "GET",
+                    "data": function(d) {
+                        return {
+                            flightsFor : "Live",
+                            type : $('[name="type"]').val() ?? "departure_airport_id",
+                            airline_id : $('[name="airline_id"]').val() ?? "",
+                            airport_id : $('[name="airport_id"]').val()??"",
+                            from_date : $('[name="from_date"]').val(),
+                            to_date : $('[name="to_date"]').val(),
+
+                            draw: d.draw,
+                            start: d.start,
+                            length: d.length,
+                            search: d.search,
+                            order: d.order,
+                            columns: d.columns,
+                        };
+                    }
+                },
+                serverSide: true,
+                searching: true,
+                deferRender: true,
+                
+                // Processing indicator settings
+                loadingRecords: "Loading...",
+                processing: true,
+
+                // Pagination settings
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                // Remove virtual scrolling for pagination
+                scrollY: false,
+                scrollX: true,
+                scrollCollapse: false,
+                scroller: false,
+                fixedColumns: {
+                    leftColumns: 4,
+                },
+                {{-- dom: 'lfrtip', --}}
+                dom: '<"top d-flex justify-content-between align-items-center" <"d-flex align-items-center gap-2" f> <"text-center w-50" i> <"text-end" l>> rt <"bottom d-flex justify-content-between align-items-center" ilp><"clear">',
+                fixedHeader: true,
+              
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        title: () => "Flights",
+                        filename: 'Flights_' + new Date().toISOString().slice(0, 10),
+                        exportOptions: {
+                            columns: ':visible',
+                            modifier: {
+                                search: 'applied',
+                                order: 'applied'
+                            }
+                        }
+                    },
+                    {
+                        extend: 'csvHtml5',
+                        text: 'CSV',
+                        title: () => "Flights",
+                        exportOptions: {
+                            columns: ':visible'
+                        }
+                    }
+                ],
+                
+                columns: [
+                    {
+                        data: 'sel',
+                        class: 'py-1',
+                        searchable: false,
+                        sortable: false
+                    },
+                    {
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        orderable: false,
+                        className: 'fw-bold',
+                        width: "50px"
+                    },
+                    {
+                        data: 'flight_info', // must be the raw flight number
+                        class: 'py-1 text-start text-nowrap',
+                        render: function(data, type, row) {
+                            if (!data) return '-';
+                            return `<a href="/flight-tracker-history/${row.id}" target="_blank">${data}</a>`;
+                        }
+                    },
+                    {
+                        data: 'call_sign',
+                        class: 'py-1 text-start text-nowrap',
+                    },
+                    {
+                        data: 'staff_assigned',
+                        class: 'py-1'
+                    },
+                    {
+                        data: 'departure_airport',
+                        class: 'py-1 text-start'
+                    },
+                    {
+                        data: 'arrival_airport',
+                        class: 'py-1 text-start'
+                    },
+                    {
+                        data: 'aircraft_type',
+                        class: 'py-1'
+                    },
+                    {
+                        data: 'aircraft',
+                        class: 'py-1'
+                    },
+                    {
+                        data: 'svc_type',
+                        class: 'py-1'
+                    },
+                    {
+                        data: 'std',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'etd',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'atd',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'abn',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'sta',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'eta',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'tdn',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'ata',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'messages',
+                        class: 'text-start text-nowrap'
+                    },
+                    {
+                        data: 'notes',
+                        class: 'text-start text-nowrap'
+                    },
+                    {
+                        data: 'last_updated_user',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'last_updated_at',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'schedule',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'created_by_user',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'created_at',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'actions',
+                        class: 'py-1 text-start text-nowrap',
+                        searchable: false,
+                        sortable: false
+                    }
+                ],
+
+                stateSave: false,
+                retrieve: false,
+                destroy: false,
+                
+            });
+
+            // Memory management
+            $(window).on('beforeunload', function() {
+                if (DataTables) {
+                    DataTables.destroy();
+                }
+            });
+
+            {{-- DataTables = $('#kt_table_live_flights').DataTable({
                 processing: true,
                 serverSide: false,
                 searching: true,
@@ -352,7 +549,7 @@
                         cell.innerHTML = i + 1;
                     });
                 },
-            });
+            }); --}}
             // Export to CSV
             $('.exportCsv').on('click', function() {
                 DataTables.button('.buttons-csv').trigger(); // Trigger CSV export
@@ -373,6 +570,7 @@
                 DataTables.button('.buttons-copy').trigger();
             });
 
+            {{-- 
             $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
                 const btn = $(e.currentTarget);
                 const filter_status = $('[name="filter_status"]');
@@ -387,11 +585,11 @@
                 }
 
                 DataTables.ajax.reload();
-            });
+            }); --}}
 
-            $('#live-flight-search').on('input', function() {
+            {{-- $('#live-flight-search').on('input', function() {
                 DataTables.ajax.reload();
-            });
+            }); --}}
 
             $(document).on('submit', '#searchForm', function() {
                 if ($("#liveFlightsTab").hasClass("active")) {

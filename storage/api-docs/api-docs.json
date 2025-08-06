@@ -3519,6 +3519,153 @@
                     }
                 ]
             }
+        },
+        "/api/v1/my-roster/mark-duty": {
+            "post": {
+                "tags": [
+                    "My Roster"
+                ],
+                "summary": "Store Mark Duty",
+                "description": "Store Mark Duty",
+                "operationId": "markDuty",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "id"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "description": "Duty ID",
+                                        "type": "number",
+                                        "format": "int",
+                                        "example": "2530"
+                                    },
+                                    "actual_time_in": {
+                                        "description": "Actual time in for the duty",
+                                        "type": "string",
+                                        "format": "datetime",
+                                        "example": "2025-08-05 05:25"
+                                    },
+                                    "actual_time_out": {
+                                        "description": "Actual time out for the duty",
+                                        "type": "string",
+                                        "format": "datetime",
+                                        "example": "2025-08-05 06:49"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Data Store Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Data Store Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/my-roster/add-break-time": {
+            "post": {
+                "tags": [
+                    "My Roster"
+                ],
+                "summary": "Store break times for an employee",
+                "description": "Enter Multiple Break Time for Duty",
+                "operationId": "breakTime",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "employee_Id"
+                                ],
+                                "properties": {
+                                    "employee_Id": {
+                                        "type": "integer",
+                                        "example": 565
+                                    },
+                                    "break_date": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-08-05"
+                                    },
+                                    "break_times": {
+                                        "type": "array",
+                                        "items": {
+                                            "required": [
+                                                "start_time",
+                                                "end_time"
+                                            ],
+                                            "properties": {
+                                                "start_time": {
+                                                    "type": "string",
+                                                    "example": "00:55"
+                                                },
+                                                "end_time": {
+                                                    "type": "string",
+                                                    "example": "01:05"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Break times stored successfully"
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
         }
     },
     "components": {
