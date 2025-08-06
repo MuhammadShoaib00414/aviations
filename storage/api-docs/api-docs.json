@@ -3636,11 +3636,11 @@
                                             "properties": {
                                                 "start_time": {
                                                     "type": "string",
-                                                    "example": "00:55"
+                                                    "example": "05:55"
                                                 },
                                                 "end_time": {
                                                     "type": "string",
-                                                    "example": "01:05"
+                                                    "example": "06:05"
                                                 }
                                             },
                                             "type": "object"
@@ -3658,6 +3658,128 @@
                     },
                     "400": {
                         "description": "Bad request"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/my-roster/monthly-roster": {
+            "post": {
+                "tags": [
+                    "My Roster"
+                ],
+                "summary": "Get Monthly Roster",
+                "description": "Get Monthly Roster.",
+                "operationId": "monthlyRoster",
+                "responses": {
+                    "200": {
+                        "description": "Data Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Data Get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/my-roster/custom-range": {
+            "post": {
+                "tags": [
+                    "My Roster"
+                ],
+                "summary": "Search Roster by Custom Range",
+                "description": "Search Roster by Custom Range.",
+                "operationId": "customRange",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "fromDate",
+                                    "toDate"
+                                ],
+                                "properties": {
+                                    "fromDate": {
+                                        "description": "Start date for the duty",
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-08-05"
+                                    },
+                                    "toDate": {
+                                        "description": "End date for the duty",
+                                        "type": "string",
+                                        "format": "datetime",
+                                        "example": "2025-08-06"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Data Store Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Data Store Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
                     }
                 },
                 "security": [
