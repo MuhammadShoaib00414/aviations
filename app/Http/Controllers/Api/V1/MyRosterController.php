@@ -514,5 +514,514 @@ class MyRosterController extends Controller
 
 
 
+    // Monthly Roster
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/my-roster/monthly-roster",
+     *     operationId="monthlyRoster",
+     *     tags={"My Roster"},
+     *     summary="Get Monthly Roster",
+     *     description="Get Monthly Roster.",
+     *     security={{ "bearerAuth": {} }},
+     *
+     *     @OA\Response(
+     *         response=200,
+     *         description="Data Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Data Get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+
+    public function monthlyRoster(Request $request){
+
+        $weeksData = [];
+
+        $user_id = Auth::id();
+        $employee = Employee::where('user_id', $user_id)->select('id','user_id','name')->first();
+
+        $today = Carbon::today();
+
+
+        // Get data for each week
+        for ($i = 0; $i < 5; $i++) {
+            $weekStart = $today->copy()->addWeeks($i)->startOfWeek();
+            $weekEnd = $weekStart->copy()->endOfWeek();
+
+            $weekData = [
+                'week_number' => $weekStart->weekOfYear,
+                'start_date' => $weekStart->format('Y-m-d'),
+                'end_date' => $weekEnd->format('Y-m-d'),
+                'days' => []
+            ];
+
+            // Get data for each day of the week
+            for ($date = $weekStart->copy(); $date->lte($weekEnd); $date->addDay()) {
+                $dayName = $date->format('l');
+                $dateStr = $date->format('Y-m-d');
+
+                // Get duties for the day
+
+                $duties = RosterServiceClient::select(
+                    'id', 'roster_id', 'roster_service_id', 'employee_id', 'date',
+                    'time_in','actual_time_in','time_out','actual_time_out', 'sla_id', 'airline_id', 'flight_id','condition_id',
+                    'airport_id', 'dep_service', 'arr_service', 'turn_around_service','roster_type_id'
+                )
+                    ->where('employee_id', $employee->id)
+                    ->where('is_active', 1)
+                    ->whereDate('date', $dateStr)
+                    ->with([
+                        'rosterService.flight:id,flight_info',
+                        'rosterService.slaService:id,airline_sla_id,abbr',
+                    ])
+                    ->orderBy('time_in', 'asc')
+                    ->get();
+
+                $EmployeeBreaks = StaffBreak::query()
+                    ->where('employee_id', $employee->id)
+                    ->whereDate('date', $dateStr)
+                    ->get();
+
+
+                $totalBreakMinutes = 0;
+
+
+                foreach ($EmployeeBreaks as $break) {
+                    if ($break->from && $break->to) {
+                        $start = Carbon::parse($break->from);
+                        $end = Carbon::parse($break->to);
+                        $totalBreakMinutes += $end->diffInMinutes($start);
+                    }
+                }
+
+                // Calculate final hours and minutes
+                $breakHours = floor($totalBreakMinutes / 60);
+                $breakMinutes = $totalBreakMinutes % 60;
+
+
+
+
+
+                // Check leave for the day
+                $onLeave = Leave::where('employee_id', $employee->id)
+                    ->whereDate('start_date', '<=', $dateStr)
+                    ->whereDate('end_date', '>=', $dateStr)
+                    ->where('status', 'Approved')
+                    ->exists();
+
+                // Check not availability for the day
+                $WeekEmployeeDayOff = EmployeeOffDay::where('employee_id', $employee->id)
+                    ->whereJsonContains('off_days', $dayName)
+                    ->exists();
+
+
+
+
+                $StartTime = $duties->sortBy('time_in')->first()->time_in ?? null;
+                $EndTime = $duties->sortByDesc('time_out')->first()->time_out ?? null;
+                $totalPeriodHours = 0;
+                $start = Carbon::parse($StartTime);
+                $end = Carbon::parse($EndTime);
+                $totalPeriodHours = $start->floatDiffInHours($end);
+
+                $totalDutyMinutes = 0;
+                $dutyData = [];
+
+                foreach ($duties as $duty) {
+                    if ($duty->time_in && $duty->time_out) {
+                        $start = Carbon::parse($duty->time_in);
+                        $end = Carbon::parse($duty->time_out);
+                        $totalDutyMinutes += $end->diffInMinutes($start);
+                    }
+
+                    // Show Type of Service
+                    $type = null;
+
+                    if($duty->arr_service == 1){
+                        $type = 'A';
+                    }elseif ($duty->dep_service == 1) {
+                        $type = 'D';
+                    }elseif($duty->turn_around_service == 1){
+                        $type = 'T';
+                    }
+
+                    // Show Terminal
+                    $airline = Airline::where('id', $duty->airline_id)
+                        ->select('id')
+                        ->with([
+                            'airlineHandlingAirports.airlineAirportTerminals',
+                        ])->first();
+
+                    $terminal_name = null; // Default fallback
+
+                    if ($airline) {
+                        $airlineHandlingAirport = $airline->airlineHandlingAirports
+                            ->where('airport_id', $duty->airport_id)
+                            ->first();
+
+                        if ($airlineHandlingAirport) {
+                            $assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals;
+                            $firstTerminal = $assignedTerminals->last(); // or first() based on your logic
+
+                            if ($firstTerminal) {
+                                $terminal_id = $firstTerminal->airport_terminal_id;
+                                $terminal = \App\Models\AirportTerminal::find($terminal_id);
+                                $terminal_name = $terminal?->terminal_name;
+                            }
+                        }
+                    }
+
+                    // Show Service Data
+
+                    if($duty->roster_type_id == 1) {
+                        $name = optional($duty->rosterService->slaService)->abbr ?? null;
+                        $service = Service::where('abbr', $name)->select('color')->first();
+                        $color = $service ? $service->color : null;
+                        $flight_info = optional($duty->rosterService->flight)->flight_info ?? null;
+
+
+                    }else{
+                        $name = Condition::where('id', $duty->condition_id)
+                            ->value('name') ?? null;
+
+                        $color = null;
+                        $flight_info = null; // No flight info for conditions
+                    }
+
+
+                    $dutyData[] = [
+                        'id' => $duty->id,
+                        'type' => $type,
+                        'terminal' => $terminal_name,
+                        'name' => $name,
+                        'color' =>$color,
+                        'flight_info' => $flight_info,
+                        'time_in' => $duty->time_in,
+                        'actual_time_in' => $duty->actual_time_in,
+                        'time_out' => $duty->time_out,
+                        'actual_time_out' => $duty->actual_time_out,
+                    ];
+
+
+                }
+
+
+                $dutyHours = floor($totalDutyMinutes / 60);
+                $dutyMinutes = $totalDutyMinutes % 60;
+                $formattedDutyTime = ($dutyHours ? $dutyHours . 'h ' : '') . ($dutyMinutes ? $dutyMinutes . 'min' : '');
+
+                $weekData['days'][] = [
+                    'date' => $dateStr,
+                    'day_name' => $date->format('D'),
+                    'start_time' => $StartTime,
+                    'end_time' => $EndTime,
+                    'total_duty_minutes' => $totalDutyMinutes,
+                    'formatted_duty_time' => $formattedDutyTime,
+                    'breakHours' => $breakHours,
+                    'breakMinutes' => $breakMinutes,
+                    'dd' => $totalBreakMinutes,
+                    'duties' => $dutyData,
+                    'on_leave' => $onLeave,
+                    'StartTime' => $StartTime,
+                    'EndTime' => $EndTime,
+                    'is_day_off' => $WeekEmployeeDayOff,
+                    'total_duty_hours' => $formattedDutyTime,
+                    'total_period_hours' => number_format($totalPeriodHours, 2),
+                    'has_duties' => $duties->isNotEmpty()
+                ];
+            }
+
+
+            $weeksData[] = $weekData;
+        }
+
+        $data = [
+            'weeks' => $weeksData
+        ];
+
+        return RESTAPIHelper::response($data, true, 'Monthly roster fetched successfully.');
+    }
+
+
+    // Custom Range
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/my-roster/custom-range",
+     *     operationId="customRange",
+     *     tags={"My Roster"},
+     *     summary="Search Roster by Custom Range",
+     *     description="Search Roster by Custom Range.",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"fromDate", "toDate"},
+     *                 @OA\Property(
+     *                      property="fromDate",
+     *                      type="string",
+     *                      format="date",
+     *                      description="Start date for the duty",
+     *                      example="2025-08-05"
+     *                  ),
+     *                  @OA\Property(
+     *                      property="toDate",
+     *                      type="string",
+     *                      format="datetime",
+     *                      description="End date for the duty",
+     *                      example="2025-08-06"
+     *                  )
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Data Store Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Data Store Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function customRange(Request $request){
+
+        $validator = Validator::make($request->all(), [
+            'fromDate' => 'required|date',
+            'toDate' => 'required|date|after_or_equal:fromDate'
+        ]);
+
+        if ($validator->fails()) {
+            $errors = $validator->errors()->toArray();
+            foreach ($errors as $error) {
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+
+        $user_id = Auth::user()->id;
+        $employee = Employee::where('user_id', $user_id)->first();
+        $EmployeeId = $employee->id;
+        $fromDate = Carbon::parse($request->fromDate)->startOfDay();
+        $toDate = Carbon::parse($request->toDate)->endOfDay();
+
+        $weeksData = [];
+
+        $currentWeekStart = $fromDate->copy()->startOfWeek();
+        $currentWeekEnd = $currentWeekStart->copy()->endOfWeek();
+
+        while ($currentWeekStart <= $toDate) {
+            $weekStart = $currentWeekStart->lt($fromDate) ? $fromDate->copy() : $currentWeekStart;
+            $weekEnd = $currentWeekEnd->gt($toDate) ? $toDate->copy() : $currentWeekEnd;
+
+            $weekData = [
+                'week_number' => $weekStart->weekOfYear,
+                'start_date' => $weekStart->format('Y-m-d'),
+                'end_date' => $weekEnd->format('Y-m-d'),
+                'days' => []
+            ];
+
+            for ($date = $weekStart->copy(); $date->lte($weekEnd); $date->addDay()) {
+                $dayName = $date->format('l');
+                $dateStr = $date->format('Y-m-d');
+
+                $duties = RosterServiceClient::select(
+                    'id', 'roster_id', 'roster_service_id', 'employee_id', 'date',
+                    'time_in','actual_time_in','time_out','actual_time_out', 'sla_id', 'airline_id', 'flight_id','condition_id',
+                    'airport_id', 'dep_service', 'arr_service', 'turn_around_service','roster_type_id'
+                )
+                    ->where('employee_id', $employee->id)
+                    ->where('is_active', 1)
+                    ->whereDate('date', $dateStr)
+                    ->with([
+                        'rosterService.flight:id,flight_info',
+                        'rosterService.slaService:id,airline_sla_id,abbr',
+                    ])
+                    ->orderBy('time_in', 'asc')
+                    ->get();
+
+
+                $EmployeeBreaks = StaffBreak::query()
+                    ->where('employee_id', $employee->id)
+                    ->whereDate('date', $dateStr)
+                    ->get();
+
+
+                $totalBreakMinutes = 0;
+
+                foreach ($EmployeeBreaks as $break) {
+                    if ($break->from && $break->to) {
+                        $start = Carbon::parse($break->from);
+                        $end = Carbon::parse($break->to);
+                        $totalBreakMinutes += $end->diffInMinutes($start);
+                    }
+                }
+
+                // Calculate final hours and minutes
+                $breakHours = floor($totalBreakMinutes / 60);
+                $breakMinutes = $totalBreakMinutes % 60;
+
+                $onLeave = Leave::where('employee_id', $employee->id)
+                    ->whereDate('start_date', '<=', $dateStr)
+                    ->whereDate('end_date', '>=', $dateStr)
+                    ->where('status', 'Approved')
+                    ->exists();
+
+                $isDayOff = EmployeeOffDay::where('employee_id', $employee->id)
+                    ->whereJsonContains('off_days', $dayName)
+                    ->exists();
+
+
+                $StartTime = $duties->sortBy('time_in')->first()->time_in ?? null;
+                $EndTime = $duties->sortByDesc('time_out')->first()->time_out ?? null;
+                $totalPeriodHours = 0;
+                $start = Carbon::parse($StartTime);
+                $end = Carbon::parse($EndTime);
+                $totalPeriodHours = $start->floatDiffInHours($end);
+
+                $totalDutyMinutes = 0;
+                $dutyData = [];
+
+                foreach ($duties as $duty) {
+                    if ($duty->time_in && $duty->time_out) {
+                        $start = Carbon::parse($duty->time_in);
+                        $end = Carbon::parse($duty->time_out);
+                        $totalDutyMinutes += $end->diffInMinutes($start);
+                    }
+
+                    // Show Type of Service
+                    $type = null;
+
+                    if($duty->arr_service == 1){
+                        $type = 'A';
+                    }elseif ($duty->dep_service == 1) {
+                        $type = 'D';
+                    }elseif($duty->turn_around_service == 1){
+                        $type = 'T';
+                    }
+
+                    // Show Terminal
+                    $airline = Airline::where('id', $duty->airline_id)
+                        ->select('id')
+                        ->with([
+                            'airlineHandlingAirports.airlineAirportTerminals',
+                        ])->first();
+
+                    $terminal_name = null; // Default fallback
+
+                    if ($airline) {
+                        $airlineHandlingAirport = $airline->airlineHandlingAirports
+                            ->where('airport_id', $duty->airport_id)
+                            ->first();
+
+                        if ($airlineHandlingAirport) {
+                            $assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals;
+                            $firstTerminal = $assignedTerminals->last(); // or first() based on your logic
+
+                            if ($firstTerminal) {
+                                $terminal_id = $firstTerminal->airport_terminal_id;
+                                $terminal = \App\Models\AirportTerminal::find($terminal_id);
+                                $terminal_name = $terminal?->terminal_name;
+                            }
+                        }
+                    }
+
+                    // Show Service Data
+
+                    if($duty->roster_type_id == 1) {
+                        $name = optional($duty->rosterService->slaService)->abbr ?? null;
+                        $service = Service::where('abbr', $name)->select('color')->first();
+                        $color = $service ? $service->color : null;
+                        $flight_info = optional($duty->rosterService->flight)->flight_info ?? null;
+
+
+                    }else{
+                        $name = Condition::where('id', $duty->condition_id)
+                            ->value('name') ?? null;
+
+                        $color = null;
+                        $flight_info = null; // No flight info for conditions
+                    }
+
+
+                    $dutyData[] = [
+                        'id' => $duty->id,
+                        'type' => $type,
+                        'terminal' => $terminal_name,
+                        'name' => $name,
+                        'color' =>$color,
+                        'flight_info' => $flight_info,
+                        'time_in' => $duty->time_in,
+                        'actual_time_in' => $duty->actual_time_in,
+                        'time_out' => $duty->time_out,
+                        'actual_time_out' => $duty->actual_time_out,
+                    ];
+
+
+                }
+
+                $dutyHours = floor($totalDutyMinutes / 60);
+                $dutyMinutes = $totalDutyMinutes % 60;
+                $formattedDutyTime = ($dutyHours ? $dutyHours . 'h ' : '') . ($dutyMinutes ? $dutyMinutes . 'min' : '');
+
+                $weekData['days'][] = [
+                    'date' => $dateStr,
+                    'start_time' => $StartTime,
+                    'end_time' => $EndTime,
+                    'total_duty_minutes' => $totalDutyMinutes,
+                    'formatted_duty_time' => $formattedDutyTime,
+                    'day_name' => $date->format('D'),
+                    'breakHours' => $breakHours,
+                    'breakMinutes' => $breakMinutes,
+                    'duties' => $dutyData,
+                    'on_leave' => $onLeave,
+                    'StartTime' => $StartTime,
+                    'EndTime' => $EndTime,
+                    'is_day_off' => $isDayOff,
+                    'total_duty_hours' => $formattedDutyTime,
+                    'total_period_hours' => number_format($totalPeriodHours, 2),
+                    'has_duties' => $duties->isNotEmpty()
+                ];
+            }
+
+            $weeksData[] = $weekData;
+
+            $currentWeekStart->addWeek();
+            $currentWeekEnd = $currentWeekStart->copy()->endOfWeek();
+        }
+
+        $data = [
+            'weeks' => $weeksData
+        ];
+
+        return RESTAPIHelper::response($data, true, 'Custom range roster fetched successfully.');
+    }
+
 
 }
