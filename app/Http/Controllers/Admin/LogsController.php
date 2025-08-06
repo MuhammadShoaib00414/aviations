@@ -61,11 +61,79 @@ class LogsController extends Controller
         //     });
         // }
 
+        // if ($request->has('module_id') || $request->has('submodule_id')) {
+        //     $query->where(function ($q) use ($request) {
+        //         $filterIds = collect();
+
+        //         // 1. Handle Main Module Filter
+        //         if ($request->has('module_id')) {
+        //             $mainIds = (array)$request->module_id;
+
+        //             // Get all descendants recursively
+        //             $getHierarchyIds = function ($parentIds) use (&$getHierarchyIds) {
+        //                 $children = Module::whereIn('parent_id', $parentIds)->pluck('id');
+        //                 return $children->merge(
+        //                     $children->isNotEmpty() ? $getHierarchyIds($children) : collect()
+        //                 );
+        //             };
+
+        //             $hierarchyIds = $getHierarchyIds($mainIds);
+        //             $filterIds = $filterIds->merge($mainIds)->merge($hierarchyIds);
+        //         }
+
+        //         // 2. Handle Submodule Filter (EXACT matches only)
+        //         if ($request->has('submodule_id')) {
+        //             $submoduleIds = (array)$request->submodule_id;
+
+        //             // Get only valid submodules (must have parent_id)
+        //             $validSubmodules = Module::whereIn('id', $submoduleIds)
+        //                 ->whereNotNull('parent_id')
+        //                 ->pluck('id');
+
+        //             $filterIds = $filterIds->merge($validSubmodules);
+        //         }
+
+        //         // Apply the final filter
+        //         dd($filterIds);
+        //         if ($filterIds->isNotEmpty()) {
+        //             $q->whereIn('module_id', $filterIds->unique()->toArray());
+        //         }
+        //     });
+        // }
+
         if ($request->has('module_id') || $request->has('submodule_id')) {
             $query->where(function ($q) use ($request) {
                 $filterIds = collect();
 
-                // 1. Handle Main Module Filter
+                // Submodule Filter Logic
+                if ($request->has('submodule_id')) {
+                    $submoduleIds = (array)$request->submodule_id;
+
+                    // Step 1: Get the requested submodules
+                    $validSubmodules = Module::whereIn('id', $submoduleIds)
+                        ->whereNotNull('parent_id')
+                        ->get();
+
+                    // Step 2: Extract the main module IDs from these submodules
+                    $mainModuleIds = $validSubmodules->pluck('parent.id')->filter();
+
+                    // Step 3: Get all descendants of these main modules
+                    $getHierarchyIds = function ($parentIds) use (&$getHierarchyIds) {
+                        $children = Module::whereIn('parent_id', $parentIds)->pluck('id');
+                        return $children->merge(
+                            $children->isNotEmpty() ? $getHierarchyIds($children) : collect()
+                        );
+                    };
+
+                    $hierarchyIds = $getHierarchyIds($mainModuleIds);
+
+                    // Step 4: Add the submodules, their main modules, and all descendants to the filter
+                    $filterIds = $filterIds->merge($submoduleIds)
+                        ->merge($mainModuleIds)
+                        ->merge($hierarchyIds);
+                }
+
+                // Main Module Filter Logic
                 if ($request->has('module_id')) {
                     $mainIds = (array)$request->module_id;
 
@@ -79,18 +147,6 @@ class LogsController extends Controller
 
                     $hierarchyIds = $getHierarchyIds($mainIds);
                     $filterIds = $filterIds->merge($mainIds)->merge($hierarchyIds);
-                }
-
-                // 2. Handle Submodule Filter (EXACT matches only)
-                if ($request->has('submodule_id')) {
-                    $submoduleIds = (array)$request->submodule_id;
-
-                    // Get only valid submodules (must have parent_id)
-                    $validSubmodules = Module::whereIn('id', $submoduleIds)
-                        ->whereNotNull('parent_id')
-                        ->pluck('id');
-
-                    $filterIds = $filterIds->merge($validSubmodules);
                 }
 
                 // Apply the final filter
@@ -256,6 +312,7 @@ class LogsController extends Controller
             $query->where(function ($q) use ($request) {
                 $filterIds = collect();
 
+                // 1. Handle Main Module Filter
                 if ($request->has('module_id')) {
                     $mainIds = (array)$request->module_id;
 
@@ -271,6 +328,17 @@ class LogsController extends Controller
                     $filterIds = $filterIds->merge($mainIds)->merge($hierarchyIds);
                 }
 
+                // // 2. Handle Submodule Filter (EXACT matches only)
+                // if ($request->has('submodule_id')) {
+                //     $submoduleIds = (array)$request->submodule_id;
+
+                //     // Get only valid submodules (must have parent_id)
+                //     $validSubmodules = Module::whereIn('id', $submoduleIds)
+                //         ->whereNotNull('parent_id')
+                //         ->pluck('id');
+
+                //     $filterIds = $filterIds->merge($validSubmodules);
+                // }
 
                 // Apply the final filter
                 if ($filterIds->isNotEmpty()) {

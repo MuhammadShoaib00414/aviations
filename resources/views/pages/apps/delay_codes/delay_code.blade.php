@@ -121,8 +121,8 @@
                     <th class="px-5" scope="col" nowrap="nowrap">Email Notification Group</th>
                     <th class="px-5" scope="col">Description</th>
                     <th class="px-5" scope="col" nowrap="nowrap">Description (Local)</th>
-                    <th class="px-5" scope="col">Explanatiom</th>
-                    <th class="px-5" scope="col" nowrap="nowrap">Explanatiom (Local)</th>
+                    <th class="px-5" scope="col">Explanation</th>
+                    <th class="px-5" scope="col" nowrap="nowrap">Explanation (Local)</th>
                     <th class="px-5" scope="col">Actions</th>
                 </tr>
             </thead>

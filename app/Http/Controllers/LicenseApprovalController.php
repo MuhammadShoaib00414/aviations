@@ -23,7 +23,30 @@ class LicenseApprovalController extends Controller
         $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->get();
         $logo = ClientConfiguration::first();
 
+        // Save User Page Visit Activity
+
+        if (!$request->ajax()) {
+            $module = Module::where('name', 'License Approval')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => $request->path(),
+            ]);
+        }
+
+
         if ($request->ajax()) {
+            $module = Module::where('name', 'License List')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'admin/licence-approval/List',
+            ]);
+
             $data = LicenseApproval::orderBy('name', 'ASC')->get();
 
             return datatables()->of($data)
@@ -376,6 +399,16 @@ class LicenseApprovalController extends Controller
 
 
         if ($request->ajax()) {
+
+            $module = Module::where('name', 'License Airline')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'admin/licenses-approval/airline',
+            ]);
+
             $data = LicenseApproval::where('type', 'airline')->orderBy('name', 'ASC')->get();
             return datatables()->of($data)
                 ->addIndexColumn()
@@ -434,9 +467,21 @@ class LicenseApprovalController extends Controller
     {
 
         if ($request->ajax()) {
+
+
             $allowedAirportId = Airport::where('iata_code', $request->selected_airport)
                 ->pluck('id')
                 ->first();
+
+            $module = Module::where('name', 'License Airport')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'admin/licenses-approval/airport/' . ($request->selected_airport != null ? $request->selected_airport : ''),
+            ]);
+
             $data = LicenseApproval::where('type', 'airport')
                 ->whereJsonContains('airport_ids', "$allowedAirportId") // Check if "337" exists inside JSON array
                 ->orderBy('name', 'ASC')->get();
@@ -511,6 +556,15 @@ class LicenseApprovalController extends Controller
     {
 
         if ($request->ajax()) {
+            $module = Module::where('name', 'License Others')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'admin/licenses-approval/other',
+            ]);
+
             $data = LicenseApproval::where('type', 'others')->orderBy('name', 'ASC')->get();
             return datatables()->of($data)
                 ->addIndexColumn()
@@ -571,6 +625,15 @@ class LicenseApprovalController extends Controller
     {
 
         if ($request->ajax()) {
+            $module = Module::where('name', 'License GSRM')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'admin/licenses-approval/company',
+            ]);
+
             $data = LicenseApproval::whereNotIn('type', ['airline', 'airport', 'others'])
                 ->orderBy('name', 'ASC')
                 ->get();

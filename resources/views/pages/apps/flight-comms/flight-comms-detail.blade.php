@@ -2706,6 +2706,25 @@
         });
     }
 
+    // Configure toastr
+    // toastr.options = {
+    //     "closeButton": true,
+    //     "debug": false,
+    //     "newestOnTop": true,
+    //     "progressBar": true,
+    //     "positionClass": "toast-top-right",
+    //     "preventDuplicates": false,
+    //     "onclick": null,
+    //     "showDuration": "300",
+    //     "hideDuration": "1000",
+    //     "timeOut": "5000",
+    //     "extendedTimeOut": "1000",
+    //     "showEasing": "swing",
+    //     "hideEasing": "linear",
+    //     "showMethod": "fadeIn",
+    //     "hideMethod": "fadeOut"
+    // };
+
     function attach_send() {
         var flight_id = document.getElementById('attach_flight_id').value;
         var type = document.getElementById('type').value;
@@ -2736,8 +2755,11 @@
             },
             success: function(response) {
                 $('#attchmentModal').modal('hide');
-
                 $('.attachSendBtn').prop('disabled', false).text('Attach');
+                
+                if (response.success && response.message) {
+                    toastr.success(response.message);
+                }
 
                 (async () => {
                     try {
@@ -2774,8 +2796,13 @@
                 //     get_chat(flight_id);
                 // }, 5000);
             },
-            error: function() {
-                alert('An error occurred while sending chat.');
+            error: function(xhr) {
+                $('.attachSendBtn').prop('disabled', false).text('Attach');
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    toastr.error(xhr.responseJSON.message);
+                } else {
+                    toastr.error('An error occurred while sending chat.');
+                }
             },
         });
     }
