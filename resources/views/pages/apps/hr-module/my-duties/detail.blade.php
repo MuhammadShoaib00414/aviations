@@ -100,7 +100,7 @@
             background: #f8e500;
             border: 2px solid #f8e500;
         }
-        
+
         .dayOff {
             background: rgb(240, 166, 64);
             height: 100px !important;
@@ -458,7 +458,7 @@
                     </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
                         {{ $todayEndTime !== null ? \Carbon\Carbon::parse($todayEndTime)->format('H:i') : '-' }}</span>
                     <span style="background-color: #eb9a00" class="rounded fs-6 text-light p-1 ms-3">Total Duty Time
-                        {{ $TodayformattedDutyTime ? $TodayformattedDutyTime : '-' }}</span>    
+                        {{ $TodayformattedDutyTime ? $TodayformattedDutyTime : '-' }}</span>
                 </div>
             </div>
             <div class="row mb-5">
@@ -566,6 +566,33 @@
                                 $cardClass = 'markedDuties';
                             }
 
+
+                            // Show Terminal
+                          $airline =\App\Models\Admin\Airline::where('id', $duty->airline_id)
+                            ->select('id')
+                            ->with([
+                                'airlineHandlingAirports.airlineAirportTerminals',
+                            ])->first();
+
+                            $terminal_name = null; // Default fallback
+
+                            if ($airline) {
+                                $airlineHandlingAirport = $airline->airlineHandlingAirports
+                                    ->where('airport_id', $duty->airport_id)
+                                    ->first();
+
+                                if ($airlineHandlingAirport) {
+                                    $assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals;
+                                    $firstTerminal = $assignedTerminals->last(); // or first() based on your logic
+
+                                    if ($firstTerminal) {
+                                        $terminal_id = $firstTerminal->airport_terminal_id;
+                                        $terminal = \App\Models\AirportTerminal::find($terminal_id);
+                                        $terminal_name = $terminal?->terminal_name;
+                                    }
+                                }
+                            }
+
                         @endphp
                         <!-- Duty Card -->
                         <div class="col-lg-2 col-sm-6 my-5">
@@ -577,13 +604,13 @@
                                         <div class="d-flex  {{ $duty->roster_type_id == 2 ? 'd-none mt-n1' : '' }}">
                                             @if ($slaService && $slaService->turnaround_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> T </span>
-                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">{{$terminal_name}}</p>
                                             @elseif($slaService && $slaService->departure_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
-                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">{{$terminal_name}}</p>
                                             @elseif ($slaService && $slaService->arrival_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
-                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">T-1</p>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">{{$terminal_name}}</p>
                                             @endif
                                         </div>
                                         <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
@@ -883,6 +910,32 @@
                                         if ($ActualTimeIn !== null && $ActualTimeOut !== null) {
                                             $cardClass = 'markedDuties';
                                         }
+
+                                        // Show Terminal
+                                          $airline =\App\Models\Admin\Airline::where('id', $duty->airline_id)
+                                            ->select('id')
+                                            ->with([
+                                                'airlineHandlingAirports.airlineAirportTerminals',
+                                            ])->first();
+
+                                            $terminal_name = null; // Default fallback
+
+                                            if ($airline) {
+                                                $airlineHandlingAirport = $airline->airlineHandlingAirports
+                                                    ->where('airport_id', $duty->airport_id)
+                                                    ->first();
+
+                                                if ($airlineHandlingAirport) {
+                                                    $assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals;
+                                                    $firstTerminal = $assignedTerminals->last(); // or first() based on your logic
+
+                                                    if ($firstTerminal) {
+                                                        $terminal_id = $firstTerminal->airport_terminal_id;
+                                                        $terminal = \App\Models\AirportTerminal::find($terminal_id);
+                                                        $terminal_name = $terminal?->terminal_name;
+                                                    }
+                                                }
+                                            }
                                     @endphp
                                     <div class="col-lg-2 col-sm-6 my-5">
                                         <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? 'CKIN' . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}"
@@ -898,17 +951,17 @@
                                                             <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
                                                                 style="margin-top: 3px"> T </span>
                                                             <p class="mb-0 text-title text-nowrap ms-1 fs-7"
-                                                                style="margin-top:2px">T-1</p>
+                                                                style="margin-top:2px">{{$terminal_name}}</p>
                                                         @elseif($slaService && $slaService->departure_service == 1)
                                                             <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
                                                                 style="margin-top: 3px"> D </span>
                                                             <p class="mb-0 text-title text-nowrap ms-1 fs-7"
-                                                                style="margin-top:2px">T-1</p>
+                                                                style="margin-top:2px">{{$terminal_name}}</p>
                                                         @elseif ($slaService && $slaService->arrival_service == 1)
                                                             <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
                                                                 style="margin-top: 3px"> A </span>
                                                             <p class="mb-0 text-title text-nowrap ms-1 fs-7"
-                                                                style="margin-top:2px">T-1</p>
+                                                                style="margin-top:2px">{{$terminal_name}}</p>
                                                         @endif
                                                     </div>
                                                     <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px"
