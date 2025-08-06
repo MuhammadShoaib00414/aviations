@@ -97,6 +97,8 @@ Route::middleware(['auth:sanctum', 'verified'])->prefix('v1')->as('api.')->group
     Route::prefix('my-roster')->group(function () {
         Route::post('services', [MyRosterController::class, 'services']);
         Route::post('today-roster', [MyRosterController::class, 'todayRoster']);
+        Route::post('mark-duty', [MyRosterController::class, 'markDuty']);
+        Route::post('add-break-time', [MyRosterController::class, 'storeBreakTime']);
 
     });
 });

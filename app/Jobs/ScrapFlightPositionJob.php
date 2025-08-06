@@ -74,9 +74,9 @@ class ScrapFlightPositionJob implements ShouldQueue
             Log::warning("Unexpected API response for {$this->name}: " . $response);
             return;
         }
-        // Filter only 'live' type result
+        // Filter 'live' and 'schedule' type results
         $liveFlights = array_filter($data['results'], function ($flight) {
-            return $flight['type'] === 'live';
+            return in_array($flight['type'], ['live', 'schedule']);
         });
 
         $dataFound = false;

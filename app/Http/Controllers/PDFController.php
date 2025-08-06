@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin\Flight as AdminFlight;
+use App\Models\Admin\Flight;
 use App\Models\CpmParsedMessage;
 use App\Models\CRFFlight;
 use App\Models\MovementMessage;
@@ -12,9 +12,10 @@ use Illuminate\Http\Request;
 use Smalot\PdfParser\Parser;
 use App\Services\FlightDataService;
 // use Spatie\PdfToText\Pdf;
-use App\Models\FlightCommPDF;
+// use App\Models\FlightCommPDF;
+use App\Models\TRC;
 use App\Models\Admin\Messages;
-use App\Models\Flight;
+use App\Models\FlightCommPDF;   
 use App\Models\Messages as ModelsMessages;
 use App\Models\Psm;
 use App\Models\PsmDetail;
@@ -118,73 +119,148 @@ class PDFController extends Controller
     public function saveFlightData(array $flightData)
     {
         $flightData = array_filter($flightData);
-        // dd($flightData);
+        
+        // Check if flight_id exists
+        if (!empty($flightData['flight_id'])) {
+            // Try to find existing FlightCommPDF record
+            $existingRecord = FlightCommPDF::where('flight_id', $flightData['flight_id'])->first();
+
+
+            $UpdateFlight = Flight::where('id', $flightData['flight_id'])->first();
+
+            $UpdateFlight['crew'] = $flightData['crew'] ?? null;
+            $UpdateFlight->save();
+
+            if ($existingRecord) {
+                // Update existing record
+                $existingRecord->update($flightData);
+                $flightCommRecord = $existingRecord;
+            } else {
+                // Create new record
+                $flightCommRecord = FlightCommPDF::create($flightData);
+            }
+            
+            // Map the relevant data for TRC table
+            $trcData = [
+                'flight_id' => $flightData['flight_id'],
+                'pantry' => $flightData['smlaa_pantry_code'] ?? null,
+                'crew' => $flightData['crew'] ?? null,
+                'dow' => $flightData['dry_operating_weight'] ?? null,
+                'doi_trc' => $flightData['doi'] ?? null,
+                'mtow' => $flightData['mtow'] ?? null,
+                'rtow' => null, // Not found in FlightCommPDF data
+                'eet' => $flightData['eet'] ?? null,
+                'taxi' => $flightData['smlaa_taxi_fuel'] ?? null,
+                'tof_fuel' => $flightData['take_off_fuel'] ?? null,
+                'trip' => $flightData['trip_fuel'] ?? null
+            ];
+            
+            // Try to find existing TRC record
+            $trc = TRC::where('flight_id', $flightData['flight_id'])->first();
+            
+            if ($trc) {
+                // Update existing record
+                $trc->update(array_filter($trcData));
+            } else {
+                // Create new record
+                TRC::create(array_filter($trcData));
+            }
+            
+            
+            return back()->with('success', 'Flight data saved and updated successfully');
+        }
+        
+        // If no flight_id, create new FlightCommPDF record without TRC
         FlightCommPDF::create($flightData);
-        return back()->with('success', 'Flight data saved');
+        return back()->with('success', 'Flight data saved without flight ID');
     }
-
-
-
-
-
-    public function processPDF($pdfFilePath)
+    public function processPDF($pdfFilePath, $flight_id = null)
     {
-        // $pdfFilePath
-
-        // $pdfFilePath = storage_path('app/public/pdf-data-parse/LIR/4.pdf'); 
-        //  $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/10.pdf'); 
-        // $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/3.pdf');
-        //$pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/4.pdf'); 
-        // $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/5.pdf');  //  (inprogress) 
-        //$pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/6.pdf'); // (inprogress) 
-        // $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/7.pdf'); 
-        //$pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/8.pdf');
-        // $pdfFilePath = storage_path('app/public/pdf-data-parse/LDS-LOADSHEET/9.pdf'); // (inprogress) 
-        // $extractedText = $this->flightDataService->extractTextFromPDF($pdfFilePath);
-
-
-        // dd($extractedText);
         $parser = new Parser();
         $pdf = $parser->parseFile($pdfFilePath);
-
         $pdfText = $pdf->getText();
 
         if ($pdfText == null) {
             $extractor = new FlightDataService();
-            // $extractedText = $extractor->extractTextFromImagePdf($pdfFilePath);
-            // $inputPdf = $request->file('pdf')->store('uploads');
             $outputPdf = storage_path('app/converted_text_based.pdf');
-
             $extractedText = $extractor->convertImagePdfToTextPdf($pdfFilePath, $outputPdf);
-
-            // return response()->download($outputPdf)->deleteFileAfterSend(true);
-            //         $extractedText = $this->flightDataService->extractTextFromPDF($pdfFilePath);
             return response()->json([
                 'text' => $extractedText ?: 'No text could be extracted. The PDF may contain unreadable images.',
             ]);
         }
-        // dd($pdfText);
+        // Get flight information if flight_id is provided
+        if ($flight_id) {
+            $flight = Flight::find($flight_id);
+            if (!$flight) {
+                return response()->json([
+                    'error' => true,
+                    'message' => 'Flight not found'
+                ], 404);
+            }
+        }
+       
         if ($this->containsLoadsheetHeader($pdfText)) {
             $parsedData = $this->flightDataService->parseFlightData($pdfText);
+            
+           
+            // Check if flight info matches
+            if ($flight_id) {
+                $validation = $this->validateFlightInfo($parsedData, $flight);
+                if (!$validation['valid']) {
+                    return response()->json([
+                        'error' => true,
+                        'message' => $validation['message']
+                    ], 400);
+                }
+                $parsedData['flight_id'] = $flight_id;
+            }
+            
             $this->saveFlightData($parsedData);
-            // dd($parsedData, count($parsedData));
             return response()->json($parsedData);
         }
+        
         if ($this->containsLoadsheetInfo($pdfText)) {
             $parsedData = $this->flightDataService->parseLoadSheetInfo($pdfText);
-            // $data = explode(' ', $parsedData);
-            // dd($parsedData);
+            
+            // Check if flight info matches
+            if ($flight_id) {
+                $validation = $this->validateFlightInfo($parsedData, $flight);
+                if (!$validation['valid']) {
+                    return response()->json([
+                        'error' => true,
+                        'message' => $validation['message']
+                    ], 400);
+                }
+                $parsedData['flight_id'] = $flight_id;
+            }
+            
             $this->saveFlightData($parsedData);
             return response()->json($parsedData);
         }
+        
         if ($this->containsLoadinginstruction($pdfText)) {
             $parsedData = $this->flightDataService->parseLoadinginstruction($pdfText);
+            
+            // Check if flight info matches
+            if ($flight_id) {
+                $validation = $this->validateFlightInfo($parsedData, $flight);
+                if (!$validation['valid']) {
+                    return response()->json([
+                        'error' => true,
+                        'message' => $validation['message']
+                    ], 400);
+                }
+                $parsedData['flight_id'] = $flight_id;
+            }
+            
             $this->saveFlightData($parsedData);
             return response()->json($parsedData);
         }
+        
         return back()->with('error', 'LOADING INSTRUCTION/REPORT not found');
         // return response()->json(['error' => 'L O A D S H E E T not found'], 404);
     }
+
 
 
     private function containsLoadsheetHeader($text)
@@ -210,6 +286,31 @@ class PDFController extends Controller
         return strpos($text, 'LOADING') !== false && strpos($text, 'INSTRUCTION/REPORT') !== false;
 
         // return strpos($text, 'LOADING INSTRUCTION/REPORT') !== false || strpos($text, "LOADING \t INSTRUCTION/REPORT \t PREPARED \t BY FRA_E.Gunes \t EDNO 01") !== false;
+    }
+
+    /**
+     * Validate that the parsed flight data matches the flight record
+     *
+     * @param array $parsedData The data parsed from the PDF
+     * @param Flight $flight The flight record to validate against
+     * @return bool
+     */
+        private function validateFlightInfo(array $parsedData, Flight $flight): array
+    {
+        $flightNumber = str_replace(' ', '', $flight->flight_info);
+        
+        // Check flight number if available
+        if (!empty($parsedData['flight'])) {
+            if ($flightNumber !== $parsedData['flight']) {
+                return [
+                    'valid' => false,
+                    'message' => "Flight number mismatch! PDF is for flight {$parsedData['flight']}, but you're trying to attach it to flight {$flightNumber}"
+                ];
+            }
+        }
+
+        // If we've made it here, all available checks have passed
+        return ['valid' => true];
     }
 
 

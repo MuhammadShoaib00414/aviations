@@ -2,8 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\PDFController;
+use App\Services\FlightDataService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Smalot\PdfParser\Parser;
+
 use App\Models\Admin\AirlineSSRSetting;
-use Auth;
 use Carbon\Carbon;
 use App\Models\Arr;
 use App\Models\Dsr;
@@ -22,7 +27,6 @@ use App\Models\HRM\Roster;
 use App\Models\ZoneSeating;
 use App\Models\Admin\Flight;
 use App\Models\HRM\Employee;
-use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\ChatRecipient;
@@ -1092,23 +1096,17 @@ class FlightCommController extends Controller
 
     public function attach_send(Request $request, FlightChatNotifier $notifier)
     {
-
-
         if ($request->hasFile('file')) {
             $file = $request->file('file');
             $type = $request->type;
-
             $file_name = time() . '_' . $file->getClientOriginalName();
             $file_extension = $file->getClientOriginalExtension();
             $file_path = $file->getRealPath();
-
             $file_size = $file->getSize();
-
             $destinationPath = 'storage/attachment/';
             $file->move($destinationPath, $file_name);
-
-
-
+            
+            // Create chat record
             $chat = new Chat;
             $chat->flight_id = $request->flight_id;
             $chat->sender_id = Auth::user()->id;
@@ -1118,16 +1116,77 @@ class FlightCommController extends Controller
             $chat->message = $request->message_attach;
             $chat->save();
 
+            // Process PDF if the file is a PDF
+            if ($file_extension === 'pdf') {
+                // Define PDF destination path
+                $pdfDestinationPath = public_path('pdf');
+                
+                // Ensure PDF directory exists
+                if (!file_exists($pdfDestinationPath)) {
+                    mkdir($pdfDestinationPath, 0777, true);
+                }
+                
+                // Copy file to PDF directory for processing
+                $pdfFileName = time() . '_' . $file->getClientOriginalName();
+                $pdfFilePath = $pdfDestinationPath . '/' . $pdfFileName;
+                copy(public_path($destinationPath . $file_name), $pdfFilePath);
+                
+                // Get the flight record
+                $flight = Flight::find($request->flight_id);
+                if (!$flight) {
+                    // Delete the uploaded files
+                    @unlink($pdfFilePath);
+                    @unlink(public_path($destinationPath . $file_name));
+                    
+                    // Delete the chat record
+                    $chat->delete();
+                    
+                    return response()->json([
+                        'error' => true,
+                        'message' => 'Flight not found',
+                        'showToast' => true
+                    ], 400);
+                }
+
+                // Get flight number from PDF
+                $parser = new Parser();
+                $pdf = $parser->parseFile($pdfFilePath);
+                $pdfText = $pdf->getText();
+                
+                // Extract flight number from PDF (using the same logic as PDFController)
+                $parsedData = app(FlightDataService::class)->parseFlightData($pdfText);
+                
+                // Compare flight numbers
+                $flightNumber = str_replace(' ', '', $flight->flight_info);
+                if (!empty($parsedData['flight']) && $flightNumber !== $parsedData['flight']) {
+                    // Delete the uploaded files
+                    @unlink($pdfFilePath);
+                    @unlink(public_path($destinationPath . $file_name));
+                    
+                    // Delete the chat record
+                    $chat->delete();
+                    
+                    return response()->json([
+                        'error' => true,
+                        'message' => "Flight number mismatch! PDF is for flight {$parsedData['flight']}, but you're trying to attach it to flight {$flightNumber}",
+                        'showToast' => true
+                    ], 400);
+                }
+                
+                // Process the PDF if flight numbers match
+                app(PDFController::class)->processPDF($pdfFilePath, $request->flight_id);
+            }
+            
             return response()->json([
                 'type' => $type,
                 'file_path' => asset($destinationPath . $file_name),
                 'file_extension' => $file_extension,
                 'message_attach' => $request->message_attach,
+                'success' => true,
+                'message' => $file_extension === 'pdf' ? 'PDF processed and attached successfully' : 'File attached successfully'
             ]);
 
-
-
-            //            $notifier->notify($chat);
+        // $notifier->notify($chat);
         }
         return response()->json(['message' => 'Chat sent',]);
     }
