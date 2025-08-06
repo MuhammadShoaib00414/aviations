@@ -329,7 +329,12 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ]
                 ],
                 'Logs' => [
-                    'View'
+                    'Activity Log' => [
+                        'View',
+                    ],
+                    'Page View Log' => [
+                        'View',
+                    ]
                 ],
                 'Master Aircraft Type' => [
                     'Create',
@@ -597,6 +602,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                     ]
                 ],
+                'SLA Report' => [
+                    'View',
+                ],
                 'Staff Roster' => [
                     'Roster' => [
                         'Create',
@@ -637,6 +645,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Load And Publish' => [
                     'View',
                     'Delete',
+                ],
+                'Roster Report' => [
+                    'View',
                 ],
                 'Attendance' => [
                     'Create',
@@ -968,12 +979,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View'
                     ],
                     'PAX Report Detail' => [
-                        'Arrivals' => [
-                            'View'
-                        ],
-                        'Departures' => [
-                            'View'
-                        ]
+                        'View',
                     ],
                 ],
                 'Pax Detailed Report' => [
