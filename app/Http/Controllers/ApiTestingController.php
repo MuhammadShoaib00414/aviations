@@ -881,6 +881,45 @@ PX180";
     public function deleteRawFlights()
     {
         set_time_limit(300);
+        $h_airports = Airport::where('handling_airport', 1)
+            ->orderBy('iata_code', 'ASC')
+            ->pluck('id')
+            ->toArray();
+
+            $parseDate = Carbon::now();
+            $startDate = $parseDate->copy()->startOfDay()->subDay(3);
+            $endDate = $parseDate->copy()->endOfDay()->addDays(3);
+
+            $flights = Flight::whereNotNull('departure_airport_id')
+                ->where('departure_airport_id', '!=', '')
+                ->where('departure_airport_id', '!=', 0)
+                ->whereNotIn('departure_airport_id', $h_airports)
+                ->whereNotNull('arrival_airport_id')
+                ->where('arrival_airport_id', '!=', '')
+                ->where('arrival_airport_id', '!=', 0)
+                ->whereNotIn('arrival_airport_id', $h_airports)
+                ->whereBetween('flight_datetime', [$startDate, $endDate])
+                ->get();
+
+            if ($flights->isNotEmpty()) {
+                $flightIds = $flights->pluck('id')->toArray();
+
+                \App\Models\Admin\CrawlerHistory::whereIn('flight_id', $flightIds)->delete();
+                \App\Models\Admin\FlightDataApiResponse::whereIn('flight_id', $flightIds)->delete();
+                \App\Models\Admin\FlightSequences::whereIn('flight_id', $flightIds)->delete();
+
+                $messages = \App\Models\Admin\Messages::whereIn('flight_id', $flightIds)->get();
+
+                if ($messages->isNotEmpty()) {
+                    $imapMsgIds = $messages->pluck('message_id')->unique()->toArray();
+                    \App\Models\Admin\IMAPMsgs::whereIn('id', $imapMsgIds)->delete();
+                    \App\Models\Admin\Messages::whereIn('id', $messages->pluck('id'))->delete();
+                }
+
+                Flight::whereIn('id', $flightIds)->forceDelete();
+            }
+
+            die();
 
         /*$d_flights = Flight::query()
             ->select([
@@ -967,8 +1006,10 @@ PX180";
         // // flightCreateByFlightInfo();
         // die();
 
-        $airlines = Airline::with('airlineHandlingAirports')->select('id','name')->get();
-        dd($airlines);
+
+
+        $airlines = Airline::with('airlineHandlingAirports')->where('id',49)->select('id','name')->get();
+        // dd($airlines);
         foreach ($airlines as $key => $airline) {
             $h_airports = [];
             if (isset($airline->airlineHandlingAirports) && count($airline->airlineHandlingAirports) > 0) {
@@ -995,6 +1036,7 @@ PX180";
                 foreach ($flight_numbers as $key => $flight_number) {
                     $flights = Flight::where('master_id',$flight_number->id)->orderBy('id','DESC')->get();
                     if (isset($flights) && count($flights) > 0) {
+                        dd($flights);
                         foreach ($flights as $key => $flight) {
                             \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
                             \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();

@@ -11547,6 +11547,42 @@ if (!function_exists('flightSequenceByFlightNumber')) {
             ->pluck('id')
             ->toArray();
 
+        /*******************************
+            Delete non handling flights
+         *******************************/
+            $flights = Flight::whereNotNull('departure_airport_id')
+                ->where('departure_airport_id', '!=', '')
+                ->where('departure_airport_id', '!=', 0)
+                ->whereNotIn('departure_airport_id', $h_airports)
+                ->whereNotNull('arrival_airport_id')
+                ->where('arrival_airport_id', '!=', '')
+                ->where('arrival_airport_id', '!=', 0)
+                ->whereNotIn('arrival_airport_id', $h_airports)
+                ->whereBetween('flight_datetime', [$startDate, $endDate])
+                ->get();
+
+            if ($flights->isNotEmpty()) {
+                $flightIds = $flights->pluck('id')->toArray();
+
+                \App\Models\Admin\CrawlerHistory::whereIn('flight_id', $flightIds)->delete();
+                \App\Models\Admin\FlightDataApiResponse::whereIn('flight_id', $flightIds)->delete();
+                \App\Models\Admin\FlightSequences::whereIn('flight_id', $flightIds)->delete();
+
+                $messages = \App\Models\Admin\Messages::whereIn('flight_id', $flightIds)->get();
+
+                if ($messages->isNotEmpty()) {
+                    $imapMsgIds = $messages->pluck('message_id')->unique()->toArray();
+                    \App\Models\Admin\IMAPMsgs::whereIn('id', $imapMsgIds)->delete();
+                    \App\Models\Admin\Messages::whereIn('id', $messages->pluck('id'))->delete();
+                }
+
+                Flight::whereIn('id', $flightIds)->forceDelete();
+            }
+        /*******************************
+            Delete non handling flights
+         *******************************/
+
+
         if ($airlines->isEmpty()) {
             return; // Early return if no airlines
         }
