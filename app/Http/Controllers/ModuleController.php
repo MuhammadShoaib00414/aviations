@@ -42,6 +42,16 @@ class ModuleController extends Controller
         addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
+            // Save User Page Activity
+            $module = Module::where('name', 'Modules')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => $request->path(),
+            ]);
+
             $data = Module::leftJoin('modules as parent', 'modules.parent_id', '=', 'parent.id')
                 ->leftJoin('permissions', 'modules.id', '=', 'permissions.module_id') // Join permissions table
                 ->leftJoin('fixed_permissions', 'permissions.name', '=', 'fixed_permissions.name') // Join fixed_permissions table
@@ -170,9 +180,9 @@ class ModuleController extends Controller
 
             return redirect()->back()->with('success', 'Module updated');
 
-//            return response()->json(['success' => 'Module successfully updated']);
+            //            return response()->json(['success' => 'Module successfully updated']);
         } catch (\Exception $e) {
-//            return response()->json(['error' => 'Internal server error'], 500);
+            //            return response()->json(['error' => 'Internal server error'], 500);
             return redirect()->back()->with('error', 'An error occurred while updating the module. Please try again.');
         }
     }
@@ -181,9 +191,9 @@ class ModuleController extends Controller
 
     public function delete(Request $request, $id)
     {
-            $module = Module::findOrFail($id);
-            $module->delete();
-            return redirect()->back()->with('success', 'Module deleted');
+        $module = Module::findOrFail($id);
+        $module->delete();
+        return redirect()->back()->with('success', 'Module deleted');
     }
 
     public function getPermissionsByModuleId($moduleId)
@@ -311,6 +321,4 @@ class ModuleController extends Controller
 
         return response()->json(['success' => true, 'message' => 'Permission updated']);
     }
-
-
 }
