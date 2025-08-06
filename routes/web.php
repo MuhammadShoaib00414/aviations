@@ -458,6 +458,9 @@ Route::middleware(['authenticate.both'])->group(function () {
 
     Route::post('/detect-delay-code', [DelayCodeController::class, 'detectAndNotifyDelayCode']);
     Route::get('/user/{id}/logs', [UserManagementController::class, 'showUserLogs'])->name('usercheck.logs');
+    Route::post('/user/activity/logs', [UserManagementController::class, 'LogData'])->name('usercheck.LogData');
+    Route::post('/user/view/logs', [UserManagementController::class, 'PageLogData'])->name('usercheck.PageLogData');
+    
     Route::get('/clear-cache', function () {
 
         Artisan::call('config:clear');

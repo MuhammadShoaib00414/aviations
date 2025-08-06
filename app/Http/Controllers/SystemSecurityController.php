@@ -2,14 +2,26 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Module;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use DataTables;
 
 class SystemSecurityController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Security Dashboard')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         $thirtyMinutesAgo = now()->subMinutes(30);
 
@@ -36,9 +48,9 @@ class SystemSecurityController extends Controller
             )
             ->whereNotNull('l1.latitude')
             ->whereNotNull('l1.longitude')
-            ->where(function($query) use ($thirtyMinutesAgo) {
+            ->where(function ($query) use ($thirtyMinutesAgo) {
                 $query->where('l1.event', '=', 'login')
-                    ->orWhere(function($q) use ($thirtyMinutesAgo) {
+                    ->orWhere(function ($q) use ($thirtyMinutesAgo) {
                         $q->where('l1.event', '=', 'logout')
                             ->where('l1.created_at', '>=', $thirtyMinutesAgo);
                     });
@@ -64,17 +76,17 @@ class SystemSecurityController extends Controller
 
         return DataTables::of($query)
             ->addIndexColumn()
-            ->addColumn('login_status', function($row) {
+            ->addColumn('login_status', function ($row) {
                 return '<span class="label-warning-PlnStaff rounded text-center p-1 text-light fw-normal w-95px">Successful</span>';
             })
-            ->addColumn('action', function($row) {
-                return '<a href="'.url('live-traffic').'" target="_blank">
+            ->addColumn('action', function ($row) {
+                return '<a href="' . url('live-traffic') . '" target="_blank">
                     <button type="submit" class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
                         View more
                     </button>
                 </a>';
             })
-            ->editColumn('created_at', function($row) {
+            ->editColumn('created_at', function ($row) {
                 return \Carbon\Carbon::parse($row->created_at)->format('Y-m-d H:i');
             })
             ->rawColumns(['login_status', 'action'])
@@ -95,17 +107,17 @@ class SystemSecurityController extends Controller
 
         return DataTables::of($query)
             ->addIndexColumn()
-            ->addColumn('logout_status', function($row) {
+            ->addColumn('logout_status', function ($row) {
                 return '<span class="label-red rounded text-center p-1 text-light fw-normal">Logout</span>';
             })
-            ->addColumn('action', function($row) {
-                return '<a href="'.url('live-traffic').'" target="_blank">
+            ->addColumn('action', function ($row) {
+                return '<a href="' . url('live-traffic') . '" target="_blank">
                     <button type="submit" class="submitButton fs-8 h-20px my-0 d-flex justify-content-between align-items-center me-0">
                         View more
                     </button>
                 </a>';
             })
-            ->editColumn('created_at', function($row) {
+            ->editColumn('created_at', function ($row) {
                 return \Carbon\Carbon::parse($row->created_at)->format('Y-m-d H:i');
             })
             ->rawColumns(['logout_status', 'action'])

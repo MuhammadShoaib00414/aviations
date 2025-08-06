@@ -13,6 +13,7 @@ use App\Models\Admin\AircraftType;
 use App\Models\Admin\FlightDelays;
 use Illuminate\Support\Facades\DB;
 use App\Models\Admin\FlightSequences;
+use App\Models\Module;
 
 class OTPNetworkController extends Controller
 {
@@ -46,6 +47,18 @@ class OTPNetworkController extends Controller
                     });
             })
             ->get();
+
+        // Save User Page Activity
+
+        $module = Module::where('name', 'Networks')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         return view(
             'pages.apps.occ.punctuality.otp-network',
             compact('airlines', 'airports', 'itineraries', 'flights')
@@ -55,6 +68,19 @@ class OTPNetworkController extends Controller
     // Filter Otp Network Data
     public function filterOTPNetworkData(Request $request)
     {
+
+        // Save User Page Activity
+
+        $module = Module::where('name', 'Networks Dashboard')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'otp-network-report/dashboard',
+        ]);
+
+
 
         $airlines = $request->input('airline', []);
         $airports = $request->input('airport', []);
@@ -388,6 +414,17 @@ class OTPNetworkController extends Controller
         $itineraries = Flight::whereNotNull('itinerary')->distinct()->pluck('itinerary');
         $flights = Flight::select('id', 'flight_datetime', 'flight_info', 'itinerary')->get();
 
+        // Save User Page Activity
+
+        $module = Module::where('name', 'By Station')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         return view(
             'pages.apps.occ.punctuality.by-station',
             compact('airlines', 'airports', 'itineraries', 'flights')
@@ -682,6 +719,17 @@ class OTPNetworkController extends Controller
     {
         $type = $request->get('type');
 
+        // Save User Page Activity
+
+        $module = Module::where('name', 'Networks Delayed Flights')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'otp-network-report/delayed-flights',
+        ]);
+
         $handlingAirportIds = Airport::where('handling_airport', 1)->pluck('id');
 
         $flights = Flight::query()
@@ -706,7 +754,7 @@ class OTPNetworkController extends Controller
                         $inner->whereColumn('airline_otp_settings.airport_id', 'flights.departure_airport_id')
                             ->orWhereColumn('airline_otp_settings.airport_id', 'flights.arrival_airport_id');
                     })
-                     ->where(function ($inner) {
+                    ->where(function ($inner) {
                         $inner->where('airline_otp_settings.otp_data', true)
                             ->orWhere(function ($q) {
                                 $q->where('airline_otp_settings.call_sign_operator', true)

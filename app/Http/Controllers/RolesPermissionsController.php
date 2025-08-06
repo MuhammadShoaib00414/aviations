@@ -16,7 +16,7 @@ use Spatie\Permission\Models\Permission;
 class RolesPermissionsController extends Controller
 {
     // Display the list of roles and their permissions
-    public function index()
+    public function index(Request $request)
     {
 
 
@@ -27,18 +27,28 @@ class RolesPermissionsController extends Controller
             ->with(['branch', 'department', 'designation', 'user'])
             ->get();
 
+        // Save User Page Activity
+        $module = Module::where('name', 'Roles & Permissions')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         // $roles = $roles_all->filter(function ($role) {
         //     return preg_match('/^[^\s]+\s[^\s]+\s[^\s]+$/u', $role->name) || preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) ||
         //         preg_match('/^.*\s([A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+\s[A-Za-zÃ¶Ã¤Ã¼ÃŸÃ–Ã„Ãœ]+)$/u', $role->name) ||
         //         $role->name === 'Super Admin';
         // });
-        
+
 
         return view('pages.apps.roles.index', compact('roles'));
     }
 
 
-    public function create()
+    public function create(Request $request)
     {
 
 
@@ -53,6 +63,16 @@ class RolesPermissionsController extends Controller
 
         $modules = Module::with('childModules')->where('parent_id', 0)->get();
         $permissionsByModule = [];
+
+        // Save User Page Activity
+        $module = Module::where('name', 'Roles & Permissions')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'Create',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         // foreach ($modules as $module) {
         //     $moduleRow = [
@@ -297,9 +317,19 @@ class RolesPermissionsController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id, Request $request)
     {
         $role = Role::find($id);
+
+        // Save User Page Activity
+        $module = Module::where('name', 'Roles & Permissions')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'Edit',
+            'ipAddress' => $request->ip(),
+            'path' => 'roles/' . ($role != null ? $role->name : '') . '/edit' ,
+        ]);
 
         $role_has_permissions = DB::table('role_has_permissions')->where('role_id', $role->id)->pluck('permission_id')->toArray();
 
@@ -515,10 +545,20 @@ class RolesPermissionsController extends Controller
     }
 
 
-    public function permmison_name_change()
+    public function permmison_name_change(Request $request)
     {
         $modules = Module::with('childModules')->where('parent_id', 0)->get();
         // dd($modules);
+        // Save User Page Activity
+        $module = Module::where('name', 'Roles & Permissions')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'Edit',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $permissionsByModule = [];
 
         foreach ($modules as $module) {

@@ -23,6 +23,9 @@
         .card {
             --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
         }
+          #PaxDetailTable_wrapper .dataTables_length {
+                padding-right: 1rem !important;
+            }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -149,7 +152,7 @@
         </div>
     </form>
 
-    <div class="data-table table-responsive  " id="tableContainer">
+    <div class="data-table table-responsive" id="tableContainer">
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="PaxDetailTable">
             <thead class="h-20px">
                 <tr>
@@ -173,12 +176,12 @@
             </tbody>
         </table>
     </div>
-    <div class="card py-3">
+    <div class="card p-3 mb-4">
         <h4>PAX ACT</h4>
         <div class="BlueBg px-2 py-1 text-light">Seat Factors (Arrival), %</div>
         <div id="ArrivalPax" class="h-325px w-100 min-h-auto"></div>
     </div>
-    <div class="card py-3">
+    <div class="card p-3 mb-4">
         <h4>PAX ACT</h4>
         <div class="BlueBg px-2 py-1 text-light">Seat Factors (Departure), %</div>
         <div id="DeparturePax" class="h-325px w-100 min-h-auto"></div>

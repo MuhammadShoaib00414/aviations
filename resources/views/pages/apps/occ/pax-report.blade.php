@@ -31,6 +31,9 @@
         .table>thead {
             height: 25px !important;
         }
+         #PaxTable_wrapper .dataTables_length {
+                padding-right: 1rem !important;
+            }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class=" d-flex align-items-start">
@@ -261,12 +264,10 @@
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                {{-- <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                    class="input rounded py-2 w-250px ps-4" placeholder="Search"> --}}
             </div>
         </div>
         <div class="col-sm-5 mt-1 ">
-            <div class="d-flex justify-content-end exportBtns">
+            <div class="d-flex justify-content-end exportBtns pe-4">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
