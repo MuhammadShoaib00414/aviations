@@ -13,7 +13,7 @@
         }
 
         #kt_table_read_and_sign_library_staff .bg-dangerr {
-            background-color: rgba(255, 0, 0, 0.053) !important
+            background-color: #fff4e2 !important
         }
 
         .csv-preview-container {
@@ -49,7 +49,8 @@
             background: #f8f9fa;
             border-top: 1px solid #dee2e6;
         }
-        #kt_table_read_and_sign_library_staff tbody tr{
+
+        #kt_table_read_and_sign_library_staff tbody tr {
             height: 35px;
         }
     </style>
@@ -63,9 +64,9 @@
             </ul>
         </div>
     </div>
-    <main class="container-fluid">
+    <main class="container-fluid ps-0">
         <div class="row">
-            <div class="col-12 my-2">
+            <div class="col-12 my-3">
                 <a class="oceanBg text-white py-1 px-3 fs-6 rounded my-2" data-bs-toggle="tab" aria-selected="true"
                     role="tab" tabindex="-1">{{ $library->name }} </a>
             </div>
@@ -84,19 +85,52 @@
                         d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
                 </svg>Download</button>
         </div>
-        <div class="data-table table-responsive align-middle mt-1">
-            <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_staff">
-                <thead class="text-center">
-                    <tr class="align-middle">
-                        <th class="px-1" style="width: 7%">No</th>
-                        <th>Staff</th>
-                        <th>Station</th>
-                        <th>Last Viewed</th>
-                        <th>Viewed & Signed</th>
-                    </tr>
-                </thead>
-            </table>
+        <ul class="nav nav-tabs nav-line-tabs ps-0" role="tablist">
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="true" href="#filters" data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0 active"
+                    tabindex="-1">Filters
+                </a>
+            </li>
+            <li class="nav-item-inner ms-3" role="presentation">
+                <a role="tab" aria-selected="false" href="#staffFilters" data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0">Staff
+                </a>
+            </li>
+        </ul>
+        <div class="tab-content mb-2">
+            <div class="tab-pane fade show active" id="filters" role="tabpanel" aria-labelledby="flightsTab-tab">
+                <div class="data-table table-responsive align-middle mt-1">
+                    <table class="table align-middle tableStandard" id="">
+                        <thead class="text-center">
+                            <tr class="align-middle">
+                                <th class="px-1">No</th>
+                                <th>Station</th>
+                                <th>Department</th>
+                                <th>Position</th>
+                                <th>Created By</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="staffFilters" role="tabpanel" aria-labelledby="flightsTab-tab">
+                <div class="data-table table-responsive align-middle mt-1">
+                    <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_staff">
+                        <thead class="text-center">
+                            <tr class="align-middle">
+                                <th class="px-1" style="width: 7%">No</th>
+                                <th>Staff</th>
+                                <th>Station</th>
+                                <th>Last Viewed</th>
+                                <th>Viewed & Signed</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
         </div>
+
 
 
     </main>
