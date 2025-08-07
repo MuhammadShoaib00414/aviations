@@ -458,6 +458,9 @@ Route::middleware(['authenticate.both'])->group(function () {
 
     Route::post('/detect-delay-code', [DelayCodeController::class, 'detectAndNotifyDelayCode']);
     Route::get('/user/{id}/logs', [UserManagementController::class, 'showUserLogs'])->name('usercheck.logs');
+    Route::post('/user/activity/logs', [UserManagementController::class, 'LogData'])->name('usercheck.LogData');
+    Route::post('/user/view/logs', [UserManagementController::class, 'PageLogData'])->name('usercheck.PageLogData');
+
     Route::get('/clear-cache', function () {
 
         Artisan::call('config:clear');
@@ -1035,7 +1038,9 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::resource('/hr/account-assets', AssetController::class);
             Route::post('/hr/change-password', [UserController::class, 'updatePassword'])->name('update.password');
             Route::post('/hr/employee/getdepartment', [EmployeeController::class, 'getdepartment'])->name('employee.getdepartment');
-
+            Route::post('/hr/update-not-work-availablity', [UserController::class, 'updateNotWorkAvailablity'])->name('update.notwork.availablity');
+            Route::post('/hr/update-day-off', [UserController::class, 'updateDaysOff'])->name('update.days.off');
+            Route::post('/hr/update-profile-details', [UserController::class, 'updateProfileDetails'])->name('update.profile.details');
 
             // leave Module
             Route::post('leave/changeaction', [LeaveController::class, 'changeaction'])->name('leave.changeaction');

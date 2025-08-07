@@ -289,7 +289,7 @@ PaxReportController extends Controller
             $first = $groupedFlights->first();
 
             $departureDate = \Carbon\Carbon::parse($first->flight_datetime)->format('Y-m-d');
-            $url = auth()->user()->canany(['Arrivals View', 'Departures View']) ? '/Pax-report-detail?date=' . $departureDate  : '#';
+            $url = auth()->user()->can('PAX Report Detail View') ? '/Pax-report-detail?date=' . $departureDate  : '#';
             $link = '<a href="' . $url . '" class="text-dark">' . $departureDate . '</a>';
 
             // Count Departure Flights (where departure is a handling airport)

@@ -636,12 +636,8 @@ class AirlineLibraryController extends Controller
                     ];
                 })
                 ->addColumn('station', function ($row) {
-                    $locationIds = LibraryLocation::where('library_id', $row->library_id)->pluck('location_id')->toArray();
-                    $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
-                    $locationNames = $locationNames->map(function ($airport) {
-                        return $airport->iata_code;
-                    })->toArray();
-                    return implode(', ', $locationNames);
+                    $employee = $row->user->employee ?? null;
+                    return $employee && $employee->airport ? '<div class="airport-option">' . '<span class="airport-option-iata">' . $employee->airport->iata_code . '</span> | ' . '<span class="airport-option-icao">' . $employee->airport->icao_code . '</span> </div>'  : '-';
                 })
                 ->addColumn('viewed_at', function ($row) {
                     if ($row->viewed_at) {
@@ -899,6 +895,18 @@ class AirlineLibraryController extends Controller
         $library->uploaded_by_user = $user->name;
         $library->save();
 
+        $CreatedValue = [
+            ['key' => 'Message', 'value' =>  'Document Attachment Uploaded'],
+        ];
+        $module = Module::where('name', 'Airline Library Attachments')->first();
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $library ? $library->name : '',
+            ]
+        );
 
         Flasher::addSuccess('Document Uploaded');
         return response()->json([

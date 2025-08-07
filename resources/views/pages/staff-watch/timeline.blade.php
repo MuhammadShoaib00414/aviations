@@ -193,12 +193,12 @@
         <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
     </div>
     <div class="col-sm-12 d-flex justify-content-center">
-        @foreach ($services as $service)
+        {{-- @foreach ($services as $service)
             <span
                 class="color_item flight_color w-65px ADMN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center"
                 style="background-color: {{ $service->color }}">{{ $service->abbr }}</span>
-        @endforeach
-        {{-- <span
+        @endforeach --}}
+        <span
             class="color_item flight_color w-50px ADMN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ADMN</span>
         <span
             class="color_item flight_color w-50px CKIN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CKIN</span>
@@ -239,7 +239,7 @@
             class="color_item flight_color w-50px WOUT h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">WOUT</span>
         <span
             class="color_item flight_color w-50px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center"
-            style="background-color: #3558be">OTHER</span> --}}
+            style="background-color: #3558be">OTHER</span>
     </div>
     <div class="clearfix"></div>
     <hr class="my-3">

@@ -121,6 +121,12 @@ class EmailNotificationFhrController extends Controller
             'atd_minutes' => 'nullable|integer',
         ]);
 
+        $airline = $request->filled('airline_id') ? Airline::find($request->airline_id) : '';
+
+        $CreatedValue = [
+            ['key' => 'Name', 'value' =>  $request->filled('name') ? $request->name : 'N/A'],
+            ['key' => 'Airline', 'value' =>  $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A'],
+        ];
 
         if (!is_array($request->airpot_ids)) {
             return response()->json(['success' => false, 'message' => 'Invalid data format']);
@@ -151,12 +157,8 @@ class EmailNotificationFhrController extends Controller
             }
 
 
-            $airline = $request->filled('airline_id') ? Airline::find($request->airline_id) : '';
 
-            $CreatedValue = [
-                ['key' => 'Name', 'value' =>  $request->filled('name') ? $request->name : 'N/A'],
-                ['key' => 'Airline', 'value' =>  $airline != null ? ($airline->name != null ? ucwords($airline->name) : strtoupper($airline->icao) . ' (' . strtoupper($airline->iata) . ')')  : 'N/A'],
-            ];
+
 
             foreach ($request->airpot_ids as $item) {
                 if (!is_array($item)) continue;
@@ -171,14 +173,13 @@ class EmailNotificationFhrController extends Controller
                     'value' => $email,
                 ];
             }
+        }
 
-            $CreatedValue[] = ['key' => 'ATA Minutes', 'value' => $request->filled('atd_minutes') ? $request->atd_minutes : 'N/A'];
-            $CreatedValue[] = ['key' => 'Notes', 'value' => $request->filled('notes') ? $request->notes : 'N/A'];
-            $CreatedValue[] = ['key' => 'Disabled', 'value' => $request->filled('disabled') && $request->disabled == 'on' ? '✅' : '❌'];
+        $CreatedValue[] = ['key' => 'ATA Minutes', 'value' => $request->filled('atd_minutes') ? $request->atd_minutes : 'N/A'];
+        $CreatedValue[] = ['key' => 'Notes', 'value' => $request->filled('notes') ? $request->notes : 'N/A'];
+        $CreatedValue[] = ['key' => 'Disabled', 'value' => $request->filled('disabled') && $request->disabled == 'on' ? '✅' : '❌'];
 
-
-
-
+        if ($request->has('airpot_ids') && !empty($request->airpot_ids)) {
             $module = Module::where('name', 'FHR')->first();
 
 

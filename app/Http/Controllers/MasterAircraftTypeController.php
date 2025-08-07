@@ -25,6 +25,16 @@ class MasterAircraftTypeController extends Controller
         if ($request->ajax()) {
             $data = MasterAircraftType::orderBy('id')->get();
 
+            // Save User Page Activity
+            $module = Module::where('name', 'Master Aircraft Type')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => $request->path(),
+            ]);
+
             return DataTables::of($data)
                 ->addColumn('body_type', function ($row) {
                     return $row->body_type ?? '-';

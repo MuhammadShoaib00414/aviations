@@ -1,6 +1,6 @@
-{{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
-@csrf
-<div class="card-body">
+<form method="POST" action="{{ route('hr.update.profile.details') }}" >
+    @csrf
+    <div class="card-body">
     <div class="row ps-18">
         <div class="col-lg-6 col-sm-6">
             <div class="row">
@@ -38,7 +38,8 @@
                 </div>
                 <div class="col-7">
                     <div class="form-icon-user">
-                        {{ Form::text('passport_doi', null, ['class' => 'input rounded h-30px datetimepicker-input', 'autocomplete' => 'off']) }}
+                        <input class="input rounded h-30px datetimepicker-input" name="passport_doi" type="text" id="passport_doi"
+                               value="{{ $userDetail->passport_doi }}" autocomplete="passport_no">
                     </div>
                 </div>
 
@@ -51,7 +52,7 @@
                     <label for="passport_dex" class="text-dark">{{ __('Passport DEX') }}</label>
                 </div>
                 <div class="col-7">
-                    <input class="input rounded h-30px " name="passport_dex" type="text" id="passport_dex"
+                    <input class="input rounded h-30px datetimepicker-input" name="passport_dex" type="text" id="passport_dex"
                         value="{{ $userDetail->passport_dex }}" autocomplete="passport_dex">
 
                 </div>
@@ -178,7 +179,8 @@
                 </div>
                 <div class="col-7">
                     <div class="form-icon-user">
-                        {{ Form::text('date_of_termination', null, ['class' => 'input rounded h-30px datetimepicker-input', 'autocomplete' => 'off']) }}
+                        <input class="input rounded h-30px datetimepicker-input" name="date_of_termination" type="text" id="date_of_termination"
+                               value="{{ $userDetail->date_of_termination }}" autocomplete="max_hours">
                     </div>
                 </div>
             </div>
@@ -222,7 +224,7 @@
 
             </div>
         </div>
-        <input type="hidden" name="email" id="email2" value="{{ $userDetail->email }}">
+        <input type="hidden" name="employee_id" value="{{ $EmployeeId}}">
         <input type="hidden" name="user_profile" value="profile_detail">
         @can('General Info Detail Create')
             <div class="col-lg-12 text-end">

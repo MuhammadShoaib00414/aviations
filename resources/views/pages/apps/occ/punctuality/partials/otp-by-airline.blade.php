@@ -1,4 +1,4 @@
-<div class="row">
+<div class="row mb-5">
     <div class="col-12 px-8">
         <div class=" h-md-100" id="otp_by_airline">
             <div class="card card-flush h-md-100 mb-5 mb-xl-10 ">
