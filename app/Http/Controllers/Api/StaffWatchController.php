@@ -133,13 +133,13 @@ class StaffWatchController extends Controller
             $employeeId = Crypt::encrypt($employee->id);
 
             if ($employee->offDays && !empty($employee->offDays->off_days)) {
-                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->employeeOffDay($employee,$startDate,$endDate,$employeeId,$employee_name,$airport_name,$department_id);
+                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->employeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
                 $jsonData = array_merge($jsonData, $offDayData);
             }
 
             // Process leaves
             if ($employee->leaves->count() > 0) {
-                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->employeeLeave($employee,$startDate,$endDate,$employeeId,$employee_name,$airport_name);
+                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name);
                 $jsonData = array_merge($jsonData, $leaveData);
             }
 
@@ -276,7 +276,7 @@ class StaffWatchController extends Controller
             }
 
             if ($employee->notAvailable->count() > 0) {
-                list($naData, $is_unassigned) = $this->employeeAvailabilityService->employeeNotAvailable($employee,$startDate,$endDate,$roster_services,$employeeId,$employee_name,$airport_name,$department_id);
+                list($naData, $is_unassigned) = $this->employeeAvailabilityService->employeeNotAvailable($employee, $startDate, $endDate, $roster_services, $employeeId, $employee_name, $airport_name, $department_id);
                 $jsonData = array_merge($jsonData, $naData);
             }
 
@@ -1446,17 +1446,17 @@ class StaffWatchController extends Controller
                 $jsonData = array_merge($jsonData, $offDayData);
             }
             // Process leaves
-                if ($employee->leaves->count() > 0) {
-                    [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->employeeLeave(
-                        $employee,
-                        $startDate,
-                        $endDate,
-                        $employeeId,
-                        $employee_name,
-                        $airport_name
-                    );
-                    $jsonData = array_merge($jsonData, $leaveData);
-                }
+            if ($employee->leaves->count() > 0) {
+                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->employeeLeave(
+                    $employee,
+                    $startDate,
+                    $endDate,
+                    $employeeId,
+                    $employee_name,
+                    $airport_name
+                );
+                $jsonData = array_merge($jsonData, $leaveData);
+            }
 
             if ($employee->notAvailable->count() > 0) {
                 list($naData, $is_unassigned) = $this->employeeAvailabilityService->employeeNotAvailable(
@@ -7075,31 +7075,27 @@ class StaffWatchController extends Controller
         $employeeTypes = [
             'Full Time (F)' => Employee::where('work_type', 'Full Time (F)')
                 ->where('is_active', 1)
-                // ->where('airport_id', $airportId)
                 ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Part Time (P)' => Employee::where('work_type', 'Part Time (P)')
                 ->where('is_active', 1)
-                // ->where('airport_id', $airportId)
                 ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Mini Jobber (M)' => Employee::where('work_type', 'Mini Jobber (M)')
                 ->where('is_active', 1)
-                // ->where('airport_id', $airportId)
                 ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Student (S)' => Employee::where('work_type', 'Student (S)')
                 ->where('is_active', 1)
-                // ->where('airport_id', $airportId)
                 ->whereNotIn('name', $excludedNames)
                 ->get(),
         ];
         $assignments = [];
         $unassignedRows = [];
-
+        $rowMessage = [];
         foreach ($groupedRows as $row => $rowGroup) {
             $totalHours = $rowGroup->first()->total_hours;
             $assigned = false;
@@ -7116,45 +7112,91 @@ class StaffWatchController extends Controller
                 ? ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)']
                 : ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)'];
 
+            // foreach ($typesToTry as $type) {
+            //     foreach ($employeeTypes[$type] as $index => $employee) {
+            //         // Check if employee has all required services
+            //         $canHandleAll = true;
+            //         foreach ($requiredServices as $service) {
+            //             $serviceMatch = $employee->staffAirlineServices
+            //                 ->where('airport_id', $airportId)
+            //                 ->where('airline_id', $service['airline_id'])
+            //                 ->where('service_id', $service['service_id'])
+            //                 ->isNotEmpty();
+            //             if (!$serviceMatch) {
+            //                 $canHandleAll = false;
+            //                 break;
+            //             }
+            //         }
+
+            //         if ($canHandleAll) {
+            //             // Assign employee to all sequences in this row
+            //             StaffSequence::where('row', $row)
+            //                 ->where('airport_id', $airportId)
+            //                 ->whereDate('date', $date)
+            //                 ->update(['employee_id' => $employee->id]);
+
+            //             $assignments[] = [
+            //                 'row' => $row,
+            //                 'total_hours' => $totalHours,
+            //                 'employee_id' => $employee->id,
+            //                 'employee_name' => $employee->name,
+            //                 'work_type' => $type
+            //             ];
+
+            //             // Remove employee from pool
+            //             $employeeTypes[$type]->forget($index);
+            //             $assigned = true;
+            //             break 2; // Exit both loops
+            //         }
+            //     }
+            // }
             foreach ($typesToTry as $type) {
-                foreach ($employeeTypes[$type] as $index => $employee) {
-                    // Check if employee has all required services
-                    $canHandleAll = true;
+                // Get a fresh list of employees for this type
+                $eligibleEmployees = $employeeTypes[$type];
+
+                // Filter only those who can handle all required services
+                $filtered = $eligibleEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
                     foreach ($requiredServices as $service) {
-                        $serviceMatch = $employee->staffAirlineServices
+                        $match = $employee->staffAirlineServices
                             ->where('airport_id', $airportId)
                             ->where('airline_id', $service['airline_id'])
                             ->where('service_id', $service['service_id'])
                             ->isNotEmpty();
-                        if (!$serviceMatch) {
-                            $canHandleAll = false;
-                            break;
+                        if (!$match) {
+                            return false;
                         }
                     }
+                    return true;
+                });
 
-                    if ($canHandleAll) {
-                        // Assign employee to all sequences in this row
-                        StaffSequence::where('row', $row)
-                            ->where('airport_id', $airportId)
-                            ->whereDate('date', $date)
-                            ->update(['employee_id' => $employee->id]);
+                // Sort by the number of services the employee has — least first
+                $sorted = $filtered->sortBy(function ($employee) use ($airportId) {
+                    return $employee->staffAirlineServices
+                        ->where('airport_id', $airportId)
+                        ->count(); // fewer = better
+                });
 
-                        $assignments[] = [
-                            'row' => $row,
-                            'total_hours' => $totalHours,
-                            'employee_id' => $employee->id,
-                            'employee_name' => $employee->name,
-                            'work_type' => $type
-                        ];
+                foreach ($sorted as $index => $employee) {
+                    // Assign employee
+                    StaffSequence::where('row', $row)
+                        ->where('airport_id', $airportId)
+                        ->whereDate('date', $date)
+                        ->update(['employee_id' => $employee->id]);
 
-                        // Remove employee from pool
-                        $employeeTypes[$type]->forget($index);
-                        $assigned = true;
-                        break 2; // Exit both loops
-                    }
+                    $assignments[] = [
+                        'row' => $row,
+                        'total_hours' => $totalHours,
+                        'employee_id' => $employee->id,
+                        'employee_name' => $employee->name,
+                        'work_type' => $type
+                    ];
+
+                    // Remove from pool
+                    $employeeTypes[$type]->forget($index);
+                    $assigned = true;
+                    break 2; // Exit both loops
                 }
             }
-
             if (!$assigned) {
                 $unassignedRows[] = [
                     'row' => $row,
