@@ -377,6 +377,20 @@ class LibraryController extends Controller
         $library->uploaded_by_user = $user->name;
         $library->save();
 
+        $CreatedValue = [
+            ['key' => 'Message', 'value' =>  'Document Attachment Uploaded'],
+        ];
+        $module = Module::where('name', 'Attachment')->first();
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $library ? $library->name : '',
+            ]
+        );
+
+
         Flasher::addSuccess('Document Uploaded.');
         return response()->json([
             'flasher' => Flasher::render(),
@@ -425,7 +439,7 @@ class LibraryController extends Controller
     }
 
 
-    public function destroy_document($libraryId)
+    public function destroy_document($libraryId, Request $request)
     {
 
         $library = Library::findOrFail($libraryId);
@@ -440,6 +454,33 @@ class LibraryController extends Controller
             $library->uploaded_by_user = null;
             $library->save();
 
+            if ($request->flag == 'airline_library') {
+                $CreatedValue = [
+                    ['key' => 'Message', 'value' =>  'Document Attachment Deleted'],
+                ];
+                $module = Module::where('name', 'Airline Library Attachments')->first();
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Deleted',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  $library ? $library->name : '',
+                    ]
+                );
+            } else if ($request->flag == 'admin_library') {
+                $CreatedValue = [
+                    ['key' => 'Message', 'value' =>  'Document Attachment Deleted'],
+                ];
+                $module = Module::where('name', 'Attachment')->first();
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Deleted',
+                        'createdValue' =>  $CreatedValue,
+                        'name' =>  $library ? $library->name : '',
+                    ]
+                );
+            }
 
             Flasher::addSuccess('Document Removed.');
             return response()->json([
@@ -1068,7 +1109,7 @@ class LibraryController extends Controller
                         return 'bg-whitee';
                     }
                 })
-                ->rawColumns(['staff', 'station', 'viewed_at', 'signed_at', 'status_color','station'])
+                ->rawColumns(['staff', 'station', 'viewed_at', 'signed_at', 'status_color', 'station'])
                 ->make(true);
         }
 
