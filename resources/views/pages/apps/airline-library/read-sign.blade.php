@@ -139,7 +139,7 @@
                         searchable: false,
                         render: function (data, type, row) {
                             // Return the View link with the dynamic URL
-                            return '<a href="' + row.view_staff + '">View</a>';
+                            return '<a target="_blank" href="' + row.view_staff + '">View</a>';
                         }
                     },
                     
