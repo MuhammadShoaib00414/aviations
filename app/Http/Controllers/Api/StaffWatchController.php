@@ -3676,7 +3676,7 @@ class StaffWatchController extends Controller
             return response()->json([
                 'success' => false,
                 'warning' => true,
-                'message' => "Warning: Total duration exceeds 10 hours ($totalDuration hrs).",
+                'message' => "Warning: Total duration exceeds 10 hours ($totalDuration hrs). Would You Like To Move?",
                 'details' => $result['details'],
             ]);
         }

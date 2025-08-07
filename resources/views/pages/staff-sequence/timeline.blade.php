@@ -381,6 +381,18 @@
     <div class="clearfix"></div>
     <hr class="my-3">
 </div>
+
+
+<div id="confirmDialog" style="display:none; position:fixed; top:30%; left:50%; transform:translate(-50%, -50%);
+ background:white; padding:20px; border:1px solid #ccc; z-index:9999;">
+  <p id="confirmMessage"></p>
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+<div id="overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.3); z-index:9998;"></div>
+
+
+
 @include('partials.modals.flight_details_popup')
 <!-- FullCalendar CSS -->
 <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.8/index.global.min.css" rel="stylesheet" />
@@ -1445,7 +1457,29 @@
                     stopScrolling();
                 }
             });
+function showCustomConfirm(message, callback) {
+    const dialog = document.getElementById('confirmDialog');
+    const overlay = document.getElementById('overlay');
+    const msgBox = document.getElementById('confirmMessage');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
 
+    msgBox.innerText = message;
+    dialog.style.display = 'block';
+    overlay.style.display = 'block';
+
+    yesBtn.onclick = function() {
+        dialog.style.display = 'none';
+        overlay.style.display = 'none';
+        callback(true);
+    };
+
+    noBtn.onclick = function() {
+        dialog.style.display = 'none';
+        overlay.style.display = 'none';
+        callback(false);
+    };
+}
             document.addEventListener("mouseup", () => {
                 if (isDragging && activeElement) {
                     stopScrolling(); // 🔧 Ensure scroll stops
@@ -1535,8 +1569,8 @@
                                         renderFlasher('success', 'Success',
                                             `${response.message}`);
                                     } else if (response.warning) {
-                                        // Show confirmation dialog
-                                        if (confirm(response.message)) {
+                                            showCustomConfirm(response.message, function(confirmed) {
+                                            if (confirmed){
                                             // User clicked YES -> force the request
                                             commonPayload.force = true;
 
@@ -1546,23 +1580,16 @@
                                                 data: commonPayload,
                                                 success: function(response) {
                                                     if (response.success) {
-                                                        const inputDate = $(
-                                                            ".dateFilter").val();
-                                                        const airlines = $(
-                                                            '#airline').val();
-                                                        const airport = $(
-                                                            '#airport').val();
-                                                        customMethodDrag(inputDate,
-                                                            airlines, airport);
+                                                        const inputDate = $(".dateFilter").val();
+                                                        const airlines = $('#airline').val();
+                                                        const airport = $('#airport').val();
+                                                        customMethodDrag(inputDate,airlines, airport);
                                                         renderFlasher('success',
                                                             'Success',
                                                             `${response.message}`
                                                         );
                                                     } else {
-                                                        renderFlasher('error',
-                                                            'Error',
-                                                            `${response.message}`
-                                                        );
+                                                        renderFlasher('error','Error',`${response.message}`);
                                                     }
                                                     $('#loader').hide();
                                                 },
@@ -1575,14 +1602,14 @@
                                                 }
                                             });
                                         } else {
-                                            renderFlasher('error', 'Cancelled',
-                                                'Operation cancelled by user.');
+                                            // renderFlasher('error', 'Cancelled',
+                                            //     'Operation cancelled by user.');
                                             const inputDate = $(".dateFilter").val();
                                             const airlines = $('#airline').val();
                                             const airport = $('#airport').val();
                                             customMethodDrag(inputDate, airlines, airport);
                                             $('#loader').hide();
-                                        }
+                                        }})
                                     } else {
                                         renderFlasher('error', 'Error', `${response.message}`);
                                         $('#loader').hide();
