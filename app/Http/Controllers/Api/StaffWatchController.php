@@ -47,7 +47,7 @@ class StaffWatchController extends Controller
 
     private FilghtSlaService $filghtSlaService;
     private EmployeeAvailabilityService $employeeAvailabilityService;
-    public function __construct(FirebaseService $firebaseService, EmployeeAvailabilityService $employeeAvailabilityService)
+    public function __construct(FirebaseService $firebaseService)
     {
         $this->filghtSlaService =  new FilghtSlaService();
         $this->employeeAvailabilityService =  new EmployeeAvailabilityService();
