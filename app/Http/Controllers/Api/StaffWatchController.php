@@ -47,7 +47,7 @@ class StaffWatchController extends Controller
 
     private FilghtSlaService $filghtSlaService;
     private EmployeeAvailabilityService $employeeAvailabilityService;
-    public function __construct(FirebaseService $firebaseService,EmployeeAvailabilityService $employeeAvailabilityService)
+    public function __construct(FirebaseService $firebaseService)
     {
         $this->filghtSlaService =  new FilghtSlaService();
         $this->employeeAvailabilityService =  new EmployeeAvailabilityService();
@@ -133,28 +133,13 @@ class StaffWatchController extends Controller
             $employeeId = Crypt::encrypt($employee->id);
 
             if ($employee->offDays && !empty($employee->offDays->off_days)) {
-                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->employeeOffDay(
-                    $employee,
-                    $startDate,
-                    $endDate,
-                    $employeeId,
-                    $employee_name,
-                    $airport_name,
-                    $department_id
-                );
+                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->employeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
                 $jsonData = array_merge($jsonData, $offDayData);
             }
 
             // Process leaves
             if ($employee->leaves->count() > 0) {
-                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->employeeLeave(
-                    $employee,
-                    $startDate,
-                    $endDate,
-                    $employeeId,
-                    $employee_name,
-                    $airport_name
-                );
+                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name);
                 $jsonData = array_merge($jsonData, $leaveData);
             }
 
@@ -213,7 +198,6 @@ class StaffWatchController extends Controller
                             $minutesDifference   = $carbonDateIn->diffInMinutes($carbonDateOut);
                             $displayStdSta      = "";
                             $service_type       = '';
-                            // dd($carbonDateIn,$carbonDateOut);
                             $displayStdSta      = "<b>{$carbonDateIn->format('H:i')} - {$carbonDateOut->format('H:i')}</b>";
 
                             if ($roster_service_data->roster_type_id == 2) {
@@ -277,13 +261,7 @@ class StaffWatchController extends Controller
                             if ($employee->id !== $lastEmpId) {
                                 $lastEmpId = $employee->id;
                             }
-                            $color = $service->airlineSla->services->color ?? '';
                             $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference, $terminal_name, $condition_name ?? '', $timeline_range ?? 0);
-                            // $abbr = strtolower($abbr);
-                            // $className = 'bg-' . $abbr;
-                            // $bgColor = $color;
-                            // $colorMap[$className] = $bgColor;
-
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
@@ -298,17 +276,7 @@ class StaffWatchController extends Controller
             }
 
             if ($employee->notAvailable->count() > 0) {
-                list($naData, $is_unassigned) = $this->employeeAvailabilityService->employeeNotAvailable(
-                    $employee,
-                    $startDate,
-                    $endDate,
-                    $roster_services,
-                    $employeeId,
-                    $employee_name,
-                    $airport_name,
-                    $department_id
-                );
-
+                list($naData, $is_unassigned) = $this->employeeAvailabilityService->employeeNotAvailable($employee, $startDate, $endDate, $roster_services, $employeeId, $employee_name, $airport_name, $department_id);
                 $jsonData = array_merge($jsonData, $naData);
             }
 
@@ -367,8 +335,6 @@ class StaffWatchController extends Controller
                     $flight_id          = $sla_flight->flight_id;
                     $flight_info        = $sla_flight->flight_info;
                     $terminal_name          = $sla_flight->terminal_name ?? '';
-                    $is_break          = $sla_flight->is_break ?? 0;
-                    $is_info          = $sla_flight->is_info ?? 0;
 
                     if ($sla_flight->turnaround_service == 1) {
                         $displayArrivalTime   = Carbon::parse($arrivalTime)->format('H:i');
@@ -419,10 +385,6 @@ class StaffWatchController extends Controller
                     }
 
                     $display = $this->slaBars($flight_info, $sla_flight->abbr, $service_type, $displayStdSta, $sla_flight->aircraft_type_name, $minutesDifference, $terminal_name, $condition_name = '', $timeline_range ?? 0);
-                    // $abbr = strtolower($sla_flight->abbr);
-                    // $className = 'bg-' . $abbr;
-                    // $bgColor = $sla_flight->color;
-                    // $colorMap[$className] = $bgColor;
 
                     for ($i = 1; $i <= $loop_count; $i++) {
                         $jsonData[] = [
@@ -439,200 +401,16 @@ class StaffWatchController extends Controller
                 }
             }
         }
-        // $css = '';
-        // foreach ($colorMap as $class => $color) {
-        //     $css .= ".{$class} {background-color: {$color} !important; color: white !important; border: 1px solid {$color} !important;}\n";
-        // }
 
         $response['start_visible_period']       = $startDate;
         $response['end_visible_period']         = $endDate;
         $response['jsonData']                   = $jsonData;
         $response['flights']                    = $flights;
-        // $response['colorMap']                   = $colorMap ?? 'bg-#0a8566';
-        // $response['styles']                      = $css;
         $response['success']                    = true;
 
         return response()->json($response);
     }
 
-    // public function sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0)
-    // {
-    //     $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
-
-    //     if ($timeline_range == 24) {
-    //         $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
-    //         if ($is_info) {
-    //             $display = "<span></span>
-    //             <span class='d-flex justify-content-center align-items-center'>
-    //                 <span class='fw-bold IconCircle'>i</span>
-    //             </span>
-    //             <span></span>";
-    //         } elseif ($is_break || $is_travel) {
-    //             $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
-    //         } elseif ($minutesDifference > 60 && $condition_name) {
-
-    //             $displayClass = $condition_name ? 'd-block' : 'd-flex';
-    //             $display = "<span class='{$displayClass}'>
-    //                     <span class='d-flex'>
-    //                         <span class='ms-1 IconCircle'>{$service_type}</span>
-    //                         <span class='ms-1'>{$condition_name}</span>
-    //                     </span>
-    //                     <span class='ms-1 text-center'>{$abbr}</span>
-    //                     </span>
-    //                     <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-    //         } elseif ($minutesDifference > 60) {
-    //             $display = "<span style='font-size: 8px;'>
-    //                     <div class='d-flex'>
-    //                         <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-    //                         <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
-    //                     </div>
-    //                         <span class='ms-2'>{$abbr}</span>
-    //                     </span>              
-    //                     <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-    //         }
-    //     }else{
-    //     $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
-    //     if ($is_info) {
-    //         $display = "<span></span>
-    //             <span class='d-flex justify-content-center align-items-center'>
-    //                 <span class='fw-bold IconCircle'>i</span>
-    //             </span>
-    //             <span></span>";
-    //     } elseif ($is_break || $is_travel) {
-    //         $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
-    //     } elseif ($minutesDifference > 60 && $condition_name) {
-
-    //         $displayClass = $condition_name ? 'd-block' : 'd-flex';
-    //         $display = "<span class='{$displayClass}'>
-    //                     <span class='d-flex'>
-    //                         <span class='ms-1 IconCircle'>{$service_type}</span>
-    //                         <span class='ms-1'>{$condition_name}</span>
-    //                     </span>
-    //                     <span class='ms-1 text-center'>{$abbr}</span>
-    //                     </span>
-    //                     <span class='text-center'>{$displayStdSta}</span>
-    //                     <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-    //     } elseif ($minutesDifference > 60) {
-    //         $display = "<span style='font-size: 8px;'>
-    //                     <div class='d-flex'>
-    //                         <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-    //                         <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
-    //                     </div>
-    //                         <span class='ms-2'>{$abbr}</span>
-    //                     </span>              
-    //                     <span style='font-size: 8px;'>
-    //                         <span class='d-block text-center'>{$displayStdSta}</span>
-    //                     </span>                  
-    //                     <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-    //     } elseif ($minutesDifference <= 60 && $minutesDifference > 50) {
-    //         $display = "<span style='font-size: 8px;'>
-    //                         <div class='d-flex'>
-    //                         <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-    //                         <span class='ms-1 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
-    //                     </div>
-    //                         <span class='ms-2'>{$abbr}</span>
-    //                     </span>              
-
-    //                     <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-    //     } elseif ($minutesDifference <= 50 && $minutesDifference > 30) {
-    //         $display = "<span style='font-size: 8px;'>
-    //                       <div class='d-flex'>
-    //                         <span class='ms-1 mt-1 IconCircle'>{$service_type}</span>
-    //                         <span class='ms-0.5 mt-1 d-block text-center fw-bold'>{$terminal_name}</span>
-    //                     </div>
-    //                         <span  class='ms-2'>{$abbr}</span>
-    //                     </span>              
-
-    //                     <span style='font-size: 8px;' class='text-center me-1 mt-1'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
-    //     }}
-    //     // $serviceData = '';
-    //     // if ($is_info && $staff_sequence) {
-    //     //     $breakIn  = $infoData['break']['sla_time_in'] ?? null;
-    //     //     $breakOut = $infoData['break']['sla_time_out'] ?? null;
-    //     //     if ($breakIn && $breakOut) {
-    //     //         $in  = Carbon::createFromFormat('Y-m-d H:i:s', $breakIn);
-    //     //         $out = Carbon::createFromFormat('Y-m-d H:i:s', $breakOut);
-    //     //         $breakMinutes = $in->diffInMinutes($out);
-    //     //     } else {
-    //     //         $breakMinutes = 0; // default if data is incomplete
-    //     //     }
-    //     //     $travelIn  = $infoData['travel']['sla_time_in'] ?? null;
-    //     //     $travelOut = $infoData['travel']['sla_time_out'] ?? null;
-    //     //     if ($travelIn && $travelOut) {
-    //     //         $in  = Carbon::createFromFormat('Y-m-d H:i:s', $travelIn);
-    //     //         $out = Carbon::createFromFormat('Y-m-d H:i:s', $travelOut);
-    //     //         $travelMinutes = $in->diffInMinutes($out);
-    //     //     } else {
-    //     //         $travelMinutes = 0; // default if data is incomplete
-    //     //     }
-    //     //     $tooltipText  = "Total Hours: {$total_time}\n";
-    //     //     $tooltipText .= "Total Gap: {$total_gap}\n";
-    //     //     $tooltipText .= "Working Hours: {$total_working_Hours}\n";
-    //     //     $tooltipText .= "Total Wastage: {$total_gap}\n";
-    //     //     if($breakMinutes){
-    //     //     $tooltipText .= "Total Break: {$breakMinutes} min\n";
-    //     //     }
-    //     //     if($travelMinutes){
-    //     //     $tooltipText .= "Terminal Walk: {$travelMinutes} min\n";
-    //     //     }
-    //     // } elseif ($staff_sequence) {
-    //     //     $timeIn  = Carbon::parse($infoData['time_in'])->format('H:i') ?? null;
-    //     //     $timeOut = Carbon::parse($infoData['time_out'])->format('H:i') ?? null;
-    //     //     if ($timeIn && $timeOut) {
-    //     //         $in  = Carbon::createFromFormat('H:i', $timeIn);
-    //     //         $out = Carbon::createFromFormat('H:i', $timeOut);
-    //     //         $timeMinutes = $in->diffInMinutes($out);
-    //     //     } else {
-    //     //         $breakMinutes = 0; // default if data is incomplete
-    //     //     }
-    //     //     $serviceData = "Starting Time: {$timeIn}\n";
-    //     //     $serviceData .= "Ending Time: {$timeOut}\n";
-    //     //     $serviceData .= "Duration: {$timeMinutes} min\n";
-    //     //     $serviceData .= "Terminal: {$terminal_name}\n";
-    //     // }
-    //     // if ($staff_sequence) {
-    //     //     $tooltip = $is_info ? $tooltipText : ($is_break ?  $serviceData : ($is_travel ?  $serviceData : $serviceData));
-    //     //     $display = "<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'  title='{$tooltip}'>{$display}</div>";
-    //     // } else {
-    //     //     if ($service_type === 'D') {
-    //     //         $service_type_full = 'Departure';
-    //     //     } elseif ($service_type === 'A') {
-    //     //         $service_type_full = 'Arrival';
-    //     //     } elseif ($service_type === 'T') {
-    //     //         $service_type_full = 'Turnaround';
-    //     //     } else {
-    //     //         $service_type_full = $service_type; // fallback
-    //     //     }
-    //     //     $cleanTime = trim(strip_tags($displayStdSta)); // example: "12:00 - 23:00"
-
-    //     //     $timeParts = explode(' - ', $cleanTime);
-
-    //     //     if (count($timeParts) === 2) {
-    //     //         $time_in = $timeParts[0];
-    //     //         $time_out = $timeParts[1];
-    //     //     } else {
-    //     //         $time_in = null;
-    //     //         $time_out = null;
-    //     //     }
-    //     //     $tooltipText  = "Service Type: {$service_type_full}\n";
-    //     //     $tooltipText .= "SLA: {$abbr}\n";
-    //     //     if($time_in && $time_out){
-    //     //     $tooltipText .= "Duration: {$time_in} - {$time_out}\n";
-    //     //     // $tooltipText .= "Time in: {$time_in}\n";
-    //     //     // $tooltipText .= "Time Out: {$time_out}\n";
-    //     //     }
-    //     //     $tooltipText .= "Flight No: {$flight_info}\n";
-    //     //     if($aircraft_type_name){
-    //     //     $tooltipText .= "Aircraft Type: {$aircraft_type_name}\n";
-    //     //     }
-
-    //     //     // $tooltipText .= "Terminal Walk: {$travelMinutes} min\n";
-    //     //     $display = "<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;' title='{$tooltipText}'>{$display}</div>";
-    //     // }
-    //     $display = "<div style='font-size: 8px;' class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
-
-    //     return $display;
-    // }
     public function sequenceSlaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference,  $terminal_name = '', $condition_name = '', $timeline_range = 0, $is_break = 0, $is_travel = 0, $is_info = 0, $total_time = 0, $total_gap = 0, $total_working_Hours = 0, $infoData = null, $staff_sequence = 0)
     {
         $display = "<span></span><span style='font-size: 8x; text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
@@ -1668,17 +1446,17 @@ class StaffWatchController extends Controller
                 $jsonData = array_merge($jsonData, $offDayData);
             }
             // Process leaves
-                if ($employee->leaves->count() > 0) {
-                    [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->employeeLeave(
-                        $employee,
-                        $startDate,
-                        $endDate,
-                        $employeeId,
-                        $employee_name,
-                        $airport_name
-                    );
-                    $jsonData = array_merge($jsonData, $leaveData);
-                }
+            if ($employee->leaves->count() > 0) {
+                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->employeeLeave(
+                    $employee,
+                    $startDate,
+                    $endDate,
+                    $employeeId,
+                    $employee_name,
+                    $airport_name
+                );
+                $jsonData = array_merge($jsonData, $leaveData);
+            }
 
             if ($employee->notAvailable->count() > 0) {
                 list($naData, $is_unassigned) = $this->employeeAvailabilityService->employeeNotAvailable(
@@ -3898,7 +3676,7 @@ class StaffWatchController extends Controller
             return response()->json([
                 'success' => false,
                 'warning' => true,
-                'message' => "Warning: Total duration exceeds 10 hours ($totalDuration hrs).",
+                'message' => "Warning: Total duration exceeds 10 hours ($totalDuration hrs). Would You Like To Move?",
                 'details' => $result['details'],
             ]);
         }
@@ -7297,31 +7075,27 @@ class StaffWatchController extends Controller
         $employeeTypes = [
             'Full Time (F)' => Employee::where('work_type', 'Full Time (F)')
                 ->where('is_active', 1)
-                // ->where('airport_id', $airportId)
                 ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Part Time (P)' => Employee::where('work_type', 'Part Time (P)')
                 ->where('is_active', 1)
-                // ->where('airport_id', $airportId)
                 ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Mini Jobber (M)' => Employee::where('work_type', 'Mini Jobber (M)')
                 ->where('is_active', 1)
-                // ->where('airport_id', $airportId)
                 ->whereNotIn('name', $excludedNames)
                 ->get(),
 
             'Student (S)' => Employee::where('work_type', 'Student (S)')
                 ->where('is_active', 1)
-                // ->where('airport_id', $airportId)
                 ->whereNotIn('name', $excludedNames)
                 ->get(),
         ];
         $assignments = [];
         $unassignedRows = [];
-
+        $rowMessage = [];
         foreach ($groupedRows as $row => $rowGroup) {
             $totalHours = $rowGroup->first()->total_hours;
             $assigned = false;
@@ -7338,45 +7112,91 @@ class StaffWatchController extends Controller
                 ? ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)']
                 : ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)'];
 
+            // foreach ($typesToTry as $type) {
+            //     foreach ($employeeTypes[$type] as $index => $employee) {
+            //         // Check if employee has all required services
+            //         $canHandleAll = true;
+            //         foreach ($requiredServices as $service) {
+            //             $serviceMatch = $employee->staffAirlineServices
+            //                 ->where('airport_id', $airportId)
+            //                 ->where('airline_id', $service['airline_id'])
+            //                 ->where('service_id', $service['service_id'])
+            //                 ->isNotEmpty();
+            //             if (!$serviceMatch) {
+            //                 $canHandleAll = false;
+            //                 break;
+            //             }
+            //         }
+
+            //         if ($canHandleAll) {
+            //             // Assign employee to all sequences in this row
+            //             StaffSequence::where('row', $row)
+            //                 ->where('airport_id', $airportId)
+            //                 ->whereDate('date', $date)
+            //                 ->update(['employee_id' => $employee->id]);
+
+            //             $assignments[] = [
+            //                 'row' => $row,
+            //                 'total_hours' => $totalHours,
+            //                 'employee_id' => $employee->id,
+            //                 'employee_name' => $employee->name,
+            //                 'work_type' => $type
+            //             ];
+
+            //             // Remove employee from pool
+            //             $employeeTypes[$type]->forget($index);
+            //             $assigned = true;
+            //             break 2; // Exit both loops
+            //         }
+            //     }
+            // }
             foreach ($typesToTry as $type) {
-                foreach ($employeeTypes[$type] as $index => $employee) {
-                    // Check if employee has all required services
-                    $canHandleAll = true;
+                // Get a fresh list of employees for this type
+                $eligibleEmployees = $employeeTypes[$type];
+
+                // Filter only those who can handle all required services
+                $filtered = $eligibleEmployees->filter(function ($employee) use ($requiredServices, $airportId) {
                     foreach ($requiredServices as $service) {
-                        $serviceMatch = $employee->staffAirlineServices
+                        $match = $employee->staffAirlineServices
                             ->where('airport_id', $airportId)
                             ->where('airline_id', $service['airline_id'])
                             ->where('service_id', $service['service_id'])
                             ->isNotEmpty();
-                        if (!$serviceMatch) {
-                            $canHandleAll = false;
-                            break;
+                        if (!$match) {
+                            return false;
                         }
                     }
+                    return true;
+                });
 
-                    if ($canHandleAll) {
-                        // Assign employee to all sequences in this row
-                        StaffSequence::where('row', $row)
-                            ->where('airport_id', $airportId)
-                            ->whereDate('date', $date)
-                            ->update(['employee_id' => $employee->id]);
+                // Sort by the number of services the employee has — least first
+                $sorted = $filtered->sortBy(function ($employee) use ($airportId) {
+                    return $employee->staffAirlineServices
+                        ->where('airport_id', $airportId)
+                        ->count(); // fewer = better
+                });
 
-                        $assignments[] = [
-                            'row' => $row,
-                            'total_hours' => $totalHours,
-                            'employee_id' => $employee->id,
-                            'employee_name' => $employee->name,
-                            'work_type' => $type
-                        ];
+                foreach ($sorted as $index => $employee) {
+                    // Assign employee
+                    StaffSequence::where('row', $row)
+                        ->where('airport_id', $airportId)
+                        ->whereDate('date', $date)
+                        ->update(['employee_id' => $employee->id]);
 
-                        // Remove employee from pool
-                        $employeeTypes[$type]->forget($index);
-                        $assigned = true;
-                        break 2; // Exit both loops
-                    }
+                    $assignments[] = [
+                        'row' => $row,
+                        'total_hours' => $totalHours,
+                        'employee_id' => $employee->id,
+                        'employee_name' => $employee->name,
+                        'work_type' => $type
+                    ];
+
+                    // Remove from pool
+                    $employeeTypes[$type]->forget($index);
+                    $assigned = true;
+                    break 2; // Exit both loops
                 }
             }
-
             if (!$assigned) {
                 $unassignedRows[] = [
                     'row' => $row,

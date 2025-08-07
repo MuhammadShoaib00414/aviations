@@ -115,7 +115,7 @@
 
 
 
-                <ul class="nav nav-tabs nav-line-tabs border-0 mb-1 ps-5" role="tablist">
+                <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
                     <li class="nav-item-inner" role="presentation">
                         <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
                             class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative">
@@ -1037,6 +1037,9 @@
                     $.ajax({
                         type: 'DELETE',
                         url: url,
+                        data: {
+                            flag: 'admin_library',
+                        },
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
