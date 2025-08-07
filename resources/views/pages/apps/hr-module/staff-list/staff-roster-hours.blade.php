@@ -404,89 +404,86 @@
 
     @can('Rosters / Hours Day Off View')
         <div class="tab-pane fade" id="daysOff" aria-labelledby="daysOffTab">
-            {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
-            @csrf
-            @php
-                $offDays = $day_off?->off_days ?? []; // If $day_off is null, $offDays will be an empty array.
-            @endphp
+            <form method="POST" action="{{ route('hr.update.days.off') }}" >
+                @csrf
+                @php
+                    $offDays = $day_off?->off_days ?? []; // If $day_off is null, $offDays will be an empty array.
+                @endphp
 
+                <div class="card-body">
 
-
-            <div class="card-body">
-
-                <div class="row ps-10">
-                    <div class="col-lg-2 col-sm-6 fw-bolder">Preferred Days Off</div>
-                </div>
-
-                <div class="row ps-10 mt-4">
-                    <div class="col-lg-2 col-sm-6">Monday</div>
-                    <div class="col-1">
-                        <input type="checkbox" name="days[]" value="Monday" class="h-15px w-15px"
-                            {{ in_array('Monday', $offDays) ? 'checked' : '' }}>
+                    <div class="row ps-10">
+                        <div class="col-lg-2 col-sm-6 fw-bolder">Preferred Days Off</div>
                     </div>
-                </div>
 
-                <div class="row ps-10 mt-4">
-                    <div class="col-lg-2 col-sm-6">Tuesday</div>
-                    <div class="col-1">
-                        <input type="checkbox" name="days[]" value="Tuesday" class="h-15px w-15px"
-                            {{ in_array('Tuesday', $offDays) ? 'checked' : '' }}>
+                    <div class="row ps-10 mt-4">
+                        <div class="col-lg-2 col-sm-6">Monday</div>
+                        <div class="col-1">
+                            <input type="checkbox" name="days[]" value="Monday" class="h-15px w-15px"
+                                {{ in_array('Monday', $offDays) ? 'checked' : '' }}>
+                        </div>
                     </div>
-                </div>
 
-                <div class="row ps-10 mt-4">
-                    <div class="col-lg-2 col-sm-6">Wednesday</div>
-                    <div class="col-1">
-                        <input type="checkbox" name="days[]" value="Wednesday" class="h-15px w-15px"
-                            {{ in_array('Wednesday', $offDays) ? 'checked' : '' }}>
+                    <div class="row ps-10 mt-4">
+                        <div class="col-lg-2 col-sm-6">Tuesday</div>
+                        <div class="col-1">
+                            <input type="checkbox" name="days[]" value="Tuesday" class="h-15px w-15px"
+                                {{ in_array('Tuesday', $offDays) ? 'checked' : '' }}>
+                        </div>
                     </div>
-                </div>
 
-                <div class="row ps-10 mt-4">
-                    <div class="col-lg-2 col-sm-6">Thursday</div>
-                    <div class="col-1">
-                        <input type="checkbox" name="days[]" value="Thursday" class="h-15px w-15px"
-                            {{ in_array('Thursday', $offDays) ? 'checked' : '' }}>
+                    <div class="row ps-10 mt-4">
+                        <div class="col-lg-2 col-sm-6">Wednesday</div>
+                        <div class="col-1">
+                            <input type="checkbox" name="days[]" value="Wednesday" class="h-15px w-15px"
+                                {{ in_array('Wednesday', $offDays) ? 'checked' : '' }}>
+                        </div>
                     </div>
-                </div>
 
-                <div class="row ps-10 mt-4">
-                    <div class="col-lg-2 col-sm-6">Friday</div>
-                    <div class="col-1">
-                        <input type="checkbox" name="days[]" value="Friday" class="h-15px w-15px"
-                            {{ in_array('Friday', $offDays) ? 'checked' : '' }}>
+                    <div class="row ps-10 mt-4">
+                        <div class="col-lg-2 col-sm-6">Thursday</div>
+                        <div class="col-1">
+                            <input type="checkbox" name="days[]" value="Thursday" class="h-15px w-15px"
+                                {{ in_array('Thursday', $offDays) ? 'checked' : '' }}>
+                        </div>
                     </div>
-                </div>
 
-                <div class="row ps-10 mt-4">
-                    <div class="col-lg-2 col-sm-6">Saturday</div>
-                    <div class="col-1">
-                        <input type="checkbox" name="days[]" value="Saturday" class="h-15px w-15px"
-                            {{ in_array('Saturday', $offDays) ? 'checked' : '' }}>
+                    <div class="row ps-10 mt-4">
+                        <div class="col-lg-2 col-sm-6">Friday</div>
+                        <div class="col-1">
+                            <input type="checkbox" name="days[]" value="Friday" class="h-15px w-15px"
+                                {{ in_array('Friday', $offDays) ? 'checked' : '' }}>
+                        </div>
                     </div>
-                </div>
 
-                <div class="row ps-10 mt-4">
-                    <div class="col-lg-2 col-sm-6">Sunday</div>
-                    <div class="col-1">
-                        <input type="checkbox" name="days[]" value="Sunday" class="h-15px w-15px"
-                            {{ in_array('Sunday', $offDays) ? 'checked' : '' }}>
+                    <div class="row ps-10 mt-4">
+                        <div class="col-lg-2 col-sm-6">Saturday</div>
+                        <div class="col-1">
+                            <input type="checkbox" name="days[]" value="Saturday" class="h-15px w-15px"
+                                {{ in_array('Saturday', $offDays) ? 'checked' : '' }}>
+                        </div>
                     </div>
-                </div>
 
-                <input type="hidden" name="email" id="email4" value="{{ $userDetail->email }}">
-                <input type="hidden" name="employee_id" id="employee_id" value="{{ $userDetail->id }}">
-                <input type="hidden" name="user_profile" value="day_off">
-
-                @can('Rosters / Hours Day Off Create')
-                    <div class="col-lg-12 text-end">
-                        <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green"
-                            style="width: 8rem !important">
+                    <div class="row ps-10 mt-4">
+                        <div class="col-lg-2 col-sm-6">Sunday</div>
+                        <div class="col-1">
+                            <input type="checkbox" name="days[]" value="Sunday" class="h-15px w-15px"
+                                {{ in_array('Sunday', $offDays) ? 'checked' : '' }}>
+                        </div>
                     </div>
-                @endcan
+
+                    <input type="hidden" name="employee_id" id="employee_id" value="{{ $userDetail->id }}">
+                    <input type="hidden" name="user_profile" value="day_off">
+
+                    @can('Rosters / Hours Day Off Create')
+                        <div class="col-lg-12 text-end">
+                            <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green"
+                                style="width: 8rem !important">
+                        </div>
+                    @endcan
 
 
-            </div>
+                </div>
 
             </form>
         </div>
