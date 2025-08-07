@@ -201,7 +201,7 @@
                                         <option value="select-all">Select All</option>
                                         @foreach ($departments as $department)
                                             <option value="{{ $department->id }}"
-                                                {{ isset($library->readAndSign->first()->department_id) && $library->readAndSign->first()->department_id == $department->id ? 'selected' : '' }}>
+                                                {{ isset($library->department_id) && in_array($department->id, json_decode($library->department_id, true)) ? 'selected' : '' }}>
                                                 {{ $department->name }}
                                             </option>
                                         @endforeach
@@ -216,7 +216,7 @@
                                         <option value="select-all">Select All</option>
                                         @foreach ($positions as $position)
                                             <option value="{{ $position->id }}"
-                                                {{ isset($library->readAndSign->first()->position_id) && in_array($position->id, $library->readAndSign->pluck('position_id')->toArray()) ? 'selected' : '' }}>
+                                                {{ isset($library->position_id) && in_array($position->id, json_decode($library->position_id, true)) ? 'selected' : '' }}>
                                                 {{ $position->name }}
                                             </option>
                                         @endforeach

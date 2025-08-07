@@ -489,8 +489,8 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function(response) {
+                        $('#flash-message-container').html(response.flasher);
                         if (response.success) {
-                            // $('#flash-message-container').html(response.flasher);
                             window.location.href = "{{ url('/airline-library-index/' . $airline->id) }}";
                         }
                         $('.submitButton').prop('disabled', false);
