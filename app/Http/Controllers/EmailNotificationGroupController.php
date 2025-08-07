@@ -15,6 +15,7 @@ class EmailNotificationGroupController extends Controller
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
 
+
         $modalId = 'addNewEmailGroup';
         $modalLabel = 'toddlersLabel';
         $modalTitle = 'Add New Email Group';
@@ -22,6 +23,18 @@ class EmailNotificationGroupController extends Controller
         $submitButtonLabel = 'Save';
 
         if ($request->ajax()) {
+            // Save User Page Visit Activity
+
+            $module = Module::where('name', 'Delay Diversion')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'email-notification/delay-diversion',
+            ]);
+
+
             $data = EmailNotificationGroup::query();
 
             return DataTables::of($data)
