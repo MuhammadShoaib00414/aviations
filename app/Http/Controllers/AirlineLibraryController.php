@@ -895,6 +895,18 @@ class AirlineLibraryController extends Controller
         $library->uploaded_by_user = $user->name;
         $library->save();
 
+        $CreatedValue = [
+            ['key' => 'Message', 'value' =>  'Document Attachment Uploaded'],
+        ];
+        $module = Module::where('name', 'Airline Library Attachments')->first();
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Created',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  $library ? $library->name : '',
+            ]
+        );
 
         Flasher::addSuccess('Document Uploaded');
         return response()->json([
