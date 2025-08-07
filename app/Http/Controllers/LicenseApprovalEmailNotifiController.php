@@ -12,9 +12,20 @@ class LicenseApprovalEmailNotifiController extends Controller
     /**
      * Display a listing of the license approvals.
      */
-    public function index()
+    public function index(Request $request)
     {
         $licenseApprovals = LicenseApprovalEmailNotifi::all();
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Licenses & Approvals')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'email-notification/Licenses-&-Approvals',
+        ]);
+
         // dd($licenseApprovals);
         return view('pages.apps.emailNotification.license-approval', compact('licenseApprovals'));
     }
@@ -197,7 +208,7 @@ class LicenseApprovalEmailNotifiController extends Controller
                 'name' =>  $licenseApproval != null ? $licenseApproval->name : '',
             ]
         );
-        
+
         $licenseApproval->delete();
 
         return redirect()->route('admin.license-approvals.index')->with('success', 'License approval deleted');
