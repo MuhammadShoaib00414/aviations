@@ -623,13 +623,29 @@
                             'date': date,
                             'group_id': group_id,
                         },
-                        success: function(data) {
+                        success: function(response) {
+                            $('#loader').hide();
+
                             var inputDate = $(".dateFilter").val();
                             var airlines = '';
                             var airport = jQuery('#airport').val();
                             customMethod(inputDate, airlines, airport);
-                            // toastr.success("Success", response.message, 'Success');
-                            $('#loader').hide();
+
+                            renderFlasher(
+                                'success', // Type (success/error/warning/info)
+                                'Success', // Title
+                                `Assignment completed successfully.` // Message
+                            );
+                            if (response.unassigned_rows && response.unassigned_rows.length >
+                                0) {
+                                let alertMessage =
+                                    "The following rows could not be assigned:\n\n";
+                                response.unassigned_rows.forEach(function(row) {
+                                    alertMessage +=
+                                        `Row: ${row.row}, Hours: ${row.total_hours}, Reason: ${row.reason}\n`;
+                                });
+                                alert(alertMessage);
+                            }
                         },
                         error: function(xhr, status, error) {
                             $('#loader').hide();
@@ -1541,12 +1557,12 @@
                                                         renderFlasher('success',
                                                             'Success',
                                                             `${response.message}`
-                                                            );
+                                                        );
                                                     } else {
                                                         renderFlasher('error',
                                                             'Error',
                                                             `${response.message}`
-                                                            );
+                                                        );
                                                     }
                                                     $('#loader').hide();
                                                 },
@@ -1559,7 +1575,7 @@
                                                 }
                                             });
                                         } else {
-                                            renderFlasher('info', 'Cancelled',
+                                            renderFlasher('error', 'Cancelled',
                                                 'Operation cancelled by user.');
                                             const inputDate = $(".dateFilter").val();
                                             const airlines = $('#airline').val();
