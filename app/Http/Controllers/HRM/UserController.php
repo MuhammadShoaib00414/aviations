@@ -279,11 +279,6 @@ class UserController extends Controller
             return response()->json(['is_success' => false, 'message' => 'Employee not found'], 404);
         }
 
-        // Fetch associated user
-        // $employeeUser = User::find($employee->user_id);
-        // if (!$employeeUser) {
-        //     return response()->json(['is_success' => false, 'message' => 'User not found'], 404);
-        // }
 
         // Check for file upload and profile image key
         if ($request->hasFile('profile') && $request->user_profile_image == 'profile_image') {
@@ -314,6 +309,7 @@ class UserController extends Controller
         return response()->json(['is_success' => false, 'message' => 'No file uploaded or invalid request'], 400);
     }
 
+    // Update User Profile  Data
     public function updateProfileData(Request $request)
     {
         $validator = \Validator::make(
@@ -374,6 +370,426 @@ class UserController extends Controller
         return redirect()->back()->with('success', 'Profile updated.');
     }
 
+    // Update Profile Detals
+
+    public function updateProfileDetails(Request $request)
+    {
+
+        $employee = Employee::where('id', $request->employee_id)->first();
+
+        $oldValues = [
+            'Tax Code' => $employee?->tax_code ? $employee?->tax_code : 'N/A',
+            'Passport No' => $employee?->passport_no ? $employee?->passport_no : 'N/A',
+            'Passport DOI' => $employee?->passport_doi ? Carbon::parse($employee?->passport_doi)->format('Y-m-d') : 'N/A',
+            'Passport DOX' => $employee?->passport_dex ? $employee?->passport_dex : 'N/A',
+            'Staff No' => $employee?->staff_no ? $employee?->staff_no : 'N/A',
+            'ID Card No' => $employee?->id_card_no ? $employee?->id_card_no : 'N/A',
+            'Cost Center' => $employee?->cost_center ? $employee?->cost_center : 'N/A',
+            'Nationality' => $employee?->nationality ? $employee?->nationality : 'N/A',
+            'Place Of Birth' => $employee?->place_of_birth ? $employee?->place_of_birth : 'N/A',
+            'City' => $employee?->city ? $employee?->city : 'N/A',
+            'Min Hours' => $employee?->min_hours ? $employee?->min_hours : 'N/A',
+            'Max Hours' => $employee?->max_hours ? $employee?->max_hours : 'N/A',
+            'Date of Termination' => $employee?->date_of_termination ? Carbon::parse($employee?->date_of_termination)->format('Y-m-d') : 'N/A',
+            'Reason of Termination' => $employee?->reason_of_termination ? $employee?->reason_of_termination : 'N/A',
+            'Address' => $employee?->address ? $employee?->address : 'N/A',
+            'Preferred Days Off' => $employee?->preferred_days_off ? $employee?->preferred_days_off : 'N/A',
+        ];
+
+        $newValues = [
+            'Tax Code' => $request->tax_code ? $request->tax_code : 'N/A',
+            'Passport No' => $request->passport_no ? $request->passport_no : 'N/A',
+            'Passport DOI' => $request->passport_doi ? Carbon::parse($request->passport_doi)->format('Y-m-d') : 'N/A',
+            'Passport DOX' => $request->passport_dex ? $request->passport_dex : 'N/A',
+            'Staff No' => $request->staff_no ? $request->staff_no : 'N/A',
+            'ID Card No' => $request->id_card_no ? $request->id_card_no : 'N/A',
+            'Cost Center' => $request->cost_center ? $request->cost_center : 'N/A',
+            'Nationality' => $request->nationality ? $request->nationality : 'N/A',
+            'Place Of Birth' => $request->place_of_birth ? $request->place_of_birth : 'N/A',
+            'City' => $request->city ? $request->city : 'N/A',
+            'Min Hours' => $request->min_hours ? $request->min_hours : 'N/A',
+            'Max Hours' => $request->max_hours ? $request->max_hours : 'N/A',
+            'Date of Termination' => $request->date_of_termination ? Carbon::parse($request->date_of_termination)->format('Y-m-d') : 'N/A',
+            'Reason of Termination' => $request->reason_of_termination ? $request->reason_of_termination : 'N/A',
+            'Address' => $request->address ? $request->address : 'N/A',
+            'Preferred Days Off' => $request->preferred_days_off ? $request->preferred_days_off : 'N/A',
+        ];
+
+
+        $changedValues = [];
+        foreach ($newValues as $key => $newValue) {
+            if ($oldValues[$key] != $newValue) {
+                $changedValues[] = [
+                    'key' => $key,
+                    'old_value' => $oldValues[$key],
+                    'new_value' => $newValue
+                ];
+            }
+        }
+
+
+        if (!empty($changedValues)) {
+            $module = Module::where('name', 'General Info Detail')->first();
+
+
+            $previousValues = [];
+            $updatedValues = [];
+
+            foreach ($changedValues as $change) {
+                $previousValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['old_value']
+                ];
+
+                $updatedValues[] = [
+                    'key' => $change['key'],
+                    'value' => $change['new_value']
+                ];
+            }
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Updated',
+                    'createdValue' =>  $previousValues,
+                    'updatedValue' =>   $updatedValues,
+                    'name' => 'Profile Updated',
+                    'staffId' => $employee->id
+                ]
+            );
+        }
+        $employee->update([
+
+            'tax_code' => $request->tax_code,
+            'passport_no' => $request->passport_no,
+            'passport_doi' => $request->passport_doi,
+            'passport_dex' => $request->passport_dex,
+            'staff_no' => $request->staff_no,
+            'id_card_no' => $request->id_card_no,
+            'cost_center' => $request->cost_center,
+            'nationality' => $request->nationality,
+            'place_of_birth' => $request->place_of_birth,
+            'city' => $request->city,
+            'address' => $request->address,
+            'min_hours' => $request->min_hours,
+            'max_hours' => $request->max_hours,
+            'date_of_termination' => $request->date_of_termination,
+            'reason_of_termination' => $request->reason_of_termination,
+            'preferred_days_off' => $request->preferred_days_off,
+            'user_profile' => $request->user_profile,
+
+        ]);
+        return redirect()->back()->with('success', 'Profile details updated.');
+    }
+
+
+    // Update Not Work Availability
+    public function updateNotWorkAvailablity(Request $request){
+
+        $validator = Validator::make(
+            $request->all(),
+            [
+                '_token' => 'required',
+                'days' => 'required|array',
+                'staff_id' => 'required|integer',
+                'user_profile' => 'required|string',
+                'days.*' => ['array'], // Ensure each day's entry is an array
+                'from_date_time.*' => 'nullable|date',
+                'to_date_time.*' => 'nullable|date|after_or_equal:To Date.*',
+                'to_date_time.*.after_or_equal' => 'The To Date must be the same or later than the From Date.',
+
+            ]
+        );
+
+        if ($validator->fails()) {
+            $messages = $validator->getMessageBag();
+            return redirect()->back()->with('error', $messages->first());
+        }
+        $customMessages = [];
+
+        foreach ($request->days as $day => $times) {
+            $validator = Validator::make(
+                ['times' => $times],
+                ['times' => [new ValidTimeRange($day, $times)]]
+            );
+
+            if ($validator->fails()) {
+                $customMessages[$day] = $validator->errors()->first('times');
+            }
+        }
+
+        if (!empty($customMessages)) {
+            foreach ($customMessages as $index => $message) {
+                return redirect()->back()->with('error', $customMessages[$index]);
+            }
+        }
+
+        $staffId = $request->staff_id;
+
+        EmployeeServiceTransections::where('employee_id', '=', $staffId)->where('is_not_available', '=', true)->delete();
+
+        // Delete all time ranges with time_index not equal to 0
+        EmployeeNotAvailability::where('employee_id', $staffId)
+            ->where('time_index', '!=', 0)
+            ->delete();
+
+        $CreatedValue = [];
+        if ($request->days) {
+            $CreatedValue[] = ['key' => 'Type', 'value' => 'Day'];
+        }
+
+        foreach ($request->days as $day => $times) {
+            if (isset($times) && !empty($times)) {
+                $CreatedValue[] = ['key' => 'Day', 'value' => $day ? ucwords($day) : 'N/A'];
+            }
+
+            foreach ($times as $timeIndex => $time) {
+                $fromTime = $time['from'];
+                $toTime = $time['to'];
+
+                // Skip if 'from' or 'to' is null
+                if (empty($fromTime) || empty($toTime)) {
+                    continue;
+                }
+
+                // Save or update the availability
+                EmployeeNotAvailability::updateOrCreate(
+                    ['employee_id' => $staffId, 'days' => $day, 'time_index' => $timeIndex],
+                    ['to' => $toTime, 'from' => $fromTime, 'time_index' => $timeIndex]
+                );
+
+
+                $CreatedValue[] = ['key' => 'From Time ' . ($timeIndex + 1), 'value' => $fromTime ? Carbon::parse($fromTime)->format('H:i') : 'N/A'];
+                $CreatedValue[] = ['key' => 'To Time ' . ($timeIndex + 1), 'value' => $toTime ? Carbon::parse($toTime)->format('H:i') : 'N/A'];
+
+                // Get the matching dates for the current day
+                $daysToFind = [$day]; // Days to search for
+                $matchingDates = $this->getDatesForDaysInCurrentMonth($daysToFind);
+
+                // Loop through each matching date and insert a record
+                foreach ($matchingDates as $date) {
+                    $this->employeeServiceTransection->saveEmployeeHistory(
+                        employee_id: $staffId,
+                        date: $date, // Insert each matching date individually
+                        is_off: false, // Adjust as needed
+                        is_leave: false, // Adjust as needed
+                        is_not_available: true, // Mark as not available
+                        is_partially_available: false, // Adjust based on your logic
+                        partially_not_available: [
+                            'to' => $toTime,
+                            'from' => $fromTime,
+                        ]
+                    );
+                }
+            }
+        }
+
+
+        EmployeeNotAvailability::where('employee_id', $staffId)
+            ->where('time_index', '=', 2)
+            ->delete();
+
+        $fromDateTimes = $request->input('from_date_time'); // Get 'from_date_time' array
+        $toDateTimes = $request->input('to_date_time');     // Get 'to_date_time' array
+        $staffId = $request->input('staff_id');            // Get 'staff_id'
+        $days = $request->input('days');                  // Get 'days'
+
+        if (is_array($fromDateTimes) && is_array($toDateTimes) && count($fromDateTimes) === count($toDateTimes)) {
+            $CreatedValue[] = ['key' => 'Type', 'value' => 'Date'];
+
+            foreach ($fromDateTimes as $timeIndex => $fromdatetime) {
+                $todatetime = $toDateTimes[$timeIndex] ?? null; // Match index for 'to_date_time'
+                // Skip if either value is missing
+                if (empty($fromdatetime) || empty($todatetime)) {
+                    continue;
+                }
+                $day = $days[$timeIndex] ?? null; // Match 'days' array to the current index, if applicable
+                // Parse the dates into Carbon objects
+                $fromDate = Carbon::parse($fromdatetime);
+                $toDate = Carbon::parse($todatetime);
+                // Generate all dates between the two
+                $dateRange = CarbonPeriod::create($fromDate, $toDate);
+                EmployeeNotAvailability::updateOrCreate(
+                    [
+                        'employee_id' => $staffId,
+                        'days' => null, //$day,
+                        'time_index' => $timeIndex, // Use the loop index as the time index
+                    ],
+                    [
+                        'from_date_time' => $fromdatetime,
+                        'to_date_time' => $todatetime,
+                        'time_index' => 2,
+                    ]
+                );
+
+                $CreatedValue[] = ['key' => 'From Date ' . ($timeIndex + 1), 'value' => $fromdatetime ? Carbon::parse($fromdatetime)->format('Y-m-d') : 'N/A'];
+                $CreatedValue[] = ['key' => 'To Date ' . ($timeIndex + 1), 'value' => $todatetime ? Carbon::parse($todatetime)->format('Y-m-d') : 'N/A'];
+
+
+
+                foreach ($dateRange as $date) {
+                    $this->employeeServiceTransection->saveEmployeeHistory(
+                        employee_id: $staffId,
+                        date: $date->toDateString(), // Insert each matching date individually
+                        is_off: false, // Adjust as needed
+                        is_leave: false, // Adjust as needed
+                        is_not_available: true, // Mark as not available
+                        is_partially_available: false, // Adjust based on your logic
+                        partially_not_available: null
+                    );
+                }
+            }
+        } else {
+            // Handle invalid or mismatched input
+            // throw new \Exception('Invalid input: from_date_time or to_date_time is not an array or counts do not match.');
+        }
+
+        $module = Module::where('name', 'Rosters / Hours Not Available')->first();
+
+        SaveUserActivity(
+            [
+                'moduleId' =>  $module->id,
+                'action' =>  'Updated',
+                'createdValue' =>  $CreatedValue,
+                'name' =>  '',
+                'staffId' => $staffId,
+            ]
+        );
+
+
+        return redirect()->back()->with(['success' => 'Employee Not availability updated']);
+    }
+
+    // Update Days Off
+    public function updateDaysOff(Request $request){
+
+        $requestDays = $request->input('days'); // Retrieve 'days' array from request
+        $employeeId = $request->input('employee_id'); // Retrieve 'employee_id'
+
+        $data = [
+            'off_days' => $request->days, // No need to use json_encode here
+        ];
+        EmployeeServiceTransections::where('employee_id', '=',  $request->employee_id)->where('is_off', '=', true)->delete();
+
+        $ExistDayOff = $request->filled('employee_id') ? EmployeeOffDay::where('employee_id', $request->employee_id)->first() : null;
+
+        // Save User Activity Here
+
+        if ($ExistDayOff == null) {
+            $CreatedValue = [];
+            foreach ($data as $days) {
+                if (isset($days) && !empty($days)) {
+                    foreach ($days as $day) {
+                        $CreatedValue[] = ['key' => ucwords($day), 'value' => $day ? '✅' : '❌'];
+                    }
+                }
+            }
+
+            $module = Module::where('name', 'Rosters / Hours Day Off')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  '',
+                    'staffId' => $request->employee_id,
+                ]
+            );
+        } else if ($ExistDayOff != null) {
+
+            $oldValues = [];
+
+            if (isset($ExistDayOff->off_days)) {
+                foreach ($ExistDayOff->off_days as $day) {
+                    $oldValues[ucwords($day)] = $day ? '✅' : '❌';
+                }
+            }
+
+            $newValues = [];
+
+            foreach ($data as $days) {
+                if (isset($days) && !empty($days)) {
+                    foreach ($days as $day) {
+                        $newValues[ucwords($day)] = $day ? '✅' : '❌';
+                    }
+                }
+            }
+
+            $allKeys = array_unique(array_merge(array_keys($oldValues), array_keys($newValues)));
+            $changedValues = [];
+
+            foreach ($allKeys as $key) {
+                $oldValue = $oldValues[$key] ?? '❌';
+                $newValue = $newValues[$key] ?? '❌';
+
+                // Compare values
+                if ($oldValue != $newValue) {
+                    $changedValues[] = [
+                        'key' => $key,
+                        'old_value' => $oldValue,
+                        'new_value' => $newValue
+                    ];
+                }
+            }
+
+            if (!empty($changedValues)) {
+                $module = Module::where('name', 'Rosters / Hours Day Off')->first();
+
+
+                $previousValues = [];
+                $updatedValues = [];
+
+                foreach ($changedValues as $change) {
+                    $previousValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['old_value']
+                    ];
+
+                    $updatedValues[] = [
+                        'key' => $change['key'],
+                        'value' => $change['new_value']
+                    ];
+                }
+
+                SaveUserActivity(
+                    [
+                        'moduleId' =>  $module->id,
+                        'action' =>  'Updated',
+                        'createdValue' =>  $previousValues,
+                        'updatedValue' =>   $updatedValues,
+                        'name' => '',
+                        'staffId' => $request->employee_id,
+                    ]
+                );
+            }
+        }
+
+        EmployeeOffDay::updateOrCreate(
+            ['employee_id' => $request->employee_id], // Condition to check if the record exists
+            $data // Data to update or insert
+        );
+        if (empty($requestDays)) {
+            return redirect()->back()->with('error', 'No days provided for processing.');
+        }
+        $matchingDates = $this->getDatesForDaysInCurrentMonth($requestDays);
+
+        foreach ($matchingDates as $date) {
+            $this->employeeServiceTransection->saveEmployeeHistory(
+                employee_id: $employeeId,
+                date: $date, // Insert each matching date
+                is_off: true, // Mark as off
+                is_leave: false, // Not a leave day
+                is_not_available: false, // Available but marked off
+                is_partially_available: false, // No partial availability
+                partially_not_available: null // No additional details
+            );
+        }
+
+        return redirect()->back()->with('success', 'Off Day updated.');
+    }
+
 
     public function editprofile(Request $request)
     {
@@ -384,16 +800,13 @@ class UserController extends Controller
         $oldAirportId = $employee?->airport_id ? $employee?->airport_id : null;
         $OldShiftId =  $employee?->shift_id ? $employee->shift_id : null;
 
-//        if ($request->airports_id) {
-//            $employee->airport_id = $request->airports_id;
-//        }
+
         $employee->shift_id = $request->shift_id;
         $employee->save();
 
         //        $id = $employee['id'];
         $userDetail = \Auth::user();
 
-        //        $employeeUser->email = $request->demail;
         $employeeUser->save();
 
         $previousUrl = URL::previous();
@@ -548,9 +961,7 @@ class UserController extends Controller
                 return redirect()->back()->with('error', $messages->first());
             }
 
-            // $selectedAirportIds = $request->input('airports_id');
-            // dd($selectedAirportIds);
-            // Update the employee record with the new values from the request
+
             if ($request->contractor == 0) {
                 // Save company name
                 $userData['company_id'] = null;
@@ -558,8 +969,6 @@ class UserController extends Controller
                 // Save selected company ID
                 $company = null;
             }
-
-
 
 
             $user = User::find($employee->user_id);
@@ -591,458 +1000,15 @@ class UserController extends Controller
                 }
             }
 
-//            $user->update([
-//                'airport_id' => $request->airports_id ?? null,
-//            ]);
-
 
             $user->save();
 
             return redirect($previousUrl)->with('success', 'Profile updated.');
-        } elseif ($employee && $request->user_profile == 'profile_detail') {
-
-
-            // Save User Activity Here
-
-            $oldValues = [
-                'Tax Code' => $employee?->tax_code ? $employee?->tax_code : 'N/A',
-                'Passport No' => $employee?->passport_no ? $employee?->passport_no : 'N/A',
-                'Passport DOI' => $employee?->passport_doi ? Carbon::parse($employee?->passport_doi)->format('Y-m-d') : 'N/A',
-                'Passport DOX' => $employee?->passport_dex ? $employee?->passport_dex : 'N/A',
-                'Staff No' => $employee?->staff_no ? $employee?->staff_no : 'N/A',
-                'ID Card No' => $employee?->id_card_no ? $employee?->id_card_no : 'N/A',
-                'Cost Center' => $employee?->cost_center ? $employee?->cost_center : 'N/A',
-                'Nationality' => $employee?->nationality ? $employee?->nationality : 'N/A',
-                'Place Of Birth' => $employee?->place_of_birth ? $employee?->place_of_birth : 'N/A',
-                'City' => $employee?->city ? $employee?->city : 'N/A',
-                'Min Hours' => $employee?->min_hours ? $employee?->min_hours : 'N/A',
-                'Max Hours' => $employee?->max_hours ? $employee?->max_hours : 'N/A',
-                'Date of Termination' => $employee?->date_of_termination ? Carbon::parse($employee?->date_of_termination)->format('Y-m-d') : 'N/A',
-                'Reason of Termination' => $employee?->reason_of_termination ? $employee?->reason_of_termination : 'N/A',
-                'Address' => $employee?->address ? $employee?->address : 'N/A',
-                'Preferred Days Off' => $employee?->preferred_days_off ? $employee?->preferred_days_off : 'N/A',
-            ];
-
-            $newValues = [
-                'Tax Code' => $request->tax_code ? $request->tax_code : 'N/A',
-                'Passport No' => $request->passport_no ? $request->passport_no : 'N/A',
-                'Passport DOI' => $request->passport_doi ? Carbon::parse($request->passport_doi)->format('Y-m-d') : 'N/A',
-                'Passport DOX' => $request->passport_dex ? $request->passport_dex : 'N/A',
-                'Staff No' => $request->staff_no ? $request->staff_no : 'N/A',
-                'ID Card No' => $request->id_card_no ? $request->id_card_no : 'N/A',
-                'Cost Center' => $request->cost_center ? $request->cost_center : 'N/A',
-                'Nationality' => $request->nationality ? $request->nationality : 'N/A',
-                'Place Of Birth' => $request->place_of_birth ? $request->place_of_birth : 'N/A',
-                'City' => $request->city ? $request->city : 'N/A',
-                'Min Hours' => $request->min_hours ? $request->min_hours : 'N/A',
-                'Max Hours' => $request->max_hours ? $request->max_hours : 'N/A',
-                'Date of Termination' => $request->date_of_termination ? Carbon::parse($request->date_of_termination)->format('Y-m-d') : 'N/A',
-                'Reason of Termination' => $request->reason_of_termination ? $request->reason_of_termination : 'N/A',
-                'Address' => $request->address ? $request->address : 'N/A',
-                'Preferred Days Off' => $request->preferred_days_off ? $request->preferred_days_off : 'N/A',
-            ];
-
-
-            $changedValues = [];
-            foreach ($newValues as $key => $newValue) {
-                if ($oldValues[$key] != $newValue) {
-                    $changedValues[] = [
-                        'key' => $key,
-                        'old_value' => $oldValues[$key],
-                        'new_value' => $newValue
-                    ];
-                }
-            }
-
-
-            if (!empty($changedValues)) {
-                $module = Module::where('name', 'General Info Detail')->first();
-
-
-                $previousValues = [];
-                $updatedValues = [];
-
-                foreach ($changedValues as $change) {
-                    $previousValues[] = [
-                        'key' => $change['key'],
-                        'value' => $change['old_value']
-                    ];
-
-                    $updatedValues[] = [
-                        'key' => $change['key'],
-                        'value' => $change['new_value']
-                    ];
-                }
-
-                SaveUserActivity(
-                    [
-                        'moduleId' =>  $module->id,
-                        'action' =>  'Updated',
-                        'createdValue' =>  $previousValues,
-                        'updatedValue' =>   $updatedValues,
-                        'name' => 'Profile Updated',
-                        'staffId' => $employee->id
-                    ]
-                );
-            }
-            $employee->update([
-
-                'tax_code' => $request->tax_code,
-                'passport_no' => $request->passport_no,
-                'passport_doi' => $request->passport_doi,
-                'passport_dex' => $request->passport_dex,
-                'staff_no' => $request->staff_no,
-                'id_card_no' => $request->id_card_no,
-                'cost_center' => $request->cost_center,
-                'nationality' => $request->nationality,
-                'place_of_birth' => $request->place_of_birth,
-                'city' => $request->city,
-                'address' => $request->address,
-                'min_hours' => $request->min_hours,
-                'max_hours' => $request->max_hours,
-                'date_of_termination' => $request->date_of_termination,
-                'reason_of_termination' => $request->reason_of_termination,
-                'preferred_days_off' => $request->preferred_days_off,
-                'user_profile' => $request->user_profile,
-
-            ]);
-            return redirect($previousUrl)->with('success', 'Profile details updated.');
-        } else if ($employee && $request->user_profile == 'not_work_availability') {
-
-
-            $validator = Validator::make(
-                $request->all(),
-                [
-                    '_token' => 'required',
-                    'days' => 'required|array',
-                    'email' => 'required|email',
-                    'staff_id' => 'required|integer',
-                    'user_profile' => 'required|string',
-                    'days.*' => ['array'], // Ensure each day's entry is an array
-                    'from_date_time.*' => 'nullable|date',
-                    'to_date_time.*' => 'nullable|date|after_or_equal:To Date.*',
-                    //                    'from_date_time.*' => 'nullable|required|date',
-                    //                    'to_date_time.*' => 'nullable|required|date|after_or_equal:To Date.*',
-                    'to_date_time.*.after_or_equal' => 'The To Date must be the same or later than the From Date.',
-
-                ]
-            );
-            // $request->validate([
-            //     'from_date_time.*' => 'nullable|required|date',
-            //     'to_date_time.*' => 'nullable|required|date|after_or_equal:from_date_time.*',
-            // ], [
-            //     'to_date_time.*.after_or_equal' => 'The To Date must be the same or later than the From Date.',
-            // ]);
-
-            if ($validator->fails()) {
-                $messages = $validator->getMessageBag();
-                return redirect()->back()->with('error', $messages->first());
-            }
-            $customMessages = [];
-
-            foreach ($request->days as $day => $times) {
-                $validator = Validator::make(
-                    ['times' => $times],
-                    ['times' => [new ValidTimeRange($day, $times)]]
-                );
-
-                if ($validator->fails()) {
-                    $customMessages[$day] = $validator->errors()->first('times');
-                }
-            }
-
-            if (!empty($customMessages)) {
-                foreach ($customMessages as $index => $message) {
-                    return redirect()->back()->with('error', $customMessages[$index]);
-                }
-                // return redirect()->back()->withErrors($customMessages)->withInput();
-            }
-
-            $email = $request->email;
-            $staffId = $request->staff_id;
-            $userProfile = $request->user_profile;
-
-            EmployeeServiceTransections::where('employee_id', '=', $staffId)->where('is_not_available', '=', true)->delete();
-
-            // Delete all time ranges with time_index not equal to 0
-            EmployeeNotAvailability::where('employee_id', $staffId)
-                ->where('time_index', '!=', 0)
-                ->delete();
-
-            $CreatedValue = [];
-            if ($request->days) {
-                $CreatedValue[] = ['key' => 'Type', 'value' => 'Day'];
-            }
-
-            foreach ($request->days as $day => $times) {
-                if (isset($times) && !empty($times)) {
-                    $CreatedValue[] = ['key' => 'Day', 'value' => $day ? ucwords($day) : 'N/A'];
-                }
-
-                foreach ($times as $timeIndex => $time) {
-                    $fromTime = $time['from'];
-                    $toTime = $time['to'];
-
-                    // Skip if 'from' or 'to' is null
-                    if (empty($fromTime) || empty($toTime)) {
-                        continue;
-                    }
-
-                    // Save or update the availability
-                    EmployeeNotAvailability::updateOrCreate(
-                        ['employee_id' => $staffId, 'days' => $day, 'time_index' => $timeIndex],
-                        ['to' => $toTime, 'from' => $fromTime, 'time_index' => $timeIndex]
-                    );
-
-
-                    $CreatedValue[] = ['key' => 'From Time ' . ($timeIndex + 1), 'value' => $fromTime ? Carbon::parse($fromTime)->format('H:i') : 'N/A'];
-                    $CreatedValue[] = ['key' => 'To Time ' . ($timeIndex + 1), 'value' => $toTime ? Carbon::parse($toTime)->format('H:i') : 'N/A'];
-
-
-
-
-                    // Get the matching dates for the current day
-                    $daysToFind = [$day]; // Days to search for
-                    $matchingDates = $this->getDatesForDaysInCurrentMonth($daysToFind);
-
-                    // Loop through each matching date and insert a record
-                    foreach ($matchingDates as $date) {
-                        $this->employeeServiceTransection->saveEmployeeHistory(
-                            employee_id: $staffId,
-                            date: $date, // Insert each matching date individually
-                            is_off: false, // Adjust as needed
-                            is_leave: false, // Adjust as needed
-                            is_not_available: true, // Mark as not available
-                            is_partially_available: false, // Adjust based on your logic
-                            partially_not_available: [
-                                'to' => $toTime,
-                                'from' => $fromTime,
-                            ]
-                        );
-                    }
-                }
-            }
-
-
-
-            EmployeeNotAvailability::where('employee_id', $staffId)
-                ->where('time_index', '=', 2)
-                ->delete();
-
-            $fromDateTimes = $request->input('from_date_time'); // Get 'from_date_time' array
-            $toDateTimes = $request->input('to_date_time');     // Get 'to_date_time' array
-            $staffId = $request->input('staff_id');            // Get 'staff_id'
-            $days = $request->input('days');                  // Get 'days'
-
-            if (is_array($fromDateTimes) && is_array($toDateTimes) && count($fromDateTimes) === count($toDateTimes)) {
-                $CreatedValue[] = ['key' => 'Type', 'value' => 'Date'];
-
-                foreach ($fromDateTimes as $timeIndex => $fromdatetime) {
-                    $todatetime = $toDateTimes[$timeIndex] ?? null; // Match index for 'to_date_time'
-                    // Skip if either value is missing
-                    if (empty($fromdatetime) || empty($todatetime)) {
-                        continue;
-                    }
-                    $day = $days[$timeIndex] ?? null; // Match 'days' array to the current index, if applicable
-                    // Parse the dates into Carbon objects
-                    $fromDate = Carbon::parse($fromdatetime);
-                    $toDate = Carbon::parse($todatetime);
-                    // Generate all dates between the two
-                    $dateRange = CarbonPeriod::create($fromDate, $toDate);
-                    EmployeeNotAvailability::updateOrCreate(
-                        [
-                            'employee_id' => $staffId,
-                            'days' => null, //$day,
-                            'time_index' => $timeIndex, // Use the loop index as the time index
-                        ],
-                        [
-                            'from_date_time' => $fromdatetime,
-                            'to_date_time' => $todatetime,
-                            'time_index' => 2,
-                        ]
-                    );
-
-                    $CreatedValue[] = ['key' => 'From Date ' . ($timeIndex + 1), 'value' => $fromdatetime ? Carbon::parse($fromdatetime)->format('Y-m-d') : 'N/A'];
-                    $CreatedValue[] = ['key' => 'To Date ' . ($timeIndex + 1), 'value' => $todatetime ? Carbon::parse($todatetime)->format('Y-m-d') : 'N/A'];
-
-
-
-                    foreach ($dateRange as $date) {
-                        $this->employeeServiceTransection->saveEmployeeHistory(
-                            employee_id: $staffId,
-                            date: $date->toDateString(), // Insert each matching date individually
-                            is_off: false, // Adjust as needed
-                            is_leave: false, // Adjust as needed
-                            is_not_available: true, // Mark as not available
-                            is_partially_available: false, // Adjust based on your logic
-                            partially_not_available: null
-                        );
-                    }
-                }
-            } else {
-                // Handle invalid or mismatched input
-                // throw new \Exception('Invalid input: from_date_time or to_date_time is not an array or counts do not match.');
-            }
-
-            $module = Module::where('name', 'Rosters / Hours Not Available')->first();
-
-
-            SaveUserActivity(
-                [
-                    'moduleId' =>  $module->id,
-                    'action' =>  'Updated',
-                    'createdValue' =>  $CreatedValue,
-                    'name' =>  '',
-                    'staffId' => $staffId,
-                ]
-            );
-
-
-
-
-            return redirect($previousUrl)->with(['success' => 'Employee Not availability updated']);
-        } else if ($employee && $request->user_profile == 'day_off') {
-            $requestDays = $request->input('days'); // Retrieve 'days' array from request
-            $employeeId = $request->input('employee_id'); // Retrieve 'employee_id'
-
-            $data = [
-                'off_days' => $request->days, // No need to use json_encode here
-            ];
-            EmployeeServiceTransections::where('employee_id', '=',  $request->employee_id)->where('is_off', '=', true)->delete();
-
-            $ExistDayOff = $request->filled('employee_id') ? EmployeeOffDay::where('employee_id', $request->employee_id)->first() : null;
-
-            // Save User Activity Here
-
-            if ($ExistDayOff == null) {
-                $CreatedValue = [];
-                foreach ($data as $days) {
-                    if (isset($days) && !empty($days)) {
-                        foreach ($days as $day) {
-                            $CreatedValue[] = ['key' => ucwords($day), 'value' => $day ? '✅' : '❌'];
-                        }
-                    }
-                }
-
-                $module = Module::where('name', 'Rosters / Hours Day Off')->first();
-
-
-                SaveUserActivity(
-                    [
-                        'moduleId' =>  $module->id,
-                        'action' =>  'Created',
-                        'createdValue' =>  $CreatedValue,
-                        'name' =>  '',
-                        'staffId' => $request->employee_id,
-                    ]
-                );
-            } else if ($ExistDayOff != null) {
-
-                $oldValues = [];
-
-                if (isset($ExistDayOff->off_days)) {
-                    foreach ($ExistDayOff->off_days as $day) {
-                        $oldValues[ucwords($day)] = $day ? '✅' : '❌';
-                    }
-                }
-
-
-
-                $newValues = [];
-
-                foreach ($data as $days) {
-                    if (isset($days) && !empty($days)) {
-                        foreach ($days as $day) {
-                            $newValues[ucwords($day)] = $day ? '✅' : '❌';
-                        }
-                    }
-                }
-
-
-                $allKeys = array_unique(array_merge(array_keys($oldValues), array_keys($newValues)));
-                $changedValues = [];
-
-                foreach ($allKeys as $key) {
-                    $oldValue = $oldValues[$key] ?? '❌';
-                    $newValue = $newValues[$key] ?? '❌';
-
-                    // Compare values
-                    if ($oldValue != $newValue) {
-                        $changedValues[] = [
-                            'key' => $key,
-                            'old_value' => $oldValue,
-                            'new_value' => $newValue
-                        ];
-                    }
-                }
-
-
-
-
-                if (!empty($changedValues)) {
-                    $module = Module::where('name', 'Rosters / Hours Day Off')->first();
-
-
-                    $previousValues = [];
-                    $updatedValues = [];
-
-                    foreach ($changedValues as $change) {
-                        $previousValues[] = [
-                            'key' => $change['key'],
-                            'value' => $change['old_value']
-                        ];
-
-                        $updatedValues[] = [
-                            'key' => $change['key'],
-                            'value' => $change['new_value']
-                        ];
-                    }
-
-                    SaveUserActivity(
-                        [
-                            'moduleId' =>  $module->id,
-                            'action' =>  'Updated',
-                            'createdValue' =>  $previousValues,
-                            'updatedValue' =>   $updatedValues,
-                            'name' => '',
-                            'staffId' => $request->employee_id,
-                        ]
-                    );
-                }
-            }
-
-            EmployeeOffDay::updateOrCreate(
-                ['employee_id' => $request->employee_id], // Condition to check if the record exists
-                $data // Data to update or insert
-            );
-            if (empty($requestDays)) {
-                return redirect($previousUrl)->with('error', 'No days provided for processing.');
-            }
-            $matchingDates = $this->getDatesForDaysInCurrentMonth($requestDays);
-
-            foreach ($matchingDates as $date) {
-                $this->employeeServiceTransection->saveEmployeeHistory(
-                    employee_id: $employeeId,
-                    date: $date, // Insert each matching date
-                    is_off: true, // Mark as off
-                    is_leave: false, // Not a leave day
-                    is_not_available: false, // Available but marked off
-                    is_partially_available: false, // No partial availability
-                    partially_not_available: null // No additional details
-                );
-            }
-
-            return redirect($previousUrl)->with('success', 'Off Day updated.');
         } else {
             // If the employee record does not exist, you can handle this case accordingly
             return redirect()->back()->with('error', 'Employee not found.');
         }
 
-        // return redirect()->back()->with(
-        //     'success',
-        //     'Profile updated.'
-        // );
-        // return redirect($previousUrl)->with('success', 'Profile updated.');
 
     }
 

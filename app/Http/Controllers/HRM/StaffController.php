@@ -3367,12 +3367,41 @@ class StaffController extends Controller
         //        $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
 
 
+        $allDays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
-        $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
+        $rawAvailabilities = EmployeeNotAvailability::where('employee_id', $id)
+            ->where('from_date_time', '=', null)
             ->where('to_date_time', '=', null)
-            ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
             ->orderBy('time_index')
             ->get();
+
+// Group by day
+        $grouped = $rawAvailabilities->groupBy('days');
+
+// Normalize
+        $employeenotavailability = collect();
+
+        foreach ($allDays as $day) {
+            if ($grouped->has($day)) {
+                $employeenotavailability = $employeenotavailability->merge($grouped[$day]);
+            } else {
+                // Add dummy record for that day
+                $employeenotavailability->push((object)[
+                    'days' => $day,
+                    'time_index' => 0,
+                    'from' => '',
+                    'to' => ''
+                ]);
+            }
+        }
+
+//        $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
+//            ->where('to_date_time', '=', null)
+//            ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
+//            ->orderBy('time_index')
+//            ->get();
+
+//        dd($employeenotavailability);
 
 
         $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)
