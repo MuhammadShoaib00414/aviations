@@ -297,7 +297,7 @@ class LeaveTypeController extends Controller
                 return \Auth::user()->type != 'employee' ? ($row->employees->name ?? '-') : '-';
             })
             ->addColumn('notes', function ($row) {
-                return '<div class="seeApproval text-center text-light rounded w-75px fs-8" data-bs-toggle="modal"
+                return '<div class="seeApproval text-center text-light rounded w-75px fs-8 cursor-pointer" data-bs-toggle="modal"
                 data-bs-target="#userInfoApprovalDetails" data-leave-id="' . $row->id . '">See Approval</div>';
             })
             ->addColumn('status', function ($row) {
