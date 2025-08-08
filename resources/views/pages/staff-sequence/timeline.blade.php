@@ -383,14 +383,61 @@
 </div>
 
 
-<div id="confirmDialog" style="display:none; position:fixed; top:30%; left:50%; transform:translate(-50%, -50%);
+{{-- <div id="confirmDialog" style="display:none; position:fixed; top:30%; left:50%; transform:translate(-50%, -50%);
  background:white; padding:20px; border:1px solid #ccc; z-index:9999;">
   <p id="confirmMessage"></p>
   <button id="yesBtn">Yes</button>
   <button id="noBtn">No</button>
 </div>
-<div id="overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.3); z-index:9998;"></div>
+<div id="overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.3); z-index:9998;"></div> --}}
 
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="confirmModalLabel">Confirmation</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="confirmModalMessage">
+        Are you sure?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="confirmNoBtn" data-bs-dismiss="modal">No</button>
+        <button type="button" class="btn btn-primary" id="confirmYesBtn">Yes</button>
+      </div>
+    </div>
+  </div>
+</div>
+{{-- <div class="modal fade" id="confirmDialog" ttabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Confirmation
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body py-2">
+                <div class="row">
+                    <div class="col-sm-12 d-flex mt-5">
+                        <p id="confirmMessage"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer py-4">
+                <button id="noBtn"
+                    class="submitButton h-30px submitButton-red d-flex justify-content-between align-items-center">No</button>
+                <button id="yesBtn"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Yes</button>
+            </div>
+        </div>
+    </div>
+</div> --}}
 
 
 @include('partials.modals.flight_details_popup')
@@ -1457,26 +1504,49 @@
                     stopScrolling();
                 }
             });
+// function showCustomConfirm(message, callback) {
+//     const dialog = document.getElementById('confirmDialog');
+//     const overlay = document.getElementById('overlay');
+//     const msgBox = document.getElementById('confirmMessage');
+//     const yesBtn = document.getElementById('yesBtn');
+//     const noBtn = document.getElementById('noBtn');
+
+//     msgBox.innerText = message;
+//     dialog.style.display = 'block';
+//     overlay.style.display = 'block';
+
+//     yesBtn.onclick = function() {
+//         dialog.style.display = 'none';
+//         overlay.style.display = 'none';
+//         callback(true);
+//     };
+
+//     noBtn.onclick = function() {
+//         dialog.style.display = 'none';
+//         overlay.style.display = 'none';
+//         callback(false);
+//     };
+// }
 function showCustomConfirm(message, callback) {
-    const dialog = document.getElementById('confirmDialog');
-    const overlay = document.getElementById('overlay');
-    const msgBox = document.getElementById('confirmMessage');
-    const yesBtn = document.getElementById('yesBtn');
-    const noBtn = document.getElementById('noBtn');
+    const messageBox = document.getElementById('confirmModalMessage');
+    const yesBtn = document.getElementById('confirmYesBtn');
+    const noBtn = document.getElementById('confirmNoBtn');
 
-    msgBox.innerText = message;
-    dialog.style.display = 'block';
-    overlay.style.display = 'block';
+    messageBox.innerText = message;
 
-    yesBtn.onclick = function() {
-        dialog.style.display = 'none';
-        overlay.style.display = 'none';
+    const modal = new bootstrap.Modal(document.getElementById('confirmModal'), {
+        backdrop: 'static',
+        keyboard: false
+    });
+
+    modal.show();
+
+    yesBtn.onclick = function () {
+        modal.hide();
         callback(true);
     };
 
-    noBtn.onclick = function() {
-        dialog.style.display = 'none';
-        overlay.style.display = 'none';
+    noBtn.onclick = function () {
         callback(false);
     };
 }

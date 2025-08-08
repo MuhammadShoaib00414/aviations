@@ -17,13 +17,46 @@ class SystemSecurityController extends Controller
         $module = Module::where('name', 'Security Dashboard')->first();
 
         SaveUserVisitActivity([
-            'moduleId' =>  $module->id,
-            'action' =>  'View',
+            'moduleId' => $module->id,
+            'action' => 'View',
             'ipAddress' => $request->ip(),
             'path' => $request->path(),
         ]);
 
         $thirtyMinutesAgo = now()->subMinutes(30);
+
+//        $loginLocations = DB::table('user_logs as l1')
+//            ->join('users', 'l1.user_id', '=', 'users.id')
+//            ->select(
+//                'l1.id',
+//                'l1.user_id',
+//                'l1.latitude',
+//                'l1.longitude',
+//                'l1.ip_address',
+//                'l1.created_at',
+//                'l1.event',
+//                'l1.city',
+//                'l1.country',
+//                'users.name as user_name',
+//                DB::raw('(
+//                SELECT event
+//                FROM user_logs as l2
+//                WHERE l2.user_id = l1.user_id
+//                ORDER BY l2.created_at DESC
+//                LIMIT 1
+//            ) as last_event')
+//            )
+//            ->whereNotNull('l1.latitude')
+//            ->whereNotNull('l1.longitude')
+//            ->where(function ($query) use ($thirtyMinutesAgo) {
+//                $query->where('l1.event', '=', 'login')
+//                    ->orWhere(function ($q) use ($thirtyMinutesAgo) {
+//                        $q->where('l1.event', '=', 'logout')
+//                            ->where('l1.created_at', '>=', $thirtyMinutesAgo);
+//                    });
+//            })
+//            ->orderBy('l1.created_at', 'desc')
+//            ->get();
 
         $loginLocations = DB::table('user_logs as l1')
             ->join('users', 'l1.user_id', '=', 'users.id')
@@ -39,22 +72,28 @@ class SystemSecurityController extends Controller
                 'l1.country',
                 'users.name as user_name',
                 DB::raw('(
-                SELECT event
-                FROM user_logs as l2
-                WHERE l2.user_id = l1.user_id
-                ORDER BY l2.created_at DESC
-                LIMIT 1
-            ) as last_event')
+                    SELECT event FROM user_logs as l2
+                    WHERE l2.user_id = l1.user_id
+                    ORDER BY l2.created_at DESC
+                    LIMIT 1 ) as last_event'),
+
+                DB::raw('(
+                    SELECT created_at FROM user_logs as l3
+                    WHERE l3.user_id = l1.user_id
+                    ORDER BY l3.created_at DESC
+                    LIMIT 1
+                ) as last_event_time')
             )
             ->whereNotNull('l1.latitude')
             ->whereNotNull('l1.longitude')
-            ->where(function ($query) use ($thirtyMinutesAgo) {
-                $query->where('l1.event', '=', 'login')
-                    ->orWhere(function ($q) use ($thirtyMinutesAgo) {
-                        $q->where('l1.event', '=', 'logout')
-                            ->where('l1.created_at', '>=', $thirtyMinutesAgo);
-                    });
-            })
+            ->whereIn('l1.event', ['login', 'logout'])
+            ->where('l1.created_at', '>=', $thirtyMinutesAgo)
+            ->whereRaw(' (
+                    SELECT created_at FROM user_logs as l3
+                    WHERE l3.user_id = l1.user_id
+                    ORDER BY l3.created_at DESC
+                    LIMIT 1
+                ) >= ? ', [$thirtyMinutesAgo])
             ->orderBy('l1.created_at', 'desc')
             ->get();
 
