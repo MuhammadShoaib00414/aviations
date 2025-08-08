@@ -110,6 +110,7 @@
                                 <th>Station</th>
                                 <th>Department</th>
                                 <th>Position</th>
+                                <th>Staff</th>
                                 <th>Created By</th>
                             </tr>
                         </thead>
@@ -302,6 +303,11 @@
                     {
                         data: 'position',
                         name: 'position',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'employee',
+                        name: 'employee',
                         class: 'text-nowrap'
                     },
                     {
