@@ -488,39 +488,86 @@ class AirlineLibraryController extends Controller
         $employees = collect();
 
 
-        if ($request->department_id != null && $request->department_id != "null" && !empty($validatedData['department_id'])) {
+        // if ($request->department_id != null && $request->department_id != "null" && !empty($validatedData['department_id'])) {
+        //     // Scenario 1: Only Department Selected
+        //     if ($request->position_id != null && $request->position_id != "null" && !empty($validatedData['position_id'])) {
+        //         if ($request->employee_id != null && $request->employee_id != "null" && !empty($validatedData['employee_id'])) {
+        //             $employees = DB::table('hrm_employees')
+        //                 ->where('department_id', $validatedData['department_id'])
+        //                 ->get();
+        //         }
+        //     }
+
+        //     // Scenario 2: Department and Positions Selected
+        //     elseif ($request->position_id != null && $request->position_id != "null" && !empty($validatedData['position_id'])) {
+        //         if ($request->employee_id != null && $request->employee_id != "null" && !empty($validatedData['employee_id'])) {
+        //             $employees = DB::table('hrm_employees')
+        //                 ->where('department_id', $validatedData['department_id'])
+        //                 ->whereIn('designation_id', $validatedData['position_id'])
+        //                 ->get();
+        //         }
+        //     }
+        //     // Scenario 3: Department, Positions, and Employees Selected
+        //     elseif ($request->position_id != null && $request->position_id != "null" && !empty($validatedData['position_id'])) {
+        //         if ($request->employee_id != null && $request->employee_id != "null" && !empty($validatedData['employee_id'])) {
+        //             $employees = DB::table('hrm_employees')
+        //                 ->whereIn('id', $validatedData['employee_id'])
+        //                 ->get();
+        //         }
+        //     }
+
+
+
+
+        //     if ($request->toggleInputButton == "true") {
+        //         // dd($request->toggleInputButton);
+        //         foreach ($employees as $employee) {
+        //             ReadAndSign::create([
+        //                 'library_id' => $library->id,
+        //                 'user_id' => $employee->user_id,
+        //                 'time_limit' => $time_limit,
+        //                 'assigned_by' => $request->input('assigned_by'),
+        //                 'department_id' => $employee->department_id,
+        //                 'employee_id' => $employee->id,
+        //                 'position_id' => $employee->designation_id,
+        //             ]);
+        //         }
+        //     }
+        // }
+
+        if (!empty($validatedData['department_id']) && $validatedData['department_id'] !== "null") {
+
             // Scenario 1: Only Department Selected
-            if ($request->position_id != null && $request->position_id != "null" && !empty($validatedData['position_id'])) {
-                if ($request->employee_id != null && $request->employee_id != "null" && !empty($validatedData['employee_id'])) {
-                    $employees = DB::table('hrm_employees')
-                        ->where('department_id', $validatedData['department_id'])
-                        ->get();
-                }
+            if ((empty($validatedData['position_id']) || $validatedData['position_id'] === "null") &&
+                (empty($validatedData['employee_id']) || $validatedData['employee_id'] === "null")
+            ) {
+
+                $employees = DB::table('hrm_employees')
+                    ->whereIn('department_id', (array)$validatedData['department_id'])
+                    ->whereIn('airport_id', (array)$request->location)
+                    ->get();
             }
-            
-            // Scenario 2: Department and Positions Selected
-            elseif ($request->position_id != null && $request->position_id != "null" && !empty($validatedData['position_id'])) {
-                if ($request->employee_id != null && $request->employee_id != "null" && !empty($validatedData['employee_id'])) {
-                    $employees = DB::table('hrm_employees')
-                        ->where('department_id', $validatedData['department_id'])
-                        ->whereIn('designation_id', $validatedData['position_id'])
-                        ->get();
-                }
+            // Scenario 2: Department + Positions Selected
+            elseif (
+                !empty($validatedData['position_id']) && $validatedData['position_id'] !== "null" &&
+                (empty($validatedData['employee_id']) || $validatedData['employee_id'] === "null")
+            ) {
+
+                $employees = DB::table('hrm_employees')
+                    ->whereIn('department_id', (array)$validatedData['department_id'])
+                    ->whereIn('designation_id', (array)$validatedData['position_id'])
+                    ->whereIn('airport_id', (array)$request->location)
+                    ->get();
             }
-            // Scenario 3: Department, Positions, and Employees Selected
-            elseif ($request->position_id != null && $request->position_id != "null" && !empty($validatedData['position_id'])) {
-                if ($request->employee_id != null && $request->employee_id != "null" && !empty($validatedData['employee_id'])) {
-                    $employees = DB::table('hrm_employees')
-                        ->whereIn('id', $validatedData['employee_id'])
-                        ->get();
-                }
+            // Scenario 3: All Three Selected
+            elseif (!empty($validatedData['employee_id']) && $validatedData['employee_id'] !== "null") {
+                $employees = DB::table('hrm_employees')
+                    ->whereIn('id', (array)$validatedData['employee_id'])
+                    ->get();
             }
 
-
-
-
+            // Create records if toggle is on
             if ($request->toggleInputButton == "true") {
-                // dd($request->toggleInputButton);
                 foreach ($employees as $employee) {
                     ReadAndSign::create([
                         'library_id' => $library->id,
@@ -557,8 +604,8 @@ class AirlineLibraryController extends Controller
             ->whereNull('deleted_at')
             ->orderBy('name')
             ->get();
-        $positions = Position::select('id', 'name')->orderBy('name')->get();
-        $employees = Employee::select('id', 'name')->orderBy('name')->get();
+        $positions = Position::select('id', 'name')->orderBy('name');
+        $employees = Employee::select('id', 'name')->orderBy('name');
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
@@ -740,6 +787,7 @@ class AirlineLibraryController extends Controller
     public function viewAirlineStaffFilter(Request $request, $id)
     {
         $library = Library::findOrFail($id);
+        $readAndSign = ReadAndSign::with(['user.employee.airport'])->where('library_id', $id)->pluck('user_id')->unique()->toArray();
 
         $departments = null;
         $positions = null;
@@ -754,6 +802,10 @@ class AirlineLibraryController extends Controller
             $positions = Position::whereIn('id', $positions)->orderBy('name', 'asc')->pluck('name')->toArray();
         }
 
+         if (!empty($readAndSign)) {
+            $employees = Employee::whereIn('user_id', $readAndSign)->pluck('name')->toArray();
+        }
+
         $libraryLocations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
         $LocationNames = Airport::whereIn('id', $libraryLocations)->orderBy('iata_code', 'asc')->pluck('iata_code')->toArray();
 
@@ -764,7 +816,9 @@ class AirlineLibraryController extends Controller
         $maxLength = max(
             count($LocationNames),
             count($departments ?? []),
-            count($positions ?? [])
+            count($positions ?? []),
+            count($employees ?? [])
+
         );
 
         for ($i = 0; $i < $maxLength; $i++) {
@@ -772,6 +826,7 @@ class AirlineLibraryController extends Controller
                 'station' => $LocationNames[$i] ?? '',
                 'department' => $departments[$i] ?? '',
                 'position' => $positions[$i] ?? '',
+                'employee' => $employees[$i] ?? '',
                 'created_by' => $createdBy ?? '',
             ];
 
