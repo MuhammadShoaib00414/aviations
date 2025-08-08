@@ -360,7 +360,7 @@ class UserController extends Controller
         ]);
 
         $employeeUser = User::find($employee->user_id);
-        if($request->airports_id){
+        if ($request->airports_id) {
             $employeeUser->airport_id = $request->airports_id;
             $employeeUser->save();
         }
@@ -484,7 +484,8 @@ class UserController extends Controller
 
 
     // Update Not Work Availability
-    public function updateNotWorkAvailablity(Request $request){
+    public function updateNotWorkAvailablity(Request $request)
+    {
 
         $validator = Validator::make(
             $request->all(),
@@ -540,7 +541,9 @@ class UserController extends Controller
 
         foreach ($request->days as $day => $times) {
             if (isset($times) && !empty($times)) {
-                $CreatedValue[] = ['key' => 'Day', 'value' => $day ? ucwords($day) : 'N/A'];
+                if ($times[0]['from'] != null && $times[0]['to'] != null) {
+                    $CreatedValue[] = ['key' => 'Day', 'value' => $day ? ucwords($day) : 'N/A'];
+                }
             }
 
             foreach ($times as $timeIndex => $time) {
@@ -661,7 +664,8 @@ class UserController extends Controller
     }
 
     // Update Days Off
-    public function updateDaysOff(Request $request){
+    public function updateDaysOff(Request $request)
+    {
 
         $requestDays = $request->input('days'); // Retrieve 'days' array from request
         $employeeId = $request->input('employee_id'); // Retrieve 'employee_id'
@@ -1008,8 +1012,6 @@ class UserController extends Controller
             // If the employee record does not exist, you can handle this case accordingly
             return redirect()->back()->with('error', 'Employee not found.');
         }
-
-
     }
 
     function getDatesForDaysInCurrentMonth(array $days)
@@ -1396,39 +1398,37 @@ class UserController extends Controller
         return response()->json(['message' => 'FCM token updated']);
     }
 
-   // Change Password
+    // Change Password
     public function changePasswordBlade(Request $request)
     {
         return view('pages.auth.change-password');
     }
 
-        public function saveChangePasswordForm(Request $request)
-        {
+    public function saveChangePasswordForm(Request $request)
+    {
 
-            $validator = \Validator::make(
-                $request->all(),
-                [
-                    'old_password' => 'required',
-                    'new_password' => 'required',
-                ]
-            );
-            if ($validator->fails()) {
-                $messages = $validator->getMessageBag();
+        $validator = \Validator::make(
+            $request->all(),
+            [
+                'old_password' => 'required',
+                'new_password' => 'required',
+            ]
+        );
+        if ($validator->fails()) {
+            $messages = $validator->getMessageBag();
 
-                return redirect()->back()->with('error', $messages->first());
-            }
-
-            $user = Auth::user();
-
-            if (!Hash::check($request->old_password, $user->password)) {
-                return redirect()->back()->with('error', 'Old password is incorrect.');
-            }
-
-            $user->password = Hash::make($request->new_password);
-            $user->save();
-
-            return redirect()->route('dashboard')->with('success', 'Password changed successfully!');
-
+            return redirect()->back()->with('error', $messages->first());
         }
 
+        $user = Auth::user();
+
+        if (!Hash::check($request->old_password, $user->password)) {
+            return redirect()->back()->with('error', 'Old password is incorrect.');
+        }
+
+        $user->password = Hash::make($request->new_password);
+        $user->save();
+
+        return redirect()->route('dashboard')->with('success', 'Password changed successfully!');
+    }
 }
