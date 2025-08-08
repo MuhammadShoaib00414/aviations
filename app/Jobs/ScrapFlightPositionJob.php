@@ -76,7 +76,7 @@ class ScrapFlightPositionJob implements ShouldQueue
         }
         // Filter 'live' and 'schedule' type results
         $liveFlights = array_filter($data['results'], function ($flight) {
-            return in_array($flight['type'], ['live', 'schedule']);
+            return $flight['type'] === 'live';
         });
 
         $dataFound = false;

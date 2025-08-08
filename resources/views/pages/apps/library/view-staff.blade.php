@@ -103,7 +103,7 @@
         <div class="tab-content mb-2">
             <div class="tab-pane fade show active" id="filters" role="tabpanel" aria-labelledby="flightsTab-tab">
                 <div class="data-table table-responsive align-middle mt-1">
-                    <table class="table align-middle tableStandard" id="">
+                    <table class="table align-middle tableStandard" id="filterTable">
                         <thead class="text-center">
                             <tr class="align-middle">
                                 <th class="px-1">No</th>
@@ -128,6 +128,47 @@
                                 <th>Viewed & Signed</th>
                             </tr>
                         </thead>
+                        <tbody>
+                            <tr>
+                                <td></td>
+                                <td>
+                                    <h5>Filters:</h5>
+                                    <div>
+                                        <h5>Locations:</h5>
+                                        @if (!empty($LocationNames))
+                                            @foreach ($LocationNames as $name)
+                                                <div>{{ $name }}</div>
+                                            @endforeach
+
+                                        @endif
+                                    </div>
+                                    <div>
+                                        <h5>Department:</h5>
+                                        @if (!empty($departments))
+                                            @foreach ($departments as $department)
+                                                <div>{{ $department }}</div>
+                                            @endforeach
+                                        @endif
+                                    </div>
+                                    <div>
+                                        <h5>Positions:</h5>
+                                        @if (!empty($positions))
+                                            @foreach ($positions as $position)
+                                                <div>{{ $position }}</div>
+                                            @endforeach
+                                        @endif
+                                    </div>
+                                    <div>
+                                        <h5>Created By:</h5>
+                                        <h6>{{ $createdBy != null ? $createdBy : '' }}
+                                        </h6>
+                                    </div>
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -160,6 +201,7 @@
     </div>
     @push('scripts')
         <script>
+            var staticRow = $('#kt_table_read_and_sign_library_staff tbody tr').first().detach();
             const ReadAndSignTableStaff = $('#kt_table_read_and_sign_library_staff').DataTable({
                 processing: true,
                 searching: true,
@@ -205,7 +247,14 @@
                         class: 'text-nowrap'
                     },
                 ],
-
+                initComplete: function() {
+                    $(this).prepend(staticRow);
+                    const $tableWrapper = $('#kt_table_read_and_sign_library_staff').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 rowCallback: function(row, data, index) {
                     // Apply the background color based on the status_color
                     if (data.status_color) {
@@ -217,6 +266,65 @@
 
             $('#viewSearchField').on('keyup', function() {
                 ReadAndSignTableStaff.search(this.value).draw();
+            });
+
+            const filterTable = $('#filterTable').DataTable({
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                ajax: {
+                    url: "{{ route('admin.viewStaff.filter', ['id' => $library->id]) }}", // Ensure this route returns the correct data for staff
+                    type: "GET",
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'station',
+                        name: 'station',
+                        class: 'text-nowrap',
+                    },
+                    {
+                        data: 'department',
+                        name: 'department',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'position',
+                        name: 'position',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'created_by',
+                        name: 'created_by',
+                        class: 'text-nowrap'
+                    },
+                ],
+                initComplete: function() {
+
+                    const $tableWrapper = $('#filterTable').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
+                rowCallback: function(row, data, index) {
+                    // Apply the background color based on the status_color
+                    if (data.status_color) {
+                        $(row).addClass(data.status_color);
+                    }
+                }
+
             });
 
             $(document).on('click', '.downloadBtns', function() {

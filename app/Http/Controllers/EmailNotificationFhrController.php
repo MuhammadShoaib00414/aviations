@@ -34,7 +34,16 @@ class EmailNotificationFhrController extends Controller
                 ->groupBy('name', 'airline_id')
                 ->get();
 
+            // Save User Page Visit Activity
 
+            $module = Module::where('name', 'FHR')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'email-notification/FHR',
+            ]);
 
             return DataTables::of($fhrs)
                 ->addIndexColumn()

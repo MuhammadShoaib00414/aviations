@@ -10,6 +10,7 @@ use App\Models\Admin\Airport;
 use App\Models\AirlineContact;
 use App\Models\TelephoneDirectory;
 use App\Models\ClientConfiguration;
+use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Log;
 use Yajra\DataTables\Facades\DataTables;
@@ -17,11 +18,22 @@ use Yajra\DataTables\Facades\DataTables;
 
 class TelephoneDirectoryController extends Controller
 {
-    public function indexMain()
+    public function indexMain(Request $request)
     {
         $airlines = Airline::all();
         $airports = Airport::select('id', 'iata_code', 'icao_code', 'name')->where('handling_airport', 1)->get();
         $logo = ClientConfiguration::first();
+
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Telephone Directory')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         return view(
             'pages.apps.telephone-directory.index',
@@ -75,6 +87,18 @@ class TelephoneDirectoryController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
+            // Save User Page Visit Activity
+
+            $module = Module::where('name', 'Telephone Directory Airline')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => $request->path(),
+            ]);
+
+
             try {
                 $instance = AirlineContact::query()
                     ->orderBy('id', 'desc');
@@ -248,6 +272,17 @@ class TelephoneDirectoryController extends Controller
     public function indexAirport(Request $request)
     {
         if ($request->ajax()) {
+            // Save User Page Visit Activity
+
+            $module = Module::where('name', 'Airport')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => $request->path(),
+            ]);
+
             try {
                 $instance = TelephoneDirectory::query()
                     ->with(['airport'])
@@ -298,7 +333,7 @@ class TelephoneDirectoryController extends Controller
                                     </button>';
                         }
 
-                        $actions.= '</div>';
+                        $actions .= '</div>';
 
                         return $actions;
                     })
@@ -416,6 +451,17 @@ class TelephoneDirectoryController extends Controller
     public function indexSupplier(Request $request)
     {
         if ($request->ajax()) {
+            // Save User Page Visit Activity
+
+            $module = Module::where('name', 'Vendor / Suppliers')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => $request->path(),
+            ]);
+
             try {
                 $instance = TelephoneDirectory::query()
                     ->where('type', 'Supplier') // Added this condition
@@ -444,18 +490,18 @@ class TelephoneDirectoryController extends Controller
 
                         $actions = '<div class="btn-group btn-group-sm" role="group">';
 
-                        if(auth()->user()->can('Vendor / Suppliers Edit')){
+                        if (auth()->user()->can('Vendor / Suppliers Edit')) {
 
-                            $actions.= '<button type="button" data-id="' . $row->id . '"
+                            $actions .= '<button type="button" data-id="' . $row->id . '"
                                         data-href="' . route('admin.telephone-directory.edit-Supplier', $row->id) . '"
                                         class="editBtn editSupplierTelephone w-45px rounded-start">
                                         Edit
                                     </button>';
                         }
 
-                        if(auth()->user()->can('Vendor / Suppliers Delete')){
+                        if (auth()->user()->can('Vendor / Suppliers Delete')) {
 
-                            $actions.= '<button type="button"
+                            $actions .= '<button type="button"
                                         class="deleteBtn deleteSupplierTelephone w-45px rounded-end"
                                         data-url="' . route('admin.telephone-directory.delete-Supplier', $row->id) . '"
                                         data-id="' . $row->id . '">
@@ -463,7 +509,7 @@ class TelephoneDirectoryController extends Controller
                                     </button>';
                         }
 
-                        $actions .= '</div>'; 
+                        $actions .= '</div>';
 
                         return $actions;
                     })

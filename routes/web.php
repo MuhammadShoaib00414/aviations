@@ -748,7 +748,8 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::get('/export-to-excel-Airline', [BillingReportController::class, 'exportToExcelAirline'])->name('exportAirline.flights2');
 
 
-        Route::view('/Device-registration', 'pages.apps.device-registration.index')->middleware('can:Device Registration')->name('admin.Device-Registration');
+        Route::get('/Device-registration', [DeviceController::class, 'index'])->middleware('can:Device Registration')->name('admin.Device-Registration');
+        // Route::view('/Device-registration', 'pages.apps.device-registration.index')->middleware('can:Device Registration')->name('admin.Device-Registration');
         Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
         Route::get('/', [DashboardController::class, 'index']);
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -1429,6 +1430,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/read-and-sign-filter', [LibraryController::class, 'ReadAndSign_filter'])->name('ReadAndSign_filter.index');
             Route::get('/airline-read-and-sign-filter', [AirlineLibraryController::class, 'ReadAndSign_filter'])->name('Airline_ReadAndSign_filter.index');
             Route::get('/view-staff/{id}', [LibraryController::class, 'viewStaff'])->name('viewStaff.index');
+            Route::get('/view-staff-filter/{id}', [LibraryController::class, 'viewAirlineStaffFilter'])->name('viewStaff.filter');
 
             // Get Airline Library
 
@@ -1442,6 +1444,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('admin/airline/library/airline_folder_save', [AirlineLibraryController::class, 'airline_folder_save'])->name('airline.airline_folder_save');
             Route::get('/airline/read-sign/{airlineId}', [AirlineLibraryController::class, 'airlineReadSign'])->name('airline.readSign');
             Route::get('/airline/view-staff/{id}', [AirlineLibraryController::class, 'viewAirlineStaff'])->name('viewAirlineStaff.index');
+            Route::get('/airline/view-staff-filter/{id}', [AirlineLibraryController::class, 'viewAirlineStaffFilter'])->name('viewAirlineStaff.filter');
 
 
             // Get All Saftey Airline Document
