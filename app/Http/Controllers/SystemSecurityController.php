@@ -72,29 +72,28 @@ class SystemSecurityController extends Controller
                 'l1.country',
                 'users.name as user_name',
                 DB::raw('(
-                        SELECT event FROM user_logs as l2
-                        WHERE l2.user_id = l1.user_id
-                        ORDER BY l2.created_at DESC
-                        LIMIT 1 ) as last_event'),
+                    SELECT event FROM user_logs as l2
+                    WHERE l2.user_id = l1.user_id
+                    ORDER BY l2.created_at DESC
+                    LIMIT 1 ) as last_event'),
+
                 DB::raw('(
-                        SELECT created_at FROM user_logs as l3
-                        WHERE l3.user_id = l1.user_id
-                        ORDER BY l3.created_at DESC
-                        LIMIT 1 ) as last_event_time')
-                )
+                    SELECT created_at FROM user_logs as l3
+                    WHERE l3.user_id = l1.user_id
+                    ORDER BY l3.created_at DESC
+                    LIMIT 1
+                ) as last_event_time')
+            )
             ->whereNotNull('l1.latitude')
             ->whereNotNull('l1.longitude')
-            ->where(function ($query) {
-                $query->where('l1.event', 'login')
-                    ->orWhere('l1.event', 'logout');
-            })
-            ->whereRaw('(
+            ->whereIn('l1.event', ['login', 'logout'])
+            ->where('l1.created_at', '>=', $thirtyMinutesAgo)
+            ->whereRaw(' (
                     SELECT created_at FROM user_logs as l3
                     WHERE l3.user_id = l1.user_id
                     ORDER BY l3.created_at DESC
                     LIMIT 1
                 ) >= ? ', [$thirtyMinutesAgo])
-            ->groupBy('l1.user_id', 'l1.latitude', 'l1.longitude', 'l1.id', 'l1.ip_address', 'l1.created_at', 'l1.event', 'l1.city', 'l1.country', 'users.name')
             ->orderBy('l1.created_at', 'desc')
             ->get();
 
