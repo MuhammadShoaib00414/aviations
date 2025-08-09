@@ -4996,6 +4996,17 @@ class AirlineController extends Controller
         if ($request->ajax()) {
             $instance = Airline::query()->orderBy('name', 'asc');
 
+             // Save User Page Visit Activity
+
+            $module = Module::where('name', 'Hanling Airlines')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'Edit',
+                'ipAddress' => $request->ip(),
+                'path' => 'admin/airports/handling-airlines',
+            ]);
+
             // if ($request->has('filter_status')) {
             //     $instance->whereActive($request->get('filter_status'));
             // } else {
