@@ -13,12 +13,7 @@ class EmployeeAvailabilityService
     {
         $jsonData = [];
         $is_unassigned = true;
-        // // Build group link
-        // if (isset($roster_services) && $roster_services->count() > 0) {
-        //     $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
-        // } else {
-        //     $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
-        // }
+  
         $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
 
         foreach ($employee->notAvailable as $not_available) {
