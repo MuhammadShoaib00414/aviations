@@ -739,6 +739,11 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Edit',
                         'Delete',
+                    ],
+                    'Roster Setting' => [
+                        'View',
+                        'Edit',
+                       
                     ]
 
                 ],
