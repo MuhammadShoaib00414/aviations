@@ -13,6 +13,7 @@ use Carbon\Carbon;
 use Symfony\Component\DomCrawler\Crawler;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\Aircraft;
+use App\Models\Module;
 
 class FlightWatchController extends Controller
 {
@@ -72,7 +73,7 @@ class FlightWatchController extends Controller
     //     });
     //     return response()->json($data->where('date', $date)->first());
     // }
-    public function getFlightData($date,$flight)
+    public function getFlightData($date, $flight)
     {
 
         $client = new GuzzleHttpClient();
@@ -118,9 +119,9 @@ class FlightWatchController extends Controller
             return $item;
         });
         return response()->json($data->where('date', $date)->first(), 200, [], JSON_PRETTY_PRINT);
-
     }
-      public function flight_suquence(){
+    public function flight_suquence()
+    {
 
         $flights    =   Flight::select(
             'id',
@@ -132,13 +133,13 @@ class FlightWatchController extends Controller
             'departure_airport_id',
             'arrival_airport_id',
         )
-        ->where([
-            'airline_id' => '22',
-            'flight_day' => '02',
-        ])
-        ->orderBy('flight_info', 'ASC')
-        ->orderBy('scheduled_arrival_time', 'ASC')
-        ->get();
+            ->where([
+                'airline_id' => '22',
+                'flight_day' => '02',
+            ])
+            ->orderBy('flight_info', 'ASC')
+            ->orderBy('scheduled_arrival_time', 'ASC')
+            ->get();
 
         $n      =   count($flights);
         $row    =   1;
@@ -147,20 +148,18 @@ class FlightWatchController extends Controller
 
         for ($i = 0; $i < $n - 1; $i++) {
 
-            if (array_key_exists($flights[$i]->id,$records))
-            {
+            if (array_key_exists($flights[$i]->id, $records)) {
                 continue;
             } else {
                 $records[$flights[$i]->id] = $flights[$i];
             }
 
-            for ($j = $i+1; $j < $n; $j++) {
+            for ($j = $i + 1; $j < $n; $j++) {
                 if (
                     $flights[$i]->arrival_airport_id == $flights[$j]->departure_airport_id
                     && $flights[$j]->scheduled_departure_time > $flights[$i]->scheduled_arrival_time
                     && $flights[$i]->departure_airport_id == $flights[$j]->arrival_airport_id
-                )
-                {
+                ) {
                     $records[$flights[$j]->id]  =   $flights[$j];
                     $records[$flights[$j]->id]->paired_id = $flights[$i]->id; // Set paired_id for the other flight
                     break;
@@ -171,24 +170,34 @@ class FlightWatchController extends Controller
         $jsonData =  json_encode($records);
 
         $data = json_decode($jsonData, true);
-            foreach ($data as $flight) {
-                $flight_sequence = new FlightSequence;
-                $flight_sequence->paired_id=$flight['paired_id'] ?? null;
-                $flight_sequence->flight_id=$flight['id'];
-                $flight_sequence->airline_id=$flight['airline_id'];
-                $flight_sequence->flight_day=$flight['flight_day'];
-                $flight_sequence->flight_info=$flight['flight_info'];
-                $flight_sequence->scheduled_departure_time=$flight['scheduled_departure_time'];
-                $flight_sequence->scheduled_arrival_time=$flight['scheduled_arrival_time'];
-                $flight_sequence->arrival_airport_id=$flight['arrival_airport_id'];
-                $flight_sequence->departure_airport_id=$flight['departure_airport_id'];
-                $flight_sequence->save();
-            }
+        foreach ($data as $flight) {
+            $flight_sequence = new FlightSequence;
+            $flight_sequence->paired_id = $flight['paired_id'] ?? null;
+            $flight_sequence->flight_id = $flight['id'];
+            $flight_sequence->airline_id = $flight['airline_id'];
+            $flight_sequence->flight_day = $flight['flight_day'];
+            $flight_sequence->flight_info = $flight['flight_info'];
+            $flight_sequence->scheduled_departure_time = $flight['scheduled_departure_time'];
+            $flight_sequence->scheduled_arrival_time = $flight['scheduled_arrival_time'];
+            $flight_sequence->arrival_airport_id = $flight['arrival_airport_id'];
+            $flight_sequence->departure_airport_id = $flight['departure_airport_id'];
+            $flight_sequence->save();
+        }
     }
 
-    public function index()
+    public function index(Request $request)
     {
+        // Save User Page Visit Activity
 
+        $module = Module::where('name', 'Flight Watch')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+        
         addCssFile('datetimepicker/jquery.datetimepicker.css');
         addCssFile('assets/js/custom/timeline/timeline.css');
         addCssFile('assets/js/custom/timeline/timeline-theme.css');
@@ -222,22 +231,25 @@ class FlightWatchController extends Controller
             $dates[] = date('d M y', strtotime("+$i days", $threeDaysAgo));
         }
 
-        $all_airport            = Airport::select('id','iata_code','icao_code','name','handling_airport')->orderby('name')->get();
+        $all_airport            = Airport::select('id', 'iata_code', 'icao_code', 'name', 'handling_airport')->orderby('name')->get();
         $airports               = collect($all_airport)->filter(function ($airport) {
-                                    return $airport->handling_airport == 1;
-                                });
+            return $airport->handling_airport == 1;
+        });
         $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')
-                                ->where('active', '=', 'Y')
-                                ->orderByRaw('ISNULL(name), name ASC')
-                                ->get();
-        $master_aircraftTypes   = $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao','airline_id')->orderBy('name', 'asc')->get();
+            ->where('active', '=', 'Y')
+            ->orderByRaw('ISNULL(name), name ASC')
+            ->get();
+        $master_aircraftTypes   = $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id')->orderBy('name', 'asc')->get();
         $aircrafts              = Aircraft::select('id', 'name', 'mvt_name')->orderBy('name', 'asc')->get();
 
         return view('pages.flight-watch.index', compact(
-            'dates', 'airlines', 'airports', 'aircrafts','master_aircraftTypes',
-            'aircraftTypes','all_airport'
+            'dates',
+            'airlines',
+            'airports',
+            'aircrafts',
+            'master_aircraftTypes',
+            'aircraftTypes',
+            'all_airport'
         ));
     }
-
-
 }

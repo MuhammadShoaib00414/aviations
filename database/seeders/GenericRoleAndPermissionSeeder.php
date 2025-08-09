@@ -182,6 +182,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Delete'
                     ]
                 ],
+                'Flight Position' => [
+                    'View',
+                ],
                 'Aircraft Type' => [
                     'Create',
                     'View',
@@ -660,6 +663,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Create',
                     'View',
 
+                ],
+                'Staff Planning' => [
+                    'View',
                 ],
                 'Staff Turnover' => [
                     'View',
