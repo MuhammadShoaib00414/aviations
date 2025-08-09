@@ -1456,6 +1456,35 @@ a.active .filterBtn {
 .text-success {
     color: green !important;
 }
-.select2-container--bootstrap5 .select2-selection__clear{
-        right: 1rem !important;
+.select2-container--bootstrap5 .select2-selection__clear {
+    right: 1rem !important;
+}
+div.dataTables_wrapper .bottom .dataTables_info {
+    order: 2 !important;
+}
+div.dataTables_wrapper .bottom .dataTables_length {
+    order: 3 !important;
+}
+#kt_scrolldown {
+    position: fixed;
+    display: none;
+    cursor: pointer;
+    z-index: 105;
+    justify-content: center;
+    align-items: center;
+    height: 36px;
+    width: 36px;
+    top: 9rem;
+    bottom: 43px;
+    padding: 0.85rem;
+    right: 7px;
+    background-color: var(--bs-scrolltop-bg-color);
+    box-shadow: var(--bs-scrolltop-box-shadow);
+    opacity: 0.3;
+    transition: color 0.2s ease;
+    border-radius: 0.475rem;
+}
+#kt_scrolldown:hover {
+    background-color: var(--bs-scrolltop-bg-color-hover);
+    opacity: 1;
 }
