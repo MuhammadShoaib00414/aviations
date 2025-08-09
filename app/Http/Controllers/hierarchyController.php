@@ -15,15 +15,7 @@ class hierarchyController extends Controller
         if ($request) {
             $dep_id = $request->department_id;
         }
-        
-        $module = Module::where('name', 'Organisation')->first();
 
-        SaveUserVisitActivity([
-            'moduleId' =>  $module->id,
-            'action' =>  'View',
-            'ipAddress' => $request->ip(),
-            'path' => $request->path(),
-        ]);
 
         // Get all positions with their parent relationships
         $positions = Position::all()
@@ -32,6 +24,18 @@ class hierarchyController extends Controller
         $departments = Department::with('headPosition')->orderBy('name', 'asc')->where('deleted_at', null)->get()->keyBy('id');
 
         if ($dep_id == 'all') {
+
+            // Save User Page Visit Activity
+            $module = Module::where('name', 'Organisation')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'organization-hierarchy/all',
+            ]);
+
+
             $employeesByPosition = Employee::with(
                 'departmenthierarchy',
                 'positionhierarchy'
@@ -47,6 +51,18 @@ class hierarchyController extends Controller
                 ->whereNull('deleted_at')
                 ->get()
                 ->groupBy('designation_id');
+
+            // Save User Page Visit Activity
+            $module = Module::where('name', 'Organisation')->first();
+            $department = $departments->get($dep_id);
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'organization-hierarchy/' . ($department->name ?? 'all'),
+            ]);
+
         } else {
             $employeesByPosition = Employee::with(
                 'departmenthierarchy',
@@ -54,6 +70,16 @@ class hierarchyController extends Controller
             )
                 ->get()
                 ->groupBy('designation_id');
+
+            // Save User Page Visit Activity
+            $module = Module::where('name', 'Organisation')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'organization-hierarchy/all',
+            ]);
         }
 
 
