@@ -25,7 +25,7 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">OCC</a></li>
+                <li><a href="#">Operations</a></li>
                 <li><a href="#" class="secondStep w-225px">Pax Detailed Report</a></li>
             </ul>
         </div>

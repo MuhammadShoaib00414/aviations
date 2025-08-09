@@ -8,13 +8,25 @@ use App\Models\Admin\AircraftType;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\HRM\Service;
+use App\Models\Module;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class FlightStaffController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Staff Watch')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         addCssFile('datetimepicker/jquery.datetimepicker.css');
         addCssFile('assets/js/custom/staff-timeline/timeline.css');
         addCssFile('assets/js/custom/staff-timeline/timeline-theme.css');
@@ -42,21 +54,21 @@ class FlightStaffController extends Controller
             $dates[] = date('d M y', strtotime("+$i days", $threeDaysAgo));
         }
 
-        $all_airport            = Airport::select('id','iata_code','icao_code','name','handling_airport')->orderby('name')->get();
-        $departments            = DB::table('services_groups')->select('id','name')->orderby('name')->get();
+        $all_airport            = Airport::select('id', 'iata_code', 'icao_code', 'name', 'handling_airport')->orderby('name')->get();
+        $departments            = DB::table('services_groups')->select('id', 'name')->orderby('name')->get();
         $airports               = collect($all_airport)->filter(function ($airport) {
             return $airport->handling_airport == 1;
         });
         $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')->where('active', '=', 'Y')->orderBy('name', 'asc')->get();
-        $master_aircraftTypes   = $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao','airline_id')->orderBy('name', 'asc')->get();
+        $master_aircraftTypes   = $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id')->orderBy('name', 'asc')->get();
         $aircrafts              = Aircraft::select('id', 'name', 'mvt_name')->orderBy('name', 'asc')->get();
         $services               = Service::orderBy('name', 'asc')->get();
 
-        return view('pages.staff-watch.index', compact('dates', 'airlines', 'airports', 'aircrafts','master_aircraftTypes', 'aircraftTypes','all_airport', 'departments','services'));
+        return view('pages.staff-watch.index', compact('dates', 'airlines', 'airports', 'aircrafts', 'master_aircraftTypes', 'aircraftTypes', 'all_airport', 'departments', 'services'));
     }
-    
+
     public function staffSequence()
-    {   
+    {
         addCssFile('datetimepicker/jquery.datetimepicker.css');
         addCssFile('assets/js/custom/staff-sequence-timeline/timeline.css');
         addCssFile('assets/js/custom/staff-sequence-timeline/timeline-theme.css');
@@ -84,21 +96,21 @@ class FlightStaffController extends Controller
             $dates[] = date('d M y', strtotime("+$i days", $threeDaysAgo));
         }
 
-        $all_airport            = Airport::select('id','iata_code','icao_code','name','handling_airport')->orderby('name')->get();
-        $departments            = DB::table('departments')->select('id','abbr')->where('deleted_at',null)->orderby('abbr')->get();
+        $all_airport            = Airport::select('id', 'iata_code', 'icao_code', 'name', 'handling_airport')->orderby('name')->get();
+        $departments            = DB::table('departments')->select('id', 'abbr')->where('deleted_at', null)->orderby('abbr')->get();
         $airports               = collect($all_airport)->filter(function ($airport) {
             return $airport->handling_airport == 1;
         });
         $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')->where('active', '=', 'Y')->orderBy('name', 'asc')->get();
-        $master_aircraftTypes   = $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao','airline_id')->orderBy('name', 'asc')->get();
+        $master_aircraftTypes   = $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id')->orderBy('name', 'asc')->get();
         $aircrafts              = Aircraft::select('id', 'name', 'mvt_name')->orderBy('name', 'asc')->get();
 
-        return view('pages.staff-sequence.index', compact('dates', 'airlines', 'airports', 'aircrafts','master_aircraftTypes', 'aircraftTypes','all_airport', 'departments'));
+        return view('pages.staff-sequence.index', compact('dates', 'airlines', 'airports', 'aircrafts', 'master_aircraftTypes', 'aircraftTypes', 'all_airport', 'departments'));
     }
-    
+
     public function staffSequenceCreate()
     {
-        
+
         $all_airport            = Airport::select('id', 'iata_code', 'icao_code', 'name', 'handling_airport')->orderby('name')->get();
         $airports               = collect($all_airport)->filter(function ($airport) {
             return $airport->handling_airport == 1;

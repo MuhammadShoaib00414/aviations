@@ -30,7 +30,7 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">OCC</a></li>
+                <li><a href="#">Operations</a></li>
                 <li><a href="#" aria-current="page">Pax Report</a></li>
                 <li><a href="#">Details</a></li>
             </ul>
@@ -291,7 +291,7 @@
                 });
 
 
-                // Initialize the multiselect for Airline 
+                // Initialize the multiselect for Airline
 
                 $('#airline_id').select2({
                     dropdownAutoWidth: true,
@@ -652,7 +652,7 @@
                 //             },
                 //             xaxis: {
                 //                 categories: ['SK-1655', 'VY-1995', 'HY-231', 'SK-1655', 'VY-1995', 'HY-231',
-                //                     'SK-1655', 'VY-1995', 
+                //                     'SK-1655', 'VY-1995',
                 //                 ],
                 //                 axisBorder: {
                 //                     show: false,
@@ -992,7 +992,7 @@
                     };
                 }();
 
-                
+
 
 
                 var KTDeparturePaxReportChart = function() {
@@ -1040,7 +1040,7 @@
                                     columnWidth: ['60%'],
                                     borderRadius: 5,
                                     dataLabels: {
-                                        position: "none" 
+                                        position: "none"
                                     },
                                     startingShape: 'flat'
                                 },
@@ -1219,7 +1219,7 @@
                     };
                 }();
 
-            
+
 
                 KTUtil.onDOMContentLoaded(function() {
                     KTArrivalPaxReportChart.init();

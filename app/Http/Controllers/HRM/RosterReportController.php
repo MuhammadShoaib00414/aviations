@@ -8,6 +8,7 @@ use App\Models\Admin\Department;
 use App\Models\HRM\Employee;
 use App\Models\HRM\Leave;
 use App\Models\HRM\LeaveType;
+use App\Models\Module;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -15,8 +16,19 @@ use Illuminate\Support\Str;
 
 class RosterReportController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Roster Report')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $departments = Department::where('deleted_at', null)->select('id', 'name')->orderBy('name', 'asc')->get();
         $handling = Airport::select('id', 'icao_code', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'asc')->get();
 

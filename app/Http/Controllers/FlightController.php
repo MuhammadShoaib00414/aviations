@@ -11,6 +11,7 @@ use App\Models\Admin\Aircraft;
 use Illuminate\Support\Carbon;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\FlightNumber;
+use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -35,7 +36,79 @@ class FlightController extends Controller
                 ->get();
         });
 
+        if (!$request->ajax()) {
+            // Save User Page Visit Activity
+
+            $module = Module::where('name', 'Flight')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => $request->path(),
+            ]);
+        }
+
+
         if ($request->ajax()) {
+
+            if ($request->flightsFor == 'Live') {
+                // Save User Page Visit Activity
+
+                $module = Module::where('name', 'Live')->first();
+
+                SaveUserVisitActivity([
+                    'moduleId' =>  $module->id,
+                    'action' =>  'View',
+                    'ipAddress' => $request->ip(),
+                    'path' => $request->path() . '/Live',
+                ]);
+            } else if ($request->flightsFor == 'AutoCreated') {
+                // Save User Page Visit Activity
+
+                $module = Module::where('name', 'Auto Created')->first();
+
+                SaveUserVisitActivity([
+                    'moduleId' =>  $module->id,
+                    'action' =>  'View',
+                    'ipAddress' => $request->ip(),
+                    'path' => $request->path() . '/Auto-Created',
+                ]);
+            } else if ($request->flightsFor == 'ManualCreated') {
+                // Save User Page Visit Activity
+
+                $module = Module::where('name', 'Manually Created')->first();
+
+                SaveUserVisitActivity([
+                    'moduleId' =>  $module->id,
+                    'action' =>  'View',
+                    'ipAddress' => $request->ip(),
+                    'path' => $request->path() . '/Manually-Created',
+                ]);
+            } else if ($request->flightsFor == 'Cancel') {
+                // Save User Page Visit Activity
+
+                $module = Module::where('name', 'Cancelled')->first();
+
+                SaveUserVisitActivity([
+                    'moduleId' =>  $module->id,
+                    'action' =>  'View',
+                    'ipAddress' => $request->ip(),
+                    'path' => $request->path() . '/Cancelled',
+                ]);
+            } else if ($request->flightsFor == 'Remove') {
+                // Save User Page Visit Activity
+
+                $module = Module::where('name', 'Removed')->first();
+
+                SaveUserVisitActivity([
+                    'moduleId' =>  $module->id,
+                    'action' =>  'View',
+                    'ipAddress' => $request->ip(),
+                    'path' => $request->path() . '/Removed',
+                ]);
+            }
+
             $hAirportIds = $airports->pluck('id')->toArray();
             $query = Flight::with([
                 'flightNumber:id,call_sign',
@@ -49,40 +122,40 @@ class FlightController extends Controller
                     ->groupBy('flight_id', 'message_type', 'is_arrival')
             ]);
             $this->applyFilters($query, $request, $hAirportIds);
-         
+
             // Date filtering
             $this->applyDateFilters($query, $request);
 
             $query
                 ->orderBy('scheduled_departure_time')
                 ->select([
-                'id',
-                'airline_id',
-                'flight_info',
-                'master_id',
-                'status',
-                'std',
-                'etd',
-                'atd',
-                'abn',
-                'sta',
-                'eta',
-                'tdn',
-                'ata',
-                'note_1',
-                'note_2',
-                'updated_at',
-                'created_at',
-                'departure_airport_id',
-                'arrival_airport_id',
-                'aircraft_type_id',
-                'aircraft_id',
-                'flight_datetime',
-                'scheduled_departure_time',
-                'call_sign',
-                'created_by_email',
-                'updated_by_id'
-            ]);
+                    'id',
+                    'airline_id',
+                    'flight_info',
+                    'master_id',
+                    'status',
+                    'std',
+                    'etd',
+                    'atd',
+                    'abn',
+                    'sta',
+                    'eta',
+                    'tdn',
+                    'ata',
+                    'note_1',
+                    'note_2',
+                    'updated_at',
+                    'created_at',
+                    'departure_airport_id',
+                    'arrival_airport_id',
+                    'aircraft_type_id',
+                    'aircraft_id',
+                    'flight_datetime',
+                    'scheduled_departure_time',
+                    'call_sign',
+                    'created_by_email',
+                    'updated_by_id'
+                ]);
             return DataTables::of($query)
                 ->addIndexColumn()
                 ->addColumn('sel', function ($row) {
@@ -97,38 +170,38 @@ class FlightController extends Controller
                 ->filterColumn('flight', function ($query, $keyword) {
                     $query->where('flight_info', 'like', "%{$keyword}%");
                 })
-                ->addColumn('call_sign', fn($row) => $row->call_sign ?$row->call_sign: (!empty($row->flightNumber) ? $row->flightNumber->call_sign : '-'))
+                ->addColumn('call_sign', fn($row) => $row->call_sign ? $row->call_sign : (!empty($row->flightNumber) ? $row->flightNumber->call_sign : '-'))
 
                 // Show iata_code for Departure Airport
-                ->addColumn('departure_airport', function($row) {
+                ->addColumn('departure_airport', function ($row) {
                     return optional($row->departureAirport)->iata_code ?? '-';
                 })
-                ->filterColumn('departure_airport', function($query, $keyword) {
-                    $query->whereHas('departureAirport', function($q) use ($keyword) {
+                ->filterColumn('departure_airport', function ($query, $keyword) {
+                    $query->whereHas('departureAirport', function ($q) use ($keyword) {
                         $q->where('iata_code', 'like', "%{$keyword}%");
                     });
                 })
 
                 // Show iata_code for Arrival Airport
-                ->addColumn('arrival_airport', function($row) {
+                ->addColumn('arrival_airport', function ($row) {
                     return optional($row->arrivalAirport)->iata_code ?? '-';
                 })
-                ->filterColumn('arrival_airport', function($query, $keyword) {
-                    $query->whereHas('arrivalAirport', function($q) use ($keyword) {
+                ->filterColumn('arrival_airport', function ($query, $keyword) {
+                    $query->whereHas('arrivalAirport', function ($q) use ($keyword) {
                         $q->where('iata_code', 'like', "%{$keyword}%");
                     });
                 })
 
                 ->addColumn('aircraft_type', fn($row) => optional($row->aircraftType)->icao ?? optional($row->aircraftType)->iata_name ?? '-')
-                ->filterColumn('aircraft_type', function($query, $keyword) {
-                    $query->whereHas('aircraftType', function($q) use ($keyword) {
+                ->filterColumn('aircraft_type', function ($query, $keyword) {
+                    $query->whereHas('aircraftType', function ($q) use ($keyword) {
                         $q->where('icao', 'like', "%{$keyword}%")->orWhere('iata_name', 'like', "%{$keyword}%");
                     });
                 })
 
                 ->addColumn('aircraft', fn($row) => optional($row->aircraft)->name ?? '-')
-                ->filterColumn('aircraft', function($query, $keyword) {
-                    $query->whereHas('aircraft', function($q) use ($keyword) {
+                ->filterColumn('aircraft', function ($query, $keyword) {
+                    $query->whereHas('aircraft', function ($q) use ($keyword) {
                         $q->where('name', 'like', "%{$keyword}%");
                     });
                 })
@@ -197,11 +270,11 @@ class FlightController extends Controller
                     return $this->getActionButtons($row);
                 })
                 ->addColumn('staff_assigned', fn($row) => '-')
-                ->rawColumns(['sel','flight','messages','actions'])
+                ->rawColumns(['sel', 'flight', 'messages', 'actions'])
                 ->make(true);
         }
-            
-            /*$hAirportIds = $airports->pluck('id')->toArray();
+
+        /*$hAirportIds = $airports->pluck('id')->toArray();
 
             // Base query with eager loading
             $query = Flight::with([
@@ -309,13 +382,13 @@ class FlightController extends Controller
     private function applyFilters($query, $request, $hAirportIds)
     {
         // dd($request->all());
-            $query->when($request->filled('airline_id'), function ($q) use ($request) {
-                $q->whereIn('airline_id', (array)$request->airline_id);
-            })
+        $query->when($request->filled('airline_id'), function ($q) use ($request) {
+            $q->whereIn('airline_id', (array)$request->airline_id);
+        })
             ->when($request->filled('type') && $request->type !== 'all', function ($q) use ($request, $hAirportIds) {
                 $q->whereIn($request->type, $hAirportIds);
             })
-           
+
             ->when($request->filled('airport_id'), function ($q) use ($request) {
                 $q->where(function ($q) use ($request) {
                     $q->whereIn('departure_airport_id', (array)$request->airport_id)

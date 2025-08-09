@@ -44,12 +44,6 @@
                     $selected_locations = $library->libraryLocations->pluck('location_id')->toArray();
                 @endphp
                 <div class="input-group w-200px ms-5">
-                    {{-- <select name="locations[]" multiple id="locations" class="multiselect w-100 rounded">
-                        @foreach ($locations as $location)
-                            <option {{in_array($location->id, $selected_locations)?"selected":""}} value="{{ $location->id }}"><span class=" mb-0 w-35px">{{ $location->iata_code }} </span> | <span class=" mb-0 w-30px ms-2">  {{ $location->icao_code }}</span></option>
-
-                        @endforeach
-                    </select> --}}
                     <select class="input rounded w-100" id="locations" name="locations[]" data-close-on-select="false"
                         data-placeholder="Select" data-allow-clear="true" multiple="multiple">
                         <option value="select-all">Select All</option>
