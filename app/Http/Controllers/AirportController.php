@@ -58,6 +58,20 @@ class AirportController extends Controller
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
 
+        if (!$request->ajax()) {
+            // Save User Page Visit Activity
+
+            $module = Module::where('name', 'Airports')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => $request->path(),
+            ]);
+        }
+
+
         if ($request->ajax()) {
             $instance = Airport::query()
                 ->with('airportTerminals')
@@ -68,6 +82,19 @@ class AirportController extends Controller
             // }else {
             // }
             $instance->where('handling_airport', 1);
+
+            // Save User Page Visit Activity
+
+            $module = Module::where('name', 'Hanling Airport')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'admin/airports/handling-airports',
+            ]);
+
+
 
             return DataTables::of($instance)
                 ->addIndexColumn()
@@ -84,11 +111,11 @@ class AirportController extends Controller
                     return $row->city ?: '--';
                 })
                 ->editColumn('timezone', function ($row) {
-//                    $timezone = "--";
-//                    if ($row->timezone) {
-//                        $timezone = "UTC " . decimalToTime($row->timezone);
-//                    }
-//                    return $timezone;
+                    //                    $timezone = "--";
+                    //                    if ($row->timezone) {
+                    //                        $timezone = "UTC " . decimalToTime($row->timezone);
+                    //                    }
+                    //                    return $timezone;
 
                     $timezone = "--";
                     if ($row->timezone) {
@@ -188,6 +215,18 @@ class AirportController extends Controller
     public function handling_airline(Request $request)
     {
         if ($request->ajax()) {
+
+            // Save User Page Visit Activity
+
+            $module = Module::where('name', 'Hanling Airlines')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'admin/airports/handling-airlines',
+            ]);
+
             $instance = Airline::query()->orderBy('name', 'asc');
             $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
 
@@ -328,6 +367,17 @@ class AirportController extends Controller
         if ($request->ajax()) {
             // Use eager loading to reduce the number of queries
             $instance = Airport::with('country')->newQuery();
+
+            // Save User Page Visit Activity
+
+            $module = Module::where('name', 'All Airport')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'admin/airports/all-airports',
+            ]);
 
             return DataTables::of($instance)
                 ->addColumn('sel', function ($row) {

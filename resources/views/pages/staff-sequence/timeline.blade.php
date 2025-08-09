@@ -382,14 +382,6 @@
 </div>
 
 
-{{-- <div id="confirmDialog" style="display:none; position:fixed; top:30%; left:50%; transform:translate(-50%, -50%);
- background:white; padding:20px; border:1px solid #ccc; z-index:9999;">
-  <p id="confirmMessage"></p>
-  <button id="yesBtn">Yes</button>
-  <button id="noBtn">No</button>
-</div>
-<div id="overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.3); z-index:9998;"></div> --}}
-
 <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content bg-light">
@@ -423,66 +415,34 @@
 <div class="modal fade" id="unassignedModal" tabindex="-1" role="dialog" aria-labelledby="unassignedModalLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <div class="modal-header bg-warning text-dark">
-                <h5 class="modal-title" id="unassignedModalLabel">Unassigned Rows</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold"> <img class="py-2 px-1"
+                        src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> Unassigned Rows </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
             <div class="modal-body">
                 <p>The following rows could not be assigned:</p>
-                <table class="table table-bordered table-striped">
+                <table class="table table-bordered tableStandard">
                     <thead>
                         <tr>
-                            <th>Row</th>
-                            <th>Total Hours</th>
-                            <th>Reason</th>
+                            <th class="align-middle">Row</th>
+                            <th class="align-middle">Total Hours</th>
+                            <th class="align-middle">Reason</th>
                         </tr>
                     </thead>
-                    <tbody id="unassignedRowsBody">
-                        <!-- Data will be inserted here -->
-                    </tbody>
+                    <tbody id="unassignedRowsBody"> <!-- Data will be inserted here --> </tbody>
                 </table>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-            </div>
+            <div class="modal-footer"> <button type="button"
+                    class="submitButton h-30px submitButton d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal">Close</button> </div>
         </div>
     </div>
 </div>
-
-{{-- <div class="modal fade" id="confirmDialog" ttabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content bg-light">
-            <div class="modal-header darkbluebg text-white px-2 py-0">
-                <h5 class="modal-title fs-6 text-white fw-bold">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Confirmation
-                </h5>
-                <button type="button"
-                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                    data-bs-dismiss="modal" aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
-            </div>
-            <div class="modal-body py-2">
-                <div class="row">
-                    <div class="col-sm-12 d-flex mt-5">
-                        <p id="confirmMessage"></p>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer py-4">
-                <button id="noBtn"
-                    class="submitButton h-30px submitButton-red d-flex justify-content-between align-items-center">No</button>
-                <button id="yesBtn"
-                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Yes</button>
-            </div>
-        </div>
-    </div>
-</div> --}}
-
 
 @include('partials.modals.flight_details_popup')
 <!-- FullCalendar CSS -->

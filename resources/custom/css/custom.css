@@ -1372,6 +1372,7 @@ div.dataTables_wrapper div.dataTables_filter label {
     color: black !important;
     padding-top: 2px;
     font-size: 13px !important;
+    font-weight: 500 !important;
 }
 .airline-option span {
     display: inline-block;

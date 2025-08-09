@@ -54,6 +54,17 @@ class FlightCommController extends Controller
 {
     public function index(Request $request)
     {
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Flight Comms')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         $currentDate = Carbon::now();
         $today = $currentDate->format('l, d F Y');
         return view('pages.apps.flight-comms.flight-comms', compact('today'));
@@ -1105,7 +1116,7 @@ class FlightCommController extends Controller
             $file_size = $file->getSize();
             $destinationPath = 'storage/attachment/';
             $file->move($destinationPath, $file_name);
-            
+
             // Create chat record
             $chat = new Chat;
             $chat->flight_id = $request->flight_id;
@@ -1120,27 +1131,27 @@ class FlightCommController extends Controller
             if ($file_extension === 'pdf') {
                 // Define PDF destination path
                 $pdfDestinationPath = public_path('pdf');
-                
+
                 // Ensure PDF directory exists
                 if (!file_exists($pdfDestinationPath)) {
                     mkdir($pdfDestinationPath, 0777, true);
                 }
-                
+
                 // Copy file to PDF directory for processing
                 $pdfFileName = time() . '_' . $file->getClientOriginalName();
                 $pdfFilePath = $pdfDestinationPath . '/' . $pdfFileName;
                 copy(public_path($destinationPath . $file_name), $pdfFilePath);
-                
+
                 // Get the flight record
                 $flight = Flight::find($request->flight_id);
                 if (!$flight) {
                     // Delete the uploaded files
                     @unlink($pdfFilePath);
                     @unlink(public_path($destinationPath . $file_name));
-                    
+
                     // Delete the chat record
                     $chat->delete();
-                    
+
                     return response()->json([
                         'error' => true,
                         'message' => 'Flight not found',
@@ -1152,31 +1163,31 @@ class FlightCommController extends Controller
                 $parser = new Parser();
                 $pdf = $parser->parseFile($pdfFilePath);
                 $pdfText = $pdf->getText();
-                
+
                 // Extract flight number from PDF (using the same logic as PDFController)
                 $parsedData = app(FlightDataService::class)->parseFlightData($pdfText);
-                
+
                 // Compare flight numbers
                 $flightNumber = str_replace(' ', '', $flight->flight_info);
                 if (!empty($parsedData['flight']) && $flightNumber !== $parsedData['flight']) {
                     // Delete the uploaded files
                     @unlink($pdfFilePath);
                     @unlink(public_path($destinationPath . $file_name));
-                    
+
                     // Delete the chat record
                     $chat->delete();
-                    
+
                     return response()->json([
                         'error' => true,
                         'message' => "Flight number mismatch! PDF is for flight {$parsedData['flight']}, but you're trying to attach it to flight {$flightNumber}",
                         'showToast' => true
                     ], 400);
                 }
-                
+
                 // Process the PDF if flight numbers match
                 app(PDFController::class)->processPDF($pdfFilePath, $request->flight_id);
             }
-            
+
             return response()->json([
                 'type' => $type,
                 'file_path' => asset($destinationPath . $file_name),
@@ -1186,7 +1197,7 @@ class FlightCommController extends Controller
                 'message' => $file_extension === 'pdf' ? 'PDF processed and attached successfully' : 'File attached successfully'
             ]);
 
-        // $notifier->notify($chat);
+            // $notifier->notify($chat);
         }
         return response()->json(['message' => 'Chat sent',]);
     }

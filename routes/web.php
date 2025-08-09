@@ -132,6 +132,7 @@ use App\Http\Controllers\Occ\SCMReportController;
 use App\Http\Controllers\Occ\ULDReportController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\HRM\RosterReportController;
+use App\Http\Controllers\RosterSettingController;
 
 Route::get('/realtime-chat/{flightId}', function ($flightId) {
     return view('chat.realtime', compact('flightId'));
@@ -847,6 +848,10 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::post('/genders/update', [GenderController::class, 'update'])->name('gender.settings.update');
                 Route::delete('/genders/{id}/delete', [GenderController::class, 'destroy'])->name('gender.settings.destroy');
                 Route::get('/employee/genders/update', [GenderController::class, 'updateEmployeeGender'])->name('gender.updateEmployeeGender');
+
+                // Roster Setting Route
+                Route::get('/Roster-Setting', [RosterSettingController::class, 'index'])->name('roster.settings.index');
+
 
 
 
