@@ -4089,7 +4089,7 @@ class StaffController extends Controller
 
         return DataTables::of($data)
             ->addColumn('action', function ($row) {
-                return '<button class="deleteBtn AirportDeleteBtn rounded-end w-45px" data-id="' . $row['id'] . '">Delete</button>';
+                return '<button class="deleteBtn AirportDeleteBtn rounded w-45px" data-id="' . $row['id'] . '">Delete</button>';
             })
             ->rawColumns(['airline_name', 'action'])
             //            ->rawColumns(['action'])
