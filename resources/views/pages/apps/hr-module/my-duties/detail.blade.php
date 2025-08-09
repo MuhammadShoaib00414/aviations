@@ -90,22 +90,22 @@
                 color: rgb(255, 255, 255) !important
             }
 
-             .Leave {
-            background: rgb(231 127 127);
-            border: 2px solid red;
-            height: 100px !important;
-        }
+            .Leave {
+                background: rgb(231 127 127);
+                border: 2px solid red;
+                height: 100px !important;
+            }
 
-        .unassign {
-            background: #f8e500;
-            border: 2px solid #f8e500;
-        }
+            .unassign {
+                background: #f8e500;
+                border: 2px solid #f8e500;
+            }
 
-        .dayOff {
-            background: rgb(240, 166, 64);
-            height: 100px !important;
-            border: 2px solid rgb(255, 149, 0);
-        }
+            .dayOff {
+                background: rgb(240, 166, 64);
+                height: 100px !important;
+                border: 2px solid rgb(255, 149, 0);
+            }
 
 
 
@@ -500,8 +500,8 @@
                     <!-- Timeline of Duties and Off Periods -->
                     @foreach ($todayDuties as $duty)
                         @php
-                            $roster_id = $duty->roster_id;
-                            $roster = \App\Models\HRM\Roster::where('id', $roster_id)->first();
+                            // $roster_id = $duty->roster_id;
+                            // $roster = \App\Models\HRM\Roster::where('id', $roster_id)->first();
 
                             // Get Condition Data
                             $condition_id = $duty->condition_id;
@@ -532,7 +532,7 @@
                                 )->first();
                                 $DutyService = $AirlineSlaService != null ? $AirlineSlaService->services : null;
                                 $Color = $DutyService != null ? ($DutyService->color ? $DutyService->color : '') : '';
-                                $cardClass = $slaService->abbr;
+                                $cardClass = 'CKIN';
                                 $turnaround_service = $slaService->turnaround_service ?? null;
                                 $departure_service = $slaService->departure_service ?? null;
                                 $arrival_service = $slaService->arrival_service ?? null;
@@ -566,13 +566,11 @@
                                 $cardClass = 'markedDuties';
                             }
 
-
                             // Show Terminal
-                          $airline =\App\Models\Admin\Airline::where('id', $duty->airline_id)
-                            ->select('id')
-                            ->with([
-                                'airlineHandlingAirports.airlineAirportTerminals',
-                            ])->first();
+                            $airline = \App\Models\Admin\Airline::where('id', $duty->airline_id)
+                                ->select('id')
+                                ->with(['airlineHandlingAirports.airlineAirportTerminals'])
+                                ->first();
 
                             $terminal_name = null; // Default fallback
 
@@ -596,7 +594,7 @@
                         @endphp
                         <!-- Duty Card -->
                         <div class="col-lg-2 col-sm-6 my-5">
-                            <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? 'CKIN' . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}"
+                            <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass  . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}"
                                 style="background-color: {{ $cardClass == 'markedDuties' ? '' : $Color }}">
                                 <div class="card-details h-100 d-grid">
                                     <div
@@ -604,13 +602,16 @@
                                         <div class="d-flex  {{ $duty->roster_type_id == 2 ? 'd-none mt-n1' : '' }}">
                                             @if ($slaService && $slaService->turnaround_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> T </span>
-                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">{{$terminal_name}}</p>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">{{ $terminal_name }}
+                                                </p>
                                             @elseif($slaService && $slaService->departure_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> D </span>
-                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">{{$terminal_name}}</p>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">{{ $terminal_name }}
+                                                </p>
                                             @elseif ($slaService && $slaService->arrival_service == 1)
                                                 <span class="IconCircle bg-white h-20px w-20px pt-0 fs-7"> A </span>
-                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">{{$terminal_name}}</p>
+                                                <p class="mb-0 text-title text-nowrap ms-1 fs-7">{{ $terminal_name }}
+                                                </p>
                                             @endif
                                         </div>
                                         <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
@@ -645,17 +646,16 @@
                                         class="card-button MarkedDutyButton rounded-3 text-nowrap px-lg-1 px-xxl-2 fs-5 position-absolute border-0"
                                         data-bs-toggle="modal" data-bs-target="#inputTime"
                                         data-roster-id="{{ $duty->id }}"
-                                        @if ($duty->roster_type_id == 1) data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
+                                @if ($duty->roster_type_id == 1) 
+                                        data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}"
                                         data-services-color="{{ $Color ? $Color : '' }}"
-                                        data-flight-info="{{ $flight?->flight_info ?? 'N/A' }}"
-                                        data-departure-airport="{{ $departureAirport?->iata_code ?? 'N/A' }}"
-                                        data-arrival-airport="{{ $arrivalAirport?->iata_code ?? 'N/A' }}"
                                 @elseif($duty->roster_type_id == 2)
                                         data-condition-name="{{ $condition_name }}"
                                         data-services-name="{{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}" @endif
                                         data-roster-type="{{ $duty->roster_type_id }}"
-                                        data-planned-start="{{ $duty->time_in }}" data-roster="{{ $roster }}"
+                                        data-planned-start="{{ $duty->time_in }}"
                                         data-service="{{ $slaService }}"
+                                        data-terminal =" {{ $terminal_name ?? '' }}"
                                         data-planned-end="{{ $duty->time_out }}">Mark
                                         Duty</button>
                                 @endif
@@ -690,9 +690,11 @@
                         class="w-150px markedDuties h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Marked
                         Duties</span>
                     <span
-                        class="w-150px Leave h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center" style="height: 25px !important">Leave</span>
+                        class="w-150px Leave h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center"
+                        style="height: 25px !important">Leave</span>
                     <span
-                        class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center" style="height: 25px !important">Day
+                        class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center"
+                        style="height: 25px !important">Day
                         Off</span>
                     <span
                         class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
@@ -874,7 +876,7 @@
                                                         ? $DutyService->color
                                                         : '')
                                                     : '';
-                                            $cardClass = $slaService->abbr;
+                                            $cardClass = 'CKIN';
                                             $turnaround_service = $slaService->turnaround_service ?? null;
                                             $departure_service = $slaService->departure_service ?? null;
                                             $arrival_service = $slaService->arrival_service ?? null;
@@ -912,33 +914,32 @@
                                         }
 
                                         // Show Terminal
-                                          $airline =\App\Models\Admin\Airline::where('id', $duty->airline_id)
+                                        $airline = \App\Models\Admin\Airline::where('id', $duty->airline_id)
                                             ->select('id')
-                                            ->with([
-                                                'airlineHandlingAirports.airlineAirportTerminals',
-                                            ])->first();
+                                            ->with(['airlineHandlingAirports.airlineAirportTerminals'])
+                                            ->first();
 
-                                            $terminal_name = null; // Default fallback
+                                        $terminal_name = null; // Default fallback
 
-                                            if ($airline) {
-                                                $airlineHandlingAirport = $airline->airlineHandlingAirports
-                                                    ->where('airport_id', $duty->airport_id)
-                                                    ->first();
+                                        if ($airline) {
+                                            $airlineHandlingAirport = $airline->airlineHandlingAirports
+                                                ->where('airport_id', $duty->airport_id)
+                                                ->first();
 
-                                                if ($airlineHandlingAirport) {
-                                                    $assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals;
-                                                    $firstTerminal = $assignedTerminals->last(); // or first() based on your logic
+                                            if ($airlineHandlingAirport) {
+                                                $assignedTerminals = $airlineHandlingAirport->airlineAirportTerminals;
+                                                $firstTerminal = $assignedTerminals->last(); // or first() based on your logic
 
-                                                    if ($firstTerminal) {
-                                                        $terminal_id = $firstTerminal->airport_terminal_id;
-                                                        $terminal = \App\Models\AirportTerminal::find($terminal_id);
-                                                        $terminal_name = $terminal?->terminal_name;
-                                                    }
+                                                if ($firstTerminal) {
+                                                    $terminal_id = $firstTerminal->airport_terminal_id;
+                                                    $terminal = \App\Models\AirportTerminal::find($terminal_id);
+                                                    $terminal_name = $terminal?->terminal_name;
                                                 }
                                             }
+                                        }
                                     @endphp
                                     <div class="col-lg-2 col-sm-6 my-5">
-                                        <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? 'CKIN' . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}"
+                                        <div class="card position-relative p-0 h-55px rounded {{ $duty->roster_type_id == 1 ? $cardClass . ' text-light' : ($duty->roster_type_id == 2 && $cardClass == 'markedDuties' ? $cardClass : 'officeDuties') }}"
                                             style="background-color: {{ $cardClass == 'markedDuties' ? '' : $Color }}">
                                             <div class="card-details h-100 d-grid">
                                                 <div
@@ -951,17 +952,17 @@
                                                             <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
                                                                 style="margin-top: 3px"> T </span>
                                                             <p class="mb-0 text-title text-nowrap ms-1 fs-7"
-                                                                style="margin-top:2px">{{$terminal_name}}</p>
+                                                                style="margin-top:2px">{{ $terminal_name }}</p>
                                                         @elseif($slaService && $slaService->departure_service == 1)
                                                             <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
                                                                 style="margin-top: 3px"> D </span>
                                                             <p class="mb-0 text-title text-nowrap ms-1 fs-7"
-                                                                style="margin-top:2px">{{$terminal_name}}</p>
+                                                                style="margin-top:2px">{{ $terminal_name }}</p>
                                                         @elseif ($slaService && $slaService->arrival_service == 1)
                                                             <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
                                                                 style="margin-top: 3px"> A </span>
                                                             <p class="mb-0 text-title text-nowrap ms-1 fs-7"
-                                                                style="margin-top:2px">{{$terminal_name}}</p>
+                                                                style="margin-top:2px">{{ $terminal_name }}</p>
                                                         @endif
                                                     </div>
                                                     <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px"
@@ -1011,6 +1012,7 @@
                                                     data-planned-start="{{ $duty->time_in }}"
                                                     data-roster="{{ $roster }}"
                                                     data-service="{{ $slaService }}"
+                                                    data-terminal =" {{ $terminal_name ?? '' }}"
                                                     data-planned-end="{{ $duty->time_out }}">Mark
                                                     Duty</button>
                                             @endif
@@ -1034,9 +1036,11 @@
                         class="w-150px markedDuties h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Marked
                         Duties</span>
                     <span
-                        class="w-150px Leave h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center" style="height: 25px !important">Leave</span>
+                        class="w-150px Leave h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center"
+                        style="height: 25px !important">Leave</span>
                     <span
-                        class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center" style="height: 25px !important">Day
+                        class="w-150px dayOff h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center"
+                        style="height: 25px !important">Day
                         Off</span>
                     <span
                         class="w-150px unassign h-25px text-center text-dark fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Unassigned</span>
@@ -1666,18 +1670,14 @@
                 $(document).on('click', '.MarkedDutyButton', function() {
                     // Get data from the clicked row
                     let rosterId = $(this).data('roster-id');
-                    let serviceName = $(this).data('service-name');
                     let serviceColor = $(this).data('services-color');
-                    let flightInfo = $(this).data('flight-info');
-                    let departureAirport = $(this).data('departure-airport');
-                    let arrivalAirport = $(this).data('arrival-airport');
                     let plannedStart = $(this).data('planned-start');
                     let plannedEnd = $(this).data('planned-end');
                     let conditionName = $(this).data('condition-name');
                     let rosterType = $(this).data('roster-type');
                     let servesName = $(this).data('services-name');
-                    let roster = $(this).data('roster');
                     let serviceData = $(this).data('service');
+                    let terminal = $(this).data('terminal');
 
 
 
@@ -1701,7 +1701,7 @@
                             style="padding:0.25rem 0.5rem !important; background-color:${serviceColor};">
                             <span class="d-flex">
                                 <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7" style="margin-top:2px">${flightTypeData}</span>
-                                <span class="ms-1">T-1</span>
+                                <span class="ms-1">${terminal}</span>
                             </span>
 
                             <span>${servesName}</span>

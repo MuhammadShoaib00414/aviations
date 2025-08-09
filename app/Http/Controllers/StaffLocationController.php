@@ -17,6 +17,17 @@ class StaffLocationController extends Controller
         addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
+            // Save User Page Visit Activity
+
+            $module = Module::where('name', 'Staff Location')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'admin/airports/staff-location',
+            ]);
+
             $instance = Airport::query()
                 ->where('staff_locations', 'Active')
                 ->where('status', 'Active');

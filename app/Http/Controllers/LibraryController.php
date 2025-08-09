@@ -40,6 +40,21 @@ class LibraryController extends Controller
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
 
+        // Save User Page Visit Activity
+
+        if (!$request->ajax()) {
+            $module = Module::where('name', 'Library List')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => $request->path(),
+            ]);
+        }
+
+
+
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
@@ -86,6 +101,16 @@ class LibraryController extends Controller
         }
 
         if ($request->ajax()) {
+            $folder = $selectedFolderId !== null ? LibraryClosure::find($selectedFolderId) : null;
+            $module = Module::where('name', 'Library List')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => $request->path() . '/' . ($folder ? $folder->name : 'all'),
+            ]);
+
             return DataTables::of($libraries)
                 ->addIndexColumn()
                 ->addColumn('name', function ($row) {
@@ -171,9 +196,21 @@ class LibraryController extends Controller
     }
 
 
-    public function editLibrary($id)
+    public function editLibrary($id, Request $request)
     {
         $library = Library::with(['libraryLocations', 'readAndSign.user'])->findOrFail($id);
+
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Library List')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'Edit',
+            'ipAddress' => $request->ip(),
+            'path' => 'edit-library/' . ($library ? $library->name : ''),
+        ]);
+
         // dd($library);
         $folders = LibraryClosure::whereNull('airline_id')
             ->whereDoesntHave('parent.airline')
@@ -183,8 +220,8 @@ class LibraryController extends Controller
             ->whereNull('deleted_at')
             ->orderBy('name')
             ->get();
-        $positions = Position::select('id', 'name')->orderBy('name')->get();
-        $employees = Employee::select('id', 'name')->orderBy('name')->get();
+        $positions = Position::select('id', 'name')->orderBy('name');
+        $employees = Employee::select('id', 'name')->orderBy('name');
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
@@ -339,13 +376,24 @@ class LibraryController extends Controller
     }
 
 
-    public function show_library()
+    public function show_library(Request $request)
     {
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)->orderBy('iata_code')
             ->get();
+
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Add Library')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'Create',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
 
         $folders = LibraryClosure::whereNull('airline_id')
             ->whereDoesntHave('parent.airline')
@@ -494,6 +542,17 @@ class LibraryController extends Controller
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
 
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Folder Structure')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         //        $folders = LibraryClosure::whereNull('airline_id')->orderBy('name')->get();
         $folders = LibraryClosure::where('airline_id', null)
             ->orderByRaw("type = 'gsrm' DESC")
@@ -525,9 +584,9 @@ class LibraryController extends Controller
             'effective_date' => 'nullable|date',
             'edition' => 'nullable|string',
             'details' => 'nullable|string',
-            'department_id' => 'nullable|array',
-            'position_id' => 'nullable|array',
-            'employee_id' => 'nullable|array',
+            'department_id' => 'nullable',
+            'position_id' => 'nullable',
+            'employee_id' => 'nullable',
             'id' => 'nullable|integer',
         ]);
         $validatedData['location'] = array_filter($validatedData['location'], fn($id) => is_numeric($id));
@@ -573,8 +632,8 @@ class LibraryController extends Controller
                 ->select('department_id', 'position_id', 'employee_id', 'time_limit')
                 ->get();
 
-            $departmentIds = $oldReadAndSign->pluck('department_id')->unique()->toArray();
-            $positionIds = $oldReadAndSign->pluck('position_id')->unique()->toArray();
+            $departmentIds = $library->department_id != null ? json_decode($library->department_id) : [];
+            $positionIds = $library->position_id != null ? json_decode($library->position_id) : [];
             $employeeIds = $oldReadAndSign->pluck('employee_id')->unique()->toArray();
 
             $olddepartments = Department::whereIn('id', $departmentIds)->pluck('name')->toArray();
@@ -608,9 +667,9 @@ class LibraryController extends Controller
 
             $newairport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
             $newlibraryClosure = LibraryClosure::find($OldFolderID);
-            $newdepartment = !empty($request->department_id) ? Department::whereIn('id', $request->department_id)->pluck('name')->toArray() : null;
-            $newposition = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
-            $newReademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
+            $newdepartment = $request->department_id != null && $request->department_id != "null" && !empty($request->department_id) ? Department::whereIn('id', $request->department_id)->pluck('name')->toArray() : null;
+            $newposition =  $request->position_id != null && $request->position_id != "null" && !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
+            $newReademployee = $request->employee_id != null && $request->employee_id != "null" && !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
 
 
             $newValues = [
@@ -674,6 +733,9 @@ class LibraryController extends Controller
             }
 
             $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
+            $library->department_id = $request->department_id != null && $request->department_id != "null" && !empty($request->department_id) ? json_encode($request->department_id) : null;
+            $library->position_id = $request->position_id != null && $request->position_id != "null" && !empty($request->position_id) ? json_encode($request->position_id) : null;
+            $library->save();
             if ($request->hasFile('document')) {
                 $file = $request->file('document');
                 $filename = time() . '_' . $file->getClientOriginalName();
@@ -684,7 +746,21 @@ class LibraryController extends Controller
                 $library->save();
             }
         } else {
+
+            if ($request->toggleInputButton == "true") {
+                if (!$request->hasFile('document')) {
+                    Flasher::addError('Document is required for Read & Sign.');
+                    return response()->json([
+                        'flasher' => Flasher::render(),
+                        'success' => false,
+                    ]);
+                }
+            }
+
             $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
+            $library->department_id =  $request->department_id != null && $request->department_id != "null" && !empty($request->department_id) ? json_encode($request->department_id) : null;
+            $library->position_id =  $request->position_id != null && $request->position_id != "null" && !empty($request->position_id) ? json_encode($request->position_id) : null;
+            $library->save();
 
             if ($request->hasFile('document')) {
                 $file = $request->file('document');
@@ -701,9 +777,9 @@ class LibraryController extends Controller
 
             $airport = Airport::whereIn('id', $request->location)->pluck('iata_code')->toArray();
             $libraryClosure = LibraryClosure::find($OldFolderID);
-            $department = !empty($request->department_id) ? Department::whereIn('id', $request->department_id)->pluck('name')->toArray() : null;
-            $position = !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
-            $Reademployee = !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
+            $department = $request->department_id != null && $request->department_id != "null" && !empty($request->department_id)  ? Department::whereIn('id', $request->department_id)->pluck('name')->toArray() : null;
+            $position = $request->position_id != null && $request->position_id != "null" && !empty($request->position_id) ? Position::whereIn('id', $request->position_id)->pluck('name')->toArray() : null;
+            $Reademployee = $request->employee_id != null && $request->employee_id != "null" && !empty($request->employee_id) ? Employee::whereIn('id', $request->employee_id)->pluck('name')->toArray() : null;
 
             $CreatedValue = [
                 ['key' => 'Location', 'value' => implode(', ', $airport)],
@@ -768,31 +844,75 @@ class LibraryController extends Controller
 
         $employees = collect();
 
-        if (!empty($validatedData['department_id'])) {
+        // if ($request->department_id != null && $request->department_id != "null" && !empty($validatedData['department_id'])) {
+        //     // Scenario 1: Only Department Selected
+
+        //     if ($request->position_id == null && empty($validatedData['position_id']) && $request->employee_id == null && empty($validatedData['employee_id'])) {
+        //         $employees = DB::table('hrm_employees')
+        //             ->where('department_id', $validatedData['department_id'])
+        //             ->get();
+        //     }
+        //     // Scenario 2: Department and Positions Selected
+        //     elseif ($request->position_id != null && $request->position_id != "null" && !empty($validatedData['position_id'] && $request->employee_id == null && $request->employee_id == "null" && empty($validatedData['employee_id']))) {
+
+        //         $employees = DB::table('hrm_employees')
+        //             ->where('department_id', $validatedData['department_id'])
+        //             ->whereIn('designation_id', $validatedData['position_id'])
+        //             ->get();
+        //     }
+        //     // Scenario 3: Department, Positions, and Employees Selected
+        //     elseif ($request->position_id != null && $request->position_id != "null" && !empty($validatedData['position_id'])) {
+        //         if ($request->employee_id != null && $request->employee_id != "null" && !empty($validatedData['employee_id'])) {
+        //             $employees = DB::table('hrm_employees')
+        //                 ->whereIn('id', $validatedData['employee_id'])
+        //                 ->get();
+        //             dd($employees);
+        //         }
+        //     }
+
+        //     if ($request->toggleInputButton == "true") {
+        //         // dd($request->all());
+
+        //         foreach ($employees as $employee) {
+        //             ReadAndSign::create([
+        //                 'library_id' => $library->id,
+        //                 'user_id' => $employee->user_id,
+        //                 'time_limit' => $time_limit,
+        //                 'assigned_by' => $request->input('assigned_by'),
+        //                 'department_id' => $employee->department_id,
+        //                 'employee_id' => $employee->id,
+        //                 'position_id' => $employee->designation_id,
+        //             ]);
+        //         }
+        //     }
+        // }
+
+        if ($request->department_id != null && $request->department_id != "null" && !empty($validatedData['department_id'])) {
+
             // Scenario 1: Only Department Selected
             if (empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
                 $employees = DB::table('hrm_employees')
-                    ->where('department_id', $validatedData['department_id'])
+                    ->whereIn('department_id', $validatedData['department_id'])
+                    ->whereIn('airport_id', $request->location)
                     ->get();
+                // dd($employees->pluck('name')->toArray());
             }
-            // Scenario 2: Department and Positions Selected
+            // Scenario 2: Department + Positions Selected
             elseif (!empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
                 $employees = DB::table('hrm_employees')
-                    ->where('department_id', $validatedData['department_id'])
+                    ->whereIn('department_id', $validatedData['department_id'])
                     ->whereIn('designation_id', $validatedData['position_id'])
+                    ->whereIn('airport_id', $request->location)
                     ->get();
             }
-            // Scenario 3: Department, Positions, and Employees Selected
-            elseif (!empty($validatedData['position_id']) && !empty($validatedData['employee_id'])) {
+            // Scenario 3: All Three Selected
+            elseif (!empty($validatedData['employee_id'])) {
                 $employees = DB::table('hrm_employees')
                     ->whereIn('id', $validatedData['employee_id'])
                     ->get();
             }
-
-
+            // Create records if toggle is on
             if ($request->toggleInputButton == "true") {
-                // dd($request->all());
-
                 foreach ($employees as $employee) {
                     ReadAndSign::create([
                         'library_id' => $library->id,
@@ -975,6 +1095,17 @@ class LibraryController extends Controller
 
     function ReadAndSign_index(Request $request)
     {
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Read & Sign')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
         return view('pages.apps.library.innerScreen');
     }
 
@@ -1045,8 +1176,50 @@ class LibraryController extends Controller
         $library = Library::findOrFail($id);
         $readAndSign = ReadAndSign::with(['user.employee.airport'])->where('library_id', $id)->get();
 
+        if (!$request->ajax()) {
+            // Save User Page Visit Activity
+
+            $module = Module::where('name', 'Read & Sign')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'read-&-sign/view-staff/' . ($library ? $library->name : ''),
+            ]);
+        }
+
+
+        $departments = null;
+        $positions = null;
+
+        if ($library->department_id != null) {
+            $departmentsIds = json_decode($library->department_id);
+            $departments = Department::whereIn('id', $departmentsIds)->orderBy('name', 'asc')->pluck('name')->toArray();
+        }
+
+        if ($library->position_id != null) {
+            $positions = json_decode($library->position_id);
+            $positions = Position::whereIn('id', $positions)->orderBy('name', 'asc')->pluck('name')->toArray();
+        }
+
+        $libraryLocations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
+        $LocationNames = Airport::whereIn('id', $libraryLocations)->orderBy('iata_code', 'asc')->pluck('iata_code')->toArray();
+
+        $createdBy = $library->created_by_user;
 
         if ($request->ajax()) {
+            // Save User Page Visit Activity
+
+            $module = Module::where('name', 'Read & Sign')->first();
+
+            SaveUserVisitActivity([
+                'moduleId' =>  $module->id,
+                'action' =>  'View',
+                'ipAddress' => $request->ip(),
+                'path' => 'read-&-sign/view-staff/' . ($library ? $library->name : '') . '/staff',
+            ]);
+
             return DataTables::of($readAndSign)
                 ->addIndexColumn()
                 ->addColumn('staff', function ($row) {
@@ -1113,10 +1286,71 @@ class LibraryController extends Controller
                 ->make(true);
         }
 
-        return view('pages.apps.library.view-staff', compact('library'));
+        return view('pages.apps.library.view-staff', compact('library', 'departments', 'positions', 'LocationNames', 'createdBy'));
     }
 
+    public function viewAirlineStaffFilter(Request $request, $id)
+    {
+        $library = Library::findOrFail($id);
 
+        $departments = null;
+        $positions = null;
+        $employees = null;
+        $readAndSign = ReadAndSign::with(['user.employee.airport'])->where('library_id', $id)->pluck('user_id')->unique()->toArray();
+
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Read & Sign')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'read-&-sign/view-staff/' . ($library ? $library->name : '') . '/filter',
+        ]);
+
+
+        if ($library->department_id != null) {
+            $departmentsIds = json_decode($library->department_id);
+            $departments = Department::whereIn('id', $departmentsIds)->orderBy('name', 'asc')->pluck('name')->toArray();
+        }
+
+        if ($library->position_id != null) {
+            $positions = json_decode($library->position_id);
+            $positions = Position::whereIn('id', $positions)->orderBy('name', 'asc')->pluck('name')->toArray();
+        }
+
+        if (!empty($readAndSign)) {
+            $employees = Employee::whereIn('user_id', $readAndSign)->pluck('name')->toArray();
+        }
+
+        $libraryLocations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
+        $LocationNames = Airport::whereIn('id', $libraryLocations)->orderBy('iata_code', 'asc')->pluck('iata_code')->toArray();
+
+        $createdBy = $library->created_by_user;
+
+        $finalData = [];
+
+        $maxLength = max(
+            count($LocationNames),
+            count($departments ?? []),
+            count($positions ?? []),
+            count($employees ?? [])
+        );
+
+        for ($i = 0; $i < $maxLength; $i++) {
+            $row = [
+                'station' => $LocationNames[$i] ?? '',
+                'department' => $departments[$i] ?? '',
+                'position' => $positions[$i] ?? '',
+                'employee' => $employees[$i] ?? '',
+                'created_by' => $createdBy ?? '',
+            ];
+
+            $finalData[] = $row;
+        }
+        return datatables()->of($finalData)->addIndexColumn()->toJson();
+    }
 
     public function getDepartments()
     {
@@ -1161,24 +1395,62 @@ class LibraryController extends Controller
         return response()->json($employees);
     }
 
-    public function gsrmLibrary()
+    public function gsrmLibrary(Request $request)
     {
         $folders = LibraryClosure::whereNull('airline_id')->get();
+
+        // Save User Page Activity
+
+        $logo = ClientConfiguration::first();
+
+
+        $module = Module::where('name', 'Library')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'library/' . ($logo != null && $logo->company_abbr != null ? $logo->company_abbr : '') . '-Library',
+        ]);
+
+
+
         return view('pages.apps.library.gsrmLibrary', compact('folders'));
     }
 
-    public function airLineLibrary()
+    public function airLineLibrary(Request $request)
     {
+        // Save User Page Visit Activity
+        $module = Module::where('name', 'Library')->first();
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'library/' . $request->path(),
+        ]);
+
         $airlines = Airline::with('folders.subfolders')->orderBy('name')->get();
         return view('pages.apps.library.airlineLibrary', compact('airlines'));
     }
 
 
-    public function openLibrary()
+    public function openLibrary(Request $request)
     {
         $folders = LibraryClosure::whereNull('airline_id')->get();
         $airlines = Airline::with('folders.subfolders')->orderBy('name')->get();
         $logo = ClientConfiguration::first();
+
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Library')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
 
         return view('pages.apps.library.OpenLibrary', compact('logo', 'airlines', 'folders'));
     }
@@ -1195,6 +1467,17 @@ class LibraryController extends Controller
         $gsrm_document = Library::where('folder_id', $folderId)
             ->where('airline_id', null)
             ->get();
+
+        // Save User Page Visit Activity
+        $logo = ClientConfiguration::first();
+        $module = Module::where('name', 'Library')->first();
+        $folder = $folderId ? LibraryClosure::where('id', $folderId)->first() : null;
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => '/library' . ($logo != null && $logo->company_abbr != null ? $logo->company_abbr : '') . '-Library/' . ($folder != null ? $folder->name : ''),
+        ]);
 
 
         $document = $gsrm_document->map(function ($document) use ($employee_id) {
@@ -1439,6 +1722,16 @@ class LibraryController extends Controller
 
         $user_id = Auth::user()->id;
         $employee_id = Employee::where('user_id', $user_id)->first()->id;
+
+        // Save User Page Visit Activity
+        $logo = ClientConfiguration::first();
+        $module = Module::where('name', 'Library')->first();
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => 'library' . ($logo != null && $logo->company_abbr != null ? $logo->company_abbr : '') . '-Library/Read-&-Sign',
+        ]);
 
         $folderId = LibraryClosure::whereNull('airline_id')->get()->pluck('id');
 

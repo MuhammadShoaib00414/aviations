@@ -175,7 +175,7 @@
                 //     return;
                 // }
                 const token = await getToken(messaging, {
-                    vapidKey: "{{config("firebase.web_push_certificates")}}"
+                    vapidKey: "{{ config('firebase.web_push_certificates') }}"
                 });
 
                 if (token) {
@@ -263,7 +263,7 @@
             csrfToken: "{{ csrf_token() }}"
         };
     </script>
-    <script src="{{ asset('assets/js/custom/cropper/ua-parser.min.js') }}"></script> 
+    <script src="{{ asset('assets/js/custom/cropper/ua-parser.min.js') }}"></script>
     <script>
         $(document).ready(function() {
             $(".modal .modal-content").draggable({
@@ -278,6 +278,43 @@
                 });
             });
         });
+        document.addEventListener('DOMContentLoaded', function() {
+            const scrollTopBtn = document.getElementById('kt_scrolltop');
+            const scrollDownBtn = document.getElementById('kt_scrolldown');
+
+            window.addEventListener('scroll', function() {
+                let scrollPos = window.scrollY;
+
+                // Show Scroll Down button when near top
+                if (scrollPos < 500) {
+                    scrollDownBtn.style.display = 'block';
+                    scrollTopBtn.style.display = 'none';
+                }
+                // Show Scroll Top button when scrolled down
+                else {
+                    scrollDownBtn.style.display = 'none';
+                    scrollTopBtn.style.display = 'block';
+                }
+            });
+
+            // Scroll Down click → go to bottom
+            scrollDownBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: document.body.scrollHeight,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Scroll Top click → go to top
+            scrollTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+
         $('.datepicker').datetimepicker({
             format: 'Y-m-d',
             timepicker: false

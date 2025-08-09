@@ -9,12 +9,25 @@ use App\Models\Admin\Department;
 use App\Models\Admin\Service;
 use App\Models\HRM\Employee;
 use App\Models\HRM\StaffAirlineSla;
+use App\Models\Module;
 use Illuminate\Http\Request;
 
 class SLAReportController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'SLA Report')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
 
         $services = Service::orderBy('abbr', 'asc')->get();
         $airlines = Airline::where('deleted_at', null)->select('id', 'name', 'icao', 'iata')->get();

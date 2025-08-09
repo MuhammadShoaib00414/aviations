@@ -1508,8 +1508,8 @@ class StaffController extends Controller
             ['key' => 'First Name', 'value' =>  $request->filled('first_name') ? $request->input('first_name') : 'N/A'],
             ['key' => 'Last Name', 'value' =>  $request->filled('last_name') ? $request->input('last_name') : 'N/A'],
             ['key' => 'Full Name', 'value' =>  $request->filled('name') ? $request->input('name') : 'N/A'],
-            ['key' => 'Date Of Birth', 'value' =>  $request->filled('dob') ? Carbon::parse($request->input('dob'))->format('Y m d') : 'N/A'],
-            ['key' => 'Date Of Joining', 'value' =>  $request->filled('company_doj') ? Carbon::parse($request->input('company_doj'))->format('Y m d') : 'N/A'],
+            ['key' => 'Date Of Birth', 'value' =>  $request->filled('dob') ? Carbon::parse($request->input('dob'))->format('Y-m-d') : 'N/A'],
+            ['key' => 'Date Of Joining', 'value' =>  $request->filled('company_doj') ? Carbon::parse($request->input('company_doj'))->format('Y-m-d') : 'N/A'],
             ['key' => 'Email', 'value' =>  $request->filled('email') ? $request->input('email') : 'N/A'],
             ['key' => 'Password', 'value' =>  $request->filled('password') ? $request->input('password') : 'N/A'],
             ['key' => 'Annual Leave', 'value' =>  $request->filled('annual_leave') ? $request->input('annual_leave') : 'N/A'],
@@ -1517,7 +1517,7 @@ class StaffController extends Controller
             ['key' => 'Min Hours', 'value' =>  $request->filled('min_hours') ? $request->input('min_hours') : 'N/A'],
             ['key' => 'Gender', 'value' =>  $Gender != null ? $Gender->name : 'N/A'],
             ['key' => 'ID Card Number', 'value' =>  $request->filled('id_card') ? $request->input('id_card') : 'N/A'],
-            ['key' => 'ID Card Expiry', 'value' =>  $request->filled('id_card_expiry') ? Carbon::parse($request->input('id_card_expiry'))->format('Y m d') : 'N/A'],
+            ['key' => 'ID Card Expiry', 'value' =>  $request->filled('id_card_expiry') ? Carbon::parse($request->input('id_card_expiry'))->format('Y-m-d') : 'N/A'],
             ['key' => 'Address', 'value' =>  $request->filled('address') ? $request->input('address') : 'N/A'],
             ['key' => 'Employee ID', 'value' =>  $request->filled('employee_id') ? $request->input('employee_id') : 'N/A'],
             ['key' => 'Work Type', 'value' =>  $request->filled('work_type') ? $request->input('work_type') : 'N/A'],
@@ -3309,12 +3309,12 @@ class StaffController extends Controller
                 'airline' => ($library && $library->airline_id)
                     ? (Airline::find($library->airline_id)->name ?? 'N/A')
                     : 'N/A',
-                'created' => $read->created_at ? date('d-M-Y h:i A', strtotime($read->created_at)) : '-',
-                'last_viewed' => $read->viewed_at ? date('d-M-Y', strtotime($read->viewed_at)) : ' ❌',
+                'created' => $read->created_at ? date('Y-m-d h:i A', strtotime($read->created_at)) : '-',
+                'last_viewed' => $read->viewed_at ? date('Y-m-d', strtotime($read->viewed_at)) : ' ❌',
                 'actions' => $library && $library->document
                     ?  $library->document
                     : null,
-                "viewed_signed" => $read->signed_at ? date('d-M-Y', strtotime($read->signed_at)) : null,
+                "viewed_signed" => $read->signed_at ? date('Y-m-d', strtotime($read->signed_at)) : null,
                 "read_id" => $read->id // Needed for checkbox & button actions
 
             ];
@@ -4089,7 +4089,7 @@ class StaffController extends Controller
 
         return DataTables::of($data)
             ->addColumn('action', function ($row) {
-                return '<button class="deleteBtn AirportDeleteBtn rounded-end w-45px" data-id="' . $row['id'] . '">Delete</button>';
+                return '<button class="deleteBtn AirportDeleteBtn rounded w-45px" data-id="' . $row['id'] . '">Delete</button>';
             })
             ->rawColumns(['airline_name', 'action'])
             //            ->rawColumns(['action'])
@@ -4118,8 +4118,8 @@ class StaffController extends Controller
 
 
         $CreatedValue = [
-            ['key' => 'Document Last Viewed At', 'value' =>  $readAndSign?->viewed_at != null ? Carbon::parse($readAndSign?->viewed_at)->format('Y m d') : 'N/A'],
-            ['key' => 'Viewed And Signed At', 'value' =>  $readAndSign?->signed_at  != null ? Carbon::parse($readAndSign?->signed_at)->format('Y m d') : 'N/A'],
+            ['key' => 'Document Last Viewed At', 'value' =>  $readAndSign?->viewed_at != null ? Carbon::parse($readAndSign?->viewed_at)->format('Y-m-d') : 'N/A'],
+            ['key' => 'Viewed And Signed At', 'value' =>  $readAndSign?->signed_at  != null ? Carbon::parse($readAndSign?->signed_at)->format('Y-m-d') : 'N/A'],
             ['key' => 'Status', 'value' =>  '✅ Confirmed'],
 
         ];
@@ -4306,8 +4306,8 @@ class StaffController extends Controller
         $CreatedValue = [
             ['key' => 'Staff', 'value' =>  $employee != null ? $employee->name : 'N/A'],
             ['key' => 'License', 'value' =>  $licenseName  != null ? $licenseName : 'N/A'],
-            ['key' => 'DOI', 'value' =>  $request->filled('doi') ? Carbon::parse($request->doi)->format('Y m d') : 'N/A'],
-            ['key' => 'DEX', 'value' =>  $request->filled('dex')  ? Carbon::parse($request->dex)->format('Y m d') : 'N/A'],
+            ['key' => 'DOI', 'value' =>  $request->filled('doi') ? Carbon::parse($request->doi)->format('Y-m-d') : 'N/A'],
+            ['key' => 'DEX', 'value' =>  $request->filled('dex')  ? Carbon::parse($request->dex)->format('Y-m-d') : 'N/A'],
 
         ];
 

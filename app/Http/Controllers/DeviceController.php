@@ -15,6 +15,24 @@ use Yajra\DataTables\Facades\DataTables;
 class DeviceController extends Controller
 {
 
+    public function index(Request $request)
+    {
+
+        // Save User Page Visit Activity
+
+        $module = Module::where('name', 'Device Registration')->first();
+
+        SaveUserVisitActivity([
+            'moduleId' =>  $module->id,
+            'action' =>  'View',
+            'ipAddress' => $request->ip(),
+            'path' => $request->path(),
+        ]);
+
+
+        return view('pages.apps.device-registration.index');
+    }
+
     public function requestRegistration(Request $request)
     {
         $user = auth()->user();
@@ -50,6 +68,38 @@ class DeviceController extends Controller
                 'user.employee.airport:id,iata_code',
 
             )->where('status', $status);
+
+            // Save User Page Visit Activity
+
+            if ($status == 'approved') {
+
+                $module = Module::where('name', 'Register Devices')->first();
+
+                SaveUserVisitActivity([
+                    'moduleId' =>  $module->id,
+                    'action' =>  'View',
+                    'ipAddress' => $request->ip(),
+                    'path' => 'Device-registration/approved-devices',
+                ]);
+            } else if ($status == 'pending') {
+                $module = Module::where('name', 'Pending Devices')->first();
+
+                SaveUserVisitActivity([
+                    'moduleId' =>  $module->id,
+                    'action' =>  'View',
+                    'ipAddress' => $request->ip(),
+                    'path' => 'Device-registration/pending-devices',
+                ]);
+            } else if ($status == 'rejected') {
+                $module = Module::where('name', 'Rejected Devices')->first();
+
+                SaveUserVisitActivity([
+                    'moduleId' =>  $module->id,
+                    'action' =>  'View',
+                    'ipAddress' => $request->ip(),
+                    'path' => 'Device-registration/rejected-devices',
+                ]);
+            }
 
             return DataTables::of($query)
                 ->addIndexColumn()

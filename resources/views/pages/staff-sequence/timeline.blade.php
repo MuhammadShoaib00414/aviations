@@ -186,7 +186,7 @@
         </div>
         <div style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
             <div class="row justify-content-between rounded">
-                <div class="col-lg-3 col-xl-3 col-sm-12 d-flex">
+                <div class="col-lg-2 col-sm-12 d-flex">
                     <div class="upperDateCol mt-1">
                         <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
                             <div class="input-group input-group-sm upperDate">
@@ -216,7 +216,7 @@
 
                     </div>
                 </div>
-                <div class="col-lg-7 col-xl-7 col-sm-12 displaynone">
+                <div class="col-lg-8 col-sm-12 displaynone">
                     <div class="d-flex flex-row weeklyDates">
                         <div class="d-flex gap-4 justify-content-center align-items-center flex-grow-1">
                             @foreach ($dates as $date)
@@ -231,7 +231,7 @@
                         </div>
                     </div>
                 </div>
-                <div class=" col-lg-1 col-xl-1 my-2 col-sm-6 d-flex justify-content-end">
+                <div class=" col-lg-1 my-2 col-sm-6 d-flex justify-content-end">
                     <div class="input-group">
                         <select autocomplete="off" class="input rounded" data-close-on-select="false"
                             data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
@@ -250,7 +250,7 @@
                         <label class="user-label">Department</label>
                     </div>
                 </div>
-                <div class=" col-lg-1 col-xl-1 my-2 col-sm-6 d-flex justify-content-end">
+                <div class=" col-lg-1 my-2 col-sm-6 d-flex justify-content-end">
                     <div class="input-group w-150px">
                         {{-- <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
                             <option value="" selected disabled>Select Airport</option>
@@ -280,14 +280,14 @@
                 </div>
             </div>
             {{-- <div class="row justify-content-end">
-               
+
             </div> --}}
         </div>
     </div>
     <div class="row align-items-center align-self-center">
-        <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex float-end">
+        <div class=" col-lg-5 my-2 col-sm-6 d-flex float-end">
         </div>
-        <div class="col-lg-6 col-xl-6 my-2 col-sm-6 d-flex justify-content-between align-items-center">
+        <div class="col-lg-2 my-2 col-sm-6 d-flex justify-content-between align-items-center">
 
             <!-- <button id="resetCopy" type="submit" class="submitButton h-30px submitButton-red d-flex align-items-center">
     Reset <i class="fa-solid fa-copy ms-2"></i>
@@ -303,28 +303,27 @@
 
             <div></div>
         </div>
-        <div class=" col-lg-3 col-xl-3 my-2 col-sm-6 d-flex justify-content-end">
+        <div class=" col-lg-5 my-2 col-sm-6 d-flex justify-content-end">
 
 
             <!-- Generate Button -->
             <button id="autoGenerate" type="submit"
-                class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-125px">
+                class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-100px">
                 Staff Planning
             </button>
 
             <button id="autoEmployee" type="submit"
-                class="submitButton h-30px submitButton-green d-flex justify-content-center align-items-center mx-1 w-125px">
+                class="submitButton h-30px submitButton-green d-flex justify-content-center align-items-center mx-1 w-100px">
                 Allocate Staff
             </button>
 
             <button id="publishData" type="submit"
-                class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-125px">
+                class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-100px">
                 Publish
             </button>
 
             <button id="" type="button"
-                class="submitButton h-30px submitButton-info d-flex justify-content-center align-items-center ms-1 me-0"
-                style="width: 120px;">
+                class="submitButton h-30px submitButton-info d-flex justify-content-center align-items-center ms-1 me-0 w-100px">
                 Emp Details
             </button>
         </div>
@@ -383,15 +382,67 @@
 </div>
 
 
-<div id="confirmDialog" style="display:none; position:fixed; top:30%; left:50%; transform:translate(-50%, -50%);
- background:white; padding:20px; border:1px solid #ccc; z-index:9999;">
-  <p id="confirmMessage"></p>
-  <button id="yesBtn">Yes</button>
-  <button id="noBtn">No</button>
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Confirmation
+                </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body" id="confirmModalMessage">
+                Are you sure?
+            </div>
+            <div class="modal-footer">
+                <button type="button"
+                    class="submitButton h-30px submitButton-red d-flex justify-content-center w-50px align-items-center"
+                    id="confirmNoBtn" data-bs-dismiss="modal">No</button>
+                <button type="button"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-center w-50px align-items-center"
+                    id="confirmYesBtn">Yes</button>
+            </div>
+        </div>
+    </div>
 </div>
-<div id="overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.3); z-index:9998;"></div>
 
-
+<!-- Unassigned Rows Modal -->
+<div class="modal fade" id="unassignedModal" tabindex="-1" role="dialog" aria-labelledby="unassignedModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold"> <img class="py-2 px-1"
+                        src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> Unassigned Rows </h5>
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>The following rows could not be assigned:</p>
+                <table class="table table-bordered tableStandard">
+                    <thead>
+                        <tr>
+                            <th class="align-middle">Row</th>
+                            <th class="align-middle">Total Hours</th>
+                            <th class="align-middle">Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody id="unassignedRowsBody"> <!-- Data will be inserted here --> </tbody>
+                </table>
+            </div>
+            <div class="modal-footer"> <button type="button"
+                    class="submitButton h-30px submitButton d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal">Close</button> </div>
+        </div>
+    </div>
+</div>
 
 @include('partials.modals.flight_details_popup')
 <!-- FullCalendar CSS -->
@@ -650,13 +701,19 @@
                             );
                             if (response.unassigned_rows && response.unassigned_rows.length >
                                 0) {
-                                let alertMessage =
-                                    "The following rows could not be assigned:\n\n";
+                                let rowsHtml = '';
                                 response.unassigned_rows.forEach(function(row) {
-                                    alertMessage +=
-                                        `Row: ${row.row}, Hours: ${row.total_hours}, Reason: ${row.reason}\n`;
+                                    rowsHtml += `
+                                          <tr>
+                                              <td>${row.row}</td>
+                                              <td>${row.total_hours}</td>
+                                              <td>${row.reason}</td>
+                                          </tr>
+                                      `;
                                 });
-                                alert(alertMessage);
+
+                                $('#unassignedRowsBody').html(rowsHtml);
+                                $('#unassignedModal').modal('show');
                             }
                         },
                         error: function(xhr, status, error) {
@@ -672,7 +729,7 @@
             // jQuery('#resetCopy').on('click', function() {
             //     selectedIds = [];
             //     console.log("selectedIds", selectedIds)
-            // })    
+            // })
 
             jQuery('#resetDraff').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
@@ -1457,29 +1514,30 @@
                     stopScrolling();
                 }
             });
-function showCustomConfirm(message, callback) {
-    const dialog = document.getElementById('confirmDialog');
-    const overlay = document.getElementById('overlay');
-    const msgBox = document.getElementById('confirmMessage');
-    const yesBtn = document.getElementById('yesBtn');
-    const noBtn = document.getElementById('noBtn');
 
-    msgBox.innerText = message;
-    dialog.style.display = 'block';
-    overlay.style.display = 'block';
+            function showCustomConfirm(message, callback) {
+                const messageBox = document.getElementById('confirmModalMessage');
+                const yesBtn = document.getElementById('confirmYesBtn');
+                const noBtn = document.getElementById('confirmNoBtn');
 
-    yesBtn.onclick = function() {
-        dialog.style.display = 'none';
-        overlay.style.display = 'none';
-        callback(true);
-    };
+                messageBox.innerText = message;
 
-    noBtn.onclick = function() {
-        dialog.style.display = 'none';
-        overlay.style.display = 'none';
-        callback(false);
-    };
-}
+                const modal = new bootstrap.Modal(document.getElementById('confirmModal'), {
+                    backdrop: 'static',
+                    keyboard: false
+                });
+
+                modal.show();
+
+                yesBtn.onclick = function() {
+                    modal.hide();
+                    callback(true);
+                };
+
+                noBtn.onclick = function() {
+                    callback(false);
+                };
+            }
             document.addEventListener("mouseup", () => {
                 if (isDragging && activeElement) {
                     stopScrolling(); // 🔧 Ensure scroll stops
@@ -1539,27 +1597,6 @@ function showCustomConfirm(message, callback) {
                                 type: "POST",
                                 url,
                                 data: commonPayload,
-                                // success: function(response) {
-                                //     if (response.success) {
-                                //         const inputDate = $(".dateFilter").val();
-                                //         const airlines = $('#airline').val();
-                                //         const airport = $('#airport').val();
-                                //         customMethodDrag(inputDate, airlines, airport);
-                                //         renderFlasher(
-                                //             'success', // Type (success/error/warning/info)
-                                //             'Success', // Title
-                                //             `${response.message}` // Message
-                                //         );
-                                //     } else {
-                                //         // toastr.error(`${response.message}`);
-                                //             renderFlasher(
-                                //             'warning', // Type (success/error/warning/info)
-                                //             'Warning', // Title
-                                //             `${response.message}` // Message
-                                //         );
-                                //     }
-                                //     $('#loader').hide();
-                                // }
                                 success: function(response) {
                                     if (response.success) {
                                         const inputDate = $(".dateFilter").val();
@@ -1569,47 +1606,77 @@ function showCustomConfirm(message, callback) {
                                         renderFlasher('success', 'Success',
                                             `${response.message}`);
                                     } else if (response.warning) {
-                                            showCustomConfirm(response.message, function(confirmed) {
-                                            if (confirmed){
-                                            // User clicked YES -> force the request
-                                            commonPayload.force = true;
+                                        showCustomConfirm(response.message, function(
+                                            confirmed) {
+                                            if (confirmed) {
+                                                // User clicked YES -> force the request
+                                                commonPayload.force = true;
 
-                                            $.ajax({
-                                                type: "POST",
-                                                url,
-                                                data: commonPayload,
-                                                success: function(response) {
-                                                    if (response.success) {
-                                                        const inputDate = $(".dateFilter").val();
-                                                        const airlines = $('#airline').val();
-                                                        const airport = $('#airport').val();
-                                                        customMethodDrag(inputDate,airlines, airport);
-                                                        renderFlasher('success',
-                                                            'Success',
-                                                            `${response.message}`
-                                                        );
-                                                    } else {
-                                                        renderFlasher('error','Error',`${response.message}`);
+                                                $.ajax({
+                                                    type: "POST",
+                                                    url,
+                                                    data: commonPayload,
+                                                    success: function(
+                                                        response) {
+                                                        if (response
+                                                            .success) {
+                                                            const
+                                                                inputDate =
+                                                                $(
+                                                                    ".dateFilter"
+                                                                )
+                                                                .val();
+                                                            const airlines =
+                                                                $(
+                                                                    '#airline'
+                                                                )
+                                                                .val();
+                                                            const airport =
+                                                                $(
+                                                                    '#airport'
+                                                                )
+                                                                .val();
+                                                            customMethodDrag
+                                                                (inputDate,
+                                                                    airlines,
+                                                                    airport
+                                                                );
+                                                            renderFlasher(
+                                                                'success',
+                                                                'Success',
+                                                                `${response.message}`
+                                                            );
+                                                        } else {
+                                                            renderFlasher(
+                                                                'error',
+                                                                'Error',
+                                                                `${response.message}`
+                                                            );
+                                                        }
+                                                        $('#loader').hide();
+                                                    },
+                                                    error: function() {
+                                                        toastr.error(
+                                                            "Error",
+                                                            "Service Doesnot Match",
+                                                            'Error');
+                                                        $('#loader').hide();
+                                                        $("#btn_go_to_date")
+                                                            .click();
                                                     }
-                                                    $('#loader').hide();
-                                                },
-                                                error: function() {
-                                                    toastr.error("Error",
-                                                        "Service Doesnot Match",
-                                                        'Error');
-                                                    $('#loader').hide();
-                                                    $("#btn_go_to_date").click();
-                                                }
-                                            });
-                                        } else {
-                                            // renderFlasher('error', 'Cancelled',
-                                            //     'Operation cancelled by user.');
-                                            const inputDate = $(".dateFilter").val();
-                                            const airlines = $('#airline').val();
-                                            const airport = $('#airport').val();
-                                            customMethodDrag(inputDate, airlines, airport);
-                                            $('#loader').hide();
-                                        }})
+                                                });
+                                            } else {
+                                                // renderFlasher('error', 'Cancelled',
+                                                //     'Operation cancelled by user.');
+                                                const inputDate = $(".dateFilter")
+                                                    .val();
+                                                const airlines = $('#airline').val();
+                                                const airport = $('#airport').val();
+                                                customMethodDrag(inputDate, airlines,
+                                                    airport);
+                                                $('#loader').hide();
+                                            }
+                                        })
                                     } else {
                                         renderFlasher('error', 'Error', `${response.message}`);
                                         $('#loader').hide();

@@ -1905,7 +1905,7 @@ class RosterController extends Controller
                     'airport_license' => 1,
                     'airline_license' => 1,
                     'status' => 1,
-                    'type' => 1,
+                    'type' => 2,
                     'created_at' => now(),
                     'updated_at' => now(),
                 ]);

@@ -880,7 +880,64 @@ PX180";
 
     public function deleteRawFlights()
     {
+      
         set_time_limit(300);
+        //Delete no airline flights
+        
+        // $airlines = Airline::select('id','name')->where('id','!=',93)->withTrashed()->get();
+
+        // foreach ($airlines as $key => $airline) {
+          
+            /*$flight_numbers = FlightNumber::where('airline_id','<>',93)
+                ->withTrashed()
+                ->limit(20)
+                ->get();
+            if (isset($flight_numbers) && count($flight_numbers) > 0) {
+                foreach ($flight_numbers as $key => $flight_number) {
+                    $flights = Flight::where('master_id',$flight_number->id)->orderBy('id','DESC')->get();
+                    if (isset($flights) && count($flights) > 0) {
+                        foreach ($flights as $key => $flight) {
+                            \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
+                            \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
+                            \App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->delete();
+                            $messages = \App\Models\Admin\Messages::where('flight_id',$flight->id)->get();
+                            if (isset($messages) && count($messages) > 0) {
+                                foreach ($messages as $key => $message) {
+                                    \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
+                                    $message->delete();
+                               }
+                            }
+                            $flight->forceDelete();
+                        }
+                    }
+                    $flight_number->forceDelete();
+                }
+            }*/ 
+
+            // else {
+                $flights = Flight::where('airline_id','<>',93)->get();
+                if (isset($flights) && count($flights) > 0) {
+                    dd($flights);
+                    foreach ($flights as $key => $flight) {
+                        \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
+                        \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
+                        \App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->delete();
+                        $messages = \App\Models\Admin\Messages::where('flight_id',$flight->id)->get();
+                        if (isset($messages) && count($messages) > 0) {
+                            foreach ($messages as $key => $message) {
+                                \App\Models\Admin\IMAPMsgs::where('id',$message->message_id)->delete();
+                                $message->delete();
+                           }
+                        }
+                        $flight->forceDelete();
+                    }
+                }
+            // }
+        // }
+        die();
+        //Delete no airline flights
+
+
         $h_airports = Airport::where('handling_airport', 1)
             ->orderBy('iata_code', 'ASC')
             ->pluck('id')

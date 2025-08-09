@@ -28,6 +28,12 @@
         .label-success {
             background-color: #28a745;
         }
+         #LogTable_wrapper .dataTables_length {
+                padding-right: 1rem !important;
+            }
+         #PageLogTable_wrapper .dataTables_length {
+                padding-right: 1rem !important;
+            }
     </style>
 
     <div class="d-flex align-items-start">
@@ -93,7 +99,7 @@
                                     {{ \Carbon\Carbon::parse($log->created_at)->format('Y-m-d H:i') }}</td>
                                 <td class="text-center">
                                     <span
-                                        class="label {{ $log->event == 'login' ? 'label-success' : 'label-danger' }} rounded text-center p-1 text-light fw-normal">
+                                        class="label {{ $log->event == 'login' ? 'label-success' : 'label-danger' }} rounded text-center p-1 text-light fw-normal d-inline-block w-45px">
                                         {{ ucfirst($log->event) }}
                                     </span>
                                 </td>
@@ -133,7 +139,7 @@
 
                                 </select>
                             </div>
-                          
+
                             <div class="col-lg-2 mt-4">
                                 <label class="mb-0 ms-2">Actions</label>
                                 <select class="input rounded h-25px " id="action" name="action">
@@ -207,7 +213,7 @@
 
                                 </select>
                             </div>
-                           
+
                             <div class="col-lg-2 mt-4">
                                 <label class="mb-0 ms-2">Actions</label>
                                 <select class="input rounded h-25px " id="page_action" name="action">
@@ -243,8 +249,8 @@
                 </div>
             </form>
             <div class="row mt-2">
-                <div class="col-sm-5 mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns pe-9">
+                <div class="col mt-1 m-t-1">
+                    <div class="d-flex justify-content-end exportBtns pe-4">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
@@ -277,7 +283,7 @@
             <div class="table-responsive">
 
                 <table class="table tableStandard mt-2" id="PageLogTable">
-                    <thead class="h-20px">
+                    <thead>
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5">No</th>
                             <th class="text-center align-middle text-nowrap px-5">Name</th>

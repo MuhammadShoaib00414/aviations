@@ -58,13 +58,6 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-6">
                     <label class="w-150px">Location</label>
                     <div class="input-group w-200px">
-                        {{-- <select name="locations[]" multiple id="locations" class="multiselect w-100">
-                            @foreach ($locations as $location)
-                                <option value="{{ $location->id }}"><span
-                                        class=" mb-0 w-35px">{{ $location->iata_code }} </span> | <span
-                                        class=" mb-0 w-30px ms-2"> {{ $location->icao_code }}</span></option>
-                            @endforeach
-                        </select> --}}
                         <select class="input rounded h-25px" id="locations" name="locations[]"
                             data-close-on-select="false" data-placeholder="Select" data-allow-clear="true"
                             multiple="multiple">
@@ -489,8 +482,8 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function(response) {
+                        $('#flash-message-container').html(response.flasher);
                         if (response.success) {
-                            // $('#flash-message-container').html(response.flasher);
                             window.location.href = "{{ url('/airline-library-index/' . $airline->id) }}";
                         }
                         $('.submitButton').prop('disabled', false);

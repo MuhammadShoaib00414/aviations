@@ -904,7 +904,7 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
             @endphp
         <div class="menu-item pt-1">
 
-            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('hr.departments.index') || request()->routeIs('hr.department-positions.index') || request()->routeIs('hr.leave-hierarchy.index') || request()->routeIs('hr.shift.index') || request()->routeIs('admin.department-postion-sep') || request()->routeIs('hr.leave.settings') || request()->routeIs('hr.attendance.settings') || request()->routeIs('hr.gender.settings.index') ? 'active' : '' }}"
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('hr.departments.index') || request()->routeIs('hr.department-positions.index') || request()->routeIs('hr.leave-hierarchy.index') || request()->routeIs('hr.shift.index') || request()->routeIs('admin.department-postion-sep') || request()->routeIs('hr.leave.settings') || request()->routeIs('hr.attendance.settings') || request()->routeIs('hr.gender.settings.index') || request()->routeIs('hr.roster.settings.index') ? 'active' : '' }}"
                 href="{{route('hr.departments.index')}}" target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
@@ -1742,15 +1742,15 @@ if($hasPermission){
                 </div>
             </div>
         </div>
-        <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0  {{ request()->routeIs('Security.GSE-List') ? 'active' : ''}}" href="{{url('/GSE-List')}}"
-                target="_blank">
-                <span class="menu-bullet ms-8">
-                    <span class="bullet bullet-dot"></span>
-                </span>
-                <span class="menu-title">Security Monitoring</span>
-            </a>
-        </div>
+        // <div class="menu-item pt-1">
+        //     <a class="menu-link border border-light pe-2 rounded-0  {{ request()->routeIs('Security.GSE-List') ? 'active' : ''}}" href="{{url('/GSE-List')}}"
+        //         target="_blank">
+        //         <span class="menu-bullet ms-8">
+        //             <span class="bullet bullet-dot"></span>
+        //         </span>
+        //         <span class="menu-title">Security Monitoring</span>
+        //     </a>
+        // </div>
         <div class="menu-item pt-1">
             <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('settings.security-dashboard.index') ? 'active' : ''}}"
              href="{{route('settings.security-dashboard.index')}}"

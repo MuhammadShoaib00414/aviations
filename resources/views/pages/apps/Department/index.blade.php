@@ -52,16 +52,19 @@
                 @endcan
 
                 @can('Leave Setting View')
-                @if (Request::is('Leave-Setting*'))
-                    <li><a href="{{ url('Leave-Setting') }}"> Leave Setting</a></li>
-                @endif    
+                    @if (Request::is('Leave-Setting*'))
+                        <li><a href="{{ url('Leave-Setting') }}"> Leave Setting</a></li>
+                    @endif
                 @endcan
-                
+
                 @if (Request::is('Attendance-Setting*'))
                     <li><a href="{{ url('Attendance-Setting') }}" class="w-225px"> Attendance Setting</a></li>
                 @endif
                 @if (Request::is('Gender-Setting*'))
                     <li><a href="{{ url('Gender-Setting') }}" class="w-200px"> Gender Setting</a></li>
+                @endif
+                @if (Request::is('Roster-Setting*'))
+                    <li><a href="{{ url('Roster-Setting') }}" class="w-200px"> Roster Setting</a></li>
                 @endif
 
             </ul>
@@ -127,32 +130,41 @@
                 </li>
             @endcan
             @can('Leave Setting View')
-            <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
+                <li class="nav-item-inner px-0" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
               {{ Request::is('Leave-Setting') ? 'active' : '' }}"
-                    href="{{ url('Leave-Setting') }}">
-                    Leave Setting
-                </a>
-            </li>
+                        href="{{ url('Leave-Setting') }}">
+                        Leave Setting
+                    </a>
+                </li>
             @endcan
             @can('Attendance Setting View')
-            <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
+                <li class="nav-item-inner px-0" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
               {{ Request::is('Attendance-Setting') ? 'active' : '' }}"
-                    href="{{ url('Attendance-Setting') }}">
-                    Attendance Setting
-                </a>
-            </li>
+                        href="{{ url('Attendance-Setting') }}">
+                        Attendance Setting
+                    </a>
+                </li>
             @endcan
             @can('Gender Setting View')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
+              {{ Request::is('Gender-Setting') ? 'active' : '' }}"
+                        href="{{ url('Gender-Setting') }}">
+                        Gender Setting
+                    </a>
+                </li>
+            @endcan
+            {{-- @can('Gender Setting View') --}}
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
-              {{ Request::is('Gender-Setting') ? 'active' : '' }}"
-                    href="{{ url('Gender-Setting') }}">
-                    Gender Setting
+              {{ Request::is('Roster-Setting') ? 'active' : '' }}"
+                    href="{{ url('Roster-Setting') }}">
+                    Roster Setting
                 </a>
             </li>
-            @endcan
+            {{-- @endcan --}}
         </ul>
     </div>
 
@@ -1356,11 +1368,7 @@
                 </div>
             </div>
         @endcan
-
     </div>
-
-
-
     <div class="modal fade" id="editDepartment" tabindex="-1" role="dialog" aria-labelledby="editDepartmentLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -1440,8 +1448,6 @@
             </div>
         </div>
     </div>
-
-
     <div class="modal fade" id="subDepartment" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -1608,9 +1614,6 @@
             </div>
         </div>
     </form>
-
-
-
     @push('scripts')
         <script type="text/javascript">
             document.addEventListener('DOMContentLoaded', function() {

@@ -9,16 +9,12 @@ use App\Models\HRM\StaffSequence;
 class EmployeeAvailabilityService
 {
     // NOT AVAILABLE EMPLOYEE
-    public function employeeNotAvailable($employee, $startDate, $endDate, $roster_services, $employeeId, $employee_name, $airport_name, $department_id)
+    public function employeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id)
     {
         $jsonData = [];
         $is_unassigned = true;
-        // Build group link
-        if (isset($roster_services) && $roster_services->count() > 0) {
-            $group = "data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}'";
-        } else {
-            $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
-        }
+  
+        $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
 
         foreach ($employee->notAvailable as $not_available) {
             if (!empty($not_available->from_date_time) && !empty($not_available->to_date_time)) {

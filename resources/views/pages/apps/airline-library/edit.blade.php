@@ -44,12 +44,6 @@
                     $selected_locations = $library->libraryLocations->pluck('location_id')->toArray();
                 @endphp
                 <div class="input-group w-200px ms-5">
-                    {{-- <select name="locations[]" multiple id="locations" class="multiselect w-100 rounded">
-                        @foreach ($locations as $location)
-                            <option {{in_array($location->id, $selected_locations)?"selected":""}} value="{{ $location->id }}"><span class=" mb-0 w-35px">{{ $location->iata_code }} </span> | <span class=" mb-0 w-30px ms-2">  {{ $location->icao_code }}</span></option>
-
-                        @endforeach
-                    </select> --}}
                     <select class="input rounded w-100" id="locations" name="locations[]" data-close-on-select="false"
                         data-placeholder="Select" data-allow-clear="true" multiple="multiple">
                         <option value="select-all">Select All</option>
@@ -201,7 +195,7 @@
                                         <option value="select-all">Select All</option>
                                         @foreach ($departments as $department)
                                             <option value="{{ $department->id }}"
-                                                {{ isset($library->readAndSign->first()->department_id) && $library->readAndSign->first()->department_id == $department->id ? 'selected' : '' }}>
+                                                {{ isset($library->department_id) && in_array($department->id, json_decode($library->department_id, true)) ? 'selected' : '' }}>
                                                 {{ $department->name }}
                                             </option>
                                         @endforeach
@@ -214,9 +208,18 @@
                                         data-placeholder="Select Position" data-close-on-select="false"
                                         data-allow-clear="true" multiple="multiple">
                                         <option value="select-all">Select All</option>
-                                        @foreach ($positions as $position)
+                                        @php
+                                            $departmentsIds =
+                                                $library->department_id != null
+                                                    ? json_decode($library->department_id)
+                                                    : [];
+                                            $filteredPositions = $positions
+                                                ->whereIn('department_id', $departmentsIds)
+                                                ->get();
+                                        @endphp
+                                        @foreach ($filteredPositions as $position)
                                             <option value="{{ $position->id }}"
-                                                {{ isset($library->readAndSign->first()->position_id) && in_array($position->id, $library->readAndSign->pluck('position_id')->toArray()) ? 'selected' : '' }}>
+                                                {{ isset($library->position_id) && in_array($position->id, json_decode($library->position_id, true)) ? 'selected' : '' }}>
                                                 {{ $position->name }}
                                             </option>
                                         @endforeach
@@ -229,7 +232,17 @@
                                         data-close-on-select="false" data-allow-clear="true" id="employeeSelect"
                                         multiple="multiple">
                                         <option value="select-all">Select All</option>
-                                        @foreach ($employees as $employee)
+                                        @php
+                                            $positionIds =
+                                                $library->position_id != null ? json_decode($library->position_id) : [];
+
+                                            // Agar position IDs hain toh filter karo, warna sab dikhao
+                                            $employeesToShow = !empty($positionIds)
+                                                ? $employees->whereIn('designation_id', $positionIds)->get()
+                                                : $employees->get();
+                                        @endphp
+
+                                        @foreach ($employeesToShow as $employee)
                                             <option value="{{ $employee->id }}"
                                                 {{ isset($library->readAndSign) && $library->readAndSign->pluck('employee_id')->contains($employee->id) ? 'selected' : '' }}>
                                                 {{ $employee->name }}
