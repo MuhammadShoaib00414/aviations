@@ -7977,6 +7977,22 @@ if (!function_exists('updateFlight')) {
     function updateFlight($flight_id, $call_function)
     {
         $flight = Flight::with('departureAirport', 'arrivalAirport')->where('id', $flight_id)->first();
+
+        $isValid = airlineHandlingAirport($flight->airline_id, $flight->departure_airport_id, $flight->arrival_airport_id);
+        if (!$isValid) {
+            \Log::info("updateFlight: Not handling flight: " . $flight->flight_info);
+            if ($call_function == "UpdateMissingData") {
+                $flight->update(['scrapper_failed' => 4]);
+            } elseif ($call_function == "UpdateFlightSTD15MinData") {
+                $flight->update(['sdt_15_min' => 4]);
+            } elseif ($call_function == "UpdateFlightSDTOneHourData") {
+                $flight->update(['sdt_one_hour' => 4]);
+            } elseif ($call_function == "UpdateFlightSDTThreeHoursData") {
+                $flight->update(['sdt_three_hours' => 4]);
+            }
+            return false;
+        }
+
         $date = $flight->flight_datetime;
         $date = Carbon::parse($date)->format('Y-m-d');
         $fi = $flight->flight_info;
@@ -13494,7 +13510,10 @@ if (!function_exists('insertCRFFlight')) {
                         $flight_info = strtoupper(substr($flight, 0, 2)) . ' ' . substr($flight, 2);
                         $airline = Airline::where('iata', $iata)->orWhere('icao', $icao)->first();
                         $airline_id = $airline->id ?? 0;
-
+                        if ($airline_id < 1) {
+                            \Log::info("Airline not available ".$flight_info);
+                            return false;
+                        }
 
                         $is_exist = Flight::where('flight_info', $flight_info)
                             ->where('flight_day', intval($my_date))

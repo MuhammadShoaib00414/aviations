@@ -1385,8 +1385,6 @@ private function calculateFlightInfo($schedule)
             $arrival_airport_id   =   $request->arrival_airport_id_main ?? '';
             $departure_airport_id   =   $request->departure_airport_id_main ?? '';
 
-
-
             if (!empty($flight_number_id)) {
                 $flight_number      =   FlightNumber::where('id', $flight_number_id)->first();
             } elseif (!empty($flight_number) && !empty($arrival_airport_id) && !empty($departure_airport_id)) {
@@ -5095,6 +5093,12 @@ private function calculateFlightInfo($schedule)
 
                 // Cache airline lookup
                 $airlineKey = $columns["l_airline_code"];
+                
+                $deletedAirline = Airline::select('id')->where('iata', $airlineKey)->orWhere('icao', $airlineKey)->onlyTrashed()->first();
+                if ($deletedAirline) {
+                    continue;
+                }
+
                 if (!isset($airlineCache[$airlineKey])) {
                     $airlineCache[$airlineKey] = getAirlineId($columns["l_airline_code"]);
                 }
