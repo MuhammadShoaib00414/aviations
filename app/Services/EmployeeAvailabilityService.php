@@ -1,0 +1,226 @@
+<?php
+
+namespace App\Services;
+
+use Carbon\Carbon;
+use Carbon\CarbonPeriod;
+use App\Models\HRM\StaffSequence;
+
+class EmployeeAvailabilityService
+{
+    // NOT AVAILABLE EMPLOYEE
+    public function employeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id)
+    {
+        $jsonData = [];
+        $is_unassigned = true;
+  
+        $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
+
+        foreach ($employee->notAvailable as $not_available) {
+            if (!empty($not_available->from_date_time) && !empty($not_available->to_date_time)) {
+                // Date-range based unavailability
+                $period = CarbonPeriod::create($startDate, $endDate);
+                foreach ($period as $date) {
+                    if (
+                        $date->format('Y-m-d') == $not_available->from_date_time ||
+                        $date->format('Y-m-d') == $not_available->to_date_time
+                    ) {
+                        $na_start = $date->copy()->setTime(0, 0, 0);
+                        $na_end = $date->copy()->setTime(23, 59, 59);
+
+                        if ($na_end->lt(Carbon::parse($startDate)) || $na_start->gt(Carbon::parse($endDate))) {
+                            continue;
+                        }
+
+                        $jsonData[] = $this->employeeNotAvailableJson(
+                            $employee,
+                            $na_start,
+                            $na_end,
+                            $group,
+                            $employeeId,
+                            $employee_name,
+                            $airport_name,
+                            $department_id
+                        );
+                        $is_unassigned = false;
+                    }
+                }
+            } else {
+                // Day-of-week based unavailability
+                $currentDay = strtolower(Carbon::parse($startDate)->format('l'));
+                if (strtolower($not_available->days) !== $currentDay) {
+                    continue;
+                }
+
+                $na_start_time = Carbon::parse($not_available->from ?? '00:00:00');
+                $na_end_time = Carbon::parse($not_available->to ?? '23:59:00');
+
+                $na_start = Carbon::parse($startDate)->setTime(
+                    $na_start_time->hour,
+                    $na_start_time->minute,
+                    $na_start_time->second
+                );
+                $na_end = Carbon::parse($endDate)->setTime(
+                    $na_end_time->hour,
+                    $na_end_time->minute,
+                    $na_end_time->second
+                );
+
+                $jsonData[] = $this->employeeNotAvailableJson(
+                    $employee,
+                    $na_start,
+                    $na_end,
+                    $group,
+                    $employeeId,
+                    $employee_name,
+                    $airport_name,
+                    $department_id
+                );
+                $is_unassigned = false;
+            }
+        }
+
+        return [$jsonData, $is_unassigned];
+    }
+
+    private function employeeNotAvailableJson($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $airport_name, $department_id)
+    {
+        return [
+            'start_date' => [
+                (string)$na_start->year,
+                $na_start->month - 1,
+                (string)$na_start->day,
+                (string)$na_start->hour,
+                $na_start->minute,
+                0
+            ],
+            'end_date' => [
+                (string)$na_end->year,
+                $na_end->month - 1,
+                (string)$na_end->day,
+                (string)$na_end->hour,
+                $na_end->minute,
+                0
+            ],
+            "group" => "<a {$group} class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+            'className' => "not-available",
+            'content' => "<div id='employee-{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' 
+                data-name='{$employee_name}' data-leave='NOT AVAILABLE' 
+                data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' 
+                data-rmks='-' data-airline='' class='row fw-flight-item' >
+                <div class='col-12 flightStandard'>
+                    <span class='staff_watch_box_center_100'>NOT AVAILABLE</span>
+                </div>
+            </div>"
+        ];
+    }
+
+    // LEAVE EMPLOYEE
+    public function employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name)
+    {
+        $jsonData = [];
+        $is_unassigned = true;
+
+        foreach ($employee->leaves as $leave) {
+            $leaveStart = Carbon::parse($leave->start_date);
+            $leaveEnd   = Carbon::parse($leave->end_date);
+
+            // Ensure the leave window fits within our requested range
+            $leaveStart = $leaveStart->greaterThan($startDate) ? $leaveStart : $startDate;
+            $leaveEnd   = ($leaveEnd->lessThan($endDate) ? $leaveEnd : $endDate)->setTime(23, 59, 0);
+
+            if ($leaveStart <= $leaveEnd) {
+                $jsonData[] = [
+                    'start_date' => [
+                        $leaveStart->year,
+                        $leaveStart->month - 1,
+                        $leaveStart->day,
+                        0,
+                        0,
+                        0
+                    ],
+                    'end_date' => [
+                        $leaveEnd->year,
+                        $leaveEnd->month - 1,
+                        $leaveEnd->day,
+                        23,
+                        59,
+                        0
+                    ],
+                    "group" => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href="
+                        . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+                    'className' => "leave",
+                    'content' => "<div class='row fw-flight-item' 
+                                        data-location='{$airport_name}' 
+                                        data-staff='{$employee_name}' 
+                                        data-leave='DAY OFF' 
+                                        data-from='{$leave->start_date} 00:00:00' 
+                                        data-to='{$leave->end_date} 23:59:00' 
+                                        data-rmks='{$leave->leave_reason}' 
+                                        data-airline=''>
+                                        <div class='col-12 flightStandard'>
+                                            <span class='staff_watch_box_center_100'>LEAVE</span>
+                                        </div>
+                                    </div>"
+                ];
+            }
+            $is_unassigned = false;
+        }
+        return [$jsonData, $is_unassigned];
+    }
+
+    // DAY OFF EMPLOYEE
+    public function employeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id)
+    {
+        $jsonData = [];
+        $is_unassigned = true;
+
+        if ($employee->offDays && !empty($employee->offDays->off_days)) {
+            $offDays = $employee->offDays->off_days;
+
+            $period = CarbonPeriod::create($startDate, $endDate);
+            foreach ($period as $date) {
+                $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
+
+                if (in_array($date->format('l'), $offDays)) {
+                    $na_start = $date->copy()->setTime(0, 0, 0);
+                    $na_end = $date->copy()->setTime(23, 59, 59);
+
+                    $jsonData[] = [
+                        'start_date' => [
+                            (string)$na_start->year,
+                            $na_start->month - 1,
+                            (string)$na_start->day,
+                            (string)$na_start->hour,
+                            $na_start->minute,
+                            0
+                        ],
+                        'end_date' => [
+                            (string)$na_end->year,
+                            $na_end->month - 1,
+                            (string)$na_end->day,
+                            (string)$na_end->hour,
+                            $na_end->minute,
+                            0
+                        ],
+                        "group" => "<a {$group} class='color-green' target='_blank' href="
+                            . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+                        'className' => "day_off",
+                        'content' => "<div id='employee-{$employee->id}' data-item='employee' 
+                                    data-location='{$airport_name}' data-department_id='{$department_id}' 
+                                    data-name='{$employee_name}' data-leave='OFF DAY' 
+                                    data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' 
+                                    data-rmks='-' data-airline='' class='row fw-flight-item' onclick='openModal(this)'>
+                                    <div class='col-12 flightStandard'>
+                                        <span class='staff_watch_box_center_100'>OFF DAY</span>
+                                    </div>
+                                </div>"
+                    ];
+                    $is_unassigned = false;
+                }
+            }
+        }
+
+        return [$jsonData, $is_unassigned];
+    }
+}
