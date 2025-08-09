@@ -4557,8 +4557,8 @@ class StaffWatchController extends Controller
         // // $this->informationSlaBar($airportId, $date);
         $this->fitLeftData($airportId, $date, $department);
         $this->reassignSpecificRowsToNewSequences($airportId, $date, $department);
-        $this->generateTravelTimeForRows($airportId, $date, $department);
         $this->makingBreakTime($airportId, $date, $department);
+        $this->generateTravelTimeForRows($airportId, $date, $department);
 
         $this->generateBreaksForRows($airportId, $date, $department);
 
