@@ -99,7 +99,7 @@
                                     {{ \Carbon\Carbon::parse($log->created_at)->format('Y-m-d H:i') }}</td>
                                 <td class="text-center">
                                     <span
-                                        class="label {{ $log->event == 'login' ? 'label-success' : 'label-danger' }} rounded text-center p-1 text-light fw-normal">
+                                        class="label {{ $log->event == 'login' ? 'label-success' : 'label-danger' }} rounded text-center p-1 text-light fw-normal d-inline-block w-45px">
                                         {{ ucfirst($log->event) }}
                                     </span>
                                 </td>
@@ -283,7 +283,7 @@
             <div class="table-responsive">
 
                 <table class="table tableStandard mt-2" id="PageLogTable">
-                    <thead class="h-20px">
+                    <thead>
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5">No</th>
                             <th class="text-center align-middle text-nowrap px-5">Name</th>
