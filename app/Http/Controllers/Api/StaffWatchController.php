@@ -276,7 +276,7 @@ class StaffWatchController extends Controller
             }
 
             if ($employee->notAvailable->count() > 0) {
-                list($naData, $is_unassigned) = $this->employeeAvailabilityService->employeeNotAvailable($employee, $startDate, $endDate, $roster_services, $employeeId, $employee_name, $airport_name, $department_id);
+                list($naData, $is_unassigned) = $this->employeeAvailabilityService->employeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
                 $jsonData = array_merge($jsonData, $naData);
             }
 
@@ -1463,7 +1463,6 @@ class StaffWatchController extends Controller
                     $employee,
                     $startDate,
                     $endDate,
-                    $roster_services,
                     $employeeId,
                     $employee_name,
                     $airport_name,
