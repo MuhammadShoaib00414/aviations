@@ -182,7 +182,7 @@
                                             <tr>
                                                 <td>{{ $i++ }}</td>
                                                 <td>
-                                                    <div class="seeApproval text-light text-center rounded w-75px fs-8"
+                                                    <div class="seeApproval text-light text-center rounded w-75px fs-8 cursor-pointer"
                                                         data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                                         data-leave-id="{{ $leave->id }}">
                                                         See Approval
@@ -254,7 +254,7 @@
                                             <tr>
                                                 <td>{{ $i++ }}</td>
                                                 <td>
-                                                    <div class="seeApproval text-center text-light rounded w-75px fs-8"
+                                                    <div class="seeApproval text-center text-light rounded w-75px fs-8 cursor-pointer"
                                                         data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                                         data-leave-id="{{ $leave->id }}">
                                                         See Approval
@@ -542,7 +542,7 @@
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td>
-                                        <div class="seeApproval text-center text-light rounded w-75px fs-8"
+                                        <div class="seeApproval text-center text-light rounded w-75px fs-8 cursor-pointer"
                                             data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                             data-leave-id="{{ $leave->id }}">
                                             See Approval
@@ -716,7 +716,7 @@
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td>
-                                        <div class="seeApproval text-light rounded w-75px fs-8"
+                                        <div class="seeApproval text-light rounded w-75px fs-8 cursor-pointer"
                                             data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                             data-leave-id="{{ $leave->id }}">
                                             See Approval
@@ -818,7 +818,7 @@
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>
-                                            <div class="seeApproval text-light text-center rounded w-75px fs-8"
+                                            <div class="seeApproval text-light text-center rounded w-75px fs-8 cursor-pointer"
                                                 data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                                 data-leave-id="{{ $leave->id }}">
                                                 See Approval
@@ -876,7 +876,7 @@
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>
-                                            <div class="seeApproval text-light text-center rounded w-75px fs-8"
+                                            <div class="seeApproval text-light text-center rounded w-75px fs-8 cursor-pointer"
                                                 data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                                 data-leave-id="{{ $leave->id }}">
                                                 See Approval
@@ -1067,7 +1067,7 @@
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>
-                                            <div class="seeApproval text-center text-light rounded w-75px fs-8"
+                                            <div class="seeApproval text-center text-light rounded w-75px fs-8 cursor-pointer"
                                                 data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                                 data-leave-id="{{ $leave->id }}">
                                                 See Approval
@@ -1122,7 +1122,7 @@
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>
-                                            <div class="seeApproval text-center text-light rounded w-75px fs-8"
+                                            <div class="seeApproval text-center text-light rounded w-75px fs-8 cursor-pointer"
                                                 data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                                 data-leave-id="{{ $leave->id }}">
                                                 See Approval
@@ -1286,7 +1286,7 @@
                                     <td>{{ $i++ }}</td>
                                     <td>
 
-                                        <div class="seeApproval text-center text-light rounded w-75px fs-8"
+                                        <div class="seeApproval text-center text-light rounded w-75px fs-8 cursor-pointer"
                                             data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                             data-leave-id="{{ $leaveApproval->id }}">
                                             See Approval
@@ -1441,7 +1441,7 @@
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td>
-                                        <div class="seeApproval text-center text-light rounded w-75px fs-8"
+                                        <div class="seeApproval text-center text-light rounded w-75px fs-8 cursor-pointer"
                                             data-bs-toggle="modal" data-bs-target="#userApprovalDetails"
                                             data-leave-id="{{ $leave->id }}">
                                             See Approval

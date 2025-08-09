@@ -130,37 +130,37 @@
                         <tbody>
                             <tr>
                                 <td></td>
-                                <td>
-                                    <h5>Filters:</h5>
-                                    <div>
-                                        <h5>Locations:</h5>
+                            <td>
+                                    <h6>Filters:</h6>
+                                    <div class="d-flex">
+                                        <div class="me-3 fw-bold">Locations:</div>
                                         @if (!empty($LocationNames))
                                             @foreach ($LocationNames as $name)
-                                                <div>{{ $name }}</div>
+                                                <div class="me-2">{{ $name }}</div>
                                             @endforeach
 
                                         @endif
                                     </div>
-                                    <div>
-                                        <h5>Department:</h5>
+                                    <div class="d-flex">
+                                        <div class="me-3 fw-bold">Department:</div>
                                         @if (!empty($departments))
                                             @foreach ($departments as $department)
-                                                <div>{{ $department }}</div>
+                                                <div class="me-2">{{ $department }}</div>
                                             @endforeach
                                         @endif
                                     </div>
-                                    <div>
-                                        <h5>Positions:</h5>
+                                    <div class="d-flex w-400px flex-wrap">
+                                        <div class="me-3 fw-bold">Positions:</div>
                                         @if (!empty($positions))
                                             @foreach ($positions as $position)
-                                                <div>{{ $position }}</div>
+                                                <div class="me-2 ">{{ $position }}</div>
                                             @endforeach
                                         @endif
                                     </div>
-                                    <div>
-                                        <h5>Created By:</h5>
-                                        <h6>{{ $createdBy != null ? $createdBy : '' }}
-                                        </h6>
+                                    <div class="d-flex">
+                                        <div class="me-3 fw-bold">Created By:</div>
+                                        <div>{{ $createdBy != null ? $createdBy : '' }}
+                                        </div>
                                     </div>
                                 </td>
                                 <td></td>
@@ -319,7 +319,7 @@
                     },
                 ],
                 initComplete: function() {
-                    
+
                     const $tableWrapper = $('#filterTable').closest(
                         '.dataTables_wrapper');
                     const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
