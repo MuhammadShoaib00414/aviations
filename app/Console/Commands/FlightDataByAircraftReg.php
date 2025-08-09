@@ -31,10 +31,10 @@ class FlightDataByAircraftReg extends Command
     {
         $h_airports =   Airport::where('handling_airport', 1)->pluck('id')->toArray();
         $flight     =   Flight::where('is_processed', 0)
-            ->select('id','flight_info','flight_datetime')
-            ->whereNotNull('airline_id')
-            ->whereNotNull('departure_airport_id')
-            ->whereNotNull('arrival_airport_id')
+            ->select('id','flight_info','flight_datetime','airline_id','departure_airport_id','arrival_airport_id')
+            ->where('airline_id','>',0)
+            ->where('departure_airport_id','>',0)
+            ->where('arrival_airport_id','>',0)
             ->whereDate('flight_datetime', Carbon::today())
             ->where(function ($query) use ($h_airports) {
                 $query->whereIn('departure_airport_id', $h_airports)
@@ -44,8 +44,22 @@ class FlightDataByAircraftReg extends Command
             ->orderBy('flight_datetime', 'ASC')
             ->first();
         if($flight && function_exists('getFlightDataByAircraftReg')) {
-            Log::info("Starting create flight using FlightDataByAircraftReg: ".$flight->id.' '.$flight->flight_info);
-            getFlightDataByAircraftReg($flight->id);
+            $airline_id = $flight->airline_id;
+            $departure_airport_id = $flight->departure_airport_id;
+            $arrival_airport_id = $flight->arrival_airport_id;
+            $isValid = airlineHandlingAirport($airline_id, $departure_airport_id, $arrival_airport_id);
+            if ($isValid) {
+                \Log::info("Starting create flight using FlightDataByAircraftReg: ".$flight->id.' '.$flight->flight_info);
+                getFlightDataByAircraftReg($flight->id);
+            } else {
+                \Log::info("No handling flight. (Auto Removed): ".$flight->id.' '.$flight->flight_info);
+                $flight->update([
+                    'status'    =>  'Removed',
+                    'removal_reason'    =>  'No handling flight. (Auto Removed)',
+                ]);
+                \App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->delete();
+                $flight->delete();
+            }
         }
         
         // if (config('app.url') == "https://dh.avsysdev.com") {
