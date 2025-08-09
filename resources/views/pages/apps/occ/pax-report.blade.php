@@ -39,7 +39,7 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">OCC</a></li>
+                <li><a href="#">Operations</a></li>
                 <li><a href="#" class="secondStep">Pax Report</a></li>
             </ul>
         </div>
@@ -594,7 +594,7 @@
                 });
 
 
-                // Initialize the multiselect for Airline 
+                // Initialize the multiselect for Airline
 
                 $('#airline_id').select2({
                     dropdownAutoWidth: true,
