@@ -4553,7 +4553,6 @@ class StaffWatchController extends Controller
         $this->rowForlofo($airportId, $date);
 
         // $this->moveLofosToOneRow($airportId, $date, $department);
-        // $this->updateTotalHoursByRow($airportId, $date);
 
         // // $this->informationSlaBar($airportId, $date);
         $this->fitLeftData($airportId, $date, $department);
@@ -4564,6 +4563,7 @@ class StaffWatchController extends Controller
         $this->generateBreaksForRows($airportId, $date, $department);
 
         $this->rearrangeRowsBySlaTimeIn($airportId, $date, $department);
+        $this->updateTotalHoursByRow($airportId, $date);
 
         return response()->json([
             'message' => 'Staff sequences assigned to rows without overlaps ()',

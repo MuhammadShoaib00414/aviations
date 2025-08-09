@@ -418,6 +418,40 @@
         </div>
     </div>
 </div>
+
+<!-- Unassigned Rows Modal -->
+<div class="modal fade" id="unassignedModal" tabindex="-1" role="dialog" aria-labelledby="unassignedModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="unassignedModalLabel">Unassigned Rows</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>The following rows could not be assigned:</p>
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Row</th>
+                            <th>Total Hours</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody id="unassignedRowsBody">
+                        <!-- Data will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 {{-- <div class="modal fade" id="confirmDialog" ttabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
@@ -707,13 +741,19 @@
                             );
                             if (response.unassigned_rows && response.unassigned_rows.length >
                                 0) {
-                                let alertMessage =
-                                    "The following rows could not be assigned:\n\n";
+                                let rowsHtml = '';
                                 response.unassigned_rows.forEach(function(row) {
-                                    alertMessage +=
-                                        `Row: ${row.row}, Hours: ${row.total_hours}, Reason: ${row.reason}\n`;
+                                    rowsHtml += `
+                                          <tr>
+                                              <td>${row.row}</td>
+                                              <td>${row.total_hours}</td>
+                                              <td>${row.reason}</td>
+                                          </tr>
+                                      `;
                                 });
-                                alert(alertMessage);
+
+                                $('#unassignedRowsBody').html(rowsHtml);
+                                $('#unassignedModal').modal('show');
                             }
                         },
                         error: function(xhr, status, error) {
@@ -1514,52 +1554,30 @@
                     stopScrolling();
                 }
             });
-// function showCustomConfirm(message, callback) {
-//     const dialog = document.getElementById('confirmDialog');
-//     const overlay = document.getElementById('overlay');
-//     const msgBox = document.getElementById('confirmMessage');
-//     const yesBtn = document.getElementById('yesBtn');
-//     const noBtn = document.getElementById('noBtn');
 
-//     msgBox.innerText = message;
-//     dialog.style.display = 'block';
-//     overlay.style.display = 'block';
+            function showCustomConfirm(message, callback) {
+                const messageBox = document.getElementById('confirmModalMessage');
+                const yesBtn = document.getElementById('confirmYesBtn');
+                const noBtn = document.getElementById('confirmNoBtn');
 
-//     yesBtn.onclick = function() {
-//         dialog.style.display = 'none';
-//         overlay.style.display = 'none';
-//         callback(true);
-//     };
+                messageBox.innerText = message;
 
-//     noBtn.onclick = function() {
-//         dialog.style.display = 'none';
-//         overlay.style.display = 'none';
-//         callback(false);
-//     };
-// }
-function showCustomConfirm(message, callback) {
-    const messageBox = document.getElementById('confirmModalMessage');
-    const yesBtn = document.getElementById('confirmYesBtn');
-    const noBtn = document.getElementById('confirmNoBtn');
+                const modal = new bootstrap.Modal(document.getElementById('confirmModal'), {
+                    backdrop: 'static',
+                    keyboard: false
+                });
 
-    messageBox.innerText = message;
+                modal.show();
 
-    const modal = new bootstrap.Modal(document.getElementById('confirmModal'), {
-        backdrop: 'static',
-        keyboard: false
-    });
+                yesBtn.onclick = function() {
+                    modal.hide();
+                    callback(true);
+                };
 
-    modal.show();
-
-    yesBtn.onclick = function () {
-        modal.hide();
-        callback(true);
-    };
-
-    noBtn.onclick = function () {
-        callback(false);
-    };
-}
+                noBtn.onclick = function() {
+                    callback(false);
+                };
+            }
             document.addEventListener("mouseup", () => {
                 if (isDragging && activeElement) {
                     stopScrolling(); // 🔧 Ensure scroll stops
@@ -1619,27 +1637,6 @@ function showCustomConfirm(message, callback) {
                                 type: "POST",
                                 url,
                                 data: commonPayload,
-                                // success: function(response) {
-                                //     if (response.success) {
-                                //         const inputDate = $(".dateFilter").val();
-                                //         const airlines = $('#airline').val();
-                                //         const airport = $('#airport').val();
-                                //         customMethodDrag(inputDate, airlines, airport);
-                                //         renderFlasher(
-                                //             'success', // Type (success/error/warning/info)
-                                //             'Success', // Title
-                                //             `${response.message}` // Message
-                                //         );
-                                //     } else {
-                                //         // toastr.error(`${response.message}`);
-                                //             renderFlasher(
-                                //             'warning', // Type (success/error/warning/info)
-                                //             'Warning', // Title
-                                //             `${response.message}` // Message
-                                //         );
-                                //     }
-                                //     $('#loader').hide();
-                                // }
                                 success: function(response) {
                                     if (response.success) {
                                         const inputDate = $(".dateFilter").val();
@@ -1649,47 +1646,77 @@ function showCustomConfirm(message, callback) {
                                         renderFlasher('success', 'Success',
                                             `${response.message}`);
                                     } else if (response.warning) {
-                                            showCustomConfirm(response.message, function(confirmed) {
-                                            if (confirmed){
-                                            // User clicked YES -> force the request
-                                            commonPayload.force = true;
+                                        showCustomConfirm(response.message, function(
+                                            confirmed) {
+                                            if (confirmed) {
+                                                // User clicked YES -> force the request
+                                                commonPayload.force = true;
 
-                                            $.ajax({
-                                                type: "POST",
-                                                url,
-                                                data: commonPayload,
-                                                success: function(response) {
-                                                    if (response.success) {
-                                                        const inputDate = $(".dateFilter").val();
-                                                        const airlines = $('#airline').val();
-                                                        const airport = $('#airport').val();
-                                                        customMethodDrag(inputDate,airlines, airport);
-                                                        renderFlasher('success',
-                                                            'Success',
-                                                            `${response.message}`
-                                                        );
-                                                    } else {
-                                                        renderFlasher('error','Error',`${response.message}`);
+                                                $.ajax({
+                                                    type: "POST",
+                                                    url,
+                                                    data: commonPayload,
+                                                    success: function(
+                                                        response) {
+                                                        if (response
+                                                            .success) {
+                                                            const
+                                                                inputDate =
+                                                                $(
+                                                                    ".dateFilter"
+                                                                )
+                                                                .val();
+                                                            const airlines =
+                                                                $(
+                                                                    '#airline'
+                                                                )
+                                                                .val();
+                                                            const airport =
+                                                                $(
+                                                                    '#airport'
+                                                                )
+                                                                .val();
+                                                            customMethodDrag
+                                                                (inputDate,
+                                                                    airlines,
+                                                                    airport
+                                                                );
+                                                            renderFlasher(
+                                                                'success',
+                                                                'Success',
+                                                                `${response.message}`
+                                                            );
+                                                        } else {
+                                                            renderFlasher(
+                                                                'error',
+                                                                'Error',
+                                                                `${response.message}`
+                                                            );
+                                                        }
+                                                        $('#loader').hide();
+                                                    },
+                                                    error: function() {
+                                                        toastr.error(
+                                                            "Error",
+                                                            "Service Doesnot Match",
+                                                            'Error');
+                                                        $('#loader').hide();
+                                                        $("#btn_go_to_date")
+                                                            .click();
                                                     }
-                                                    $('#loader').hide();
-                                                },
-                                                error: function() {
-                                                    toastr.error("Error",
-                                                        "Service Doesnot Match",
-                                                        'Error');
-                                                    $('#loader').hide();
-                                                    $("#btn_go_to_date").click();
-                                                }
-                                            });
-                                        } else {
-                                            // renderFlasher('error', 'Cancelled',
-                                            //     'Operation cancelled by user.');
-                                            const inputDate = $(".dateFilter").val();
-                                            const airlines = $('#airline').val();
-                                            const airport = $('#airport').val();
-                                            customMethodDrag(inputDate, airlines, airport);
-                                            $('#loader').hide();
-                                        }})
+                                                });
+                                            } else {
+                                                // renderFlasher('error', 'Cancelled',
+                                                //     'Operation cancelled by user.');
+                                                const inputDate = $(".dateFilter")
+                                                    .val();
+                                                const airlines = $('#airline').val();
+                                                const airport = $('#airport').val();
+                                                customMethodDrag(inputDate, airlines,
+                                                    airport);
+                                                $('#loader').hide();
+                                            }
+                                        })
                                     } else {
                                         renderFlasher('error', 'Error', `${response.message}`);
                                         $('#loader').hide();
