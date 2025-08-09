@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class ZoneSeating extends Model
 {
     use HasFactory;
+    
 
     protected $fillable = [
         'oa',

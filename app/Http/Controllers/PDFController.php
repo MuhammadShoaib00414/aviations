@@ -15,7 +15,7 @@ use App\Services\FlightDataService;
 // use App\Models\FlightCommPDF;
 use App\Models\TRC;
 use App\Models\Admin\Messages;
-use App\Models\FlightCommPDF;   
+use App\Models\FlightCommPDF;
 use App\Models\Messages as ModelsMessages;
 use App\Models\Psm;
 use App\Models\PsmDetail;
@@ -25,6 +25,7 @@ use Barryvdh\DomPDF\Facade\Pdf as DomPDF;
 use Illuminate\Log\Logger;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use App\Models\ZoneSeating;
 
 
 class PDFController extends Controller
@@ -40,11 +41,12 @@ class PDFController extends Controller
     public function index()
     {
 
-        $flightCommPDFs = FlightCommPDF::latest()->limit(1)->get();
-
-        // Pass the data to the view
-        return view('pages.apps.hr-module.staff-roaster.upload-pdf', compact('flightCommPDFs'));
-
+        $appUrl = env('APP_URL');
+       
+        if ($appUrl == 'https://staging.avsysdev.com') {
+            $flightCommPDFs = FlightCommPDF::latest()->limit(1)->get();
+            return view('pages.apps.hr-module.staff-roaster.upload-pdf', compact('flightCommPDFs'));
+        }
     }
 
     public function upload(Request $request)
@@ -118,14 +120,12 @@ class PDFController extends Controller
 
     public function saveFlightData(array $flightData)
     {
+        // dd($flightData);
         $flightData = array_filter($flightData);
-        
         // Check if flight_id exists
         if (!empty($flightData['flight_id'])) {
             // Try to find existing FlightCommPDF record
             $existingRecord = FlightCommPDF::where('flight_id', $flightData['flight_id'])->first();
-
-
             $UpdateFlight = Flight::where('id', $flightData['flight_id'])->first();
 
             $UpdateFlight['crew'] = $flightData['crew'] ?? null;
@@ -134,12 +134,12 @@ class PDFController extends Controller
             if ($existingRecord) {
                 // Update existing record
                 $existingRecord->update($flightData);
-                $flightCommRecord = $existingRecord;
+                $existingRecord;
             } else {
                 // Create new record
-                $flightCommRecord = FlightCommPDF::create($flightData);
+                FlightCommPDF::create($flightData);
             }
-            
+
             // Map the relevant data for TRC table
             $trcData = [
                 'flight_id' => $flightData['flight_id'],
@@ -150,14 +150,14 @@ class PDFController extends Controller
                 'mtow' => $flightData['mtow'] ?? null,
                 'rtow' => null, // Not found in FlightCommPDF data
                 'eet' => $flightData['eet'] ?? null,
-                'taxi' => $flightData['smlaa_taxi_fuel'] ?? null,
+                'taxi' => $flightData['taxi_fuel'] ?? null,
                 'tof_fuel' => $flightData['take_off_fuel'] ?? null,
                 'trip' => $flightData['trip_fuel'] ?? null
             ];
-            
+
             // Try to find existing TRC record
             $trc = TRC::where('flight_id', $flightData['flight_id'])->first();
-            
+
             if ($trc) {
                 // Update existing record
                 $trc->update(array_filter($trcData));
@@ -165,11 +165,25 @@ class PDFController extends Controller
                 // Create new record
                 TRC::create(array_filter($trcData));
             }
-            
-            
+
+            $zoneData = [
+                'flight_id' => $flightData['flight_id'],
+                'oa' => $flightData['zone_seat_a'] ?? null,
+                'ob' => $flightData['zone_seat_b'] ?? null,
+                'oc' => $flightData['zone_seat_c'] ?? null,
+            ];
+
+            $zone = ZoneSeating::where('flight_id', $flightData['flight_id'])->first();
+            if ($zone) {
+                $zone->update(array_filter($zoneData));
+            } else {
+                ZoneSeating::create($zoneData);
+            }
+
+
             return back()->with('success', 'Flight data saved and updated successfully');
         }
-        
+
         // If no flight_id, create new FlightCommPDF record without TRC
         FlightCommPDF::create($flightData);
         return back()->with('success', 'Flight data saved without flight ID');
@@ -198,11 +212,11 @@ class PDFController extends Controller
                 ], 404);
             }
         }
-       
+
         if ($this->containsLoadsheetHeader($pdfText)) {
             $parsedData = $this->flightDataService->parseFlightData($pdfText);
-            
-           
+
+
             // Check if flight info matches
             if ($flight_id) {
                 $validation = $this->validateFlightInfo($parsedData, $flight);
@@ -214,14 +228,14 @@ class PDFController extends Controller
                 }
                 $parsedData['flight_id'] = $flight_id;
             }
-            
+
             $this->saveFlightData($parsedData);
             return response()->json($parsedData);
         }
-        
+
         if ($this->containsLoadsheetInfo($pdfText)) {
             $parsedData = $this->flightDataService->parseLoadSheetInfo($pdfText);
-            
+
             // Check if flight info matches
             if ($flight_id) {
                 $validation = $this->validateFlightInfo($parsedData, $flight);
@@ -233,14 +247,14 @@ class PDFController extends Controller
                 }
                 $parsedData['flight_id'] = $flight_id;
             }
-            
+
             $this->saveFlightData($parsedData);
             return response()->json($parsedData);
         }
-        
+
         if ($this->containsLoadinginstruction($pdfText)) {
             $parsedData = $this->flightDataService->parseLoadinginstruction($pdfText);
-            
+
             // Check if flight info matches
             if ($flight_id) {
                 $validation = $this->validateFlightInfo($parsedData, $flight);
@@ -252,11 +266,11 @@ class PDFController extends Controller
                 }
                 $parsedData['flight_id'] = $flight_id;
             }
-            
+
             $this->saveFlightData($parsedData);
             return response()->json($parsedData);
         }
-        
+
         return back()->with('error', 'LOADING INSTRUCTION/REPORT not found');
         // return response()->json(['error' => 'L O A D S H E E T not found'], 404);
     }
@@ -295,10 +309,11 @@ class PDFController extends Controller
      * @param Flight $flight The flight record to validate against
      * @return bool
      */
-        private function validateFlightInfo(array $parsedData, Flight $flight): array
+    private function validateFlightInfo(array $parsedData, Flight $flight): array
     {
+ 
         $flightNumber = str_replace(' ', '', $flight->flight_info);
-        
+
         // Check flight number if available
         if (!empty($parsedData['flight'])) {
             if ($flightNumber !== $parsedData['flight']) {
@@ -986,7 +1001,7 @@ class PDFController extends Controller
 
     private function getUniqueFlightIds()
     {
-        return Messages::select('flight_id')->whereIn('message_type', ['CPM','UCM'])->distinct()->pluck('flight_id');
+        return Messages::select('flight_id')->whereIn('message_type', ['CPM', 'UCM'])->distinct()->pluck('flight_id');
         // ->distinct()
     }
 
@@ -1005,19 +1020,26 @@ class PDFController extends Controller
         $uniqueFlightIds = $this->getUniqueFlightIds();
         // dd($uniqueFlightIds);
         // Retrieve CPM data for the selected flight_id (if provided)
-        $cpmData = CpmParsedMessage::with('details')->where('flight_id','=',$flight_id)
+        $cpmData = CpmParsedMessage::with('details')->where('flight_id', '=', $flight_id)
             // ->when($flight_id, fn($query) => $query->where('flight_id', $flight_id))
             ->get();
 
-        $uCMData = UCMMessage::with('uldMovements')->where('flight_id','=',$flight_id)->get();    
+        $uCMData = UCMMessage::with('uldMovements')->where('flight_id', '=', $flight_id)->get();
 
         $aircraftTypes = [
-            'Boeing 737', 'Boeing 747', 'Boeing 777', 'Boeing 787',
-            'Airbus A320', 'Airbus A330', 'Airbus A350', 'Airbus A380',
-            'Embraer E190', 'Bombardier CRJ900'
+            'Boeing 737',
+            'Boeing 747',
+            'Boeing 777',
+            'Boeing 787',
+            'Airbus A320',
+            'Airbus A330',
+            'Airbus A350',
+            'Airbus A380',
+            'Embraer E190',
+            'Bombardier CRJ900'
         ];
 
-        return view('partials.widgets.custom.cpm_data_parse_view', compact('cpmData','uCMData', 'uniqueFlightIds', 'flight_id','aircraftTypes'));
+        return view('partials.widgets.custom.cpm_data_parse_view', compact('cpmData', 'uCMData', 'uniqueFlightIds', 'flight_id', 'aircraftTypes'));
     }
 
 }
