@@ -1107,6 +1107,7 @@ class FlightCommController extends Controller
 
     public function attach_send(Request $request, FlightChatNotifier $notifier)
     {
+      
         if ($request->hasFile('file')) {
             $file = $request->file('file');
             $type = $request->type;
@@ -1163,11 +1164,40 @@ class FlightCommController extends Controller
                 $parser = new Parser();
                 $pdf = $parser->parseFile($pdfFilePath);
                 $pdfText = $pdf->getText();
-
+               
                 // Extract flight number from PDF (using the same logic as PDFController)
                 $parsedData = app(FlightDataService::class)->parseFlightData($pdfText);
-
-                // Compare flight numbers
+                
+                // Validate flight date from PDF matches flight datetime
+                if (!empty($parsedData['flight_date']) && !empty($flight->flight_datetime)) {
+                    // Parse PDF date format (e.g., "02AUG25" to date)
+                    $pdfDate = $parsedData['flight_date'];
+                    try {
+                        // Convert PDF date format like "02AUG25" to Carbon date
+                        $pdfDateTime = \Carbon\Carbon::createFromFormat('dMy', $pdfDate);
+                        $flightDateTime = \Carbon\Carbon::parse($flight->flight_datetime);
+                        
+                        // Compare only the date part (ignore time)
+                        if (!$pdfDateTime->isSameDay($flightDateTime)) {
+                            // Delete the uploaded files
+                            @unlink($pdfFilePath);
+                            @unlink(public_path($destinationPath . $file_name));
+                            
+                            // Delete the chat record
+                            $chat->delete();
+                            
+                            return response()->json([
+                                'error' => true,
+                                'message' => "PDF date does not match flight date",
+                                'showToast' => true
+                            ], 400);
+                        }
+                    } catch (\Exception $e) {
+                        // If date parsing fails, log but continue (don't block the upload)
+                        \Log::warning('Failed to parse flight date from PDF: ' . $pdfDate);
+                    }
+                }
+                
                 $flightNumber = str_replace(' ', '', $flight->flight_info);
                 if (!empty($parsedData['flight']) && $flightNumber !== $parsedData['flight']) {
                     // Delete the uploaded files
@@ -1179,7 +1209,15 @@ class FlightCommController extends Controller
 
                     return response()->json([
                         'error' => true,
-                        'message' => "Flight number mismatch! PDF is for flight {$parsedData['flight']}, but you're trying to attach it to flight {$flightNumber}",
+                        'message' => "PDF does not match this flight",
+                       'showToast' => true
+                    ], 400);
+                }
+
+                if($parsedData['file_type'] == 'LOADSHEET' && $request->type != 'Lds'){
+                    return response()->json([
+                        'error' => true,
+                        'message' => "Select the correct Flight type",
                         'showToast' => true
                     ], 400);
                 }
