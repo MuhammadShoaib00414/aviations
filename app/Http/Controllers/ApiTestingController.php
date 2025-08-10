@@ -888,9 +888,14 @@ PX180";
 
         // foreach ($airlines as $key => $airline) {
           
-            /*$flight_numbers = FlightNumber::where('airline_id','<>',93)
+            /*$flight_numbers = FlightNumber::whereNull('departure_airport_id')
+                ->orWhere('departure_airport_id',0)
+                ->orWhere('departure_airport_id','=','')
+                ->orWhereNull('arrival_airport_id')
+                ->orWhere('arrival_airport_id',0)
+                ->orWhere('arrival_airport_id','=','')
                 ->withTrashed()
-                ->limit(20)
+                // ->limit(20)
                 ->get();
             if (isset($flight_numbers) && count($flight_numbers) > 0) {
                 foreach ($flight_numbers as $key => $flight_number) {
@@ -912,12 +917,20 @@ PX180";
                     }
                     $flight_number->forceDelete();
                 }
-            }*/ 
+            } 
+            die();*/
 
             // else {
-                $flights = Flight::where('airline_id','<>',93)->get();
+                $flights = Flight::whereNull('departure_airport_id')
+                ->orWhere('departure_airport_id',0)
+                ->orWhere('departure_airport_id','=','')
+                ->orWhereNull('arrival_airport_id')
+                ->orWhere('arrival_airport_id',0)
+                ->orWhere('arrival_airport_id','=','')
+                // ->limit(20)
+                ->withTrashed()
+                ->get();
                 if (isset($flights) && count($flights) > 0) {
-                    dd($flights);
                     foreach ($flights as $key => $flight) {
                         \App\Models\Admin\CrawlerHistory::where('flight_id',$flight->id)->delete();
                         \App\Models\Admin\FlightDataApiResponse::where('flight_id',$flight->id)->delete();
