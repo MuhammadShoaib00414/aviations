@@ -322,8 +322,9 @@
                 Publish
             </button>
 
-            <button id="" type="button"
-                class="submitButton h-30px submitButton-info d-flex justify-content-center align-items-center ms-1 me-0 w-100px">
+            <button type="button"
+                class="submitButton h-30px submitButton-info d-flex justify-content-center align-items-center ms-1 me-0 w-100px"
+                data-bs-toggle="modal" data-bs-target="#empDetailsModal">
                 Emp Details
             </button>
         </div>
@@ -446,6 +447,34 @@
     </div>
 </div>
 
+<!-- Modal -->
+<div class="modal fade" id="empDetailsModal" tabindex="-1" aria-labelledby="empDetailsModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="empDetailsModalLabel">Employee Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>Head Count Required:</strong> 20</li>
+                    <li class="list-group-item"><strong>Total Available Employees Count:</strong> 15</li>
+                    <li class="list-group-item"><strong>Employee Leave Count:</strong> 3</li>
+                    <li class="list-group-item"><strong>Employee Not Available Count:</strong> 2</li>
+                    <li class="list-group-item"><strong>Employee Day Off Count:</strong> 4</li>
+                </ul>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
 @include('partials.modals.flight_details_popup')
 <!-- FullCalendar CSS -->
 <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.8/index.global.min.css" rel="stylesheet" />
@@ -691,16 +720,7 @@
                         success: function(response) {
                             $('#loader').hide();
 
-                            var inputDate = $(".dateFilter").val();
-                            var airlines = '';
-                            var airport = jQuery('#airport').val();
-                            customMethod(inputDate, airlines, airport);
 
-                            renderFlasher(
-                                'success', // Type (success/error/warning/info)
-                                'Success', // Title
-                                `Assignment completed successfully.` // Message
-                            );
                             if (response.unassigned_rows && response.unassigned_rows.length >
                                 0) {
                                 let rowsHtml = '';
@@ -719,6 +739,16 @@
                                 $('#unassignedRowsBody').html(rowsHtml);
                                 $('#unassignedModal').modal('show');
                             }
+                            var inputDate = $(".dateFilter").val();
+                            var airlines = '';
+                            var airport = jQuery('#airport').val();
+                            customMethod(inputDate, airlines, airport);
+
+                            renderFlasher(
+                                'success', // Type (success/error/warning/info)
+                                'Success', // Title
+                                `Assignment completed successfully.` // Message
+                            );
                         },
                         error: function(xhr, status, error) {
                             $('#loader').hide();
