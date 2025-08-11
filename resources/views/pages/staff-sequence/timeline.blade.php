@@ -691,16 +691,7 @@
                         success: function(response) {
                             $('#loader').hide();
 
-                            var inputDate = $(".dateFilter").val();
-                            var airlines = '';
-                            var airport = jQuery('#airport').val();
-                            customMethod(inputDate, airlines, airport);
 
-                            renderFlasher(
-                                'success', // Type (success/error/warning/info)
-                                'Success', // Title
-                                `Assignment completed successfully.` // Message
-                            );
                             if (response.unassigned_rows && response.unassigned_rows.length >
                                 0) {
                                 let rowsHtml = '';
@@ -719,6 +710,16 @@
                                 $('#unassignedRowsBody').html(rowsHtml);
                                 $('#unassignedModal').modal('show');
                             }
+                            var inputDate = $(".dateFilter").val();
+                            var airlines = '';
+                            var airport = jQuery('#airport').val();
+                            customMethod(inputDate, airlines, airport);
+
+                            renderFlasher(
+                                'success', // Type (success/error/warning/info)
+                                'Success', // Title
+                                `Assignment completed successfully.` // Message
+                            );
                         },
                         error: function(xhr, status, error) {
                             $('#loader').hide();

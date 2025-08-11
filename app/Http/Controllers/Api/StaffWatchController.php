@@ -1756,7 +1756,7 @@ class StaffWatchController extends Controller
                             if ($roster_service->sla_id != null) {
                                 $jsonDataEmp[] = [
                                     'date'                => $date,
-                                    'employee_id'          => $roster_service_data->employee_id,
+                                    'employee_id'         => $roster_service_data->employee_id,
                                     'sla_time_in'         => $roster_service_data->time_in,
                                     'sla_time_out'        => $roster_service_data->time_out,
                                     'sla_id'              => $roster_service_data->sla_id,
@@ -6545,6 +6545,7 @@ class StaffWatchController extends Controller
             ->whereHas('shift', function ($query) {
                 $query->where('shift_name', '!=', 'Temp_shift');
             })
+            ->whereNotIn('row', [300, 490, 491, 492, 493, 494, 495, 496, 497, 499])
             ->orderBy('row')
             ->orderBy('sla_time_in')
             ->get()
@@ -7114,27 +7115,39 @@ class StaffWatchController extends Controller
 
         $groupedRows = $rawRows->groupBy('row');
 
+        $assignedEmpIds = RosterServiceClient::where('date', $date)
+            ->where('airport_id', $airportId)
+            ->whereNotNull('employee_id')
+            ->pluck('employee_id')
+            ->unique()
+            ->values()
+            ->toArray();
+            
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
 
         $employeeTypes = [
             'Full Time (F)' => Employee::where('work_type', 'Full Time (F)')
                 ->where('is_active', 1)
                 ->whereNotIn('name', $excludedNames)
+                ->whereNotIn('id', $assignedEmpIds)
                 ->get(),
 
             'Part Time (P)' => Employee::where('work_type', 'Part Time (P)')
                 ->where('is_active', 1)
                 ->whereNotIn('name', $excludedNames)
+                ->whereNotIn('id', $assignedEmpIds)
                 ->get(),
 
             'Mini Jobber (M)' => Employee::where('work_type', 'Mini Jobber (M)')
                 ->where('is_active', 1)
                 ->whereNotIn('name', $excludedNames)
+                ->whereNotIn('id', $assignedEmpIds)
                 ->get(),
 
             'Student (S)' => Employee::where('work_type', 'Student (S)')
                 ->where('is_active', 1)
                 ->whereNotIn('name', $excludedNames)
+                ->whereNotIn('id', $assignedEmpIds)
                 ->get(),
         ];
         $assignments = [];
@@ -7150,7 +7163,7 @@ class StaffWatchController extends Controller
                     'airline_id' => $sequence->slaService->airlineSla->airline_id,
                     'airline_name' => $sequence->slaService->airlineSla->airline->iata ?? null,
                     'service_id' => $sequence->slaService->airlineSla->service_id,
-                    'service_name' => $sequence->slaService->airlineSla->services->abbr ?? null
+                    'service_name' => $sequence->slaService->abbr ?? null
                 ];
             })->unique();
             // Determine employee type priority
@@ -7216,7 +7229,7 @@ class StaffWatchController extends Controller
                 $bestMatch = null;
                 $bestMatchCount = 0;
                 $missingServices = [];
-            // dd($requiredServices);
+                // dd($requiredServices);
 
                 foreach ($employeeTypes as $type => $employees) {
                     foreach ($employees as $employee) {
