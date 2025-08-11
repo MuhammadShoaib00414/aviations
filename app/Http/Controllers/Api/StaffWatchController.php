@@ -1798,8 +1798,8 @@ class StaffWatchController extends Controller
                     $scheduled_times = $this->calculateFlightTime($sla_flight->std, $sla_flight->sta, $sla_flight->arr_report_type, $sla_flight->arr_release_type, $sla_flight->dep_report_type, $sla_flight->dep_release_type, $sla_flight->dep_release_time, $sla_flight->dep_report_time, $sla_flight->arr_report_time, $sla_flight->arr_release_time, $sla_flight->departure_service, $sla_flight->arrival_service);
                 }
                 if ($display) {
-                    $departureTime      = Carbon::parse($scheduled_times['startTime'])->addSeconds(45);
-                    $arrivalTime        = Carbon::parse($scheduled_times['endTime'])->subSeconds(45);
+                    $departureTime      = Carbon::parse($scheduled_times['startTime']);
+                    $arrivalTime        = Carbon::parse($scheduled_times['endTime']);
                     $arrival_count      = $sla_flight->arr_staff_req ?? 0;
                     $turnaround_count   = $sla_flight->turn_staff_req ?? 0;
                     $departure_count    = $sla_flight->dep_staff_req ?? 0;
@@ -3887,18 +3887,20 @@ class StaffWatchController extends Controller
         $endDate                = Carbon::parse($request->get('date') . ' 11:59:59');
         $this->createStaffSequence($request->airport_id, $startDate, $endDate, null);
         $this->staffSequenceAutoAssign($airportId, $date, $department);
-    //       if (empty($department)) {
-    //     // Case 1: No department provided → Run twice
-    //     // 1st run: Normal (null department)
-    //     $this->staffSequenceAutoAssign($airportId, $date, null);
 
-    //     // 2nd run: Only for departments 75 and 36
-    //     $this->staffSequenceAutoAssign($airportId, $date, [75, 36]);
-    // } else {
-    //     // Case 2: Department provided → Normal single run
-    //     $this->staffSequenceAutoAssign($airportId, $date, $department);
-    // }
-// }
+        //       if (empty($department)) {
+        //     // Case 1: No department provided → Run twice
+        //     // 1st run: Normal (null department)
+        //     $this->staffSequenceAutoAssign($airportId, $date, null);
+
+        //     // 2nd run: Only for departments 75 and 36
+        //     $this->staffSequenceAutoAssign($airportId, $date, [75, 36]);
+        // } else {
+        //     // Case 2: Department provided → Normal single run
+        //     $this->staffSequenceAutoAssign($airportId, $date, $department);
+        // }
+        // }
+
     }
     public function assignShiftToStaffSequence($airportId, $date, $department)
     {
@@ -4393,7 +4395,7 @@ class StaffWatchController extends Controller
         $this->assignShiftToStaffSequence($airportId, $date, $department);
         $this->assignShiftToStaffSequenceGapPriority($airportId, $date, $department);
         $this->repackSlasFromRow400($airportId, $date, $department);
-      
+
         // $this->optimizeFlightGroupingWithGaps($airportId, $date, $department);
         $this->checkOverlappingSequences($airportId, $date, $department);
 
@@ -4904,19 +4906,19 @@ class StaffWatchController extends Controller
                 //     break;
                 // }
                 if ($canFit) {
-    // Match the shift from the existing SLAs in that row
-    $referenceShift = $rowSLAs->first();
-    if ($referenceShift && $referenceShift->shift_id) {
-        $left->shift_id = $referenceShift->shift_id;
-    }
+                    // Match the shift from the existing SLAs in that row
+                    $referenceShift = $rowSLAs->first();
+                    if ($referenceShift && $referenceShift->shift_id) {
+                        $left->shift_id = $referenceShift->shift_id;
+                    }
 
-    $left->row = $row;
-    $left->save();
+                    $left->row = $row;
+                    $left->save();
 
-    $existingData[$row]->push($left);
-    $rowDurations[$row] += $leftDuration;
-    break;
-}
+                    $existingData[$row]->push($left);
+                    $rowDurations[$row] += $leftDuration;
+                    break;
+                }
             }
         }
 
@@ -6403,26 +6405,26 @@ class StaffWatchController extends Controller
                         $minimumGap = $distance - 5;
 
                         // if ($gap >= $minimumGap && $gap <= 120) {
-                            // \Log::info("🔁 Terminal switch in Row {$row}, Shift {$shiftId}: SLA {$current->id} (Terminal: {$current->terminal_name}) ➡ SLA {$next->id} (Terminal: {$next->terminal_name}) — Gap: {$gap} mins");
-                            $travelStart = Carbon::parse($current->sla_time_out);
-                            $travelEnd = Carbon::parse($current->sla_time_out)->copy()->addMinutes($distance ?? 20);
-                            StaffSequence::create([
-                                'row'           => $row,
-                                'shift_id'      => $shiftId,
-                                'airport_id'    => $airportId,
-                                'airline_id'    => $current->airline_id,
-                                'date'          => $date,
-                                'flight_no'     => $current->flight_no,
-                                'flight_id'     => $current->flight_id,
-                                'is_travel'     => true,
-                                'sla_time_in'   => $travelStart,
-                                'sla_time_out'  => $travelEnd,
-                                'terminal_name' => $current->terminal_name,
-                                'is_active'     => true,
-                                'loop_count'    => 1,
-                            ]);
-                            // \Log::info([$travelStart,$travelEnd]);
-                            // dd($next,$current);
+                        // \Log::info("🔁 Terminal switch in Row {$row}, Shift {$shiftId}: SLA {$current->id} (Terminal: {$current->terminal_name}) ➡ SLA {$next->id} (Terminal: {$next->terminal_name}) — Gap: {$gap} mins");
+                        $travelStart = Carbon::parse($current->sla_time_out);
+                        $travelEnd = Carbon::parse($current->sla_time_out)->copy()->addMinutes($distance ?? 20);
+                        StaffSequence::create([
+                            'row'           => $row,
+                            'shift_id'      => $shiftId,
+                            'airport_id'    => $airportId,
+                            'airline_id'    => $current->airline_id,
+                            'date'          => $date,
+                            'flight_no'     => $current->flight_no,
+                            'flight_id'     => $current->flight_id,
+                            'is_travel'     => true,
+                            'sla_time_in'   => $travelStart,
+                            'sla_time_out'  => $travelEnd,
+                            'terminal_name' => $current->terminal_name,
+                            'is_active'     => true,
+                            'loop_count'    => 1,
+                        ]);
+                        // \Log::info([$travelStart,$travelEnd]);
+                        // dd($next,$current);
                         // }
                     }
                 }
@@ -7098,8 +7100,6 @@ class StaffWatchController extends Controller
             'airport_id' => 'required|exists:airports,id',
         ]);
 
-        // ... [department processing code remains unchanged] ...
-
         $airportId = $request->get('airport_id');
         $date = Carbon::parse($request->get('date'))->toDateString();
 
@@ -7148,52 +7148,15 @@ class StaffWatchController extends Controller
             $requiredServices = $rowGroup->map(function ($sequence) {
                 return [
                     'airline_id' => $sequence->slaService->airlineSla->airline_id,
-                    'service_id' => $sequence->slaService->airlineSla->service_id
+                    'airline_name' => $sequence->slaService->airlineSla->airline->iata ?? null,
+                    'service_id' => $sequence->slaService->airlineSla->service_id,
+                    'service_name' => $sequence->slaService->airlineSla->services->abbr ?? null
                 ];
             })->unique();
             // Determine employee type priority
             $typesToTry = $totalHours > 6
                 ? ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)']
                 : ['Full Time (F)', 'Part Time (P)', 'Mini Jobber (M)', 'Student (S)'];
-
-            // foreach ($typesToTry as $type) {
-            //     foreach ($employeeTypes[$type] as $index => $employee) {
-            //         // Check if employee has all required services
-            //         $canHandleAll = true;
-            //         foreach ($requiredServices as $service) {
-            //             $serviceMatch = $employee->staffAirlineServices
-            //                 ->where('airport_id', $airportId)
-            //                 ->where('airline_id', $service['airline_id'])
-            //                 ->where('service_id', $service['service_id'])
-            //                 ->isNotEmpty();
-            //             if (!$serviceMatch) {
-            //                 $canHandleAll = false;
-            //                 break;
-            //             }
-            //         }
-
-            //         if ($canHandleAll) {
-            //             // Assign employee to all sequences in this row
-            //             StaffSequence::where('row', $row)
-            //                 ->where('airport_id', $airportId)
-            //                 ->whereDate('date', $date)
-            //                 ->update(['employee_id' => $employee->id]);
-
-            //             $assignments[] = [
-            //                 'row' => $row,
-            //                 'total_hours' => $totalHours,
-            //                 'employee_id' => $employee->id,
-            //                 'employee_name' => $employee->name,
-            //                 'work_type' => $type
-            //             ];
-
-            //             // Remove employee from pool
-            //             $employeeTypes[$type]->forget($index);
-            //             $assigned = true;
-            //             break 2; // Exit both loops
-            //         }
-            //     }
-            // }
             foreach ($typesToTry as $type) {
                 // Get a fresh list of employees for this type
                 $eligibleEmployees = $employeeTypes[$type];
@@ -7241,11 +7204,58 @@ class StaffWatchController extends Controller
                     break 2; // Exit both loops
                 }
             }
+            // if (!$assigned) {
+            //     $unassignedRows[] = [
+            //         'row' => $row,
+            //         'total_hours' => $totalHours,
+            //         'reason' => 'No available employees with required service permissions'
+            //     ];
+            // }
             if (!$assigned) {
+                // Find best matching employee
+                $bestMatch = null;
+                $bestMatchCount = 0;
+                $missingServices = [];
+            dd($requiredServices);
+
+                foreach ($employeeTypes as $type => $employees) {
+                    foreach ($employees as $employee) {
+                        // Count how many required services this employee can do
+                        $matchCount = 0;
+                        $employeeMissing = [];
+
+                        foreach ($requiredServices as $service) {
+                            $hasService = $employee->staffAirlineServices
+                                ->where('airport_id', $airportId)
+                                ->where('airline_id', $service['airline_id'])
+                                ->where('service_id', $service['service_id'])
+                                ->isNotEmpty();
+
+                            if ($hasService) {
+                                $matchCount++;
+                            } else {
+                                $employeeMissing[] = $service; // Missing service detail
+                            }
+                        }
+
+                        // If this employee matches more than previous best, update best
+                        if ($matchCount > $bestMatchCount) {
+                            $bestMatchCount = $matchCount;
+                            $bestMatch = $employee;
+                            $missingServices = $employeeMissing;
+                        }
+                    }
+                }
+
                 $unassignedRows[] = [
                     'row' => $row,
                     'total_hours' => $totalHours,
-                    'reason' => 'No available employees with required service permissions'
+                    'reason' => 'No available employees with all required services',
+                    'best_possible_employee' => $bestMatch ? $bestMatch->name : null,
+                    'matched_services_count' => $bestMatchCount,
+                    'missing_services' => collect($missingServices)->map(function ($service) {
+                        return "{$service['airline_name']} - {$service['service_name']}";
+                    })->values()->all()
                 ];
             }
         }

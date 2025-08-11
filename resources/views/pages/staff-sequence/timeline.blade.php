@@ -431,7 +431,9 @@
                         <tr>
                             <th class="align-middle">Row</th>
                             <th class="align-middle">Total Hours</th>
-                            <th class="align-middle">Reason</th>
+                            <th class="align-middle">Best Possible Employee</th>
+                            <th class="align-middle">Matched Services</th>
+                            <th class="align-middle">missing_services</th>
                         </tr>
                     </thead>
                     <tbody id="unassignedRowsBody"> <!-- Data will be inserted here --> </tbody>
@@ -707,7 +709,9 @@
                                           <tr>
                                               <td>${row.row}</td>
                                               <td>${row.total_hours}</td>
-                                              <td>${row.reason}</td>
+                                              <td>${row.best_possible_employee}</td>
+                                              <td>${row.matched_services_count}</td>
+                                              <td>${row.missing_services}</td>
                                           </tr>
                                       `;
                                 });
