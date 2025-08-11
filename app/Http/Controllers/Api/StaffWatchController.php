@@ -3887,6 +3887,7 @@ class StaffWatchController extends Controller
         $endDate                = Carbon::parse($request->get('date') . ' 11:59:59');
         $this->createStaffSequence($request->airport_id, $startDate, $endDate, null);
         $this->staffSequenceAutoAssign($airportId, $date, $department);
+
         //       if (empty($department)) {
         //     // Case 1: No department provided → Run twice
         //     // 1st run: Normal (null department)
@@ -3899,6 +3900,7 @@ class StaffWatchController extends Controller
         //     $this->staffSequenceAutoAssign($airportId, $date, $department);
         // }
         // }
+
     }
     public function assignShiftToStaffSequence($airportId, $date, $department)
     {
