@@ -85,7 +85,6 @@ class RosterMonthSheet implements FromCollection, WithTitle, WithHeadings, WithS
 
         if ($dateData['leave']) {
             $leaveType = $this->leaveTypes[$dateData['leave']['type']] ?? null;
-            Log::info($this->leaveTypes);
             $status = strtolower($dateData['leave']['status']) == 'pending' ? ' (Pending)' : '';
             return ($leaveType ? $leaveType->title : 'Leave') . $status;
         }

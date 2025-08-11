@@ -549,7 +549,6 @@ class RosterReportController extends Controller
     protected function getMonthRanges(Request $request): array
     {
         $monthRanges = [];
-
         if ($request->filterOption === 'FromToDate') {
             // Handle date range filter
             $start = Carbon::parse($request->fromDate)->startOfMonth();
@@ -568,7 +567,6 @@ class RosterReportController extends Controller
             // Handle year/month selection filter
             $years = explode(',', $request->year[0]);
             $months = explode(',', $request->months[0]);
-            // dd($years,$months);
 
             foreach ($years as $year) {
                 foreach ($months as $month) {
@@ -591,29 +589,45 @@ class RosterReportController extends Controller
         }
 
         // Adjust date ranges if FromToDate is active with month selection
-        if ($request->SelectedMonth && $request->SelectedYear) {
-            $selectedStart = Carbon::create($request->SelectedYear, $request->SelectedMonth, 1);
-            $selectedEnd = $selectedStart->copy()->endOfMonth();
 
-            if ($request->filterOption === 'FromToDate') {
-                $globalStart = Carbon::parse($request->fromDate);
-                $globalEnd = Carbon::parse($request->toDate);
 
-                $selectedStart = $selectedStart->greaterThan($globalStart) ? $selectedStart : $globalStart;
-                $selectedEnd = $selectedEnd->lessThan($globalEnd) ? $selectedEnd : $globalEnd;
-            }
+        if ($request->filterOption === 'FromToDate') {
+            $globalStart = Carbon::parse($request->fromDate);
+            $globalEnd = Carbon::parse($request->toDate);
 
-            // Filter to only include the selected month
-            $monthRanges = array_filter($monthRanges, function ($range) use ($selectedStart, $selectedEnd) {
-                return $range['month'] == $selectedStart->month && $range['year'] == $selectedStart->year;
-            });
+            $startMonth = $globalStart->month;
+            $startYear = $globalStart->year;
+            $endMonth = $globalEnd->month;
+            $endYear = $globalEnd->year;
 
-            // Update the date range for the selected month
-            if (!empty($monthRanges)) {
-                $monthRanges[0]['start'] = $selectedStart;
-                $monthRanges[0]['end'] = $selectedEnd;
+            $monthRanges = [];
+
+            // First month: from selected start date to end of that month
+            $firstMonthEnd = $globalStart->copy()->endOfMonth();
+            $monthRanges[] = [
+            'month' => $startMonth,
+            'year' => $startYear,
+            'start' => $globalStart->copy(),
+            'end' => $firstMonthEnd->copy()->lt($globalEnd) ? $firstMonthEnd : $globalEnd->copy()
+            ];
+
+            // If start and end are in different months, add second month
+            if ($startMonth != $endMonth || $startYear != $endYear) {
+            $secondMonthStart = $firstMonthEnd->copy()->addDay()->startOfDay();
+            $secondMonthEnd = $globalEnd->copy();
+
+            $monthRanges[] = [
+                'month' => $endMonth,
+                'year' => $endYear,
+                'start' => $secondMonthStart,
+                'end' => $secondMonthEnd
+            ];
             }
         }
+
+        // Filter to only include the selected month
+
+
 
         return array_values($monthRanges);
     }

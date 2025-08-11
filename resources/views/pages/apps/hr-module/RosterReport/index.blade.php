@@ -344,7 +344,7 @@
                                 <label class="fhrLabel fs-7 my-0 ms-lg-9">From</label>
                             </div>
                             <div class="d-flex align-items-center">
-                                <input type="radio" name="filterOption"
+                                <input type="radio" name="ExportfilterOption"
                                     class="form-check-input radio-filter w-17px  h-15px mt-1-3" id="ExportFromTo"
                                     value="FromToDate">
                                 <input type="text" class="datepicker input rounded h-25px ms-2"
@@ -364,7 +364,7 @@
                             ?>
                             <div class="d-flex">
                                 <input class="form-check-input w-17px h-15px mt-1 radio-filter1 me-2" type="radio"
-                                    name="filterOption" id="exportRadio2" value="YearMonth">
+                                    name="ExportfilterOption" id="exportRadio2" value="YearMonth">
 
 
                                 <select name="year" id="ExportYearSelect" class="input rounded multiselect h-25px"
@@ -703,7 +703,7 @@
                     if (month) params.append('months[]', month);
                     if (status) params.append('status', status);
                     params.append('period', "monthly");
-                    params.append('filterOption', $("input[name='filterOption']:checked").val());
+                    params.append('filterOption', $("input[name='ExportfilterOption']:checked").val());
 
 
                     window.location.href = `/export-to-excel-Roster?${params.toString()}`;
