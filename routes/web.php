@@ -1138,6 +1138,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             // Roster Report Route
             Route::get('/Roster-Report', [RosterReportController::class, 'index'])->name('rosterReport');
             Route::get('/Roster-Report-Data', [RosterReportController::class, 'RosterReport'])->name('rosterReportData');
+            Route::get('/export-to-excel-Roster', [RosterReportController::class, 'RosterReportExport'])->name('rosterReportExport');
 
 
 
