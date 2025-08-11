@@ -190,7 +190,7 @@
     <!-- Add new flight modal Begin -->
     <div class="modal fade" id="addNewFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
         aria-modal="true">
-        <div class="modal-dialog w-550px modal-lg" role="document">
+        <div class="modal-dialog w-650px modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">

@@ -209,14 +209,20 @@ class FlightDataService
 
     function parseFlightData($pdfText)
     {
-       
 
-        $data = [];
+       
+     $data = [];
         $lines = explode("\n", $pdfText);
 
         foreach ($lines as $index => $line) {
 
             $line = trim($line);
+          
+            // Extract file type from lines containing "L O A D S H E E T"
+            if (preg_match('/L\s+O\s+A\s+D\s+S\s+H\s+E\s+E\s+T/', $line, $matches)) {
+                $data['file_type'] = 'LOADSHEET';
+            }
+           
             // echo $line .'<br>';
             if (preg_match('/ALL WEIGHTS IN KILOGRAM(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
 
@@ -278,7 +284,15 @@ class FlightDataService
                 $data['dry_operating_weight'] = (int) $matches[1];
             }
 
-
+            // Match seat zone patterns like A35.B45.C47 or 0A54.0B54.0C60.0D48
+            if (preg_match('/0*A\s*(\d+)\.0*B\s*(\d+)\.0*C\s*(\d+)(?:\.0*D\s*(\d+))?/i', $line, $matches)) {
+                $data['zone_seat_a'] = isset($matches[1]) ? (int) $matches[1] : 0;
+                $data['zone_seat_b'] = isset($matches[2]) ? (int) $matches[2] : 0;
+                $data['zone_seat_c'] = isset($matches[3]) ? (int) $matches[3] : 0;
+                $data['zone_seat_d'] = isset($matches[4]) ? (int) $matches[4] : 0;
+            }
+            
+           
             $patterns_data = [
                 'bi' => '/\bBI\s+([\d.]+)/',
                 'doi' => '/\bDOI\s+([\d.]+)/',
@@ -293,7 +307,7 @@ class FlightDataService
                 'zfmac' => '/\bZFMAC\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/',
                 'tomac' => '/\bTOMAC\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/',
             ];
-
+           
             foreach ($patterns_data as $key => $pattern) {
                 if (preg_match($pattern, $line, $matches)) {
                     if ($key === 'zfmac') {
@@ -444,6 +458,7 @@ class FlightDataService
         // print_r(count($data));
         // echo "</pre>";
         // header('Content-Type: application/json');
+        // dd($data);
         return ($data);
     }
 
@@ -633,9 +648,10 @@ class FlightDataService
 
     function parseLoadSheetInfo($pdfText)
     {
+        // dd($pdfText);
         $lines = explode("\n", $pdfText);
         $data = [];
-
+        // dd($lines);
         foreach ($lines as $line) {
             if (preg_match('/FLIGHT NO\. (\w+)/', $line, $matches)) {
                 $data['flight'] = $matches[1];

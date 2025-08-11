@@ -353,8 +353,8 @@ class LeaveController extends Controller
                 ['key' => 'Leave Type', 'value' =>  $LeaveType  != null ? $LeaveType->title : 'N/A'],
                 ['key' => 'Document', 'value' =>  $request->hasFile('profile') ? 'Attached' : 'Unattached'],
                 ['key' => 'Applied Date', 'value' =>  date('Y-m-d')],
-                ['key' => 'Start Date', 'value' =>  $request->filled('start_dates')  ? Carbon::parse($request->start_dates)->format('Y m d') : 'N/A'],
-                ['key' => 'End Date', 'value' =>  $request->filled('end_dates')  ? Carbon::parse($request->end_dates)->format('Y m d') : 'N/A'],
+                ['key' => 'Start Date', 'value' =>  $request->filled('start_dates')  ? Carbon::parse($request->start_dates)->format('Y-m-d') : 'N/A'],
+                ['key' => 'End Date', 'value' =>  $request->filled('end_dates')  ? Carbon::parse($request->end_dates)->format('Y-m-d') : 'N/A'],
                 ['key' => 'Total Days', 'value' =>  $request->filled('total_leave_days')  ? $total_leave_days . ' Days' : 'N/A'],
                 ['key' => 'Reason', 'value' =>  $request->filled('leave_reason')  ? $request->leave_reason : 'N/A'],
 

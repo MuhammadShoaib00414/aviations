@@ -124,14 +124,14 @@
     </style>
 
     @section('title')
-    Upload Staff
+    Upload Loadsheet
     @endsection
 
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">HR</a></li>
-                <li><a href="#" class="secondStep"> Upload PDF </a></li>
+                <li><a href="#" class="secondStep" style="font-size: 15px;">  Upload Loadsheet </a></li>
             </ul>
         </div>
     </div>
@@ -139,13 +139,13 @@
 
     <div class="card p-4">
         <div class="container-fluid mt-5">
-            <h2 class="mb-4">Upload PDF File</h2>
+            <h2 class="mb-4">Upload Loadsheet</h2>
 
             @if (session('success'))
                 <div class="alert alert-success">
                     {{ session('success') }}
                     <br>
-                    <a href="{{ asset(session('file_path')) }}" target="_blank">View Uploaded PDF</a>
+                    <a href="{{ asset(session('file_path')) }}" target="_blank">View Uploaded Loadsheet</a>
                 </div>
             @endif
             <form action="{{ route('upload-pdf.upload') }}" method="POST" enctype="multipart/form-data">
@@ -154,7 +154,7 @@
 
                         @csrf
                         <div class="mb-3">
-                            <label for="pdf_file" class="form-label">Choose PDF File</label>
+                                <label for="pdf_file" class="form-label">Choose Loadsheet</label>
                             <input type="file" name="pdf_file" id="pdf_file" class="form-control p-3    " required>
                         </div>
 
@@ -200,7 +200,7 @@
                                 <th>Compartment 4</th>
                                 <th>Compartment 5</th>
                                 <th>Compartment 0</th>
-                                <th>Passenger Cabin Bag</th>
+                                <th>PAX Weight</th>
                                 <th>Male</th>
                                 <th>Male Cabin Bag</th>
                                 <th>Female</th>
@@ -219,6 +219,10 @@
                                 <th>LITOW</th>
                                 <th>MACTOW</th>
                                 <th>LILAW</th>
+                                <th>OA</th>
+                                <th>OB</th>
+                                <th>OC</th>
+                                <th>OD</th>
                                 <th>MACLAW</th>
                                 <th>ZFMAC 1</th>
                                 <th>ZFMAC 2</th>
@@ -330,6 +334,10 @@
                                     <td>{{ $row->mactow }}</td>
                                     <td>{{ $row->lilaw }}</td>
                                     <td>{{ $row->maclaw }}</td>
+                                    <td>{{ $row->oa }}</td>    
+                                    <td>{{ $row->ob }}</td>
+                                    <td>{{ $row->oc }}</td>
+                                    <td>{{ $row->od }}</td>
                                     <td>{{ $row->zfmac_1 }}</td>
                                     <td>{{ $row->zfmac_2 }}</td>
                                     <td>{{ $row->zfmac_3 }}</td>
@@ -438,6 +446,12 @@
                                         <td>{{ $row->approved_by }}</td>
                                     </tr>
                                 @endif
+                                @if ($row->licence_number)
+                                    <tr>
+                                        <td>Licence </td>
+                                        <td>{{ $row->licence_number }}</td>
+                                    </tr>
+                                @endif
                                 @if ($row->prepared_by)
                                     <tr>
                                         <td>Prepared By</td>
@@ -446,7 +460,7 @@
                                 @endif
                                 @if ($row->edno)
                                     <tr>
-                                        <td>EDNO</td>
+                                        <td>Edition </td>
                                         <td>{{ $row->edno }}</td>
                                     </tr>
                                 @endif
@@ -736,6 +750,30 @@
                                     <tr>
                                         <td>MACLAW</td>
                                         <td>{{ $row->maclaw }}</td>
+                                    </tr>
+                                @endif
+                                @if ($row->oa) 
+                                    <tr>
+                                        <td>Zone Seat A</td>
+                                        <td>{{ $row->oa }}</td>
+                                    </tr>
+                                @endif
+                                @if ($row->ob) 
+                                    <tr>
+                                        <td>Zone Seat B</td>
+                                        <td>{{ $row->ob }}</td>
+                                    </tr>
+                                @endif
+                                @if ($row->oc)
+                                    <tr>
+                                        <td>Zone Seat C</td>
+                                        <td>{{ $row->oc }}</td>
+                                    </tr>
+                                @endif
+                                @if ($row->od)
+                                    <tr>
+                                        <td>Zone Seat D</td>
+                                        <td>{{ $row->od }}</td>
                                     </tr>
                                 @endif
                                 @if ($row->zfmac_1)

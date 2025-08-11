@@ -1151,6 +1151,7 @@ class StaffReportController extends Controller
         if ($request->filled('airport_id')) {
             $query->where('airport_id', $airport_id);
         }
+         
 
         if ($request->filled('sla_service_id')) {
             $serviceIds = Service::whereIn('id', $service_id)->pluck('id');
@@ -1160,7 +1161,7 @@ class StaffReportController extends Controller
         if ($request->filled('department_id')) {
             $query->where('department_id', $department_id);
         }
-
+        
         if (!$request->filled(['airport_id', 'sla_service_id', 'department_id'])) {
             $query->whereHas('roster', function ($q) use ($officeRosterType) {
                 $q->where('type', $officeRosterType)->where('status', '1');
