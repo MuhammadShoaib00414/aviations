@@ -656,28 +656,6 @@ class RosterReportController extends Controller
     }
 
 
-    protected function generateReportData($startDate, $endDate, $request)
-    {
-        $query = Employee::query()
-            ->with([
-                'department:id,name',
-                'position:id,name',
-                'airport:id,iata_code',
-                'offDays',
-                'rosterServices' => fn($q) => $q
-                    ->whereBetween('date', [$startDate, $endDate])
-                    ->where('is_active', 1)
-                    ->whereNull('deleted_at')
-                    ->orderBy('time_in'),
-                'leaves' => fn($q) => $this->applyLeaveConditions($q, $startDate, $endDate, $request)
-            ]);
-
-        $this->applyFilters($query, $request);
-
-        return $query->get()->map(function ($employee) use ($startDate, $endDate) {
-            return $this->processEmployeeData($employee, $startDate, $endDate);
-        });
-    }
 
     protected function processEmployeeData($employee, $startDate, $endDate)
     {
@@ -764,13 +742,13 @@ class RosterReportController extends Controller
 
     protected function applyFilters($query, $request)
     {
-        if ($request->filled('department')) {
-            $query->whereIn('department_id', (array)$request->department);
+        if ($request->filled('departments')) {
+            $query->whereIn('department_id', (array)$request->departments);
         }
 
-        if ($request->filled('station')) {
+        if ($request->filled('airports')) {
             $query->whereHas('airport', fn($q) =>
-            $q->whereIn('iata_code', (array)$request->station));
+            $q->whereIn('iata_code', (array)$request->airports));
         }
     }
 

@@ -684,6 +684,27 @@
                     const year = $('#ExportYearSelect').val();
                     const month = $('#ExportMonthSelect').val();
                     const status = $('#ExportStatusSelect').val();
+                    const filterOption = $("input[name='ExportfilterOption']:checked").val();
+
+
+                    if (filterOption !== undefined && filterOption !== null && filterOption !== '') {
+                        if (filterOption === 'FromToDate') {
+                            if (fromDate === '' || toDate === '') {
+                                alert('Please select both From Date and To Date.');
+                                return;
+                            }
+                        } else if (filterOption === 'YearMonth') {
+                            if ((year === null || year.length === 0) ||
+                                (month === null || month.length === 0)) {
+                                alert('Please select both Year(s) and Month(s).');
+                                return;
+                            }
+                        }
+                    } else {
+                        alert('Please select a filter option.');
+                        return;
+                    }
+
 
                     const params = new URLSearchParams();
 
@@ -703,6 +724,8 @@
                     if (month) params.append('months[]', month);
                     if (status) params.append('status', status);
                     params.append('period', "monthly");
+                    params.append('departments', departments);
+                    params.append('airports', airports);
                     params.append('filterOption', $("input[name='ExportfilterOption']:checked").val());
 
 
