@@ -1066,6 +1066,7 @@ if (!function_exists('LDMHandler')) {
             $flight->save();
         } else {
             $airline_id = getAirlineIdByIataCode($airline_iata);
+
             $aircraft = registerAircraft($aircraft_reg, $airline_id);
             $flight = Flight::create([
                 'flight_info' => $flight_info_new,
@@ -1848,7 +1849,7 @@ if (!function_exists('MVTHandler')) {
         } else {
             $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
             if (!$isValid) {
-                \Log::info("Not handling flight: " . $flight_info_new);
+                \Log::info("Not handling flight in mvt");
                 return false;
             }
             $flightData = [
@@ -2285,6 +2286,11 @@ if (!function_exists('PNLHandler')) {
          * ===========================
          */
         if (empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in PNLHandler");
+                return false;
+            }
             $crf_message_body = "CRF\n{$flight_info_new_nospace}/{$flightDay}";
             $new_message = IMAPMsgs::create([
                 'message_type' => 'CRF',
@@ -2372,6 +2378,11 @@ if (!function_exists('PNLHandler')) {
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in PNLHandler");
+                return false;
+            }
             $flight = Flight::create([
                 'pnl' => 1,
                 'flight_info' => $flight_info_new,
@@ -2529,6 +2540,12 @@ if (!function_exists('PRLHandler')) {
          * ===========================
          */
         if (empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in PRLHandler");
+                return false;
+            }
+
             $crf_message_body = "CRF\n{$flight_info_new_nospace}/{$flightDay}";
             $new_message = IMAPMsgs::create([
                 'message_type' => 'CRF',
@@ -2614,6 +2631,11 @@ if (!function_exists('PRLHandler')) {
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in PRLHandler");
+                return false;
+            }
             $flight = Flight::create([
                 'pnl' => 2,
                 'flight_info' => $flight_info_new,
@@ -2771,6 +2793,11 @@ if (!function_exists('PALHandler')) {
          * ===========================
          */
         if (empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in PALHandler");
+                return false;
+            }
             $crf_message_body = "CRF\n{$flight_info_new_nospace}/{$flightDay}";
             $new_message = IMAPMsgs::create([
                 'message_type' => 'CRF',
@@ -2865,6 +2892,11 @@ if (!function_exists('PALHandler')) {
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in PALHandler");
+                return false;
+            }
             $flight = Flight::create([
                 'pnl' => 3,
                 'flight_info' => $flight_info_new,
@@ -3002,6 +3034,12 @@ if (!function_exists('CALHandler')) {
          * ===========================
          */
         if (empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in CALHandler");
+                return false;
+            }
+
             $crf_message_body = "CRF\n{$flight_info_new_nospace}/{$flightDay}";
             $new_message = IMAPMsgs::create([
                 'message_type' => 'CRF',
@@ -3099,6 +3137,11 @@ if (!function_exists('CALHandler')) {
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in CALHandler");
+                return false;
+            }
             $flight = Flight::create([
                 'pnl' => 4,
                 'flight_info' => $flight_info_new,
@@ -3256,6 +3299,11 @@ if (!function_exists('PSMHandler')) {
          * ===========================
          */
         if (empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in PSMHandler");
+                return false;
+            }
             $crf_message_body = "CRF\n{$flight_info_new_nospace}/{$flightDay}";
             $new_message = IMAPMsgs::create([
                 'message_type' => 'CRF',
@@ -3341,6 +3389,11 @@ if (!function_exists('PSMHandler')) {
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in PSMHandler");
+                return false;
+            }
             $flight = Flight::create([
                 'pnl' => 5,
                 'flight_info' => $flight_info_new,
@@ -3500,6 +3553,12 @@ if (!function_exists('PTMHandler')) {
          * ===========================
          */
         if (empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in PTMHandler");
+                return false;
+            }
+
             $crf_message_body = "CRF\n{$flight_info_new_nospace}/{$flightDay}";
             $new_message = IMAPMsgs::create([
                 'message_type' => 'CRF',
@@ -3585,6 +3644,11 @@ if (!function_exists('PTMHandler')) {
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in PTMHandler");
+                return false;
+            }
             $flight = Flight::create([
                 'pnl' => 6,
                 'flight_info' => $flight_info_new,
@@ -3752,6 +3816,11 @@ if (!function_exists('TPMHandler')) {
          * ===========================
          */
         if (empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in TPMHandler");
+                return false;
+            }
             $crf_message_body = "CRF\n{$flight_info_new_nospace}/{$flightDay}";
             $new_message = IMAPMsgs::create([
                 'message_type' => 'CRF',
@@ -3836,6 +3905,11 @@ if (!function_exists('TPMHandler')) {
             $flight_exist->save();
             $flight = $flight_exist;
         } else if ($allowed_insert && empty($flight_exist)) {
+            $isValid = airlineHandlingAirport($airline_id, $destination_airport_id, $final_destination_airport_id);
+            if (!$isValid) {
+                \Log::info("Not handling flight in TPMHandler");
+                return false;
+            }
             $flight = Flight::create([
                 'pnl' => 7,
                 'flight_info' => $flight_info_new,
@@ -7977,6 +8051,22 @@ if (!function_exists('updateFlight')) {
     function updateFlight($flight_id, $call_function)
     {
         $flight = Flight::with('departureAirport', 'arrivalAirport')->where('id', $flight_id)->first();
+
+        $isValid = airlineHandlingAirport($flight->airline_id, $flight->departure_airport_id, $flight->arrival_airport_id);
+        if (!$isValid) {
+            \Log::info("updateFlight: Not handling flight: " . $flight->flight_info);
+            if ($call_function == "UpdateMissingData") {
+                $flight->update(['scrapper_failed' => 4]);
+            } elseif ($call_function == "UpdateFlightSTD15MinData") {
+                $flight->update(['sdt_15_min' => 4]);
+            } elseif ($call_function == "UpdateFlightSDTOneHourData") {
+                $flight->update(['sdt_one_hour' => 4]);
+            } elseif ($call_function == "UpdateFlightSDTThreeHoursData") {
+                $flight->update(['sdt_three_hours' => 4]);
+            }
+            return false;
+        }
+
         $date = $flight->flight_datetime;
         $date = Carbon::parse($date)->format('Y-m-d');
         $fi = $flight->flight_info;
@@ -13494,7 +13584,10 @@ if (!function_exists('insertCRFFlight')) {
                         $flight_info = strtoupper(substr($flight, 0, 2)) . ' ' . substr($flight, 2);
                         $airline = Airline::where('iata', $iata)->orWhere('icao', $icao)->first();
                         $airline_id = $airline->id ?? 0;
-
+                        if ($airline_id < 1) {
+                            \Log::info("Airline not available ".$flight_info);
+                            return false;
+                        }
 
                         $is_exist = Flight::where('flight_info', $flight_info)
                             ->where('flight_day', intval($my_date))
