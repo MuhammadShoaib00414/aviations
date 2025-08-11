@@ -1175,208 +1175,7 @@ if($hasPermission){
                 }
                 @endphp
             </div>
-                      @php
-            $module = \App\Models\Module::where('name','Flight Schedule')->with(['childModules.permission'])->first();
-            $user = auth()->user();
-            $hasPermission = $user->hasPermissionTo($module->name) ||
-            $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-            if($hasPermission){
-            @endphp
-            <div class="menu-item pt-1">
-                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('occ.flightSchedule') ? 'active' : '' }}"
-                    href="{{route('occ.flightSchedule')}}"
-                    target="_blank">
-                    <span class="menu-bullet ms-8">
-                        <span class="bullet bullet-dot"></span>
-                    </span>
-                    <span class="menu-title">Flight Schedule</span>
-                </a>
-            </div>
-            @php
-            }
-            @endphp
 
-                @php
-                $module = \App\Models\Module::where('name','Delay Codes')->with(['childModules.permission'])->first();
-                $user = auth()->user();
-                $hasPermission = $user->hasPermissionTo($module->name) ||
-                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-                if($hasPermission){
-                @endphp
-                <div class="menu-item pt-1">
-                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('Delay-codes') ? 'active' : '' }}"
-                        href="{{url('Delay-codes')}}"
-                        target="_blank">
-                        <span class="menu-bullet ms-8">
-                            <span class="bullet bullet-dot"></span>
-                        </span>
-                        <span class="menu-title">Delay Codes</span>
-                    </a>
-                </div>
-                @php
-                }
-                @endphp
-                @php
-                $module = \App\Models\Module::where('name','Upload Delay Codes')->with(['childModules.permission'])->first();
-                $user = auth()->user();
-                $hasPermission = $user->hasPermissionTo($module->name) ||
-                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-                if($hasPermission){
-                @endphp
-                <div class="menu-item pt-1">
-                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('admin/upload-delay-codes') ? 'active' : '' }}"
-                        href="{{url('/admin/upload-delay-codes')}}"
-                        target="_blank">
-                        <span class="menu-bullet ms-8">
-                            <span class="bullet bullet-dot"></span>
-                        </span>
-                        <span class="menu-title">Upload Delay Codes</span>
-                    </a>
-                </div>
-                @php
-                }
-                @endphp
-                @php
-                $module = \App\Models\Module::where('name','Flight Type')->with(['childModules.permission'])->first();
-                $user = auth()->user();
-                $hasPermission = $user->hasPermissionTo($module->name) ||
-                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-                if($hasPermission){
-                @endphp
-            <div class="menu-item pt-1">
-
-                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.flight-type.index') ? 'active' : '' }}"
-                    href="{{ route('admin.flight-type.index') }}" target="_blank">
-                    <span class="menu-bullet ms-8">
-                        <span class="bullet bullet-dot"></span>
-                    </span>
-                    <span class="menu-title">Flight Type</span>
-                </a>
-
-            </div>
-            @php
-                }
-                @endphp
-
-            @php
-                $module = \App\Models\Module::where('name','Flight Numbers')->with(['childModules.permission'])->first();
-                $user = auth()->user();
-                $hasPermission = $user->hasPermissionTo($module->name) ||
-                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-                if($hasPermission){
-                @endphp
-            <div class="menu-item pt-1">
-
-                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.admin-flight-number.index') ? 'active' : '' }}"
-                    href="{{ route('admin.admin-flight-number.index') }}" target="_blank">
-                    <span class="menu-bullet ms-8">
-                        <span class="bullet bullet-dot"></span>
-                    </span>
-                    <span class="menu-title">Flight Numbers</span>
-                </a>
-            </div>
-            @php
-                }
-                @endphp
-            @php
-                $module = \App\Models\Module::where('name','Flight')->with(['childModules.permission'])->first();
-                $user = auth()->user();
-                $hasPermission = $user->hasPermissionTo($module->name) ||
-                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-                if($hasPermission){
-                @endphp
-            <div class="menu-item pt-1">
-                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('flights.index') ? 'active' : '' }}"
-                     href="{{ route('flights.index') }}"
-                    target="_blank">
-                    <span class="menu-bullet ms-8">
-                        <span class="bullet bullet-dot"></span>
-                    </span>
-                    <span class="menu-title">Flights</span>
-                </a>
-            </div>
-            @php
-                }
-                @endphp
-            @php
-            $module = \App\Models\Module::where('name','Upload Schedule')->with(['childModules.permission'])->first();
-            $user = auth()->user();
-            $hasPermission = $user->hasPermissionTo($module->name) ||
-            $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-            if($hasPermission){
-            @endphp
-
-            <div class="menu-item pt-1">
-                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('occ.uploadFlightSchedule') ? 'active' : '' }}"
-                    href="{{route('occ.uploadFlightSchedule')}}" target="_blank">
-                    <span class="menu-bullet ms-8">
-                        <span class="bullet bullet-dot"></span>
-                    </span>
-                    <span class="menu-title">Flight Schedule Upload</span>
-                </a>
-            </div>
-            @php
-            }
-            @endphp
-
-          @php
-        $module = \App\Models\Module::where('name','Flight Tracker')->with(['childModules.permission'])->first();
-        $user = auth()->user();
-        $hasPermission = $user->hasPermissionTo($module->name) ||
-        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-        if($hasPermission){
-        @endphp
-        <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('occ.flight-tracker.index', 'admin.flight-tracker.flightTrackerHistory') ? 'active' : '' }}"
-                href="{{route('occ.flight-tracker.index')}}" target="_blank">
-                <span class="menu-bullet ms-8">
-                    <span class="bullet bullet-dot"></span>
-                </span>
-                <span class="menu-title">Flight Tracker</span>
-            </a>
-        </div>
-        @php
-        }
-        @endphp
-        @php
-        $module = \App\Models\Module::where('name','Flight Watch')->with(['childModules.permission'])->first();
-        $user = auth()->user();
-        $hasPermission = $user->hasPermissionTo($module->name) ||
-        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-        if($hasPermission){
-        @endphp
-        <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('flight-watch') ? 'active' : '' }}" href="{{ route('flight-watch') }}"
-                target="_blank">
-                <span class="menu-icon  ms-6 me-0 {{ request()->routeIs('flight-watch') ? 'active' : '' }}">
-                    <span class="bullet bullet-dot "></span>
-                </span>
-                <span class="menu-title">Flight Watch</span>
-            </a>
-        </div>
-        @php
-        }
-        @endphp
-
-        @php
-        $module = \App\Models\Module::where('name','Turnaround Watch')->with(['childModules.permission'])->first();
-        $user = auth()->user();
-        $hasPermission = $user->hasPermissionTo($module->name) ||
-        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-        if($hasPermission){
-        @endphp
-        <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('turnaround-watch') ? 'active' : '' }}" href="{{ route('turnaround-watch') }}"
-                target="_blank">
-                <span class="menu-icon  ms-6 me-0">
-                    <span class="bullet bullet-dot "></span>
-                </span>
-                <span class="menu-title">Turnaround Watch</span>
-            </a>
-        </div>
-        @php
-        }
-        @endphp
             @php
             $module = \App\Models\Module::where('name','Monthly Statics')->with(['childModules.permission'])->first();
             $user = auth()->user();
@@ -1568,6 +1367,249 @@ if($hasPermission){
         </div>
             </div>
         </div>
+
+          {{-- OCC --}}
+
+
+       @php
+        $module = \App\Models\Module::where('name','OCC')->with(['childModules.permission'])->first();
+        $user = auth()->user();
+        $hasPermission = $user->hasPermissionTo($module->name) ||
+        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+        if($hasPermission){
+         $isOccActiveParent = request()->routeIs('admin.flight-tracker.flightTrackerHistory') ||
+                                      request()->is('occ.*') ||
+                                      request()->routeIs('occ.*') ||
+                                    request()->is('Otp.*') ||
+                                      request()->routeIs('admin.flight-type.index') ||
+                                      request()->routeIs('admin.admin-flight-number.index') ||
+                                      request()->routeIs('flights.index') ||
+                                      request()->is('Delay-codes') ||
+                                      request()->is('admin/upload-delay-codes');
+        @endphp
+       <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion {{ $isOccActiveParent ? 'here show' : '' }}">
+       <span class="menu-link border border-light pe-2 rounded-0">
+                <span class="menu-bullet ms-8">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+                <span class="menu-title">OCC</span>
+                <span class="menu-arrow"></span>
+         </span>
+
+       <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg"
+        style="display: {{$isOccActiveParent ? 'block' : 'none' }};">
+
+            @php
+            $module = \App\Models\Module::where('name','Flight Schedule')->with(['childModules.permission'])->first();
+            $user = auth()->user();
+            $hasPermission = $user->hasPermissionTo($module->name) ||
+            $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+            if($hasPermission){
+            @endphp
+            <div class="menu-item pt-1">
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('occ.flightSchedule') ? 'active' : '' }}"
+                    href="{{route('occ.flightSchedule')}}"
+                    target="_blank">
+                    <span class="menu-bullet ms-8">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title">Flight Schedule</span>
+                </a>
+            </div>
+            @php
+            }
+            @endphp
+
+                @php
+                $module = \App\Models\Module::where('name','Delay Codes')->with(['childModules.permission'])->first();
+                $user = auth()->user();
+                $hasPermission = $user->hasPermissionTo($module->name) ||
+                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                if($hasPermission){
+                @endphp
+                <div class="menu-item pt-1">
+                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('Delay-codes') ? 'active' : '' }}"
+                    // <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('comments') ? 'active' : '' }}"
+                        href="{{url('Delay-codes')}}"
+                        target="_blank">
+                        <span class="menu-bullet ms-8">
+                            <span class="bullet bullet-dot"></span>
+                        </span>
+                        <span class="menu-title">Delay Codes</span>
+                    </a>
+                </div>
+                @php
+                }
+                @endphp
+                @php
+                $module = \App\Models\Module::where('name','Upload Delay Codes')->with(['childModules.permission'])->first();
+                $user = auth()->user();
+                $hasPermission = $user->hasPermissionTo($module->name) ||
+                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                if($hasPermission){
+                @endphp
+                <div class="menu-item pt-1">
+                    <a class="menu-link border border-light pe-2 rounded-0 {{ request()->is('admin/upload-delay-codes') ? 'active' : '' }}"
+                        href="{{url('/admin/upload-delay-codes')}}"
+                        target="_blank">
+                        <span class="menu-bullet ms-8">
+                            <span class="bullet bullet-dot"></span>
+                        </span>
+                        <span class="menu-title">Upload Delay Codes</span>
+                    </a>
+                </div>
+                @php
+                }
+                @endphp
+@php
+                $module = \App\Models\Module::where('name','Flight Type')->with(['childModules.permission'])->first();
+                $user = auth()->user();
+                $hasPermission = $user->hasPermissionTo($module->name) ||
+                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                if($hasPermission){
+                @endphp
+            <div class="menu-item pt-1">
+
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.flight-type.index') ? 'active' : '' }}"
+                    href="{{ route('admin.flight-type.index') }}" target="_blank">
+                    <span class="menu-bullet ms-8">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title">Flight Type</span>
+                </a>
+
+            </div>
+            @php
+                }
+                @endphp
+
+            @php
+                $module = \App\Models\Module::where('name','Flight Numbers')->with(['childModules.permission'])->first();
+                $user = auth()->user();
+                $hasPermission = $user->hasPermissionTo($module->name) ||
+                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                if($hasPermission){
+                @endphp
+            <div class="menu-item pt-1">
+
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.admin-flight-number.index') ? 'active' : '' }}"
+                    href="{{ route('admin.admin-flight-number.index') }}" target="_blank">
+                    <span class="menu-bullet ms-8">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title">Flight Numbers</span>
+                </a>
+            </div>
+            @php
+                }
+                @endphp
+            @php
+                $module = \App\Models\Module::where('name','Flight')->with(['childModules.permission'])->first();
+                $user = auth()->user();
+                $hasPermission = $user->hasPermissionTo($module->name) ||
+                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                if($hasPermission){
+                @endphp
+            <div class="menu-item pt-1">
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('flights.index') ? 'active' : '' }}"
+                     href="{{ route('flights.index') }}"
+                    target="_blank">
+                    <span class="menu-bullet ms-8">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title">Flights</span>
+                </a>
+            </div>
+            @php
+                }
+                @endphp
+            @php
+            $module = \App\Models\Module::where('name','Upload Schedule')->with(['childModules.permission'])->first();
+            $user = auth()->user();
+            $hasPermission = $user->hasPermissionTo($module->name) ||
+            $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+            if($hasPermission){
+            @endphp
+
+            <div class="menu-item pt-1">
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('occ.uploadFlightSchedule') ? 'active' : '' }}"
+                    href="{{route('occ.uploadFlightSchedule')}}" target="_blank">
+                    <span class="menu-bullet ms-8">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title">Flight Schedule Upload</span>
+                </a>
+            </div>
+            @php
+            }
+            @endphp
+
+          @php
+        $module = \App\Models\Module::where('name','Flight Tracker')->with(['childModules.permission'])->first();
+        $user = auth()->user();
+        $hasPermission = $user->hasPermissionTo($module->name) ||
+        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+        if($hasPermission){
+        @endphp
+        <div class="menu-item pt-1">
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('occ.flight-tracker.index', 'admin.flight-tracker.flightTrackerHistory') ? 'active' : '' }}"
+                href="{{route('occ.flight-tracker.index')}}" target="_blank">
+                <span class="menu-bullet ms-8">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+                <span class="menu-title">Flight Tracker</span>
+            </a>
+        </div>
+        @php
+        }
+        @endphp
+        @php
+        $module = \App\Models\Module::where('name','Flight Watch')->with(['childModules.permission'])->first();
+        $user = auth()->user();
+        $hasPermission = $user->hasPermissionTo($module->name) ||
+        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+        if($hasPermission){
+        @endphp
+        <div class="menu-item pt-1">
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('flight-watch') ? 'active' : '' }}" href="{{ route('flight-watch') }}"
+                target="_blank">
+                <span class="menu-icon  ms-6 me-0 {{ request()->routeIs('flight-watch') ? 'active' : '' }}">
+                    <span class="bullet bullet-dot "></span>
+                </span>
+                <span class="menu-title">Flight Watch</span>
+            </a>
+        </div>
+        @php
+        }
+        @endphp
+
+        @php
+        $module = \App\Models\Module::where('name','Turnaround Watch')->with(['childModules.permission'])->first();
+        $user = auth()->user();
+        $hasPermission = $user->hasPermissionTo($module->name) ||
+        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+        if($hasPermission){
+        @endphp
+        <div class="menu-item pt-1">
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('turnaround-watch') ? 'active' : '' }}" href="{{ route('turnaround-watch') }}"
+                target="_blank">
+                <span class="menu-icon  ms-6 me-0">
+                    <span class="bullet bullet-dot "></span>
+                </span>
+                <span class="menu-title">Turnaround Watch</span>
+            </a>
+        </div>
+        @php
+        }
+        @endphp
+
+                </div>
+                </div>
+
+       @php
+       }
+       @endphp
+
         {{-- OTP Submenu --}}
         @php
         $module = \App\Models\Module::where('name','Otp')->with(['childModules.permission'])->first();
@@ -1704,7 +1746,7 @@ if($hasPermission){
 
 
 
-@php
+{{-- @php
 $module = \App\Models\Module::where('name','System Security')->with(['childModules.permission'])->first();
 $user = auth()->user();
 $hasPermission = $user->hasPermissionTo($module->name) ||
@@ -1742,15 +1784,6 @@ if($hasPermission){
                 </div>
             </div>
         </div>
-        // <div class="menu-item pt-1">
-        //     <a class="menu-link border border-light pe-2 rounded-0  {{ request()->routeIs('Security.GSE-List') ? 'active' : ''}}" href="{{url('/GSE-List')}}"
-        //         target="_blank">
-        //         <span class="menu-bullet ms-8">
-        //             <span class="bullet bullet-dot"></span>
-        //         </span>
-        //         <span class="menu-title">Security Monitoring</span>
-        //     </a>
-        // </div>
         <div class="menu-item pt-1">
             <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('settings.security-dashboard.index') ? 'active' : ''}}"
              href="{{route('settings.security-dashboard.index')}}"
@@ -1786,7 +1819,7 @@ if($hasPermission){
 
 @php
 }
-@endphp
+@endphp --}}
 <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1 {{request()->is('Safety*') ? 'here show' : '' }}">
     <span class="menu-link border border-light pe-2 rounded-0">
         <span class="menu-icon">

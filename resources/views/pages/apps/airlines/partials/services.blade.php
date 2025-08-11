@@ -8,8 +8,16 @@
     .scroll-indicator-arrow {
         z-index: 10;
     }
+
+    #ServiceLogTable tr {
+        background: white !important
+    }
+
+    #ServiceLogTable td {
+        border: 1px solid #ddd !important
+    }
 </style>
-<ul class="nav nav-tabs nav-line-tabs ps-5" id="myTab" role="tablist">
+<ul class="nav nav-tabs nav-line-tabs" id="myTab" role="tablist">
     @can('Services List View')
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="true" href="#tablists" data-bs-toggle="tab"
@@ -268,9 +276,9 @@
                                     if (row.turn_report_type !== null) {
                                         arrivalStatus = row.turn_report_type ===
                                             'Before Arrival' ?
-                                            '<span class="label-warning-ActStaff rounded text-center p-1 text-light fw-normal w-60px d-block fs-10">' +
+                                            '<span class="label-warning-ActStaff rounded text-center p-1 h-15px lh-base text-light fw-normal w-60px d-block fs-10">' +
                                             row.turn_report_type + '</span>' :
-                                            '<span style="background-color:#660095" class="text-light rounded p-1 fw-normal fs-10 w-60px d-block text-center">' +
+                                            '<span style="background-color:#660095" class="text-light rounded p-1 h-15px lh-base fw-normal fs-10 w-60px d-block text-center">' +
                                             row.turn_report_type + '</span>';
                                     }
 
@@ -288,9 +296,9 @@
                                     if (row.turn_release_type !== null) {
                                         arrivalStatus = row.turn_release_type ===
                                             'Before Departure' ?
-                                            '<span class="label-warning-ActStaff rounded text-center p-1 text-light fw-normal w-60px d-block fs-10">' +
+                                            '<span class="label-warning-ActStaff rounded text-center p-1 h-15px lh-base text-light fw-normal w-60px d-block fs-10">' +
                                             row.turn_release_type + '</span>' :
-                                            '<span style="background-color:#660095" class="text-light rounded p-1 fw-normal fs-10 w-60px d-block text-center">' +
+                                            '<span style="background-color:#660095" class="text-light rounded p-1 h-15px lh-base fw-normal fs-10 w-60px d-block text-center">' +
                                             row.turn_release_type + '</span>';
                                     }
 
@@ -318,9 +326,9 @@
                                     if (row.arr_report_type !== null) {
                                         arrivalStatus = row.arr_report_type ===
                                             'Before Arrival' ?
-                                            '<span class="label-warning-ActStaff rounded text-center p-1 text-light fw-normal w-60px d-block fs-10">' +
+                                            '<span class="label-warning-ActStaff rounded text-center p-1 h-15px lh-base text-light fw-normal w-60px d-block fs-10">' +
                                             row.arr_report_type + '</span>' :
-                                            '<span style="background-color:#660095" class="text-light rounded p-1 fw-normal fs-10 w-60px d-block text-center">' +
+                                            '<span style="background-color:#660095" class="text-light rounded p-1 h-15px lh-base fw-normal fs-10 w-60px d-block text-center">' +
                                             row.arr_report_type + '</span>';
                                     }
 
@@ -338,9 +346,9 @@
                                     if (row.arr_release_type !== null) {
                                         arrivalStatus = row.arr_release_type ===
                                             'Before Arrival' ?
-                                            '<span class="label-warning-ActStaff rounded text-center p-1 text-light fw-normal w-60px d-block fs-10">' +
+                                            '<span class="label-warning-ActStaff rounded text-center p-1 h-15px lh-base text-light fw-normal w-60px d-block fs-10">' +
                                             row.arr_release_type + '</span>' :
-                                            '<span style="background-color:#660095" class="text-light rounded p-1 fw-normal fs-10 w-60px d-block text-center">' +
+                                            '<span style="background-color:#660095" class="text-light rounded p-1 h-15px lh-base fw-normal fs-10 w-60px d-block text-center">' +
                                             row.arr_release_type + '</span>';
                                     }
 
@@ -368,9 +376,9 @@
                                     if (row.dep_report_type !== null) {
                                         arrivalStatus = row.dep_report_type ===
                                             'Before Departure' ?
-                                            '<span class="label-warning-ActStaff rounded text-center p-1 text-light fw-normal w-60px d-block fs-10">' +
+                                            '<span class="label-warning-ActStaff rounded text-center p-1 h-15px lh-base text-light fw-normal w-60px d-block fs-10">' +
                                             row.dep_report_type + '</span>' :
-                                            '<span style="background-color:#660095" class="text-light rounded p-1 fw-normal fs-10 w-60px d-block text-center">' +
+                                            '<span style="background-color:#660095" class="text-light rounded p-1 h-15px lh-base fw-normal fs-10 w-60px d-block text-center">' +
                                             row.dep_report_type + '</span>';
                                     }
 
@@ -388,9 +396,9 @@
                                     if (row.dep_release_type !== null) {
                                         arrivalStatus = row.dep_release_type ===
                                             'Before Departure' ?
-                                            '<span class="label-warning-ActStaff rounded text-center p-1 text-light fw-normal w-60px d-block fs-10">' +
+                                            '<span class="label-warning-ActStaff rounded text-center p-1 h-15px lh-base text-light fw-normal w-60px d-block fs-10">' +
                                             row.dep_release_type + '</span>' :
-                                            '<span style="background-color:#660095" class="text-light rounded p-1 fw-normal fs-10 w-60px d-block text-center">' +
+                                            '<span style="background-color:#660095" class="text-light rounded p-1 h-15px lh-base fw-normal fs-10 w-60px d-block text-center">' +
                                             row.dep_release_type + '</span>';
                                     }
 

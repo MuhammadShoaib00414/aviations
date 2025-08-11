@@ -3581,8 +3581,8 @@
                             <td class="border-0">OA</td>
                             <td class="border-0">OB</td>
                             <td class="border-0">OC</td>
-                            <!-- <td class="border-0">OD</td>
-                            <td class="border-0">OE</td> -->
+                            <td class="border-0">OD</td>
+                            <td class="border-0">OE</td>
                             <td class="border-0">Total</td>
                         </tr>
                     </thead>
@@ -3633,7 +3633,7 @@
                                         : 0;
                                 @endphp
                             </td>
-                            <td class="border-0 text-center d-none">
+                            <td class="border-0 text-center">
 
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
@@ -3646,7 +3646,7 @@
                                         : 0;
                                 @endphp
                             </td>
-                            <td class="border-0 text-center d-none">
+                            <td class="border-0 text-center">
 
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
@@ -3860,7 +3860,7 @@
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}">
                             </td>
-                            <td class="border-0 text-center d-none">
+                            <td class="border-0 text-center">
                                 @php
                                     $total_value = 0;
                                     if ($flight_details['flight']['sector_ldm'] != '[]') {
@@ -3877,7 +3877,7 @@
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}">
                             </td>
-                            <td class="border-0 text-center d-none">
+                            <td class="border-0 text-center">
                                 @php
                                     $total_value = 0;
                                     if ($flight_details['flight']['sector_ldm'] != '[]') {

@@ -743,7 +743,20 @@
                         scrollX: true,
                         order: [
                             [0, 'asc']
-                        ]
+                        ],
+                        columnDefs: [{
+                            targets: 1,
+                            orderable: true,
+                            type: 'data-attribute',
+                        }],
+                        drawCallback: function(settings) {
+                            var table = this.api();
+                            table.column(0, {
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        }
                     })
 
                     const $scrollBody = $('.dataTables_scrollBody');
