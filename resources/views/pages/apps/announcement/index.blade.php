@@ -71,7 +71,7 @@
     <div class="row mt-2">
 
         @can('Announcements Create')
-            <div class="add-button col mt-2 text-md-start">
+            <div class="add-button col text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
                     data-bs-target="#addNewAnnouncement">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -564,7 +564,7 @@
                         // Create preview container if not exists
                         if (!previewContainer.querySelector('.image-preview')) {
                             previewContainer.innerHTML = `
-                    <div class="image-preview" style="width: 150px; height: 150px; border: 1px dashed #ccc; 
+                    <div class="image-preview" style="width: 150px; height: 150px; border: 1px dashed #ccc;
                         display: flex; justify-content: center; align-items: center; cursor: pointer;">
                         <span>Click to upload ${input.id.replace('_', ' ')}</span>
                     </div>
@@ -695,7 +695,7 @@
                             previewContainer.innerHTML = `
                     <div class="image-preview" style="width: 150px; height: 150px; position: relative;">
                         <img src="${previewUrl}" style="max-width: 100%; max-height: 100%;">
-                        <button class="btn btn-sm btn-danger" style="position: absolute; top: 0; right: 0;" 
+                        <button class="btn btn-sm btn-danger" style="position: absolute; top: 0; right: 0;"
                             onclick="removeImage('${currentImageType}')">×</button>
                     </div>
                 `;
@@ -727,7 +727,7 @@
                 if (input && previewContainer) {
                     input.value = '';
                     previewContainer.innerHTML = `
-            <div class="image-preview" style="width: 150px; height: 150px; border: 1px dashed #ccc; 
+            <div class="image-preview" style="width: 150px; height: 150px; border: 1px dashed #ccc;
                 display: flex; justify-content: center; align-items: center; cursor: pointer;">
                 <span>Click to upload ${imageType.replace('_', ' ')}</span>
             </div>

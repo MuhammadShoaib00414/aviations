@@ -16,9 +16,9 @@
         </div>
     </div>
     <div class="row mt-2 align-items-center">
-        <div class="add-button col-lg-3  text-md-start mt-1">
+        <div class="add-button col-lg-3  text-md-start">
             @can('FHR Create')
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium" data-bs-toggle="modal"
                     data-bs-target="#createFhr" fdprocessedid="3g0xk">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add New FHR

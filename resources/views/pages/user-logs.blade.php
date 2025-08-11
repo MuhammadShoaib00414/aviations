@@ -34,6 +34,14 @@
          #PageLogTable_wrapper .dataTables_length {
                 padding-right: 1rem !important;
             }
+              #LogTab tr {
+                background: white !important
+            }
+
+            #LogTab td {
+                border: 1px solid #ddd !important
+            }
+
     </style>
 
     <div class="d-flex align-items-start">
