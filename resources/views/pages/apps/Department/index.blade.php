@@ -74,7 +74,7 @@
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
             @can('Department View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-2 text-dark rounded border-0
                 {{ Request::is('departments') ? 'active' : '' }}"
                         href="{{ url('departments') }}">
                         Department
@@ -83,7 +83,7 @@
             @endcan
             @can('Departments Organization View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-2 text-dark rounded border-0"
                         href="{{ url('organisation-hierarchy') }}">
                         Organization
                     </a>
@@ -91,7 +91,7 @@
             @endcan
             @can('Positions View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-2 text-dark rounded border-0"
                         href="{{ url('department-positions') }}">
                         Positions
                     </a>
@@ -99,7 +99,7 @@
             @endcan
             @can('Leave Hierarchy View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-2 text-dark rounded border-0"
                         href="{{ url('leave-hierarchy') }}">
                         Leave Hierarchy
                     </a>
@@ -107,7 +107,7 @@
             @endcan
             @can('Leave Type View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-2 text-dark rounded border-0"
                         href="{{ url('leave-type') }}">
                         Leave Type
                     </a>
@@ -115,7 +115,7 @@
             @endcan
             @can('Public Holiday View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-2 text-dark rounded border-0"
                         href="{{ url('public-holiday') }}">
                         Public Holiday
                     </a>
@@ -123,7 +123,7 @@
             @endcan
             @can('Shifts View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-2 text-dark rounded border-0"
                         href="{{ url('Shifts') }}">
                         Shifts
                     </a>
@@ -131,7 +131,7 @@
             @endcan
             @can('Leave Setting View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-2 text-dark rounded border-0
               {{ Request::is('Leave-Setting') ? 'active' : '' }}"
                         href="{{ url('Leave-Setting') }}">
                         Leave Setting
@@ -140,7 +140,7 @@
             @endcan
             @can('Attendance Setting View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-2 text-dark rounded border-0
               {{ Request::is('Attendance-Setting') ? 'active' : '' }}"
                         href="{{ url('Attendance-Setting') }}">
                         Attendance Setting
@@ -149,7 +149,7 @@
             @endcan
             @can('Gender Setting View')
                 <li class="nav-item-inner px-0" role="presentation">
-                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-2 text-dark rounded border-0
               {{ Request::is('Gender-Setting') ? 'active' : '' }}"
                         href="{{ url('Gender-Setting') }}">
                         Gender Setting
@@ -158,7 +158,7 @@
             @endcan
             {{-- @can('Gender Setting View') --}}
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-2 text-dark rounded border-0
               {{ Request::is('Roster-Setting') ? 'active' : '' }}"
                     href="{{ url('Roster-Setting') }}">
                     Roster Setting

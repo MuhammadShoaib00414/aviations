@@ -86,7 +86,7 @@
                             <div class="btn-group btn-group-sm" role="group">
                                 @can('Roles & Permissions Edit')
                                     <a href="{{ route('admin.roles.edit', $role->id) }}"><button
-                                            class="editBtn w-45px rounded-start">Edit</button></a>
+                                            class="editBtn w-45px {{ stripos($role->name, 'admin') === false ? 'rounded-start' : 'rounded' }}">Edit</button></a>
                                 @endcan
 
                                 @can('Roles & Permissions Delete')
