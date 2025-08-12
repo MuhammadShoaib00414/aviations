@@ -7122,33 +7122,74 @@ class StaffWatchController extends Controller
             ->unique()
             ->values()
             ->toArray();
-            
+
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+        $dateObj = Carbon::parse($date);
 
         $employeeTypes = [
-            'Full Time (F)' => Employee::where('work_type', 'Full Time (F)')
+            'Full Time (F)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('work_type', 'Full Time (F)')
                 ->where('is_active', 1)
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
-                ->get(),
+                ->get()->filter(function ($employee) use ($dateObj) {
+                    return !(
+                        // Leave check
+                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Not available check
+                        || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
+                        || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                    );
+                }),
 
-            'Part Time (P)' => Employee::where('work_type', 'Part Time (P)')
+            'Part Time (P)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('work_type', 'Part Time (P)')
                 ->where('is_active', 1)
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
-                ->get(),
+                ->get()->filter(function ($employee) use ($dateObj) {
+                    return !(
+                        // Leave check
+                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Not available check
+                        || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
+                        || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                    );
+                }),
 
-            'Mini Jobber (M)' => Employee::where('work_type', 'Mini Jobber (M)')
+            'Mini Jobber (M)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('work_type', 'Mini Jobber (M)')
                 ->where('is_active', 1)
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
-                ->get(),
+                ->get()->filter(function ($employee) use ($dateObj) {
+                    return !(
+                        // Leave check
+                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Not available check
+                        || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
+                        || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                    );
+                }),
 
-            'Student (S)' => Employee::where('work_type', 'Student (S)')
+            'Student (S)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('work_type', 'Student (S)')
                 ->where('is_active', 1)
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
-                ->get(),
+                ->get()->filter(function ($employee) use ($dateObj) {
+                    return !(
+                        // Leave check
+                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Not available check
+                        || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
+                        || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                    );
+                }),
         ];
         $assignments = [];
         $unassignedRows = [];
@@ -7163,7 +7204,7 @@ class StaffWatchController extends Controller
                     'airline_id' => $sequence->slaService->airlineSla->airline_id,
                     'airline_name' => $sequence->slaService->airlineSla->airline->iata ?? null,
                     'service_id' => $sequence->slaService->airlineSla->service_id,
-                    'service_name' => $sequence->slaService->abbr ?? null
+                    'service_name' => $sequence->slaService->airlineSla->services->abbr ?? null
                 ];
             })->unique();
             // Determine employee type priority
@@ -7277,6 +7318,111 @@ class StaffWatchController extends Controller
             'success' => true,
             'assignments' => $assignments,
             'unassigned_rows' => $unassignedRows,
+        ]);
+    }
+
+    public function GetEmpDetails(Request $request)
+    {
+        $request->validate([
+            'date' => 'required',
+            'airport_id' => 'required|exists:airports,id',
+        ]);
+
+        $airportId = $request->get('airport_id');
+        $date = Carbon::parse($request->get('date'))->toDateString();
+
+        // Required Rows Count
+        $requiredRowCount = StaffSequence::where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->whereNotNull('sla_id')
+            ->whereNotNull('row')
+            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490])
+            ->distinct('row')
+            ->count('row');
+
+        $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+
+        // All active employees for this airport
+        $employees = Employee::with(['leaves', 'notAvailable', 'offDays'])
+            ->where('airport_id', $airportId)
+            ->where('is_active', 1)
+            ->whereNotIn('name', $excludedNames)
+            ->orderBy('name')
+            ->get();
+
+        // $employees = Employee::with(['leaves', 'notAvailable', 'offDays', 'staffAirports'])
+        //     ->where('is_active', 1)
+        //     ->whereNotIn('name', $excludedNames)
+        //     ->where(function ($q) use ($airportId) {
+        //         $q->where('airport_id', $airportId)
+        //             ->orWhereHas('staffAirports', function ($q2) use ($airportId) {
+        //                 $q2->where('airport_id', $airportId);
+        //             });
+        //     })
+        //     ->orderBy('name')
+        //     ->get();
+        // Assigned employees for this date
+        $assignedEmpIds = RosterServiceClient::where('date', $date)
+            ->where('airport_id', $airportId)
+            ->whereNotNull('employee_id')
+            ->pluck('employee_id')
+            ->unique()
+            ->values()
+            ->toArray();
+
+        // Available employees (not assigned)
+        $availableEmployees = $employees->whereNotIn('id', $assignedEmpIds);
+
+        // LEAVE Count
+        // Count leave employees for this date
+        $leaveCount = $employees->filter(function ($emp) use ($date) {
+            return $emp->leaves->contains(function ($leave) use ($date) {
+                return $date >= $leave->start_date && $date <= $leave->end_date;
+            });
+        })->count();
+
+        //Not Available Count
+        $notAvailableCount = $employees->filter(function ($emp) use ($date) {
+            foreach ($emp->notAvailable as $not_available) {
+                // 1️⃣ Date-range based unavailability
+                if (!empty($not_available->from_date_time) && !empty($not_available->to_date_time)) {
+                    if (
+                        $date >= Carbon::parse($not_available->from_date_time)->toDateString() &&
+                        $date <= Carbon::parse($not_available->to_date_time)->toDateString()
+                    ) {
+                        return true;
+                    }
+                }
+                // 2️⃣ Day-of-week based unavailability
+                else {
+                    $currentDay = strtolower(Carbon::parse($date)->format('l'));
+                    if (strtolower($not_available->days) === $currentDay) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        })->count();
+
+        // DAYS OFF Count
+        $dayName = Carbon::parse($date)->format('l');
+        $dayOffCount = $employees->filter(function ($emp) use ($dayName) {
+            if ($emp->offDays && !empty($emp->offDays->off_days)) {
+                $offDays = is_array($emp->offDays->off_days)
+                    ? $emp->offDays->off_days
+                    : json_decode($emp->offDays->off_days, true);
+
+                return in_array($dayName, $offDays ?? []);
+            }
+            return false;
+        })->count();
+
+        return response()->json([
+            'head_count_required' => $requiredRowCount,
+            'total_available' => $availableEmployees->count(),
+            'leave_count' => $leaveCount,
+            'not_available_count' => $notAvailableCount,
+            'day_off_count' => $dayOffCount
         ]);
     }
     // public function assigningToEmployee(Request $request)
