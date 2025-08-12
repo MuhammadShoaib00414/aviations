@@ -49,14 +49,14 @@
 @if ($mode === 'edit')
     <div class="row justify-content-between">
         <div class="add-button px-1 col-11 col-lg-3 text-md-start">
-                @can('Airline Detail SLA Create')
+            @can('Airline Detail SLA Create')
                 <button class="rounded border-0 py-2 px-5 px-lg-4 text-nowrap fw-medium mt-md-1 mt-2"
                     id="addServicesToAirport">
                     <span class="rounded-2 me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add SLA to Airport
                 </button>
-                @endcan
-            </div>
+            @endcan
+        </div>
         {{-- @can('SLA Settings Create')
             <div class="col-2">
                 <div class="d-flex justify-content-end">
@@ -182,19 +182,21 @@
                                     data-allow-clear="true" multiple="multiple">
                                     <option value="select-all">Select All</option>
                                     @foreach ($mapping_airline_airports as $mapping)
-                                        <option value="{{ $mapping->airport->id }}" data-icao="{{ $mapping->airport->icao_code }}"
-                                                data-iata="{{ $mapping->airport->iata_code }}" {{ count($mapping_airline_airports) === 1 ? 'selected' : '' }}>
+                                        <option value="{{ $mapping->airport->id }}"
+                                            data-icao="{{ $mapping->airport->icao_code }}"
+                                            data-iata="{{ $mapping->airport->iata_code }}"
+                                            {{ count($mapping_airline_airports) === 1 ? 'selected' : '' }}>
                                             {{ $mapping->airport->icao_code }} | {{ $mapping->airport->iata_code }}
                                         </option>
                                     @endforeach
 
 
-{{--                                    @foreach ($airport1 as $codes)--}}
-{{--                                        <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}"--}}
-{{--                                            data-iata="{{ $codes->iata_code }}"  {{ count($airport1) === 1 ? 'selected' : '' }}>--}}
-{{--                                            {{ $codes->icao_code }} | {{ $codes->iata_code }}--}}
-{{--                                        </option>--}}
-{{--                                    @endforeach--}}
+                                    {{--                                    @foreach ($airport1 as $codes) --}}
+                                    {{--                                        <option value="{{ $codes->id }}" data-icao="{{ $codes->icao_code }}" --}}
+                                    {{--                                            data-iata="{{ $codes->iata_code }}"  {{ count($airport1) === 1 ? 'selected' : '' }}> --}}
+                                    {{--                                            {{ $codes->icao_code }} | {{ $codes->iata_code }} --}}
+                                    {{--                                        </option> --}}
+                                    {{--                                    @endforeach --}}
                                 </select>
                             </div>
                         </div>
@@ -208,11 +210,11 @@
                                     data-close-on-select="false" data-placeholder="Select Service"
                                     data-allow-clear="true" multiple="multiple">
                                     <option value="select-all">Select All</option>
-{{--                                    @foreach ($services as $service)--}}
-{{--                                        <option value="{{ $service->id }}" data-abbr="{{ $service->abbr }}"--}}
-{{--                                            {{ in_array($service->id, $save_service ?? []) ? 'selected' : '' }}>--}}
-{{--                                            {{ $service->abbr }}</option>--}}
-{{--                                    @endforeach--}}
+                                    {{--                                    @foreach ($services as $service) --}}
+                                    {{--                                        <option value="{{ $service->id }}" data-abbr="{{ $service->abbr }}" --}}
+                                    {{--                                            {{ in_array($service->id, $save_service ?? []) ? 'selected' : '' }}> --}}
+                                    {{--                                            {{ $service->abbr }}</option> --}}
+                                    {{--                                    @endforeach --}}
                                 </select>
                             </div>
                         </div>
@@ -480,10 +482,10 @@
                                     </div>
                                     @can('SLA Settings Create')
                                         <div class="col d-flex justify-content-end">
-                                        <button class="submitButton submitButton-info serviceSetting departure"
-                                            type="button">Setting
-                                        </button>
-                                    </div>
+                                            <button class="submitButton submitButton-info serviceSetting departure"
+                                                type="button">Setting
+                                            </button>
+                                        </div>
                                     @endcan
 
                                 </div>
@@ -625,10 +627,10 @@
                                     </div>
                                     @can('SLA Settings Create')
                                         <div class="col d-flex justify-content-end">
-                                        <button class="submitButton submitButton-info serviceSetting  turnaround"
-                                            type="button">Setting
-                                        </button>
-                                    </div>
+                                            <button class="submitButton submitButton-info serviceSetting  turnaround"
+                                                type="button">Setting
+                                            </button>
+                                        </div>
                                     @endcan
 
                                 </div>
@@ -791,7 +793,7 @@
     </div>
 </div>
 
-{{--{{dd($aircraft_types)}}--}}
+{{-- {{dd($aircraft_types)}} --}}
 
 <div class="modal fade" id="serviceSettingModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
@@ -835,26 +837,27 @@
 
 
                         <div class="col-lg-2 mt-3">
-{{--                            <div class="input-group">--}}
-{{--                                <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id"--}}
-{{--                                    class="select2 input rounded aircraft_type_id">--}}
-{{--                                    <option value="select-all">Select All</option>--}}
-{{--                                    @if (isset($aircraft_types) && count($aircraft_types) > 0)--}}
-{{--                                        @foreach ($aircraft_types as $aircraft_type)--}}
-{{--                                            <option value="{{ $aircraft_type->id }}">{{ $aircraft_type->name }}--}}
-{{--                                            </option>--}}
-{{--                                        @endforeach--}}
-{{--                                    @endif--}}
-{{--                                </select>--}}
-{{--                                <label class="user-label aircraft_type">A/C Type</label>--}}
-{{--                            </div>--}}
+                            {{--                            <div class="input-group"> --}}
+                            {{--                                <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id" --}}
+                            {{--                                    class="select2 input rounded aircraft_type_id"> --}}
+                            {{--                                    <option value="select-all">Select All</option> --}}
+                            {{--                                    @if (isset($aircraft_types) && count($aircraft_types) > 0) --}}
+                            {{--                                        @foreach ($aircraft_types as $aircraft_type) --}}
+                            {{--                                            <option value="{{ $aircraft_type->id }}">{{ $aircraft_type->name }} --}}
+                            {{--                                            </option> --}}
+                            {{--                                        @endforeach --}}
+                            {{--                                    @endif --}}
+                            {{--                                </select> --}}
+                            {{--                                <label class="user-label aircraft_type">A/C Type</label> --}}
+                            {{--                            </div> --}}
                             <div class="input-group">
                                 <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id"
-                                        class="input rounded aircraft_type_data select2-aircraft">
+                                    class="input rounded aircraft_type_data select2-aircraft">
                                     <option value="select-all">Select All</option>
                                     @if (isset($aircraft_types) && count($aircraft_types) > 0)
                                         @foreach ($aircraft_types as $aircraft_type)
-                                            <option value="{{ $aircraft_type->id }}">{{ $aircraft_type->name }}</option>
+                                            <option value="{{ $aircraft_type->id }}">{{ $aircraft_type->name }}
+                                            </option>
                                         @endforeach
                                     @endif
                                 </select>
@@ -1167,8 +1170,7 @@
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-1 mt-1 ps-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck ms-1" type="radio"
-                                        name="wb_turn_report_type" id="wb_turn_report_type_a"
-                                        value="After Arrival">
+                                        name="wb_turn_report_type" id="wb_turn_report_type_a" value="After Arrival">
                                     <label class="form-check-label serviceLabel bg-transparent w-100px text-nowrap"
                                         for="wb_turn_report_type_a">After Arrival</label>
                                 </div>
@@ -1699,7 +1701,7 @@
 
 @push('scripts')
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
 
 
             $('.select2-aircraft').select2({
@@ -1752,7 +1754,8 @@
                     const $selection = $select.next('span.select2').find('ul');
 
                     if ($selection.length) {
-                        $selection.html(`<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                        $selection.html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
                     }
                 } else {
                     const $selection = $select.next('span.select2').find('ul');
@@ -2402,7 +2405,8 @@
                     const $selection = $select.next('span.select2').find('ul');
 
                     if ($selection.length) {
-                        $selection.html(`<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                        $selection.html(
+                            `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
                     }
                 } else {
                     const $selection = $select.next('span.select2').find('ul');
@@ -3507,7 +3511,7 @@
                         airport_ids: selectedAirports,
                         airline_id: airline_id,
                     },
-                    success: function (response) {
+                    success: function(response) {
                         const services = response.services;
                         const $serviceSelect = $('#service_id');
 
@@ -3518,7 +3522,7 @@
                         $serviceSelect.append('<option value="select-all">Select All</option>');
 
                         // Add new service options
-                        services.forEach(function (service) {
+                        services.forEach(function(service) {
                             $serviceSelect.append(
                                 `<option value="${service.id}" data-abbr="${service.abbr}">${service.abbr}</option>`
                             );
@@ -3535,17 +3539,17 @@
                         handleSelectAll('#service_id');
                         updateSelectAllState('#service_id');
                     },
-                    error: function (xhr) {
+                    error: function(xhr) {
                         console.error("Error fetching services:", xhr);
                     }
                 });
             }
 
-          // 🔁 Trigger on change
+            // 🔁 Trigger on change
             $('#airportIds').on('change', fetchServicesFromAirports);
 
-           // // 🔁 Also trigger on opening dropdown (click)
-           //          $('#airportIds').on('select2:opening', fetchServicesFromAirports);
+            // // 🔁 Also trigger on opening dropdown (click)
+            //          $('#airportIds').on('select2:opening', fetchServicesFromAirports);
 
         });
         var airlineId = window.location.pathname.split('/').pop();
@@ -3812,10 +3816,9 @@
                                     actions +=
                                         '<a href="javascript:void(0);" class="editBtn-sla p-1 w-45px rounded-start" data-id="' +
                                         row.id + '">Edit</a>';
-
                                 @endif
                                 @if (auth()->user()->can('Airline Detail SLA Delete'))
-                                var deleteUrl = "{{ route('admin.airline.delete-sla', ':id') }}"
+                                    var deleteUrl = "{{ route('admin.airline.delete-sla', ':id') }}"
                                         .replace(':id',
                                             row.id);
                                     actions +=
@@ -3836,8 +3839,9 @@
                             },
                             visible: false
                         },
-                        @else {
-                             data: null,
+                    @else
+                        {
+                            data: null,
                             name: 'Actions',
                             render: function() {
                                 return '';
@@ -3846,6 +3850,19 @@
                         }
                     @endif
                 ],
+                columnDefs: [{
+                    targets: 1,
+                    orderable: true,
+                    type: 'data-attribute',
+                }],
+                drawCallback: function(settings) {
+                    var table = this.api();
+                    table.column(0, {
+                        order: 'applied'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                }
 
             });
             Slatables.fixedHeader.adjust();
@@ -3856,7 +3873,7 @@
         $(document).ready(function() {
 
             // Airline Service Modal Hidden Work Here
-            $('#addServicesToAirportModal').on('hidden.bs.modal' , function(){
+            $('#addServicesToAirportModal').on('hidden.bs.modal', function() {
                 $('#addServicesToAirportForm')[0].reset();
                 // $('#airportIds').val('').trigger('change');
                 // $('#service_id').val('').trigger('change');
@@ -4494,7 +4511,7 @@
             }
 
 
-            $('#kt_table_handling_airline_sla').on('click', '.deleteBtn-sla', function (e) {
+            $('#kt_table_handling_airline_sla').on('click', '.deleteBtn-sla', function(e) {
                 e.preventDefault();
 
                 const deleteUrl = $(this).data('url'); // ✅ Correct route here
@@ -4504,17 +4521,17 @@
                 const isParent = rowData.is_parent === true;
                 const deleteType = isParent ? 'parent' : 'child';
 
-                const confirmMessage = isParent
-                    ? 'Are you sure you want to delete this record?'
-                    : 'Are you sure you want to delete this record?';
+                const confirmMessage = isParent ?
+                    'Are you sure you want to delete this record?' :
+                    'Are you sure you want to delete this record?';
 
                 if (confirm(confirmMessage)) {
                     axios.delete(deleteUrl, {
-                        data: {
-                            delete_type: deleteType,
-                            row_id: rowId
-                        }
-                    })
+                            data: {
+                                delete_type: deleteType,
+                                row_id: rowId
+                            }
+                        })
                         .then(response => {
                             if (response.data.success) {
                                 $('#flash-message-container').html(response.data.flasher);
@@ -6016,7 +6033,7 @@
                                     }).get(),
                                 nb_child_report_type: $(
                                     '.narrow-report-container input.narrow-report-radio:checked'
-                                    ).map(function() {
+                                ).map(function() {
                                     return $(this).val();
                                 }).get(),
 
@@ -6028,7 +6045,7 @@
 
                                 nb_child_release_type: $(
                                     '.narrow-release-container input.narrow-release-radio:checked'
-                                    ).map(function() {
+                                ).map(function() {
                                     return $(this).val();
                                 }).get(),
                                 // nb_child_release_type: narrowBodychildReleaseTypes,

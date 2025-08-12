@@ -374,7 +374,7 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-           
+
             $('#delayCodeGroupsDropdown, #emailNotificationGroupsDropdown')
                 .select2({
                     dropdownAutoWidth: true,
@@ -630,12 +630,9 @@
 
 
                         ],
-                        // select: {
-                        //     style: 'single',
-                        // },
-                        createdRow: function(row, data, dataIndex) {
-                            $('td:eq(1)', row).html(dataIndex + 1);
-                        },
+                    createdRow: function(row, data, dataIndex) {
+                        $('td:eq(1)', row).html(dataIndex + 1);
+                    },
                 });
             // Export to CSV
             $('.exportCsvDelay').on('click', function() {

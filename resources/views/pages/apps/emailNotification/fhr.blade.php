@@ -350,6 +350,14 @@
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
                             .first(); // Use first to avoid multiple matches
                         enableHorizontalScrollOnDrag($scrollBody);
+                    },
+                     drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
                     }
                 });
                 table.on('draw.dt', function() {
