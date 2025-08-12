@@ -227,10 +227,8 @@ class SettingsTemplateController extends Controller
 
         // Step 4 Assigned Role to Client User
 
-        $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
-        $newRole = ModelsRole::firstOrCreate(['name' => $dynamicRoleName]);
-        $newRole->syncPermissions($permissionIds);
-        $user->syncRoles([$newRole->name]);
+   
+        $user->syncRoles([$role->name]);
 
         Flasher::addSuccess('Permission assigned');
         return response()->json([

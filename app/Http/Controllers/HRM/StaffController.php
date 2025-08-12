@@ -146,13 +146,13 @@ class StaffController extends Controller
             ])->whereNull('deleted_at')
             ->orderBy('name', 'ASC');
 
-        if ($roleLevel > 2) {
-            $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {
-                $query->where('role_level', '>=', $roleLevel)
-                    ->orWhere('role_level', '<', $roleLevel);
-            })
-                ->where('airport_id', $airportId);
-        }
+        // if ($roleLevel > 2) {
+        //     $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {
+        //         $query->where('role_level', '>=', $roleLevel)
+        //             ->orWhere('role_level', '<', $roleLevel);
+        //     })
+        //         ->where('airport_id', $airportId);
+        // }
 
         if ($request->filled('airport_id')) {
             $employeesQuery->where('airport_id', $request->airport_id);
