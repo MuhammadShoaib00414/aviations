@@ -350,23 +350,12 @@
 
             function toggleInputs() {
                 if (fromToRadio.checked) {
-
-                    // $('.from_to_show_default').addClass('d-none');
-                    // $('.from_to_show_none').removeClass('d-none');
-
-                    // Enable "From and To" inputs, disable "Month and Year" selects
                     dateFrom.prop('disabled', false);
                     dateTo.prop('disabled', false);
 
                     // Reset the values in the "Month and Year" selects
                     monthSelect.prop('disabled', true);
                     yearSelect.prop('disabled', true);
-
-
-                    // monthSelect.val([]).trigger('change');
-                    // yearSelect.val([]).trigger('change');
-
-
                     var month_options = [];
                     $('#monthSelect option').each(function() {
                         let value = $(this).val();
@@ -477,6 +466,19 @@
                     dom: 'lfrtip',
                     fixedHeader: true,
                     scrollX: true,
+                    columnDefs: [{
+                        targets: 1,
+                        orderable: true,
+                        type: 'data-attribute',
+                    }],
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }
                 });
 
                 let data;
@@ -553,6 +555,14 @@
                                         '.dataTables_scrollBody')
                                     .first(); // Use first to avoid multiple matches
                                 enableHorizontalScrollOnDrag($scrollBody);
+                            },
+                            drawCallback: function(settings) {
+                                var table = this.api();
+                                table.column(0, {
+                                    order: 'applied'
+                                }).nodes().each(function(cell, i) {
+                                    cell.innerHTML = i + 1;
+                                });
                             }
                         });
                     },

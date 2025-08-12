@@ -5,40 +5,40 @@
     #kt_table_handling_airline_service tr {
         background-color: white !important
     }
-    .checkbox-container:has(> input:disabled:checked)::after {
-    line-height: 15px !important;
-}
 
+    .checkbox-container:has(> input:disabled:checked)::after {
+        line-height: 15px !important;
+    }
 </style>
 <div class="row mt-2">
     <div class="col-12 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
-            
-                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                    data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-exit-up fs-2">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                    Export
-                </button>
-            
-                <div id="kt_datatable_export_menu"
-                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                    data-kt-menu="true">
-                    <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to Clipboard</button>
-                    </div>
-                    <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns exportExcel3">Export to Excel</button>
-                    </div>
-                    <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns exportCsv3">Export to CSV</button>
-                    </div>
-                    <div class="menu-item px-3">
-                        <button class="menu-link px-3 tableExportBtns exportPdf3">Export to PDF</button>
-                    </div>
+
+            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                data-kt-menu-placement="bottom-end">
+                <i class="ki-duotone ki-exit-up fs-2">
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i>
+                Export
+            </button>
+
+            <div id="kt_datatable_export_menu"
+                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                data-kt-menu="true">
+                <div class="menu-item px-3">
+                    <button class="menu-link px-3 tableExportBtns copyToClipboard3">Copy to Clipboard</button>
                 </div>
+                <div class="menu-item px-3">
+                    <button class="menu-link px-3 tableExportBtns exportExcel3">Export to Excel</button>
+                </div>
+                <div class="menu-item px-3">
+                    <button class="menu-link px-3 tableExportBtns exportCsv3">Export to CSV</button>
+                </div>
+                <div class="menu-item px-3">
+                    <button class="menu-link px-3 tableExportBtns exportPdf3">Export to PDF</button>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -124,6 +124,14 @@
                     const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
                         .first(); // Use first to avoid multiple matches
                     enableHorizontalScrollOnDrag($scrollBody);
+                },
+                drawCallback: function(settings) {
+                    var table = this.api();
+                    table.column(0, {
+                        order: 'applied'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
                 }
             });
 
@@ -235,17 +243,14 @@
                                 .first(); // Use first to avoid multiple matches
                             enableHorizontalScrollOnDrag($scrollBody);
                         },
-                        //         initComplete: function() {
-                        //     // Add order event listener for the Airport column (index 4)
-                        //     this.api().on('order.dt', (e, settings, order) => {
-                        //         if (order[0].col === 4) { // Check if sorted by Airport column
-                        //             const direction = order[0].dir; // 'asc' or 'desc'
-                        //             fetchSortedAirportData(direction); // Fetch sorted data
-                        //             console.log(direction);
-                        //         }
-                        //     });
-                        // },
-
+                        drawCallback: function(settings) {
+                            var table = this.api();
+                            table.column(0, {
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        }
                     });
                 },
 
@@ -388,7 +393,14 @@
                                 .first(); // Use first to avoid multiple matches
                             enableHorizontalScrollOnDrag($scrollBody);
                         },
-
+                        drawCallback: function(settings) {
+                            var table = this.api();
+                            table.column(0, {
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        }
                     });
                 },
                 error: function(error) {
@@ -510,7 +522,14 @@
                                 .first(); // Use first to avoid multiple matches
                             enableHorizontalScrollOnDrag($scrollBody);
                         },
-
+                        drawCallback: function(settings) {
+                            var table = this.api();
+                            table.column(0, {
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        }
                     });
                 },
                 error: function(error) {

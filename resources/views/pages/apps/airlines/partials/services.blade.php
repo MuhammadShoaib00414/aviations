@@ -426,6 +426,19 @@
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
                             .first();
                         enableHorizontalScrollOnDrag($scrollBody);
+                    },
+                    columnDefs: [{
+                        targets: 1,
+                        orderable: true,
+                        type: 'data-attribute',
+                    }],
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
                     }
                 });
 
@@ -492,8 +505,20 @@
                             const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
                                 .first(); // Use first to avoid multiple matches
                             enableHorizontalScrollOnDrag($scrollBody);
+                        },
+                        columnDefs: [{
+                            targets: 1,
+                            orderable: true,
+                            type: 'data-attribute',
+                        }],
+                        drawCallback: function(settings) {
+                            var table = this.api();
+                            table.column(0, {
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
                         }
-
                     });
                 }
 
