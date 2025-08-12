@@ -1236,12 +1236,14 @@
                 let staff_sequences_id = $(element).attr('data-staff_sequences');
                 let row = $(element).attr('id');
                 let employee_id = $(element).attr('data-employee_id');
+                let flight_id = $(element).attr('data-flight_id');
+                console.log(flight_id);
                 let add_line = $(element).attr('data-add_line');
                 let date = $('.dateFilter').val();
                 let airport_id = $('#airport').find(":selected").val();
                 let airport_name = $('#airport').find(":selected").text();
                 $.ajax({
-                    url: "{{ url('api/staff-sequence/change-row') }}",
+                    url: "{{ url('api/staff-sequence/staff-planning-form-popup') }}",
                     method: 'GET',
                     data: {
                         'staff_sequences_id': staff_sequences_id,
@@ -1250,6 +1252,7 @@
                         'date': date,
                         'airport_id': airport_id,
                         'add_line': add_line,
+                        'flight_id': flight_id,
                     },
                     success: function(data) {
                         $("#viewModal").addClass('Width60');
