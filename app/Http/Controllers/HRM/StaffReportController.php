@@ -1151,7 +1151,7 @@ class StaffReportController extends Controller
         if ($request->filled('airport_id')) {
             $query->where('airport_id', $airport_id);
         }
-         
+
 
         if ($request->filled('sla_service_id')) {
             $serviceIds = Service::whereIn('id', $service_id)->pluck('id');
@@ -1161,7 +1161,7 @@ class StaffReportController extends Controller
         if ($request->filled('department_id')) {
             $query->where('department_id', $department_id);
         }
-        
+
         if (!$request->filled(['airport_id', 'sla_service_id', 'department_id'])) {
             $query->whereHas('roster', function ($q) use ($officeRosterType) {
                 $q->where('type', $officeRosterType)->where('status', '1');
@@ -1399,8 +1399,8 @@ class StaffReportController extends Controller
                 'airline' =>  $airline_name,
                 'iata' => $airline->iata,
                 'icao' => $airline->icao,
-                'planned_hours' => $plannedHours,
-                'actual_hours' => $actualHours,
+                'planned_hours' => $plannedHours != '-' ?  round($plannedHours, 2) : '-',
+                'actual_hours' => $actualHours != '-' ?  round($actualHours, 2) : '-',
                 'airline_id' => $airline->id,
             ];
         });
@@ -1534,8 +1534,8 @@ class StaffReportController extends Controller
             return [
                 'no' => $index++,
                 'flight' =>  $flight_link . ' (' . $sector . ')',
-                'planned_hours' => $plannedHours,
-                'actual_hours' => $actualHours,
+                'planned_hours' => $plannedHours != '-'  ? round($plannedHours, 2) : '-',
+                'actual_hours' => $actualHours != '-'  ? round($actualHours, 2) : '-',
             ];
         });  // Convert the collection to a simple array
 
@@ -1695,8 +1695,8 @@ class StaffReportController extends Controller
                 'std' => $std,
                 'ata' => $ata,
                 'atd' => $atd,
-                'planned_hours' => $plannedHours,
-                'actual_hours' => $actualHours,
+                'planned_hours' => $plannedHours != '-' ? round($plannedHours, 2) : '-',
+                'actual_hours' => $actualHours != '-' ? round($actualHours, 2) : '-',
             ];
         });  // Convert the collection to a simple array
 
