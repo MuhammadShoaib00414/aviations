@@ -137,6 +137,7 @@ Route::get('/staff-sequence/change-row', [StaffWatchController::class, 'changeRo
 Route::post('/staff-sequence/change-row-update', [StaffWatchController::class, 'changeRowUpdate'])->name('changeRowUpdate');
 Route::post('/staff-sequence-draff', [StaffWatchController::class, 'staffSequenceDraff'])->name('staffSequenceDraff');
 Route::post('/staff-sequence-auto-assign', [StaffWatchController::class, 'staffSequenceAutoAssign'])->name('staffSequenceAutoAssign');
+Route::post('/staff-sequence-get-emp-details', [StaffWatchController::class, 'GetEmpDetails'])->name('EmpDetails');
 Route::post('/staff-sequence-auto-generate', [StaffWatchController::class, 'staffSequenceAutoGenerate'])->name('staffSequenceAutoGenerate');
 Route::post('/staff-sequence-auto-employee', [StaffWatchController::class, 'assigningToEmployee'])->name('staffSequenceAutoEmployee');
 Route::post('/assign-employeeLineDrag', [StaffWatchController::class, 'employeeLineDrag'])->name('employeeLineDrag');
