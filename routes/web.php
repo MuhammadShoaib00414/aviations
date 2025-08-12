@@ -1483,6 +1483,8 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::delete('/{id}', [SettingsTemplateController::class, 'destroy'])->name('destroy');
             });
 
+            Route::post('/assign-client-permission', [SettingsTemplateController::class, 'StoreClientPermission'])->name('StoreClientPermission');
+
 
 
             //Modules
