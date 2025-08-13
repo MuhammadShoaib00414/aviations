@@ -816,7 +816,10 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::get('get-employee-data', [StaffController::class, 'getEmployeeData'])->name('get-employee-data');
                 Route::get('get-deleteStaff-data', [StaffController::class, 'getDeleteStaffData']);
                 Route::get('get-terminateStaff-data', [StaffController::class, 'getTerminatedStaffData']);
-                // ->middleware('can:Staff List Create');
+
+                // Staff Restore Route Here
+                Route::post('hr/staff/restore', [StaffController::class, 'restoreStaff'])->name('staff.restore');
+
                 Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create');
                 Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store');
                 Route::get('/get-position-role/{position}', [StaffController::class, 'getRole']);
