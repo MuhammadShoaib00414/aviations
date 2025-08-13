@@ -611,19 +611,14 @@
                                 }
                             }
                         ],
-                        drawCallback: function() {
-                            // Event listeners for dynamically added elements
-                            // $('.editBtn').on('click', function() {
-                            //     const id = $(this).data('id');
-                            //     prefillEditModal(id);
-                            // });
-
-                            // $('.deleteBtn').on('click', function() {
-                            //     const id = $(this).data('id');
-                            //     console.log('Delete button clicked for ID:', id);
-                            //     // Add delete logic here if needed
-                            // });
-                        }
+                        drawCallback: function(settings) {
+                                var table = this.api();
+                                table.column(0, {
+                                    order: 'applied'
+                                }).nodes().each(function(cell, i) {
+                                    cell.innerHTML = i + 1;
+                                });
+                            }
                     });
                 },
                 error: function(xhr) {
