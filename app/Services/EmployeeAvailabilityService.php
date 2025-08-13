@@ -163,9 +163,8 @@ class EmployeeAvailabilityService
                                         </div>
                                     </div>"
                 ];
-            $is_unassigned = false;
-
             }
+            $is_unassigned = false;
         }
         return [$jsonData, $is_unassigned];
     }

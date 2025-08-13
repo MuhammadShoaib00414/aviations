@@ -1494,17 +1494,65 @@ class StaffWatchController extends Controller
         //     })
         //     ->where('is_active', 1)
         //     ->get();
-        $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+        $query = StaffSequence::with(['slaService.airlineSla'])
+            ->where('airport_id', $airportId)
+            ->whereBetween('date', [$startDateOnly, $endDateOnly])
+            ->whereNotNull('sla_id')
+            ->whereNotNull('row')
+            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490]);
+        // ->distinct('row');
 
-        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirports', 'offDays'])
+        $requiredRowCount = $query->distinct('row')->count('row');
+        $requiredRowCount = $requiredRowCount;
+
+        $rawRows = $query->get();
+        $groupedRows = $rawRows->groupBy('row');
+        $slaWithAirlines = $rawRows->map(function ($row) {
+            return [
+                'service_id' => optional(optional($row->slaService)->airlineSla)->service_id ?? null,
+                'airline_id' => optional(optional($row->slaService)->airlineSla)->airline_id ?? null,
+            ];
+        })
+            ->filter(function ($item) {
+                // Remove items that have no service_id or airline_id
+                return !is_null($item['service_id']) && !is_null($item['airline_id']);
+            })
+            ->unique(function ($item) {
+                return $item['service_id'] . '-' . $item['airline_id'];
+            })
+            ->values();
+        $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+        $assignedEmpIds = RosterServiceClient::where('date', $newStart)
+            ->where('airport_id', $airportId)
+            ->whereNotNull('employee_id')
+            ->pluck('employee_id')
+            ->unique()
+            ->values()
+            ->toArray();
+        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirports', 'offDays','staffAirlineServices'])
             ->where('airport_id', $airport_id)
             ->where('is_active', 1)
+            ->whereNotIn('id', $assignedEmpIds)
             ->whereNotIn('name', $excludedNames)
             ->orderBy('name')
             ->get();
-
+        $availableEmployees = $employees->filter(function ($employee) use ($airportId, $slaWithAirlines) {
+            foreach ($slaWithAirlines as $service) {
+                if (
+                    $employee->staffAirlineServices
+                    ->where('airport_id', $airportId)
+                    ->where('airline_id', $service['airline_id'])
+                    ->where('service_id', $service['service_id'])
+                    ->isNotEmpty()
+                ) {
+                    return true; // found at least one matching service
+                }
+            }
+            return false;
+        });
         $a = 0;
-        foreach ($employees as $key => $employee) {
+        dd($availableEmployees,$employees,$slaWithAirlines);
+        foreach ($availableEmployees  as $key => $employee) {
             $employee_name  = $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id ?? 0;
             $is_unassigned  = true;
@@ -7416,20 +7464,57 @@ class StaffWatchController extends Controller
         $date = Carbon::parse($request->get('date'))->toDateString();
 
         // Required Rows Count
-        $requiredRowCount = StaffSequence::where('airport_id', $airportId)
+        $query = StaffSequence::with(['slaService.airlineSla'])
+            ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotNull('sla_id')
             ->whereNotNull('row')
-            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490])
-            ->distinct('row')
-            ->count('row');
+            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490]);
+        // ->distinct('row');
+
+        $requiredRowCount = $query->distinct('row')->count('row');
+        $requiredRowCount = $requiredRowCount;
+
+        $rawRows = $query->get();
+        $groupedRows = $rawRows->groupBy('row');
+        $slaWithAirlines = $rawRows->map(function ($row) {
+            return [
+                'service_id' => optional(optional($row->slaService)->airlineSla)->service_id ?? null,
+                'airline_id' => optional(optional($row->slaService)->airlineSla)->airline_id ?? null,
+            ];
+        })
+            ->filter(function ($item) {
+                // Remove items that have no service_id or airline_id
+                return !is_null($item['service_id']) && !is_null($item['airline_id']);
+            })
+            ->unique(function ($item) {
+                return $item['service_id'] . '-' . $item['airline_id'];
+            })
+            ->values();
+
+        // dd($slaWithAirlinesPerRow);
+        // $requiredRowCount = StaffSequence::with(['slaService.airlineSla'])
+        //     ->where('airport_id', $airportId)
+        //     ->whereDate('date', $date)
+        //     ->whereNotNull('sla_id')
+        //     ->whereNotNull('row')
+        //     ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490])
+        //     ->distinct('row')
+        //     ->count('row');
 
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
-
+        $assignedEmpIds = RosterServiceClient::where('date', $date)
+            ->where('airport_id', $airportId)
+            ->whereNotNull('employee_id')
+            ->pluck('employee_id')
+            ->unique()
+            ->values()
+            ->toArray();
         // All active employees for this airport
         $employees = Employee::with(['leaves', 'notAvailable', 'offDays'])
             ->where('airport_id', $airportId)
             ->where('is_active', 1)
+            ->whereNotIn('id', $assignedEmpIds)
             ->whereNotIn('name', $excludedNames)
             ->orderBy('name')
             ->get();
@@ -7446,17 +7531,24 @@ class StaffWatchController extends Controller
         //     ->orderBy('name')
         //     ->get();
         // Assigned employees for this date
-        $assignedEmpIds = RosterServiceClient::where('date', $date)
-            ->where('airport_id', $airportId)
-            ->whereNotNull('employee_id')
-            ->pluck('employee_id')
-            ->unique()
-            ->values()
-            ->toArray();
+
 
         // Available employees (not assigned)
-        $availableEmployees = $employees->whereNotIn('id', $assignedEmpIds);
-
+        // $availableEmployees = $employees->whereNotIn('id', $assignedEmpIds);
+        $availableEmployees = $employees->filter(function ($employee) use ($airportId, $slaWithAirlines) {
+            foreach ($slaWithAirlines as $service) {
+                if (
+                    $employee->staffAirlineServices
+                    ->where('airport_id', $airportId)
+                    ->where('airline_id', $service['airline_id'])
+                    ->where('service_id', $service['service_id'])
+                    ->isNotEmpty()
+                ) {
+                    return true; // found at least one matching service
+                }
+            }
+            return false;
+        });
         // LEAVE Count
         // Count leave employees for this date
         $leaveCount = $employees->filter(function ($emp) use ($date) {
@@ -7500,10 +7592,10 @@ class StaffWatchController extends Controller
             }
             return false;
         })->count();
-
+        $totalUnavailable = $dayOffCount + $notAvailableCount + $leaveCount;
         return response()->json([
             'head_count_required' => $requiredRowCount,
-            'total_available' => $availableEmployees->count(),
+            'total_available' => $availableEmployees->count() - $totalUnavailable,
             'leave_count' => $leaveCount,
             'not_available_count' => $notAvailableCount,
             'day_off_count' => $dayOffCount
