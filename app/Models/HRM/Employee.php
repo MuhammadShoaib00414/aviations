@@ -80,10 +80,10 @@ class Employee extends Model
         'bypass_proxy'
     ];
 
-    protected static function booted()
-    {
-        static::addGlobalScope(new ExcludeSystemAdminScope);
-    }
+    // protected static function booted()
+    // {
+    //     static::addGlobalScope(new ExcludeSystemAdminScope);
+    // }
 
     public function shift()
     {
