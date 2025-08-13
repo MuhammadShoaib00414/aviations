@@ -789,6 +789,86 @@ class StaffWatchController extends Controller
         return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
     }
 
+        public function StaffPlanningFormPopup(Request $request)
+    {
+        $validated = $request->validate([
+            'flight_id'  => 'exists:flights,id',
+            'airport_id' => 'required|exists:airports,id',
+            'date'       => 'required',
+        ]);
+
+        $flight_id    = $validated['flight_id'];
+        $airport_id   = $validated['airport_id'];
+        $airline_id   = $request->airline_id;
+        $airport_name = $request->airport_name;
+        $date         = $request->date;
+        $date         = Carbon::parse($date)->format('Y-m-d');
+        $startDate    = Carbon::parse($date . ' 00:00:00');
+        $endDate      = Carbon::parse($date . ' 11:59:59');
+
+        $firstQuery = DB::table('flights')
+            ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
+            ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+            ->join('services', 'airline_sla.service_id', '=', 'services.id')
+            ->select('airline_sla.service_id as airline_sla_service_id', 'flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'flights.itinerary', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'flights.flight_info', 'flights.airline_id', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type', 'services.color')
+            ->where('flights.id', $flight_id)
+            ->where('flights.departure_airport_id', $airport_id)
+            ->where('airline_sla.airport_id', $airport_id)
+            ->where('airline_sla_services.dep_staff_req', '>=', 1)
+            ->where('airline_sla_services.status', 'Active')
+            ->where('flights.status', '!=', 'Removed')
+            ->whereNull('flights.deleted_at');
+        $secondQuery = DB::table('flights')
+            ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
+            ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+            ->join('services', 'airline_sla.service_id', '=', 'services.id')
+            ->select('airline_sla.service_id as airline_sla_service_id', 'flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'flights.itinerary', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'flights.flight_info', 'flights.airline_id', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type', 'services.color')
+            ->where('flights.id', $flight_id)
+            ->where('flights.arrival_airport_id', $airport_id)
+            ->where('airline_sla.airport_id', $airport_id)
+            ->where('airline_sla_services.arr_staff_req', '>=', 1)
+            ->where('airline_sla_services.status', 'Active')
+            ->where('flights.status', '!=', 'Removed')
+            ->whereNull('flights.deleted_at');
+        $thirdQuery = DB::table('flights')
+            ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
+            ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+            ->join('services', 'airline_sla.service_id', '=', 'services.id')
+            ->select('airline_sla.service_id as airline_sla_service_id', 'flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'flights.itinerary', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'flights.flight_info', 'flights.airline_id', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type', 'services.color')
+            ->where('flights.id', $flight_id)
+            ->where('flights.departure_airport_id', $airport_id)
+            ->where('airline_sla.airport_id', $airport_id)
+            ->where('airline_sla_services.turn_staff_req', '>=', 1)
+            ->where('airline_sla_services.status', 'Active')
+            ->where('flights.status', '!=', 'Removed')
+            ->whereNull('flights.deleted_at');
+
+        $flights = $firstQuery->unionAll($secondQuery)->unionAll($thirdQuery)->get();
+        $roster = Roster::where('rosters.airport_id', $airport_id)
+            ->where('rosters.from', $date)
+            ->where('rosters.to', $date)
+            ->select('rosters.id')
+            ->first();
+
+        $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+
+        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirlineServices', 'airport:id,iata_code,icao_code'])
+            ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
+                $query->where('airline_id', $airline_id)
+                    ->whereNotNull('service_id');
+            })
+            ->whereHas('staffAirports', function ($query) use ($airline_id) {
+                $query->where('airline_id', $airline_id);
+            })
+            ->whereNotIn('name', $excludedNames)
+            ->where('is_active', 1)
+            ->orderBy('first_name')
+            ->get();
+
+
+        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
+    }
+
     public function addNewEmployeFormPopup(Request $request)
     {
         $validated = $request->validate([
@@ -1388,6 +1468,7 @@ class StaffWatchController extends Controller
                 $total_time = $total_time ?? 0;
                 $total_gap = $total_gap ?? 0;
                 $total_working_Hours = $total_working_Hours ?? 0;
+                $flight_id = $roster_service->flight_id;
 
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
@@ -1398,7 +1479,7 @@ class StaffWatchController extends Controller
                             ",
 
                     'className'  => $abbr,
-                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_terminal='{$roster_service->is_travel}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
+                    'content'    => "<div id='{$roster_service->row}'  data-employee_id='{$roster_service->employee_id}'  data-name='{$employee_name}' data-employee='{$isEmployee}' data-staff_sequences='{$roster_service->id}' data-department_id='{$department_id}' data-is_break='{$roster_service->is_break}' data-is_terminal='{$roster_service->is_travel}' data-flight_id='{$flight_id}' associate='{$line_type}' onclick='openModal(this)' class='row fw-flight-item {$context}'>{$display}</div>"
                 ];
             }
         }
@@ -1492,7 +1573,7 @@ class StaffWatchController extends Controller
                             </span>
                             ",
                         'className'     => "unassigned",
-                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'><span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
+                        'content'       => "<div id='0'  data-employee_id='{$employee->id}'  data-name='{$employee_name}' data-employee='1' data-staff_sequences='0' data-add_line='1' data-department_id='{$department_id}' data-flight_id=''{$flight_id} class='row fw-flight-item context-menu-three' onclick='openModal(this)'><div class='col-12 flightStandard'><span class='staff_watch_box_center_100'>Unassigned</span></div></div>"
                     ];
                     $a++;
                 }
@@ -7122,33 +7203,74 @@ class StaffWatchController extends Controller
             ->unique()
             ->values()
             ->toArray();
-            
+
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+        $dateObj = Carbon::parse($date);
 
         $employeeTypes = [
-            'Full Time (F)' => Employee::where('work_type', 'Full Time (F)')
+            'Full Time (F)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('work_type', 'Full Time (F)')
                 ->where('is_active', 1)
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
-                ->get(),
+                ->get()->filter(function ($employee) use ($dateObj) {
+                    return !(
+                        // Leave check
+                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Not available check
+                        || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
+                        || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                    );
+                }),
 
-            'Part Time (P)' => Employee::where('work_type', 'Part Time (P)')
+            'Part Time (P)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('work_type', 'Part Time (P)')
                 ->where('is_active', 1)
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
-                ->get(),
+                ->get()->filter(function ($employee) use ($dateObj) {
+                    return !(
+                        // Leave check
+                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Not available check
+                        || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
+                        || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                    );
+                }),
 
-            'Mini Jobber (M)' => Employee::where('work_type', 'Mini Jobber (M)')
+            'Mini Jobber (M)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('work_type', 'Mini Jobber (M)')
                 ->where('is_active', 1)
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
-                ->get(),
+                ->get()->filter(function ($employee) use ($dateObj) {
+                    return !(
+                        // Leave check
+                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Not available check
+                        || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
+                        || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                    );
+                }),
 
-            'Student (S)' => Employee::where('work_type', 'Student (S)')
+            'Student (S)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('work_type', 'Student (S)')
                 ->where('is_active', 1)
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
-                ->get(),
+                ->get()->filter(function ($employee) use ($dateObj) {
+                    return !(
+                        // Leave check
+                        $employee->leaves->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Not available check
+                        || $employee->notAvailable->where('date', $dateObj->toDateString())->isNotEmpty()
+                        // Day off check (assuming offDays stores an array like ["Monday", "Tuesday"])
+                        || in_array($dateObj->format('l'), $employee->offDays->off_days ?? [])
+                    );
+                }),
         ];
         $assignments = [];
         $unassignedRows = [];
@@ -7163,7 +7285,7 @@ class StaffWatchController extends Controller
                     'airline_id' => $sequence->slaService->airlineSla->airline_id,
                     'airline_name' => $sequence->slaService->airlineSla->airline->iata ?? null,
                     'service_id' => $sequence->slaService->airlineSla->service_id,
-                    'service_name' => $sequence->slaService->abbr ?? null
+                    'service_name' => $sequence->slaService->airlineSla->services->abbr ?? null
                 ];
             })->unique();
             // Determine employee type priority
@@ -7277,6 +7399,111 @@ class StaffWatchController extends Controller
             'success' => true,
             'assignments' => $assignments,
             'unassigned_rows' => $unassignedRows,
+        ]);
+    }
+
+    public function GetEmpDetails(Request $request)
+    {
+        $request->validate([
+            'date' => 'required',
+            'airport_id' => 'required|exists:airports,id',
+        ]);
+
+        $airportId = $request->get('airport_id');
+        $date = Carbon::parse($request->get('date'))->toDateString();
+
+        // Required Rows Count
+        $requiredRowCount = StaffSequence::where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->whereNotNull('sla_id')
+            ->whereNotNull('row')
+            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490])
+            ->distinct('row')
+            ->count('row');
+
+        $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
+
+        // All active employees for this airport
+        $employees = Employee::with(['leaves', 'notAvailable', 'offDays'])
+            ->where('airport_id', $airportId)
+            ->where('is_active', 1)
+            ->whereNotIn('name', $excludedNames)
+            ->orderBy('name')
+            ->get();
+
+        // $employees = Employee::with(['leaves', 'notAvailable', 'offDays', 'staffAirports'])
+        //     ->where('is_active', 1)
+        //     ->whereNotIn('name', $excludedNames)
+        //     ->where(function ($q) use ($airportId) {
+        //         $q->where('airport_id', $airportId)
+        //             ->orWhereHas('staffAirports', function ($q2) use ($airportId) {
+        //                 $q2->where('airport_id', $airportId);
+        //             });
+        //     })
+        //     ->orderBy('name')
+        //     ->get();
+        // Assigned employees for this date
+        $assignedEmpIds = RosterServiceClient::where('date', $date)
+            ->where('airport_id', $airportId)
+            ->whereNotNull('employee_id')
+            ->pluck('employee_id')
+            ->unique()
+            ->values()
+            ->toArray();
+
+        // Available employees (not assigned)
+        $availableEmployees = $employees->whereNotIn('id', $assignedEmpIds);
+
+        // LEAVE Count
+        // Count leave employees for this date
+        $leaveCount = $employees->filter(function ($emp) use ($date) {
+            return $emp->leaves->contains(function ($leave) use ($date) {
+                return $date >= $leave->start_date && $date <= $leave->end_date;
+            });
+        })->count();
+
+        //Not Available Count
+        $notAvailableCount = $employees->filter(function ($emp) use ($date) {
+            foreach ($emp->notAvailable as $not_available) {
+                // 1️⃣ Date-range based unavailability
+                if (!empty($not_available->from_date_time) && !empty($not_available->to_date_time)) {
+                    if (
+                        $date >= Carbon::parse($not_available->from_date_time)->toDateString() &&
+                        $date <= Carbon::parse($not_available->to_date_time)->toDateString()
+                    ) {
+                        return true;
+                    }
+                }
+                // 2️⃣ Day-of-week based unavailability
+                else {
+                    $currentDay = strtolower(Carbon::parse($date)->format('l'));
+                    if (strtolower($not_available->days) === $currentDay) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        })->count();
+
+        // DAYS OFF Count
+        $dayName = Carbon::parse($date)->format('l');
+        $dayOffCount = $employees->filter(function ($emp) use ($dayName) {
+            if ($emp->offDays && !empty($emp->offDays->off_days)) {
+                $offDays = is_array($emp->offDays->off_days)
+                    ? $emp->offDays->off_days
+                    : json_decode($emp->offDays->off_days, true);
+
+                return in_array($dayName, $offDays ?? []);
+            }
+            return false;
+        })->count();
+
+        return response()->json([
+            'head_count_required' => $requiredRowCount,
+            'total_available' => $availableEmployees->count(),
+            'leave_count' => $leaveCount,
+            'not_available_count' => $notAvailableCount,
+            'day_off_count' => $dayOffCount
         ]);
     }
     // public function assigningToEmployee(Request $request)

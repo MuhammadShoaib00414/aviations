@@ -324,7 +324,7 @@
 
             <button type="button"
                 class="submitButton h-30px submitButton-info d-flex justify-content-center align-items-center ms-1 me-0 w-100px"
-                data-bs-toggle="modal" data-bs-target="#empDetailsModal">
+                data-bs-toggle="modal" id="getEmpDetail" data-bs-target="#empDetailsModal">
                 Emp Details
             </button>
         </div>
@@ -571,6 +571,49 @@
                 );
                 return $option;
             }
+
+            jQuery('#getEmpDetail').on('click', function() {
+                let airport_id = $('#airport').find(":selected").val();
+                let date = $('.dateFilter').val();
+                if (airport_id) {
+                    $('#loader').show()
+                    $.ajax({
+                        url: "{{ url('api/staff-sequence-get-emp-details') }}",
+                        method: 'post',
+                        data: {
+                            'airport_id': airport_id,
+                            'date': date,
+                        },
+                        success: function(data) {
+                            let list = `
+                                <li class="list-group-item"><strong>Head Count Required:</strong> ${data.head_count_required}</li>
+                                <li class="list-group-item"><strong>Total Available Employees Count:</strong> ${data.total_available}</li>
+                                <li class="list-group-item"><strong>Employee Leave Count:</strong> ${data.leave_count}</li>
+                                <li class="list-group-item"><strong>Employee Not Available Count:</strong> ${data.not_available_count}</li>
+                                <li class="list-group-item"><strong>Employee Day Off Count:</strong> ${data.day_off_count}</li>
+                            `;
+                            $('#empDetailsModal .list-group').html(list);
+                            var inputDate = $(".dateFilter").val();
+                            var airlines = '';
+                            var airport = jQuery('#airport').val();
+                            customMethod(inputDate, airlines, airport);
+                            // toastr.success("Success", response.message, 'Success');
+                            renderFlasher(
+                                'success', // Type (success/error/warning/info)
+                                'Success', // Title
+                                `${response.message}` // Message
+                            );
+                            $('#loader').hide();
+                        },
+                        error: function(xhr, status, error) {
+                            $('#loader').hide();
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr.responseJSON.message : "Failed to add draff ";
+                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        }
+                    });
+                }
+            });
 
             jQuery('#airline').on('change', function() {
                 const $select = $(this);
@@ -1193,12 +1236,14 @@
                 let staff_sequences_id = $(element).attr('data-staff_sequences');
                 let row = $(element).attr('id');
                 let employee_id = $(element).attr('data-employee_id');
+                let flight_id = $(element).attr('data-flight_id');
+                console.log(flight_id);
                 let add_line = $(element).attr('data-add_line');
                 let date = $('.dateFilter').val();
                 let airport_id = $('#airport').find(":selected").val();
                 let airport_name = $('#airport').find(":selected").text();
                 $.ajax({
-                    url: "{{ url('api/staff-sequence/change-row') }}",
+                    url: "{{ url('api/staff-sequence/staff-planning-form-popup') }}",
                     method: 'GET',
                     data: {
                         'staff_sequences_id': staff_sequences_id,
@@ -1207,6 +1252,7 @@
                         'date': date,
                         'airport_id': airport_id,
                         'add_line': add_line,
+                        'flight_id': flight_id,
                     },
                     success: function(data) {
                         $("#viewModal").addClass('Width60');

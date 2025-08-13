@@ -511,6 +511,14 @@
                         const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
                             .first();
                         enableHorizontalScrollOnDrag($scrollBody);
+                    },
+                     drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
                     }
                 });
 

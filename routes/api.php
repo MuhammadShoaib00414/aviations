@@ -122,6 +122,7 @@ Route::get('/staff-watch/ajax-get-range', [StaffWatchController::class, 'getTime
 Route::get('/staff-watch/ajax-sequence-flag', [FlightWatchController::class, 'ajaxSequenceFlag'])->name('ajaxSequenceFlag');
 
 // Route::get('/staff-watch/ajax-load-timelines', [FlightWatchController::class, 'ajaxSequenceFlag'])->name('ajaxSequenceFlag');
+Route::get('/staff-sequence/staff-planning-form-popup', [StaffWatchController::class, 'StaffPlanningFormPopup']);//->name('addNewFormPopup');
 Route::get('/staff-sequence/add-terminal', [StaffWatchController::class, 'addTerminalGap'])->name('addtravel');
 Route::get('/staff-sequence/remove-break', [StaffWatchController::class, 'removebreak'])->name('removebreak');
 Route::get('/staff-sequence/add-break', [StaffWatchController::class, 'addbreak'])->name('addbreak');
@@ -137,6 +138,7 @@ Route::get('/staff-sequence/change-row', [StaffWatchController::class, 'changeRo
 Route::post('/staff-sequence/change-row-update', [StaffWatchController::class, 'changeRowUpdate'])->name('changeRowUpdate');
 Route::post('/staff-sequence-draff', [StaffWatchController::class, 'staffSequenceDraff'])->name('staffSequenceDraff');
 Route::post('/staff-sequence-auto-assign', [StaffWatchController::class, 'staffSequenceAutoAssign'])->name('staffSequenceAutoAssign');
+Route::post('/staff-sequence-get-emp-details', [StaffWatchController::class, 'GetEmpDetails'])->name('EmpDetails');
 Route::post('/staff-sequence-auto-generate', [StaffWatchController::class, 'staffSequenceAutoGenerate'])->name('staffSequenceAutoGenerate');
 Route::post('/staff-sequence-auto-employee', [StaffWatchController::class, 'assigningToEmployee'])->name('staffSequenceAutoEmployee');
 Route::post('/assign-employeeLineDrag', [StaffWatchController::class, 'employeeLineDrag'])->name('employeeLineDrag');
