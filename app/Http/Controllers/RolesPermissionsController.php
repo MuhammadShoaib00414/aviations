@@ -605,6 +605,9 @@ class RolesPermissionsController extends Controller
         $permissionsByModule = [];
 
         foreach ($modules as $module) {
+            if (!$module->permission) {
+                continue;
+            }
             $moduleRow = [
                 "name"          => $module->name,
                 "subname"       => $module->subname, // Add subname for parent module
@@ -627,6 +630,9 @@ class RolesPermissionsController extends Controller
                             foreach ($child1->childModules as $child2) {
                                 $permissions = [];
                                 foreach ($child2->permissions as $permission) {
+                                    if (!$permission) {
+                                        continue;
+                                    }
                                     if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
                                         $permissions[] = [
                                             'permission_id' => $permission->id,
@@ -634,7 +640,9 @@ class RolesPermissionsController extends Controller
                                         ];
                                     }
                                 }
-
+                                if (!$child2->permission) {
+                                    continue;
+                                }
                                 $subLinks1[] = [
                                     "name"          => $child2->name,
                                     "subname"       => $child2->subname, // Add subname for child2
@@ -648,6 +656,9 @@ class RolesPermissionsController extends Controller
                         } else {
                             $permissions = [];
                             foreach ($child1->permissions as $permission) {
+                                if (!$permission) {
+                                    continue;
+                                }
                                 if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
                                     $permissions[] = [
                                         'permission_id' => $permission->id,
@@ -666,7 +677,9 @@ class RolesPermissionsController extends Controller
                             ];
                             $child1RowSpan += 1;
                         }
-
+                        if (!$child1->permission) {
+                            continue;
+                        }
                         $subLinks[] = [
                             "name"          => $child1->name,
                             "subname"       => $child1->subname, // Add subname for child1
@@ -680,6 +693,9 @@ class RolesPermissionsController extends Controller
                 } else {
                     $permissions = [];
                     foreach ($child->permissions as $permission) {
+                        if (!$permission) {
+                            continue;
+                        }
                         if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
                             $permissions[] = [
                                 'permission_id' => $permission->id,
@@ -697,7 +713,9 @@ class RolesPermissionsController extends Controller
                     ];
                     $childRowSpan = 1;
                 }
-
+                if (!$child->permission) {
+                    continue;
+                }
                 $childrenLinks[] = [
                     "name"          => $child->name,
                     "subname"       => $child->subname, // Add subname for child

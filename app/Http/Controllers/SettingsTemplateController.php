@@ -186,6 +186,28 @@ class SettingsTemplateController extends Controller
 
         // Step 1 Create Client Role And Assigned Permission
 
+        $oldClientRoles = ModelsRole::where('role_level', 12)->where('name', '!=', $request->input('name'))->get();
+
+        if (!empty($oldClientRoles)) {
+
+            foreach ($oldClientRoles as $oldRole) {
+                $oldRoleEmail = strtolower($oldRole->name) . '@avsysdev.com';
+                $oldUser = User::where('email', $oldRoleEmail)->first();
+                if ($oldUser) {
+                    $oldEmployee = Employee::where('user_id', $oldUser->id)->first();
+                    $oldEmployee->delete();
+                    $oldUser->delete();
+                }
+
+                if ($oldRole) {
+                    if ($oldRole->permissions) {
+                        $oldRole->revokePermissionTo($oldRole->permissions);
+                    }
+                    $oldRole->delete();
+                }
+            }
+        }
+
         $role = ModelsRole::updateOrCreate([
             'name' => $request->input('name'),
         ], [
@@ -227,7 +249,7 @@ class SettingsTemplateController extends Controller
 
         // Step 4 Assigned Role to Client User
 
-   
+
         $user->syncRoles([$role->name]);
 
         Flasher::addSuccess('Permission assigned');
