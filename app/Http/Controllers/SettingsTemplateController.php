@@ -34,7 +34,14 @@ class SettingsTemplateController extends Controller
 
         $permissionData = $this->clientPermission();
 
-        $templates = SettingsTemplate::with('role')->latest()->get();
+        $query = SettingsTemplate::with('role')->latest();
+        if (!auth()->user()->hasRole('System Admin')) {
+            $query->whereDoesntHave('role', function ($q) {
+                $q->where('name', 'System Admin');
+            });
+        }
+        $templates = $query->get();
+
         $logo = ClientConfiguration::first();
         return view('pages.apps.settings.index', [
             'templates' => $templates,
