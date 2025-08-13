@@ -9,10 +9,13 @@ use App\Models\StaffAirport;
 use App\Models\EmployeeOffDay;
 use App\Models\Scopes\ExcludeSystemAdminScope;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use SebastianBergmann\CodeCoverage\Percentage;
 
 class Employee extends Model
 {
+    use SoftDeletes;
+    
     protected $table = 'hrm_employees';
     protected $fillable = [
         'user_id',
