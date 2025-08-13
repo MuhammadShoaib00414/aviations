@@ -2136,7 +2136,15 @@
                         "data": "total_office_hours"
                     }
 
-                ]
+                ],
+                drawCallback: function(settings) {
+                    var table = this.api();
+                    table.column(0, {
+                        order: 'applied'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                }
             });
             // Export to CSV
             $('.exportCsv4').on('click', function() {
@@ -2304,7 +2312,15 @@
                         data: 'created_at',
                         title: 'Created At'
                     }
-                ]
+                ],
+                drawCallback: function(settings) {
+                    var table = this.api();
+                    table.column(0, {
+                        order: 'applied'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                }
             });
             // Export to CSV
             $('.exportCsv5').on('click', function() {
@@ -2454,7 +2470,15 @@
                         class: 'text-center',
                         title: 'Actual Hours'
                     }
-                ]
+                ],
+                drawCallback: function(settings) {
+                    var table = this.api();
+                    table.column(0, {
+                        order: 'applied'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                }
             });
             // Export to CSV
             $('.exportCsv6').on('click', function() {
@@ -2586,7 +2610,15 @@
                         data: 'actual_hours',
                         class: 'text-center'
                     }
-                ]
+                ],
+                drawCallback: function(settings) {
+                    var table = this.api();
+                    table.column(0, {
+                        order: 'applied'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                }
             });
             // Export to CSV
             $('.exportCsv7').on('click', function() {
@@ -2721,7 +2753,15 @@
                         data: 'actual_hours',
                         class: 'text-center'
                     }
-                ]
+                ],
+                drawCallback: function(settings) {
+                    var table = this.api();
+                    table.column(0, {
+                        order: 'applied'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                }
             });
 
             // Export to CSV

@@ -30,9 +30,11 @@
                 visibility: visible;
                 opacity: 1;
             }
-.dtfh-floatingparenthead {
-    top: 0px !important;
-}
+
+            .dtfh-floatingparenthead {
+                top: 0px !important;
+            }
+
             .table-loader {
                 width: 50px;
                 height: 50px;
@@ -216,7 +218,8 @@
                                             <!-- Published roster - show View and Delete buttons -->
                                             @can('Load And Publish View')
                                                 <a href="{{ url('roster-load-and-publish?key=' . $roster['encrypted_id']) }}"
-                                                    target="_blank"><button class="greenBtn w-50px rounded-start">View</button></a>
+                                                    target="_blank"><button
+                                                        class="greenBtn w-50px rounded-start">View</button></a>
                                             @endcan
                                             @can('Load And Publish Delete')
                                                 <button class="deleteBtn w-50px rounded-end custom-padding delete-btn"
@@ -355,7 +358,15 @@
                             }
                         }
                     ],
-                    dom: 'lfrtip'
+                    dom: 'lfrtip',
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }
 
                 });
                 // Export to CSV
