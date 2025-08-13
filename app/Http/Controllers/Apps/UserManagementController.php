@@ -188,7 +188,13 @@ class UserManagementController extends Controller
         ]);
 
         $departments = Department::where('deleted_at', null)->orderBy('name', 'asc')->get();
-        $filteredRoles = Role::select('id', 'name')->orderBy('name', 'asc')->whereNotNull('role_level')->get();
+        $filteredRoles = Role::select('id', 'name')->orderBy('name', 'asc')->whereNotNull('role_level');
+
+        if (!Auth::user()->hasRole('System Admin')) {
+            $filteredRoles->where('name', '!=', 'System Admin');
+        }
+
+        $filteredRoles = $filteredRoles->get();
 
         // Pre-filter roles once before passing to view
 
@@ -379,8 +385,13 @@ class UserManagementController extends Controller
             'airport_id'
         )->first();
 
-        $filteredRoles = Role::select('id', 'name')->orderBy('name', 'asc')->whereNotNull('role_level')->get();
+        $filteredRoles = Role::select('id', 'name')->orderBy('name', 'asc')->whereNotNull('role_level');
 
+        if (!Auth::user()->hasRole('System Admin')) {
+            $filteredRoles->where('name', '!=', 'System Admin');
+        }
+
+        $filteredRoles = $filteredRoles->get();
 
 
         return view('pages.apps.user-management.users.permission', compact('employeesReportingTo', 'filteredRoles', 'employeeId', 'employee'));
@@ -425,6 +436,9 @@ class UserManagementController extends Controller
         $permissionsByModule = [];
 
         foreach ($modules as $module) {
+            if (!$module->permission) {
+                continue;
+            }
             $moduleRow = [
                 "name"          => $module->subname,
                 "permission_id" => $module->permission ? $module->permission->id : "",
@@ -445,6 +459,9 @@ class UserManagementController extends Controller
                             foreach ($child1->childModules as $child2) {
                                 $permissions = [];
                                 foreach ($child2->permissions as $permission) {
+                                    if (!$permission) {
+                                        continue;
+                                    }
                                     if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
                                         $permissions[] = [
                                             'permission_id' => $permission->id,
@@ -452,7 +469,9 @@ class UserManagementController extends Controller
                                         ];
                                     }
                                 }
-
+                                if (!$child2->permission) {
+                                    continue;
+                                }
                                 $subLinks1[] = [
                                     "name"          => $child2->subname,
                                     "permission_id" => $child2->permission ? $child2->permission->id : "",
@@ -464,6 +483,9 @@ class UserManagementController extends Controller
                         } else {
                             $permissions = [];
                             foreach ($child1->permissions as $permission) {
+                                if (!$permission) {
+                                    continue;
+                                }
                                 if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
                                     $permissions[] = [
                                         'permission_id' => $permission->id,
@@ -480,7 +502,9 @@ class UserManagementController extends Controller
                             ];
                             $child1RowSpan += 1;
                         }
-
+                        if (!$child1->permission) {
+                            continue;
+                        }
                         $subLinks[] = [
                             "name"          => $child1->subname,
                             "permission_id" => $child1->permission ? $child1->permission->id : "",
@@ -492,6 +516,9 @@ class UserManagementController extends Controller
                 } else {
                     $permissions = [];
                     foreach ($child->permissions as $permission) {
+                        if (!$permission) {
+                            continue;
+                        }
                         if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
                             $permissions[] = [
                                 'permission_id' => $permission->id,
@@ -516,7 +543,9 @@ class UserManagementController extends Controller
 
                     $childRowSpan = 1;
                 }
-
+                if (!$child->permission) {
+                    continue;
+                }
                 $childrenLinks[] = [
                     "name"          => $child->subname,
                     "permission_id" => $child->permission ? $child->permission->id : "",
@@ -569,6 +598,9 @@ class UserManagementController extends Controller
         $permissionsByModule = [];
 
         foreach ($modules as $module) {
+            if (!$module->permission) {
+                continue;
+            }
             $moduleRow = [
                 "name"          => $module->subname,
                 "permission_id" => $module->permission ? $module->permission->id : "",
@@ -589,6 +621,9 @@ class UserManagementController extends Controller
                             foreach ($child1->childModules as $child2) {
                                 $permissions = [];
                                 foreach ($child2->permissions as $permission) {
+                                    if (!$permission) {
+                                        continue;
+                                    }
                                     if (preg_match('/\b(Create|View|Delete|Edit|Export)\b$/', $permission->name, $matches)) {
                                         $permissions[] = [
                                             'permission_id' => $permission->id,
@@ -596,7 +631,9 @@ class UserManagementController extends Controller
                                         ];
                                     }
                                 }
-
+                                if (!$child2->permission) {
+                                    continue;
+                                }
                                 $subLinks1[] = [
                                     "name"          => $child2->subname,
                                     "permission_id" => $child2->permission ? $child2->permission->id : "",
@@ -608,6 +645,9 @@ class UserManagementController extends Controller
                         } else {
                             $permissions = [];
                             foreach ($child1->permissions as $permission) {
+                                if (!$permission) {
+                                    continue;
+                                }
                                 if (preg_match('/\b(Create|View|Delete|Edit|Export)\b$/', $permission->name, $matches)) {
                                     $permissions[] = [
                                         'permission_id' => $permission->id,
@@ -624,7 +664,9 @@ class UserManagementController extends Controller
                             ];
                             $child1RowSpan += 1;
                         }
-
+                        if (!$child1->permission) {
+                            continue;
+                        }
                         $subLinks[] = [
                             "name"          => $child1->subname,
                             "permission_id" => $child1->permission ? $child1->permission->id : "",
@@ -636,6 +678,9 @@ class UserManagementController extends Controller
                 } else {
                     $permissions = [];
                     foreach ($child->permissions as $permission) {
+                        if (!$permission) {
+                            continue;
+                        }
                         if (preg_match('/\b(Create|View|Delete|Edit|Export)\b$/', $permission->name, $matches)) {
                             $permissions[] = [
                                 'permission_id' => $permission->id,
@@ -660,7 +705,9 @@ class UserManagementController extends Controller
 
                     $childRowSpan = 1;
                 }
-
+                if (!$child->permission) {
+                    continue;
+                }
                 $childrenLinks[] = [
                     "name"          => $child->subname,
                     "permission_id" => $child->permission ? $child->permission->id : "",
@@ -1267,7 +1314,7 @@ class UserManagementController extends Controller
 
 
                 'action' => $action,
-                'user' => ucwords($user->name),
+                'user' => $user ?  ucwords($user->name) : "-",
                 'time' => $log->time  ? Carbon::parse($log->time)->format('Y-m-d H:i') : '-',
             ];
         });
@@ -1351,15 +1398,16 @@ class UserManagementController extends Controller
 
             $user = User::find($log->user_id);
 
-            $employee = Employee::where('user_id', $user->id)->with('airport')->first();
+
+            $employee = $user != null ? Employee::where('user_id', $user->id)->with('airport')->first() : null;
 
             return [
-                'name' => $employee->name ? ucwords($employee->name) : '-',
+                'name' => $employee && $employee->name ? ucwords($employee->name) : '-',
                 'base' => $employee?->airport?->iata_code ?? '-',
                 'module' => $mainModule->subname ? ucwords($mainModule->subname) : '-',
                 'path' => $log->path ? '/' . $log->path : '-',
                 'action' => $action,
-                'user_role' => $user->type ? ucwords($user->type) :  '-',
+                'user_role' => $user && $user->type ? ucwords($user->type) :  '-',
                 'time' => $log->date  ? Carbon::parse($log->date)->format('Y-m-d H:i') : '-',
             ];
         });

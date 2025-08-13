@@ -7,6 +7,7 @@ use App\Models\HRM\Leave;
 use App\Models\Department;
 use App\Models\StaffAirport;
 use App\Models\EmployeeOffDay;
+use App\Models\Scopes\ExcludeSystemAdminScope;
 use Illuminate\Database\Eloquent\Model;
 use SebastianBergmann\CodeCoverage\Percentage;
 
@@ -75,6 +76,11 @@ class Employee extends Model
         'emergency_contact_number',
         'bypass_proxy'
     ];
+
+    protected static function booted()
+    {
+        static::addGlobalScope(new ExcludeSystemAdminScope);
+    }
 
     public function shift()
     {
@@ -420,16 +426,16 @@ class Employee extends Model
     {
         return $this->hasMany(EmployeeNotAvailability::class, 'employee_id')
             ->whereNotNull('employee_id');
-            // ->whereNotNull('from')
-            // ->whereNotNull('to');
+        // ->whereNotNull('from')
+        // ->whereNotNull('to');
     }
 
     public function employeeNotAvailable(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(EmployeeNotAvailability::class, 'employee_id')
             ->whereNotNull('employee_id')
-         ->whereNotNull('from')
-         ->whereNotNull('to');
+            ->whereNotNull('from')
+            ->whereNotNull('to');
     }
 
     public function offDays()
