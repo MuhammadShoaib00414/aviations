@@ -1314,7 +1314,7 @@ class UserManagementController extends Controller
 
 
                 'action' => $action,
-                'user' => ucwords($user->name),
+                'user' => $user ?  ucwords($user->name) : "-",
                 'time' => $log->time  ? Carbon::parse($log->time)->format('Y-m-d H:i') : '-',
             ];
         });
@@ -1398,15 +1398,16 @@ class UserManagementController extends Controller
 
             $user = User::find($log->user_id);
 
-            $employee = Employee::where('user_id', $user->id)->with('airport')->first();
+
+            $employee = $user != null ? Employee::where('user_id', $user->id)->with('airport')->first() : null;
 
             return [
-                'name' => $employee->name ? ucwords($employee->name) : '-',
+                'name' => $employee && $employee->name ? ucwords($employee->name) : '-',
                 'base' => $employee?->airport?->iata_code ?? '-',
                 'module' => $mainModule->subname ? ucwords($mainModule->subname) : '-',
                 'path' => $log->path ? '/' . $log->path : '-',
                 'action' => $action,
-                'user_role' => $user->type ? ucwords($user->type) :  '-',
+                'user_role' => $user && $user->type ? ucwords($user->type) :  '-',
                 'time' => $log->date  ? Carbon::parse($log->date)->format('Y-m-d H:i') : '-',
             ];
         });
