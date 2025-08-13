@@ -434,7 +434,7 @@
                             <th class="align-middle">Total Hours</th>
                             <th class="align-middle">Best Possible Employee</th>
                             <th class="align-middle">Matched Services</th>
-                            <th class="align-middle">missing_services</th>
+                            <th class="align-middle">Missing Services</th>
                         </tr>
                     </thead>
                     <tbody id="unassignedRowsBody"> <!-- Data will be inserted here --> </tbody>

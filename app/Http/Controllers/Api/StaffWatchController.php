@@ -789,7 +789,7 @@ class StaffWatchController extends Controller
         return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
     }
 
-        public function StaffPlanningFormPopup(Request $request)
+    public function StaffPlanningFormPopup(Request $request)
     {
         $validated = $request->validate([
             'flight_id'  => 'exists:flights,id',
@@ -797,10 +797,13 @@ class StaffWatchController extends Controller
             'date'       => 'required',
         ]);
 
+
         $flight_id    = $validated['flight_id'];
         $airport_id   = $validated['airport_id'];
+        $airport = Airport::find($airport_id)->iata_code;
+
         $airline_id   = $request->airline_id;
-        $airport_name = $request->airport_name;
+        $airport_name = $airport;
         $date         = $request->date;
         $date         = Carbon::parse($date)->format('Y-m-d');
         $startDate    = Carbon::parse($date . ' 00:00:00');
@@ -866,7 +869,7 @@ class StaffWatchController extends Controller
             ->get();
 
 
-        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
+        return view('partials.modals.planning_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
     }
 
     public function addNewEmployeFormPopup(Request $request)
