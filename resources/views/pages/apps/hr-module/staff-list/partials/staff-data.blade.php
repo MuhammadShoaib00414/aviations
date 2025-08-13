@@ -90,8 +90,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Are you sure?
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -242,7 +243,7 @@
                         .first(); // Use first to avoid multiple matches
                     enableHorizontalScrollOnDrag($scrollBody);
                 },
-                   buttons: [{
+                buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Staff-List-By-Station",
                         filename: 'Staff-List-By-Station_' + new Date().toISOString().slice(0, 10),
@@ -284,8 +285,15 @@
                 fixedColumns: {
                     leftColumns: 6,
                 },
+                drawCallback: function(settings) {
+                    var table = this.api();
+                    table.column(0, {
+                        order: 'applied'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                },
                 order: []
-
             });
             // Export to CSV
             $('.exportCsv').on('click', function() {

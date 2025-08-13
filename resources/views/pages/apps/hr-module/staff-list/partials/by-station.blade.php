@@ -174,7 +174,7 @@
                     {
                         data: 'no',
                         name: 'no',
-                          class:'text-center',
+                        class: 'text-center',
                         orderable: false,
                         searchable: false
                     },
@@ -243,6 +243,14 @@
                         searchable: false
                     }
                 ],
+                drawCallback: function(settings) {
+                    var table = this.api();
+                    table.column(0, {
+                        order: 'applied'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                }
             });
         }
 
