@@ -278,7 +278,7 @@ class StaffWatchController extends Controller
                                 //    data-roster_service_client_id='{$roster_service_data->id}'
                                 //     class='row fw-flight-item context-menu-three' 
                                 //     onclick='openModal(this)'>{$display}</div>"
-                                'content' => "<div id='employee-{$flight_id}' 
+                                'content' => "<div id='employee-{$employee->id}' 
                                     data-departureTime='{$flight_start}'  
                                     data-arrivalTime='{$flight_end}' 
                                     data-flight_id='{$flight_id}' 
