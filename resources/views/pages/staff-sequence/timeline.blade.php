@@ -235,20 +235,45 @@
                     <div class="input-group">
                         <select autocomplete="off" class="input rounded" data-close-on-select="false"
                             data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
-                            {{-- <option value=" " class="group-option">OCC  </option>
-                            <option value="75" class="group-option">PHS  </option>
-                            <option value="37" class="group-option">OPS  </option>
-                            <option value=" " class="group-option">SEC  </option> --}}
-                            {{-- @php
-                                $server_name = env('SERVER_NAME');
-                                @if ($server_name == 'DHS')
-                                    // $deparments = 
-                                @endif
-                            @endphp --}}
+
+                            @php
+                                $server_name = env('CLIENT_NAME');
+
+                                if ($server_name == 'DHS') {
+                                    $service = config('constent.dhs_department_ids');
+                                } else {
+                                    $service = config('constent.global_department_ids');
+                                }
+                                $isDHS = $server_name === 'DHS';
+                                $isGLOBAL = $server_name === 'GLOBAL';
+                                \Log::info($service);
+                            @endphp
+                            
                             @foreach ($departments as $department)
-                                <option
-                                    value="{{ $department->abbr == 'OPS' ? 37 : ($department->abbr == 'PSVCS' ? 75 : $department->id) }}"
-                                    class="group-option">{{ $department->abbr }}
+                                @php
+                                    if ($isDHS) {
+                                        if ($department->abbr == 'OPS') {
+                                            $value = $service['TRC'];
+                                        } elseif ($department->abbr == 'PSVCS') {
+                                            $value = $service['LDCL'];
+                                        } else {
+                                            $value = $department->id;
+                                        }
+                                    } elseif ($isGLOBAL) {
+                                        if ($department->abbr == 'SEC') {
+                                            $value = $service['TKTG'];
+                                        } elseif ($department->abbr == 'PHS') {
+                                            $value = $service['LOFO'];
+                                        } else {
+                                            $value = $department->id;
+                                        }
+                                    } else {
+                                        $value = $department->id;
+                                    }
+                                @endphp
+
+                                <option value="{{ $value }}" class="group-option">
+                                    {{ $department->abbr }}
                                 </option>
                             @endforeach
                         </select>

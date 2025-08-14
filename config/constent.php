@@ -1,12 +1,27 @@
 <?php
 return[
     'dhs_department_ids' => [
-           'ldcl' => 75,
-           'trc'  => 35,
+           'LDCL' => 75,
+           'TRC'  => 37,
+    ],
+    'dhs_department' => [
+            'FIN',
+            'HDQ',
+            'HR',
+            'MGMT',
+            'OPS',
+            'PSVCS',
     ],
     'global_department_ids' => [
-           'lofo'  => 75,
-           'tktg'  => 35,
+           'LOFO'  => 56,
+           'TKTG'  => 36,
+    ],
+    'global_department' => [
+            'CSD',
+            'HDQ',
+            'OCC',
+            'PHS',
+            'SEC',
     ],
 ]
 ?>
