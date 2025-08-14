@@ -15,6 +15,7 @@ return[
     'global_department_ids' => [
            'LOFO'  => 56,
            'TKTG'  => 36,
+           'TRC'  => 37,
     ],
     'global_department' => [
             'CSD',

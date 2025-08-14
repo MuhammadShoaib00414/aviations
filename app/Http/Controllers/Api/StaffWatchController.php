@@ -1357,7 +1357,20 @@ class StaffWatchController extends Controller
                         $employee_name = 'GBAG';
                     } elseif ($roster_service->row == 490) {
                         $employee_name = 'SVC-C';
+                    } elseif ($roster_service->row == 489) {
+                        $employee_name = 'TKTG';
+                    }elseif ($roster_service->row == 488) {
+                        $employee_name = 'SECG';
+                    }elseif ($roster_service->row == 487) {
+                        $employee_name = 'ASVC';
+                    }elseif ($roster_service->row == 486) {
+                        $employee_name = 'TRC-2';
+                    }elseif ($roster_service->row == 485) {
+                        $employee_name = 'CKIN-2';
+                    }elseif ($roster_service->row == 484) {
+                        $employee_name = 'ADMN';
                     }
+                    
 
                     // . ' (T.H: ' . $formattedTime . ')' . ' (T.G: ' . $formattedGapTime . ')' . ' (W.H: ' . $formattedworktime . ')';
                     $total_time = $formattedTime;
@@ -1612,7 +1625,7 @@ class StaffWatchController extends Controller
                         "group"         => "<span class='tooltip-wrapper' tabindex='0'>
                             <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
                                 
-                                <a class='view-trigger' target='_blank' href='".route('hr.profile.user', $employeeId)."'>
+                                <a class='view-trigger' target='_blank' href='".route('hr.profile.user', Crypt::encrypt($employeeId))."'>
                                 <i class='fa fa-user'></i>
                                 </a>
                                 <button class='tooltip-trigger'>i</button>
@@ -4395,7 +4408,7 @@ class StaffWatchController extends Controller
                 $seq->row = 492;
                 $seq->save();
             } elseif (in_array($serviceId, $excludedServices)) {
-                $seq->row = 499;
+                $seq->row = 498;
                 $seq->save();
             }
         }
@@ -4884,7 +4897,8 @@ class StaffWatchController extends Controller
         $maxOverlap = 5; // minutes
         $maxRowDuration = 480; // minutes
         $maxGapToFit = 60; // minutes
-        $rows = [300, 495, 494, 493, 491, 497, 496, 498, 490];
+        $rows = [300, 490, 491, 493, 494, 495, 496, 497, 498];
+
 
         // Override rows based on department
         if ($department && is_array($department)) {
@@ -5113,6 +5127,13 @@ class StaffWatchController extends Controller
             34 => 497,  // Keeping your previous mappings
             35 => 496,  // Keeping your previous mappings
             82 => 490,
+            37 => 499,
+            36 => 489,
+            38 => 488,
+            58 => 487,
+            53 => 486,
+            71 => 485,
+            39 => 484,
         ];
 
         // Adjust mapping dynamically based on department
@@ -5981,7 +6002,7 @@ class StaffWatchController extends Controller
             ->whereHas('shift', function ($query) {
                 $query->where('shift_name', '!=', 'Temp_shift');
             })
-            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492])
+            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492,489,487,486,485,484])
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->get();
@@ -6414,7 +6435,7 @@ class StaffWatchController extends Controller
                     $q->whereIn('service_id', $department);
                 });
             })
-            ->whereNotIn('row', [300, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499])
+            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492,489,487,486,485,484])
             ->whereHas('shift', function ($query) {
                 $query->where('shift_name', '!=', 'Temp_shift');
             })
@@ -6506,7 +6527,7 @@ class StaffWatchController extends Controller
                 });
             })
             ->whereNotNull('row')
-            ->whereNotIn('row', [498, 300, 499, 495, 494, 493, 492, 491, 497, 496, 490])
+            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492,489,487,486,485,484])
             ->whereHas('shift', function ($query) {
                 $query->where('shift_name', '!=', 'Temp_shift');
             })

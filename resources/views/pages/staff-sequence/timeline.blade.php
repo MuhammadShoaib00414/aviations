@@ -58,7 +58,12 @@
         padding: 0 !important;
         border-width: 0 !important;
     }
-
+    div.timeline-frame div.SVC-C,
+    .SPVR {
+        background: #441e9e;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
     .tooltip-wrapper {
         display: flex;
         position: relative;
@@ -263,8 +268,10 @@
                                         if ($department->abbr == 'SEC') {
                                             $value = $service['TKTG'];
                                         } elseif ($department->abbr == 'PHS') {
+                                            $value = $service['TRC'];
+                                        } elseif ($department->abbr == 'OCC') {
                                             $value = $service['LOFO'];
-                                        } else {
+                                        }else {
                                             $value = $department->id;
                                         }
                                     } else {
