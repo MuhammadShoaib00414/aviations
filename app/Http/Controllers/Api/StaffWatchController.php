@@ -1312,6 +1312,7 @@ class StaffWatchController extends Controller
         $unassigned_end_datetime           = [(string)$newEnd->year, $newEnd->month - 1, (string)$newEnd->day, 23, $newEnd->minute, 0];
         $roster_services = StaffSequence::with('shift')->where('is_active', 1)
             ->where('airport_id', $airport_id)
+            ->whereNotNull('row')
             // ->whereHas('shift', function ($query) {
             //     $query->where('shift_name', '!=', 'Temp_shift');
             // })
@@ -1415,7 +1416,7 @@ class StaffWatchController extends Controller
                 $flight_end           = Carbon::parse($carbonDateOut);
                 $flight_end           = Carbon::parse($flight_end)->subSeconds(45);
                 $displayArrivalTime   = Carbon::parse($roster_service->sla_time_in ?? 0)->format('H:i');
-                $displayDepartureTime = Carbon::parse($roster_service->sla_time_out ?? 0)->format('H:i');
+                $displayDepartureTime = Carbon::parse($roster_service->sla_time_out ?? 0)->addSeconds(60)->format('H:i');
                 $minutesDifference    = $carbonDateIn->diffInMinutes($carbonDateOut);
                 $displayStdSta        = "";
                 $service_type         = '';
