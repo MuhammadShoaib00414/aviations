@@ -133,13 +133,13 @@ class StaffWatchController extends Controller
             $employeeId = Crypt::encrypt($employee->id);
 
             if ($employee->offDays && !empty($employee->offDays->off_days)) {
-                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->employeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
+                [$offDayData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeOffDay($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
                 $jsonData = array_merge($jsonData, $offDayData);
             }
 
             // Process leaves
             if ($employee->leaves->count() > 0) {
-                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->employeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name);
+                [$leaveData, $is_unassigned] = $this->employeeAvailabilityService->staffWatchemployeeLeave($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name);
                 $jsonData = array_merge($jsonData, $leaveData);
             }
 
@@ -276,7 +276,7 @@ class StaffWatchController extends Controller
             }
 
             if ($employee->notAvailable->count() > 0) {
-                list($naData, $is_unassigned) = $this->employeeAvailabilityService->employeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
+                list($naData, $is_unassigned) = $this->employeeAvailabilityService->staffWatchemployeeNotAvailable($employee, $startDate, $endDate, $employeeId, $employee_name, $airport_name, $department_id);
                 $jsonData = array_merge($jsonData, $naData);
             }
 
@@ -1556,7 +1556,7 @@ class StaffWatchController extends Controller
             $employee_name  = $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id ?? 0;
             $is_unassigned  = true;
-            $employeeId = Crypt::encrypt($employee->id);
+            $employeeId = $employee->id;
             $roster_services = StaffSequence::where('is_active', 1)
                 ->where('airport_id', $airport_id)
                 ->where('employee_id', $employee->id)
@@ -1612,7 +1612,7 @@ class StaffWatchController extends Controller
                         "group"         => "<span class='tooltip-wrapper' tabindex='0'>
                             <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
                                 
-                                <a class='view-trigger' href='".route('hr.profile.user', $employeeId)."'>
+                                <a class='view-trigger' target='_blank' href='".route('hr.profile.user', $employeeId)."'>
                                 <i class='fa fa-user'></i>
                                 </a>
                                 <button class='tooltip-trigger'>i</button>
