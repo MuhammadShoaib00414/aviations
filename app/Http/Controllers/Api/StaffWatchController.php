@@ -1494,33 +1494,33 @@ class StaffWatchController extends Controller
         //     })
         //     ->where('is_active', 1)
         //     ->get();
-        $query = StaffSequence::with(['slaService.airlineSla'])
-            ->where('airport_id', $airportId)
-            ->whereBetween('date', [$startDateOnly, $endDateOnly])
-            ->whereNotNull('sla_id')
-            ->whereNotNull('row')
-            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490]);
-        // ->distinct('row');
+        // $query = StaffSequence::with(['slaService.airlineSla'])
+        //     ->where('airport_id', $airportId)
+        //     ->whereBetween('date', [$startDateOnly, $endDateOnly])
+        //     ->whereNotNull('sla_id')
+        //     ->whereNotNull('row')
+        //     ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490]);
+        // // ->distinct('row');
 
-        $requiredRowCount = $query->distinct('row')->count('row');
-        $requiredRowCount = $requiredRowCount;
+        // $requiredRowCount = $query->distinct('row')->count('row');
+        // $requiredRowCount = $requiredRowCount;
 
-        $rawRows = $query->get();
-        $groupedRows = $rawRows->groupBy('row');
-        $slaWithAirlines = $rawRows->map(function ($row) {
-            return [
-                'service_id' => optional(optional($row->slaService)->airlineSla)->service_id ?? null,
-                'airline_id' => optional(optional($row->slaService)->airlineSla)->airline_id ?? null,
-            ];
-        })
-            ->filter(function ($item) {
-                // Remove items that have no service_id or airline_id
-                return !is_null($item['service_id']) && !is_null($item['airline_id']);
-            })
-            ->unique(function ($item) {
-                return $item['service_id'] . '-' . $item['airline_id'];
-            })
-            ->values();
+        // $rawRows = $query->get();
+        // $groupedRows = $rawRows->groupBy('row');
+        // $slaWithAirlines = $rawRows->map(function ($row) {
+        //     return [
+        //         'service_id' => optional(optional($row->slaService)->airlineSla)->service_id ?? null,
+        //         'airline_id' => optional(optional($row->slaService)->airlineSla)->airline_id ?? null,
+        //     ];
+        // })
+        //     ->filter(function ($item) {
+        //         // Remove items that have no service_id or airline_id
+        //         return !is_null($item['service_id']) && !is_null($item['airline_id']);
+        //     })
+        //     ->unique(function ($item) {
+        //         return $item['service_id'] . '-' . $item['airline_id'];
+        //     })
+        //     ->values();
         $excludedNames = ['Ammar Ahmad', 'Ejaz Khan', 'Waqar Ahmad'];
         $assignedEmpIds = RosterServiceClient::where('date', $newStart)
             ->where('airport_id', $airportId)
@@ -1536,23 +1536,23 @@ class StaffWatchController extends Controller
             ->whereNotIn('name', $excludedNames)
             ->orderBy('name')
             ->get();
-        $availableEmployees = $employees->filter(function ($employee) use ($airportId, $slaWithAirlines) {
-            foreach ($slaWithAirlines as $service) {
-                if (
-                    $employee->staffAirlineServices
-                    ->where('airport_id', $airportId)
-                    ->where('airline_id', $service['airline_id'])
-                    ->where('service_id', $service['service_id'])
-                    ->isNotEmpty()
-                ) {
-                    return true; // found at least one matching service
-                }
-            }
-            return false;
-        });
+        // $availableEmployees = $employees->filter(function ($employee) use ($airportId, $slaWithAirlines) {
+        //     foreach ($slaWithAirlines as $service) {
+        //         if (
+        //             $employee->staffAirlineServices
+        //             ->where('airport_id', $airportId)
+        //             ->where('airline_id', $service['airline_id'])
+        //             ->where('service_id', $service['service_id'])
+        //             ->isNotEmpty()
+        //         ) {
+        //             return true; // found at least one matching service
+        //         }
+        //     }
+        //     return false;
+        // });
         $a = 0;
-        dd($availableEmployees,$employees,$slaWithAirlines);
-        foreach ($availableEmployees  as $key => $employee) {
+        // dd($availableEmployees,$employees,$slaWithAirlines);
+        foreach ($employees  as $key => $employee) {
             $employee_name  = $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id ?? 0;
             $is_unassigned  = true;

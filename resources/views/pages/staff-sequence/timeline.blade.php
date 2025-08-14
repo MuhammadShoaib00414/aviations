@@ -239,7 +239,12 @@
                             <option value="75" class="group-option">PHS  </option>
                             <option value="37" class="group-option">OPS  </option>
                             <option value=" " class="group-option">SEC  </option> --}}
-
+                            {{-- @php
+                                $server_name = env('SERVER_NAME');
+                                @if ($server_name == 'DHS')
+                                    // $deparments = 
+                                @endif
+                            @endphp --}}
                             @foreach ($departments as $department)
                                 <option
                                     value="{{ $department->abbr == 'OPS' ? 37 : ($department->abbr == 'PSVCS' ? 75 : $department->id) }}"
