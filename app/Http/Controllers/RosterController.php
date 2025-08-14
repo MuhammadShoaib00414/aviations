@@ -1285,6 +1285,7 @@ class RosterController extends Controller
             $type = $request->type;
             $startTimeSla = $request->departuretime;
             $releaseTimeSla = $request->arrivaltime;
+            $rosterClientId = $request->roster_client_id;
 
             // $fDate = Carbon::parse($startTimeSla)->format('Y-m-d');
             // $serviceMatch = Employee::where('id', $employee_id)
@@ -1441,7 +1442,9 @@ class RosterController extends Controller
                     'updated_at' => now(),
                 ]);
             }
-
+            if ($rosterClientId) {
+                $this->removeEmployeeService(app(Request::class), $rosterClientId);
+            }
             DB::commit();
             return response()->json(['success' => true, 'message' => 'Roster created. ']);
             // } else {
@@ -1606,12 +1609,12 @@ class RosterController extends Controller
         }
     }
 
-    public function removeEmployeeService(Request $request)
+    public function removeEmployeeService(Request $request, $id = null)
     {
-
+        $rosterClientId = $id ?? $request->id;
         DB::beginTransaction();
         try {
-            RosterServiceClient::where('id', $request->id)->update(['is_active' => 0]);
+            RosterServiceClient::where('id', $rosterClientId)->update(['is_active' => 0]);
             DB::commit();
             return response()->json(['success' => true, 'message' => ' successfully. ']);
         } catch (\Exception $e) {
@@ -1884,8 +1887,8 @@ class RosterController extends Controller
 
             $airlineId = $request->airline_id[$index] === "null" ? null : $request->airline_id[$index];
             $flight_id = $request->flight_id[$index] === "null" ? null : $request->flight_id[$index];
-          
-          
+
+
             $roster = Roster::whereDate('from', $date)
                 ->whereDate('to', $date)
                 ->where('airport_id', $airlineId)
