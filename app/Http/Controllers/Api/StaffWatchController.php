@@ -278,7 +278,7 @@ class StaffWatchController extends Controller
                                 //    data-roster_service_client_id='{$roster_service_data->id}'
                                 //     class='row fw-flight-item context-menu-three' 
                                 //     onclick='openModal(this)'>{$display}</div>"
-                                    'content' => "<div id='employee-{$flight_id}' 
+                                'content' => "<div id='employee-{$flight_id}' 
                                     data-departureTime='{$flight_start}'  
                                     data-arrivalTime='{$flight_end}' 
                                     data-flight_id='{$flight_id}' 
@@ -1381,18 +1381,22 @@ class StaffWatchController extends Controller
                         $employee_name = 'SVC-C';
                     } elseif ($roster_service->row == 489) {
                         $employee_name = 'TKTG';
-                    }elseif ($roster_service->row == 488) {
+                    } elseif ($roster_service->row == 488) {
                         $employee_name = 'SECG';
-                    }elseif ($roster_service->row == 487) {
+                    } elseif ($roster_service->row == 487) {
                         $employee_name = 'ASVC';
-                    }elseif ($roster_service->row == 486) {
+                    } elseif ($roster_service->row == 486) {
                         $employee_name = 'TRC-2';
-                    }elseif ($roster_service->row == 485) {
+                    } elseif ($roster_service->row == 485) {
                         $employee_name = 'CKIN-2';
-                    }elseif ($roster_service->row == 484) {
+                    } elseif ($roster_service->row == 484) {
                         $employee_name = 'ADMN';
+                    } elseif ($roster_service->row == 483) {
+                        $employee_name = 'SPVR';
+                    } elseif ($roster_service->row == 482) {
+                        $employee_name = 'QH-CHI';
                     }
-                    
+
 
                     // . ' (T.H: ' . $formattedTime . ')' . ' (T.G: ' . $formattedGapTime . ')' . ' (W.H: ' . $formattedworktime . ')';
                     $total_time = $formattedTime;
@@ -1564,7 +1568,7 @@ class StaffWatchController extends Controller
             ->unique()
             ->values()
             ->toArray();
-        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirports', 'offDays','staffAirlineServices'])
+        $employees = Employee::with(['leaves', 'notAvailable', 'staffAirports', 'offDays', 'staffAirlineServices'])
             ->where('airport_id', $airport_id)
             ->where('is_active', 1)
             ->whereNotIn('id', $assignedEmpIds)
@@ -1647,7 +1651,7 @@ class StaffWatchController extends Controller
                         "group"         => "<span class='tooltip-wrapper' tabindex='0'>
                             <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
                                 
-                                <a class='view-trigger' target='_blank' href='".route('hr.profile.user', Crypt::encrypt($employeeId))."'>
+                                <a class='view-trigger' target='_blank' href='" . route('hr.profile.user', Crypt::encrypt($employeeId)) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
                                 <button class='tooltip-trigger'>i</button>
@@ -3781,13 +3785,71 @@ class StaffWatchController extends Controller
         return response()->json(['success' => true, 'message' => 'Services attached. ']);
     }
 
+    public function staffRemoveSla(Request $request)
+    {
+        $employee_id        = $request->get('employee_id');
+        $staff_sequences_id = $request->get('staff_sequences_id');
 
+        $staffSequence = StaffSequence::with('slaService')->find($staff_sequences_id);
+
+        if (!$staffSequence) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Staff Sequence not found.',
+            ], 404);
+        }
+
+        // Mapping abbr => row
+        $abbrToRow = [
+            'TRC'     => 499,
+            'LOFO'    => 498,
+            'CKIN'    => 497,
+            'GATE'    => 496,
+            'C-COOR'  => 495,
+            'B-COOR'  => 494,
+            'ARR-A'   => 493,
+            'LDCL'    => 492,
+            'GBAG'    => 491,
+            'SVC-C'   => 490,
+            'TKTG'    => 489,
+            'SECG'    => 488,
+            'ASVC'    => 487,
+            'TRC-2'   => 486,
+            'CKIN-2'  => 485,
+            'ADMN'    => 484,
+            'SPVR'    => 483,
+            'QH-CKI'  => 482,
+        ];
+
+        $abbr = $staffSequence->slaService->abbr;
+
+        if (!isset($abbrToRow[$abbr])) {
+            return response()->json([
+                'success' => false,
+                'message' => "No row mapping found for abbreviation: {$abbr}",
+            ], 400);
+        }
+
+        $rowValue = $abbrToRow[$abbr];
+
+        $staffSequence->update([
+            'employee_id' => null,
+            'row'         => $rowValue
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Service removed successfully.',
+            'updated_row' => $rowValue
+        ]);
+    }
     public function sequenceServiceDrag(Request $request)
     {
         $request->validate([
             'employee_id'        => 'required',
             'staff_sequences'    => 'required|exists:staff_sequences,id',
         ]);
+        // dd($request->all());
         $employee_id         = $request->get('employee_id');
         $staff_sequences_id  = $request->get('staff_sequences');
         $staffSequence       = StaffSequence::where('id', $staff_sequences_id)->first();
@@ -4954,7 +5016,7 @@ class StaffWatchController extends Controller
         $existingData = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotNull('row')
-            ->whereNotIn('row', [300, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499])
+            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492, 489, 487, 488, 486, 485, 484,483,482])
             ->orderBy('sla_time_in')
             ->get()
             ->groupBy('row');
@@ -5156,6 +5218,8 @@ class StaffWatchController extends Controller
             53 => 486,
             71 => 485,
             39 => 484,
+            33 => 483,
+            77 => 482,
         ];
 
         // Adjust mapping dynamically based on department
@@ -6024,7 +6088,7 @@ class StaffWatchController extends Controller
             ->whereHas('shift', function ($query) {
                 $query->where('shift_name', '!=', 'Temp_shift');
             })
-            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492,489,487,488,486,485,484])
+            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492, 489, 487, 488, 486, 485, 484,483,482])
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->get();
@@ -6457,7 +6521,7 @@ class StaffWatchController extends Controller
                     $q->whereIn('service_id', $department);
                 });
             })
-            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492,489,487,486,485,484])
+            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492, 489, 487, 486, 485, 484,483,482])
             ->whereHas('shift', function ($query) {
                 $query->where('shift_name', '!=', 'Temp_shift');
             })
@@ -6549,7 +6613,7 @@ class StaffWatchController extends Controller
                 });
             })
             ->whereNotNull('row')
-            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492,489,487,486,485,484])
+            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492, 489, 487, 486, 485,484,483,482])
             ->whereHas('shift', function ($query) {
                 $query->where('shift_name', '!=', 'Temp_shift');
             })
@@ -7285,7 +7349,7 @@ class StaffWatchController extends Controller
             ->whereDate('date', $date)
             ->whereNotNull('sla_id')
             ->whereNotNull('row')
-            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490,484,485,486,487,488,489,501])
+            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490, 484, 485, 486, 487, 488, 489, 501,483,482])
             ->get();
 
         $groupedRows = $rawRows->groupBy('row');
@@ -7512,7 +7576,7 @@ class StaffWatchController extends Controller
             ->whereDate('date', $date)
             ->whereNotNull('sla_id')
             ->whereNotNull('row')
-            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490,484,485,486,487,488,489]);
+            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490, 484, 485, 486, 487, 488, 489,483,482]);
         // ->distinct('row');
 
         $requiredRowCount = $query->distinct('row')->count('row');
