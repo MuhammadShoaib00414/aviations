@@ -1508,7 +1508,7 @@ class StaffWatchController extends Controller
             $employee_name  = $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id ?? 0;
             $is_unassigned  = true;
-            $employeeId = Crypt::encrypt($employee->id);
+            $employeeId = $employee->id;
             $roster_services = StaffSequence::where('is_active', 1)
                 ->where('airport_id', $airport_id)
                 ->where('employee_id', $employee->id)
@@ -1564,7 +1564,7 @@ class StaffWatchController extends Controller
                         "group"         => "<span class='tooltip-wrapper' tabindex='0'>
                             <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
                                 
-                                <a class='view-trigger' href='".route('hr.profile.user', $employeeId)."'>
+                                <a class='view-trigger' target='_blank' href='".route('hr.profile.user', $employeeId)."'>
                                 <i class='fa fa-user'></i>
                                 </a>
                                 <button class='tooltip-trigger'>i</button>

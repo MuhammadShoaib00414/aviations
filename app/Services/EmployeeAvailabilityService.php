@@ -5,6 +5,7 @@ namespace App\Services;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use App\Models\HRM\StaffSequence;
+use Illuminate\Support\Facades\Crypt;
 
 class EmployeeAvailabilityService
 {
@@ -13,7 +14,7 @@ class EmployeeAvailabilityService
     {
         $jsonData = [];
         $is_unassigned = true;
-  
+
         $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
 
         foreach ($employee->notAvailable as $not_available) {
@@ -102,7 +103,15 @@ class EmployeeAvailabilityService
                 $na_end->minute,
                 0
             ],
-            "group" => "<a {$group} class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+            "group" => "<span class='tooltip-wrapper' tabindex='0'><a {$group} class='color-green' target='_blank' href="
+                            . route('hr.profile.user', Crypt::encrypt($employeeId)) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', Crypt::encrypt($employeeId)) . "'>
+                                <i class='fa fa-user'></i>
+                                </a>
+                                <button class='tooltip-trigger'>i</button>
+                                <span class='tooltip-content tooltip-top'>
+                                    Name: {$employee_name} <br/>
+                                    Email: alex@gmail.com
+                                </span></a></span>",
             'className' => "not-available",
             'content' => "<div id='employee-{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' 
                 data-name='{$employee_name}' data-leave='NOT AVAILABLE' 
@@ -163,8 +172,7 @@ class EmployeeAvailabilityService
                                         </div>
                                     </div>"
                 ];
-            $is_unassigned = false;
-
+                $is_unassigned = false;
             }
         }
         return [$jsonData, $is_unassigned];
@@ -204,8 +212,15 @@ class EmployeeAvailabilityService
                             $na_end->minute,
                             0
                         ],
-                        "group" => "<a {$group} class='color-green' target='_blank' href="
-                            . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+                        "group" => " <span class='tooltip-wrapper' tabindex='0'><a {$group} class='color-green' target='_blank' href="
+                            . route('hr.profile.user', Crypt::encrypt($employeeId)) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', Crypt::encrypt($employeeId)) . "'>
+                                <i class='fa fa-user'></i>
+                                </a>
+                                <button class='tooltip-trigger'>i</button>
+                                <span class='tooltip-content tooltip-top'>
+                                    Name: {$employee_name} <br/>
+                                    Email: alex@gmail.com
+                                </span></a></span>",
                         'className' => "day_off",
                         'content' => "<div id='employee-{$employee->id}' data-item='employee' 
                                     data-location='{$airport_name}' data-department_id='{$department_id}' 
