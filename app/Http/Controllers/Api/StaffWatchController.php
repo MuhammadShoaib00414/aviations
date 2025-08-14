@@ -218,11 +218,14 @@ class StaffWatchController extends Controller
                             if ($roster_service_data->dep_service > 0) {
                                 // $displayStdSta = "<b>{$displayArrivalTime}" . ' - ' . "{$displayDepartureTime}</b>";
                                 $service_type        = 'D';
+                                $flight_service_type    = 2;
                             } elseif ($roster_service_data->arr_service > 0) {
                                 $service_type    = 'A';
+                                $flight_service_type    = 1;
                                 // $displayStdSta = "<b>{$displayArrivalTime}" . ' - ' . "{$displayDepartureTime}</b>";
                             } elseif ($roster_service_data->turn_around_service > 0) {
                                 $service_type    = 'T';
+                                $flight_service_type    = 3;
                                 // $displayStdSta = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
                             }
                             if ($terminals->airline_id) {
@@ -250,6 +253,7 @@ class StaffWatchController extends Controller
                                 }
                             }
                             $flight_info = $roster_flight->flight_info ?? '';
+                            $flight_id = $roster_flight->id ?? '';
                             $aircraft_type = $roster_flight->aircraftType->icao ?? '';
                             if ($roster_service_data->roster_type_id == 1) {
                                 $abbr = $service->abbr ?? '';
@@ -267,7 +271,25 @@ class StaffWatchController extends Controller
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                                 "group" => "<a data-id='{$employee->id}' data-item='employee' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
                                 'className' => $abbr,
-                                'content' => "<div id='employee-{$employee->id}' data-item='employee' data-airline_id='{$airline_id}' data-department_id='{$department_id}' data-name='{$employee_name}' data-roster_service_client_id='{$roster_service_data->id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'>{$display}</div>"
+                                // 'content' => "<div id='employee-{$employee->id}'
+                                //  data-item='employee' data-airline_id='{$airline_id}'
+                                //   data-department_id='{$department_id}'
+                                //    data-name='{$employee_name}' 
+                                //    data-roster_service_client_id='{$roster_service_data->id}'
+                                //     class='row fw-flight-item context-menu-three' 
+                                //     onclick='openModal(this)'>{$display}</div>"
+                                    'content' => "<div id='employee-{$flight_id}' 
+                                    data-departureTime='{$flight_start}'  
+                                    data-arrivalTime='{$flight_end}' 
+                                    data-flight_id='{$flight_id}' 
+                                    data-item='employee' data-airline_id='{$airline_id}' 
+                                    data-sla_id='{$roster_service_data->servicesairline->airlineSla->services->id}'
+                                     data-service_id='{$roster_service->service_id}' 
+                                     data-type='{$flight_service_type}'
+                                      data-department_id='{$department_id}'
+                                       data-name='{$employee_name}' 
+                                       data-roster_service_client_id='{$roster_service_data->id}' 
+                                       class='row fw-flight-item context-menu-three' onclick='openModal(this)'>{$display}</div>"
                             ];
                             $is_unassigned = false;
                         }
@@ -6002,7 +6024,7 @@ class StaffWatchController extends Controller
             ->whereHas('shift', function ($query) {
                 $query->where('shift_name', '!=', 'Temp_shift');
             })
-            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492,489,487,486,485,484])
+            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492,489,487,488,486,485,484])
             ->where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->get();
@@ -7263,7 +7285,7 @@ class StaffWatchController extends Controller
             ->whereDate('date', $date)
             ->whereNotNull('sla_id')
             ->whereNotNull('row')
-            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490])
+            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490,484,485,486,487,488,489,501])
             ->get();
 
         $groupedRows = $rawRows->groupBy('row');
@@ -7490,7 +7512,7 @@ class StaffWatchController extends Controller
             ->whereDate('date', $date)
             ->whereNotNull('sla_id')
             ->whereNotNull('row')
-            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490]);
+            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490,484,485,486,487,488,489]);
         // ->distinct('row');
 
         $requiredRowCount = $query->distinct('row')->count('row');

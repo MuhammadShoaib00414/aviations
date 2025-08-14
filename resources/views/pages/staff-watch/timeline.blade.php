@@ -844,6 +844,7 @@
                 "flight_id": flightItem.getAttribute("id") || null,
                 "type": flightItem.getAttribute("data-type") || null,
                 "airport_id": jQuery('#airport').val(),
+                "roster_client_id": flightItem.getAttribute("data-roster_service_client_id") || null,
             };
         };
 

@@ -299,7 +299,7 @@ class EmployeeAvailabilityService
                     $na_end_time->second
                 );
 
-                $jsonData[] = $this->employeeNotAvailableJson(
+                $jsonData[] = $this->staffWatchemployeeNotAvailableJson(
                     $employee,
                     $na_start,
                     $na_end,
