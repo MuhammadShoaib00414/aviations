@@ -1312,9 +1312,9 @@ class StaffWatchController extends Controller
         $unassigned_end_datetime           = [(string)$newEnd->year, $newEnd->month - 1, (string)$newEnd->day, 23, $newEnd->minute, 0];
         $roster_services = StaffSequence::with('shift')->where('is_active', 1)
             ->where('airport_id', $airport_id)
-            ->whereHas('shift', function ($query) {
-                $query->where('shift_name', '!=', 'Temp_shift');
-            })
+            // ->whereHas('shift', function ($query) {
+            //     $query->where('shift_name', '!=', 'Temp_shift');
+            // })
             // ->where('shift_id', '!=', null)
             ->whereBetween('date', [$startDateOnly, $endDateOnly])
             ->orderBy('row')
