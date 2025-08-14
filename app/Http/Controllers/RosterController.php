@@ -1517,10 +1517,10 @@ class RosterController extends Controller
                 $departure_service = $staffSequence->dep_service;
                 $arrival_service = $staffSequence->arr_service;
                 $turnaround_service = $staffSequence->turn_around_service;
-                $start = $staffSequence->sla_time_in;
-                $end = $staffSequence->sla_time_out;
+                $start =$staffSequence->sla_time_in;
+                $end = carbon::parse($staffSequence->sla_time_out)->addSeconds(60);
                 $startTimeSla = $staffSequence->sla_time_in;
-                $releaseTimeSla = $staffSequence->sla_time_out;
+                $releaseTimeSla = carbon::parse($staffSequence->sla_time_out)->addSeconds(60);
 
                 // $roster = Roster::whereDate('from', $date)
                 //                 ->whereDate('to', $date)
