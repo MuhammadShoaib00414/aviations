@@ -4895,7 +4895,7 @@ class StaffWatchController extends Controller
             ->orderBy('sla_time_in')
             ->get();
 
-        $ignoredRows = [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492];
+        $ignoredRows = [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492,487,482,483,484,485,486,488,489];
 
         $lastRow = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
