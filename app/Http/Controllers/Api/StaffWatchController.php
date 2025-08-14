@@ -1564,7 +1564,7 @@ class StaffWatchController extends Controller
                         "group"         => "<span class='tooltip-wrapper' tabindex='0'>
                             <span data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green item-employee' >{$conut} {$employee_name}</span>     
                                 
-                                <a class='view-trigger' href='#'>
+                                <a class='view-trigger' href='".route('hr.profile.user', $employeeId)."'>
                                 <i class='fa fa-user'></i>
                                 </a>
                                 <button class='tooltip-trigger'>i</button>
