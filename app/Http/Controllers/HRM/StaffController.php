@@ -146,13 +146,13 @@ class StaffController extends Controller
             ])->whereNull('deleted_at')
             ->orderBy('name', 'ASC');
 
-        if ($roleLevel > 2) {
-            $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {
-                $query->where('role_level', '>=', $roleLevel)
-                    ->orWhere('role_level', '<', $roleLevel);
-            })
-                ->where('airport_id', $airportId);
-        }
+        // if ($roleLevel > 2) {
+        //     $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {
+        //         $query->where('role_level', '>=', $roleLevel)
+        //             ->orWhere('role_level', '<', $roleLevel);
+        //     })
+        //         ->where('airport_id', $airportId);
+        // }
 
         if ($request->filled('airport_id')) {
             $employeesQuery->where('airport_id', $request->airport_id);
@@ -1063,6 +1063,7 @@ class StaffController extends Controller
                 'position:id,name',
                 'user:id,email,avatar,is_active,is_disable'
             ])
+            ->withTrashed()
             ->whereNotNull('deleted_at');
 
         $employees = $employeesQuery->get();
@@ -1150,8 +1151,47 @@ class StaffController extends Controller
                 $deleted_at = Carbon::parse($employee->deleted_at)->format('d-M-Y');
                 return $deleted_at;
             })
-            ->rawColumns(['picture', 'first_name', 'last_name', 'email'])
+            ->editColumn('action', function ($employee) {
+                return ' <button class="blueBtn StaffRestoreBtn rounded-start" data-id="' . $employee->id . '">Restore</button>';
+            })
+            ->rawColumns(['picture', 'first_name', 'last_name', 'email', 'action'])
             ->make(true);
+    }
+
+    public function restoreStaff(Request $request)
+    {
+
+        $employee = Employee::withTrashed()->where('id', $request->id)->first();
+
+        if ($employee == null) {
+            Flasher::addError("Employee Not Found");
+
+            return response()->json([
+                'status' => true,
+                'flasher' => Flasher::render(),
+            ]);
+        }
+
+        $user = User::withTrashed()->where('id', $employee->user_id)->first();
+
+        if ($user == null) {
+            Flasher::addError("User Not Found");
+
+            return response()->json([
+                'status' => true,
+                'flasher' => Flasher::render(),
+            ]);
+        }
+
+        $user->restore();
+        $employee->restore();
+
+        Flasher::addSuccess("Staff Restored");
+
+        return response()->json([
+            'status' => true,
+            'flasher' => Flasher::render(),
+        ]);
     }
 
     public function getTerminatedStaffData(Request $request)
@@ -3375,10 +3415,10 @@ class StaffController extends Controller
             ->orderBy('time_index')
             ->get();
 
-// Group by day
+        // Group by day
         $grouped = $rawAvailabilities->groupBy('days');
 
-// Normalize
+        // Normalize
         $employeenotavailability = collect();
 
         foreach ($allDays as $day) {
@@ -3395,13 +3435,13 @@ class StaffController extends Controller
             }
         }
 
-//        $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
-//            ->where('to_date_time', '=', null)
-//            ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
-//            ->orderBy('time_index')
-//            ->get();
+        //        $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
+        //            ->where('to_date_time', '=', null)
+        //            ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
+        //            ->orderBy('time_index')
+        //            ->get();
 
-//        dd($employeenotavailability);
+        //        dd($employeenotavailability);
 
 
         $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)

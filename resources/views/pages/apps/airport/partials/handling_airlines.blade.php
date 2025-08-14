@@ -199,6 +199,14 @@
                         @endif
                     @endforeach
                 ],
+                 drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }
             });
             $('.exportCsv3').on('click', function() {
                 DataTable.button('.buttons-csv').trigger(); // Trigger CSV export

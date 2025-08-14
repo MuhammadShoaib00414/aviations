@@ -1083,7 +1083,7 @@ ${year}
                     ],
                     language: {
                         info: "Showing _START_ to _END_ of _TOTAL_ flights",
-                    },
+                    }
                 });
             }
             initializeFHRDataTable();

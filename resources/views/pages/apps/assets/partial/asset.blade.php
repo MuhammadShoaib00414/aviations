@@ -1181,7 +1181,7 @@
                         <div class="col-sm-12 d-flex mt-7">
                             <label class="w-250px">Returned From</label>
                             <div class="input-group">
-                                
+
                                 <input required="" type="text" autocomplete="off" class="input rounded"
                                     value="" name="returned_from" readonly="" id="ReturnedForm">
                             </div>
@@ -1897,7 +1897,7 @@
             AssetInitializeMultiSelect('#AssetAssigEmployeeId', '#AddallocateStaff');
             AssetInitializeMultiSelect('#EditAssetAssigEmployeeId', '#EditallocateStaff');
             AssetInitializeMultiSelect('#SpecificAssetAssigEmployeeId', '#SpecificallocateStaff')
-            
+
 
             // Grab Horizontally Scroll Function Here
             function enableHorizontalScrollOnDrag($wrapper) {
@@ -2188,6 +2188,14 @@
                         leftColumns: 2,
                     },
                     fixedHeader: true,
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
                     columns: [{
                             data: null,
                             orderable: false,
@@ -2811,7 +2819,7 @@
                     contentType: false,
                     success: function(response) {
                         if (response.success) {
-                             $('#flash-message-container').html(response.flasher);
+                            $('#flash-message-container').html(response.flasher);
 
 
                             $('#assetTable').DataTable().ajax.reload(null, false);

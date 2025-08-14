@@ -617,7 +617,15 @@
                             orderable: false,
                             searchable: false
                         }
-                    ]
+                    ],
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }
                 });
                 // Export to CSV
                 $('.exportCsv1').on('click', function() {
@@ -745,7 +753,15 @@
                             orderable: false,
                             searchable: false
                         }
-                    ]
+                    ],
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }
                 });
                 // Export to CSV
                 $('.exportCsv2').on('click', function() {
@@ -874,7 +890,15 @@
                             orderable: false,
                             searchable: false
                         }
-                    ]
+                    ],
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }
                 });
                 // Export to CSV
                 $('.exportCsv3').on('click', function() {
@@ -999,7 +1023,15 @@
                             orderable: false,
                             searchable: false
                         }
-                    ]
+                    ],
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }
                 });
                 $('.exportCsv4').on('click', function() {
                     rejectedDevicesTable.button('.buttons-csv').trigger(); // Trigger CSV export

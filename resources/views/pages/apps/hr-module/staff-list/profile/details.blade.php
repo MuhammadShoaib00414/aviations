@@ -227,7 +227,7 @@
         <input type="hidden" name="employee_id" value="{{ $EmployeeId}}">
         <input type="hidden" name="user_profile" value="profile_detail">
         @can('General Info Detail Create')
-            <div class="col-lg-12 text-end">
+            <div class="col-lg-12 text-end pe-lg-11">
                 <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green"
                     style="width: 8rem !important">
             </div>

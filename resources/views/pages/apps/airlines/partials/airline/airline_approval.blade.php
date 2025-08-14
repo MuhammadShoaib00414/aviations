@@ -209,6 +209,19 @@
                     ],
                     rowCallback: function(row, data, index) {
                         $('td:eq(0)', row).html(index + 1);
+                    },
+                    columnDefs: [{
+                        targets: 1,
+                        orderable: true,
+                        type: 'data-attribute',
+                    }],
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
                     }
                 });
             }

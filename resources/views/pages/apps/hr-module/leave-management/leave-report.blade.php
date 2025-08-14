@@ -630,6 +630,14 @@
                             leftColumns: 2,
                         },
                         scrollX: true,
+                        drawCallback: function(settings) {
+                            var table = this.api();
+                            table.column(0, {
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        },
                         order: [
                             [0, 'asc']
                         ]
@@ -673,6 +681,14 @@
                             leftColumns: 2,
                         },
                         scrollX: true,
+                        drawCallback: function(settings) {
+                            var table = this.api();
+                            table.column(0, {
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        },
                         order: [
                             [0, 'asc']
                         ]

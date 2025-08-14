@@ -2692,6 +2692,7 @@ private function calculateFlightInfo($schedule)
 
     public function manual_entry(Request $request)
     {
+        \Log::info(json_encode($request->all()));
         $message        = trim($request->get('message'));
         $array_messages = explode("\n", $message);
 

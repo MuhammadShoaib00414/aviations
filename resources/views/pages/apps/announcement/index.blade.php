@@ -71,7 +71,7 @@
     <div class="row mt-2">
 
         @can('Announcements Create')
-            <div class="add-button col mt-2 text-md-start">
+            <div class="add-button col text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
                     data-bs-target="#addNewAnnouncement">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -399,60 +399,6 @@
             </div>
         </div>
     </div>
-
-    {{-- <div id="imageEditorModal" class="modal fade" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Edit Image</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <!-- Image to Edit -->
-                            <img id="imageToEdit" src="" alt="Image to Edit" style="max-width: 100%;">
-                        </div>
-                        <div class="col-md-4 text-center">
-                            <!-- Cropped Preview -->
-                            <div id="editorPreview">
-                                <img id="croppedPreview" src="" alt="Cropped Preview"
-                                    style="max-width: 100%;">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <div class="button-container">
-                        <div class="row">
-                            <div class="col-9">
-                                <button class="btn btn-primary" id="zoomIn">Zoom In</button>
-                                <button class="btn btn-primary" type="button" id="move-up">Move Up</button>
-                                <button class="btn btn-primary" type="button" id="move-right">Move
-                                    Right</button>
-                                <button class="btn btn-primary" id="rotateRight">Rotate Right</button>
-                                <button class="btn btn-primary" type="button" id="scale-x">Flip
-                                    Horizontal</button>
-                                <button class="btn btn-primary" id="zoomOut">Zoom Out</button>
-                                <button class="btn btn-primary" type="button" id="move-down">Move Down</button>
-                                <button class="btn btn-primary" type="button" id="move-left">Move Left</button>
-                                <button class="btn btn-primary" id="rotateLeft">Rotate Left</button>
-                                <button class="btn btn-primary" type="button" id="scale-y">Flip
-                                    Vertical</button>
-                            </div>
-                            <div class="col-3">
-                                <button class="btn btn-danger" id="reset">Reset</button>
-                                <button class="btn btn-success" id="saveImage">Save</button>
-                            </div>
-
-                        </div>
-                    </div>
-
-
-                </div>
-            </div>
-        </div>
-    </div> --}}
     <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog"
         aria-labelledby="imageEditorModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
@@ -564,7 +510,7 @@
                         // Create preview container if not exists
                         if (!previewContainer.querySelector('.image-preview')) {
                             previewContainer.innerHTML = `
-                    <div class="image-preview" style="width: 150px; height: 150px; border: 1px dashed #ccc; 
+                    <div class="image-preview" style="width: 150px; height: 150px; border: 1px dashed #ccc;
                         display: flex; justify-content: center; align-items: center; cursor: pointer;">
                         <span>Click to upload ${input.id.replace('_', ' ')}</span>
                     </div>
@@ -695,7 +641,7 @@
                             previewContainer.innerHTML = `
                     <div class="image-preview" style="width: 150px; height: 150px; position: relative;">
                         <img src="${previewUrl}" style="max-width: 100%; max-height: 100%;">
-                        <button class="btn btn-sm btn-danger" style="position: absolute; top: 0; right: 0;" 
+                        <button class="btn btn-sm btn-danger" style="position: absolute; top: 0; right: 0;"
                             onclick="removeImage('${currentImageType}')">×</button>
                     </div>
                 `;
@@ -727,7 +673,7 @@
                 if (input && previewContainer) {
                     input.value = '';
                     previewContainer.innerHTML = `
-            <div class="image-preview" style="width: 150px; height: 150px; border: 1px dashed #ccc; 
+            <div class="image-preview" style="width: 150px; height: 150px; border: 1px dashed #ccc;
                 display: flex; justify-content: center; align-items: center; cursor: pointer;">
                 <span>Click to upload ${imageType.replace('_', ' ')}</span>
             </div>
@@ -1262,6 +1208,14 @@
                     initComplete: function() {
                         const $scrollBody = $('.dataTables_scrollBody');
                         enableHorizontalScrollOnDrag($scrollBody);
+                    },
+                     drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
                     }
                 });
                 // Export to CSV

@@ -8,6 +8,7 @@ use App\Models\Department;
 use App\Models\Module;
 use App\Models\Position;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role as ModelsRole;
 use Yajra\DataTables\Facades\DataTables;
@@ -32,9 +33,14 @@ class PositionController extends Controller
 
         $positions = Position::with('department', 'role')->orderBy('name')->get();
         $departments = Department::orderBy('name')->get(); // Assuming you need to pass departments for the dropdown
-        $roles = ModelsRole::whereNotNull('role_level')->orderBy('name')->get();
+        $roles = ModelsRole::whereNotNull('role_level')->orderBy('name');
         //         $roles = DB::table('hrm_roles')->select('id', 'name')->get();
 
+        if (!Auth::user()->hasRole('System Admin')) {
+            $roles->where('name', '!=', 'System Admin');
+        }
+
+        $roles = $roles->get();
 
 
         $roles = $roles->filter(function ($role) {
@@ -53,7 +59,13 @@ class PositionController extends Controller
         $departments = Department::orderBy('name', 'asc')->get();
 
         //        $roles = DB::table('hrm_roles')->select('id', 'name')->get();
-        $roles = ModelsRole::whereNotNull('role_level')->orderBy('name', 'asc')->get();
+        $roles = ModelsRole::whereNotNull('role_level')->orderBy('name', 'asc');
+
+        if (!Auth::user()->hasRole('System Admin')) {
+            $roles->where('name', '!=', 'System Admin');
+        }
+
+        $roles = $roles->get();
 
 
 
