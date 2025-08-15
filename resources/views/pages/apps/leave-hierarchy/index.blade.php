@@ -81,8 +81,8 @@
                                 <span class="leave-approved-by-text">{{ $leaveApprovedByName }}</span>
                                 <select class="form-control leave-approved-by-dropdown d-none"
                                     data-position-id="{{ $position->id }}">
-{{--                                    <option value="">N/A--}}
-{{--                                    </option>--}}
+                                    {{--                                    <option value="">N/A --}}
+                                    {{--                                    </option> --}}
                                     @foreach ($positions as $pos)
                                         <option value="{{ $pos->name }}"
                                             {{ $pos->id == $position->leave_approved_by ? 'selected' : '' }}>
@@ -99,7 +99,7 @@
                                 <span class="final-approver-text">{{ $finalApproverName }}</span>
                                 <select class="form-control final-approver-dropdown d-none"
                                     data-position-id="{{ $position->id }}">
-{{--                                    <option value=""> N/A </option>--}}
+                                    {{--                                    <option value=""> N/A </option> --}}
                                     @foreach ($positions as $pos)
                                         <option value="{{ $pos->name }}"
                                             {{ $pos->id == $position->final_approver ? 'selected' : '' }}>
@@ -116,7 +116,7 @@
                                 <span class="leave-override-text">{{ $leaveOverrideName }}</span>
                                 <select class="form-control leave-override-dropdown d-none"
                                     data-position-id="{{ $position->id }}">
-{{--                                    <option value="">N/A</option>--}}
+                                    {{--                                    <option value="">N/A</option> --}}
                                     @foreach ($positions as $pos)
                                         <option value="{{ $pos->name }}"
                                             {{ $pos->id == $position->leave_override ? 'selected' : '' }}>
@@ -134,15 +134,13 @@
                                 @can('Leave Hierarchy Edit')
                                     <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                         <button type="button" class="editBtn rounded w-45px" data-bs-toggle="modal"
-                                            data-bs-target="#editPositionModal"
-                                            data-id="{{ $position->id }}">Edit</button>
+                                            data-bs-target="#editPositionModal" data-id="{{ $position->id }}">Edit</button>
                                     </div>
                                 @endcan
                             </td>
                         </tr>
                         <!-- Edit Position Modal -->
-                        <div class="modal fade" id="editPositionModal" tabindex="-1" role="dialog"
-                            aria-hidden="true">
+                        <div class="modal fade" id="editPositionModal" tabindex="-1" role="dialog" aria-hidden="true">
                             <div class="modal-dialog" role="document">
                                 <div class="modal-content bg-light">
                                     <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -151,7 +149,8 @@
                                                 height="35px">
                                             Edit Position
                                         </h5>
-                                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                                        <button type="button"
+                                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
                                             data-bs-dismiss="modal" aria-label="Close">
                                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                         </button>
@@ -173,8 +172,9 @@
                                                 </div>
                                             </div>
                                             <div class="modal-footer py-4 pe-0">
-                                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
-                                    Changes<i class="fa-save fa-solid"></i></button>
+                                                <button type="submit"
+                                                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                                                    Changes<i class="fa-save fa-solid"></i></button>
                                             </div>
                                         </form>
                                     </div>
@@ -204,12 +204,12 @@
                 [10, 25, 50, 100, 500, "All"]
             ],
             initComplete: function() {
-                        const $tableWrapper = $('#leaveHeirarchy').closest(
-                            '.dataTables_wrapper');
-                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                            .first(); // Use first to avoid multiple matches
-                        enableHorizontalScrollOnDrag($scrollBody);
-                    },
+                const $tableWrapper = $('#leaveHeirarchy').closest(
+                    '.dataTables_wrapper');
+                const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                    .first(); // Use first to avoid multiple matches
+                enableHorizontalScrollOnDrag($scrollBody);
+            },
             dom: 'lfrtip',
             fixedHeader: true,
             scrollX: true,
@@ -251,7 +251,15 @@
                         columns: ':visible' // Export only visible columns
                     }
                 }
-            ]
+            ],
+            drawCallback: function(settings) {
+                var table = this.api();
+                table.column(0, {
+                    order: 'applied'
+                }).nodes().each(function(cell, i) {
+                    cell.innerHTML = i + 1;
+                });
+            }
         });
         // Export to CSV
         $('.exportCsv3').on('click', function() {

@@ -77,6 +77,9 @@
     #ditEquipment .select2-container .select2-selection--single {
         width: 194px !important
     }
+    #SpecificallocateStaff .select2-container .select2-selection--single {
+        width: 294px !important
+    }
 </style>
 <div class="row">
     @can('Asset List Create')
@@ -1669,7 +1672,7 @@
             // });
 
 
-            // Aseet Add New Asset Type Work Here 
+            // Aseet Add New Asset Type Work Here
 
             $('#AssetaddNewType').on('hidden.bs.modal', function() {
                 $('#assetAddTypeForm')[0].reset();
@@ -2405,7 +2408,7 @@
                     @endcan
                     <button class="darkbluebg text-white border-0 w-65px" data-bs-toggle="modal" data-bs-target="#UnassignStaff">Unassign</button>
                     @can('Asset List Delete')
-                        
+
                     <button class="deleteBtn deleteasset rounded-end w-65px" data-id="${row.id}">Delete</button>
                     @endcan
                 </div>`;
@@ -2413,12 +2416,12 @@
                                     return `
                 <div class="btn-group btn-group-sm" role="group">
                     @can('Asset List Edit')
-                        
+
                     <button class="editBtn editasset rounded-start w-65px" data-id="${row.id}">Edit</button>
                     @endcan
                     <button class="darkbluebg text-white border-0 w-65px assignToStaff"  id="assignToStaff">Assign</button>
                     @can('Asset List Delete')
-                        
+
                     <button class="deleteBtn deleteasset rounded-end w-65px" data-id="${row.id}">Delete</button>
                     @endcan
                 </div>`;

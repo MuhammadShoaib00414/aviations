@@ -88,6 +88,9 @@
                 transform: rotate(1turn)
             }
         }
+        #RosterTable_wrapper tbody tr{
+            height: 27px !important;
+        }
     </style>
     <div id="plane-loader" class="loader-overlay">
         <div class="plane-animation"></div>

@@ -17,7 +17,7 @@
                         </button>
                     </a>
                 </li>
-                <li class="nav-item-inner mx-2 w-75px" role="presentation">
+                <li class="nav-item-inner me-2 ms-8 w-75px" role="presentation">
                     <a role="tab" aria-selected="true" href="#arrival-flightpane" data-bs-toggle="tab"
                         class="" tabindex="-1">
                         <button type="button"
@@ -34,7 +34,7 @@
     <div class="tab-content">
         <div class="tab-pane fade show active" id="departure-flightpane">
             <div class="d-flex justify-content-end px-5">
-                <p class="h-15px mb-0 w-85px fw-bold ms-2 fs-7 text-gray-400 text-center">
+                <p class="h-15px mb-0 w-85px fw-bold me-6 fs-7 text-gray-400 text-center">
                     {{ $departureTotal }} Flights
                 </p>
                 <p class="h-15px mb-0 fw-bold w-75px text-center mx-2 fs-7 text-gray-400">
@@ -42,8 +42,8 @@
             </div>
             <div class="card-body pt-0 px-3">
                 <!-- Nav tabs -->
-                <hr class="my-1">
-                <ul class="nav d-flex justify-content-between mb-3 mx-2">
+                <div class="separator separator-dashed my-1"></div>
+                <ul class="nav d-flex justify-content-between mb-3">
                     <!--begin::Item-->
                     <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
                         <!--begin::Link-->
@@ -182,7 +182,7 @@
             </div>
             <div class="card-body pt-0 px-3">
                 <!-- Nav tabs -->
-                <hr class="my-1">
+                <div class="separator separator-dashed my-1 mx-5"></div>
                 <ul class="nav d-flex justify-content-between mb-3 mx-2">
                     <!--begin::Item-->
                     <li class="nav-item mb-3 h-40px w-sm-100px w-lg-150px w-xxl-200px">
