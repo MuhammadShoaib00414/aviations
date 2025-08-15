@@ -1,14 +1,14 @@
 <div class="row">
     @can('Equipment Type Create')
         <div class="add-button  col-11  col-lg-3 mt-1 text-md-start ps-9">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-            data-bs-target="#addEquipmentsNewType" id="addAssetType">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add New Equipment Type
-        </button>
-    </div>
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                data-bs-target="#addEquipmentsNewType" id="addAssetType">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add New Equipment Type
+            </button>
+        </div>
     @endcan
-    
+
     <div class="col mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
@@ -110,8 +110,6 @@
 </div>
 {{-- Equipment Type Js Code Here --}}
 <script>
-    
-
     $(document).ready(function() {
         $('#addEquipmentsNewType').on('hidden.bs.modal', function() {
 
@@ -272,6 +270,14 @@
                     searchable: false
                 },
             ],
+            drawCallback: function(settings) {
+                var table = this.api();
+                table.column(0, {
+                    order: 'applied'
+                }).nodes().each(function(cell, i) {
+                    cell.innerHTML = i + 1;
+                });
+            }
         });
         var table = $('#equipmentTypeTable').DataTable();
         $('#search-input-equipment').on('keyup', function() {

@@ -35,7 +35,7 @@ class SlaController extends Controller
             $query = AirlineSlaService::query();
             $query->with('airlineSlaServiceConfigs');
             $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airportId) {
-                $subquery->where('airline_id', $airlineId);
+                $subquery->where('airline_id', $airlineId)->where('is_deleted', '!=',  1);
                 if ($airportId && $airportId != 'all_airports') {
                     $subquery->where('airport_id', $airportId);
                 }
@@ -703,7 +703,6 @@ class SlaController extends Controller
                 'airlineId' => $sla->airline_id,
             ]
         );
-
 
         if ($deleteType === 'child') {
             $airlineSlaService->has_child = 0;

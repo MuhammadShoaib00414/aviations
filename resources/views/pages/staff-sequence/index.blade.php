@@ -302,11 +302,13 @@
             }
 
             /*span.select2-dropdown.select2-dropdown--below {width: 160px !important;}*/
-            .airline-option, .airport-option {
+            .airline-option,
+            .airport-option {
                 font-size: 11px;
             }
 
-            .airline-option span, .airport-option span {
+            .airline-option span,
+            .airport-option span {
                 display: inline-block;
             }
 
@@ -393,9 +395,11 @@
                 left: 0;
                 display: none;
             }
-            .w-190{
+
+            .w-190 {
                 width: 190px;
             }
+
             .stLoader {
                 width: 85px;
                 padding: 17px;
@@ -418,40 +422,50 @@
                     transform: rotate(1turn)
                 }
             }
-            .oceanText{
+
+            .oceanText {
                 color: #016064d6 !important
             }
-            .w-95{
+
+            .w-95 {
                 width: 95%;
             }
-            .Width60 .modal-dialog{
+
+            .Width60 .modal-dialog {
                 min-width: 500px !important;
             }
-            .Width900 .modal-dialog{
+
+            .Width900 .modal-dialog {
                 min-width: 900px !important;
             }
-            .blueShade2{
+
+            .blueShade2 {
                 background-color: #0089c0
             }
-            .blueShade3{
+
+            .blueShade3 {
                 background-color: #006790
             }
-            .blueShade4{
+
+            .blueShade4 {
                 background-color: #02435f
             }
-            .bg-none{
+
+            .bg-none {
                 background: none !important;
                 border: none !important;
             }
+
             .flightStandard.dep:hover {
-    background-color: #f0f0f01a;
-    border: 1px solid #57575700;
-    cursor: pointer;
-}
-.bg-info-block:hover {
-    background-color: #d0e9ff !important;
-    border-color: #3399ff !important;
-}
+                background-color: #f0f0f01a;
+                border: 1px solid #57575700;
+                cursor: pointer;
+            }
+
+            .bg-info-block:hover {
+                background-color: #d0e9ff !important;
+                border-color: #3399ff !important;
+            }
         </style>
     @endpush
 
@@ -480,8 +494,9 @@
                             <span id="heading"></span>
                         </h5>
 
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                                aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -494,7 +509,8 @@
             </div>
         </div>
 
-        <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog" aria-labelledby="toddlersLabel" aria-modal="true">
+        <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog" aria-labelledby="toddlersLabel"
+            aria-modal="true">
             <div class=" modal-dialog" role="document">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
@@ -503,8 +519,9 @@
                             <span id="heading">view</span>
                         </h5>
 
-                        <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                                aria-label="Close">
+                        <button type="button"
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
@@ -516,8 +533,6 @@
                 </div>
             </div>
         </div>
-
-
     @endcan
     <!-- Add new flight modal End -->
     @push('scripts')
@@ -529,12 +544,12 @@
             }
 
             $formSubmitted = false;
-            $(function () {
+            $(function() {
                 $('.dmyDatepicker').datetimepicker({
                     format: 'd-M-Y',
                     timepicker: false
                 });
-                $(document).on('click', '.datetimepicker-view', function () {
+                $(document).on('click', '.datetimepicker-view', function() {
                     var sl = $(this);
                     sl.css('display', 'none');
                     sl.addClass("active");
@@ -548,10 +563,11 @@
                         format: 'Y-m-d H:i',
                         step: 5,
                         closeOnDateSelect: true,
-                        onChangeDateTime: function (ct, $i) {
+                        onChangeDateTime: function(ct, $i) {
                             var formattedDate = moment(ct).format("DD H:mm");
                             if (formattedDate !== "Invalid date") {
-                                $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                                $(this).parent().find('.datetimepicker-view.active').focus().html(
+                                    formattedDate).blur();
                             }
                             $(this).parent().find('.datetimepicker-view.active').css({
                                 'display': 'flex',
@@ -566,7 +582,9 @@
                 initDateTimePicker();
 
                 function formatDateToUTC(date) {
-                    const monthNames = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+                    const monthNames = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV",
+                        "DEC"
+                    ];
                     let utcDate = new Date(date);
                     let day = String(utcDate.getUTCDate()).padStart(2, '0');
                     let month = monthNames[utcDate.getUTCMonth()];
@@ -589,7 +607,7 @@
 
             })
 
-            document.addEventListener('DOMContentLoaded', function () {
+            document.addEventListener('DOMContentLoaded', function() {
                 // Function to copy time
                 function copyTime(sourceClass, targetClass, _this) {
                     var sourceElement = _this.closest('.sla-info').querySelector(`#${sourceClass}`);
@@ -608,7 +626,7 @@
                 }
 
                 // Event delegation for cloning and newly added elements
-                document.addEventListener('click', function (e) {
+                document.addEventListener('click', function(e) {
                     if (e.target.classList.contains('copy_sla_start_time')) {
                         // Copy SLA Start Time to PLN Start Time
                         copyTime('start_time_sla', 'start_time_pln', e.target);
@@ -632,683 +650,814 @@
             });
 
 
-                $.contextMenu({
-                    selector: '.context-menu-one',
-                        build: function ($triggerElement, e) {
+            $.contextMenu({
+                selector: '.context-menu-one',
+                build: function($triggerElement, e) {
                     const isBreak = $triggerElement.attr('data-is_break') === "1";
-                    const isTerminal = $triggerElement.attr('data-is_terminal') === "1"; 
+                    const isTerminal = $triggerElement.attr('data-is_terminal') === "1";
 
-                     const items = {
-                         ...(isBreak
-                             ? { "remove_break": { name: "Remove Break", icon: "delete" } }
-                              : { "break": { name: "Add Break", icon: "add" } }),
-           
-                         ...(isTerminal
-                             ? { "remove_terminal": { name: "Remove Terminal", icon: "delete" } }
-                             : { "terminal": { name: "Add Terminal Gap", icon: "add" } }),
-           
-                         "swap": { name: "Swap Row", icon: "add" },
-                         "add": { name: "Add New", icon: "paste" },
-                         "cut": { name: "Cut", icon: "copy" },
-                         "clear": { name: "Clear", icon: "copy" },
-                         "paste": { name: "Paste", icon: "copy" }
-                     };
+                    const items = {
+                        ...(isBreak ? {
+                            "remove_break": {
+                                name: "Remove Break",
+                                icon: "delete"
+                            }
+                        } : {
+                            "break": {
+                                name: "Add Break",
+                                icon: "add"
+                            }
+                        }),
 
-                     return {
-                    callback: function (key, opt, e) {
+                        ...(isTerminal ? {
+                            "remove_terminal": {
+                                name: "Remove Terminal",
+                                icon: "delete"
+                            }
+                        } : {
+                            "terminal": {
+                                name: "Add Terminal Gap",
+                                icon: "add"
+                            }
+                        }),
 
-                        let dataEleme = opt.$trigger
-                        let employeeId = opt.$trigger.attr('data-employee_id');
-                        let sequencesId = opt.$trigger.attr('data-staff_sequences');
-                        let isBreak = $(this).attr('data-is_break');
-                        let isLineService = opt.$trigger.attr('associate') === "item-line";
-                            console.log(isBreak);
-                        
-
-                        if (key === "cut") {
-
-                            if (isLineService) { isLineServiceBox = true; }
-                            else { isLineServiceBox = false; }
-
-                            isSidebarItem = false;
-                            selectedIds.push(sequencesId);
-                            $(dataEleme).addClass("copied");
-                            console.log("options", opt.$trigger, selectedIds)
+                        "swap": {
+                            name: "Swap Row",
+                            icon: "add"
+                        },
+                        "add": {
+                            name: "Add New",
+                            icon: "paste"
+                        },
+                        "cut": {
+                            name: "Cut",
+                            icon: "copy"
+                        },
+                        "clear": {
+                            name: "Clear",
+                            icon: "copy"
+                        },
+                        "paste": {
+                            name: "Paste",
+                            icon: "copy"
                         }
+                    };
+
+                    return {
+                        callback: function(key, opt, e) {
+
+                            let dataEleme = opt.$trigger
+                            let employeeId = opt.$trigger.attr('data-employee_id');
+                            let sequencesId = opt.$trigger.attr('data-staff_sequences');
+                            let isBreak = $(this).attr('data-is_break');
+                            let isLineService = opt.$trigger.attr('associate') === "item-line";
+                            console.log(isBreak);
 
 
-                        if (key === "clear") {
-                            let newArr = selectedIds.filter(item => item !== sequencesId);
+                            if (key === "cut") {
+
+                                if (isLineService) {
+                                    isLineServiceBox = true;
+                                } else {
+                                    isLineServiceBox = false;
+                                }
+
+                                isSidebarItem = false;
+                                selectedIds.push(sequencesId);
+                                $(dataEleme).addClass("copied");
+                                console.log("options", opt.$trigger, selectedIds)
+                            }
+
+
+                            if (key === "clear") {
+                                let newArr = selectedIds.filter(item => item !== sequencesId);
                                 selectedIds = newArr;
                                 $(dataEleme).removeClass("copied");
-                        }
-
-
-                        if(key === "paste") {
-                            $('#loader').hide();
-
-                            let payload = {
-                                employee_id: employeeId,
-                                sequences_ids: selectedIds
-                            }
-
-                            $.ajax({
-                                type: "POST",
-                                url: "{{url('api/sequence-service-multi-assign')}}",
-                                data: payload,
-                                success: function (response) {
-                                    if (response.success) {
-                                        toastr.success("Success", `${response.message}`, 'Success');
-                                                renderFlasher(
-                                                    'success', // Type (success/error/warning/info)
-                                                    'Success', // Title
-                                                    `${response.message}` // Message
-                                                );                                        
-                                    } else {
-                                        toastr.error(`${response.message}`);
-                                    }
-                                    resetSequenceClipboard();
-                                    $('#loader').hide();
-                                },
-                                error: function (error) {
-                                    console.error("Error:", error);
-                                    resetSequenceClipboard();
-                                    $('#loader').hide();
-                                }
-                            });
-                        }
-
-                        if (key === "swap") {
-                            let staff_sequences_id = $(this).attr('data-staff_sequences');
-                            let row = $(this).attr('id');
-                            let date = $('.dateFilter').val();
-                            let airport_id = $('#airport').find(":selected").val();
-                            let airport_name = $('#airport').find(":selected").text();
-                            $.ajax({
-                                url: "{{url('api/staff-sequence/swap-row')}}",
-                                method: 'GET',
-                                data: {
-                                    'staff_sequences_id': staff_sequences_id,
-                                    'row': row,
-                                    'date': date,
-                                    'airport_id': airport_id,
-                                },
-                                success: function (data) {
-                                    $("#viewModal").addClass('Width60');
-                                    $("#viewModalBody").html(data);
-                                    $('select[data-control="select2"]').each(function () {
-                                        $(this).select2({
-                                            dropdownParent: $('.viewModal'),
-                                            closeOnSelect: $(this).data('close-on-select') === true,
-                                            placeholder: $(this).data('placeholder'),
-                                            allowClear: $(this).data('allow-clear') === true
-                                        });
-                                    });
-                                    $("#viewModal").modal('show');
-                                    $('#loader').hide();
-                                },
-                                error: function (xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
-                        }
-
-                        if (key === "terminal") {
-                            let staff_sequences_id = $(this).attr('data-staff_sequences');
-                            let row = $(this).attr('id');
-                            let date = $('.dateFilter').val();
-                            let airport_id = $('#airport').find(":selected").val();
-                            let airport_name = $('#airport').find(":selected").text();
-
-                            $.ajax({
-                                url: "{{url('api/staff-sequence/add-terminal')}}",
-                                method: 'GET',
-                                data: {
-                                    'staff_sequences_id': staff_sequences_id,
-                                    'row': row,
-                                    'date': date,
-                                    'airport_id': airport_id,
-                                },
-                                success: function (data) {
-                                    resetSequenceClipboard();
-                                    $('#loader').hide();
-                                },
-                                error: function (xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
-                        }
-
-                        if (key === "break") {
-                            let staff_sequences_id = $(this).attr('data-staff_sequences');
-                            let row = $(this).attr('id');
-                            let date = $('.dateFilter').val();
-                            let airport_id = $('#airport').find(":selected").val();
-                            let airport_name = $('#airport').find(":selected").text();
-
-                            $.ajax({
-                                url: "{{url('api/staff-sequence/add-break')}}",
-                                method: 'GET',
-                                data: {
-                                    'staff_sequences_id': staff_sequences_id,
-                                    'row': row,
-                                    'date': date,
-                                    'airport_id': airport_id,
-                                },
-                                success: function (data) {
-                                    resetSequenceClipboard();
-                                    $('#loader').hide();
-                                },
-                                error: function (xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
-                        }
-
-                        if (key === "remove_break") {
-                            let staff_sequences_id = $(this).attr('data-staff_sequences');
-                            let row = $(this).attr('id');
-                            let date = $('.dateFilter').val();
-                            let airport_id = $('#airport').find(":selected").val();
-                            let airport_name = $('#airport').find(":selected").text();
-
-                            $.ajax({
-                                url: "{{url('api/staff-sequence/remove-break')}}",
-                                method: 'GET',
-                                data: {
-                                    'staff_sequences_id': staff_sequences_id,
-                                    'row': row,
-                                    'date': date,
-                                    'airport_id': airport_id,
-                                },
-                                success: function (data) {
-                                    resetSequenceClipboard();
-                                    $('#loader').hide();
-                                },
-                                error: function (xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
-                        }
-
-                        if (key === "remove_terminal") {
-                            let staff_sequences_id = $(this).attr('data-staff_sequences');
-                            let row = $(this).attr('id');
-                            let date = $('.dateFilter').val();
-                            let airport_id = $('#airport').find(":selected").val();
-                            let airport_name = $('#airport').find(":selected").text();
-
-                            $.ajax({
-                                url: "{{url('api/staff-sequence/remove-break')}}",
-                                method: 'GET',
-                                data: {
-                                    'staff_sequences_id': staff_sequences_id,
-                                    'row': row,
-                                    'date': date,
-                                    'airport_id': airport_id,
-                                },
-                                success: function (data) {
-                                    resetSequenceClipboard();
-                                    $('#loader').hide();
-                                },
-                                error: function (xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
-                        }
-
-                        if (key === "add") {
-                            let staff_sequences_id = $(this).attr('data-staff_sequences');
-                            let row = $(this).attr('id');
-                            let date = $('.dateFilter').val();
-                            let airport_id = $('#airport').find(":selected").val();
-                            let airport_name = $('#airport').find(":selected").text();
-                            $.ajax({
-                                url: "{{url('api/staff-sequence/add-row')}}",
-                                method: 'GET',
-                                data: {
-                                    'staff_sequences_id': staff_sequences_id,
-                                    'row': row,
-                                    'date': date,
-                                    'airport_id': airport_id,
-                                },
-                                success: function (data) {
-                                    $("#viewModal").addClass('Width60');
-                                    $("#viewModalBody").html(data);
-                                    $('select[data-control="select2"]').each(function () {
-                                        $(this).select2({
-                                            dropdownParent: $('.viewModal'),
-                                            closeOnSelect: $(this).data('close-on-select') === true,
-                                            placeholder: $(this).data('placeholder'),
-                                            allowClear: $(this).data('allow-clear') === true
-                                        });
-                                    });
-                                    $("#viewModal").modal('show');
-                                    $('#loader').hide();
-                                },
-                                error: function (xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
-                        }
-                    },
-            items: items
-        };
-    }
-});
-
-                $('.context-menu-one').on('click', function (e) {
-                    console.log('clicked', this);
-                })
-
-                $.contextMenu({
-                    selector: '.context-menu-two',
-                    callback: function (key, opt, e) {
-
-                        let dataEleme = opt.$trigger;
-                        let dataId = opt.$trigger.attr('data-id');
-                        let alredyCopied = $(dataEleme).hasClass("copied");
-
-                        if (key === "cut") {
-                            isSidebarItem = true;
-                            selectedIds.push(dataId);
-                            $(".color-green").removeClass("copied");
-                            $(dataEleme).addClass("copied");
-
-                            selectedPayload = extractSidebarData(dataEleme[0]);
-                            console.log("Cut: element ID:", dataId, selectedIds, selectedPayload, dataEleme[0]);
-                        }
-
-                        if (key === "clear") {
-                            let newArr = selectedIds.filter(item => item !== dataId);
-                            selectedIds = newArr;
-                            $(dataEleme).removeClass("copied");
-                            console.log("Clear: element ID:", dataId, selectedIds);
-                        }
-
-                        if (key === "paste") {
-                            console.log("API called with IDs:", selectedIds);
-                            $('#loader').hide();
-                            if(isSidebarItem === false || isLineServiceBox === true) {
-                                isLineItem = false;
                             }
 
 
-                            if(isLineServiceBox) {
-
-                                let fromItemPayLoad = {
-                                    isLineItem: isLineItem,
-                                    isSidebarItem: isSidebarItem,
-                                    line_id: dataId,
-                                    sequences_ids: selectedIds,
-                                }
-
-                                let pastePayload = {
-                                    airport_id: $("#airport").val(),
-                                    department_id: $("#group_id").val(),
-                                    date: $(".dateFilter").val(),
-                                    ...fromItemPayLoad,
-                                    test: "box-to-line"
-                                };
-
-                                $.ajax({
-                                    url: "{{url('api/sequence-service-multi-assign-line')}}",
-                                    method: 'POST',
-                                    data: pastePayload,
-                                    success: function(response) {
-                                        if (response.success) {
-                                            toastr.success("Success", `${response.message}`, 'Success');
-                                                renderFlasher(
-                                                    'success', // Type (success/error/warning/info)
-                                                    'Success', // Title
-                                                    `${response.message}` // Message
-                                                );
-                                        } else {
-                                            toastr.error(`${response.message}`);
-                                        }
-                                        activeElementSidebar = null;
-                                        MOVED_CAN_CALL_API_SIDEBAR = false;
-                                        resetSequenceClipboard();
-                                        $('#loader').hide();
-                                    },
-                                    error: function(xhr) {
-                                        console.log("err", xhr)
-                                        toastr.error(`${xhr.responseJSON.message}`);
-                                        resetSequenceClipboard();
-                                        $('#loader').hide();
-                                    }
-                                });
-
-                                return
-                                // do nothing
-                            }
-
-
-
-                            if(isLineItem === true || isSidebarItem === true) {
-
-                                let fromItemPayLoad = {
-                                    isLineItem: isLineItem,
-                                    isSidebarItem: isSidebarItem,
-                                    employee_id: dataId,
-                                    line_id: selectedIds[(selectedIds.length - 1)]
-                                }
+                            if (key === "paste") {
+                                $('#loader').hide();
 
                                 let payload = {
-                                    airport_id: $("#airport").val(),
-                                    department_id: $("#group_id").val(),
-                                    date: $(".dateFilter").val(),
-                                    ...fromItemPayLoad,
-                                    test: "member-to-line (sidebar only)"
-                                };
+                                    employee_id: employeeId,
+                                    sequences_ids: selectedIds
+                                }
 
                                 $.ajax({
                                     type: "POST",
-                                    url: "{{url('api/assign-employeeLineDrag')}}",
+                                    url: "{{ url('api/sequence-service-multi-assign') }}",
                                     data: payload,
-                                    success: function (response) {
+                                    success: function(response) {
                                         if (response.success) {
-                                            toastr.success("Success", `${response.message}`, 'Success');
+                                            toastr.success("Success", `${response.message}`,
+                                                'Success');
                                             renderFlasher(
-                                                    'success', // Type (success/error/warning/info)
-                                                    'Success', // Title
-                                                    `${response.message}` // Message
-                                                );
+                                                'success', // Type (success/error/warning/info)
+                                                'Success', // Title
+                                                `${response.message}` // Message
+                                            );
                                         } else {
-                                            renderFlasher(
-                                                    'error', // Type (success/error/warning/info)
-                                                    'Error', // Title
-                                                    `${response.message}` // Message
-                                                );
                                             toastr.error(`${response.message}`);
                                         }
                                         resetSequenceClipboard();
                                         $('#loader').hide();
                                     },
-                                    error: function (error) {
+                                    error: function(error) {
                                         console.error("Error:", error);
                                         resetSequenceClipboard();
                                         $('#loader').hide();
                                     }
                                 });
+                            }
 
-                            } else {
-                                // cut from services box and paste on sidebar
-                                let fromItemPayLoad = {
-                                    isLineItem: isLineItem,
-                                    isSidebarItem: isSidebarItem,
-                                    isLineServiceBox: isLineServiceBox,
-                                    employee_id: dataId,
-                                    sequences_ids: selectedIds,
-                                }
+                            if (key === "swap") {
+                                let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                let row = $(this).attr('id');
+                                let date = $('.dateFilter').val();
+                                let airport_id = $('#airport').find(":selected").val();
+                                let airport_name = $('#airport').find(":selected").text();
+                                $.ajax({
+                                    url: "{{ url('api/staff-sequence/swap-row') }}",
+                                    method: 'GET',
+                                    data: {
+                                        'staff_sequences_id': staff_sequences_id,
+                                        'row': row,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                    },
+                                    success: function(data) {
+                                        $("#viewModal").addClass('Width60');
+                                        $("#viewModalBody").html(data);
+                                        $('select[data-control="select2"]').each(function() {
+                                            $(this).select2({
+                                                dropdownParent: $('.viewModal'),
+                                                closeOnSelect: $(this).data(
+                                                    'close-on-select') === true,
+                                                placeholder: $(this).data(
+                                                    'placeholder'),
+                                                allowClear: $(this).data(
+                                                    'allow-clear') === true
+                                            });
+                                        });
+                                        $("#viewModal").modal('show');
+                                        $('#loader').hide();
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
+                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
 
-                                let pastePayload = {
-                                    airport_id: $("#airport").val(),
-                                    department_id: $("#group_id").val(),
-                                    date: $(".dateFilter").val(),
-                                    ...fromItemPayLoad,
-                                    test: "line-to-member 1"
-                                };
+                            if (key === "terminal") {
+                                let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                let row = $(this).attr('id');
+                                let date = $('.dateFilter').val();
+                                let airport_id = $('#airport').find(":selected").val();
+                                let airport_name = $('#airport').find(":selected").text();
 
                                 $.ajax({
-                                    url: "{{url('api/sequence-service-multi-assign')}}",
-                                    method: 'POST',
-                                    data: pastePayload,
-                                    success: function(response) {
-                                        if (response.success) {
-                                            toastr.success("Success", `${response.message}`, 'Success');
-                                                renderFlasher(
-                                                    'success', // Type (success/error/warning/info)
-                                                    'Success', // Title
-                                                    `${response.message}` // Message
-                                                );                                            
-                                        } else {
-                                            toastr.error(`${response.message}`);
-                                        }
-                                        activeElementSidebar = null;
-                                        MOVED_CAN_CALL_API_SIDEBAR = false;
+                                    url: "{{ url('api/staff-sequence/add-terminal') }}",
+                                    method: 'GET',
+                                    data: {
+                                        'staff_sequences_id': staff_sequences_id,
+                                        'row': row,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                    },
+                                    success: function(data) {
                                         resetSequenceClipboard();
                                         $('#loader').hide();
                                     },
-                                    error: function(xhr) {
-                                        console.log("err", xhr)
-                                        toastr.error(`${xhr.responseJSON.message}`);
-                                        resetSequenceClipboard();
+                                    error: function(xhr, status, error) {
                                         $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
+                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                     }
                                 });
-
                             }
 
+                            if (key === "break") {
+                                let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                let row = $(this).attr('id');
+                                let date = $('.dateFilter').val();
+                                let airport_id = $('#airport').find(":selected").val();
+                                let airport_name = $('#airport').find(":selected").text();
+
+                                $.ajax({
+                                    url: "{{ url('api/staff-sequence/add-break') }}",
+                                    method: 'GET',
+                                    data: {
+                                        'staff_sequences_id': staff_sequences_id,
+                                        'row': row,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                    },
+                                    success: function(data) {
+                                        resetSequenceClipboard();
+                                        $('#loader').hide();
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
+                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
+
+                            if (key === "remove_break") {
+                                let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                let row = $(this).attr('id');
+                                let date = $('.dateFilter').val();
+                                let airport_id = $('#airport').find(":selected").val();
+                                let airport_name = $('#airport').find(":selected").text();
+
+                                $.ajax({
+                                    url: "{{ url('api/staff-sequence/remove-break') }}",
+                                    method: 'GET',
+                                    data: {
+                                        'staff_sequences_id': staff_sequences_id,
+                                        'row': row,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                    },
+                                    success: function(data) {
+                                        resetSequenceClipboard();
+                                        $('#loader').hide();
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
+                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
+
+                            if (key === "remove_terminal") {
+                                let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                let row = $(this).attr('id');
+                                let date = $('.dateFilter').val();
+                                let airport_id = $('#airport').find(":selected").val();
+                                let airport_name = $('#airport').find(":selected").text();
+
+                                $.ajax({
+                                    url: "{{ url('api/staff-sequence/remove-break') }}",
+                                    method: 'GET',
+                                    data: {
+                                        'staff_sequences_id': staff_sequences_id,
+                                        'row': row,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                    },
+                                    success: function(data) {
+                                        resetSequenceClipboard();
+                                        $('#loader').hide();
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
+                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
+
+                            if (key === "add") {
+                                let staff_sequences_id = $(this).attr('data-staff_sequences');
+                                let row = $(this).attr('id');
+                                let date = $('.dateFilter').val();
+                                let airport_id = $('#airport').find(":selected").val();
+                                let airport_name = $('#airport').find(":selected").text();
+                                $.ajax({
+                                    url: "{{ url('api/staff-sequence/add-row') }}",
+                                    method: 'GET',
+                                    data: {
+                                        'staff_sequences_id': staff_sequences_id,
+                                        'row': row,
+                                        'date': date,
+                                        'airport_id': airport_id,
+                                    },
+                                    success: function(data) {
+                                        $("#viewModal").addClass('Width60');
+                                        $("#viewModalBody").html(data);
+                                        $('select[data-control="select2"]').each(function() {
+                                            $(this).select2({
+                                                dropdownParent: $('.viewModal'),
+                                                closeOnSelect: $(this).data(
+                                                    'close-on-select') === true,
+                                                placeholder: $(this).data(
+                                                    'placeholder'),
+                                                allowClear: $(this).data(
+                                                    'allow-clear') === true
+                                            });
+                                        });
+                                        $("#viewModal").modal('show');
+                                        $('#loader').hide();
+                                    },
+                                    error: function(xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON
+                                            .message ? xhr.responseJSON.message :
+                                            "Failed to add Flight No ";
+                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
+                        },
+                        items: items
+                    };
+                }
+            });
+
+            $('.context-menu-one').on('click', function(e) {
+                console.log('clicked', this);
+            })
+
+            $.contextMenu({
+                selector: '.context-menu-two',
+                callback: function(key, opt, e) {
+
+                    let dataEleme = opt.$trigger;
+                    let dataId = opt.$trigger.attr('data-id');
+                    let alredyCopied = $(dataEleme).hasClass("copied");
+
+                    if (key === "cut") {
+                        isSidebarItem = true;
+                        selectedIds.push(dataId);
+                        $(".color-green").removeClass("copied");
+                        $(dataEleme).addClass("copied");
+
+                        selectedPayload = extractSidebarData(dataEleme[0]);
+                        console.log("Cut: element ID:", dataId, selectedIds, selectedPayload, dataEleme[0]);
+                    }
+
+                    if (key === "clear") {
+                        let newArr = selectedIds.filter(item => item !== dataId);
+                        selectedIds = newArr;
+                        $(dataEleme).removeClass("copied");
+                        console.log("Clear: element ID:", dataId, selectedIds);
+                    }
+
+                    if (key === "paste") {
+                        console.log("API called with IDs:", selectedIds);
+                        $('#loader').hide();
+                        if (isSidebarItem === false || isLineServiceBox === true) {
+                            isLineItem = false;
                         }
 
-                        if (key === "delete") {
-                            let row = $(this).attr('data-id');
-                            let date = $('.dateFilter').val();
-                            let airport_id = $('#airport').find(":selected").val();
-                            $.ajax({
-                                url: "{{url('api/staff-sequence/delete-row')}}",
-                                method: 'GET',
-                                data: {
-                                    'row': row,
-                                    'date': date,
-                                    'airport_id': airport_id,
-                                },
-                                success: function (data) {
-                                    if(data.success){
-                                        var inputDate = $(".dateFilter").val();
-                                        var airlines    = '';
-                                        var airport     = jQuery('#airport').val();
-                                        customMethod(inputDate, airlines, airport);
-                                        $('#loader').hide();
-                                        toastr.success("Success", "Row Delete successfully.", 'Success');
-                                        resetSequenceClipboard();
-                                    }else{
-                                        toastr.error("Error", "Not Allowed To Delete.", 'Error');
-                                        resetSequenceClipboard();
 
+                        if (isLineServiceBox) {
+
+                            let fromItemPayLoad = {
+                                isLineItem: isLineItem,
+                                isSidebarItem: isSidebarItem,
+                                line_id: dataId,
+                                sequences_ids: selectedIds,
+                            }
+
+                            let pastePayload = {
+                                airport_id: $("#airport").val(),
+                                department_id: $("#group_id").val(),
+                                date: $(".dateFilter").val(),
+                                ...fromItemPayLoad,
+                                test: "box-to-line"
+                            };
+
+                            $.ajax({
+                                url: "{{ url('api/sequence-service-multi-assign-line') }}",
+                                method: 'POST',
+                                data: pastePayload,
+                                success: function(response) {
+                                    if (response.success) {
+                                        toastr.success("Success", `${response.message}`, 'Success');
+                                        renderFlasher(
+                                            'success', // Type (success/error/warning/info)
+                                            'Success', // Title
+                                            `${response.message}` // Message
+                                        );
+                                    } else {
+                                        toastr.error(`${response.message}`);
                                     }
-                                },
-                                error: function (xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    activeElementSidebar = null;
+                                    MOVED_CAN_CALL_API_SIDEBAR = false;
                                     resetSequenceClipboard();
+                                    $('#loader').hide();
+                                },
+                                error: function(xhr) {
+                                    console.log("err", xhr)
+                                    toastr.error(`${xhr.responseJSON.message}`);
+                                    resetSequenceClipboard();
+                                    $('#loader').hide();
                                 }
                             });
-                        }
-                    },
-                    items: {
-                        "delete": {name: "Delete Row", icon: "add"},
-                        "cut": {name: "Cut", icon: "paste"},
-                        "clear": {name: "Clear", icon: "paste"},
-                        "paste": {name: "Paste", icon: "paste"}
-                    }
-                });
 
-                $('.context-menu-two').on('click', function (e) {
-                    console.log('clicked', this);
-                })
-
-
-                $.contextMenu({
-                    selector: '.context-menu-three',
-                    callback: function (key, opt, e) {
-
-                        let dataEleme = opt.$trigger
-                        let employeeId = opt.$trigger.attr('data-employee_id');
-                        let sequencesId = opt.$trigger.attr('data-staff_sequences');
-
-                        let isServiceBox = opt.$trigger.attr('associate') === "item-line";
-                        if(isServiceBox) { isLineServiceBox = true; }
-                        else { isLineServiceBox = false; }
-
-                        if (key === "cut") {
-
-                            isSidebarItem = false;
-
-                            selectedIds.push(sequencesId);
-                            $(dataEleme).addClass("copied");
-                            console.log("options", opt.$trigger, selectedIds)
-                        }
-
-                        if (key === "clear") {
-                            let newArr = selectedIds.filter(item => item !== sequencesId);
-                                selectedIds = newArr;
-                                $(dataEleme).removeClass("copied");
+                            return
+                            // do nothing
                         }
 
 
-                        if (key === "paste") {
-                            $('#loader').hide();
+
+                        if (isLineItem === true || isSidebarItem === true) {
+
+                            let fromItemPayLoad = {
+                                isLineItem: isLineItem,
+                                isSidebarItem: isSidebarItem,
+                                employee_id: dataId,
+                                line_id: selectedIds[(selectedIds.length - 1)]
+                            }
 
                             let payload = {
-                                employee_id: employeeId,
-                                sequences_ids: selectedIds
-                            }
+                                airport_id: $("#airport").val(),
+                                department_id: $("#group_id").val(),
+                                date: $(".dateFilter").val(),
+                                ...fromItemPayLoad,
+                                test: "member-to-line (sidebar only)"
+                            };
 
                             $.ajax({
                                 type: "POST",
-                                url: "{{url('api/sequence-service-multi-assign')}}",
+                                url: "{{ url('api/assign-employeeLineDrag') }}",
                                 data: payload,
-                                success: function (response) {
+                                success: function(response) {
                                     if (response.success) {
                                         toastr.success("Success", `${response.message}`, 'Success');
-                                                renderFlasher(
-                                                    'success', // Type (success/error/warning/info)
-                                                    'Success', // Title
-                                                    `${response.message}` // Message
-                                                );                                        
+                                        renderFlasher(
+                                            'success', // Type (success/error/warning/info)
+                                            'Success', // Title
+                                            `${response.message}` // Message
+                                        );
                                     } else {
+                                        renderFlasher(
+                                            'error', // Type (success/error/warning/info)
+                                            'Error', // Title
+                                            `${response.message}` // Message
+                                        );
                                         toastr.error(`${response.message}`);
                                     }
                                     resetSequenceClipboard();
                                     $('#loader').hide();
                                 },
-                                error: function (error) {
+                                error: function(error) {
                                     console.error("Error:", error);
                                     resetSequenceClipboard();
                                     $('#loader').hide();
                                 }
                             });
 
-                        }
+                        } else {
+                            // cut from services box and paste on sidebar
+                            let fromItemPayLoad = {
+                                isLineItem: isLineItem,
+                                isSidebarItem: isSidebarItem,
+                                isLineServiceBox: isLineServiceBox,
+                                employee_id: dataId,
+                                sequences_ids: selectedIds,
+                            }
 
+                            let pastePayload = {
+                                airport_id: $("#airport").val(),
+                                department_id: $("#group_id").val(),
+                                date: $(".dateFilter").val(),
+                                ...fromItemPayLoad,
+                                test: "line-to-member 1"
+                            };
 
-                        if (key === "assign-line") {
-                            $("#viewModal").modal('show');
-                            $('#loader').show()
-                            let staff_sequences_id = $(this).attr('data-staff_sequences');
-                            let row = $(this).attr('id');
-                            let employee_id = $(this).attr('data-employee_id');
-                            let add_line = $(this).attr('data-add_line');
-                            let date = $('.dateFilter').val();
-                            let airport_id = $('#airport').find(":selected").val();
-                            let airport_name = $('#airport').find(":selected").text();
                             $.ajax({
-                                url: "{{url('api/staff-sequence/change-row')}}",
-                                method: 'GET',
-                                data: {
-                                    'staff_sequences_id': staff_sequences_id,
-                                    'row': row,
-                                    'employee_id': employee_id,
-                                    'date': date,
-                                    'airport_id': airport_id,
-                                    'add_line': add_line,
-                                },
-                                success: function (data) {
-                                    $("#viewModal").addClass('Width60');
-                                    $("#viewModalBody").html(data);
-                                    $('select[data-control="select2"]').each(function () {
-                                        $(this).select2({
-                                            dropdownParent: $('.viewModal'),
-                                            closeOnSelect: $(this).data('close-on-select') === true,
-                                            placeholder: $(this).data('placeholder'),
-                                            allowClear: $(this).data('allow-clear') === true
-                                        });
-                                    });
-                                    $("#viewModal").modal('show');
+                                url: "{{ url('api/sequence-service-multi-assign') }}",
+                                method: 'POST',
+                                data: pastePayload,
+                                success: function(response) {
+                                    if (response.success) {
+                                        toastr.success("Success", `${response.message}`, 'Success');
+                                        renderFlasher(
+                                            'success', // Type (success/error/warning/info)
+                                            'Success', // Title
+                                            `${response.message}` // Message
+                                        );
+                                    } else {
+                                        toastr.error(`${response.message}`);
+                                    }
+                                    activeElementSidebar = null;
+                                    MOVED_CAN_CALL_API_SIDEBAR = false;
+                                    resetSequenceClipboard();
                                     $('#loader').hide();
                                 },
-                                error: function (xhr, status, error) {
+                                error: function(xhr) {
+                                    console.log("err", xhr)
+                                    toastr.error(`${xhr.responseJSON.message}`);
+                                    resetSequenceClipboard();
                                     $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                 }
                             });
-                        }
-                        if (key === "sla-detail") {
-                            $("#viewModal").modal('show');
-                            $('#loader').show()
-                            // let staff_sequences_id = $(this).attr('data-staff_sequences');
-                            // let row = $(this).attr('id');
-                            let employee_id = $(this).attr('data-employee_id');
-                            // let add_line = $(this).attr('data-add_line');
-                            // let date = $('.dateFilter').val();
-                            // let airport_id = $('#airport').find(":selected").val();
-                            // let airport_name = $('#airport').find(":selected").text();
-                            $.ajax({
-                                url: "{{url('api/staff-sequence/sla-details')}}",
-                                method: 'GET',
-                                data: {
-                                    // 'staff_sequences_id': staff_sequences_id,
-                                    // 'row': row,
-                                    'employee_id': employee_id,
-                                    // 'date': date,
-                                    // 'airport_id': airport_id,
-                                    // 'add_line': add_line,
-                                },
-                                success: function (data) {
-                                  //  $("#viewModal").addClass('Width60');
-                                    $("#viewModalBody").html(data);
-                                    // $('select[data-control="select2"]').each(function () {
-                                    //     $(this).select2({
-                                    //         dropdownParent: $('.viewModal'),
-                                    //         closeOnSelect: $(this).data('close-on-select') === true,
-                                    //         placeholder: $(this).data('placeholder'),
-                                    //         allowClear: $(this).data('allow-clear') === true
-                                    //     });
-                                    // });
-                                    $("#viewModal").modal('show');
-                                    $('#loader').hide();
-                                },
-                                error: function (xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
+
                         }
 
-                    },
-                    items: {
-                        "assign-line": { name: "Assign Line", icon: "add"},
-                        "sla-detail": { name: "Details", icon: "add"},
-                        "cut": { name: "Cut", icon: "copy"},
-                        "clear": { name: "Clear", icon: "copy"},
-                        "paste": { name: "Paste", icon: "copy"}
                     }
-                });
 
-                $('.context-menu-three').on('click', function (e) {
-                    console.log('clicked', this);
-                })
+                    if (key === "delete") {
+                        let row = $(this).attr('data-id');
+                        let date = $('.dateFilter').val();
+                        let airport_id = $('#airport').find(":selected").val();
+                        $.ajax({
+                            url: "{{ url('api/staff-sequence/delete-row') }}",
+                            method: 'GET',
+                            data: {
+                                'row': row,
+                                'date': date,
+                                'airport_id': airport_id,
+                            },
+                            success: function(data) {
+                                if (data.success) {
+                                    var inputDate = $(".dateFilter").val();
+                                    var airlines = '';
+                                    var airport = jQuery('#airport').val();
+                                    customMethod(inputDate, airlines, airport);
+                                    $('#loader').hide();
+                                    toastr.success("Success", "Row Delete successfully.", 'Success');
+                                    resetSequenceClipboard();
+                                } else {
+                                    toastr.error("Error", "Not Allowed To Delete.", 'Error');
+                                    resetSequenceClipboard();
+
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                $('#loader').hide();
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                    .responseJSON.message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                resetSequenceClipboard();
+                            }
+                        });
+                    }
+                },
+                items: {
+                    "delete": {
+                        name: "Delete Row",
+                        icon: "add"
+                    },
+                    "cut": {
+                        name: "Cut",
+                        icon: "paste"
+                    },
+                    "clear": {
+                        name: "Clear",
+                        icon: "paste"
+                    },
+                    "paste": {
+                        name: "Paste",
+                        icon: "paste"
+                    }
+                }
+            });
+
+            $('.context-menu-two').on('click', function(e) {
+                console.log('clicked', this);
+            })
 
 
-            $(window).on('load', function () {
-                setTimeout(function () {
+            $.contextMenu({
+                selector: '.context-menu-three',
+                callback: function(key, opt, e) {
+
+                    let dataEleme = opt.$trigger
+                    let employeeId = opt.$trigger.attr('data-employee_id');
+                    let sequencesId = opt.$trigger.attr('data-staff_sequences');
+
+                    let isServiceBox = opt.$trigger.attr('associate') === "item-line";
+                    if (isServiceBox) {
+                        isLineServiceBox = true;
+                    } else {
+                        isLineServiceBox = false;
+                    }
+
+                    if (key === "cut") {
+
+                        isSidebarItem = false;
+
+                        selectedIds.push(sequencesId);
+                        $(dataEleme).addClass("copied");
+                        console.log("options", opt.$trigger, selectedIds)
+                    }
+
+                    if (key === "clear") {
+                        let newArr = selectedIds.filter(item => item !== sequencesId);
+                        selectedIds = newArr;
+                        $(dataEleme).removeClass("copied");
+                    }
+
+
+                    if (key === "paste") {
+                        $('#loader').hide();
+
+                        let payload = {
+                            employee_id: employeeId,
+                            sequences_ids: selectedIds
+                        }
+
+                        $.ajax({
+                            type: "POST",
+                            url: "{{ url('api/sequence-service-multi-assign') }}",
+                            data: payload,
+                            success: function(response) {
+                                if (response.success) {
+                                    toastr.success("Success", `${response.message}`, 'Success');
+                                    renderFlasher(
+                                        'success', // Type (success/error/warning/info)
+                                        'Success', // Title
+                                        `${response.message}` // Message
+                                    );
+                                } else {
+                                    toastr.error(`${response.message}`);
+                                }
+                                resetSequenceClipboard();
+                                $('#loader').hide();
+                            },
+                            error: function(error) {
+                                console.error("Error:", error);
+                                resetSequenceClipboard();
+                                $('#loader').hide();
+                            }
+                        });
+
+                    }
+
+
+                    if (key === "assign-line") {
+                        $("#viewModal").modal('show');
+                        $('#loader').show()
+                        let staff_sequences_id = $(this).attr('data-staff_sequences');
+                        let row = $(this).attr('id');
+                        let employee_id = $(this).attr('data-employee_id');
+                        let add_line = $(this).attr('data-add_line');
+                        let date = $('.dateFilter').val();
+                        let airport_id = $('#airport').find(":selected").val();
+                        let airport_name = $('#airport').find(":selected").text();
+                        $.ajax({
+                            url: "{{ url('api/staff-sequence/change-row') }}",
+                            method: 'GET',
+                            data: {
+                                'staff_sequences_id': staff_sequences_id,
+                                'row': row,
+                                'employee_id': employee_id,
+                                'date': date,
+                                'airport_id': airport_id,
+                                'add_line': add_line,
+                            },
+                            success: function(data) {
+                                $("#viewModal").addClass('Width60');
+                                $("#viewModalBody").html(data);
+                                $('select[data-control="select2"]').each(function() {
+                                    $(this).select2({
+                                        dropdownParent: $('.viewModal'),
+                                        closeOnSelect: $(this).data(
+                                            'close-on-select') === true,
+                                        placeholder: $(this).data('placeholder'),
+                                        allowClear: $(this).data('allow-clear') === true
+                                    });
+                                });
+                                $("#viewModal").modal('show');
+                                $('#loader').hide();
+                            },
+                            error: function(xhr, status, error) {
+                                $('#loader').hide();
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                    .responseJSON.message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
+                    }
+                    if (key === "sla-detail") {
+                        $("#viewModal").modal('show');
+                        $('#loader').show()
+                        // let staff_sequences_id = $(this).attr('data-staff_sequences');
+                        // let row = $(this).attr('id');
+                        let employee_id = $(this).attr('data-employee_id');
+                        // let add_line = $(this).attr('data-add_line');
+                        // let date = $('.dateFilter').val();
+                        // let airport_id = $('#airport').find(":selected").val();
+                        // let airport_name = $('#airport').find(":selected").text();
+                        $.ajax({
+                            url: "{{ url('api/staff-sequence/sla-details') }}",
+                            method: 'GET',
+                            data: {
+                                // 'staff_sequences_id': staff_sequences_id,
+                                // 'row': row,
+                                'employee_id': employee_id,
+                                // 'date': date,
+                                // 'airport_id': airport_id,
+                                // 'add_line': add_line,
+                            },
+                            success: function(data) {
+                                //  $("#viewModal").addClass('Width60');
+                                $("#viewModalBody").html(data);
+                                // $('select[data-control="select2"]').each(function () {
+                                //     $(this).select2({
+                                //         dropdownParent: $('.viewModal'),
+                                //         closeOnSelect: $(this).data('close-on-select') === true,
+                                //         placeholder: $(this).data('placeholder'),
+                                //         allowClear: $(this).data('allow-clear') === true
+                                //     });
+                                // });
+                                $("#viewModal").modal('show');
+                                $('#loader').hide();
+                            },
+                            error: function(xhr, status, error) {
+                                $('#loader').hide();
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                    .responseJSON.message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
+                    }
+                    if (key === "remove") {
+                        // $("#viewModal").modal('show');
+                        $('#loader').show()
+                        // console.log('5645');
+                        let staff_sequences_id = $(this).attr('data-staff_sequences');
+                        let row = $(this).attr('id');
+                        let employee_id = $(this).attr('data-employee_id');
+                        // let add_line = $(this).attr('data-add_line');
+                        let date = $('.dateFilter').val();
+                        let airport_id = $('#airport').find(":selected").val();
+                        let airport_name = $('#airport').find(":selected").text();
+                        $.ajax({
+                            url: "{{ url('api/remove-staffRemoveSla') }}",
+                            method: 'POST',
+                            data: {
+                                'staff_sequences_id': staff_sequences_id,
+                                'row': row,
+                                'employee_id': employee_id,
+                                'date': date,
+                                'airport_id': airport_id,
+                            },
+                            success: function(data) {
+                                $('#loader').hide();
+                                var inputDate = $(".dateFilter").val();
+                                var airlines = jQuery('#airline').val();
+                                var airport = jQuery('#airport').val();
+                                customMethod(inputDate, airlines, airport);
+                                renderFlasher(
+                                    'success', // Type (success/error/warning/info)
+                                    'Staff Planning', // Title
+                                    'staff unassigned from Service' // Message
+                                );
+                            },
+                            error: function(xhr, status, error) {
+                                $('#loader').hide();
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                    .responseJSON.message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
+                    }
+                },
+                items: {
+                    "remove": {
+                        name: "Remove Duty",
+                        icon: "delete"
+                    },
+                    "assign-line": {
+                        name: "Assign Line",
+                        icon: "add"
+                    },
+                    "sla-detail": {
+                        name: "Details",
+                        icon: "add"
+                    },
+                    "cut": {
+                        name: "Cut",
+                        icon: "copy"
+                    },
+                    "clear": {
+                        name: "Clear",
+                        icon: "copy"
+                    },
+                    "paste": {
+                        name: "Paste",
+                        icon: "copy"
+                    }
+                }
+            });
+
+            $('.context-menu-three').on('click', function(e) {
+                console.log('clicked', this);
+            })
+
+
+            $(window).on('load', function() {
+                setTimeout(function() {
                     if (staff_timelineAirport) {
                         $('#airport').val(staff_timelineAirport).trigger('change');
                     }

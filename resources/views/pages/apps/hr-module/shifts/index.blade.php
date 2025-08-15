@@ -67,7 +67,7 @@
                         <td class="text-center">{{ $key + 1 }}</td> <!-- Serial number -->
                         <td>{{ $shift->shift_name }}</td>
                         <td>{{ $shift->shift_type }}</td>
-                        <td>{{ $shift->start_time}}</td>
+                        <td>{{ $shift->start_time }}</td>
                         <td>{{ $shift->end_time }}</td>
 
                         <td class="text-center">{{ $shift->status }}</td>
@@ -206,7 +206,15 @@
                         enableHorizontalScrollOnDrag($scrollBody);
                     },
                     dom: 'lfrtip',
-                    fixedHeader: true
+                    fixedHeader: true,
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }
                 });
             });
             $(document).ready(function() {

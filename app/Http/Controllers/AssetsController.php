@@ -53,7 +53,7 @@ class AssetsController extends Controller
         $departments = Department::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $positions = Position::orderBy('name', 'asc')->get(); // Assuming 'name' is the column for alphabetical order
         $employees = Employee::where('deleted_at', null)->orderBy('name', 'asc')->with(['airport:id,name,iata_code', 'position:id,name'])->get();
-        $handling = Airport::select('id', 'iata_code')->where('handling_airport', 1)->get();
+        $handling = Airport::select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code')->get();
 
         // Save User Visit Activity Here
 

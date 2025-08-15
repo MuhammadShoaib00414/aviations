@@ -34,10 +34,7 @@
 
         /* Yellow title bar */
         .title {
-            background: linear-gradient(0deg, rgba(247, 227, 0, 1) 0%, rgba(253, 180, 45, 1) 100%);
-            color: #000;
             min-height: 40px;
-            display: flex;
             align-items: center;
         }
 
@@ -252,13 +249,18 @@
 
                         <!-- Yellow title box (static container, rotating text only) -->
                         <div class="title py-1 text-dark ms-5"
-                            style="background: linear-gradient(0deg, rgba(247, 227, 0, 1), rgba(253, 180, 45, 1));
-            transform: skewX(-20deg);
-            min-width: 200px;
-            max-width: fit-content;
-            display: inline-flex;">
+                            style="
+        background: linear-gradient(0deg, rgba(247, 227, 0, 1), rgba(253, 180, 45, 1));
+        transform: skewX(-20deg);
+        display: inline-block;">
 
-                            <div class="cube-wrapper">
+                            <div class="cube-wrapper"
+                                style="
+            display: inline-block;
+            min-width: 200px;
+            width: auto;
+            white-space: normal; /* allow wrapping */
+            vertical-align: top;">
                                 <div class="title-spinner">
                                     @foreach ($repeatedAnnouncements as $announcement)
                                         <div class="face">
@@ -270,6 +272,9 @@
                                 </div>
                             </div>
                         </div>
+
+
+
 
                         <!-- Red announcement box (static container, rotating text only) -->
                         <div class="announcement text-start mt-n1" style="transform: skewX(-20deg);width:99%">
@@ -1914,7 +1919,7 @@
                 return {
                     min: 0,
                     max: max,
-                    tickAmount: 4, 
+                    tickAmount: 4,
                     labels: {
                         style: {
                             colors: KTUtil.getCssVariableValue('--bs-gray-500'),
@@ -1927,7 +1932,7 @@
                 };
             }
 
-            var maxRecordValue = Math.max(...data); 
+            var maxRecordValue = Math.max(...data);
             var yaxisConfig = getYaxisSettings(maxRecordValue);
 
 
@@ -2046,10 +2051,10 @@
                             const index = opts.dataPointIndex;
                             const total = totalFlights[index] ?? 0;
 
-                            if (total === 0) return  `<div>Flight Count: 0</div><div>Flight %: 0%</div>`;;
+                            if (total === 0) return `<div>Flight Count: 0</div><div>Flight %: 0%</div>`;;
 
                             const percentage = Math.round((val / total) * 100); // round to whole number
-                           return `<div>Flight Count: ${val}</div><div>Flight %: ${percentage}%</div>`;
+                            return `<div>Flight Count: ${val}</div><div>Flight %: ${percentage}%</div>`;
 
                         }
                     }

@@ -200,6 +200,7 @@
                         data: 'attachment',
                         name: 'attachment',
                         orderable: false,
+                        class: 'text-center',
                         searchable: false
                     },
                     {

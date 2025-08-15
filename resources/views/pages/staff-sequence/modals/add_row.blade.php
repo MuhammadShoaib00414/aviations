@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-12">
-        <label for="">After Line</label>
+        <label for="">Add Row</label>
         <select name="after_row" required class="form-control after_row">
             <option value="" selected disabled>Select line</option>
             @foreach ($lines as $line)
@@ -39,7 +39,12 @@
                             var airlines    = '';
                             var airport     = jQuery('#airport').val();
                             customMethod(inputDate, airlines, airport);
-                            toastr.success("Success", " created successfully.", 'Success');
+                            // toastr.success("Success", " created successfully.", 'Success');
+                            renderFlasher(
+                                'success', // Type (success/error/warning/info)
+                                'Success', // Title
+                                `Row Added Successfully.` // Message
+                            );
                     },
                     error: function (xhr) {
                         $('#loader').hide();

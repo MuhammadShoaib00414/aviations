@@ -28,6 +28,16 @@
                 </a>
             </li>
         @endcan
+
+        @if (\Auth::user()->hasRole('System Admin'))
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="false" href="#PermissionSettings" data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-3 text-dark rounded border-0">
+                    Permission Settings
+                </a>
+            </li>
+        @endif
+
         @can('Notification Settings View')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#notificationSettings" data-bs-toggle="tab"
@@ -105,6 +115,12 @@
                 @include('pages.apps.settings.companysettings')
             </div>
         @endcan
+
+        @if (\Auth::user()->hasRole('System Admin'))
+            <div class="tab-pane fade" id="PermissionSettings">
+                @include('pages.apps.settings.permissionSetting', ['permissionData' => $permissionData])
+            </div>
+        @endif
         <!-- Company Settings Tab -->
         @can('Notification Settings View')
             <div class="tab-pane fade" id="notificationSettings" role="tabpanel">
@@ -127,4 +143,5 @@
             }
         });
     </script>
+   
 </x-default-layout>

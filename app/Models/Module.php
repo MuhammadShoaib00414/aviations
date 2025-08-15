@@ -45,17 +45,40 @@ class Module extends Model
     }
 
 
+    // public function permissions()
+    // {
+    //     return $this->hasMany(Permission::class, 'module_id');
+    // }
+
+    // public function permission()
+    // {
+    //     return $this->hasOne(Permission::class, 'module_id');
+    // }
+
     public function permissions()
     {
-        return $this->hasMany(Permission::class, 'module_id');
+        $query = $this->hasMany(Permission::class, 'module_id', 'id');
+
+        if (!auth()->user()->hasRole('System Admin')) {
+            $query->where('is_show', 1);
+        }
+
+        return $query;
     }
 
     public function permission()
     {
-        return $this->hasOne(Permission::class, 'module_id');
+        $query = $this->hasOne(Permission::class, 'module_id', 'id');
+
+        if (!auth()->user()->hasRole('System Admin')) {
+            $query->where('is_show', 1);
+        }
+
+        return $query;
     }
 
-    public function childModules(){
-        return $this->hasMany(Module::class,'parent_id')->with('childModules');
+    public function childModules()
+    {
+        return $this->hasMany(Module::class, 'parent_id')->with('childModules');
     }
 }

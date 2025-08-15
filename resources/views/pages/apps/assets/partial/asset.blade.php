@@ -77,6 +77,9 @@
     #ditEquipment .select2-container .select2-selection--single {
         width: 194px !important
     }
+    #SpecificallocateStaff .select2-container .select2-selection--single {
+        width: 294px !important
+    }
 </style>
 <div class="row">
     @can('Asset List Create')
@@ -1181,7 +1184,7 @@
                         <div class="col-sm-12 d-flex mt-7">
                             <label class="w-250px">Returned From</label>
                             <div class="input-group">
-                                
+
                                 <input required="" type="text" autocomplete="off" class="input rounded"
                                     value="" name="returned_from" readonly="" id="ReturnedForm">
                             </div>
@@ -1669,7 +1672,7 @@
             // });
 
 
-            // Aseet Add New Asset Type Work Here 
+            // Aseet Add New Asset Type Work Here
 
             $('#AssetaddNewType').on('hidden.bs.modal', function() {
                 $('#assetAddTypeForm')[0].reset();
@@ -1897,7 +1900,7 @@
             AssetInitializeMultiSelect('#AssetAssigEmployeeId', '#AddallocateStaff');
             AssetInitializeMultiSelect('#EditAssetAssigEmployeeId', '#EditallocateStaff');
             AssetInitializeMultiSelect('#SpecificAssetAssigEmployeeId', '#SpecificallocateStaff')
-            
+
 
             // Grab Horizontally Scroll Function Here
             function enableHorizontalScrollOnDrag($wrapper) {
@@ -2188,6 +2191,14 @@
                         leftColumns: 2,
                     },
                     fixedHeader: true,
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
                     columns: [{
                             data: null,
                             orderable: false,
@@ -2397,7 +2408,7 @@
                     @endcan
                     <button class="darkbluebg text-white border-0 w-65px" data-bs-toggle="modal" data-bs-target="#UnassignStaff">Unassign</button>
                     @can('Asset List Delete')
-                        
+
                     <button class="deleteBtn deleteasset rounded-end w-65px" data-id="${row.id}">Delete</button>
                     @endcan
                 </div>`;
@@ -2405,12 +2416,12 @@
                                     return `
                 <div class="btn-group btn-group-sm" role="group">
                     @can('Asset List Edit')
-                        
+
                     <button class="editBtn editasset rounded-start w-65px" data-id="${row.id}">Edit</button>
                     @endcan
                     <button class="darkbluebg text-white border-0 w-65px assignToStaff"  id="assignToStaff">Assign</button>
                     @can('Asset List Delete')
-                        
+
                     <button class="deleteBtn deleteasset rounded-end w-65px" data-id="${row.id}">Delete</button>
                     @endcan
                 </div>`;
@@ -2811,7 +2822,7 @@
                     contentType: false,
                     success: function(response) {
                         if (response.success) {
-                             $('#flash-message-container').html(response.flasher);
+                            $('#flash-message-container').html(response.flasher);
 
 
                             $('#assetTable').DataTable().ajax.reload(null, false);

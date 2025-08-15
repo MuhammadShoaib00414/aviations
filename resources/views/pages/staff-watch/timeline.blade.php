@@ -53,7 +53,7 @@
     }
 
     .not-available {
-        background-color: #eb2e31 !important;
+        background-color: #f04e51 !important;
         border-width: 0 !important;
         padding: 0 !important;
     }
@@ -844,6 +844,7 @@
                 "flight_id": flightItem.getAttribute("id") || null,
                 "type": flightItem.getAttribute("data-type") || null,
                 "airport_id": jQuery('#airport').val(),
+                "roster_client_id": flightItem.getAttribute("data-roster_service_client_id") || null,
             };
         };
 

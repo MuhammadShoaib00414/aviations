@@ -88,13 +88,13 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
-                           initComplete: function() {
-                    const $tableWrapper = $('#terminateStaffTable').closest(
-                        '.dataTables_wrapper');
-                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                        .first(); // Use first to avoid multiple matches
-                    enableHorizontalScrollOnDrag($scrollBody);
-                },
+                    initComplete: function() {
+                        const $tableWrapper = $('#terminateStaffTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                     dom: 'lfrtip',
                     fixedHeader: true,
                     fixedColumns: {
@@ -147,7 +147,7 @@
                             data: 'DT_RowIndex',
                             name: 'DT_RowIndex',
                             orderable: false,
-                              class:'text-center',
+                            class: 'text-center',
                             searchable: false
                         },
                         {
@@ -224,6 +224,14 @@
                     order: [
                         [1, 'asc']
                     ],
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }
                 });
             }
             // Export to CSV
