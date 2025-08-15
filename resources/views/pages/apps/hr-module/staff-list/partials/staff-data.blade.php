@@ -30,10 +30,23 @@
         @endCan
     </div>
 </div>
+<div class="row">
+    <div class="col-sm-5 d-flex align-items-center ps-9">
+        <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
+            type="checkbox" id="selectAllCurrentStaffCheckbox" aria-label="Select All">
+        <label class="fs-5 mt-n2" for="selectAllCurrentStaffCheckbox">Select All</label>
+        @can('All Current Staff Delete')
+            <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px" id="deleteAllCheckedCurrentStaff">Delete
+                selected Staff</button>
+        @endcan
+
+    </div>
+</div>
 <div class="data-table table-responsive  ">
     <table class="table tableStandard table-bordered border-dark mt-0 align-middle staffListTable" id="employeeTable">
         <thead class="text-center">
             <tr>
+                <th class="text-dark px-5 align-middle text-nowrap">sel</th>
                 <th class="text-dark px-5 align-middle text-nowrap">No</th>
                 <th class="text-dark px-5 align-middle">Picture</th>
                 <th class="text-dark px-5 align-middle" nowrap="nowrap">First Name</th>
@@ -58,6 +71,7 @@
 
             @foreach ($data as $key => $row)
                 <tr>
+                    <td>{!! $row['sel'] !!}</td>
                     <td>{!! $row['no'] !!}</td>
                     <td>{!! $row['picture'] !!}</td>
                     <td>{!! $row['first_name'] !!}</td>
@@ -287,7 +301,7 @@
                 },
                 drawCallback: function(settings) {
                     var table = this.api();
-                    table.column(0, {
+                    table.column(1, {
                         order: 'applied'
                     }).nodes().each(function(cell, i) {
                         cell.innerHTML = i + 1;
@@ -313,6 +327,55 @@
             // Trigger Copy to Clipboard
             $('.copyToClipboard').on('click', function() {
                 staffList.button('.buttons-copy').trigger();
+            });
+
+            $('#selectAllCurrentStaffCheckbox').on('change', function() {
+                var isChecked = $(this).prop('checked');
+                $('input[class^="select-CS-checkbox"]').prop('checked', isChecked);
+            });
+
+            $(document).on('change', '.select-CS-checkbox', function() {
+                if ($('.select-CS-checkbox:checked').length === $('.select-CS-checkbox').length) {
+                    $("#selectAllCurrentStaffCheckbox").prop('checked', true);
+                } else {
+                    $("#selectAllCurrentStaffCheckbox").prop('checked', false);
+                }
+            });
+
+            $('#deleteAllCheckedCurrentStaff').on('click', function() {
+                var selectedIds = [];
+
+                $('input[class^="select-CS-checkbox"]:checked').each(function() {
+                    selectedIds.push($(this).val());
+                });
+
+                if (selectedIds.length === 0) {
+                    alert('Please select at least one staff member to delete');
+                    return;
+                }
+                var result = confirm("Are you sure you want to delete selected staff members?");
+
+                if (result) {
+                    $.ajax({
+                        url: "{{ route('hr.staff.MultipleStaffDelete') }}",
+                        type: 'DELETE',
+                        data: {
+                            ids: selectedIds,
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            if (response.status) {
+                                $('#flash-message-container').html(response.flasher);
+                                window.location.reload();
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+                        }
+                    });
+                }
             });
         });
     </script>

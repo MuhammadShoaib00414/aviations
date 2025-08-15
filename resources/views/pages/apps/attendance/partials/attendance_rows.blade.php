@@ -81,14 +81,14 @@
 
                             {{ $empName ?? '' }}
                         </td>
-                        <td>{{ $attendance->created_by_time ? \Carbon\Carbon::parse($attendance->created_by_time)->format('Y m d H:i') : '' }}</td>
+                        <td>{{ $attendance->created_by_time ? \Carbon\Carbon::parse($attendance->created_by_time)->format('Y-m-d H:i') : '' }}</td>
                         <td>
                             @php
                                 $emp = \App\Models\HRM\Employee::where('user_id', $attendance->updated_by)->first();
                                 $empName = $emp ? $emp->name : '';
                             @endphp
                             {{ $empName }}</td>
-                        <td>{{ $attendance->updated_by_time ? \Carbon\Carbon::parse($attendance->updated_by_time)->format('Y m d H:i') : '' }}</td>
+                        <td>{{ $attendance->updated_by_time ? \Carbon\Carbon::parse($attendance->updated_by_time)->format('Y-m-d H:i') : '' }}</td>
                         <td class="text-center">
                             <button class="attendance-info-btn outline-0 border-0 bg-transparent"
                                 data-id="{{ $attendance->id }}">
