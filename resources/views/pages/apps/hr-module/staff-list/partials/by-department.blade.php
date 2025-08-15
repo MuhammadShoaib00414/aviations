@@ -55,10 +55,24 @@
                 </div>
             </div>
         </div>
+        <div class="row">
+            <div class="col-sm-5 d-flex align-items-center ps-9">
+                <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px"
+                    flight-for="Live" type="checkbox" id="selectAllDepartmentStaffCheckbox" aria-label="Select All">
+                <label class="fs-5 mt-n2" for="selectAllDepartmentStaffCheckbox">Select All</label>
+                @can('Staff By Department Delete')
+                    <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px"
+                        id="deleteAllCheckedDepartmentStaff">Delete
+                        selected Staff</button>
+                @endcan
+
+            </div>
+        </div>
         <div class="data-table table-responsive  ">
             <table class="table tableStandard table-bordered border-dark mt-0 align-middle " id="departmentTable">
                 <thead class="text-center">
                     <tr>
+                        <th class="text-dark px-3 align-middle text-nowrap">Sel</th>
                         <th class="text-dark px-3 align-middle text-nowrap">No</th>
                         <th class="text-dark px-5 align-middle">Picture</th>
                         <th class="text-dark px-5 align-middle" nowrap="nowrap">First Name</th>
@@ -95,185 +109,200 @@
             // by Department
 
 
-          var departmentTable
+            var departmentTable
 
-        $(document).on('click', '#departmentTab', function() {
-            initializeDepartmentEmployeeDataTable();
-        });
-
-        $(document).on('click', '.filter-department', function() {
-            var departmentId = $(this).data('id'); // Get department ID
-
-            // Remove "active" class from all department filters
-            $('.filter-department, .nav-link.subNav').removeClass('active').attr('aria-selected',
-                'false');
-
-            // Add "active" class to clicked tab
-            $(this).addClass('active').attr('aria-selected', 'true');
-
-            // Initialize table with selected department
-            initializeDepartmentEmployeeDataTable(departmentId);
-        });
-
-        $(document).on('click', '[href="#byDepartment_all"]', function() {
-            // Remove "active" from all department tabs
-            $('.filter-department, .nav-link.subNav').removeClass('active').attr('aria-selected',
-                'false');
-
-            // Mark "All" tab as active
-            $(this).addClass('active').attr('aria-selected', 'true');
-
-            // Show all departments (no filter)
-            initializeDepartmentEmployeeDataTable(null);
-        });
-
-        function initializeDepartmentEmployeeDataTable(departmentId = null) {
-            if ($.fn.DataTable.isDataTable('#departmentTable')) {
-                $('#departmentTable').DataTable().destroy();
-            }
-            byDepartmentEmployeeTable = $('#departmentTable').DataTable({
-                processing: true,
-                searching: true,
-                paging: true,
-                pageLength: 500,
-                lengthMenu: [
-                    [10, 25, 50, 100, -1],
-                    [10, 25, 50, 100, "All"]
-                ],
-                initComplete: function() {
-                    const $tableWrapper = $('#departmentTable').closest(
-                        '.dataTables_wrapper');
-                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                        .first(); // Use first to avoid multiple matches
-                    enableHorizontalScrollOnDrag($scrollBody);
-                },
-                dom: 'lfrtip',
-                fixedHeader: true,
-                scrollX: true,
-                fixedColumns: {
-                    leftColumns: 2
-                },
-                buttons: [{
-                        extend: 'excelHtml5',
-                        title: () => "Staff-List-By-Department",
-                        filename: 'Staff-List-By-Department_' + new Date().toISOString().slice(0,
-                            10),
-                        exportOptions: {
-                            columns: ':visible'
-                        }
-                    },
-                    {
-                        extend: 'csvHtml5',
-                        text: 'CSV',
-                        title: () => "Staff-List-By-Department"
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        title: () => "Staff-List-By-Department",
-                        orientation: 'landscape',
-                        pageSize: 'A2',
-                        customize: (doc) => {
-                            doc.pageMargins = [10, 10, 10, 10];
-                            doc.content[1].layout = {
-                                hLineWidth: () => 0.5,
-                                vLineWidth: () => 0.1,
-                                paddingLeft: () => 4,
-                                paddingRight: () => 4
-                            };
-                        }
-                    },
-                    {
-                        extend: 'copyHtml5',
-                        text: 'Copy to Clipboard',
-                        exportOptions: {
-                            columns: ':visible'
-                        }
-                    }
-                ],
-                ajax: {
-                    url: "{{ url('get-employee-data') }}",
-                    type: "GET",
-                    data: function(d) {
-                        d.department_id = departmentId;
-                        d.request_type = 'by_department';
-                    }
-                },
-                columns: [
-                    // { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-                    {
-                        data: 'no',
-                        name: 'no',
-                        class:'text-center',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'picture',
-                        name: 'picture',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'first_name',
-                        name: 'first_name'
-                    },
-                    {
-                        data: 'last_name',
-                        name: 'last_name'
-                    },
-                    {
-                        data: 'branch_id',
-                        name: 'branch_id'
-                    },
-                    {
-                        data: 'station',
-                        name: 'station'
-                    },
-                    {
-                        data: 'company',
-                        name: 'company'
-                    },
-                    {
-                        data: 'department',
-                        name: 'department'
-                    },
-                    {
-                        data: 'position',
-                        name: 'position'
-                    },
-                    {
-                        data: 'staff_no',
-                        name: 'staff_no'
-                    },
-                    {
-                        data: 'email',
-                        name: 'email'
-                    },
-                    {
-                        data: 'company_doj',
-                        name: 'company_doj'
-                    },
-                    {
-                        data: 'min_hours',
-                        name: 'min_hours'
-                    },
-                    {
-                        data: 'max_hours',
-                        name: 'max_hours'
-                    },
-                    {
-                        data: 'annual_leave',
-                        name: 'annual_leave'
-                    },
-                    {
-                        data: 'actions',
-                        name: 'actions',
-                        orderable: false,
-                        searchable: false
-                    }
-                ],
+            $(document).on('click', '#departmentTab', function() {
+                initializeDepartmentEmployeeDataTable();
             });
-        }
+
+            $(document).on('click', '.filter-department', function() {
+                var departmentId = $(this).data('id'); // Get department ID
+
+                // Remove "active" class from all department filters
+                $('.filter-department, .nav-link.subNav').removeClass('active').attr('aria-selected',
+                    'false');
+
+                // Add "active" class to clicked tab
+                $(this).addClass('active').attr('aria-selected', 'true');
+
+                // Initialize table with selected department
+                initializeDepartmentEmployeeDataTable(departmentId);
+            });
+
+            $(document).on('click', '[href="#byDepartment_all"]', function() {
+                // Remove "active" from all department tabs
+                $('.filter-department, .nav-link.subNav').removeClass('active').attr('aria-selected',
+                    'false');
+
+                // Mark "All" tab as active
+                $(this).addClass('active').attr('aria-selected', 'true');
+
+                // Show all departments (no filter)
+                initializeDepartmentEmployeeDataTable(null);
+            });
+
+            function initializeDepartmentEmployeeDataTable(departmentId = null) {
+                if ($.fn.DataTable.isDataTable('#departmentTable')) {
+                    $('#departmentTable').DataTable().destroy();
+                }
+                byDepartmentEmployeeTable = $('#departmentTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, -1],
+                        [10, 25, 50, 100, "All"]
+                    ],
+                    initComplete: function() {
+                        const $tableWrapper = $('#departmentTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2
+                    },
+                    buttons: [{
+                            extend: 'excelHtml5',
+                            title: () => "Staff-List-By-Department",
+                            filename: 'Staff-List-By-Department_' + new Date().toISOString().slice(0,
+                                10),
+                            exportOptions: {
+                                columns: ':visible'
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Staff-List-By-Department"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Staff-List-By-Department",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10];
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5',
+                            text: 'Copy to Clipboard',
+                            exportOptions: {
+                                columns: ':visible'
+                            }
+                        }
+                    ],
+                    ajax: {
+                        url: "{{ url('get-employee-data') }}",
+                        type: "GET",
+                        data: function(d) {
+                            d.department_id = departmentId;
+                            d.request_type = 'by_department';
+                        }
+                    },
+                    columns: [
+                        // { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                        {
+                            data: 'sel',
+                            name: 'sel',
+                            class: 'text-center',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'no',
+                            name: 'no',
+                            class: 'text-center',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'picture',
+                            name: 'picture',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'first_name',
+                            name: 'first_name'
+                        },
+                        {
+                            data: 'last_name',
+                            name: 'last_name'
+                        },
+                        {
+                            data: 'branch_id',
+                            name: 'branch_id'
+                        },
+                        {
+                            data: 'station',
+                            name: 'station'
+                        },
+                        {
+                            data: 'company',
+                            name: 'company'
+                        },
+                        {
+                            data: 'department',
+                            name: 'department'
+                        },
+                        {
+                            data: 'position',
+                            name: 'position'
+                        },
+                        {
+                            data: 'staff_no',
+                            name: 'staff_no'
+                        },
+                        {
+                            data: 'email',
+                            name: 'email'
+                        },
+                        {
+                            data: 'company_doj',
+                            name: 'company_doj'
+                        },
+                        {
+                            data: 'min_hours',
+                            name: 'min_hours'
+                        },
+                        {
+                            data: 'max_hours',
+                            name: 'max_hours'
+                        },
+                        {
+                            data: 'annual_leave',
+                            name: 'annual_leave'
+                        },
+                        {
+                            data: 'actions',
+                            name: 'actions',
+                            orderable: false,
+                            searchable: false
+                        }
+                    ],
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(1, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }
+                });
+            }
 
 
 
@@ -298,7 +327,56 @@
             $('.copyToClipboard3').on('click', function() {
                 byDepartmentEmployeeTable.button('.buttons-copy').trigger();
             });
+            $('#selectAllDepartmentStaffCheckbox').on('change', function() {
+                var isChecked = $(this).prop('checked');
+                $('#departmentTable input[class^="select-Staff-checkbox"]').prop('checked',
+                    isChecked);
+            });
 
+            $(document).on('change', '#departmentTable .select-Staff-checkbox', function() {
+                if ($('#departmentTable .select-Staff-checkbox:checked').length === $(
+                        '#departmentTable .select-Staff-checkbox').length) {
+                    $("#selectAllDepartmentStaffCheckbox").prop('checked', true);
+                } else {
+                    $("#selectAllDepartmentStaffCheckbox").prop('checked', false);
+                }
+            });
+
+            $('#deleteAllCheckedDepartmentStaff').on('click', function() {
+                var selectedIds = [];
+
+                $('#departmentTable input[class^="select-Staff-checkbox"]:checked').each(function() {
+                    selectedIds.push($(this).val());
+                });
+
+                if (selectedIds.length === 0) {
+                    alert('Please select at least one staff member to delete');
+                    return;
+                }
+                var result = confirm("Are you sure you want to delete selected staff members?");
+
+                if (result) {
+                    $.ajax({
+                        url: "{{ route('hr.staff.MultipleStaffDelete') }}",
+                        type: 'DELETE',
+                        data: {
+                            ids: selectedIds,
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            if (response.status) {
+                                $('#flash-message-container').html(response.flasher);
+                                window.location.reload();
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+                        }
+                    });
+                }
+            });
         });
     </script>
 @endpush

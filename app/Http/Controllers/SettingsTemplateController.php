@@ -6,8 +6,17 @@ use App\Models\Role;
 use Illuminate\Http\Request;
 use App\Models\SettingsTemplate;
 use App\Models\ClientConfiguration;
+use App\Models\HRM\Employee;
 use App\Models\Module;
+use App\Models\User;
+use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 use Spatie\Permission\Models\Role as ModelsRole;
+use Spatie\Permission\Models\Permission;
+
 
 class SettingsTemplateController extends Controller
 {
@@ -23,12 +32,237 @@ class SettingsTemplateController extends Controller
             'path' => $request->path(),
         ]);
 
+        $permissionData = $this->clientPermission();
 
-        $templates = SettingsTemplate::with('role')->latest()->get();
+        $query = SettingsTemplate::with('role')->latest();
+        if (!auth()->user()->hasRole('System Admin')) {
+            $query->whereDoesntHave('role', function ($q) {
+                $q->where('name', 'System Admin');
+            });
+        }
+        $templates = $query->get();
+
         $logo = ClientConfiguration::first();
         return view('pages.apps.settings.index', [
             'templates' => $templates,
             'logo' => $logo,
+            'permissionData' => $permissionData,
+        ]);
+    }
+
+    protected function clientPermission()
+    {
+        $role = ModelsRole::where('role_level', 12)->first();
+
+
+
+        $role_has_permissions = $role != null ? DB::table('role_has_permissions')->where('role_id', $role->id)->pluck('permission_id')->toArray() : [];
+
+        $modules = Module::with('childModules')->where('parent_id', 0)->get();
+        $permissionsByModule = [];
+
+        foreach ($modules as $module) {
+            $moduleRow = [
+                "name"          => $module->name,
+                "permission_id" => $module->permission ? $module->permission->id : "",
+                "row_span"      => 0,
+            ];
+
+            $childrenLinks = [];
+            foreach ($module->childModules as $child) {
+                $subLinks   =   [];
+                $childRowSpan = 0;
+                $subLinks1  =   [];
+                if ($child->childModules->isNotEmpty()) {
+                    foreach ($child->childModules as $child1) {
+                        $subLinks1 = [];
+                        $child1RowSpan = 0;
+
+                        if ($child1->childModules->isNotEmpty()) {
+                            foreach ($child1->childModules as $child2) {
+                                $permissions = [];
+                                foreach ($child2->permissions as $permission) {
+                                    if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                                        $permissions[] = [
+                                            'permission_id' => $permission->id,
+                                            'name'          => $matches[1],
+                                        ];
+                                    }
+                                }
+
+                                $subLinks1[] = [
+                                    "name"          => $child2->name,
+                                    "permission_id" => $child2->permission ? $child2->permission->id : "",
+                                    "children"      => $permissions,
+                                    "row_span"      => 1, // Each child2 counts as 1 row span
+                                ];
+                                $child1RowSpan += 1;
+                            }
+                        } else {
+                            $permissions = [];
+                            foreach ($child1->permissions as $permission) {
+                                if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                                    $permissions[] = [
+                                        'permission_id' => $permission->id,
+                                        'name'          => $matches[1],
+                                    ];
+                                }
+                            }
+
+                            $subLinks1[] = [
+                                "name"          => "",
+                                "permission_id" => "",
+                                "children"      => $permissions,
+                                "row_span"      => 1,
+                            ];
+                            $child1RowSpan += 1;
+                        }
+
+                        $subLinks[] = [
+                            "name"          => $child1->name,
+                            "permission_id" => $child1->permission ? $child1->permission->id : "",
+                            "children"      => $subLinks1,
+                            "row_span"      => $child1RowSpan,
+                        ];
+                        $childRowSpan += $child1RowSpan;
+                    }
+                } else {
+                    $permissions = [];
+                    foreach ($child->permissions as $permission) {
+                        if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                            $permissions[] = [
+                                'permission_id' => $permission->id,
+                                'name'          => $matches[1],
+                            ];
+                        }
+                    }
+
+                    $subLinks1[] = [
+                        "name"          => "",
+                        "permission_id" => "",
+                        "children"      => $permissions,
+                        "row_span"      => 1,
+                    ];
+
+                    $subLinks[] = [
+                        "name"          => "",
+                        "permission_id" => "",
+                        "children"      => $subLinks1,
+                        "row_span"      => 1,
+                    ];
+
+                    $childRowSpan = 1;
+                }
+
+                $childrenLinks[] = [
+                    "name"          => $child->name,
+                    "permission_id" => $child->permission ? $child->permission->id : "",
+                    "children"      => $subLinks,
+                    "row_span"      => $childRowSpan,
+                ];
+                $moduleRow['row_span'] += $childRowSpan;
+            }
+
+            $moduleRow['children'] = $childrenLinks;
+            $permissionsByModule[] = $moduleRow;
+        }
+
+        return [
+            'role' => $role,
+            'permissionsByModule' => $permissionsByModule,
+            'role_has_permissions' => $role_has_permissions,
+        ];
+    }
+
+    public function StoreClientPermission(Request $request)
+    {
+
+        $validation = Validator::make($request->all(), [
+            'name' => 'required',
+        ]);
+
+        if ($validation->fails()) {
+            $firstErrorMessage = $validation->errors()->first();
+            Flasher::addError($firstErrorMessage);
+            return response()->json([
+                'status' => false,
+                'flasher' => Flasher::render(),
+                'errors' => $validation->errors(),
+            ]);
+        }
+
+        // Step 1 Create Client Role And Assigned Permission
+
+        $oldClientRoles = ModelsRole::where('role_level', 12)->where('name', '!=', $request->input('name'))->get();
+
+        if (!empty($oldClientRoles)) {
+
+            foreach ($oldClientRoles as $oldRole) {
+                $oldRoleEmail = strtolower($oldRole->name) . '@avsysdev.com';
+                $oldUser = User::where('email', $oldRoleEmail)->first();
+                if ($oldUser) {
+                    $oldEmployee = Employee::where('user_id', $oldUser->id)->first();
+                    $oldEmployee->delete();
+                    $oldUser->delete();
+                }
+
+                if ($oldRole) {
+                    if ($oldRole->permissions) {
+                        $oldRole->revokePermissionTo($oldRole->permissions);
+                    }
+                    $oldRole->delete();
+                }
+            }
+        }
+
+        $role = ModelsRole::updateOrCreate([
+            'name' => $request->input('name'),
+        ], [
+
+            'role_level' => 12,
+        ]);
+
+        $role->syncPermissions($request->input('permissions'));
+
+
+        // Step 2 Set Permission Is Show to 1
+
+        $permissionIds = $request->input('permissions', []);
+        Permission::whereIn('id', $permissionIds)->update(['is_show' => 1]);
+        Permission::whereNotIn('id', $permissionIds)->update(['is_show' => 0]);
+        // Step 3 Create Client User
+
+        $email = strtolower(str_replace(' ', '', $request->input('name'))) . '@avsysdev.com';
+
+        $user = User::updateOrCreate(
+            ['email' => $email],
+            [
+                'name' => $request->input('name'),
+                'password' => Hash::make(123456),
+                'type' => $role->name,
+            ]
+        );
+
+        $employee = Employee::updateOrCreate(
+            ['email' => $email],
+            [
+                'name' => $request->input('name'),
+                'first_name' => $request->input('name'),
+                'user_id' => $user->id,
+                'password' => Hash::make(123456),
+
+            ]
+        );
+
+        // Step 4 Assigned Role to Client User
+
+
+        $user->syncRoles([$role->name]);
+
+        Flasher::addSuccess('Permission assigned');
+        return response()->json([
+            'success' => true,
+            'flasher' => Flasher::render(),
         ]);
     }
 
@@ -37,7 +271,13 @@ class SettingsTemplateController extends Controller
 
         // Get used role IDs
         $usedRoleIds = SettingsTemplate::pluck('role_id')->toArray();
-        $filteredRoles = ModelsRole::whereNotNull('role_level')->get()->map(function ($role) use ($usedRoleIds) {
+        $filteredRoles = ModelsRole::whereNotNull('role_level');
+
+        if (!Auth::user()->hasRole('System Admin')) {
+            $filteredRoles->where('name', '!=', 'System Admin');
+        }
+
+        $filteredRoles = $filteredRoles->get()->map(function ($role) use ($usedRoleIds) {
             // Add a property to check if role is used
             $role->has_template = in_array($role->id, $usedRoleIds);
             return $role;
@@ -179,12 +419,17 @@ class SettingsTemplateController extends Controller
 
         // Get used role IDs
         $usedRoleIds = SettingsTemplate::pluck('role_id')->toArray();
-        $filteredRoles = ModelsRole::whereNotNull('role_level')->get()->map(function ($role) use ($usedRoleIds) {
+        $filteredRoles = ModelsRole::whereNotNull('role_level');
+
+        if (!Auth::user()->hasRole('System Admin')) {
+            $filteredRoles->where('name', '!=', 'System Admin');
+        }
+
+        $filteredRoles = $filteredRoles->get()->map(function ($role) use ($usedRoleIds) {
             // Add a property to check if role is used
             $role->has_template = in_array($role->id, $usedRoleIds);
             return $role;
         });
-
         // Filter roles and mark used ones
         // $filteredRoles = $roles->filter(function ($role) {
         //     return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';

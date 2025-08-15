@@ -143,6 +143,7 @@ Route::post('/staff-sequence-auto-generate', [StaffWatchController::class, 'staf
 Route::post('/staff-sequence-auto-employee', [StaffWatchController::class, 'assigningToEmployee'])->name('staffSequenceAutoEmployee');
 Route::post('/assign-employeeLineDrag', [StaffWatchController::class, 'employeeLineDrag'])->name('employeeLineDrag');
 Route::post('/assign-sequenceServiceDrag', [StaffWatchController::class, 'sequenceServiceDrag'])->name('sequenceServiceDrag');
+Route::post('/remove-staffRemoveSla', [StaffWatchController::class,'staffRemoveSla'])->name('staffRemoveSla');
 Route::post('/assign-sequenceServiceDrag-line', [StaffWatchController::class, 'sequenceServiceDragLine'])->name('sequenceServiceDragLine');
 Route::post('/sequence-service-multi-assign', [StaffWatchController::class, 'sequenceServiceMultiAssign'])->name('sequenceServiceMultiAssign');
 

@@ -59,6 +59,13 @@
         border-width: 0 !important;
     }
 
+    div.timeline-frame div.SVC-C,
+    .SPVR {
+        background: #441e9e;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
     .tooltip-wrapper {
         display: flex;
         position: relative;
@@ -115,7 +122,7 @@
     }
 
     .not-available {
-        background-color: #eb2e31 !important;
+        background-color: #f04e51 !important;
         border-width: 0 !important;
         padding: 0 !important;
     }
@@ -235,15 +242,47 @@
                     <div class="input-group">
                         <select autocomplete="off" class="input rounded" data-close-on-select="false"
                             data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
-                            {{-- <option value=" " class="group-option">OCC  </option>
-                            <option value="75" class="group-option">PHS  </option>
-                            <option value="37" class="group-option">OPS  </option>
-                            <option value=" " class="group-option">SEC  </option> --}}
+
+                            @php
+                                $server_name = env('CLIENT_NAME');
+
+                                if ($server_name == 'DHS') {
+                                    $service = config('constent.dhs_department_ids');
+                                } else {
+                                    $service = config('constent.global_department_ids');
+                                }
+                                $isDHS = $server_name === 'DHS';
+                                $isGLOBAL = $server_name === 'GLOBAL';
+                                \Log::info($service);
+                            @endphp
 
                             @foreach ($departments as $department)
-                                <option
-                                    value="{{ $department->abbr == 'OPS' ? 37 : ($department->abbr == 'PSVCS' ? 75 : $department->id) }}"
-                                    class="group-option">{{ $department->abbr }}
+                                @php
+                                    if ($isDHS) {
+                                        if ($department->abbr == 'OPS') {
+                                            $value = $service['TRC'];
+                                        } elseif ($department->abbr == 'PSVCS') {
+                                            $value = $service['LDCL'];
+                                        } else {
+                                            $value = $department->id;
+                                        }
+                                    } elseif ($isGLOBAL) {
+                                        if ($department->abbr == 'SEC') {
+                                            $value = $service['TKTG'];
+                                        } elseif ($department->abbr == 'PHS') {
+                                            $value = $service['TRC'];
+                                        } elseif ($department->abbr == 'OCC') {
+                                            $value = $service['LOFO'];
+                                        } else {
+                                            $value = $department->id;
+                                        }
+                                    } else {
+                                        $value = $department->id;
+                                    }
+                                @endphp
+
+                                <option value="{{ $value }}" class="group-option">
+                                    {{ $department->abbr }}
                                 </option>
                             @endforeach
                         </select>
@@ -305,7 +344,13 @@
         </div>
         <div class=" col-lg-5 my-2 col-sm-6 d-flex justify-content-end">
 
-
+            <!-- Group Flight Checkbox -->
+            <div class="form-check align-items-center me-3 mt-3">
+                <input class="form-check-input me-1" type="checkbox" id="groupFlight">
+                <label class="form-check-label mt-1" for="groupFlight">
+                    Group Flight
+                </label>
+            </div>
             <!-- Generate Button -->
             <button id="autoGenerate" type="submit"
                 class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-100px">
@@ -434,7 +479,7 @@
                             <th class="align-middle">Total Hours</th>
                             <th class="align-middle">Best Possible Employee</th>
                             <th class="align-middle">Matched Services</th>
-                            <th class="align-middle">missing_services</th>
+                            <th class="align-middle">Missing Services</th>
                         </tr>
                     </thead>
                     <tbody id="unassignedRowsBody"> <!-- Data will be inserted here --> </tbody>
@@ -712,6 +757,7 @@
             jQuery('#autoGenerate').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let group_id = jQuery('#group_id').val();
+                let flight_group = jQuery('#groupFlight').is(':checked') ? 1 : 0;
 
                 let date = $('.dateFilter').val();
                 if (airport_id) {
@@ -723,6 +769,7 @@
                             'airport_id': airport_id,
                             'group_id': group_id,
                             'date': date,
+                            'flight_group': flight_group,
                         },
                         success: function(data) {
                             var inputDate = $(".dateFilter").val();

@@ -89,8 +89,9 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <span id="modalLable">Master Aircraft Type</span>
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button"
+                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                        data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -161,7 +162,8 @@
                 </div>
                 <div class="modal-footer py-4">
                     <button id="actionBtn" onclick="Aircrafttype_save()"
-                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i class="fa-save fa-solid"></i></button>
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                            class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -190,41 +192,41 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     buttons: [{
-                        extend: 'excelHtml5',
-                        title: () => "Master-Aircraft-Type",
-                        filename: 'Master-Aircraft-Type_' + new Date().toISOString().slice(0, 10),
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
+                            extend: 'excelHtml5',
+                            title: () => "Master-Aircraft-Type",
+                            filename: 'Master-Aircraft-Type_' + new Date().toISOString().slice(0, 10),
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
+                        },
+                        {
+                            extend: 'csvHtml5',
+                            text: 'CSV',
+                            title: () => "Master-Aircraft-Type"
+                        },
+                        {
+                            extend: 'pdfHtml5',
+                            title: () => "Master-Aircraft-Type",
+                            orientation: 'landscape',
+                            pageSize: 'A2',
+                            customize: (doc) => {
+                                doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
+                                doc.content[1].layout = {
+                                    hLineWidth: () => 0.5,
+                                    vLineWidth: () => 0.1,
+                                    paddingLeft: () => 4,
+                                    paddingRight: () => 4
+                                };
+                            }
+                        },
+                        {
+                            extend: 'copyHtml5', // Add Copy Button
+                            text: 'Copy to Clipboard', // Customize button text
+                            exportOptions: {
+                                columns: ':visible' // Export only visible columns
+                            }
                         }
-                    },
-                    {
-                        extend: 'csvHtml5',
-                        text: 'CSV',
-                        title: () => "Master-Aircraft-Type"
-                    },
-                    {
-                        extend: 'pdfHtml5',
-                        title: () => "Master-Aircraft-Type",
-                        orientation: 'landscape',
-                        pageSize: 'A2',
-                        customize: (doc) => {
-                            doc.pageMargins = [10, 10, 10, 10]; // Reduce margins
-                            doc.content[1].layout = {
-                                hLineWidth: () => 0.5,
-                                vLineWidth: () => 0.1,
-                                paddingLeft: () => 4,
-                                paddingRight: () => 4
-                            };
-                        }
-                    },
-                    {
-                        extend: 'copyHtml5', // Add Copy Button
-                        text: 'Copy to Clipboard', // Customize button text
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    }
-                ],
+                    ],
                     dom: 'lfrtip',
                     fixedHeader: true,
                     scrollX: true,
@@ -296,20 +298,16 @@
                         [2, 'asc']
                     ],
                 });
-            // Export to CSV
-            $('.exportCsv').on('click', function() {
-                ATtable.button('.buttons-csv').trigger(); // Trigger CSV export
-            });
 
-            // Export to Excel
-            $('.exportExcel').on('click', function() {
-                ATtable.button('.buttons-excel').trigger(); // Trigger Excel export
-            });
+                // Export to Excel
+                $('.exportExcel').on('click', function() {
+                    ATtable.button('.buttons-excel').trigger(); // Trigger Excel export
+                });
 
-            // Export to PDF
-            $('.exportPdf').on('click', function() {
-                ATtable.button('.buttons-pdf').trigger(); // Trigger PDF export
-            });
+                // Export to PDF
+                $('.exportPdf').on('click', function() {
+                    ATtable.button('.buttons-pdf').trigger(); // Trigger PDF export
+                });
 
             // Trigger Copy to Clipboard
             $('.copyToClipboard').on('click', function() {

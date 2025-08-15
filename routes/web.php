@@ -816,7 +816,11 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::get('get-employee-data', [StaffController::class, 'getEmployeeData'])->name('get-employee-data');
                 Route::get('get-deleteStaff-data', [StaffController::class, 'getDeleteStaffData']);
                 Route::get('get-terminateStaff-data', [StaffController::class, 'getTerminatedStaffData']);
-                // ->middleware('can:Staff List Create');
+
+                // Staff Restore & Multiple Delete Route Here
+                Route::post('hr/staff/restore', [StaffController::class, 'restoreStaff'])->name('staff.restore');
+                Route::delete('hr/staff/delete', [StaffController::class, 'MultipleStaffDelete'])->name('staff.MultipleStaffDelete');
+
                 Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create');
                 Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store');
                 Route::get('/get-position-role/{position}', [StaffController::class, 'getRole']);
@@ -1138,6 +1142,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             // Roster Report Route
             Route::get('/Roster-Report', [RosterReportController::class, 'index'])->name('rosterReport');
             Route::get('/Roster-Report-Data', [RosterReportController::class, 'RosterReport'])->name('rosterReportData');
+            Route::get('/export-to-excel-Roster', [RosterReportController::class, 'RosterReportExport'])->name('rosterReportExport');
 
 
 
@@ -1481,6 +1486,8 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::put('/{id}', [SettingsTemplateController::class, 'update'])->name('update');
                 Route::delete('/{id}', [SettingsTemplateController::class, 'destroy'])->name('destroy');
             });
+
+            Route::post('/assign-client-permission', [SettingsTemplateController::class, 'StoreClientPermission'])->name('StoreClientPermission');
 
 
 

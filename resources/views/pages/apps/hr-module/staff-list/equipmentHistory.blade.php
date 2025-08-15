@@ -91,21 +91,21 @@
                                                value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-225px">Operating Hours</label>
                                     <div class="input-group">
                                         <input  type="number" autocomplete="off" class="input rounded" id="eq_operating_hours"
                                                 value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7">
                                     <label class="w-225px">Mileage/Usage Count</label>
                                     <div class="input-group">
                                         <input  type="number" autocomplete="off" class="input rounded" id="eq_mileage"
                                                 value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
+                                <div class="col-sm-12 d-flex mt-7 mb-4">
                                     <label class="w-225px"> Fuel Consumption</label>
                                     <div class="input-group">
                                         <input  type="number" autocomplete="off" class="input rounded" id="eq_fuel_consumption"
@@ -115,7 +115,7 @@
 
                             </div>
                         </div>
-                        <div class="modal-footer pt-0">
+                        <div class="modal-footer py-4">
                             <button type="submit"
                                     class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
                                     class="fa-save fa-solid"></i></button>

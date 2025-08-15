@@ -30,10 +30,23 @@
         @endCan
     </div>
 </div>
+<div class="row">
+    <div class="col-sm-5 d-flex align-items-center ps-9">
+        <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
+            type="checkbox" id="selectAllCurrentStaffCheckbox" aria-label="Select All">
+        <label class="fs-5 mt-n2" for="selectAllCurrentStaffCheckbox">Select All</label>
+        @can('All Current Staff Delete')
+            <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px" id="deleteAllCheckedCurrentStaff">Delete
+                selected Staff</button>
+        @endcan
+
+    </div>
+</div>
 <div class="data-table table-responsive  ">
     <table class="table tableStandard table-bordered border-dark mt-0 align-middle staffListTable" id="employeeTable">
         <thead class="text-center">
             <tr>
+                <th class="text-dark px-5 align-middle text-nowrap">sel</th>
                 <th class="text-dark px-5 align-middle text-nowrap">No</th>
                 <th class="text-dark px-5 align-middle">Picture</th>
                 <th class="text-dark px-5 align-middle" nowrap="nowrap">First Name</th>
@@ -58,6 +71,7 @@
 
             @foreach ($data as $key => $row)
                 <tr>
+                    <td>{!! $row['sel'] !!}</td>
                     <td>{!! $row['no'] !!}</td>
                     <td>{!! $row['picture'] !!}</td>
                     <td>{!! $row['first_name'] !!}</td>
@@ -90,8 +104,9 @@
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Are you sure?
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button"
+                    class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                    data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -242,7 +257,7 @@
                         .first(); // Use first to avoid multiple matches
                     enableHorizontalScrollOnDrag($scrollBody);
                 },
-                   buttons: [{
+                buttons: [{
                         extend: 'excelHtml5',
                         title: () => "Staff-List-By-Station",
                         filename: 'Staff-List-By-Station_' + new Date().toISOString().slice(0, 10),
@@ -284,8 +299,15 @@
                 fixedColumns: {
                     leftColumns: 6,
                 },
+                drawCallback: function(settings) {
+                    var table = this.api();
+                    table.column(1, {
+                        order: 'applied'
+                    }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                },
                 order: []
-
             });
             // Export to CSV
             $('.exportCsv').on('click', function() {
@@ -305,6 +327,55 @@
             // Trigger Copy to Clipboard
             $('.copyToClipboard').on('click', function() {
                 staffList.button('.buttons-copy').trigger();
+            });
+
+            $('#selectAllCurrentStaffCheckbox').on('change', function() {
+                var isChecked = $(this).prop('checked');
+                $('input[class^="select-CS-checkbox"]').prop('checked', isChecked);
+            });
+
+            $(document).on('change', '.select-CS-checkbox', function() {
+                if ($('.select-CS-checkbox:checked').length === $('.select-CS-checkbox').length) {
+                    $("#selectAllCurrentStaffCheckbox").prop('checked', true);
+                } else {
+                    $("#selectAllCurrentStaffCheckbox").prop('checked', false);
+                }
+            });
+
+            $('#deleteAllCheckedCurrentStaff').on('click', function() {
+                var selectedIds = [];
+
+                $('input[class^="select-CS-checkbox"]:checked').each(function() {
+                    selectedIds.push($(this).val());
+                });
+
+                if (selectedIds.length === 0) {
+                    alert('Please select at least one staff member to delete');
+                    return;
+                }
+                var result = confirm("Are you sure you want to delete selected staff members?");
+
+                if (result) {
+                    $.ajax({
+                        url: "{{ route('hr.staff.MultipleStaffDelete') }}",
+                        type: 'DELETE',
+                        data: {
+                            ids: selectedIds,
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            if (response.status) {
+                                $('#flash-message-container').html(response.flasher);
+                                window.location.reload();
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
+                        }
+                    });
+                }
             });
         });
     </script>

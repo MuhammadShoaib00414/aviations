@@ -146,13 +146,13 @@ class StaffController extends Controller
             ])->whereNull('deleted_at')
             ->orderBy('name', 'ASC');
 
-        if ($roleLevel > 2) {
-            $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {
-                $query->where('role_level', '>=', $roleLevel)
-                    ->orWhere('role_level', '<', $roleLevel);
-            })
-                ->where('airport_id', $airportId);
-        }
+        // if ($roleLevel > 2) {
+        //     $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {
+        //         $query->where('role_level', '>=', $roleLevel)
+        //             ->orWhere('role_level', '<', $roleLevel);
+        //     })
+        //         ->where('airport_id', $airportId);
+        // }
 
         if ($request->filled('airport_id')) {
             $employeesQuery->where('airport_id', $request->airport_id);
@@ -239,6 +239,7 @@ class StaffController extends Controller
 
 
             return [
+                'sel' => '<input type="checkbox" class="select-CS-checkbox" value="' . $employee->id . '">',
                 'no' => $key + 1,
                 'picture' => $picture,
                 'first_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->first_name}</a>",
@@ -592,13 +593,13 @@ class StaffController extends Controller
                 'user.role:id,role_level'
             ]);
 
-        if ($roleLevel > 2) {
-            $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {
-                $query->where('role_level', '>=', $roleLevel)
-                    ->orWhere('role_level', '<', $roleLevel);
-            })
-                ->where('airport_id', $airportId);
-        }
+        // if ($roleLevel > 2) {
+        //     $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {
+        //         $query->where('role_level', '>=', $roleLevel)
+        //             ->orWhere('role_level', '<', $roleLevel);
+        //     })
+        //         ->where('airport_id', $airportId);
+        // }
 
         // Save User Visit Activity
 
@@ -616,6 +617,7 @@ class StaffController extends Controller
         if ($request->filled('airport_id')) {
 
             $employeesQuery->where('airport_id', $request->airport_id);
+
 
             // Save User Visit Activity
 
@@ -741,6 +743,7 @@ class StaffController extends Controller
             }
 
             return [
+                'sel' => '<input type="checkbox" class="select-Staff-checkbox" value="' . $employee->id . '">',
                 'no' => $key + 1,
                 'picture' => $picture,
                 'first_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->first_name}</a>",
@@ -1063,6 +1066,7 @@ class StaffController extends Controller
                 'position:id,name',
                 'user:id,email,avatar,is_active,is_disable'
             ])
+            ->withTrashed()
             ->whereNotNull('deleted_at');
 
         $employees = $employeesQuery->get();
@@ -1150,8 +1154,129 @@ class StaffController extends Controller
                 $deleted_at = Carbon::parse($employee->deleted_at)->format('d-M-Y');
                 return $deleted_at;
             })
-            ->rawColumns(['picture', 'first_name', 'last_name', 'email'])
+            ->editColumn('action', function ($employee) {
+                return ' <button class="blueBtn StaffRestoreBtn rounded-start" data-id="' . $employee->id . '">Restore</button>';
+            })
+            ->rawColumns(['picture', 'first_name', 'last_name', 'email', 'action'])
             ->make(true);
+    }
+
+    public function restoreStaff(Request $request)
+    {
+
+        $employee = Employee::withTrashed()->where('id', $request->id)->first();
+
+        if ($employee == null) {
+            Flasher::addError("Employee Not Found");
+
+            return response()->json([
+                'status' => true,
+                'flasher' => Flasher::render(),
+            ]);
+        }
+
+        $user = User::withTrashed()->where('id', $employee->user_id)->first();
+
+        if ($user == null) {
+            Flasher::addError("User Not Found");
+
+            return response()->json([
+                'status' => true,
+                'flasher' => Flasher::render(),
+            ]);
+        }
+
+        $user->restore();
+        $employee->restore();
+
+        Flasher::addSuccess("Staff Restored");
+
+        return response()->json([
+            'status' => true,
+            'flasher' => Flasher::render(),
+        ]);
+    }
+
+    public function MultipleStaffDelete(Request $request)
+    {
+
+
+        try {
+            DB::beginTransaction();
+
+            $ids = $request->input('ids');
+            $employees = Employee::whereIn('id', $ids)->get();
+
+            foreach ($employees as $employee) {
+                $user = User::where('id', '=', $employee->user_id)->first();
+                if (!$user) {
+                    throw new \Exception("User not found for employee ID: {$employee->id}");
+                }
+
+                $emp_documents = EmployeeDocument::where('employee_id', $employee->employee_id)->get();
+                $ContractEmployee = Contract::where('employee_name', '=', $employee->user_id)->get();
+                $payslips = PaySlip::where('created_by', $employee->id)->get();
+
+                // Soft delete employee and user
+                $employee->deleted_at = now();
+                $user->deleted_at = now();
+                $employee->save();
+                $user->save();
+
+                // Delete contracts
+                foreach ($ContractEmployee as $contractdelete) {
+                    if (!$contractdelete->delete()) {
+                        throw new \Exception("Failed to delete contract ID: {$contractdelete->id}");
+                    }
+                }
+
+                // Delete payslips
+                foreach ($payslips as $payslip) {
+                    if (!$payslip->delete()) {
+                        throw new \Exception("Failed to delete payslip ID: {$payslip->id}");
+                    }
+                }
+
+                // Handle documents
+                $dir = storage_path('uploads/document/');
+                foreach ($emp_documents as $emp_document) {
+                    if (!$emp_document->delete()) {
+                        throw new \Exception("Failed to delete document record ID: {$emp_document->id}");
+                    }
+
+                    if (!empty($emp_document->document_value)) {
+                        $file_path = 'uploads/document/' . $emp_document->document_value;
+                        $result = Utility::changeStorageLimit(\Auth::user()->creatorId(), $file_path);
+
+                        // If you want to rollback on file operation failures, uncomment:
+                        // if (!$result) {
+                        //     throw new \Exception("Failed to update storage limit for document: {$emp_document->document_value}");
+                        // }
+                    }
+                }
+            }
+
+            DB::commit();
+
+            Flasher::addSuccess("Employee Deleted");
+
+            return response()->json([
+                'status' => true,
+                'msg' => 'Employee Deleted',
+                'flasher' => Flasher::render(),
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            Flasher::addError("Failed to delete employee: " . $e->getMessage());
+
+            return response()->json([
+                'status' => false,
+                'msg' => 'Failed to delete staff',
+                'error' => $e->getMessage(),
+                'flasher' => Flasher::render(),
+            ], 500);
+        }
     }
 
     public function getTerminatedStaffData(Request $request)
@@ -3375,10 +3500,10 @@ class StaffController extends Controller
             ->orderBy('time_index')
             ->get();
 
-// Group by day
+        // Group by day
         $grouped = $rawAvailabilities->groupBy('days');
 
-// Normalize
+        // Normalize
         $employeenotavailability = collect();
 
         foreach ($allDays as $day) {
@@ -3395,13 +3520,13 @@ class StaffController extends Controller
             }
         }
 
-//        $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
-//            ->where('to_date_time', '=', null)
-//            ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
-//            ->orderBy('time_index')
-//            ->get();
+        //        $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time', '=', null)
+        //            ->where('to_date_time', '=', null)
+        //            ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
+        //            ->orderBy('time_index')
+        //            ->get();
 
-//        dd($employeenotavailability);
+        //        dd($employeenotavailability);
 
 
         $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)
@@ -3445,6 +3570,7 @@ class StaffController extends Controller
         $logo = ClientConfiguration::first();
 
         $handlingairports = DB::table('airports')->select('id', 'iata_code', 'icao_code')
+            ->orderBy('iata_code','asc')
             ->where('handling_airport', 1)->get();
 
 
