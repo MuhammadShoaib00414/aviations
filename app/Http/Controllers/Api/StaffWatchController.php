@@ -1349,10 +1349,12 @@ class StaffWatchController extends Controller
                     $total_time = $formattedTime;
                     $total_gap = $formattedGapTime;
                     $total_working_Hours = $formattedworktime;
-                } elseif ($roster_service->shift_id == null) {
-                    $department_id  = 0;
-                    $employee_name    = 'tempt_shift';
-                } else {
+                }
+                //  elseif ($roster_service->shift_id == null) {
+                //     $department_id  = 0;
+                //     $employee_name    = 'tempt_shift';
+                // } 
+                else {
                     $department_id  = 0;
                     // $employee_name    = $roster_service->row . ' ' . $roster_service->shift->shift_name;
                     $formattedTime = $this->formatDecimalHoursToTime($roster_service->total_hours); // if inside the same class
@@ -3283,6 +3285,7 @@ class StaffWatchController extends Controller
         $lines = StaffSequence::where('is_active', 1)
             ->where('airport_id', $airport_id)
             ->where('row', '!=', null)
+            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492, 489, 487, 488, 486, 485, 484, 483, 482])
             ->select('row')
             ->whereBetween('date', [$startDate, $endDate])
             ->groupBy('row')
@@ -3306,6 +3309,7 @@ class StaffWatchController extends Controller
             $date       = Carbon::parse($request->get('date'));
             $lines      = StaffSequence::where('row', '>', $after_row)
                 ->where('airport_id', $airport_id)
+                ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492, 489, 487, 488, 486, 485, 484, 483, 482])
                 ->where('date', $date)
                 ->get();
 
@@ -3510,6 +3514,7 @@ class StaffWatchController extends Controller
         $lines = StaffSequence::where('is_active', 1)
             ->where('airport_id', $airport_id)
             ->where('row', '!=', null)
+            ->whereNotIn('row', [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492, 489, 487, 488, 486, 485, 484, 483, 482])
             ->select('row')
             ->whereBetween('date', [$startDate, $endDate])
             ->groupBy('row')
@@ -4128,6 +4133,8 @@ class StaffWatchController extends Controller
             // 2nd run: Only for departments 75 and 36
             // $this->staffSequenceAutoAssign($airportId, $date, [75, 36]);
             $this->repackSlasFromTRC($airportId, $date, [37]);
+            $this->rearrangeRowsBySlaTimeIn($airportId, $date, $department);
+
             // $this->fitLeftData($airportId, $date, $department);
             // $this->updateShortRowsTo498($airportId, $date);
             // $this->rowForEachSla($airportId, $date, $department);
@@ -4895,7 +4902,7 @@ class StaffWatchController extends Controller
             ->orderBy('sla_time_in')
             ->get();
 
-        $ignoredRows = [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492,487,482,483,484,485,486,488,489];
+        $ignoredRows = [300, 495, 494, 493, 491, 497, 496, 498, 490, 499, 492, 487, 482, 483, 484, 485, 486, 488, 489];
 
         $lastRow = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
