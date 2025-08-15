@@ -4121,7 +4121,7 @@ class StaffWatchController extends Controller
         $flightGroup            = $request->flight_group;
         $startDate              = Carbon::parse($request->get('date'));
         $endDate                = Carbon::parse($request->get('date') . ' 11:59:59');
-        
+
         $this->createStaffSequence($request->airport_id, $startDate, $endDate, null);
         // $this->staffSequenceAutoAssign($airportId, $date, $department);
         // $this->repackSlasFromTRC($airportId, $date, [37]);
@@ -4640,7 +4640,8 @@ class StaffWatchController extends Controller
         ]);
     }
 
-    public function groupByFlights($airportId, $date, $department){
+    public function groupByFlights($airportId, $date, $department)
+    {
         $excludedServices = [36, 56, 38, 57, 37, 53, 75]; // SLA IDs to skip
         $priorityServices = [34, 35, 39];
 
@@ -4968,10 +4969,10 @@ class StaffWatchController extends Controller
         $this->assignShiftToStaffSequence($airportId, $date, $department);
         $this->assignShiftToStaffSequenceGapPriority($airportId, $date, $department);
 
-        if($flightGroup){
-        $this->groupByFlights($airportId, $date, $department);
-        }else{
-        $this->repackSlasFromRow400($airportId, $date, $department);
+        if ($flightGroup) {
+            $this->groupByFlights($airportId, $date, $department);
+        } else {
+            $this->repackSlasFromRow400($airportId, $date, $department);
         }
 
         // $this->optimizeFlightGroupingWithGaps($airportId, $date, $department);
@@ -4980,7 +4981,9 @@ class StaffWatchController extends Controller
         $newRows = $this->getNewlyCreatedRows();
 
         $this->markCompletedRowsBasedOnGap($airportId, $date, $department);
-        $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
+        if ($flightGroup) {
+            $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
+        }
         // $this->rearrangeRowsBySlaTimeIn($airportId, $date, $department);
 
         // $this->generateBreaksForRows($airportId, $date, $department);
@@ -4988,12 +4991,13 @@ class StaffWatchController extends Controller
         $this->updateShortRowsTo498($airportId, $date);
         $this->rowForEachSla($airportId, $date, $department);
         $this->rowForlofo($airportId, $date);
-
         // $this->moveLofosToOneRow($airportId, $date, $department);
-
         // // $this->informationSlaBar($airportId, $date);
-        $this->fitLeftData($airportId, $date, $department);
-        $this->reassignSpecificRowsToNewSequences($airportId, $date, $department);
+        if (!$flightGroup) {
+            $this->fitLeftData($airportId, $date, $department);
+            $this->reassignSpecificRowsToNewSequences($airportId, $date, $department);
+            $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
+        }
         $this->makingBreakTime($airportId, $date, $department);
         $this->generateTravelTimeForRows($airportId, $date, $department);
 
