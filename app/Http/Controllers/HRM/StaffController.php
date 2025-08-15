@@ -239,6 +239,7 @@ class StaffController extends Controller
 
 
             return [
+                'sel' => '<input type="checkbox" class="select-CS-checkbox" value="' . $employee->id . '">',
                 'no' => $key + 1,
                 'picture' => $picture,
                 'first_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->first_name}</a>",
@@ -617,6 +618,7 @@ class StaffController extends Controller
 
             $employeesQuery->where('airport_id', $request->airport_id);
 
+
             // Save User Visit Activity
 
             $Airport = Airport::find($request->airport_id, ['iata_code']);
@@ -741,6 +743,7 @@ class StaffController extends Controller
             }
 
             return [
+                'sel' => '<input type="checkbox" class="select-Staff-checkbox" value="' . $employee->id . '">',
                 'no' => $key + 1,
                 'picture' => $picture,
                 'first_name' => "<a href='{$editRoutes[$employee->id]}' class='ps-2 pe-1' target='_blank'>{$employee->first_name}</a>",
@@ -1192,6 +1195,88 @@ class StaffController extends Controller
             'status' => true,
             'flasher' => Flasher::render(),
         ]);
+    }
+
+    public function MultipleStaffDelete(Request $request)
+    {
+
+
+        try {
+            DB::beginTransaction();
+
+            $ids = $request->input('ids');
+            $employees = Employee::whereIn('id', $ids)->get();
+
+            foreach ($employees as $employee) {
+                $user = User::where('id', '=', $employee->user_id)->first();
+                if (!$user) {
+                    throw new \Exception("User not found for employee ID: {$employee->id}");
+                }
+
+                $emp_documents = EmployeeDocument::where('employee_id', $employee->employee_id)->get();
+                $ContractEmployee = Contract::where('employee_name', '=', $employee->user_id)->get();
+                $payslips = PaySlip::where('created_by', $employee->id)->get();
+
+                // Soft delete employee and user
+                $employee->deleted_at = now();
+                $user->deleted_at = now();
+                $employee->save();
+                $user->save();
+
+                // Delete contracts
+                foreach ($ContractEmployee as $contractdelete) {
+                    if (!$contractdelete->delete()) {
+                        throw new \Exception("Failed to delete contract ID: {$contractdelete->id}");
+                    }
+                }
+
+                // Delete payslips
+                foreach ($payslips as $payslip) {
+                    if (!$payslip->delete()) {
+                        throw new \Exception("Failed to delete payslip ID: {$payslip->id}");
+                    }
+                }
+
+                // Handle documents
+                $dir = storage_path('uploads/document/');
+                foreach ($emp_documents as $emp_document) {
+                    if (!$emp_document->delete()) {
+                        throw new \Exception("Failed to delete document record ID: {$emp_document->id}");
+                    }
+
+                    if (!empty($emp_document->document_value)) {
+                        $file_path = 'uploads/document/' . $emp_document->document_value;
+                        $result = Utility::changeStorageLimit(\Auth::user()->creatorId(), $file_path);
+
+                        // If you want to rollback on file operation failures, uncomment:
+                        // if (!$result) {
+                        //     throw new \Exception("Failed to update storage limit for document: {$emp_document->document_value}");
+                        // }
+                    }
+                }
+            }
+
+            DB::commit();
+
+            Flasher::addSuccess("Employee Deleted");
+
+            return response()->json([
+                'status' => true,
+                'msg' => 'Employee Deleted',
+                'flasher' => Flasher::render(),
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            Flasher::addError("Failed to delete employee: " . $e->getMessage());
+
+            return response()->json([
+                'status' => false,
+                'msg' => 'Failed to delete staff',
+                'error' => $e->getMessage(),
+                'flasher' => Flasher::render(),
+            ], 500);
+        }
     }
 
     public function getTerminatedStaffData(Request $request)
