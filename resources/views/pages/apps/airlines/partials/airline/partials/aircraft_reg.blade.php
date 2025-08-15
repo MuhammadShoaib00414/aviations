@@ -78,6 +78,8 @@
             $availableClasses = array_values($datamap);
         }
 
+
+
     @endphp
 
     <div class=" d-flex align-items-start">
@@ -200,7 +202,7 @@
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">AC Reg</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">MVT</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">HEX Code</th>
-                        <th colspan="4" class="text-center align-middle px-5 text-nowrap">Type</th>
+                        <th colspan="4" class="text-center align-middle px-5 text-nowrap">Aircraft Type</th>
                         <th colspan="3" class="text-center align-middle px-5 text-nowrap">Airline</th>
                         <th colspan="{{ count($symbols) ?: 1 }}" class="text-center align-middle px-5 text-nowrap">
                             Configuration
@@ -741,14 +743,34 @@
                                     </select>
                                 </div>
                             </div>
+{{--                            <div class="col-sm-12 d-flex mt-4">--}}
+{{--                                <label class="w-150px">Aircraft Type</label>--}}
+{{--                                <div class="input-group ms-6" id="type">--}}
+{{--                                    <select id="aircraftType" data-control="select2" class="input rounded">--}}
+{{--                                        <option value="" selected disabled>Select Type</option>--}}
+{{--                                    </select>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-150px">Type</label>
+                                <label class="w-150px">Aircraft ICAO</label>
                                 <div class="input-group ms-6" id="type">
-                                    <select id="aircraftType" data-control="select2" class="input rounded">
-                                        <option value="" selected disabled>Select Type</option>
+                                    <select id="aircraftICAO" data-control="select2" class="input rounded">
+                                        <option value="" selected disabled>Select ICAO</option>
                                     </select>
                                 </div>
                             </div>
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-150px">Aircraft IATA</label>
+                                <div class="input-group ms-6" id="type">
+                                    <select id="aircraftIATA" data-control="select2" class="input rounded">
+                                        <option value="" selected disabled>Select IATA</option>
+                                    </select>
+                                </div>
+                            </div>
+
+
 
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-150px">Owner Operator</label>
@@ -775,6 +797,21 @@
                                         <option value=""></option>
                                         <option value="narrow body">Narrow Body</option>
                                         <option value="wide body">Wide Body</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-150px">Sub Fleet</label>
+                                <div class="input-group ms-6" id="type">
+                                    <select id="subfleet_id" data-control="select2" class="input rounded">
+                                     <option value="" selected disabled>Select Sub Fleet</option>
+                                    @foreach ($subfleets as $subfleet)
+                                        <option value="{{ $subfleet->id }}">
+                                           {{ $subfleet->name }}
+                                        </option>
+                                    @endforeach
+
                                     </select>
                                 </div>
                             </div>
@@ -917,6 +954,9 @@
 
         <script>
             $(document).ready(function () {
+
+
+
                 $('#selectAll').off('change').on('change', function () {
                     const isChecked = $(this).prop('checked');
                     $('.row-select').prop('checked', isChecked);
@@ -1238,7 +1278,7 @@
                     loadOtherOperators();
                 });
 
-
+                // Airline Change in Add Form
                 $('#airline_aircraft_id').on('change', function () {
                     var airlineId = $(this).val();
 
@@ -1273,6 +1313,49 @@
                     } else {
                         $('#type_select').empty().append('<option selected disabled>Select Type</option>');
                         $('#status_select').empty().append('<option selected disabled>Select Status</option>');
+                    }
+                });
+
+                // Select Aircraft Data For Bulk Change
+                $('#airlineID').on('change', function() {
+                    var airlineId = $(this).val();
+                    if (airlineId) {
+                        $.ajax({
+                            url: '/airline/types/' + airlineId,
+                            method: 'GET',
+                            success: function(data) {
+                                var $typeSelect = $('#aircraftType');
+                                var $iataSelect = $('#aircraftIATA');
+                                var $icaoSelect = $('#aircraftICAO');
+                                $typeSelect.empty(); // Clear previous options
+                                $iataSelect.empty(); // Clear previous options
+                                $icaoSelect.empty(); // Clear previous options
+
+                                $typeSelect.append();
+                                $iataSelect.append();
+                                $icaoSelect.append();
+
+                                $.each(data, function(index, type) {
+                                    // $typeSelect.append('<option value="' + type.id + '">' + type.name +
+                                    //     '</option>');
+
+                                    if (type.iata_name) {
+                                        $iataSelect.append('<option value="' + type.iata_name + '">' + type.iata_name + '</option>');
+                                    }
+
+                                    // Aircraft ICAO (agar null ho to skip)
+                                    if (type.icao) {
+                                        $icaoSelect.append('<option value="' + type.icao + '">' + type.icao + '</option>');
+                                    }
+
+                                });
+                            },
+                            error: function(xhr) {
+                                console.error('Failed to fetch aircraft types', xhr);
+                            }
+                        });
+                    } else {
+                        $('#aircraftType').empty().append('<option selected disabled>Select Type</option>');
                     }
                 });
 
@@ -1414,12 +1497,21 @@
 
                 // For Bulk Change
                 $('#bulk-change-btn').on('click', function () {
+
+
                     var selectedIds = [];
                     $('.row-select:checked').each(function () {
                         selectedIds.push($(this).data('id'));
                     });
 
                     if (selectedIds.length > 0) {
+                        let airlineId = "{{ request('id') }}"; // Laravel se inject kar diya
+
+                        if (airlineId) {
+                            $('#airlineID').val(airlineId).trigger('change');
+                        }
+
+
                         $('#quickeditaircraft').modal('show'); // Show the modal
                         // Optionally prefill or adjust modal contents based on selected IDs
                     } else {
@@ -1439,8 +1531,11 @@
 
                     var airlineId = $('#airlineID').val();
                     var aircraftType = $('#aircraftType').val();
+                    var iata = $('#aircraftIATA').val();
+                    var icao = $('#aircraftICAO').val();
                     var owner_operator_id = $('#owner_operator_ID').val();
                     var bodyType = $('#air_body_type').val();
+                    var subFleet = $('#subfleet_id').val();
                     // var fInput = $('#fInput').val();
                     // var cInput = $('#cInput').val();
                     // var wInput = $('#wInput').val();
@@ -1468,8 +1563,11 @@
                             ids: selectedIds,
                             airline_id: airlineId,
                             aircraft_type: aircraftType,
+                            iata: iata,
+                            icao: icao,
                             owner_operator_id: owner_operator_id,
                             body_type: bodyType,
+                            subfleet_id : subFleet,
                             config: config,
 
                             // f_input: fInput,
@@ -1487,6 +1585,7 @@
                                 $('#bulkchangeForm')[0].reset();
                                 $('#owner_operator_ID').val(null).trigger('change');
                                 $('#airline_id').val(null).trigger('change');
+                                $('#subfleet_id').val(null).trigger('change');
                                 $('#aircraft_type').html(
                                     '<option value="" selected disabled>Select Type</option>')
                                     .trigger('change');
