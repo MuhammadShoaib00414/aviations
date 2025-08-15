@@ -1531,6 +1531,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/master-aircraft-type/edit/{id}', [MasterAircraftTypeController::class, 'edit'])->name('master-aircraft-type.edit')->middleware('can:Master Aircraft Type Edit');
             Route::put('/master-aircraft-type/update/{id}', [MasterAircraftTypeController::class, 'update'])->name('master-aircraft-type.update')->middleware('can:Master Aircraft Type Edit');
             Route::delete('/master-aircraft-type/delete/{id}', [MasterAircraftTypeController::class, 'delete'])->name('master-aircraft-type.delete')->middleware('can:Master Aircraft Type Delete');
+            Route::get('/master-aircraft-bulk-delete', [MasterAircraftTypeController::class, 'masterAircraftBulkDelete'])->name('master-bulk-change-delete');
 
             //Aircraft Type
             // Route::get('/aircraft-type', [AircraftTypeController::class, 'index'])->name('aircraft-type.index')->middleware('can:Aircraft Type');

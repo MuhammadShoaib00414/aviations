@@ -10,13 +10,13 @@ use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\Module;
 use Yajra\DataTables\Facades\DataTables;
+use Validator;
 
 class MasterAircraftTypeController extends Controller
 {
     public function index(Request $request)
     {
-        addJavascriptFile('assets/js/custom/lodash.min.js');
-        addJavascriptFile('assets/js/custom/crud.js');
+
 
         // Get permissions for the current user
         $canEdit = \Auth::user()->can('Master Aircraft Type Edit');
@@ -56,26 +56,27 @@ class MasterAircraftTypeController extends Controller
 
     public function save(Request $request)
     {
-        if ($request->name == null) {
-            Flasher::addError('Name field is required');
-            $response = [
-                'flasher' => Flasher::render(),
-                'success' => false,
-            ];
-            return response()->json($response);
-        }
 
-        if ($request->iata == null) {
-            Flasher::addError('IATA field is required');
-            $response = [
-                'flasher' => Flasher::render(),
-                'success' => false,
-            ];
-            return response()->json($response);
-        }
 
-        if ($request->icao == null) {
-            Flasher::addError('ICAO field is required');
+        $validator = Validator::make($request->all(),
+            [
+                'name' => 'required|string',
+                'iata' => 'required|string|size:3', // exactly 3 chars
+                'icao' => 'required|string|size:4', // exactly 4 chars
+            ],
+            [
+                'name.required' => 'Name field is required',
+                'iata.required' => 'IATA field is required',
+                'iata.size' => 'IATA code must be exactly 3 characters',
+                'icao.required' => 'ICAO field is required',
+                'icao.size' => 'ICAO code must be exactly 4 characters',
+            ]
+        );
+
+        if ($validator->fails()) {
+            $errors = $validator->errors();
+            $errorMessages = $errors->all();
+            Flasher::addError(implode(' ', $errorMessages));
             $response = [
                 'flasher' => Flasher::render(),
                 'success' => false,
@@ -287,9 +288,40 @@ class MasterAircraftTypeController extends Controller
 
             $aircraftType->delete();
             // return response()->json(['message' => 'Master Aircraft type deleted'], 200);
-            return redirect()->back()->with('success', 'Aircraft Type deleted.');
+
+            Flasher::addSuccess('Master Aircraft deleted');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Aircraft Type not found');
         }
+    }
+
+    public function masterAircraftBulkDelete(Request $request)
+    {
+
+
+        if ($request->has('ids')) {
+
+          $aircrafts= MasterAircraftType::whereIn('id', $request->ids)->get();
+
+          foreach ($aircrafts as $aircraft){
+              $aircraft->deleted_at = now();
+              $aircraft->save();
+          }
+
+            Flasher::addSuccess('Master Aircraft deleted');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+        }
+
+        return response()->json(['error' => 'No aircraft selected'], 500);
     }
 }
