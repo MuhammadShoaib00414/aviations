@@ -316,8 +316,8 @@ class UserManagementController extends Controller
                 'last_name' =>  '<a href="' . route('hr.profile.user', ['id' => Crypt::encrypt($employee->id)]) . '"
                                 target="_blank">' . $employee->last_name . '</a>',
                 'email' =>  $employee->email,
-                'base' => $employee->airport?->iata_code,
-                'user_role' => $employee->user->type,
+                'base' => $employee->airport?->iata_code ?? '', 
+                'user_role' => $employee->user->type ?? '',
                 'department' => $employee->department ? $employee->department->name : '-',
                 'position' => $employee->position ? $employee->position->name : '-',
                 'status' => $status,
