@@ -324,7 +324,7 @@ class UserManagementController extends Controller
                 'action' => '<div class="d-flex justify-content-center align-items-center">
                                 <select name="user_actions" class="input rounded w-150px h-25px user-actions-select"
                                     id="user_actions_' . $employee->id . '" data-id="' . $employee->id . '"
-                                    data-user-id="' . $employee->user->id . '">
+                                    data-user-id="' . $employee?->user?->id . '">
                                     <option value="">Select an action</option>
                                     <option value="Delete staff">Delete staff</option>
 //                                    <option value="Bypass Proxy">Bypass Proxy</option>
@@ -338,7 +338,7 @@ class UserManagementController extends Controller
                                     <option value="View Demographics">View Demographics</option>
                                 </select>
 
-                                <a target="_blank" href="' . route("permissions.assign", ['id' => $employee->id, 'user_id' => $employee->user->id]) . '"
+                                <a target="_blank" href="' . route("permissions.assign", ['id' => $employee->id, 'user_id' => $employee->user->id ?? 0]) . '"
                                     class="submitButton submitButton-green py-2 h-25px w-150px">
                                     Assign Permission
                                 </a>
