@@ -28,6 +28,14 @@ class FlightPosition extends Model
         'operator',
         'operator_id',
         'track',
+        'globe_groundspeed',
+        'globe_baro_altitude',
+        'globe_wgs84_altitude',
+        'globe_vert_rate',
+        'globe_track',
+        'globe_position',
+        'globe_distance',
+        'globe_scraped_at',
         'last_updated_date',
     ];
 
