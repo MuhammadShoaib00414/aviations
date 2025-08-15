@@ -33,6 +33,7 @@ class BillingReportController extends Controller
         $handling = DB::table('airports')
             ->select('id', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
+            ->orderBy('iata_code','asc')
             ->get();
 
         $airlines = DB::table('airline')
@@ -283,6 +284,7 @@ class BillingReportController extends Controller
         $handling = DB::table('airports')
             ->select('id', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
+            ->orderBy('iata_code','asc')
             ->get();
 
         $airlines = DB::table('airline')

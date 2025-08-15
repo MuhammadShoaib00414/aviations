@@ -580,9 +580,15 @@
                     $('select[name="employee_id"]').val('').trigger('change');
                     $('select[name="airport_id"]').val('').trigger('change');
                     $('input.datepicker').val('');
-
                     // Fetch all data (without filters)
-                    fetchAttendanceData('', '', '', '');
+                    if ($.fn.DataTable.isDataTable('#attendanceTable')) {
+                        var table = $('#attendanceTable').DataTable();
+                        table.destroy();
+                        $('#attendanceTable tbody').empty();
+                    }
+
+
+                    // fetchAttendanceData('', '', '', '');
                 });
 
 

@@ -3570,6 +3570,7 @@ class StaffController extends Controller
         $logo = ClientConfiguration::first();
 
         $handlingairports = DB::table('airports')->select('id', 'iata_code', 'icao_code')
+            ->orderBy('iata_code','asc')
             ->where('handling_airport', 1)->get();
 
 

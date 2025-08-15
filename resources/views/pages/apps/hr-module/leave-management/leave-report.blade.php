@@ -71,7 +71,7 @@
             </li>
         @endcan
 
-        @can('Leave Dashboard')
+        {{-- @can('Leave Dashboard')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#dashboardView" data-bs-toggle="tab" id="airline_info"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0 "
@@ -80,7 +80,7 @@
                     <span class="underline"></span>
                 </a>
             </li>
-        @endcan
+        @endcan --}}
 
     </ul>
     <div class="tab-content">
@@ -363,10 +363,10 @@
             </div>
         @endcan
 
-        @can('Leave Dashboard')
+        {{-- @can('Leave Dashboard')
             <div class="tab-pane fade" id="dashboardView" role="tabpanel">
             </div>
-        @endcan
+        @endcan --}}
 
     </div>
 
