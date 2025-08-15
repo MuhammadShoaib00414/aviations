@@ -593,13 +593,13 @@ class StaffController extends Controller
                 'user.role:id,role_level'
             ]);
 
-        if ($roleLevel > 2) {
-            $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {
-                $query->where('role_level', '>=', $roleLevel)
-                    ->orWhere('role_level', '<', $roleLevel);
-            })
-                ->where('airport_id', $airportId);
-        }
+        // if ($roleLevel > 2) {
+        //     $employeesQuery->whereHas('user.role', function ($query) use ($roleLevel) {
+        //         $query->where('role_level', '>=', $roleLevel)
+        //             ->orWhere('role_level', '<', $roleLevel);
+        //     })
+        //         ->where('airport_id', $airportId);
+        // }
 
         // Save User Visit Activity
 

@@ -232,7 +232,7 @@ class SettingsTemplateController extends Controller
         Permission::whereNotIn('id', $permissionIds)->update(['is_show' => 0]);
         // Step 3 Create Client User
 
-        $email = strtolower($request->input('name')) . '@avsysdev.com';
+        $email = strtolower(str_replace(' ', '', $request->input('name'))) . '@avsysdev.com';
 
         $user = User::updateOrCreate(
             ['email' => $email],
