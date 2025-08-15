@@ -58,12 +58,14 @@
         padding: 0 !important;
         border-width: 0 !important;
     }
+
     div.timeline-frame div.SVC-C,
     .SPVR {
         background: #441e9e;
         padding: 0 !important;
         border-width: 0 !important;
     }
+
     .tooltip-wrapper {
         display: flex;
         position: relative;
@@ -253,7 +255,7 @@
                                 $isGLOBAL = $server_name === 'GLOBAL';
                                 \Log::info($service);
                             @endphp
-                            
+
                             @foreach ($departments as $department)
                                 @php
                                     if ($isDHS) {
@@ -271,7 +273,7 @@
                                             $value = $service['TRC'];
                                         } elseif ($department->abbr == 'OCC') {
                                             $value = $service['LOFO'];
-                                        }else {
+                                        } else {
                                             $value = $department->id;
                                         }
                                     } else {
@@ -342,7 +344,13 @@
         </div>
         <div class=" col-lg-5 my-2 col-sm-6 d-flex justify-content-end">
 
-
+            <!-- Group Flight Checkbox -->
+            <div class="form-check align-items-center me-3 mt-3">
+                <input class="form-check-input me-1" type="checkbox" id="groupFlight">
+                <label class="form-check-label mt-1" for="groupFlight">
+                    Group Flight
+                </label>
+            </div>
             <!-- Generate Button -->
             <button id="autoGenerate" type="submit"
                 class="submitButton h-30px d-flex justify-content-center align-items-center mx-1 w-100px">
@@ -749,6 +757,7 @@
             jQuery('#autoGenerate').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
                 let group_id = jQuery('#group_id').val();
+                let flight_group = jQuery('#groupFlight').is(':checked') ? 1 : 0;
 
                 let date = $('.dateFilter').val();
                 if (airport_id) {
@@ -760,6 +769,7 @@
                             'airport_id': airport_id,
                             'group_id': group_id,
                             'date': date,
+                            'flight_group': flight_group,
                         },
                         success: function(data) {
                             var inputDate = $(".dateFilter").val();
