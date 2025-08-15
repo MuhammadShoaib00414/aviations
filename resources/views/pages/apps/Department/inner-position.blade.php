@@ -402,6 +402,14 @@
             fixedColumns: {
                 leftColumns: 3
             },
+            drawCallback: function(settings) {
+                var table = this.api();
+                table.column(0, {
+                    order: 'applied'
+                }).nodes().each(function(cell, i) {
+                    cell.innerHTML = i + 1;
+                });
+            },
             buttons: [{
                     extend: 'excelHtml5',
                     title: () => "Positions",

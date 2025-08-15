@@ -203,134 +203,153 @@
     @push('scripts')
         <script>
             var staticRow = $('#kt_table_read_and_sign_library_staff tbody tr').first().detach();
-            const ReadAndSignTableStaff = $('#kt_table_read_and_sign_library_staff').DataTable({
-                processing: true,
-                searching: true,
-                paging: true,
-                pageLength: 500,
-                lengthMenu: [
-                    [10, 25, 50, 100, 500, -1],
-                    [10, 25, 50, 100, 500, "All"]
-                ],
-                dom: 'lfrtip',
-                fixedHeader: true,
-                ajax: {
-                    url: "{{ route('admin.viewStaff.index', ['id' => $library->id]) }}", // Ensure this route returns the correct data for staff
-                    type: "GET",
-                },
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'staff',
-                        name: 'staff',
-                        class: 'text-nowrap',
-                        render: function(data, type, row) {
-                            return '<a href="' + data.staff_url + '" target="_blank">' + data.name + '</a>';
-                        }
-                    },
-                    {
-                        data: 'station',
-                        name: 'station',
-                        class: 'text-nowrap'
-                    },
-                    {
-                        data: 'viewed_at',
-                        name: 'viewed_at',
-                        class: 'text-nowrap'
-                    },
-                    {
-                        data: 'signed_at',
-                        name: 'signed_at',
-                        class: 'text-nowrap'
-                    },
-                ],
-                initComplete: function() {
-                    $(this).prepend(staticRow);
-                    const $tableWrapper = $('#kt_table_read_and_sign_library_staff').closest(
-                        '.dataTables_wrapper');
-                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                        .first(); // Use first to avoid multiple matches
-                    enableHorizontalScrollOnDrag($scrollBody);
-                },
-                rowCallback: function(row, data, index) {
-                    // Apply the background color based on the status_color
-                    if (data.status_color) {
-                        $(row).addClass(data.status_color);
-                    }
-                }
+            var ReadAndSignTableStaff = null;
+            var filterTable = null;
 
-            });
+            function ReadSignTable() {
+                ReadAndSignTableStaff = $('#kt_table_read_and_sign_library_staff').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    ajax: {
+                        url: "{{ route('admin.viewStaff.index', ['id' => $library->id]) }}", // Ensure this route returns the correct data for staff
+                        type: "GET",
+                    },
+                    columns: [{
+                            data: 'DT_RowIndex',
+                            name: 'DT_RowIndex',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'staff',
+                            name: 'staff',
+                            class: 'text-nowrap',
+                            render: function(data, type, row) {
+                                return '<a href="' + data.staff_url + '" target="_blank">' + data.name + '</a>';
+                            }
+                        },
+                        {
+                            data: 'station',
+                            name: 'station',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'viewed_at',
+                            name: 'viewed_at',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'signed_at',
+                            name: 'signed_at',
+                            class: 'text-nowrap'
+                        },
+                    ],
+                    initComplete: function() {
+                        $(this).prepend(staticRow);
+                        const $tableWrapper = $('#kt_table_read_and_sign_library_staff').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
+                    rowCallback: function(row, data, index) {
+                        // Apply the background color based on the status_color
+                        if (data.status_color) {
+                            $(row).addClass(data.status_color);
+                        }
+                    }
+
+                });
+            }
+
 
             $('#viewSearchField').on('keyup', function() {
                 ReadAndSignTableStaff.search(this.value).draw();
             });
 
-            const filterTable = $('#filterTable').DataTable({
-                processing: true,
-                searching: true,
-                paging: true,
-                pageLength: 500,
-                lengthMenu: [
-                    [10, 25, 50, 100, 500, -1],
-                    [10, 25, 50, 100, 500, "All"]
-                ],
-                dom: 'lfrtip',
-                fixedHeader: true,
-                ajax: {
-                    url: "{{ route('admin.viewStaff.filter', ['id' => $library->id]) }}", // Ensure this route returns the correct data for staff
-                    type: "GET",
-                },
-                columns: [{
-                        data: 'DT_RowIndex',
-                        name: 'DT_RowIndex',
-                        orderable: false,
-                        searchable: false
+            function FilterTable() {
+                filterTable = $('#filterTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    ajax: {
+                        url: "{{ route('admin.viewStaff.filter', ['id' => $library->id]) }}", // Ensure this route returns the correct data for staff
+                        type: "GET",
                     },
-                    {
-                        data: 'station',
-                        name: 'station',
-                        class: 'text-nowrap',
-                    },
-                    {
-                        data: 'department',
-                        name: 'department',
-                        class: 'text-nowrap'
-                    },
-                    {
-                        data: 'position',
-                        name: 'position',
-                        class: 'text-nowrap'
-                    },
-                    {
-                        data: 'employee',
-                        name: 'employee',
-                        class: 'text-nowrap'
-                    },
-                    {
-                        data: 'created_by',
-                        name: 'created_by',
-                        class: 'text-nowrap'
-                    },
-                ],
-                initComplete: function() {
+                    columns: [{
+                            data: 'DT_RowIndex',
+                            name: 'DT_RowIndex',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'station',
+                            name: 'station',
+                            class: 'text-nowrap',
+                        },
+                        {
+                            data: 'department',
+                            name: 'department',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'position',
+                            name: 'position',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'employee',
+                            name: 'employee',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'created_by',
+                            name: 'created_by',
+                            class: 'text-nowrap'
+                        },
+                    ],
+                    initComplete: function() {
 
-                    const $tableWrapper = $('#filterTable').closest(
-                        '.dataTables_wrapper');
-                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                        .first(); // Use first to avoid multiple matches
-                    enableHorizontalScrollOnDrag($scrollBody);
-                },
-                rowCallback: function(row, data, index) {
-                    // Apply the background color based on the status_color
-                    if (data.status_color) {
-                        $(row).addClass(data.status_color);
-                    }
+                        const $tableWrapper = $('#filterTable').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
+
+
+                });
+
+            }
+
+            FilterTable()
+            $('a[href="#staffFilters"]').on('shown.bs.tab', function() {
+                if ($.fn.DataTable.isDataTable('#kt_table_read_and_sign_library_staff')) {
+                    $('#kt_table_read_and_sign_library_staff').DataTable().destroy();
                 }
+                ReadSignTable();
+            });
 
+            $('a[href="#filters"]').on('shown.bs.tab', function() {
+                if ($.fn.DataTable.isDataTable('#filterTable')) {
+                    $('#filterTable').DataTable().destroy();
+                }
+                FilterTable();
             });
 
             $(document).on('click', '.downloadBtns', function() {

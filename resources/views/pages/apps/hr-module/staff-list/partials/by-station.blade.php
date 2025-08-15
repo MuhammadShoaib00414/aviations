@@ -55,11 +55,25 @@
                 </div>
             </div>
         </div>
+        <div class="row">
+            <div class="col-sm-5 d-flex align-items-center ps-9">
+                <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px"
+                    flight-for="Live" type="checkbox" id="selectAllStationStaffCheckbox" aria-label="Select All">
+                <label class="fs-5 mt-n2" for="selectAllStationStaffCheckbox">Select All</label>
+                @can('Staff By Station Delete')
+                    <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px"
+                        id="deleteAllCheckedStationStaff">Delete
+                        selected Staff</button>
+                @endcan
+
+            </div>
+        </div>
         <div class="data-table table-responsive  ">
             <table class="table tableStandard table-bordered border-dark mt-0 align-middle staffListTable"
                 id="byStationEmployeeTable">
                 <thead class="text-center">
                     <tr>
+                        <th class="text-dark px-5 align-middle text-nowrap">Sel</th>
                         <th class="text-dark px-5 align-middle text-nowrap">No</th>
                         <th class="text-dark px-5 align-middle">Picture</th>
                         <th class="text-dark px-5 align-middle" nowrap="nowrap">First Name</th>
@@ -172,6 +186,13 @@
                 columns: [
                     // { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                     {
+                        data: 'sel',
+                        name: 'sel',
+                        class: 'text-center',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
                         data: 'no',
                         name: 'no',
                         class: 'text-center',
@@ -245,7 +266,7 @@
                 ],
                 drawCallback: function(settings) {
                     var table = this.api();
-                    table.column(0, {
+                    table.column(1, {
                         order: 'applied'
                     }).nodes().each(function(cell, i) {
                         cell.innerHTML = i + 1;
@@ -294,6 +315,55 @@
         // Trigger Copy to Clipboard
         $('.copyToClipboard2').on('click', function() {
             byStationEmployeeTable.button('.buttons-copy').trigger();
+        });
+
+        $('#selectAllStationStaffCheckbox').on('change', function() {
+            var isChecked = $(this).prop('checked');
+            $('#byStationEmployeeTable input[class^="select-Staff-checkbox"]').prop('checked', isChecked);
+        });
+
+        $(document).on('change', '#byStationEmployeeTable .select-Staff-checkbox', function() {
+            if ($('#byStationEmployeeTable .select-Staff-checkbox:checked').length === $('#byStationEmployeeTable .select-Staff-checkbox').length) {
+                $("#selectAllStationStaffCheckbox").prop('checked', true);
+            } else {
+                $("#selectAllStationStaffCheckbox").prop('checked', false);
+            }
+        });
+
+        $('#deleteAllCheckedStationStaff').on('click', function() {
+            var selectedIds = [];
+
+            $('#byStationEmployeeTable input[class^="select-Staff-checkbox"]:checked').each(function() {
+                selectedIds.push($(this).val());
+            });
+
+            if (selectedIds.length === 0) {
+                alert('Please select at least one staff member to delete');
+                return;
+            }
+            var result = confirm("Are you sure you want to delete selected staff members?");
+
+            if (result) {
+                $.ajax({
+                    url: "{{ route('hr.staff.MultipleStaffDelete') }}",
+                    type: 'DELETE',
+                    data: {
+                        ids: selectedIds,
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        if (response.status) {
+                            $('#flash-message-container').html(response.flasher);
+                            window.location.reload();
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        $('#flash-message-container').html(xhr.responseJSON.flasher);
+                    }
+                });
+            }
         });
     </script>
 @endpush

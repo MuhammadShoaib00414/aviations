@@ -817,8 +817,9 @@ Route::middleware(['authenticate.both'])->group(function () {
                 Route::get('get-deleteStaff-data', [StaffController::class, 'getDeleteStaffData']);
                 Route::get('get-terminateStaff-data', [StaffController::class, 'getTerminatedStaffData']);
 
-                // Staff Restore Route Here
+                // Staff Restore & Multiple Delete Route Here
                 Route::post('hr/staff/restore', [StaffController::class, 'restoreStaff'])->name('staff.restore');
+                Route::delete('hr/staff/delete', [StaffController::class, 'MultipleStaffDelete'])->name('staff.MultipleStaffDelete');
 
                 Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create');
                 Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store');
