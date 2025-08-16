@@ -597,6 +597,10 @@ class AircraftTypeController extends Controller
 
     public function showAircraftReg($id)
     {
+        $ids = AircraftType::where('id', $id)
+            ->orWhere('parent', $id)
+            ->pluck('id');
+
         $data = Aircraft::with([
             'airline:id,name,iata,icao',
             'aircraft_type.sub_fleet',
@@ -624,7 +628,7 @@ class AircraftTypeController extends Controller
                 'email_recipients',
                 'stop_emails'
             )
-            ->where('aircraft_type_id', $id)
+            ->whereIn('aircraft_type_id', $ids)
             ->whereNull('type')
             ->orderBy('id', 'desc')
             ->get();

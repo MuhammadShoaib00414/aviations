@@ -1369,16 +1369,38 @@ class AirportController extends Controller
 
         if ($request->ajax()) {
             //            $instance = AircraftType::where('airline_id', $id)->get();
-            $instance = AircraftType::with([
-                'airline:id,name,iata,icao',
-                'sub_fleet:id,name',
-            ])
+                /*$instance = AircraftType::with([
+                    'airline:id,name,iata,icao',
+                    'sub_fleet:id,name',
+                ])
                 ->withCount([
                     'aircraft as count' => function ($q) use ($id) {
                         $q->where('airline_id', $id);
                     }
                 ])
+                ->where('parent',0)
                 ->where('airline_id', $id)
+                ->get();*/
+                $instance = AircraftType::with([
+                    'airline:id,name,iata,icao',
+                    'sub_fleet:id,name',
+                ])
+                ->select('aircraft_types.*')
+                ->where('aircraft_types.parent', 0)
+                ->where('aircraft_types.airline_id', $id)
+                ->addSelect([
+                    'count' => function ($q) use ($id) {
+                        $q->selectRaw('COUNT(*)')
+                          ->from('aircraft')
+                          ->where('airline_id', $id)
+                          ->whereIn('aircraft_type_id', function ($sub) {
+                              $sub->select('id')
+                                  ->from('aircraft_types as at2')
+                                  ->whereColumn('at2.parent', 'aircraft_types.id')
+                                  ->orWhereColumn('at2.id', 'aircraft_types.id');
+                          });
+                    }
+                ])
                 ->get();
 
 
