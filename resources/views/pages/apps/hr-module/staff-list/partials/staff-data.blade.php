@@ -1,36 +1,4 @@
-<div class="col mt-1">
-    <div class="d-flex justify-content-end exportBtns pe-0">
-        @can('Staff Export')
-            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                data-kt-menu-placement="bottom-end">
-                <i class="ki-duotone ki-exit-up fs-2">
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                Export
-            </button>
-        @endCan
-        @can('Staff Clipboard')
-            <div id="kt_datatable_export_menu"
-                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                data-kt-menu="true">
-                <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
-                </div>
-                <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
-                </div>
-                <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
-                </div>
-                <div class="menu-item px-3">
-                    <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
-                </div>
-            </div>
-        @endCan
-    </div>
-</div>
-<div class="row">
+<div class="row mt-2">
     <div class="col-sm-5 d-flex align-items-center ps-9">
         <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px" flight-for="Live"
             type="checkbox" id="selectAllCurrentStaffCheckbox" aria-label="Select All">
@@ -40,6 +8,38 @@
                 selected Staff</button>
         @endcan
 
+    </div>
+    <div class="col mt-1">
+        <div class="d-flex justify-content-end exportBtns pe-0">
+            @can('Staff Export')
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-up fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Export
+                </button>
+            @endCan
+            @can('Staff Clipboard')
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportExcel">Export to Excel</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportCsv">Export to CSV</button>
+                    </div>
+                    <div class="menu-item px-3">
+                        <button class="menu-link px-3 tableExportBtns exportPdf">Export to PDF</button>
+                    </div>
+                </div>
+            @endCan
+        </div>
     </div>
 </div>
 <div class="data-table table-responsive  ">
@@ -53,7 +53,7 @@
                 <th nowrap="nowrap" class="text-dark px-5 align-middle">Last Name</th>
                 <th class="text-dark px-5 align-middle">Location</th>
                 <th class="text-dark px-5 align-middle">Station</th>
-                <th class="text-dark px-5 align-middle">Work Type</th>
+                <th class="text-dark px-5 align-middle text-nowrap">Work Type</th>
                 <th class="text-dark px-5 align-middle">Company</th>
                 <th class="text-dark px-5 align-middle">Department</th>
                 <th class="text-dark px-5 align-middle">Position</th>

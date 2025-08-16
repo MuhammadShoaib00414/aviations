@@ -41,28 +41,32 @@ display: none;
     <div class="tab-content flight-schedule-tab tableStandard">
         <ul class="nav nav-tabs nav-line-tabs mb-2" role="tablist">
             @can('Active View')
-                <li class="nav-item-inner" role="presentation">
-                    <a role="tab" aria-selected="false"href="#Active" data-bs-toggle="tab" class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0" tabindex="-1">
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="false"href="#Active" data-bs-toggle="tab" class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0" tabindex="-1">
                         Active
                     </a>
                 </li>
             @endcan
             @can('Draft View')
-                <li class="nav-item-inner" role="presentation">
-                    <a id="inactiveFlightSchedule" role="tab" aria-selected="false" href="#Inactive" data-bs-toggle="tab" tabindex="-1" class=" nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0" tabindex="-1">
-                        Draft
-                    </a>
-                </li>
+            <li class="nav-item-inner" role="presentation">
+                <a id="inactiveFlightSchedule" role="tab" aria-selected="false" href="#Inactive" data-bs-toggle="tab" tabindex="-1" class=" nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-2 text-dark rounded border-0" tabindex="-1">
+                    Draft
+                </a>
+            </li>
             @endcan
         </ul>
-
+        
+        @can('Active View')
         <div class="tab-pane fade show active" id="Active" role="tabpanel" aria-labelledby="flightsTab-tab">
             @include('pages.apps.flight-schedule.partials.active_flight_schedule')
         </div>
-
+        @endcan
+        
+        @can('Draft View')
         <div class="tab-pane fade show" id="Inactive" role="tabpanel" aria-labelledby="flightsTab-tab">
             @include('pages.apps.flight-schedule.partials.inactive_flight_schedule')
         </div>
+        @endcan
     </div>
 
     <div class="modal fade" id="createNewModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
