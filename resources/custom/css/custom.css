@@ -1488,3 +1488,6 @@ div.dataTables_wrapper .bottom .dataTables_length {
     background-color: var(--bs-scrolltop-bg-color-hover);
     opacity: 1;
 }
+ .StaffListTab .tableStandard td {
+            padding: 3px 8px !important;
+        }

@@ -22,6 +22,17 @@
 <div class="tab-content mb-2">
     <div class="tab-pane fade show active" id="byDepartment_all" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="row">
+            <div class="col-sm-5 d-flex align-items-center ps-9">
+                <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px"
+                flight-for="Live" type="checkbox" id="selectAllDepartmentStaffCheckbox" aria-label="Select All">
+                <label class="fs-5 mt-n2" for="selectAllDepartmentStaffCheckbox">Select All</label>
+                @can('Staff By Department Delete')
+                <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px"
+                id="deleteAllCheckedDepartmentStaff">Delete
+                selected Staff</button>
+                @endcan
+                
+            </div>
             <div class="col mt-1">
                 <div class="d-flex justify-content-end exportBtns pe-0">
                     @can('Staff Export')
@@ -53,19 +64,6 @@
                         </div>
                     @endCan
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-sm-5 d-flex align-items-center ps-9">
-                <input class="border border-1 ms-1 mt-n1 border-black select-all-checkbox h-15px w-15px"
-                    flight-for="Live" type="checkbox" id="selectAllDepartmentStaffCheckbox" aria-label="Select All">
-                <label class="fs-5 mt-n2" for="selectAllDepartmentStaffCheckbox">Select All</label>
-                @can('Staff By Department Delete')
-                    <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px"
-                        id="deleteAllCheckedDepartmentStaff">Delete
-                        selected Staff</button>
-                @endcan
-
             </div>
         </div>
         <div class="data-table table-responsive  ">
