@@ -33,6 +33,7 @@ class AircraftType extends Model
         'wake_category',
         'details',
         'creation_source',
+        'parent',
     ];
 
 
