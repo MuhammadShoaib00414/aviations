@@ -48,8 +48,8 @@
                 <th class="px-5 text-nowrap">A/C REG</th>
                 <th class="px-5 text-nowrap">Aircraft Type</th>
                 <th class="px-5 text-nowrap">Cabin Configuration</th>
-                <th class="px-5 text-nowrap">Date Registered</th>
-{{--                <th class="px-5 text-nowrap">Aircraft Name</th>--}}
+{{--                <th class="px-5 text-nowrap">Date Registered</th>--}}
+                <th class="px-5 text-nowrap">Hex Code</th>
 
 
             </tr>
@@ -99,7 +99,8 @@
                                         <td>${row.ac_reg}</td>
                                         <td>${row.ac_type}</td>
                                         <td>${row.config}</td>
-                                        <td>${row.data_registered}</td>
+
+                                        <td>${row.hex_code}</td>
 
                                     </tr>`
                                 );

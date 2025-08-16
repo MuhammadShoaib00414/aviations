@@ -26,6 +26,11 @@
         </div>
         <div class="col-lg-8 col-sm-12 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
+
+                <button type="button" class="submitButton mt-0 submitButton-red me-3" id="bulk-delete-btn">
+                    Delete
+                </button>
+
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
@@ -58,6 +63,9 @@
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="masterAircraftTypeTable">
             <thead class="text-center">
                 <tr>
+                    <th class="px-5 align-middle" ><input type="checkbox"
+                                                                                     id="selectAll"> Sel
+                    </th>
                     <th class="px-1 align-middle w-1">No</th>
                     <th class="px-5 align-middle">Name</th>
                     <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
@@ -165,6 +173,12 @@
     @push('scripts')
         <script>
             $(document).ready(function() {
+
+                $('#selectAll').off('change').on('change', function () {
+                    const isChecked = $(this).prop('checked');
+                    $('.row-select').prop('checked', isChecked);
+                });
+
                 var ATtable = $('#masterAircraftTypeTable').DataTable({
                     "ajax": "{{ route('admin.master-aircraft-type.index') }}",
                     processing: true,
@@ -219,7 +233,19 @@
                     fixedColumns: {
                         leftColumns: 2,
                     },
-                    "columns": [{
+                    "columns": [
+                        {
+                            "data": null,
+                            "orderable": false,
+                            "searchable": false,
+                            "sortable": false,
+                            "class": "text-center",
+                            "render": function (data, type, row) {
+                                return '<input type="checkbox" class="row-select" data-id="' + row.id +
+                                    '">';
+                            }
+                        },
+                        {
                             data: null,
                             orderable: false,
                             searchable: false,
@@ -268,18 +294,9 @@
                             }
                         }
                     ],
-                    drawCallback: function(settings) {
-                        var table = this.api();
-                        table.column(0, {
-                            order: 'applied'
-                        }).nodes().each(function(cell, i) {
-                            cell.innerHTML = i + 1;
-                        });
-                    }
-                });
-                // Export to CSV
-                $('.exportCsv').on('click', function() {
-                    ATtable.button('.buttons-csv').trigger(); // Trigger CSV export
+                    order: [
+                        [2, 'asc']
+                    ],
                 });
 
                 // Export to Excel
@@ -292,14 +309,11 @@
                     ATtable.button('.buttons-pdf').trigger(); // Trigger PDF export
                 });
 
-                // Trigger Copy to Clipboard
-                $('.copyToClipboard').on('click', function() {
-                    ATtable.button('.buttons-copy').trigger();
-                });
-                $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
-                    var searchText = $(this).val();
-                    ATtable.search(searchText).draw();
-                });
+            // Trigger Copy to Clipboard
+            $('.copyToClipboard').on('click', function() {
+                ATtable.button('.buttons-copy').trigger();
+            });
+
                 $('#masterAircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {
                     if (confirm('Are you sure you want to delete this Aircraft Type?')) {
                         var id = $(this).data('id');
@@ -313,10 +327,13 @@
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
                             success: function(response) {
-                                // Operatortables.ajax.reload();
-                                setTimeout(function() {
-                                    location.reload();
-                                }, 1000);
+                               if (response.success) {
+                                    $('#flash-message-container').html(response.flasher);
+                                    $('#masterAircraftTypeTable').DataTable().ajax.reload();
+                                } else {
+                                    // toastr.error("Failed to delete aircraft Type.");
+                                    $('#flash-message-container').html(response.flasher);
+                                }
                             },
                             error: function(xhr, status, error) {
                                 console.error('Error deleting aircraft Type:', error);
@@ -331,6 +348,44 @@
                     $("#modalLable").text("Add Master Aircraft Type");
                     $("#addMasterAircraftTypeModal").modal('show');
                 });
+
+
+                // For Bulk Delete
+                $('#bulk-delete-btn').on('click', function () {
+                    var selectedIds = [];
+                    $('.row-select:checked').each(function () {
+                        selectedIds.push($(this).data('id'));
+                    });
+
+                    if (selectedIds.length > 0) {
+                        if (confirm('Are you sure you want to delete the selected records?')) {
+                            $.ajax({
+                                url: '{{ route('admin.master-bulk-change-delete') }}',
+                                type: "GET",
+                                data: {
+                                    ids: selectedIds // Send selected IDs
+                                },
+                                success: function (response) {
+                                    if (response.success) {
+                                        $('#masterAircraftTypeTable').DataTable()
+                                            .ajax
+                                            .reload();
+                                        $('#flash-message-container').html(response.flasher);
+                                    } else {
+                                        alert("Failed to delete records.");
+                                    }
+                                },
+                                error: function (xhr) {
+                                    alert("An error occurred: " + xhr.responseText);
+                                }
+                            });
+                        }
+                    } else {
+                        alert('No rows selected for deletion.');
+                    }
+
+                });
+
             });
 
             function editMasterAircraftType(id) {
@@ -403,8 +458,21 @@
 
                         if (response.success) {
                             $("#addMasterAircraftTypeModal").modal('hide');
-                            location.reload();
                             $('#flash-message-container').html(response.flasher);
+                            // Clear the form fields
+                            $('#addMasterAircraftTypeModal input').val('');
+                            $('#fInput').val('');
+                            $('#cInput').val('');
+                            $('#wInput').val('');
+                            $('#yInput').val('');
+                            $('#fcmMinInput').val('');
+                            $('#fcmPolicyInput').val('');
+                            $('#ccmMinInput').val('');
+                            $('#ccmPolicyInput').val('');
+                            $('#editAircraftTypeId').val('');
+
+                            $('#masterAircraftTypeTable').DataTable().ajax.reload();
+
                         } else {
                             $('#flash-message-container').html(response.flasher);
                         }
