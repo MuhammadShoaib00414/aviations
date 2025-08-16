@@ -1,57 +1,9 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @php
         // $profile = asset(Storage::url('uploads/avatar/'));
         $profile = \App\Models\Utility::get_file('uploads/avatar/');
 
     @endphp
-    <style>
-        .input.form-control.form-control-sm.form-control-solid {
-            border: 1.5px solid #032e66 !important;
-            /* width: 17%; */
-            border-radius: 8px !important;
-            background: none !important;
-        }
-
-        select.form-select.form-select-sm.form-select-solid {
-            border: 1.5px solid #032e66 !important;
-            /* width: 17%; */
-            border-radius: 8px !important;
-            background: none !important;
-        }
-
-        input.dataTable-input {
-            outline: none;
-            border: 1.5px solid #032e66;
-            width: 17%;
-            border-radius: 8px;
-            background: none;
-            padding-left: 5px;
-            font-size: 1rem;
-            color: #050505;
-            transition: border 150ms cubic-bezier(0.4, 0, 0.2, 1);
-            float: right;
-            height: 34px;
-            position: relative;
-            top: -15px;
-            display: none;
-        }
-
-        .dataTable-dropdown {
-            position: relative;
-            margin-bottom: 10px;
-        }
-
-        ul.dataTable-pagination-list {
-            list-style: none;
-            display: flex;
-            gap: 15px;
-        }
-
-        .tableStandard td {
-            padding: 3px 8px !important;
-        }
-    </style>
     @section('title')
         Staff List
     @endsection

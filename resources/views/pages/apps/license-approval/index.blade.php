@@ -466,7 +466,8 @@
                                             <option value="airport">Airport</option>
                                         @endcan
                                         @can('License GSRM Create')
-                                            <option value="{{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}">
+                                            <option
+                                                value="{{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}">
                                                 {{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}
                                             </option>
                                         @endcan
@@ -584,7 +585,8 @@
                                             <option value="airport">Airport</option>
                                         @endcan
                                         @can('License GSRM Create')
-                                            <option value="{{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}">
+                                            <option
+                                                value="{{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}">
                                                 {{ $logo->company_abbr ? $logo->company_abbr : $logo->company_name }}
                                             </option>
                                         @endcan
@@ -917,6 +919,14 @@
                     reportName: "Export Airline Handling Airports",
                     pageLength: 500,
                     scrollX: true,
+                    drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(1, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    },
                     lengthMenu: [
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
@@ -1127,6 +1137,14 @@
                             }
                         ],
                         scrollX: true,
+                        drawCallback: function(settings) {
+                            var table = this.api();
+                            table.column(1, {
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        },
                         fixedHeader: true,
                         fixedColumns: {
                             leftColumns: 3,
@@ -1273,6 +1291,14 @@
                         serverSide: false,
                         searching: true,
                         scrollX: true,
+                        drawCallback: function(settings) {
+                            var table = this.api();
+                            table.column(1, {
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        },
                         enableExport: true,
                         paging: true,
                         initComplete: function() {
@@ -1495,6 +1521,14 @@
                             leftColumns: 3,
                         },
                         scrollX: true,
+                        drawCallback: function(settings) {
+                            var table = this.api();
+                            table.column(1, {
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        },
 
                         initComplete: function() {
                             const $tableWrapper = $('#otherTypeTable').closest(
@@ -1685,6 +1719,14 @@
                         searching: true,
                         enableExport: true,
                         scrollX: true,
+                        drawCallback: function(settings) {
+                            var table = this.api();
+                            table.column(1, {
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        },
                         paging: true,
                         reportName: "Export GSRM Airports",
                         pageLength: 500,
