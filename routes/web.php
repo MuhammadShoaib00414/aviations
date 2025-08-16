@@ -2629,6 +2629,16 @@ Route::get('test-scrape-flight-position', function () {
         return "Error executing command: " . $e->getMessage();
     }
 });
+
+// Route to trigger Globe ADSBExchange scraping
+Route::get('scrape-globe-data', function () {
+    try {
+        Artisan::call('scrape-globe-data');
+        return "Globe ADSBExchange scraping jobs dispatched successfully.";
+    } catch (\Exception $e) {
+        return "Error executing command: " . $e->getMessage();
+    }
+})->name('scrape.globe.data');
 Route::get('/view-log', function () {
     $logPath = storage_path('logs/laravel.log');
 
