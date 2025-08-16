@@ -131,6 +131,7 @@ use App\Http\Controllers\Occ\PaxTransferReportController;
 use App\Http\Controllers\Occ\SCMReportController;
 use App\Http\Controllers\Occ\ULDReportController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\HRM\BiddingLeaveController;
 use App\Http\Controllers\HRM\RosterReportController;
 use App\Http\Controllers\RosterSettingController;
 
@@ -1056,6 +1057,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::post('leave/changeaction', [LeaveController::class, 'changeaction'])->name('leave.changeaction');
             Route::post('leave/jsoncount', [LeaveController::class, 'jsoncount'])->name('leave.jsoncount');
             Route::resource('/hr/leave-management', LeaveController::class);
+            Route::post('leave/StorebidLeave', [LeaveController::class, 'storeBidLeave'])->name('leave.storeBidLeave');
 
             Route::get('/entitlement-list', [LeaveController::class, 'entitlementData']);
 
@@ -1143,6 +1145,13 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('/Roster-Report', [RosterReportController::class, 'index'])->name('rosterReport');
             Route::get('/Roster-Report-Data', [RosterReportController::class, 'RosterReport'])->name('rosterReportData');
             Route::get('/export-to-excel-Roster', [RosterReportController::class, 'RosterReportExport'])->name('rosterReportExport');
+
+            //Bidding Leave Report Route
+            Route::get('/Bidding-Leave-Report', [BiddingLeaveController::class, 'index'])->name('biddingLeaveReport');
+            Route::get('/Bidding-Leave-Report-date', [BiddingLeaveController::class, 'data'])->name('biddingLeaveReport.data');
+
+
+
 
 
 

@@ -649,6 +649,26 @@ class="menu-item pt-1 menu-accordion pe-1 {{ $isHrActive ? 'here show' : '' }}">
     }
     @endphp
 
+    @php
+        $module = \App\Models\Module::where('name','Leave Report')->with(['childModules.permission'])->first();
+        $user = auth()->user();
+        $hasPermission = $user->hasPermissionTo($module->name) ||
+        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+        if($hasPermission){
+        @endphp
+    <div class="menu-item pt-1">
+        <a target="_blank" class="menu-link border border-light pe-2 rounded-0 {{ request()->is('Bidding-Leave-Report') ? 'active' : ''}}"
+            href="{{ url('/Bidding-Leave-Report') }}">
+            <span class="menu-bullet ms-8">
+                <span class="bullet bullet-dot"></span>
+            </span>
+            <span class="menu-title">Bidding Leave Report</span>
+        </a>
+    </div>
+@php
+    }
+    @endphp
+
 
         @php
         $module = \App\Models\Module::where('name','Payroll Hours Report')->with(['childModules.permission'])->first();

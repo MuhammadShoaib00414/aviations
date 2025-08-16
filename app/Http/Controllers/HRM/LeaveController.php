@@ -494,6 +494,256 @@ class LeaveController extends Controller
         // }
     }
 
+    public function storeBidLeave(Request $request)
+    {
+
+        //                 dd($request->all());
+
+
+        // if (\Auth::user()->can('Create Leave')) {
+        $validator = \Validator::make(
+            $request->all(),
+            [
+                'employee_id' => 'required',
+                'leave_type_id' => 'required',
+                'start_dates' => 'required',
+                'end_dates' => 'required',
+                // 'leave_reason' => 'required',
+                // 'remark' => 'required',
+            ]
+        );
+        if ($validator->fails()) {
+            $messages = $validator->getMessageBag();
+            return redirect()->back()->with('error', $messages->first());
+        }
+
+        $conflictingLeave = LocalLeave::where('employee_id', $request->employee_id)
+            ->where(function ($query) use ($request) {
+                $query->whereBetween('start_date', [$request->start_dates, $request->end_dates])
+                    ->orWhereBetween('end_date', [$request->start_dates, $request->end_dates])
+                    ->orWhere(function ($q) use ($request) {
+                        $q->where('start_date', '<=', $request->start_dates)
+                            ->where('end_date', '>=', $request->end_dates);
+                    });
+            })
+            ->first();
+
+        if ($conflictingLeave) {
+            $message = 'You have already taken leave from ' .
+                Carbon::parse($conflictingLeave->start_date)->format('d M Y') . ' to ' .
+                Carbon::parse($conflictingLeave->end_date)->format('d M Y');
+            return redirect()->back()->with('error', $message);
+        }
+
+
+        // $employee = Employee::where('created_by', '=', \Auth::user()->id)->first();
+        $leave_type = LeaveType::find($request->leave_type_id);
+
+        $startDate = new \DateTime($request->start_dates);
+        $endDate = new \DateTime($request->end_dates);
+        $endDate->add(new \DateInterval('P1D'));
+        // $total_leave_days = !empty($startDate->diff($endDate)) ? $startDate->diff($endDate)->days : 0;
+        $date = Utility::AnnualLeaveCycle();
+
+        if (\Auth::user()->type == 'employee') {
+            // Leave day
+            $leaves_used = LocalLeave::where('employee_id', '=', $request->employee_id)->where('leave_type_id', $leave_type->id)->where('status', 'Approved')->whereBetween('created_at', [$date['start_date'], $date['end_date']])->sum('total_leave_days');
+
+            $leaves_pending = LocalLeave::where('employee_id', '=', $request->employee_id)->where('leave_type_id', $leave_type->id)->where('status', 'Pending')->whereBetween('created_at', [$date['start_date'], $date['end_date']])->sum('total_leave_days');
+        } else {
+            // Leave day
+            $leaves_used = LocalLeave::where('employee_id', '=', $request->employee_id)->where('leave_type_id', $leave_type->id)->where('status', 'Approved')->whereBetween('created_at', [$date['start_date'], $date['end_date']])->sum('total_leave_days');
+
+            $leaves_pending = LocalLeave::where('employee_id', '=', $request->employee_id)->where('leave_type_id', $leave_type->id)->where('status', 'Pending')->whereBetween('created_at', [$date['start_date'], $date['end_date']])->sum('total_leave_days');
+        }
+
+        $total_leave_days = $request->total_leave_days;
+
+        $return = $leave_type->days - $leaves_used;
+        if ($total_leave_days > $return) {
+            return redirect()->back()->with('error', __('You are not eligible for leave.'));
+        }
+        if (!empty($leaves_pending) && $leaves_pending + $total_leave_days > $return) {
+            return redirect()->back()->with('error', __('Multiple leave entry is pending.'));
+        }
+        if ($leave_type->days >= $total_leave_days) {
+            $leave = new LocalLeave();
+            if (\Auth::user()->type == "employee") {
+                $leave->employee_id = $request->employee_id;
+            } else {
+                $leave->employee_id = $request->employee_id;
+            }
+            $leave->leave_type_id = $request->leave_type_id;
+            $leave->applied_on = date('Y-m-d');
+            $leave->start_date = $request->start_dates;
+            $leave->end_date = $request->end_dates;
+            $leave->total_leave_days = $total_leave_days;
+            $leave->leave_reason = $request->leave_reason;
+            // $leave->remark           = $request->remark;
+            $leave->status = 'BidLeave';
+            $leave->created_by = \Auth::id();
+
+            // Handle file upload
+            if ($request->hasFile('profile')) {
+                $file = $request->file('profile');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('uploads/leave-attachment'), $filename);
+                $leave->leave_attachment = $filename;
+            }
+
+            $leave->save();
+
+            // Save User Activity Here
+
+            $LeaveType = $request->filled('leave_type_id') ? LeaveType::where('id', $request->leave_type_id)->first() : null;
+
+
+            $CreatedValue = [
+                ['key' => 'Leave Type', 'value' =>  $LeaveType  != null ? $LeaveType->title : 'N/A'],
+                ['key' => 'Document', 'value' =>  $request->hasFile('profile') ? 'Attached' : 'Unattached'],
+                ['key' => 'Applied Date', 'value' =>  date('Y-m-d')],
+                ['key' => 'Start Date', 'value' =>  $request->filled('start_dates')  ? Carbon::parse($request->start_dates)->format('Y-m-d') : 'N/A'],
+                ['key' => 'End Date', 'value' =>  $request->filled('end_dates')  ? Carbon::parse($request->end_dates)->format('Y-m-d') : 'N/A'],
+                ['key' => 'Total Days', 'value' =>  $request->filled('total_leave_days')  ? $total_leave_days . ' Days' : 'N/A'],
+                ['key' => 'Reason', 'value' =>  $request->filled('leave_reason')  ? $request->leave_reason : 'N/A'],
+                ['key' => 'Status', 'value' =>  'Bid For Leave'],
+
+            ];
+
+            $module = Module::where('name', 'Leave Information Request Leave')->first();
+
+
+            SaveUserActivity(
+                [
+                    'moduleId' =>  $module->id,
+                    'action' =>  'Created',
+                    'createdValue' =>  $CreatedValue,
+                    'name' =>  $LeaveType  != null ? $LeaveType->title : '',
+                    'staffId' => $request->employee_id,
+                ]
+            );
+
+
+            $leaveApproved = LeaveHierarchy::where('position_id', $request->designation_id)->first();
+            //            dd($leaveApproved);
+            if ($leaveApproved) {
+                $leave_approved_by = Position::where('name', $leaveApproved->leave_approved_by)->first();
+                $final_approver = Position::where('name', $leaveApproved->final_approver)->first();
+                $leave_override = Position::where('name', $leaveApproved->leave_override)->first();
+                // Check if any position is null
+                //                if (!$leave_approved_by) {
+                //                    return redirect()->back()->with('error', __('Leave approved by position is not found'));
+                //                }
+
+                //                if (!$final_approver) {
+                //                    return redirect()->back()->with('error', __('Final approver position is not found'));
+                //                }
+
+                //                if (!$leave_override) {
+                //                    return redirect()->back()->with('error', __('Leave override position is not found'));
+                //                }
+                $employee1 = null;
+                $employee2 = null;
+                $employee3 = null;
+
+                // Fetch employees based on positions
+                if ($leave_approved_by) {
+                    $employee1 = HRMEmployee::where('designation_id', $leave_approved_by->id)->where('airport_id', auth()->user()->airport_id)->select('user_id')->first();
+                }
+
+                if ($final_approver) {
+                    $employee2 = HRMEmployee::where('designation_id', $final_approver->id)->where('airport_id', auth()->user()->airport_id)->select('user_id')->first();
+                }
+
+                if ($leave_override) {
+                    $employee3 = HRMEmployee::where('designation_id', $leave_override->id)->where('airport_id', auth()->user()->airport_id)->select('user_id')->first();
+                }
+                // Fetch employees in those positions
+
+
+                //  dd($employees);
+                // Check if any employee is null
+                //                if (!$employee1) {
+                //                    return redirect()->back()->with('error', __('No employee found for leave approved by position'));
+                //                }
+                //
+                //                if (!$employee2) {
+                //                    return redirect()->back()->with('error', __('No employee found for final approver position'));
+                //                }
+                //
+                //                if (!$employee3) {
+                //                    return redirect()->back()->with('error', __('No employee found for leave override position'));
+                //                }
+
+                // Create and save leave approval
+                $leaveApproval = new LeaveApproval([
+                    'leave_id' => $leave->id,
+                    'leave_approved_by' => $employee1 ? $employee1->user_id : null, // or any other appropriate approver ID
+                    'final_approver' => $employee2 ? $employee2->user_id : null, // or any other appropriate approver ID
+                    'leave_override' => $employee3 ? $employee3->user_id : null, // or any other appropriate approver ID
+                    'status' => 'Pending',
+                    'level' => 1,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+
+                $leaveApproval->save();
+
+                //                $employees = collect([
+                //                    HRMEmployee::where('designation_id', $leave_override->id)->first(),
+                //                    // HRMEmployee::where('designation_id', $final_approver->id)->first(),
+                //                    HRMEmployee::where('designation_id', $leave_approved_by->id)->first(),
+                //                ])->filter()->unique('user_id');
+
+                $employees = collect([
+                    $leave_override ? HRMEmployee::where('designation_id', $leave_override->id)->first() : null,
+                    // $final_approver ? HRMEmployee::where('designation_id', $final_approver->id)->first() : null,
+                    $leave_approved_by ? HRMEmployee::where('designation_id', $leave_approved_by->id)->first() : null,
+                ])->filter()->unique('user_id');
+
+                foreach ($employees as $employee) {
+                    $Nuser = User::where('id', $employee->user_id)->first();
+                    $username = auth()->user()->name;
+
+                    if ($Nuser && $Nuser->fcm_token) {
+                        $message = "{$username} has applied for leave from {$request->start_dates} to {$request->end_dates} total {$total_leave_days} days";
+
+                        // Send Firebase notification
+                        $this->firebaseService->sendNotification('Leave Management', $message, $Nuser->fcm_token);
+
+                        // Create notification in database
+                        Notification::create([
+                            'user_id' => $employee->user_id,
+                            'title' => 'Leave Management',
+                            'notification' => $message,
+                            'url' => url('/hr/leave-management') . '#tabLeaveRequest-pendingLeaves',
+                            'document' => null,
+                        ]);
+                    }
+                }
+            } else {
+                return redirect()->back()->with('error', __('No leave hierarchy is found'));
+            }
+            $user = auth()->user();
+            $device_token = $user->fcm_token;
+            $employee_id = HRMEmployee::where('user_id', $user->id)->first();
+            $response = $this->firebaseService->sendNotification('Leave Management', 'You have applied for leave from ' . $request->start_dates . ' to ' . $request->end_dates . ' Total ' . $total_leave_days . ' Days', $device_token);
+            Notification::create([
+                'user_id' => auth()->id(),
+                'title' => 'Leave Management',
+                'notification' => 'You have applied for leave from ' . $request->start_dates . ' to ' . $request->end_dates . ' Total ' . $total_leave_days . ' Days',
+                'url' =>  url('/hr/profileview/' . encrypt($employee_id->id)) . '#my_leave_information',
+                'document' => null,
+            ]);
+            return redirect()->back()->with('success', 'Leave created.');
+        } else {
+            return redirect()->back()->with('error', 'Leave type ' . $leave_type->title . ' is provide maximum ' . $leave_type->days . "  days please make sure your selected days is under " . $leave_type->days . ' days..');
+        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
+    }
+
 
     // app/Http/Controllers/LeaveController.php
     public function getLeaveDetails($leaveId)
