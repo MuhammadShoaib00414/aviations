@@ -729,12 +729,12 @@
                 conditionSelect.next('.condition-error').remove();
 
                 // Validate
-                if (!conditionId) {
-                    conditionSelect.addClass('input-error');
-                    conditionSelect.after(
-                        '<div class="condition-error error-message">Condition is required.</div>');
-                    return; // Stop the row addition if invalid
-                }
+                // if (!conditionId) {
+                //     conditionSelect.addClass('input-error');
+                //     conditionSelect.after(
+                //         '<div class="condition-error error-message">Condition is required.</div>');
+                //     return; // Stop the row addition if invalid
+                // }
                 var conditionName = conditionSelect.find('option:selected')
                     .text();
 
