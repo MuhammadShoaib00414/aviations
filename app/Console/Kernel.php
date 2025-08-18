@@ -31,7 +31,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('update:expired-announcements')->daily();
         $schedule->command('flight:scrape-flight-position')->everyFifteenMinutes();
 
-        $schedule->command('flight:scrape-globe-data')->everyFifteenMinutes();
+        $schedule->command('scrape-globe-data')->everyTenMinutes();
 
         $schedule->command('flight:arrived-flight-position')->everyMinute();
        

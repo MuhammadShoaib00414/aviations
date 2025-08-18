@@ -91,7 +91,7 @@ class ScrapeGlobeData extends Command
 
             // Dispatch job with flight hex to scrape specific aircraft
             dispatch(new RunScrapeGlobeDataCommand($icaoCode, $flight->flight_id))
-                ->onQueue(queue: 'flight-position-scraping');
+                ->onQueue( 'globe-flight-position-scraping');
         }
 
         $this->info("Dispatched Flights scraping jobs successfully.");
