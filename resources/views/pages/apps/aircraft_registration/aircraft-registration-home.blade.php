@@ -1,6 +1,4 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> --}}
     <style>
         .input-group {
             position: relative;
@@ -24,23 +22,6 @@
         .select2-container .select2-selection--single .select2-selection__rendered {
             margin-top: 2px !important;
             padding-left: 3px !important;
-        }
-
-        .ms-options-wrap {
-            display: flex;
-            justify-content: center
-        }
-
-        .airline-option span {
-            display: inline-block;
-        }
-
-        .airline-option span.airline-option-iata {
-            width: 20px;
-        }
-
-        .airline-option span.airline-option-icao {
-            width: 27px;
         }
     </style>
     @section('title')
@@ -141,7 +122,7 @@
                                     <div class="col-sm-11 d-flex mt-6">
                                         <label class=" w-175px">Owner Operator</label>
                                         <div class="input-group w-200px">
-                                           
+
                                             <select class="input rounded w-200px" id="owner_operator_id"
                                                 data-control="select2" data-placeholder="Select Owner Operator">
                                                 <option value=""></option>
@@ -1082,7 +1063,7 @@
                     serverSide: true,
                     searching: true,
                     deferRender: true,
-                    
+
                     // Processing indicator settings
                     loadingRecords: "Loading...",
                     processing: true,
@@ -1094,24 +1075,24 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
-                    
+
                     // Remove virtual scrolling for pagination
                     scrollY: false,
                     scrollX: true,
                     scrollCollapse: false,
                     scroller: false,
-                    
+
                     dom: 'lfrtip',
                     fixedHeader: true,
-                    
-               
-                    
+
+
+
                     drawCallback: function(settings) {
                         $('.editable-config, .editable-flexi, .airframeStatusEdit').off('click').on('click', function() {
                             // Handle click events efficiently
                         });
                     },
-                    
+
                     buttons: [
                         {
                             extend: 'excelHtml5',
@@ -1134,7 +1115,7 @@
                             }
                         }
                     ],
-                    
+
                     columns: [
                         {
                             data: null,
@@ -1150,7 +1131,6 @@
                             data: 'DT_RowIndex',
                             searchable: false,
                             orderable: false,
-                            className: 'fw-bold',
                             width: "50px"
                         },
                         {
@@ -1224,7 +1204,7 @@
                             data: "airline_icao",
                             name: "airline_icao",
                             width: "80px",
-                            
+
                         },
                         {
                             data: "config_a",
@@ -1380,10 +1360,14 @@
                     stateSave: false,
                     retrieve: false,
                     destroy: false,
-                    
-                    initComplete: function() {
-                        console.log('DataTable initialized with Yajra pagination');
-                    }
+
+                       initComplete: function() {
+                        const $tableWrapper = $('#kt_table_aircraft_registration').closest(
+                            '.dataTables_wrapper');
+                        const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                            .first(); // Use first to avoid multiple matches
+                        enableHorizontalScrollOnDrag($scrollBody);
+                    },
                 });
 
                 // Memory management

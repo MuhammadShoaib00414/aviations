@@ -31,9 +31,10 @@
         .table>thead {
             height: 25px !important;
         }
-         #PaxTable_wrapper .dataTables_length {
-                padding-right: 1rem !important;
-            }
+
+        #PaxTable_wrapper .dataTables_length {
+            padding-right: 1rem !important;
+        }
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class=" d-flex align-items-start">
@@ -856,14 +857,23 @@
                             this.api().columns.adjust();
                         },
                         columnDefs: [{
-                                targets: [0, 1],
-                                rowSpan: 3
+                                targets: 0, // "No" column
+                                orderable: false, // disable sorting
                             },
                             {
                                 targets: [2, 3, 4, 5, 6, 7],
                                 className: "text-center"
                             }
-                        ]
+                        ],
+                          drawCallback: function(settings) {
+                        var table = this.api();
+                        table.column(0, {
+                            order: 'applied'
+                        }).nodes().each(function(cell, i) {
+                            cell.innerHTML = i + 1;
+                        });
+                    }
+
 
                     })
                 }

@@ -658,7 +658,7 @@ textarea:valid ~ label {
     border: 2px solid #3279f5 !important;
 }
 ::-webkit-scrollbar {
-    width: 6px;
+    width: 8px;
 }
 ::-webkit-scrollbar-track {
     box-shadow: inset 0 0 5px grey;
@@ -1465,29 +1465,36 @@ div.dataTables_wrapper .bottom .dataTables_info {
 div.dataTables_wrapper .bottom .dataTables_length {
     order: 3 !important;
 }
-#kt_scrolldown {
+.scroll-btn {
     position: fixed;
-    display: none;
-    cursor: pointer;
-    z-index: 105;
+    right: 2px;
+    height: 35px;
+    width: 25px;
+    display: flex;
     justify-content: center;
     align-items: center;
-    height: 36px;
-    width: 36px;
-    top: 9rem;
-    bottom: 43px;
-    padding: 0.85rem;
-    right: 7px;
     background-color: var(--bs-scrolltop-bg-color);
     box-shadow: var(--bs-scrolltop-box-shadow);
-    opacity: 0.3;
-    transition: color 0.2s ease;
+    opacity: 0.5;
     border-radius: 0.475rem;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    z-index: 105;
 }
-#kt_scrolldown:hover {
+.scroll-btn:hover {
     background-color: var(--bs-scrolltop-bg-color-hover);
     opacity: 1;
 }
- .StaffListTab .tableStandard td {
-            padding: 3px 8px !important;
-        }
+
+/* Positioning */
+#kt_scrolltop {
+    top: 50%;
+}
+
+#kt_scrolldown {
+    top: calc(50% + 40px); /* 50px below scrolltop */
+}
+
+.StaffListTab .tableStandard td {
+    padding: 3px 8px !important;
+}

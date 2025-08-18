@@ -33,6 +33,7 @@ class FlightController extends Controller
         $airports = Cache::remember('handling_airports', 3600, function () {
             return Airport::select('id', 'name', 'iata_code', 'icao_code')
                 ->where('handling_airport', 1)
+                ->orderBy('iata_code','asc')
                 ->get();
         });
 

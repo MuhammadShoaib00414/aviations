@@ -177,25 +177,34 @@
 </div>
 <div class="table-responsive">
     <table class="table mt-1 tableStandard" id="queryTable">
-        <thead class="text-center">
+        <thead class="text-center h-20px">
             <tr>
-                <th class="px-5 align-middle text-center">No.</th>
-                <th class="px-5 align-middle text-center">Staff</th>
-                <th class="px-5 align-middle text-center">Station</th>
-                <th class="px-5 align-middle text-center">Condition</th>
-                <th class="px-5 align-middle text-center">Shift</th>
-                <th class="px-5 align-middle text-center">Airline</th>
-                <th class="px-5 align-middle text-center">Service</th>
-                <th class="px-5 align-middle text-center">Note</th>
-                <th class="px-5 align-middle text-center" nowrap="nowrap">PLN-Start Date Time</th>
-                <th class="px-5 align-middle text-center" nowrap="nowrap">ACT-Start Date Time</th>
-                <th class="px-5 align-middle text-center" nowrap="nowrap">PLN-Release Date Time</th>
-                <th class="px-5 align-middle text-center" nowrap="nowrap">ACT-Release Date Time</th>
-                <th class="px-5 align-middle text-center">Created at</th>
-                <th class="px-5 align-middle text-center">Created by</th>
-                <th class="px-5 align-middle text-center">Updated at</th>
-                <th class="px-5 align-middle text-center">Updated by</th>
-                <th class="px-5 align-middle text-center">Actions</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Staff</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Station</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Condition</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Shift</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Airline</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Service</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Note</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">PLN-Start Date Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">ACT-Start Date Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">PLN-Release Date Time</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">ACT-Release Date Time</th>
+                <th class="px-5 align-middle text-center" colspan="2">Created</th>
+                <th class="px-5 align-middle text-center" colspan="2">Updated</th>
+                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">Actions</th>
+            </tr>
+            <tr>
+                <th class="px-5">User
+                </th>
+                <th class="px-5" style="border-right: 1px solid #ddd !important">Time
+                </th>
+                <th class="px-5">User
+                </th>
+                <th class="px-5" style="border-right: 1px solid #ddd !important">Time
+                </th>
+
             </tr>
         </thead>
         <tbody></tbody>
@@ -612,13 +621,13 @@
                             }
                         ],
                         drawCallback: function(settings) {
-                                var table = this.api();
-                                table.column(0, {
-                                    order: 'applied'
-                                }).nodes().each(function(cell, i) {
-                                    cell.innerHTML = i + 1;
-                                });
-                            }
+                            var table = this.api();
+                            table.column(0, {
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                        }
                     });
                 },
                 error: function(xhr) {

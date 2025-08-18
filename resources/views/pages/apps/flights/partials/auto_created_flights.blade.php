@@ -224,8 +224,7 @@
                     {
                         data: 'DT_RowIndex',
                         searchable: false,
-                        sortable: false,
-                        class: 'fw-bold'
+                        sortable: false
                     },
 
                     {
