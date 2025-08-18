@@ -185,14 +185,56 @@ class RunScrapeGlobeDataCommand implements ShouldQueue
 	}
 	protected function browse(\Closure $callback)
     {
-        $options = (new ChromeOptions)->addArguments([
+        // $options = (new ChromeOptions)->addArguments([
+        //     '--disable-gpu',
+        //     '--headless',
+        //     '--no-sandbox',
+        //     '--disable-dev-shm-usage'
+        // ]);
+
+		set_time_limit(0);
+
+        Log::info('Starting globe scrape for: ' . $this->hex);
+
+        $userAgents = [
+            'Mozilla/5.0 ...',
+            'Mozilla/5.0 ...',
+            'Mozilla/5.0 ...',
+        ];
+        $userAgent = $userAgents[array_rand($userAgents)];
+
+        // Create a unique directory path using system's temporary directory
+        $tempUserDataDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'chrome-user-data-' . uniqid() . '-' . rand(1000, 9999);
+
+        // Create the directory if it doesn't exist
+        if (!file_exists($tempUserDataDir)) {
+            mkdir($tempUserDataDir, 0755, true);
+        }
+
+        Log::info('Using temp directory: ' . $tempUserDataDir);
+
+		$options = (new ChromeOptions)->addArguments([
+            // '--headless',
+            '--headless=new',
             '--disable-gpu',
-            '--headless',
+            '--window-size=1920,1080',
+            "--user-agent={$userAgent}",
+            "--user-data-dir={$tempUserDataDir}",
             '--no-sandbox',
-            '--disable-dev-shm-usage'
+            '--disable-dev-shm-usage',
+            '--disable-extensions',
+            '--disable-plugins',
+            '--disable-images',
+            '--disable-javascript',
+            '--disable-background-timer-throttling',
+            '--disable-backgrounding-occluded-windows',
+            '--disable-renderer-backgrounding',
         ]);
 
-        $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
+        $capabilities = DesiredCapabilities::chrome();
+        $capabilities->setCapability(ChromeOptions::CAPABILITY, $options);
+        $capabilities->setCapability('w3c', true);
+
         $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
 
         $browser = new Browser($driver);
@@ -200,8 +242,54 @@ class RunScrapeGlobeDataCommand implements ShouldQueue
         try {
             $callback($browser);
         } finally {
-            $browser->quit();
+            try {
+                $browser->quit();
+            } catch (\Exception $e) {
+                Log::warning('Error closing browser: ' . $e->getMessage());
+            }
+            
+            // Clean up the temporary directory
+            $this->cleanupTempDirectory($tempUserDataDir);
         }
+    }
+
+    /**
+     * Clean up temporary Chrome user data directory
+     */
+    private function cleanupTempDirectory($directory)
+    {
+        try {
+            if (file_exists($directory)) {
+                $this->deleteDirectoryRecursively($directory);
+                Log::info('Cleaned up temp directory: ' . $directory);
+            }
+        } catch (\Exception $e) {
+            Log::warning('Error cleaning up temp directory: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Recursively delete a directory and its contents
+     */
+    private function deleteDirectoryRecursively($directory)
+    {
+        if (!is_dir($directory)) {
+            return;
+        }
+
+        $files = array_diff(scandir($directory), ['.', '..']);
+        
+        foreach ($files as $file) {
+            $path = $directory . DIRECTORY_SEPARATOR . $file;
+            
+            if (is_dir($path)) {
+                $this->deleteDirectoryRecursively($path);
+            } else {
+                unlink($path);
+            }
+        }
+        
+        rmdir($directory);
     }
 
 	protected function takeScreenshot($driver, $step, $icao)
