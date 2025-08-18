@@ -19,48 +19,32 @@
             color: #fff;
             margin-top: -35px;
         }
-
-        .page-title {
-            margin-left: 0.75rem !important
-        }
-
-        /* === FIXED BACKGROUND BLOCKS === */
         .title,
         .announcement {
             transform: skewX(-20deg);
             padding: 5px 15px;
             box-sizing: border-box;
         }
-
-        /* Yellow title bar */
         .title {
             min-height: 40px;
             align-items: center;
         }
-
-        /* Red announcement bar */
         .announcement {
             background-color: #e63600;
             min-height: 55px;
             display: flex;
             align-items: center;
         }
-
-        /* Unskew inner text */
         .unskew {
             transform: skewX(20deg);
             display: inline-block;
             width: 100%;
         }
-
-        /* Remove 3D rotation animation from title-spinner */
         .title-spinner {
             position: relative;
             width: 100%;
             height: 100%;
         }
-
-        /* Faces start invisible */
         .title-spinner .face {
             position: absolute;
             width: 100%;
@@ -82,15 +66,11 @@
         .news-ticker-container:hover .cubespinner.announcement-spinner {
             animation-play-state: paused !important;
         }
-
-        /* Active face is visible */
         .title-spinner .face.active {
             opacity: 1;
             pointer-events: auto;
             z-index: 2;
         }
-
-        /* === TEXT ROTATION ONLY === */
         .cube-wrapper {
             position: relative;
             height: 40px;
@@ -136,9 +116,6 @@
         .cubespinner .face:nth-child(4) {
             transform: rotateX(270deg) translateZ(25px);
         }
-
-
-        /* Animation */
         @keyframes rotateTextCube {
             0% {
                 transform: rotateX(0deg);
@@ -304,7 +281,7 @@
                 class="path6"></span></i>
 
     </div>
-    <div class="row g-5 g-xl-3 pb-10">
+    <div class="row g-5 g-xl-3 pb-10 ms-n4">
         <div class="col-xl-4 mb-md-2 mb-xl-4" id="safety_security">
             <!--begin::Table widget 14-->
             <div class="card h-md-100">
@@ -2431,7 +2408,7 @@
             };
 
             const $container = $('#safety_security').parent();
-            const $row = $('<div>').addClass('row pe-0 d-contents me-n4');
+            const $row = $('<div>').addClass('row px-0 d-contents me-n4 w-100 ms-1');
 
             const sortedSections = sections
                 .filter(section => section.status === "1" || section.status === true)
