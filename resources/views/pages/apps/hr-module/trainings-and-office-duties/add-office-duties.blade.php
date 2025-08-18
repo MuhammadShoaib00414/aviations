@@ -509,10 +509,11 @@
             });
 
             $('#employeeSelect').on('change', function() {
-                const selectedEmployees = $(this).val(); // Gets an array of selected values
+                const selectedEmployees = $(this).val();
+                console.log(selectedEmployees.length)
 
                 // If more than one employee is selected
-                if (selectedEmployees.length !== 1) {
+                if (selectedEmployees.length != 1) {
                     // Reset the flatpickr instance
                     highlightDates([], []);
 
@@ -690,15 +691,182 @@
                 hiddenFieldsContainer.append(rowHtml);
             }
 
-            $(document).on('click', '#dynamicRowsMultiple .addRow', function() {
-                var airportSelect = $('select[name="handling_airport"]');
-                var airportId = airportSelect.val();
+            // $(document).on('click', '#dynamicRowsMultiple .addRow', function() {
+            //     var airportSelect = $('select[name="handling_airport"]');
+            //     var airportId = airportSelect.val();
 
+            //     // Clear previous errors
+            //     airportSelect.removeClass('input-error');
+            //     airportSelect.next('.airport-error').remove();
+
+            //     // Validate
+            //     if (!airportId) {
+            //         airportSelect.addClass('input-error');
+            //         airportSelect.after(
+            //             '<div class="airport-error error-message">Airport is required.</div>');
+            //         return;
+            //     }
+
+            //     var staffSelect = $(this).closest('.data-row').find(
+            //         'select[name="employee_id[]"]');
+            //     var staffId = staffSelect.val();
+            //     var staffName = staffSelect.find('option:selected').text();
+
+
+            //     var flightSelect = $(this).closest('.data-row').find(
+            //         'select[name="flight[]"]');
+            //     var flightId = flightSelect.val();
+            //     var flightName = flightSelect.find('option:selected').text();
+            //     if (flightName == 'SELECT') {
+            //         var flightName = '';
+            //     }
+
+            //     var conditionSelect = $(this).closest('.data-row').find('select[name="condition_id[]"]');
+            //     var conditionId = conditionSelect.val();
+            //     var conditionName = conditionSelect.find('option:selected').text();
+
+            //     // Clear any previous error
+            //     conditionSelect.removeClass('input-error');
+            //     conditionSelect.next('.condition-error').remove();
+
+            //     // Validate
+            //     // if (!conditionId) {
+            //     //     conditionSelect.addClass('input-error');
+            //     //     conditionSelect.after(
+            //     //         '<div class="condition-error error-message">Condition is required.</div>');
+            //     //     return; // Stop the row addition if invalid
+            //     // }
+            //     var conditionName = conditionSelect.find('option:selected')
+            //         .text();
+
+            //     var slaSelect = $(this).closest('.data-row').find('select[name="sla_id[]"]');
+            //     var slaId = slaSelect.val();
+            //     var slaName = slaSelect.find('option:selected').text();
+            //     if (slaName == 'SELECT') {
+            //         var slaName = '';
+            //     }
+            //     var remarks = $(this).closest('.data-row').find('input[name="remarks[]"]')
+            //         .val();
+
+            //     var airlineSelect = $(this).closest('.data-row').find(
+            //         'select[name="airline_id"]');
+            //     var airlineId = airlineSelect.val();
+            //     var airlineName = airlineSelect.find('option:selected').text();
+            //     if (airlineName == 'SELECT') {
+            //         var airlineName = '';
+            //     }
+            //     var selectedDates = $('#multiDatePicker').val();
+            //     selectedDates = selectedDates.split(',');
+            //     var shiftSelect = $(this).closest('.data-row').find(
+            //         'select[name="shift_id[]"]');
+            //     var shiftId = shiftSelect.val();
+            //     var shiftName = shiftSelect.find('option:selected').text();
+            //     if (shiftName == 'SELECT') {
+            //         var shiftName = '';
+            //     }
+            //     var time_in = $(this).closest('.data-row').find('input[name="time_in[]"]')
+            //         .val();
+            //     var time_out = $(this).closest('.data-row').find('input[name="time_out[]"]')
+            //         .val();
+
+
+            //     selectedDates.forEach(function(date) {
+
+            //         var formattedDate = new Date(date);
+
+            //         // Extract year, month, and date
+            //         var year = formattedDate.getFullYear();
+            //         var month = formattedDate.getMonth() + 1; // Months are zero-indexed
+            //         var day = formattedDate.getDate();
+
+            //         var dayOfWeek = formattedDate.toLocaleDateString('en-US', {
+            //             weekday: 'long'
+            //         });
+            //         var monthName = formattedDate.toLocaleDateString('en-US', {
+            //             month: 'short'
+            //         });
+            //         var dateFormatted = `${date} ${monthName}, ${dayOfWeek}`;
+
+
+            //         var notAvailableTime = null;
+            //         if (notAvailableTimes[dayOfWeek] && notAvailableTimes[dayOfWeek]
+            //             .length > 0) {
+            //             notAvailableTime = notAvailableTimes[dayOfWeek].map(time => {
+            //                 return `${time.start} - ${time.end}`;
+            //             }).join(', ');
+            //         }
+
+
+            //         var uniqueId = Date.now() + Math.floor(Math.random() *
+            //             1000); // generate random unique ID
+
+            //         var previewRow = `
+        //             <tr data-id="${uniqueId}">
+        //                 <td>${staffName}</td>
+        //                 <td>${flightName}</td>
+        //                 <td>${conditionName}</td>
+        //                 <td>${slaName}</td>
+        //                 <td>${remarks}</td>
+        //                 <td>${airlineName}</td>
+        //                 <td>${dateFormatted}${notAvailableTime ? `<br><span class="text-danger">Not Available Time: ${notAvailableTime}</span>` : ''}</td>
+        //                 <td>${shiftName}</td>
+        //                 <td><input class="timePickerStart input rounded" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
+        //                 <td><input class="timePickerEnd input rounded" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
+        //                 <td><button type="button" class="bg-transparent border-0 removeRowPreview"> <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
+        //                                             <span class="d-none">x</span>
+        //                                         </i></button></td>
+        //             </tr>
+        //         `;
+
+            //         $('#previewTable tbody').append(previewRow);
+            //         $('.timePickerStart').flatpickr({
+            //             enableTime: true,
+            //             noCalendar: true,
+            //             dateFormat: "H:i",
+            //             time_24hr: true,
+            //             onChange: function(selectedDates, dateStr, instance) {
+            //                 var row = $(instance.element).closest('tr');
+            //                 row.find('input[name="time_in[]"]').val(
+            //                     dateStr);
+            //             }
+            //         });
+
+            //         $('.timePickerEnd').flatpickr({
+            //             enableTime: true,
+            //             noCalendar: true,
+            //             dateFormat: "H:i",
+            //             time_24hr: true,
+            //             onChange: function(selectedDates, dateStr, instance) {
+            //                 var row = $(instance.element).closest('tr');
+            //                 row.find('input[name="time_out[]"]').val(
+            //                     dateStr);
+            //             }
+            //         });
+
+
+
+            //         addRowToHiddenFields(uniqueId, staffId, staffName, conditionId,
+            //             conditionName,
+            //             slaId, slaName, remarks, airlineId, airlineName, year,
+            //             month,
+            //             dateFormatted, shiftId, shiftName, time_in, time_out,
+            //             notAvailableTime, flightId);
+            //     });
+
+            //     $('#previewSection').show();
+            //     $('#previewSubmit').show();
+
+            //     // $(this).closest('.data-row').find('select, input').val('');
+            // });
+
+            $(document).on('click', '#dynamicRowsMultiple .addRow', function() {
                 // Clear previous errors
+                var airportSelect = $('select[name="handling_airport"]');
                 airportSelect.removeClass('input-error');
                 airportSelect.next('.airport-error').remove();
 
-                // Validate
+                // Validate airport
+                var airportId = airportSelect.val();
                 if (!airportId) {
                     airportSelect.addClass('input-error');
                     airportSelect.after(
@@ -706,156 +874,190 @@
                     return;
                 }
 
-                var staffSelect = $(this).closest('.data-row').find(
-                    'select[name="employee_id[]"]');
-                var staffId = staffSelect.val();
-                var staffName = staffSelect.find('option:selected').text();
+                // Get all selected staff
+                var staffSelects = $(this).closest('.data-row').find('select[name="employee_id[]"]');
+                var selectedStaff = [];
 
+                staffSelects.each(function() {
+                    
+                    $(this).find('option:selected').each(function() {
+                        var $option = $(this);
+                        var staffId = $option.val();
 
-                var flightSelect = $(this).closest('.data-row').find(
-                    'select[name="flight[]"]');
+                        if (staffId) {
+                            var airportCode = $option.data('airport') || '';
+
+                            var fullName = $option.data('name') || $option.text();
+
+                            var displayName = airportCode ? `${airportCode} - ${fullName}` :
+                                fullName;
+
+                            selectedStaff.push({
+                                id: staffId,
+                                airport: airportCode,
+                                name: fullName,
+                                displayName: displayName
+                            });
+                        }
+                    })
+
+                });
+
+                console.log(selectedStaff);
+
+                // Validate at least one staff selected
+                if (selectedStaff.length === 0) {
+                    staffSelects.first().addClass('input-error');
+                    staffSelects.first().after(
+                        '<div class="error-message">At least one staff is required.</div>');
+                    return;
+                }
+
+                // Get other common values
+                var flightSelect = $(this).closest('.data-row').find('select[name="flight[]"]');
                 var flightId = flightSelect.val();
                 var flightName = flightSelect.find('option:selected').text();
-                if (flightName == 'SELECT') {
-                    var flightName = '';
-                }
+                if (flightName == 'SELECT') flightName = '';
 
                 var conditionSelect = $(this).closest('.data-row').find('select[name="condition_id[]"]');
                 var conditionId = conditionSelect.val();
                 var conditionName = conditionSelect.find('option:selected').text();
 
-                // Clear any previous error
-                conditionSelect.removeClass('input-error');
-                conditionSelect.next('.condition-error').remove();
-
-                // Validate
-                // if (!conditionId) {
-                //     conditionSelect.addClass('input-error');
-                //     conditionSelect.after(
-                //         '<div class="condition-error error-message">Condition is required.</div>');
-                //     return; // Stop the row addition if invalid
-                // }
-                var conditionName = conditionSelect.find('option:selected')
-                    .text();
-
                 var slaSelect = $(this).closest('.data-row').find('select[name="sla_id[]"]');
                 var slaId = slaSelect.val();
                 var slaName = slaSelect.find('option:selected').text();
-                if (slaName == 'SELECT') {
-                    var slaName = '';
-                }
-                var remarks = $(this).closest('.data-row').find('input[name="remarks[]"]')
-                    .val();
+                if (slaName == 'SELECT') slaName = '';
 
-                var airlineSelect = $(this).closest('.data-row').find(
-                    'select[name="airline_id"]');
+                var remarks = $(this).closest('.data-row').find('input[name="remarks[]"]').val();
+
+                var airlineSelect = $(this).closest('.data-row').find('select[name="airline_id"]');
                 var airlineId = airlineSelect.val();
                 var airlineName = airlineSelect.find('option:selected').text();
-                if (airlineName == 'SELECT') {
-                    var airlineName = '';
-                }
-                var selectedDates = $('#multiDatePicker').val();
-                selectedDates = selectedDates.split(',');
-                var shiftSelect = $(this).closest('.data-row').find(
-                    'select[name="shift_id[]"]');
+                if (airlineName == 'SELECT') airlineName = '';
+
+                var shiftSelect = $(this).closest('.data-row').find('select[name="shift_id[]"]');
                 var shiftId = shiftSelect.val();
                 var shiftName = shiftSelect.find('option:selected').text();
-                if (shiftName == 'SELECT') {
-                    var shiftName = '';
+                if (shiftName == 'SELECT') shiftName = '';
+
+                var time_in = $(this).closest('.data-row').find('input[name="time_in[]"]').val();
+                var time_out = $(this).closest('.data-row').find('input[name="time_out[]"]').val();
+
+                // Get selected dates
+                var selectedDates = $('#multiDatePicker').val();
+                if (!selectedDates) {
+                    $('#multiDatePicker').addClass('input-error');
+                    $('#multiDatePicker').after(
+                        '<div class="error-message">Please select at least one date.</div>');
+                    return;
                 }
-                var time_in = $(this).closest('.data-row').find('input[name="time_in[]"]')
-                    .val();
-                var time_out = $(this).closest('.data-row').find('input[name="time_out[]"]')
-                    .val();
+                selectedDates = selectedDates.split(',');
 
+                // Create rows for each staff and each date combination
+                console.log('Selected Staff:', selectedStaff);
+                selectedStaff.forEach(function(staff) {
+                    selectedDates.forEach(function(date) {
+                        var formattedDate = new Date(date);
+                        var year = formattedDate.getFullYear();
+                        var month = formattedDate.getMonth() + 1;
+                        var day = formattedDate.getDate();
+                        var dayOfWeek = formattedDate.toLocaleDateString('en-US', {
+                            weekday: 'long'
+                        });
+                        var monthName = formattedDate.toLocaleDateString('en-US', {
+                            month: 'short'
+                        });
+                        var dateFormatted = `${date} ${monthName}, ${dayOfWeek}`;
 
-                selectedDates.forEach(function(date) {
+                        var notAvailableTime = null;
+                        if (notAvailableTimes[dayOfWeek] && notAvailableTimes[dayOfWeek]
+                            .length > 0) {
+                            notAvailableTime = notAvailableTimes[dayOfWeek].map(time => {
+                                return `${time.start} - ${time.end}`;
+                            }).join(', ');
+                        }
 
-                    var formattedDate = new Date(date);
+                        var uniqueId = Date.now() + Math.floor(Math.random() * 1000);
 
-                    // Extract year, month, and date
-                    var year = formattedDate.getFullYear();
-                    var month = formattedDate.getMonth() + 1; // Months are zero-indexed
-                    var day = formattedDate.getDate();
+                        var previewRow = `
+                <tr data-id="${uniqueId}">
+                    <td>${staff.displayName}</td>
+                    <td>${flightName}</td>
+                    <td>${conditionName}</td>
+                    <td>${slaName}</td>
+                    <td>${remarks}</td>
+                    <td>${airlineName}</td>
+                    <td>${dateFormatted}${notAvailableTime ? `<br><span class="text-danger">Not Available Time: ${notAvailableTime}</span>` : ''}</td>
+                    <td>${shiftName}</td>
+                    <td><input class="timePickerStart input rounded" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
+                    <td><input class="timePickerEnd input rounded" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
+                    <td><button type="button" class="bg-transparent border-0 removeRowPreview"> 
+                        <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
+                            <span class="d-none">x</span>
+                        </i></button></td>
+                </tr>
+            `;
 
-                    var dayOfWeek = formattedDate.toLocaleDateString('en-US', {
-                        weekday: 'long'
+                        $('#previewTable tbody').append(previewRow);
+
+                        addRowToHiddenFields(uniqueId, staff.id, staff.name, conditionId,
+                            conditionName,
+                            slaId, slaName, remarks, airlineId, airlineName, year,
+                            month,
+                            dateFormatted, shiftId, shiftName, time_in, time_out,
+                            notAvailableTime, flightId);
                     });
-                    var monthName = formattedDate.toLocaleDateString('en-US', {
-                        month: 'short'
-                    });
-                    var dateFormatted = `${date} ${monthName}, ${dayOfWeek}`;
+                });
 
+                function processStaffData(rawData) {
+                    if (!rawData || !rawData.length) return [];
+                    console.log(rawData);
 
-                    var notAvailableTime = null;
-                    if (notAvailableTimes[dayOfWeek] && notAvailableTimes[dayOfWeek]
-                        .length > 0) {
-                        notAvailableTime = notAvailableTimes[dayOfWeek].map(time => {
-                            return `${time.start} - ${time.end}`;
-                        }).join(', ');
+                    const pattern = /([A-Z]{3})\s-\s([^A-Z]+)(?=[A-Z]{3}|$)/g;
+                    const matches = [];
+                    let match;
+
+                    while ((match = pattern.exec(rawData[0].name)) !== null) {
+                        matches.push({
+                            airport: match[1],
+                            name: match[2].trim()
+                        });
                     }
 
+                    // Combine with IDs
+                    return rawData[0].id.map((id, index) => ({
+                        id: id,
+                        airport: matches[index]?.airport || '',
+                        name: matches[index]?.name || '',
+                        displayName: `${matches[index]?.airport || ''} - ${matches[index]?.name || ''}`
+                    }));
+                }
 
-                    var uniqueId = Date.now() + Math.floor(Math.random() *
-                        1000); // generate random unique ID
+                // Initialize flatpickr for time inputs
+                $('.timePickerStart').flatpickr({
+                    enableTime: true,
+                    noCalendar: true,
+                    dateFormat: "H:i",
+                    time_24hr: true,
+                    onChange: function(selectedDates, dateStr, instance) {
+                        var row = $(instance.element).closest('tr');
+                        row.find('input[name="time_in[]"]').val(dateStr);
+                    }
+                });
 
-                    var previewRow = `
-                        <tr data-id="${uniqueId}">
-                            <td>${staffName}</td>
-                            <td>${flightName}</td>
-                            <td>${conditionName}</td>
-                            <td>${slaName}</td>
-                            <td>${remarks}</td>
-                            <td>${airlineName}</td>
-                            <td>${dateFormatted}${notAvailableTime ? `<br><span class="text-danger">Not Available Time: ${notAvailableTime}</span>` : ''}</td>
-                            <td>${shiftName}</td>
-                            <td><input class="timePickerStart input rounded" name="time_in[]" value="${time_in}" style="width: 80px;" /></td>
-                            <td><input class="timePickerEnd input rounded" name="time_out[]" value="${time_out}" style="width: 80px;" /></td>
-                            <td><button type="button" class="bg-transparent border-0 removeRowPreview"> <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
-                                                        <span class="d-none">x</span>
-                                                    </i></button></td>
-                        </tr>
-                    `;
-
-                    $('#previewTable tbody').append(previewRow);
-                    $('.timePickerStart').flatpickr({
-                        enableTime: true,
-                        noCalendar: true,
-                        dateFormat: "H:i",
-                        time_24hr: true,
-                        onChange: function(selectedDates, dateStr, instance) {
-                            var row = $(instance.element).closest('tr');
-                            row.find('input[name="time_in[]"]').val(
-                                dateStr);
-                        }
-                    });
-
-                    $('.timePickerEnd').flatpickr({
-                        enableTime: true,
-                        noCalendar: true,
-                        dateFormat: "H:i",
-                        time_24hr: true,
-                        onChange: function(selectedDates, dateStr, instance) {
-                            var row = $(instance.element).closest('tr');
-                            row.find('input[name="time_out[]"]').val(
-                                dateStr);
-                        }
-                    });
-
-
-
-                    addRowToHiddenFields(uniqueId, staffId, staffName, conditionId,
-                        conditionName,
-                        slaId, slaName, remarks, airlineId, airlineName, year,
-                        month,
-                        dateFormatted, shiftId, shiftName, time_in, time_out,
-                        notAvailableTime, flightId);
+                $('.timePickerEnd').flatpickr({
+                    enableTime: true,
+                    noCalendar: true,
+                    dateFormat: "H:i",
+                    time_24hr: true,
+                    onChange: function(selectedDates, dateStr, instance) {
+                        var row = $(instance.element).closest('tr');
+                        row.find('input[name="time_out[]"]').val(dateStr);
+                    }
                 });
 
                 $('#previewSection').show();
                 $('#previewSubmit').show();
-
-                // $(this).closest('.data-row').find('select, input').val('');
             });
 
             $(document).on('click', '.removeRowPreview', function() {
@@ -993,7 +1195,9 @@
                     employeeDropdown.append('<option>SELECT</option>'); // Add default option
 
                     $.each(response.employees, function(key, employee) {
-                        employeeDropdown.append('<option value="' + employee.id + '">' + employee.user
+                        employeeDropdown.append('<option value="' + employee.id + '" data-airport="' +
+                            employee.user.airport.iata_code + '" data-name="' + employee
+                            .first_name + ' ' + employee.last_name + '">' + employee.user
                             .airport.iata_code + ' - ' + employee.first_name + ' ' + employee
                             .last_name + '</option>');
                     });

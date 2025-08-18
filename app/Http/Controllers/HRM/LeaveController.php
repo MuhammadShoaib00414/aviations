@@ -71,7 +71,7 @@ class LeaveController extends Controller
 
     public function getUserLeaveDates($user_id)
     {
-        $leaves = Leave::where('employee_id', $user_id)->get(['start_date', 'end_date']);
+        $leaves = Leave::where('employee_id', $user_id)->whereNotIn('status', ['BidLeave', 'Declined'])->get(['start_date', 'end_date']);
 
         $dates = [];
 

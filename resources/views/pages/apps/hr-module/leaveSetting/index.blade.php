@@ -26,6 +26,20 @@
                 </select>
 
             </div>
+            <div class="row ps-3">
+                <h3 class="mt-3 mb-0 ms-2">Leave Bid Setting</h3>
+                <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+                    <label class="fs-7 mb-0 ms-2 w-175px" for="start_date">Start Date</label>
+                    <input class="input rounded h-25px w-200px datetimepicker-input" type="text" id="start_date"
+                        name="start_date" value="{{ old('start_date', $logo->bid_start_date ?? '') }}">
+                </div>
+                <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+                    <label class="fs-7 mb-0 ms-2 w-175px" for="end_date">End Date</label>
+                    <input class="input rounded h-25px w-200px datetimepicker-input" type="text" id="end_date"
+                        name="end_date" value="{{ old('end_date', $logo->bid_end_date ?? '') }}">
+                </div>
+
+            </div>
             @can('Leave Setting Edit')
                 <div class="col-12">
                     <div class="d-flex justify-content-end">
@@ -41,10 +55,19 @@
         <hr class="my-2">
     </div>
     @push('scripts')
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        {{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script> --}}
         <script src="https://cdnjs.cloudflare.com/ajax/libs/country-select-js/2.0.1/js/countrySelect.min.js"></script>
 
         <script>
+            $(document).ready(function() {
+                $(".datetimepicker-input").datetimepicker({
+                    format: 'Y-m-d',
+                    step: 5,
+                    closeOnDateSelect: true,
+
+                });
+
+            })
             $('#leaveSettingForm').on('submit', function(e) {
                 e.preventDefault();
                 let formData = new FormData(this);

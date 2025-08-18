@@ -715,6 +715,8 @@ class DepartmentController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'leave_type' => 'required|string|max:255',
+            'start_date' => 'nullable|date',
+            'end_date' => 'nullable|date',
         ]);
 
         if ($validator->fails()) {
@@ -735,11 +737,15 @@ class DepartmentController extends Controller
 
         $oldValues = [
             'Leave Type' => $ClientConfig != null && $ClientConfig->leave_type  ? str_replace('_', ' ', ucwords($ClientConfig->leave_type)) : 'N/A',
+            'Start Date' => $ClientConfig != null && $ClientConfig->bid_start_date  ? Carbon::parse($ClientConfig->bid_start_date)->format('Y-m-d') : 'N/A',
+            'End Date' => $ClientConfig != null && $ClientConfig->bid_end_date  ? Carbon::parse($ClientConfig->bid_end_date)->format('Y-m-d') : 'N/A',
         ];
 
 
         $newValues = [
             'Leave Type' => $request->filled('leave_type')  ? str_replace('_', ' ', ucwords($request->leave_type)) : 'N/A',
+            'Start Date' => $request->filled('start_date')  ? Carbon::parse($request->start_date)->format('Y-m-d') : 'N/A',
+            'End Date' => $request->filled('end_date')  ? Carbon::parse($request->end_date)->format('Y-m-d') : 'N/A',
         ];
 
 
@@ -788,6 +794,8 @@ class DepartmentController extends Controller
 
         $config = ClientConfiguration::firstOrNew();
         $config->leave_type = $request->leave_type;
+        $config->bid_start_date = $request->start_date;
+        $config->bid_end_date = $request->end_date;
         $config->save();
 
         Flasher::addSuccess('Leave settings updated');
