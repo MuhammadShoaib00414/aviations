@@ -205,7 +205,7 @@ class StaffWatchController extends Controller
                                 // $service        = $roster_service_data->empService;
                                 $service        = $roster_service_data->servicesairlinestaffwatch;
                                 $roster_flight  = $roster_service_data->empflight;
-                                $condition      = $roster_service_data->empCondition->name ?? '';
+                                $condition      = $roster_service_data->empCondition->name ?? $roster_service_data->airlineSla?->services?->abbr;
                                 $remark         = $roster_service_data->remark ?? '';
                                 $time_in        =  Carbon::parse($roster_service_data->time_in)->format('H:i');
                                 $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
@@ -213,6 +213,7 @@ class StaffWatchController extends Controller
                                 // $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
                                 if ($condition) {
                                     $abbr = "<b>{$condition} {$remark}</b>";
+                                    $flight_service_type = 0;
                                 }
                             }
                             if ($roster_service_data->dep_service > 0) {
@@ -1576,8 +1577,13 @@ class StaffWatchController extends Controller
             ->where('is_active', 1)
             ->whereNotIn('id', $assignedEmpIds)
             ->whereNotIn('name', $excludedNames)
-            ->orderBy('name')
-            ->get();
+            ->orderBy('name');
+
+
+        if (!is_null($request->group_id) && !empty($request->group_id)) {
+            $employees->whereIn('department_id', $request->group_id);
+        }
+        $employees = $employees->get();
         // $availableEmployees = $employees->filter(function ($employee) use ($airportId, $slaWithAirlines) {
         //     foreach ($slaWithAirlines as $service) {
         //         if (
@@ -4104,6 +4110,7 @@ class StaffWatchController extends Controller
             'date' => 'required',
             'airport_id' => 'required|exists:airports,id',
         ]);
+        // dd($request->all());
         // $rawDepartments = $request->input('group_id');
         // $department = [];
 
@@ -4121,6 +4128,14 @@ class StaffWatchController extends Controller
         $flightGroup            = $request->flight_group;
         $startDate              = Carbon::parse($request->get('date'));
         $endDate                = Carbon::parse($request->get('date') . ' 11:59:59');
+        $employeesQuery = Employee::where('airport_id', $airportId);
+
+        if (!is_null($department) && !empty($department)) {
+            $employeesQuery->whereIn('department_id', $department);
+        }
+
+        $employeesIds = $employeesQuery->pluck('id')->toArray();
+        $employeeSLAs = StaffAirlineSla::where('airport_id', $airportId)->whereIn('staff_id', $employeesIds)->pluck('service_id')->unique()->toArray();
 
         $this->createStaffSequence($request->airport_id, $startDate, $endDate, null);
         // $this->staffSequenceAutoAssign($airportId, $date, $department);
@@ -4130,19 +4145,19 @@ class StaffWatchController extends Controller
         if (empty($department)) {
             // Case 1: No department provided → Run twice
             // 1st run: Normal (null department)
-            $this->staffSequenceAutoAssign($airportId, $date, null, $flightGroup);
+            $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup);
 
             // 2nd run: Only for departments 75 and 36
             // $this->staffSequenceAutoAssign($airportId, $date, [75, 36]);
             $this->repackSlasFromTRC($airportId, $date, [37]);
-            $this->rearrangeRowsBySlaTimeIn($airportId, $date, $department);
+            $this->rearrangeRowsBySlaTimeIn($airportId, $date, $employeeSLAs);
 
             // $this->fitLeftData($airportId, $date, $department);
             // $this->updateShortRowsTo498($airportId, $date);
             // $this->rowForEachSla($airportId, $date, $department);
         } else {
             // Case 2: Department provided → Normal single run
-            $this->staffSequenceAutoAssign($airportId, $date, $department, $flightGroup);
+            $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup);
         }
         // }
 

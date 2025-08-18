@@ -112,7 +112,7 @@
                                 {{ $day['StartTime'] ? \Carbon\Carbon::parse($day['StartTime'])->format('H:i') : '-' }}
                             </span><span class="label-warning-ActStaff rounded fs-6 text-light p-1 ms-3">End Time
                                 {{ $day['EndTime'] ? \Carbon\Carbon::parse($day['EndTime'])->format('H:i') : '--:--' }}</span>
-                            <span  style="background-color: #eb9a00" class=" rounded fs-6 text-light p-1 ms-3">Total Duty
+                            <span style="background-color: #eb9a00" class=" rounded fs-6 text-light p-1 ms-3">Total Duty
                                 Time
                                 {{ $day['total_duty_hours'] ?? '0' }}</span>
                         </div>
@@ -137,7 +137,7 @@
 
                             $sla_id = $duty->sla_id;
                             $service = \App\Models\HRM\Service::where('id', $sla_id)->first();
-                            $service_abbr = $service ? $service->abbr : '-';
+                            $service_abbr = $duty->airlineSla?->services ? $duty->airlineSla?->services?->abbr : '-';
 
                             $rosterService = $duty->rosterService;
                             $slaService = $rosterService ? $rosterService->slaService : null;
@@ -149,7 +149,7 @@
                                 )->first();
                                 $DutyService = $AirlineSlaService != null ? $AirlineSlaService->services : null;
                                 $Color = $DutyService != null ? ($DutyService->color ? $DutyService->color : '') : '';
-                                $cardClass = "CKIN";
+                                $cardClass = 'CKIN';
                                 $turnaround_service = $slaService->turnaround_service ?? null;
                                 $departure_service = $slaService->departure_service ?? null;
                                 $arrival_service = $slaService->arrival_service ?? null;
@@ -183,12 +183,11 @@
                                 $cardClass = 'markedDuties';
                             }
 
-                                   // Show Terminal
-                          $airline =\App\Models\Admin\Airline::where('id', $duty->airline_id)
-                            ->select('id')
-                            ->with([
-                                'airlineHandlingAirports.airlineAirportTerminals',
-                            ])->first();
+                            // Show Terminal
+                            $airline = \App\Models\Admin\Airline::where('id', $duty->airline_id)
+                                ->select('id')
+                                ->with(['airlineHandlingAirports.airlineAirportTerminals'])
+                                ->first();
 
                             $terminal_name = null; // Default fallback
 
@@ -223,24 +222,24 @@
                                                 <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
                                                     style="margin-top: 3px"> T </span>
                                                 <p class="mb-0 text-title text-nowrap ms-1 fs-7" style="margin-top:2px">
-                                                    {{$terminal_name}}</p>
+                                                    {{ $terminal_name }}</p>
                                             @elseif($slaService && $slaService->departure_service == 1)
                                                 <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
                                                     style="margin-top: 3px"> D </span>
                                                 <p class="mb-0 text-title text-nowrap ms-1 fs-7" style="margin-top:2px">
-                                                    {{$terminal_name}}</p>
+                                                    {{ $terminal_name }}</p>
                                             @elseif ($slaService && $slaService->arrival_service == 1)
                                                 <span class="IconCircle bg-white h-15px w-15px pt-0 fs-7"
                                                     style="margin-top: 3px"> A </span>
                                                 <p class="mb-0 text-title text-nowrap ms-1 fs-7" style="margin-top:2px">
-                                                    {{$terminal_name}}</p>
+                                                    {{ $terminal_name }}</p>
                                             @endif
                                         </div>
                                         <p class="mb-0 text-title text-nowrap text-center fw-bold fs-7 h-20px">
                                             @if ($duty->roster_type_id == 1)
                                                 {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
                                             @elseif($duty->roster_type_id == 2)
-                                                {{ $condition_name }}
+                                                {{ $condition_name != '-' ? $condition_name : $service_abbr }}
                                             @endif
                                         </p>
                                         <p class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'h-20px' : '' }}"

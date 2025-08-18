@@ -70,6 +70,8 @@ use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Http\Controllers\StaffModulePermissionController;
 use App\Models\Gender;
 use App\Models\Module;
+use Exception;
+use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
 
 class StaffController extends Controller
@@ -3569,8 +3571,35 @@ class StaffController extends Controller
 
         $logo = ClientConfiguration::first();
 
+        $BidExist = false;
+        if ($logo != null) {
+            try {
+                $startDate = $logo->bid_start_date;
+                $endDate = $logo->bid_end_date;
+                $current = Carbon::now();
+                
+                $start = Carbon::parse($startDate);
+                $end = Carbon::parse($endDate);
+
+                // Check if dates are valid
+                if ($start && $end) {
+                    $BidExist = $current->between($start, $end);
+                }
+                else{
+                    $BidExist = false;
+                }
+
+                // Main condition
+
+            } catch (Exception $e) {
+                // Handle invalid dates
+                Log::error("Date comparison failed: " . $e->getMessage());
+                $BidExist = false;
+            }
+        }
+
         $handlingairports = DB::table('airports')->select('id', 'iata_code', 'icao_code')
-            ->orderBy('iata_code','asc')
+            ->orderBy('iata_code', 'asc')
             ->where('handling_airport', 1)->get();
 
 
@@ -3786,6 +3815,7 @@ class StaffController extends Controller
                 "EmployeeDayOff",
                 "weeksData",
                 'shift',
+                'BidExist',
                 "services"
             )
             //

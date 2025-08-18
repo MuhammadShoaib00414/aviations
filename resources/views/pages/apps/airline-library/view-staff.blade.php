@@ -64,7 +64,7 @@
             </ul>
         </div>
     </div>
-    <main class="container-fluid ps-0">
+    <main class="container-fluid px-0">
         <div class="row">
             <div class="col-12 my-3">
                 <a class="oceanBg text-white py-1 px-3 fs-6 rounded my-2" data-bs-toggle="tab" aria-selected="true"

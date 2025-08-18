@@ -255,7 +255,7 @@
                         </ul>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row pe-0">
                     <div class="col-10">
                         <div class="navigation my-1 ">
                             <ul class="nav nav-tabs nav-line-tabs fs-6 border-0" role="tablist">
@@ -746,7 +746,7 @@
 
                                 $(button).closest('tr').find('.StatusBadge').removeClass('badge-danger')
                                     .addClass('badge-success').text('Viewed')
-                            
+
                                 $(button).closest('tr').find('.ViewAtDate').html(response['view_at'])
 
                             },

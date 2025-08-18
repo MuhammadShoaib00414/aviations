@@ -250,6 +250,7 @@ class SettingsTemplateController extends Controller
                 'first_name' => $request->input('name'),
                 'user_id' => $user->id,
                 'password' => Hash::make(123456),
+                'created_by' => Auth::user()->id
 
             ]
         );
