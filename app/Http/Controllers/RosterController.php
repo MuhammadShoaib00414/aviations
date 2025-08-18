@@ -28,6 +28,7 @@ use App\Models\Admin\AirlineSlaService;
 use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class RosterController extends Controller
 {
@@ -113,8 +114,8 @@ class RosterController extends Controller
         return DataTables::of($listData)
             ->addIndexColumn()
             ->addColumn('airlinebase', function ($row) {
-                if (optional($row->airline)->iata && $row->airportiata && $row->airporticao) {
-                    return $row->airportiata . ' | ' . $row->airporticao;
+                if ($row?->airportiata && $row?->airporticao) {
+                    return $row?->airportiata . ' | ' . $row?->airporticao;
                 }
 
                 return '-';
@@ -1517,7 +1518,7 @@ class RosterController extends Controller
                 $departure_service = $staffSequence->dep_service;
                 $arrival_service = $staffSequence->arr_service;
                 $turnaround_service = $staffSequence->turn_around_service;
-                $start =$staffSequence->sla_time_in;
+                $start = $staffSequence->sla_time_in;
                 $end = carbon::parse($staffSequence->sla_time_out)->addSeconds(60);
                 $startTimeSla = $staffSequence->sla_time_in;
                 $releaseTimeSla = carbon::parse($staffSequence->sla_time_out)->addSeconds(60);
@@ -1837,18 +1838,60 @@ class RosterController extends Controller
     {
         // dd($request->all());
 
-        $validatedData = $request->validate([
+        // $validatedData = $request->validate([
+        //     'employee_id.*' => 'required',
+        //     'condition_id.*' => 'required|integer',
+        //     'airline_id.*' => 'nullable',
+        //     'dates' => 'required',
+        //     //'shift_id.*' => 'required',
+        //     'time_in.*' => 'required|date_format:H:i',
+        //     'time_out.*' => 'required|date_format:H:i',
+        //     'remarks.*' => 'nullable',
+        //     'sla_id.*' => 'nullable|string',
+        //     'airport_id' => 'required|integer',
+        // ]);
+        // dd($request->all());
+
+        // Custom message agar dono fields missing hain
+        $messages = [
+            'condition_id.*.required_without' => 'Either Condition  or SLA  is required',
+            'sla_id.*.required_without' => 'Either Condition  or SLA  is required',
+        ];
+
+        $validator = Validator::make($request->all(), [
             'employee_id.*' => 'required',
-            'condition_id.*' => 'required|integer',
+            'condition_id.*' => 'required_without:sla_id.*|nullable',
             'airline_id.*' => 'nullable',
             'dates' => 'required',
-            //'shift_id.*' => 'required',
             'time_in.*' => 'required|date_format:H:i',
             'time_out.*' => 'required|date_format:H:i',
             'remarks.*' => 'nullable',
-            'sla_id.*' => 'nullable|string',
+            'sla_id.*' => 'required_without:condition_id.*|nullable|string',
             'airport_id' => 'required|integer',
-        ]);
+        ], $messages);
+
+        $validator->after(function ($validator) use ($request) {
+            foreach ($request->input('employee_id', []) as $index => $employeeId) {
+                $conditionId = $request->input("condition_id.{$index}");
+                $slaId = $request->input("sla_id.{$index}");
+
+                // Convert "null" string to actual null
+                $slaId = ($slaId === 'null') ? null : $slaId;
+
+                if (empty($conditionId) && empty($slaId)) {
+                    $validator->errors()->add(
+                        "row_{$index}",
+                        "Either Condition  or SLA  is required"
+                    );
+                }
+            }
+        });
+
+        if ($validator->fails()) {
+            $firstErrorMessage = $validator->errors()->first();
+            Flasher::addError($firstErrorMessage);
+            return redirect()->back();
+        }
 
         $timeIns = [];
         $timeOuts = [];
@@ -1868,7 +1911,6 @@ class RosterController extends Controller
             $timeIns[] = $timeIn;
             $timeOuts[] = $timeOut;
         }
-
         foreach ($request->employee_id as $index => $employeeId) {
             $dateString = $request->dates[$index];
             preg_match('/^\d{2}/', $dateString, $matches);
@@ -1881,9 +1923,7 @@ class RosterController extends Controller
             $timeIn = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
             $timeOut = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
 
-            $employee = \App\Models\Employee::find($employeeId);
-            $userId = $employee->user_id;
-            $departmentId = $employee->department_id;
+
 
             $airlineId = $request->airline_id[$index] === "null" ? null : $request->airline_id[$index];
             $flight_id = $request->flight_id[$index] === "null" ? null : $request->flight_id[$index];
@@ -1944,29 +1984,36 @@ class RosterController extends Controller
                 ->first();
 
             // Create RosterServiceClient
-            RosterServiceClient::create([
-                'employee_id' => $employeeId,
-                'condition_id' => $request->condition_id[$index],
-                'airline_id' => $airlineId,
-                'flight_id' => $flight_id,
-                'shift_id' => $request->shift_id[$index],
-                'time_in' => $timeIn,
-                'time_out' => $timeOut,
-                'date' => $combinedDate->format('Y-m-d'),
-                'remark' => $request->remarks[$index] ?? null,
-                'sla_id' => $sla->id ?? null,
-                'airport_id' => $request->airport_id,
-                'entry_time' => now(),
-                'user_id' => $userId,
-                'created_by' => auth()->id(),
-                'roster_type_id' => 2,
-                'is_active' => 1,
-                'updated_at' => null,
-                'updated_by' => null,
-                'roster_id' => $roster->id,
-                'roster_service_id' => $rosterService->id,
-                'department_id' => $departmentId,
-            ]);
+            $arrEmpIds = explode(",", $employeeId);
+            foreach ($arrEmpIds as $empId) {
+                $employee = \App\Models\Employee::find($empId);
+                $userId = $employee->user_id;
+                $departmentId = $employee->department_id;
+                
+                RosterServiceClient::create([
+                    'employee_id' => $empId,
+                    'condition_id' => $request->condition_id[$index],
+                    'airline_id' => $airlineId,
+                    'flight_id' => $flight_id,
+                    'shift_id' => $request->shift_id[$index],
+                    'time_in' => $timeIn,
+                    'time_out' => $timeOut,
+                    'date' => $combinedDate->format('Y-m-d'),
+                    'remark' => $request->remarks[$index] ?? null,
+                    'sla_id' => $sla->id ?? null,
+                    'airport_id' => $request->airport_id,
+                    'entry_time' => now(),
+                    'user_id' => $userId,
+                    'created_by' => auth()->id(),
+                    'roster_type_id' => 2,
+                    'is_active' => 1,
+                    'updated_at' => null,
+                    'updated_by' => null,
+                    'roster_id' => $roster->id,
+                    'roster_service_id' => $rosterService->id,
+                    'department_id' => $departmentId,
+                ]);
+            }
         }
 
         // Save User Activity Here 

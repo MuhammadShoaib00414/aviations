@@ -205,7 +205,7 @@ class StaffWatchController extends Controller
                                 // $service        = $roster_service_data->empService;
                                 $service        = $roster_service_data->servicesairlinestaffwatch;
                                 $roster_flight  = $roster_service_data->empflight;
-                                $condition      = $roster_service_data->empCondition->name ?? '';
+                                $condition      = $roster_service_data->empCondition->name ?? $roster_service_data->airlineSla?->services?->abbr;
                                 $remark         = $roster_service_data->remark ?? '';
                                 $time_in        =  Carbon::parse($roster_service_data->time_in)->format('H:i');
                                 $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
@@ -213,6 +213,7 @@ class StaffWatchController extends Controller
                                 // $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
                                 if ($condition) {
                                     $abbr = "<b>{$condition} {$remark}</b>";
+                                    $flight_service_type = 0;
                                 }
                             }
                             if ($roster_service_data->dep_service > 0) {

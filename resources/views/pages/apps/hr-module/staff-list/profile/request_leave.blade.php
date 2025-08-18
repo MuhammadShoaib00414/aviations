@@ -24,6 +24,13 @@
                     Apply For Leave
                 </button>
             @endcan
+            @if ($BidExist)
+                <button data-url="" data-title="{{ __('Bid For Leave') }}" data-size="lg" data-bs-toggle="modal"
+                    data-bs-target="#bidLeave" class="submitButton" data-bs-toggle="tooltip"
+                    data-bs-original-title="{{ __('Bid For Leave') }}" style="width: 10rem">
+                    Bid For Leave
+                </button>
+            @endif
 
         </div>
         <div class="col-sm-5 mt-1 ">
@@ -92,7 +99,7 @@
             <div class="modal-header darkbluebg text-white px-2 py-0">
                 <h5 class="modal-title fs-6 text-white fw-ligh">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Apply for Leave 
+                    Apply for Leave
 
                 </h5>
                 {{--                {{dd($employee)}} --}}
@@ -144,6 +151,89 @@
                         <div class="form-group">
                             {{ Form::label('total_days_show', __('Total Days'), ['class' => 'col-form-label pb-0']) }}
                             <input type="text" id="total_days_show" name="total_leave_days"
+                                class="input rounded h-25px" readonly>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            {{ Form::label('Leave Reason', __('Leave Reason'), ['class' => 'col-form-label pb-0']) }}
+                            <textarea name="leave_reason" class="input rounded" cols="30" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <input type="submit" value="{{ __('Apply') }}" class="submitButton submitButton-green">
+            </div>
+        </div>
+        {{ Form::close() }}
+    </div>
+</div>
+<div class="modal fade" id="bidLeave" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        {{ Form::open(['url' => 'leave/StorebidLeave', 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
+        <div class="modal-content bg-light">
+            @php
+                $airport = \App\Models\HRM\Airport::where('id', $employee->airport_id)->select('iata_code')->first();
+                $airport_iata = $airport->iata_code ?? '';
+            @endphp
+
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-ligh">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Bid for Leave
+
+                </h5>
+                {{--                {{dd($employee)}} --}}
+
+                {{--                <span id="modal-employee-station" class="text-white-50"></span> --}}
+
+                <button type="button" class="close w-30px rounded-circle  mt-1 deleteBtn" data-bs-dismiss="modal">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body py-2">
+                <div class="row">
+                    <div class="col-lg-6 col-sm-6">
+                        <input type="hidden" name="employee_id" value="{{ $employee->id }}">
+                        <input type="hidden" name="designation_id" value="{{ $userDetail->designation_id }}">
+                        <div class="form-group">
+                            {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label pb-0']) }}
+                            <select name="leave_type_id" id="leave_type_id" class="input rounded h-25px select">
+                                <option value="">{{ __('Select Leave Type') }}</option>
+                                @foreach ($leavetypes as $leave)
+                                    <option value="{{ $leave->id }}">{{ $leave->title }} </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-sm-6">
+                        <div class="form-group mb-0">
+                            {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label pb-0']) }}
+                            <input type="file" class="input rounded h-25px" id="profile" name="profile" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row" id="modal-body-1">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            {{ Form::label('start_dates', __('Start Date'), ['class' => 'col-form-label pb-0']) }}
+                            {{ Form::text('start_dates', null, ['class' => 'input rounded h-25px bid-datePicker-input', 'autocomplete' => 'off', 'id' => 'bid_start_dates']) }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            {{ Form::label('end_dates', __('End Date'), ['class' => 'col-form-label pb-0']) }}
+                            {{ Form::text('end_dates', null, ['class' => 'input rounded h-25px  bid-datePicker-input', 'autocomplete' => 'off', 'id' => 'bid_end_dates']) }}
+                        </div>
+                    </div>
+                </div>
+                <div class="row" id="modal-body-2">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            {{ Form::label('total_days_show', __('Total Days'), ['class' => 'col-form-label pb-0']) }}
+                            <input type="text" id="bid_total_days_show" name="total_leave_days"
                                 class="input rounded h-25px" readonly>
                         </div>
                     </div>
@@ -261,29 +351,29 @@
         // $('#start_dates').val(today);
 
         // Calculate total days function
-        {{-- function calculateTotalDays() { --}}
-        {{--    let startDate = $('#start_dates').val(); --}}
-        {{--    let endDate = $('#end_dates').val(); --}}
+        // {{-- function calculateTotalDays() { --}}
+        // {{--    let startDate = $('#start_dates').val(); --}}
+        // {{--    let endDate = $('#end_dates').val(); --}}
 
-        {{--    if (startDate && endDate) { --}}
-        {{--        $.ajax({ --}}
-        {{--            url: '/calculate-total-days', --}}
-        {{--            type: 'POST', --}}
-        {{--            data: { --}}
-        {{--                start_date: startDate, --}}
-        {{--                end_date: endDate, --}}
-        {{--                staff_id = "{{ $edit_user_id }}", --}}
-        {{--                _token: $('meta[name="csrf-token"]').attr('content') --}}
-        {{--            }, --}}
-        {{--            success: function(response) { --}}
-        {{--                $('#total_days_show').val(response.total_days); --}}
-        {{--            }, --}}
-        {{--            error: function(xhr) { --}}
-        {{--                $('#total_days_show').val(''); --}}
-        {{--            } --}}
-        {{--        }); --}}
-        {{--    } --}}
-        {{-- } --}}
+        // {{--    if (startDate && endDate) { --}}
+        // {{--        $.ajax({ --}}
+        // {{--            url: '/calculate-total-days', --}}
+        // {{--            type: 'POST', --}}
+        // {{--            data: { --}}
+        // {{--                start_date: startDate, --}}
+        // {{--                end_date: endDate, --}}
+        // {{--                staff_id = "{{ $edit_user_id }}", --}}
+        // {{--                _token: $('meta[name="csrf-token"]').attr('content') --}}
+        // {{--            }, --}}
+        // {{--            success: function(response) { --}}
+        // {{--                $('#total_days_show').val(response.total_days); --}}
+        // {{--            }, --}}
+        // {{--            error: function(xhr) { --}}
+        // {{--                $('#total_days_show').val(''); --}}
+        // {{--            } --}}
+        // {{--        }); --}}
+        // {{--    } --}}
+        // {{-- } --}}
 
 
         // Trigger total days calculation when dates change
@@ -298,7 +388,16 @@
             format: 'Y-m-d',
             timepicker: false,
             onSelectDate: function() {
-                calculateTotalDays(); // Run function when a date is selected
+                calculateTotalDays('#start_dates', '#end_dates',
+                    '#total_days_show'); // Run function when a date is selected
+            }
+        });
+        $('.bid-datePicker-input').datetimepicker({
+            format: 'Y-m-d',
+            timepicker: false,
+            onSelectDate: function() {
+                calculateTotalDays('#bid_start_dates', '#bid_end_dates',
+                    '#bid_total_days_show'); // Run function when a date is selected
             }
         });
 
@@ -307,9 +406,9 @@
         //     calculateTotalDays();
         // });
 
-        function calculateTotalDays() {
-            let startDate = $('#start_dates').val();
-            let endDate = $('#end_dates').val();
+        function calculateTotalDays(startDateEle, endDateEle, TotalDayEle) {
+            let startDate = $(startDateEle).val();
+            let endDate = $(endDateEle).val();
 
             if (startDate && endDate) {
                 $.ajax({
@@ -322,10 +421,10 @@
                         _token: $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function(response) {
-                        $('#total_days_show').val(response.total_days);
+                        $(TotalDayEle).val(response.total_days);
                     },
                     error: function(xhr) {
-                        $('#total_days_show').val('');
+                        $(TotalDayEle).val('');
                     }
                 });
             }

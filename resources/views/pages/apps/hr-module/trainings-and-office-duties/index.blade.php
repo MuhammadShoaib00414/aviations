@@ -116,28 +116,37 @@
                     @include('pages.apps.hr-module.trainings-and-office-duties.add-office-duties')
                     <div class="data-table table-responsive align-middle">
                         <table class="table align-middle tableStandard" id="rosterTable">
-                            <thead class="text-center">
+                            <thead class="text-center h-20px">
                                 <tr>
-                                    <th class="px-5 align-middle text-nowrap">No</th>
-                                    <th class="px-5 align-middle text-nowrap">Staff No</th>
-                                    <th class="px-5 align-middle text-nowrap">First Name</th>
-                                    <th class="px-5 align-middle text-nowrap">Last Name</th>
-                                    <th class="px-5 align-middle text-nowrap">Position</th>
-                                    <th class="px-5 align-middle text-nowrap">Cost Center</th>
-                                    <th class="px-5 align-middle text-nowrap">Company</th>
-                                    <th class="px-5 align-middle text-nowrap">Airport</th>
-                                    <th class="px-5 align-middle text-nowrap">Condition</th>
-                                    <th class="px-5 align-middle text-nowrap">Airline</th>
-                                    <th class="px-5 align-middle text-nowrap">Shift</th>
-                                    <th class="px-5 align-middle text-nowrap">From</th>
-                                    <th class="px-5 align-middle text-nowrap">To</th>
-                                    <th class="px-5 align-middle text-nowrap">Actual Time In</th>
-                                    <th class="px-5 align-middle text-nowrap">Acutal Time Out</th>
-                                    <th class="px-5 align-middle text-nowrap">RMKS</th>
-                                    <th class="px-5 align-middle text-nowrap">Created at</th>
-                                    <th class="px-5 align-middle text-nowrap">Created by</th>
-                                    <th class="px-5 align-middle text-nowrap">Updated at</th>
-                                    <th class="px-5 align-middle text-nowrap">Updated by</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">No</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Staff No</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">First Name</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Last Name</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Position</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Cost Center</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Company</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Airport</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Condition</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Airline</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Shift</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">From</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">To</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Actual Time In</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Acutal Time Out</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">RMKS</th>
+                                    <th class="px-5 align-middle text-nowrap" colspan="2">Created</th>
+                                    <th class="px-5 align-middle text-nowrap" colspan="2">Updated</th>
+                                </tr>
+                                <tr>
+                                    <th class="px-5">User
+                                    </th>
+                                    <th class="px-5" style="border-right: 1px solid #ddd !important">Time
+                                    </th>
+                                    <th class="px-5">User
+                                    </th>
+                                    <th class="px-5" style="border-right: 1px solid #ddd !important">Time
+                                    </th>
+                                    
                                 </tr>
                             </thead>
                             <tbody>

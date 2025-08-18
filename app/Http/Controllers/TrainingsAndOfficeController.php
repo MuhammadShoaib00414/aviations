@@ -160,7 +160,7 @@ class TrainingsAndOfficeController extends Controller
                 'type' => ucwords($log->module->subname),
                 'staff' => $employee ? '<a href="' . route('hr.profile.user', ['id' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '" target="_blank">' . $employee->name . '</a>' : '-',
                 'action' => $action,
-                'user' => ucwords($user->name),
+                'user' =>  $user ? ucwords($user->name) : '',
                 'time' => $log->time  ? Carbon::parse($log->time)->format('Y-m-d H:i') : '-',
             ];
         });
