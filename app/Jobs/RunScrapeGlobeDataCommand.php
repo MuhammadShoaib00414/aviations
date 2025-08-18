@@ -204,7 +204,7 @@ class RunScrapeGlobeDataCommand implements ShouldQueue
         $userAgent = $userAgents[array_rand($userAgents)];
 
         // Create a unique directory path using system's temporary directory
-        $tempUserDataDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'chrome-user-data-' . uniqid() . '-' . rand(1000, 9999);
+        $tempUserDataDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'chrome-user-data-' . uniqid() . rand(1000, 9999);
 
         // Create the directory if it doesn't exist
         if (!file_exists($tempUserDataDir)) {
@@ -222,18 +222,13 @@ class RunScrapeGlobeDataCommand implements ShouldQueue
             "--user-data-dir={$tempUserDataDir}",
             '--no-sandbox',
             '--disable-dev-shm-usage',
-            '--disable-extensions',
-            '--disable-plugins',
-            '--disable-images',
-            '--disable-javascript',
-            '--disable-background-timer-throttling',
-            '--disable-backgrounding-occluded-windows',
-            '--disable-renderer-backgrounding',
         ]);
 
         $capabilities = DesiredCapabilities::chrome();
-        $capabilities->setCapability(ChromeOptions::CAPABILITY, $options);
-        $capabilities->setCapability('w3c', true);
+        $capabilities->setCapability('goog:chromeOptions', $options->toArray());
+        $capabilities->setCapability('w3c', true); // Add this line
+
+        $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
 
         $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
 
@@ -242,54 +237,34 @@ class RunScrapeGlobeDataCommand implements ShouldQueue
         try {
             $callback($browser);
         } finally {
-            try {
-                $browser->quit();
-            } catch (\Exception $e) {
-                Log::warning('Error closing browser: ' . $e->getMessage());
-            }
-            
+			$browser->quit();
+
             // Clean up the temporary directory
-            $this->cleanupTempDirectory($tempUserDataDir);
+            if (file_exists($tempUserDataDir) && is_dir($tempUserDataDir)) {
+                $this->recursiveRemoveDir($tempUserDataDir);
+                Log::info('Cleaned up temp directory: ' . $tempUserDataDir);
+            }
+			
         }
     }
 
-    /**
-     * Clean up temporary Chrome user data directory
-     */
-    private function cleanupTempDirectory($directory)
+	protected function recursiveRemoveDir($dir)
     {
-        try {
-            if (file_exists($directory)) {
-                $this->deleteDirectoryRecursively($directory);
-                Log::info('Cleaned up temp directory: ' . $directory);
+        if (is_dir($dir)) {
+            $objects = scandir($dir);
+            foreach ($objects as $object) {
+                if ($object != "." && $object != "..") {
+                    if (is_dir($dir . DIRECTORY_SEPARATOR . $object)) {
+                        $this->recursiveRemoveDir($dir . DIRECTORY_SEPARATOR . $object);
+                    } else {
+                        unlink($dir . DIRECTORY_SEPARATOR . $object);
+                    }
+                }
             }
-        } catch (\Exception $e) {
-            Log::warning('Error cleaning up temp directory: ' . $e->getMessage());
+            rmdir($dir);
+            return true;
         }
-    }
-
-    /**
-     * Recursively delete a directory and its contents
-     */
-    private function deleteDirectoryRecursively($directory)
-    {
-        if (!is_dir($directory)) {
-            return;
-        }
-
-        $files = array_diff(scandir($directory), ['.', '..']);
-        
-        foreach ($files as $file) {
-            $path = $directory . DIRECTORY_SEPARATOR . $file;
-            
-            if (is_dir($path)) {
-                $this->deleteDirectoryRecursively($path);
-            } else {
-                unlink($path);
-            }
-        }
-        
-        rmdir($directory);
+        return false;
     }
 
 	protected function takeScreenshot($driver, $step, $icao)
