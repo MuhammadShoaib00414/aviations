@@ -1975,34 +1975,34 @@ $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
 if($hasPermission){
 @endphp
 <div class="menu-item pt-1 pe-1">
-    <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/My-duties')}}" target="_blank">
-        <span class="menu-icon">
-            <i class="fa fa-lg fa-fw fa fa-tasks"></i>
-        </span>
-        <span class="menu-title">My Duties</span>
-    </a>
-</div>
-@php
-}
-@endphp
-@php
-$module = \App\Models\Module::where('name','My Duties')->with(['childModules.permission'])->first();
-$user = auth()->user();
-$hasPermission = $user->hasPermissionTo($module->name) ||
-$module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-if($hasPermission){
-@endphp
-<div class="menu-item pt-1 pe-1">
     <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/staff-planning')}}" target="_blank">
         <span class="menu-icon">
             <i class="fa fa-lg fa-fw fa fa-user-check"></i>
         </span>
         <span class="menu-title">Staff-Planning</span>
-    </a>
-</div>
-@php
-}
-@endphp
+        </a>
+        </div>
+        @php
+    }
+    @endphp
+    @php
+    $module = \App\Models\Module::where('name','My Duties')->with(['childModules.permission'])->first();
+    $user = auth()->user();
+    $hasPermission = $user->hasPermissionTo($module->name) ||
+    $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+    if($hasPermission){
+    @endphp
+    <div class="menu-item pt-1 pe-1">
+        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/My-duties')}}" target="_blank">
+            <span class="menu-icon">
+                <i class="fa fa-lg fa-fw fa fa-tasks"></i>
+            </span>
+            <span class="menu-title">My Duties</span>
+        </a>
+    </div>
+    @php
+    }
+    @endphp
 </div>
 </div>
 </div>
