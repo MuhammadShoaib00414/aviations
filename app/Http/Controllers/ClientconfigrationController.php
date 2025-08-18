@@ -78,8 +78,6 @@ class ClientconfigrationController extends Controller
         'company_email' => 'nullable|email|max:255',
         'company_address' => 'nullable|string|max:255',
         'country_code' => 'required|string|max:5',
-        'start_date' => 'nullable|date',
-        'end_date' => 'nullable|date',
         'notification_audio' => 'nullable|file|mimes:mp3,wav,aac,ogg|max:5120',
     ]);
 
@@ -94,8 +92,6 @@ class ClientconfigrationController extends Controller
     $config->company_abbr = $request->company_abbr;
     $config->company_billing_currency = $request->company_billing_currency;
     $config->company_color = $request->company_color;
-    $config->bid_start_date = $request->start_date;
-    $config->bid_end_date = $request->end_date;
     $config->country_code = strtoupper($request->country_code);
 
   
