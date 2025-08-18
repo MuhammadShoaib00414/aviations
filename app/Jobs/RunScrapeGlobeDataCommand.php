@@ -204,12 +204,15 @@ class RunScrapeGlobeDataCommand implements ShouldQueue
         $userAgent = $userAgents[array_rand($userAgents)];
 
         // Create a unique directory path using system's temporary directory
-        $tempUserDataDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'chrome-user-data-' . uniqid() . rand(1000, 9999);
+        $tempUserDataDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'chrome-user-data-' . uniqid() . '-' . microtime(true) . '-' . rand(1000, 9999);
 
         // Create the directory if it doesn't exist
         if (!file_exists($tempUserDataDir)) {
             mkdir($tempUserDataDir, 0755, true);
         }
+        
+        // Add a small delay to ensure directory is fully created
+        usleep(100000); // 0.1 second delay
 
         Log::info('Using temp directory: ' . $tempUserDataDir);
 
@@ -222,15 +225,28 @@ class RunScrapeGlobeDataCommand implements ShouldQueue
             "--user-data-dir={$tempUserDataDir}",
             '--no-sandbox',
             '--disable-dev-shm-usage',
+            '--disable-extensions',
+            '--disable-plugins',
+            '--disable-background-timer-throttling',
+            '--disable-backgrounding-occluded-windows',
+            '--disable-renderer-backgrounding',
+            '--single-process',
+            '--no-zygote',
         ]);
 
         $capabilities = DesiredCapabilities::chrome();
-        $capabilities->setCapability('goog:chromeOptions', $options->toArray());
-        $capabilities->setCapability('w3c', true); // Add this line
+        $capabilities->setCapability(ChromeOptions::CAPABILITY, $options);
+        $capabilities->setCapability('w3c', true);
 
-        $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
-
-        $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
+        try {
+            $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
+        } catch (\Exception $e) {
+            // Clean up directory if Chrome creation fails
+            if (file_exists($tempUserDataDir) && is_dir($tempUserDataDir)) {
+                $this->recursiveRemoveDir($tempUserDataDir);
+            }
+            throw $e;
+        }
 
         $browser = new Browser($driver);
 
