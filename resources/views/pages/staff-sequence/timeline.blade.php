@@ -193,7 +193,7 @@
         </div>
         <div style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
             <div class="row justify-content-between rounded">
-                <div class="col-lg-2 col-sm-12 d-flex">
+                <div class="col-lg-3s col-sm-12 d-flex">
                     <div class="upperDateCol mt-1">
                         <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
                             <div class="input-group input-group-sm upperDate">
@@ -223,7 +223,7 @@
 
                     </div>
                 </div>
-                <div class="col-lg-8 col-sm-12 displaynone">
+                <div class="col-lg-6 col-sm-12 displaynone">
                     <div class="d-flex flex-row weeklyDates">
                         <div class="d-flex gap-4 justify-content-center align-items-center flex-grow-1">
                             @foreach ($dates as $date)
@@ -241,6 +241,20 @@
                 <div class=" col-lg-1 my-2 col-sm-6 d-flex justify-content-end">
                     <div class="input-group">
                         <select autocomplete="off" class="input rounded" data-close-on-select="false"
+                            data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
+                            @foreach ($airlines as $airline)
+                                <option value="{{ $airline->id }}" class="airline-option"
+                                    data-full-name="{{ $airline->full_name }}">
+                                    <span>{{ $airline->full_name }}</span>
+                                </option>
+                            @endforeach
+                        </select>
+                        <label class="user-label">Airline/Operator</label>
+                    </div>
+                </div>
+                <div class=" col-lg-1 my-2 col-sm-6 d-flex justify-content-end">
+                    <div class="input-group">
+                        <select autocomplete="off" class="input rounded" data-close-on-select="false"
                             data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
                             @foreach ($departments as $department)
                                 <option value="{{ $department->id }}" class="group-option">
@@ -253,17 +267,6 @@
                 </div>
                 <div class=" col-lg-1 my-2 col-sm-6 d-flex justify-content-end">
                     <div class="input-group w-150px">
-                        {{-- <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
-                            <option value="" selected disabled>Select Airport</option>
-                            @foreach ($airports as $airport)
-                                <option value="{{ $airport->id }}" class="airport-option"
-                                    data-icao="{{ $airport->icao_code ?? 'X' }}"
-                                    data-iata="{{ $airport->iata_code ?? 'X' }}">
-                                    <span>{{ $airport->iata_code ?? 'X' }}</span> |
-                                    <span>{{ $airport->icao_code ?? 'X' }}</span>
-                                </option>
-                            @endforeach
-                        </select> --}}
                         <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false"
                             id="airport">
                             <option value="" disabled>Select Airport</option>
