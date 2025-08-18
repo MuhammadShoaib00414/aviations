@@ -242,7 +242,7 @@
                     <div class="input-group">
                         <select autocomplete="off" class="input rounded" data-close-on-select="false"
                             data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
-                            @foreach ($departments as $department) 
+                            @foreach ($departments as $department)
                                 <option value="{{ $department->id }}" class="group-option">
                                     {{ $department->abbr }}
                                 </option>
@@ -698,7 +698,9 @@
                             var inputDate = $(".dateFilter").val();
                             var airlines = '';
                             var airport = jQuery('#airport').val();
-                            customMethod(inputDate, airlines, airport);
+                            var group_id = jQuery('#group_id').val();
+
+                            customMethod(inputDate, airlines, airport, group_id);
                             // toastr.success("Success", response.message, 'Success');
                             renderFlasher(
                                 'success', // Type (success/error/warning/info)
@@ -737,7 +739,9 @@
                             var inputDate = $(".dateFilter").val();
                             var airlines = '';
                             var airport = jQuery('#airport').val();
-                            customMethod(inputDate, airlines, airport);
+                            var group_id = jQuery('#group_id').val();
+
+                            customMethod(inputDate, airlines, airport, group_id);
                             renderFlasher(
                                 'success', // Type (success/error/warning/info)
                                 'Success', // Title
