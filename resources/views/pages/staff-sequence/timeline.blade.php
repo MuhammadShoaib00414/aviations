@@ -701,7 +701,9 @@
                             var inputDate = $(".dateFilter").val();
                             var airlines = '';
                             var airport = jQuery('#airport').val();
-                            customMethod(inputDate, airlines, airport);
+                            var group_id = jQuery('#group_id').val();
+
+                            customMethod(inputDate, airlines, airport, group_id);
                             // toastr.success("Success", response.message, 'Success');
                             renderFlasher(
                                 'success', // Type (success/error/warning/info)
@@ -740,7 +742,9 @@
                             var inputDate = $(".dateFilter").val();
                             var airlines = '';
                             var airport = jQuery('#airport').val();
-                            customMethod(inputDate, airlines, airport);
+                            var group_id = jQuery('#group_id').val();
+
+                            customMethod(inputDate, airlines, airport, group_id);
                             renderFlasher(
                                 'success', // Type (success/error/warning/info)
                                 'Success', // Title
