@@ -520,7 +520,7 @@
 
                             $sla_id = $duty->sla_id;
                             $service = \App\Models\HRM\Service::where('id', $sla_id)->first();
-                            $service_abbr = $service ? $service->abbr : '-';
+                            $service_abbr = $duty->airlineSla?->services ? $duty->airlineSla?->services?->abbr : '-';
 
                             $rosterService = $duty->rosterService;
                             $slaService = $rosterService ? $rosterService->slaService : null;
@@ -618,7 +618,7 @@
                                             @if ($duty->roster_type_id == 1)
                                                 {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
                                             @elseif($duty->roster_type_id == 2)
-                                                {{ $condition_name }}
+                                                {{ $condition_name != '-' ? $condition_name : $service_abbr }}
                                             @endif
                                         </p>
                                         <p
@@ -858,7 +858,7 @@
 
                                         $sla_id = $duty->sla_id;
                                         $service = \App\Models\HRM\Service::where('id', $sla_id)->first();
-                                        $service_abbr = $service ? $service->abbr : '-';
+                                        $service_abbr = $duty->airlineSla?->services ? $duty->airlineSla?->services?->abbr : '-';
 
                                         $rosterService = $duty->rosterService;
                                         $slaService = $rosterService ? $rosterService->slaService : null;
@@ -970,7 +970,7 @@
                                                         @if ($duty->roster_type_id == 1)
                                                             {{ $slaService && $slaService->abbr ? $slaService->abbr : '-' }}
                                                         @elseif($duty->roster_type_id == 2)
-                                                            {{ $condition_name }}
+                                                            {{ $condition_name != '-' ? $condition_name : $service_abbr }}
                                                         @endif
                                                     </p>
                                                     <p class="mb-0 text-nowrap text-center fs-7 {{ $flight_info ? 'h-20px' : '' }}"

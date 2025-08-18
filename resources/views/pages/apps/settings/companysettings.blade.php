@@ -114,6 +114,20 @@
         <hr class="my-9">
     </div>
     <div class="row ps-3">
+        <h3 class="mt-3 mb-0 ms-2">Leave Bidding Setting</h3>
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for="start_date">Start Date</label>
+            <input class="input rounded h-25px w-200px datetimepicker-input" type="text" id="start_date"
+                name="start_date" value="{{ old('start_date', $logo->bid_start_date ?? '') }}">
+        </div>
+        <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
+            <label class="fs-7 mb-0 ms-2 w-175px" for="end_date">End Date</label>
+            <input class="input rounded h-25px w-200px datetimepicker-input" type="text" id="end_date"
+                name="end_date" value="{{ old('end_date', $logo->bid_end_date ?? '') }}">
+        </div>
+
+    </div>
+    <div class="row ps-3">
         <h3 class="mt-3 mb-0 ms-2">Notification Setting</h3>
         <div class="col-lg-4 col-sm-6 my-5 d-flex align-items-center">
             <label class="fs-7 mb-0 ms-2 w-175px" for="notification_audio">Upload Notification Sound</label>
@@ -171,10 +185,20 @@
 {{-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> --}}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
 @push('scripts')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    {{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script> --}}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/country-select-js/2.0.1/js/countrySelect.min.js"></script>
 
     <script>
+        $(document).ready(function() {
+            $(".datetimepicker-input").datetimepicker({
+                format: 'Y-m-d',
+                step: 5,
+                closeOnDateSelect: true,
+
+            });
+
+        })
+
         $("#country_selector").countrySelect({
             defaultCountry: "{{ strtolower($logo->country_code) }}"
         });
