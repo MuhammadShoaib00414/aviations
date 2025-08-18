@@ -278,41 +278,27 @@
                 });
             });
         });
-        document.addEventListener('DOMContentLoaded', function() {
-            const scrollTopBtn = document.getElementById('kt_scrolltop');
-            const scrollDownBtn = document.getElementById('kt_scrolldown');
+document.addEventListener('DOMContentLoaded', function() {
+    const scrollTopBtn = document.getElementById('kt_scrolltop');
+    const scrollDownBtn = document.getElementById('kt_scrolldown');
 
-            window.addEventListener('scroll', function() {
-                let scrollPos = window.scrollY;
-
-                // Show Scroll Down button when near top
-                if (scrollPos < 500) {
-                    scrollDownBtn.style.display = 'block';
-                    scrollTopBtn.style.display = 'none';
-                }
-                // Show Scroll Top button when scrolled down
-                else {
-                    scrollDownBtn.style.display = 'none';
-                    scrollTopBtn.style.display = 'block';
-                }
-            });
-
-            // Scroll Down click → go to bottom
-            scrollDownBtn.addEventListener('click', function() {
-                window.scrollTo({
-                    top: document.body.scrollHeight,
-                    behavior: 'smooth'
-                });
-            });
-
-            // Scroll Top click → go to top
-            scrollTopBtn.addEventListener('click', function() {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            });
+    // Scroll Down click → go to bottom
+    scrollDownBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
         });
+    });
+
+    // Scroll Top click → go to top
+    scrollTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+});
+
 
 
         $('.datepicker').datetimepicker({

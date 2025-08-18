@@ -149,7 +149,7 @@
                 serverSide: true,
                 searching: true,
                 deferRender: true,
-                
+
                 // Processing indicator settings
                 loadingRecords: "Loading...",
                 processing: true,
@@ -161,13 +161,13 @@
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
-                
+
                 // Remove virtual scrolling for pagination
                 scrollY: false,
                 scrollX: true,
                 scrollCollapse: false,
                 scroller: false,
-                
+
                 dom: 'lfrtip',
                 fixedHeader: true,
                 fixedColumns: {
@@ -195,7 +195,7 @@
                         }
                     }
                 ],
-                
+
                 columns: [
                     {
                         data: 'sel',
@@ -207,7 +207,6 @@
                         data: 'DT_RowIndex',
                         searchable: false,
                         orderable: false,
-                        className: 'fw-bold',
                         width: "50px"
                     },
                     {
@@ -318,7 +317,7 @@
                 retrieve: false,
                 destroy: false,
             });
-            
+
             // Export to CSV
             $('.exportCsv3').on('click', function() {
                 DataTables.button('.buttons-csv').trigger(); // Trigger CSV export
