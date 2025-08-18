@@ -89,7 +89,7 @@
             }
         }
         #RosterTable_wrapper tbody tr{
-            height: 27px !important;
+            height: 32px !important;
         }
     </style>
     <div id="plane-loader" class="loader-overlay">

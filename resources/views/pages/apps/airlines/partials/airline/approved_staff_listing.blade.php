@@ -62,7 +62,7 @@
                         $('#approved_staff_listing').DataTable().destroy();
                     }
 
-                    ApprovedStaff =  $('#approved_staff_listing').DataTable({
+                    ApprovedStaff = $('#approved_staff_listing').DataTable({
                         reportName: "Export Airline Handling Airports",
                         serverSide: false,
                         processing: true,
@@ -133,29 +133,43 @@
                             {
                                 targets: '_all', // All other columns
                                 orderable: true
+                            },
+                             {
+                                targets: 1, // "No." column
+                                orderable: false
                             }
                         ],
+                        drawCallback: function(settings) {
+                            let api = this.api();
+                            // Recalculate numbers for "No." column (index 1)
+                            api.column(1, {
+                                search: 'applied',
+                                order: 'applied'
+                            }).nodes().each(function(cell, i) {
+                                cell.innerHTML = i + 1; // restart numbering on each page
+                            });
+                        }
 
                     });
-                          // Export to CSV
-            $('.exportCsvStaff').on('click', function() {
-                ApprovedStaff.button('.buttons-csv').trigger(); // Trigger CSV export
-            });
+                    // Export to CSV
+                    $('.exportCsvStaff').on('click', function() {
+                        ApprovedStaff.button('.buttons-csv').trigger(); // Trigger CSV export
+                    });
 
-            // Export to Excel
-            $('.exportExcelStaff').on('click', function() {
-                ApprovedStaff.button('.buttons-excel').trigger(); // Trigger Excel export
-            });
+                    // Export to Excel
+                    $('.exportExcelStaff').on('click', function() {
+                        ApprovedStaff.button('.buttons-excel').trigger(); // Trigger Excel export
+                    });
 
-            // Export to PDF
-            $('.exportPdfStaff').on('click', function() {
-                ApprovedStaff.button('.buttons-pdf').trigger(); // Trigger PDF export
-            });
+                    // Export to PDF
+                    $('.exportPdfStaff').on('click', function() {
+                        ApprovedStaff.button('.buttons-pdf').trigger(); // Trigger PDF export
+                    });
 
-            // Trigger Copy to Clipboard
-            $('.copyToClipboardStaff').on('click', function() {
-                ApprovedStaff.button('.buttons-copy').trigger();
-            });
+                    // Trigger Copy to Clipboard
+                    $('.copyToClipboardStaff').on('click', function() {
+                        ApprovedStaff.button('.buttons-copy').trigger();
+                    });
                 },
                 error: function(error) {
                     console.error("Error fetching data", error);

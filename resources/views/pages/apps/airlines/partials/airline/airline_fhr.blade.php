@@ -362,13 +362,6 @@
                                     {{ $mapping->airport->icao_code }} | {{ $mapping->airport->iata_code }}
                                 </option>
                             @endforeach
-
-                            {{--                            @foreach ($airport1 as $codes) --}}
-                            {{--                                <option value="{{ $codes->iata_code }}" data-icao="{{ $codes->icao_code }}" --}}
-                            {{--                                    data-iata="{{ $codes->iata_code }}"> --}}
-                            {{--                                    {{ $codes->iata_code }} | {{ $codes->icao_code }} --}}
-                            {{--                                </option> --}}
-                            {{--                            @endforeach --}}
                         </select>
                     </div>
                     <div class="col-lg-3 col-sm-6 mt-4 ">

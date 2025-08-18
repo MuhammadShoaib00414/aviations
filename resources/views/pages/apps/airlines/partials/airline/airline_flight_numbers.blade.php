@@ -382,6 +382,7 @@
                         leftColumns: 3
                     },
                     processing: true,
+                    serverSide: true,
                     searching: true,
                     enableExport: true,
                     paging: true,
@@ -458,7 +459,8 @@
                         },
                         {
                             data: 'DT_RowIndex',
-                            searchable: false
+                            orderable: false,
+                            searchable: false,
                         },
                         // {
                         //     data: 'airline_name',
@@ -508,20 +510,7 @@
                             }
                         @endif
 
-                    ],
-                    columnDefs: [{
-                        targets: 1,
-                        orderable: true,
-                        type: 'data-attribute',
-                    }],
-                    drawCallback: function(settings) {
-                        var table = this.api();
-                        table.column(0, {
-                            order: 'applied'
-                        }).nodes().each(function(cell, i) {
-                            cell.innerHTML = i + 1;
-                        });
-                    }
+                    ]
                 });
 
                 FlightNumberTable.fixedHeader.adjust();
