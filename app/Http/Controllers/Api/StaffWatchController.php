@@ -4193,7 +4193,9 @@ class StaffWatchController extends Controller
             })
 
             ->where('airport_id', $airportId)
-            ->whereIn('airline_id', $airline_id)
+            ->when($airline_id, function ($query) use ($airline_id) {
+                $query->whereIn('airline_id', $airline_id);
+            })
             ->whereDate('date', $date)
             ->whereNotNull('sla_id')
             ->orderBy('sla_time_in')
@@ -4312,7 +4314,7 @@ class StaffWatchController extends Controller
 
         return compact('coveragePercent', 'overlapSeconds');
     }
-    public function assignShiftToStaffSequenceGapPriority($airportId, $date, $department)
+    public function assignShiftToStaffSequenceGapPriority($airportId, $date, $department, $airline_id)
     {
         // Step 1: Get all active shifts
         $shifts = Shift::where('status', 1)
@@ -4328,6 +4330,9 @@ class StaffWatchController extends Controller
                 });
             })
             ->where('airport_id', $airportId)
+            ->when($airline_id, function ($query) use ($airline_id) {
+                $query->whereIn('airline_id', $airline_id);
+            })
             ->whereDate('date', $date)
             ->whereNotNull('sla_id')
             ->orderBy('sla_time_in')
@@ -4816,7 +4821,7 @@ class StaffWatchController extends Controller
             }
         }
     }
-    public function repackSlasFromRow400($airportId, $date, $department)
+    public function repackSlasFromRow400($airportId, $date, $department, $airline_id)
     {
         $originalRow = 400;
         $newRowStart = 1;
@@ -4837,6 +4842,9 @@ class StaffWatchController extends Controller
         }
 
         $slas = StaffSequence::where('airport_id', $airportId)
+            ->when($airline_id, function ($query) use ($airline_id) {
+                $query->whereIn('airline_id', $airline_id);
+            })
             ->whereDate('date', $date)
             ->where('row', $originalRow)
             ->whereNotNull('sla_id')
@@ -4993,7 +5001,7 @@ class StaffWatchController extends Controller
         }
 
         // $this->optimizeFlightGroupingWithGaps($airportId, $date, $department);
-            $this->checkOverlappingSequences($airportId, $date, $department);
+        $this->checkOverlappingSequences($airportId, $date, $department, $airline_id);
 
         $newRows = $this->getNewlyCreatedRows();
 
@@ -5762,12 +5770,15 @@ class StaffWatchController extends Controller
             ], 500);
         }
     }
-    public function checkOverlappingSequences($airportId, $date)
+    public function checkOverlappingSequences($airportId, $date, $department, $airline_id)
     {
         $allowedOverlapMinutes = 5;
 
         // Get ALL existing row numbers across all shifts first
         $allExistingRows = StaffSequence::where('airport_id', $airportId)
+            ->when($airline_id, function ($query) use ($airline_id) {
+                $query->whereIn('airline_id', $airline_id);
+            })
             ->whereDate('date', $date)
             ->whereNotIn('row', [300, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499])
             ->pluck('row')
@@ -5784,6 +5795,9 @@ class StaffWatchController extends Controller
                 $query->where('shift_name', '!=', 'Temp_shift');
             })
             ->where('airport_id', $airportId)
+            ->when($airline_id, function ($query) use ($airline_id) {
+                $query->whereIn('airline_id', $airline_id);
+            })
             ->whereDate('date', $date)
             ->whereNotIn('row', [300, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499])
             ->orderBy('shift_id')
