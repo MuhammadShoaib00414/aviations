@@ -193,7 +193,7 @@
         </div>
         <div style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
             <div class="row justify-content-between rounded">
-                <div class="col-lg-3s col-sm-12 d-flex">
+                <div class="col-lg-3 col-sm-12 d-flex">
                     <div class="upperDateCol mt-1">
                         <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
                             <div class="input-group input-group-sm upperDate">
@@ -723,6 +723,7 @@
             });
             jQuery('#autoGenerate').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
+                let airline_id = $('#airline').val();
                 let group_id = jQuery('#group_id').val();
                 let flight_group = jQuery('#groupFlight').is(':checked') ? 1 : 0;
 
@@ -737,6 +738,7 @@
                             'group_id': group_id,
                             'date': date,
                             'flight_group': flight_group,
+                            'airline_id': airline_id,
                         },
                         success: function(data) {
                             var inputDate = $(".dateFilter").val();

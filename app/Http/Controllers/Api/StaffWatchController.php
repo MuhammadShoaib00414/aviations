@@ -4125,6 +4125,7 @@ class StaffWatchController extends Controller
         $airportId              = $request->get('airport_id');
         $date                   = Carbon::parse($request->get('date'))->toDateString();
         $department             = $request->group_id;
+        $airline_id             = $request->airline_id;
         $flightGroup            = $request->flight_group;
         $startDate              = Carbon::parse($request->get('date'));
         $endDate                = Carbon::parse($request->get('date') . ' 11:59:59');
@@ -4145,7 +4146,7 @@ class StaffWatchController extends Controller
         if (empty($department)) {
             // Case 1: No department provided → Run twice
             // 1st run: Normal (null department)
-            $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup);
+            $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id);
 
             // 2nd run: Only for departments 75 and 36
             // $this->staffSequenceAutoAssign($airportId, $date, [75, 36]);
@@ -4157,12 +4158,12 @@ class StaffWatchController extends Controller
             // $this->rowForEachSla($airportId, $date, $department);
         } else {
             // Case 2: Department provided → Normal single run
-            $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup);
+            $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id);
         }
         // }
 
     }
-    public function assignShiftToStaffSequence($airportId, $date, $department)
+    public function assignShiftToStaffSequence($airportId, $date, $department, $airline_id)
     {
         $shifts = Shift::where('status', 1)->get();
 
@@ -4190,12 +4191,13 @@ class StaffWatchController extends Controller
                     $q->whereIn('service_id', $department);
                 });
             })
+
             ->where('airport_id', $airportId)
+            ->whereIn('airline_id', $airline_id)
             ->whereDate('date', $date)
             ->whereNotNull('sla_id')
             ->orderBy('sla_time_in')
             ->get();
-
         $AllowEarlyMinutes = 0; // 2 hours early
         $graceMinutes = 0;
 
@@ -4978,20 +4980,20 @@ class StaffWatchController extends Controller
             'message' => 'SLAs repacked into rows with 2-hour max gap, 10-hour max row time, and up to 5 min overlap allowed.',
         ]);
     }
-    public function staffSequenceAutoAssign($airportId, $date, $department, $flightGroup)
+    public function staffSequenceAutoAssign($airportId, $date, $department, $flightGroup, $airline_id)
     {
         // Step 1: Ensure shifts are assigned
-        $this->assignShiftToStaffSequence($airportId, $date, $department);
-        $this->assignShiftToStaffSequenceGapPriority($airportId, $date, $department);
+        $this->assignShiftToStaffSequence($airportId, $date, $department, $airline_id);
+        $this->assignShiftToStaffSequenceGapPriority($airportId, $date, $department, $airline_id);
 
         if ($flightGroup) {
             $this->groupByFlights($airportId, $date, $department);
         } else {
-            $this->repackSlasFromRow400($airportId, $date, $department);
+            $this->repackSlasFromRow400($airportId, $date, $department, $airline_id);
         }
 
         // $this->optimizeFlightGroupingWithGaps($airportId, $date, $department);
-        $this->checkOverlappingSequences($airportId, $date, $department);
+            $this->checkOverlappingSequences($airportId, $date, $department);
 
         $newRows = $this->getNewlyCreatedRows();
 
