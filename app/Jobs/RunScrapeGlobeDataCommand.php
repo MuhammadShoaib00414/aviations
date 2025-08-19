@@ -107,7 +107,7 @@ class RunScrapeGlobeDataCommand implements ShouldQueue
 				// Remove degree symbols and any other non-numeric characters except decimal points and minus signs
 				$cleanPosition = preg_replace('/[^0-9.,-]/', '', $data['position']);
 				$latlong = explode(',', $cleanPosition);
-				
+
 				if (count($latlong) >= 2) {
 					$lat = trim($latlong[0]);
 					$lon = trim($latlong[1]);
@@ -215,13 +215,37 @@ class RunScrapeGlobeDataCommand implements ShouldQueue
 	}
 	protected function browse(\Closure $callback)
     {
-        $options = (new ChromeOptions)->addArguments([
-            '--disable-gpu',
-           // '--headless',
-            '--no-sandbox',
-            '--disable-dev-shm-usage'
-        ]);
+		set_time_limit(0);
 
+        Log::info('Starting aircraft scrape for: ' . $this->hex);
+
+        $userAgents = [
+            'Mozilla/5.0 ...',
+            'Mozilla/5.0 ...',
+            'Mozilla/5.0 ...',
+        ];
+        $userAgent = $userAgents[array_rand($userAgents)];
+
+        // Create a unique directory path using system's temporary directory
+        $tempUserDataDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'chrome-user-data-' . uniqid() . rand(1000, 9999);
+
+        // Create the directory if it doesn't exist
+        if (!file_exists($tempUserDataDir)) {
+            mkdir($tempUserDataDir, 0755, true);
+        }
+
+        Log::info('Using temp directory: ' . $tempUserDataDir);
+
+        $options = (new ChromeOptions)->addArguments([
+            // '--headless',
+            '--headless=new',
+            '--disable-gpu',
+            '--window-size=1920,1080',
+            "--user-agent={$userAgent}",
+            "--user-data-dir={$tempUserDataDir}",
+            '--no-sandbox',
+            '--disable-dev-shm-usage',
+        ]);
         $capabilities = DesiredCapabilities::chrome()->setCapability(ChromeOptions::CAPABILITY, $options);
         $driver = RemoteWebDriver::create('http://localhost:9515', $capabilities);
 
