@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\Api\FlightWatchController;
-
+use App\Http\Controllers\Api\OptimizedFlightWatchController;
 use App\Http\Controllers\Api\StaffWatchController;
 use App\Http\Controllers\Api\ScrapperController;
 
@@ -156,13 +156,23 @@ Route::post('/flight-watch/flight-rad-job', [FlightWatchController::class, 'flig
 Route::post('/flight-watch/flight-data-api-responses', [FlightWatchController::class, 'flightDataApiResponses'])->name('flightDataApiResponses');
 Route::post('/flight-watch/ajax-get-flight', [FlightWatchController::class, 'getFlightMessages']);
 Route::any('/flight-watch/ajax-get-popup', [FlightWatchController::class, 'getFlightPopup']);
+Route::get('/flight-watch/optimized-popup', [FlightWatchController::class, 'getOptimizedFlightPopup']);
+Route::post('/flight-watch/clear-popup-cache', [FlightWatchController::class, 'clearFlightPopupCache']);
 Route::any('/flight-watch/flight-detail', [FlightWatchController::class, 'flightDetail']);
 
 Route::any('/flight-watch/ajax-get-flights', [FlightWatchController::class, 'getFlights']);
 
+Route::get('/flight-watch/optimized-flights', [FlightWatchController::class, 'getOptimizedFlights']);
+Route::post('/flight-watch/clear-cache', [FlightWatchController::class, 'clearCache']);
+Route::get('/flight-watch/performance-stats', [FlightWatchController::class, 'getPerformanceStats']);
+Route::get('/flight-watch/endpoint-stats', [FlightWatchController::class, 'getEndpointStats']);
+
 Route::any('/flight-watch/flight-message-detail', [FlightWatchController::class, 'flightMessageDetail'])->name('flight-watch.flightMessageDetail');
 
 Route::any('/flight-watch/ajax-get-flight-info', [FlightWatchController::class, 'getFlightInfo']);
+Route::get('/flight-watch/optimized-flight-info', [FlightWatchController::class, 'getOptimizedFlightInfo']);
+Route::post('/flight-watch/clear-flight-info-cache', [FlightWatchController::class, 'clearFlightInfoCache']);
+Route::get('/flight-watch/lazy-tab-content', [FlightWatchController::class, 'getLazyTabContent']);
 Route::post('/flight-watch/add_airline', [FlightWatchController::class, 'add_airline'])->name('add_airline');
 
 Route::any('/flight-watch/fi_add_aircraft_type_form', [FlightWatchController::class, 'fi_add_aircraft_type_form'])->name('fi_add_aircraft_type_form');

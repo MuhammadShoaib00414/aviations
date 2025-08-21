@@ -4607,15 +4607,31 @@ if (!function_exists('check_msg_available')) {
     function check_msg_available($flight_messages, $type)
     {
         $style = '';
-        if (is_array($type)) {
-            if (!empty($flight_messages) and $flight_messages->whereIn('message_type', $type)->count() > 0) {
-                $style = 'style="background: #6bf106;"';
+        
+        // Handle both arrays and collections
+        if (is_array($flight_messages)) {
+            if (is_array($type)) {
+                if (!empty($flight_messages) && collect($flight_messages)->whereIn('message_type', $type)->count() > 0) {
+                    $style = 'style="background: #6bf106;"';
+                }
+            } else {
+                if (!empty($flight_messages) && collect($flight_messages)->where('message_type', $type)->count() > 0) {
+                    $style = 'style="background: #6bf106;"';
+                }
             }
         } else {
-            if (!empty($flight_messages) and $flight_messages->where('message_type', $type)->count() > 0) {
-                $style = 'style="background: #6bf106;"';
+            // Handle Eloquent collections
+            if (is_array($type)) {
+                if (!empty($flight_messages) && $flight_messages->whereIn('message_type', $type)->count() > 0) {
+                    $style = 'style="background: #6bf106;"';
+                }
+            } else {
+                if (!empty($flight_messages) && $flight_messages->where('message_type', $type)->count() > 0) {
+                    $style = 'style="background: #6bf106;"';
+                }
             }
         }
+        
         return $style;
     }
 }
