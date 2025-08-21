@@ -1541,6 +1541,7 @@ class StaffWatchController extends Controller
             ->where('is_active', 1)
             ->whereNotIn('id', $assignedEmpIds)
             ->whereNotIn('name', $excludedNames)
+            ->whereHas('staffAirlineServices')
             ->orderBy('name');
 
 
@@ -7715,8 +7716,11 @@ class StaffWatchController extends Controller
 
         $employeeTypes = [
             'Full Time (F)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
-                ->where('work_type', 'Full Time (F)')
+                ->where('work_type', 'full_time')
                 ->where('is_active', 1)
+                ->when($request->group_id, function ($query) use ($request) {
+                    return $query->whereIn('department_id', $request->group_id);
+                })
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
                 ->get()->filter(function ($employee) use ($dateObj) {
@@ -7731,8 +7735,11 @@ class StaffWatchController extends Controller
                 }),
 
             'Part Time (P)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
-                ->where('work_type', 'Part Time (P)')
+                ->where('work_type', 'part_time')
                 ->where('is_active', 1)
+                ->when($request->group_id, function ($query) use ($request) {
+                    return $query->whereIn('department_id', $request->group_id);
+                })
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
                 ->get()->filter(function ($employee) use ($dateObj) {
@@ -7747,8 +7754,11 @@ class StaffWatchController extends Controller
                 }),
 
             'Mini Jobber (M)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
-                ->where('work_type', 'Mini Jobber (M)')
+                ->where('work_type', 'mini_jobber')
                 ->where('is_active', 1)
+                ->when($request->group_id, function ($query) use ($request) {
+                    return $query->whereIn('department_id', $request->group_id);
+                })
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
                 ->get()->filter(function ($employee) use ($dateObj) {
@@ -7763,8 +7773,11 @@ class StaffWatchController extends Controller
                 }),
 
             'Student (S)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
-                ->where('work_type', 'Student (S)')
+                ->where('work_type', 'student')
                 ->where('is_active', 1)
+                ->when($request->group_id, function ($query) use ($request) {
+                    return $query->whereIn('department_id', $request->group_id);
+                })
                 ->whereNotIn('name', $excludedNames)
                 ->whereNotIn('id', $assignedEmpIds)
                 ->get()->filter(function ($employee) use ($dateObj) {
@@ -7892,7 +7905,7 @@ class StaffWatchController extends Controller
                     'row' => $row,
                     'total_hours' => $totalHours,
                     'reason' => 'No available employees with all required services',
-                    'best_possible_employee' => $bestMatch ? $bestMatch->name : null,
+                    'best_possible_employee' => $bestMatch ? $bestMatch->name : 'Not Found',
                     'matched_services_count' => $bestMatchCount,
                     'missing_services' => collect($missingServices)->map(function ($service) {
                         return "{$service['airline_name']} - {$service['service_name']}";

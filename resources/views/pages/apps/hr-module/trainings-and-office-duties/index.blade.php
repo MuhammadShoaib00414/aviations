@@ -123,16 +123,20 @@
                                     <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">First Name</th>
                                     <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Last Name</th>
                                     <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Position</th>
-                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Cost Center</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Cost Center
+                                    </th>
                                     <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Company</th>
                                     <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Airport</th>
-                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Condition</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Condition
+                                    </th>
                                     <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Airline</th>
                                     <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Shift</th>
                                     <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">From</th>
                                     <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">To</th>
-                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Actual Time In</th>
-                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Acutal Time Out</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Actual Time
+                                        In</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Acutal Time
+                                        Out</th>
                                     <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">RMKS</th>
                                     <th class="px-5 align-middle text-nowrap" colspan="2">Created</th>
                                     <th class="px-5 align-middle text-nowrap" colspan="2">Updated</th>
@@ -146,7 +150,7 @@
                                     </th>
                                     <th class="px-5" style="border-right: 1px solid #ddd !important">Time
                                     </th>
-                                    
+
                                 </tr>
                             </thead>
                             <tbody>
@@ -475,21 +479,21 @@
                                 name: 'remark'
                             },
                             {
-                                data: 'created_at',
-                                name: 'created_at'
-                            },
-                            {
                                 data: 'created_by',
                                 name: 'created_by'
                             },
                             {
-                                data: 'updated_at',
-                                name: 'updated_at'
+                                data: 'created_at',
+                                name: 'created_at'
                             },
                             {
                                 data: 'updated_by',
                                 name: 'updated_by'
-                            }
+                            }, {
+                                data: 'updated_at',
+                                name: 'updated_at'
+                            },
+
                         ],
                         drawCallback: function(settings) {
                             // Force renumbering after every draw (sorting, pagination, etc.)

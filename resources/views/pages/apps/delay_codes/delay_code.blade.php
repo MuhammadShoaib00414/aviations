@@ -729,6 +729,27 @@
                     createdRow: function(row, data, dataIndex) {
                         $('td:eq(1)', row).html(dataIndex + 1);
                     },
+                    columnDefs: [{
+                            targets: 0,
+                            orderable: false
+                        },
+                        {
+                            targets: 1,
+                            orderable: false
+                        }
+                    ],
+                    drawCallback: function(settings) {
+                        let api = this.api();
+                        // Recalculate "No." column (index 1)
+                        api.column(1, {
+                                search: 'applied',
+                                order: 'applied'
+                            })
+                            .nodes()
+                            .each(function(cell, i) {
+                                cell.innerHTML = i + 1;
+                            });
+                    },
                     initComplete: function() {
                         const $tableWrapper = $('#kt_table_deley1').closest(
                             '.dataTables_wrapper');

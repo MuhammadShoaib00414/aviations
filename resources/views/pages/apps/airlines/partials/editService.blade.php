@@ -13,10 +13,9 @@
     @push('styles')
     @endpush
 
-    <div class="card p-5">
-        <div id="serviceContent" data-edit-route="{{ route('admin.services.create', ['id' => ':serviceId']) }}"
-            class="">
-            <form id="createsla">
+    <div class="card px-5 py-3">
+        <div id="serviceContent" data-edit-route="{{ route('admin.services.create', ['id' => ':serviceId']) }}">
+            <form id="createsla" class="p-2">
                 @csrf
                 <script>
                     function capitalizeInput(element) {
@@ -40,20 +39,20 @@
                     </div>
                     <div class="col d-flex align-items-center pt-2">
                         <label class="text-danger ps-2">Include all Station</label>
-                        <div class="form-check form-check-inline h-20px ms-5 mt-1">
+                        <div class="form-check form-check-inline h-20px ms-7 mt-1 text-nowrap">
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" {{ $service->include_all_stations == 1 ? 'checked' : '' }}
                                 id="yes" value="yes">
-                            <label class="form-check-label serviceLabel" for="yes">Yes</label>
+                            <label class="form-check-label serviceLabel ms-n3" for="yes">Yes</label>
                         </div>
-                        <div class="form-check form-check-inline h-20px mt-1">
+                        <div class="form-check form-check-inline h-20px ms-5 mt-1 text-nowrap">
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" {{ $service->include_all_stations == 0 ? 'checked' : '' }}
                                 id="no" value="no">
-                                <label class="form-check-label serviceLabel" for="no">No</label>
+                                <label class="form-check-label serviceLabel ms-n3" for="no">No</label>
                             </div>
                         </div>
-                        <div class="col-3">
+                        <div class="col-2">
                             <div class="input-group align-items-center">
                                 <label class="w-60px" for="color">Color*</label>
                                 <input type="color" name="color" id="color" value="{{ $service->color }}">
@@ -392,7 +391,7 @@
         </form>
         <div class="d-flex justify-content-end">
             <button
-                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-n3 btnsla"
+                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-n1 btnsla"
                 type="button">Save Changes<i class="fa-save fa-solid"></i></button>
         </div>
 

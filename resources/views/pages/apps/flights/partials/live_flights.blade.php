@@ -49,7 +49,7 @@
                 <th nowrap="nowrap" class="px-5" rowspan="2">Flight</th>
 
                 <th nowrap="nowrap" class="px-5" rowspan="2">Call sign</th>
-                
+
                 <th nowrap="nowrap" class="px-5 text-center" rowspan="2">
                     Staff Assigned
                 </th>
@@ -151,7 +151,7 @@
                 serverSide: true,
                 searching: true,
                 deferRender: true,
-                
+
                 // Processing indicator settings
                 loadingRecords: "Loading...",
                 processing: true,
@@ -174,7 +174,7 @@
                 {{-- dom: 'lfrtip', --}}
                 dom: '<"top d-flex justify-content-between align-items-center" <"d-flex align-items-center gap-2" f> <"text-center w-50" i> <"text-end" l>> rt <"bottom d-flex justify-content-between align-items-center" ilp><"clear">',
                 fixedHeader: true,
-              
+
                 buttons: [
                     {
                         extend: 'excelHtml5',
@@ -197,7 +197,7 @@
                         }
                     }
                 ],
-                
+
                 columns: [
                     {
                         data: 'sel',
@@ -209,7 +209,6 @@
                         data: 'DT_RowIndex',
                         searchable: false,
                         orderable: false,
-                        className: 'fw-bold',
                         width: "50px"
                     },
                     {
@@ -319,7 +318,7 @@
                 stateSave: false,
                 retrieve: false,
                 destroy: false,
-                
+
             });
 
             // Memory management
@@ -427,7 +426,6 @@
                         data: 'DT_RowIndex',
                         searchable: false,
                         sortable: false,
-                        class: 'fw-bold'
                     },
 
                     {
@@ -570,7 +568,7 @@
                 DataTables.button('.buttons-copy').trigger();
             });
 
-            {{-- 
+            {{--
             $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
                 const btn = $(e.currentTarget);
                 const filter_status = $('[name="filter_status"]');

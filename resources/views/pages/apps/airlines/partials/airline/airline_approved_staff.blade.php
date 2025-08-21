@@ -28,29 +28,9 @@
             width: 100%;
         }
 
-        td.sorting_1.dtfc-fixed-left {
-            text-align: center;
-        }
-
         div#approvedstaff_tables_edit_info {
             display: none;
         }
-
-        span.theme-avtar_view {
-            left: -200px !important;
-            position: absolute !important;
-            margin-top: 15px !important;
-            font-size: bold !important;
-        }
-
-        span.theme-avtar {
-            left: -247px !important;
-            position: absolute !important;
-            margin-top: 15px !important;
-            font-size: bold !important;
-        }
-
-
         div#approvedstaff_table_info {
             display: none;
         }

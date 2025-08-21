@@ -1393,6 +1393,7 @@ class AirportController extends Controller
                         $q->selectRaw('COUNT(*)')
                           ->from('aircraft')
                           ->where('airline_id', $id)
+                          ->whereNull('deleted_at')
                           ->whereIn('aircraft_type_id', function ($sub) {
                               $sub->select('id')
                                   ->from('aircraft_types as at2')
