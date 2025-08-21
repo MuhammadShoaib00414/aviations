@@ -183,20 +183,46 @@ class AircraftTypeController extends Controller
 
             return DataTables::of($data)
                 ->addIndexColumn()
+//
+//                ->editColumn('iata', fn($row) => $row->iata_name ?: '-')
+//
+//                ->editColumn('icao', function ($row) {
+//                    $icao = $row->icao;
+//
+//                    if (!$icao) {
+//                        return '-';
+//                    }
+//
+//
+//                    return '
+//                       <p class="w-30px mb-0 d-inline-flex"> ' . $icao . '</p>
+//                    ';
+//                })
 
-                ->editColumn('iata', fn($row) => $row->iata_name ?: '-')
-
+                ->editColumn('name', function ($row) {
+                    return '<a href="' . route('admin.aircraft.registrations.byType', $row->id) . '" class="aircraft-detail-link" target="_blank">' . ($row->name ?: '-') . '</a>';
+                })
+                ->editColumn('iata', function ($row) {
+                    return '<a href="' . route('admin.aircraft.registrations.byType', $row->id) . '" class="aircraft-detail-link" target="_blank">' . ($row->iata_name ?: '-') . '</a>';
+                })
                 ->editColumn('icao', function ($row) {
-                    $icao = $row->icao;
+                    $icao = $row->icao ?: '-';
 
-                    if (!$icao) {
-                        return '-';
+                    if ($icao === '-') {
+                        return $icao;
                     }
+
+                    $url = route('admin.aircraft.registrations.byType', $row->id);
 
 
                     return '
-                       <p class="w-30px mb-0 d-inline-flex"> ' . $icao . '</p>
-                    ';
+                         <div class="d-flex align-items-center">
+                            <a href="' . $url . '" class="aircraft-detail-link fw-bold me-3"  target="_blank">
+                                ' . $icao . '
+                            </a>
+
+                        </div>
+                       ';
                 })
 
                 ->addColumn('airline', function ($row) {
@@ -268,7 +294,7 @@ class AircraftTypeController extends Controller
                     return $buttons ?: '-';
                 })
 
-                ->rawColumns(['airline', 'icao', 'airline_iata', 'airline_icao', 'body_type', 'performance_data', 'action'])
+                ->rawColumns(['airline','name','iata', 'icao', 'airline_iata', 'airline_icao', 'body_type', 'performance_data', 'action'])
                 ->make(true);
         }
 
