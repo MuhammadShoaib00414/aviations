@@ -1363,44 +1363,6 @@ class StaffWatchController extends Controller
                     $formattedGapTime = $this->formatMinutesToTime($roster_service->total_gap_minutes);
 
                     $employee_name = 'Line ' . $roster_service->row;
-                    if ($roster_service->row == 499) {
-                        $employee_name = 'TRC';
-                    } elseif ($roster_service->row == 498) {
-                        $employee_name = 'LOFO';
-                    } elseif ($roster_service->row == 497) {
-                        $employee_name = 'CKIN';
-                    } elseif ($roster_service->row == 496) {
-                        $employee_name = 'GATE';
-                    } elseif ($roster_service->row == 495) {
-                        $employee_name = 'C-COOR';
-                    } elseif ($roster_service->row == 494) {
-                        $employee_name = 'B-COOR';
-                    } elseif ($roster_service->row == 493) {
-                        $employee_name = 'ARR-A';
-                    } elseif ($roster_service->row == 492) {
-                        $employee_name = 'LDCL';
-                    } elseif ($roster_service->row == 491) {
-                        $employee_name = 'GBAG';
-                    } elseif ($roster_service->row == 490) {
-                        $employee_name = 'SVC-C';
-                    } elseif ($roster_service->row == 489) {
-                        $employee_name = 'TKTG';
-                    } elseif ($roster_service->row == 488) {
-                        $employee_name = 'SECG';
-                    } elseif ($roster_service->row == 487) {
-                        $employee_name = 'ASVC';
-                    } elseif ($roster_service->row == 486) {
-                        $employee_name = 'TRC-2';
-                    } elseif ($roster_service->row == 485) {
-                        $employee_name = 'CKIN-2';
-                    } elseif ($roster_service->row == 484) {
-                        $employee_name = 'ADMN';
-                    } elseif ($roster_service->row == 483) {
-                        $employee_name = 'SPVR';
-                    } elseif ($roster_service->row == 482) {
-                        $employee_name = 'QH-CHI';
-                    }
-
 
                     // . ' (T.H: ' . $formattedTime . ')' . ' (T.G: ' . $formattedGapTime . ')' . ' (W.H: ' . $formattedworktime . ')';
                     $total_time = $formattedTime;
@@ -1515,7 +1477,9 @@ class StaffWatchController extends Controller
                 $total_gap = $total_gap ?? 0;
                 $total_working_Hours = $total_working_Hours ?? 0;
                 $flight_id = $roster_service->flight_id;
-
+                if($roster_service->row == 498){
+                    $employee_name = $abbr;
+                }
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
@@ -5014,7 +4978,7 @@ class StaffWatchController extends Controller
         // $this->generateBreaksForRows($airportId, $date, $department);
 
         $this->updateShortRowsTo498($airportId, $date);
-        $this->rowForEachSla($airportId, $date, $department);
+        // $this->rowForEachSla($airportId, $date, $department);
         $this->rowForlofo($airportId, $date);
         // $this->moveLofosToOneRow($airportId, $date, $department);
         // // $this->informationSlaBar($airportId, $date);
