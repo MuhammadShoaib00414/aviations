@@ -38,11 +38,13 @@ use App\Models\HRM\StaffSequencesDraff;
 use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
 use App\Models\Admin\ClientAirportAirlineMapping;
+use App\Models\RosterSetting;
 
 class StaffWatchController extends Controller
 {
     use FlightCalculations;
     protected $firebaseService;
+    protected $rosterSetting = null;
     protected $newlyCreatedRows = [];
 
     private FilghtSlaService $filghtSlaService;
@@ -52,6 +54,7 @@ class StaffWatchController extends Controller
         $this->filghtSlaService =  new FilghtSlaService();
         $this->employeeAvailabilityService =  new EmployeeAvailabilityService();
         $this->firebaseService = $firebaseService;
+        $this->rosterSetting = RosterSetting::first();
     }
 
     public function getTimelineData(Request $request)
@@ -443,8 +446,7 @@ class StaffWatchController extends Controller
             $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
             if ($is_break || $is_travel) {
                 $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
-            }
-            if ($minutesDifference > 140 && $condition_name) {
+            } elseif ($minutesDifference > 140 && $condition_name) {
 
                 $displayClass = $condition_name ? 'd-block' : 'd-flex';
                 $display = "<span class='{$displayClass}'>
@@ -477,8 +479,7 @@ class StaffWatchController extends Controller
             $displayName = $is_break ?? $is_travel ? 'Break' : $displayStdSta;
             if ($is_break || $is_travel) {
                 $display = "<span></span><span style='text-align: center;'>{$displayName}</span><span></span>";
-            }
-            if ($minutesDifference > 90 && $condition_name) {
+            } elseif ($minutesDifference > 90 && $condition_name) {
 
                 $displayClass = $condition_name ? 'd-block' : 'd-flex';
                 $display = "<span class='{$displayClass}'>
@@ -4790,9 +4791,9 @@ class StaffWatchController extends Controller
     {
         $originalRow = 400;
         $newRowStart = 1;
-        $maxGapMinutes = 120; // 2 hours max between SLAs
+        $maxGapMinutes = $this->rosterSetting->allowed_gap ?? 0; // 2 hours max between SLAs
         $maxRowDuration = 600; // 10 hours total duration
-        $allowedOverlap = 5; // 5 minutes max allowed overlap
+        $allowedOverlap = $this->rosterSetting->allowed_overlapping_minutes ?? 0; // 5 minutes max allowed overlap
 
         $excludedServices = [36, 56, 38, 57, 37, 53, 75];
         $priorityServices = [34, 35, 39];
@@ -6862,6 +6863,8 @@ class StaffWatchController extends Controller
     // }
     public function generateBreaksForRows($airportId, $date, $department)
     {
+        $breakTime = $this->rosterSetting->break_time ?? 0;
+
         $rows = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotNull('row')
@@ -6925,8 +6928,8 @@ class StaffWatchController extends Controller
                     $breakStart = $currentEnd;
                     $breakEnd = $nextStart;
                     // ->copy()->addMinute(); // adds 1 minute
-                    if ($workTillNow <= 360 && $gap >= 22) {
-                        $breakStart = $nextStart->copy()->subMinutes(30);
+                    if ($workTillNow <= 360 && $gap >= 25) {
+                        $breakStart = $nextStart->copy()->subMinutes($breakTime);
                         $nextSla = $slas->firstWhere('sla_time_in', $nextStart->toDateTimeString());
                         StaffSequence::create([
                             'row'           => $row,

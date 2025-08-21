@@ -3,45 +3,90 @@
         Roster Setting
     @endsection
     @include('pages.apps.inner-navbar')
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
+    <form id="roster-setting-form" method="post">
+        @csrf
+        <div class="row">
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Allowed Gap</label>
+                <input type="number" value="{{ $setting->allowed_gap ?? '' }}" name="allowed_gap" id="allowed_gap"
+                    class="input rounded h-25px">
+            </div>
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Minimum Duty Hours</label>
+                <input type="number" value="{{ $setting->minimum_duty_hours ?? '' }}" name="minimum_duty_hours"
+                    id="minimum_duty_hours" class="input rounded h-25px">
+            </div>
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Maximum Duty Hours</label>
+                <input type="number" value="{{ $setting->maximum_duty_hours ?? '' }}" name="maximum_duty_hours"
+                    id="maximum_duty_hours" class="input rounded h-25px">
+            </div>
 
-    <div class="row">
-        <div class="col-lg-3 col-sm-6 mt-6">
-            <label class="fs-7 mb-0 ms-2" for="">Allowed SLA Gap</label>
-            <input name="" id="" class="input rounded h-25px">
-        </div>
-        <div class="col-lg-3 col-sm-6 mt-6">
-            <label class="fs-7 mb-0 ms-2" for="">Total Duty Hours</label>
-            <input name="" id="" class="input rounded h-25px">
-        </div>
-        <div class="col-lg-3 col-sm-6 mt-6">
-            <label class="fs-7 mb-0 ms-2" for="">Overlapping Minutes</label>
-            <input name="" id="" class="input rounded h-25px">
-        </div>
-        <div class="col-lg-3 col-sm-6 mt-6">
+            {{-- <div class="col-lg-3 col-sm-6 mt-6">
             <label class="fs-7 mb-0 ms-2" for="">Extra Terminal Time</label>
             <input name="" id="" class="input rounded h-25px">
-        </div>
-        <div class="col-lg-3 col-sm-6 mt-6">
-            <label class="fs-7 mb-0 ms-2" for="">Break Time</label>
-            <input name="" id="" class="input rounded h-25px">
-        </div>
-        <div class="col-lg-3 col-sm-6 mt-6">
-            <label class="fs-7 mb-0 ms-2" for="">Allowed Overlapping</label>
-            <div class="d-flex" style="gap:15px;">
-                <div class="d-flex">
-                    <input class="h-25px" id="" name="contractor" type="radio" value="yes">
-                    <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">Yes</label>
+        </div> --}}
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Break Time</label>
+                <input name="break_time" value="{{ $setting->break_time ?? '' }}" id="break_time" class="input rounded h-25px">
+            </div>
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Allowed Overlapping</label>
+                <div class="d-flex" style="gap:15px;">
+                    <div class="d-flex">
+                        <input class="h-25px" id="allowed_overlapping_yes" name="allowed_overlapping" type="radio"
+                            value="yes" {{ $setting?->allowed_overlapping == 'yes' ? 'checked' : '' }}>
+                        <label for="allowed_overlapping_yes"
+                            class="form-check-label bg-transparent mt-2 ms-1 fs-5">Yes</label>
+                    </div>
+                    <div class="d-flex">
+                        <input class="h-25px" id="allowed_overlapping_no" name="allowed_overlapping" type="radio"
+                            value="no" {{ $setting?->allowed_overlapping == 'no' ? 'checked' : '' }}>
+                        <label for="allowed_overlapping_no"
+                            class="form-check-label bg-transparent mt-2 ms-1 fs-5">No</label>
+                    </div>
                 </div>
-                <div class="d-flex">
-                    <input class="h-25px" id="" name="contractor" type="radio" value="no">
-                    <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">No</label>
+
+            </div>
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Overlapping Minutes</label>
+                <input type="number" value="{{ $setting->allowed_overlapping_minutes ?? '' }}"
+                    name="allowed_overlapping_minutes" id="allowed_overlapping_minutes" class="input rounded h-25px">
+            </div>
+            <div class="col mt-6">
+                <div class="float-end">
+                    <button
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                            class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
-        <div class="col mt-6">
-            <div class="float-end">
-                <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i class="fa-save fa-solid"></i></button>
-            </div>
-        </div>
-    </div>
+    </form>
+
+    @push('scripts')
+        <script>
+            $('#roster-setting-form').on('submit', function(e) {
+                e.preventDefault();
+                let formData = new FormData(this);
+
+                $.ajax({
+                    url: "{{ route('hr.roster.settings.store') }}",
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        $('#flash-message-container').html(response.flasher);
+                    },
+                    error: function(xhr) {
+                        $('#response-message').text('Something went wrong.').css('color', 'red');
+                    }
+                });
+            });
+        </script>
+    @endpush
 </x-default-layout>
