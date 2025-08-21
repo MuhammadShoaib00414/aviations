@@ -151,11 +151,34 @@ class AircraftTypeController extends Controller
             ]);
 
 
-            $data = AircraftType::with([
+            /*$data = AircraftType::with([
                 'aircraft:id,aircraft_type_id,flexi_config',
                 'airline:id,name,iata,icao',
             ])
                 ->withCount('aircraft')
+                ->get();*/
+
+            $data = AircraftType::with([
+                    'aircraft:id,aircraft_type_id,flexi_config',
+                    'airline:id,name,iata,icao',
+                ])
+                ->select('aircraft_types.*')
+                ->where('aircraft_types.parent', 0)
+                // ->where('aircraft_types.airline_id', $id)
+                ->addSelect([
+                    'count' => function ($q) {
+                        $q->selectRaw('COUNT(*)')
+                          ->from('aircraft')
+                          ->whereNull('deleted_at')
+                          // ->where('airline_id', $id)
+                          ->whereIn('aircraft_type_id', function ($sub) {
+                              $sub->select('id')
+                                  ->from('aircraft_types as at2')
+                                  ->whereColumn('at2.parent', 'aircraft_types.id')
+                                  ->orWhereColumn('at2.id', 'aircraft_types.id');
+                          });
+                    }
+                ])
                 ->get();
 
             return DataTables::of($data)
@@ -218,7 +241,7 @@ class AircraftTypeController extends Controller
                     ';
                 })
 
-                ->addColumn('count', fn($row) => $row->aircraft_count)
+                ->addColumn('count', fn($row) => $row->count)
 
                 ->addColumn('body_type', fn($row) => $row->body_type ?: '-')
 
