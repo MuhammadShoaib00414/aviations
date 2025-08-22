@@ -1636,6 +1636,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('roster-data', [RosterController::class, 'indexData'])->name('roster.data');
 
             Route::get('/get-employees-by-airport', [RosterController::class, 'getEmployeesByAirport'])->name('getEmployeesByAirport');
+            Route::get('/get-flights-by-airport-and-airline', [RosterController::class, 'getFlightNumber'])->name('getFlightByAirportAndAirline');
 
             Route::get('/staff-roster-list', [RosterController::class, 'StaffRosterList'])->name('staff-roster-list');
             Route::get('/get-employee-off-days', [RosterController::class, 'getOffDays'])->name('get-employee-off-days');

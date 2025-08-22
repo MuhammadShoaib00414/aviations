@@ -131,15 +131,15 @@
                                 id="name">
                         </div>
                         <div class="col-sm-2 mt-3">
-                            <label class="mb-0 ps-2">Flights</label>
+                            <label class="mb-0 ps-2">Flight Numbers</label>
                             <select name="flight[]" id="flight" autocomplete="off" data-control="select2"
                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                 <option value="" selected>SELECT</option>
-                                @foreach ($flights as $flight)
+                                {{-- @foreach ($flights as $flight)
                                     <option value="{{ $flight->id }}">
                                         {{ $flight->flight_info }}
                                     </option>
-                                @endforeach
+                                @endforeach --}}
                             </select>
                         </div>
                         <div class="col-sm-2 mt-3">
@@ -298,32 +298,7 @@
             // When airline selection changes
             $('#airline').on('change', function() {
                 const selectedAirlineId = $(this).val();
-                const flightSelect = $('#flight');
 
-                // Clear current options
-                flightSelect.empty().append('<option value="" selected>SELECT</option>');
-
-                if (selectedAirlineId) {
-                    // Filter flights for selected airline
-                    const filteredFlights = airlineFlightsMap[selectedAirlineId] || [];
-
-                    // Add filtered flights to dropdown
-                    filteredFlights.forEach(flight => {
-                        flightSelect.append(
-                            `<option value="${flight.id}">${flight.flight_info}</option>`
-                        );
-                    });
-                } else {
-                    // Show all flights if no airline selected
-                    allFlights.forEach(flight => {
-                        flightSelect.append(
-                            `<option value="${flight.id}">${flight.flight_info}</option>`
-                        );
-                    });
-                }
-
-                // Trigger Select2 update
-                flightSelect.trigger('change');
             });
 
             // Trigger initial change in case an airline is pre-selected
@@ -573,6 +548,9 @@
 
                         })
                         .catch(error => console.error("Error fetching SLA data:", error));
+
+
+                    loadFlight();
                 }
             });
             $('#sla_id').on('change', function() {
@@ -879,7 +857,7 @@
                         'Validation Error', // Title
                         'Airport is required.' // Message
                     );
-                
+
                     return;
                 }
 
@@ -984,7 +962,7 @@
                         'Validation Error', // Title
                         'Please select at least one date.' // Message
                     );
-                    
+
                     return;
                 }
                 selectedDates = selectedDates.split(',');
@@ -1241,6 +1219,39 @@
                             .last_name + '</option>');
                     });
 
+                }
+            });
+        }
+
+
+
+        function loadFlight() {
+            let airportId = $('#handling_airport').val();
+            let airlineId = $('#airline').val();
+
+            $.ajax({
+                url: '{{ route('admin.getFlightByAirportAndAirline') }}', 
+                type: 'GET',
+                data: {
+                    airport_id: airportId,
+                    airline_id: airlineId,
+                },
+                success: function(response) {
+                    let flightNumberDropDown = $('#flight');
+                    flightNumberDropDown.empty().append('<option value="" selected>SELECT</option>');
+
+                    $.each(response.flights, function(key, flight) {
+                        let depCode = flight?.departure_airport?.iata_code || 'N/A';
+                        let arrCode = flight?.arrival_airport?.iata_code || 'N/A';
+
+                        flightNumberDropDown.append(
+                            '<option value="' + flight.id + '">' +
+                            flight.flight_info + ' (' + depCode + '-' + arrCode + ')' +
+                            '</option>'
+                        );
+                    });
+
+                    flightNumberDropDown.trigger('change');
                 }
             });
         }
