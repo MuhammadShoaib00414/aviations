@@ -4116,8 +4116,10 @@ class StaffWatchController extends Controller
 
             // 2nd run: Only for departments 75 and 36
             // $this->staffSequenceAutoAssign($airportId, $date, [75, 36]);
-            $this->repackSlasFromTRC($airportId, $date, [37]);
-            $this->allowedOverlappSla($airportId, $date, [56]);
+            $singleLineSlas = $this->rosterSetting->single_line_services ?? 0;
+            $this->repackSlasFromTRC($airportId, $date, $singleLineSlas);
+            $assigned_services = $this->rosterSetting->assigned_services ?? 0;
+            $this->allowedOverlappSla($airportId, $date, [$assigned_services]);
             // $this->rearrangeRowsBySlaTimeIn($airportId, $date, $employeeSLAs);
 
             // $this->fitLeftData($airportId, $date, $department);
@@ -4629,17 +4631,26 @@ class StaffWatchController extends Controller
             'message' => 'SLAs repacked into rows with 2-hour max gap, 10-hour max row time, and up to 5 min overlap allowed.',
         ]);
     }
-    public function repackSlasFromTRC($airportId, $date, $department)
+    public function repackSlasFromTRC($airportId, $date, $singleLineSlas)
     {
-        $maxGapMinutes = 120; // 2 hours max between SLAs
-        $maxRowDuration = 600; // 10 hours total duration
-        $allowedOverlap = 5; // 5 minutes max allowed overlap
+        $maxGapMinutes = $this->rosterSetting->allowed_gap ?? 0;
+        $maxRowDuration = $this->rosterSetting->maximum_duty_hours ?? 0; // 10 hours
+        $allowedOverlap = $this->rosterSetting->allowed_overlapping_minutes ?? 0;
+        // $maxGapMinutes = 120; // 2 hours max between SLAs
+        // $maxRowDuration = 600; // 10 hours total duration
+        // $allowedOverlap = 5; // 5 minutes max allowed overlap
     
-        $excludedServices = [36, 56, 38, 57, 53, 75];
+        // $excludedServices = json_decode($this->rosterSetting->exclude_services, true) ?? [];
+        $excludedServices = [];
+
         $priorityServices = [34, 35, 39];
     
         $ignoredRows = [498];
-    
+        
+        $singleLineSlas = json_decode($singleLineSlas);
+
+        foreach ($singleLineSlas as $singleLine) {
+            // $singleLine[];
         $lastRow = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotIn('row', $ignoredRows)
@@ -4653,8 +4664,8 @@ class StaffWatchController extends Controller
             ->with(['slaService.airlineSla'])
             ->orderBy('sla_time_in')
             ->get();
-            $slas = $slas->filter(function ($sla) use ($department) {
-                return in_array($sla->slaService?->airlineSla?->service_id, $department);
+            $slas = $slas->filter(function ($sla) use ($singleLine) {
+                return $sla->slaService?->airlineSla?->service_id == $singleLine;
             });
 
         foreach ($slas as $seq) {
@@ -4779,7 +4790,7 @@ class StaffWatchController extends Controller
             $s->row = 498;
             $s->save();
         }
-    
+    }
         return response()->json([
             'success' => true,
             'message' => 'SLAs repacked into rows with 2-hour max gap, 10-hour max row time, and up to 5 min overlap allowed.',
@@ -5548,7 +5559,7 @@ class StaffWatchController extends Controller
         //         $fromRows = [492, 499];
         //     }
         // }
-
+// dd($department);
         $unassignedLoFos = collect();
 
             $unassignedLoFos = StaffSequence::with(['slaService.airlineSla.services'])
@@ -5573,10 +5584,15 @@ class StaffWatchController extends Controller
         $newRow = $lastRow + 1;
         $startingRow = $newRow;
         $currentRow = $startingRow;
+        
+        $maxAllowedGap = $this->rosterSetting->allowed_gap ?? 0;
+        $maxTotalRowDuration = $this->rosterSetting->maximum_duty_hours ?? 0; // 10 hours
+        $minTotalRowDuration = $this->rosterSetting->minimum_duty_hours ?? 0;
+
         $allowedOverlap = 5;       // in minutes
         $maxAllowedGap = 120;      // in minutes
-        $minTotalRowDuration = 180; // in minutes (3 hours)
-        $maxTotalRowDuration = 540; // in minutes (9 hours)
+        // $minTotalRowDuration = 180; // in minutes (3 hours)
+        // $maxTotalRowDuration = 540; // in minutes (9 hours)
         $minTerminalSwitchGap = 15; // in minutes
 
         $rowAssignments = []; // temporarily store SLAs per row before finalizing
@@ -5611,7 +5627,7 @@ class StaffWatchController extends Controller
                         $gap = $lastEnd->diffInMinutes($lofoStart, false);
                         $totalDuty = $lofoEnd->diffInMinutes($firstStart);
 
-                        if ($lastTerminal !== $lofoTerminal || $gap > 120 || $totalDuty > 540) {
+                        if ($lastTerminal !== $lofoTerminal || $gap > $maxAllowedGap || $totalDuty > $maxTotalRowDuration) {
                             continue;
                         }
 
