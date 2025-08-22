@@ -4793,8 +4793,9 @@ class StaffWatchController extends Controller
         $maxGapMinutes = $this->rosterSetting->allowed_gap ?? 0;
         $maxRowDuration = 600; // 10 hours
         $allowedOverlap = $this->rosterSetting->allowed_overlapping_minutes ?? 0;
+        $excludedServices = json_decode($this->rosterSetting->exclude_services, true) ?? [];
     
-        $excludedServices = [36, 56, 38, 57, 37, 53, 75];
+        // $excludedServices = [36, 56, 38, 57, 37, 53, 75];
         $priorityServices = [34, 35, 39];
     
         $slas = StaffSequence::where('airport_id', $airportId)
@@ -4809,8 +4810,8 @@ class StaffWatchController extends Controller
             ->orderBy('sla_time_in')
             ->get();
     
-        $slas = $slas->filter(function ($sla) {
-            return !in_array($sla->slaService?->airlineSla?->service_id, [36, 56, 38, 57, 37, 53, 75]);
+        $slas = $slas->filter(function ($sla) use($excludedServices){
+            return !in_array($sla->slaService?->airlineSla?->service_id, $excludedServices);
         });
     
         Log::info("📋 Starting SLA repack", [
@@ -5074,19 +5075,20 @@ class StaffWatchController extends Controller
     public function reassignSpecificRowsToNewSequences($airportId, $date, $department)
     {
         $fromRows = [300, 495, 494, 493, 491, 497, 496, 498, 490];
-        // Override rows based on department
-        if ($department && is_array($department)) {
+        $excludedServices = json_decode($this->rosterSetting->exclude_services, true) ?? [];
 
-            if (in_array(75, $department)) {
-                $fromRows = [492];
-            }
-            if (in_array(37, $department)) {
-                $fromRows = array_unique(array_merge($fromRows, [499]));
-            }
-            if (in_array(75, $department) && in_array(37, $department)) {
-                $fromRows = [492, 499];
-            }
-        }
+        // if ($department && is_array($department)) {
+
+        //     if (in_array(75, $department)) {
+        //         $fromRows = [492];
+        //     }
+        //     if (in_array(37, $department)) {
+        //         $fromRows = array_unique(array_merge($fromRows, [499]));
+        //     }
+        //     if (in_array(75, $department) && in_array(37, $department)) {
+        //         $fromRows = [492, 499];
+        //     }
+        // }
         $unassignedSequences = StaffSequence::with(['slaService.airlineSla.services']) // Assuming 'terminal' relation gives terminal_name
             ->whereNull('employee_id')
             ->where('airport_id', $airportId)
@@ -5123,7 +5125,8 @@ class StaffWatchController extends Controller
 
             $assigned = false;
             // Check if this is a 75 department LoFo
-            $isLoFo75 = optional($sequence->slaService->airlineSla)->service_id == 75;
+            // $isLoFo75 = optional($sequence->slaService->airlineSla)->service_id == 75;
+            $isLoFo75 =  in_array(optional($sequence->slaService->airlineSla)->service_id, $excludedServices);
 
             $assigned = false;
 
@@ -5355,33 +5358,34 @@ class StaffWatchController extends Controller
 
     public function fitLeftData($airportId, $date, $department)
     {
-        $maxOverlap = 5; // minutes
+        $maxOverlap = $this->rosterSetting->allowed_overlapping_minutes ?? 0; // minutes
         $maxRowDuration = 480; // minutes
         $maxGapToFit = 60; // minutes
         $rows = [300, 490, 491, 493, 494, 495, 496, 497, 498];
+        $excludedServices = json_decode($this->rosterSetting->exclude_services, true) ?? [];
 
 
-        // Override rows based on department
-        if ($department && is_array($department)) {
-            // If department contains 75, include row 492
-            if (in_array(75, $department)) {
-                $rows = [492]; // or replace only relevant mapping if needed
-            }
+        // // Override rows based on department
+        // if ($department && is_array($department)) {
+        //     // If department contains 75, include row 492
+        //     if (in_array(75, $department)) {
+        //         $rows = [492]; // or replace only relevant mapping if needed
+        //     }
 
-            // If department contains 37, include row 499
-            if (in_array(37, $department)) {
-                // If already replaced with 492 and need both
-                $rows = array_unique(array_merge($rows, [499]));
+        //     // If department contains 37, include row 499
+        //     if (in_array(37, $department)) {
+        //         // If already replaced with 492 and need both
+        //         $rows = array_unique(array_merge($rows, [499]));
 
-                // If exclusive to 37, use only 499:
-                // $rows = [499];
-            }
+        //         // If exclusive to 37, use only 499:
+        //         // $rows = [499];
+        //     }
 
-            // Optional: If both present, override everything
-            if (in_array(75, $department) && in_array(37, $department)) {
-                $rows = [492, 499];
-            }
-        }
+        //     // Optional: If both present, override everything
+        //     if (in_array(75, $department) && in_array(37, $department)) {
+        //         $rows = [492, 499];
+        //     }
+        // }
 
         $leftData = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
@@ -5425,6 +5429,14 @@ class StaffWatchController extends Controller
         }
 
         foreach ($leftData as $left) {
+            $serviceId = optional($left->slaService->airlineSla)->service_id;
+            // Log::info(optional($left->slaService->airlineSla)->service_id);
+            // Log::info(in_array($serviceId, $excludedServices));
+            if (in_array($serviceId, $excludedServices)) {
+                $left->row = 498;
+                $left->save();
+                break;
+            }
             if (!$left->sla_time_in || !$left->sla_time_out) continue;
 
             $leftStart = Carbon::parse($left->sla_time_in);
