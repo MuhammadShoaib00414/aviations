@@ -209,6 +209,56 @@
                 });
             });
         });
+        document.addEventListener('DOMContentLoaded', function () {
+  const scrollTopBtn  = document.getElementById('kt_scrolltop');
+  const scrollDownBtn = document.getElementById('kt_scrolldown');
+  const buttons = [scrollTopBtn, scrollDownBtn];
+
+  // The actual scroller for the page (works cross-browser)
+  const scroller = document.scrollingElement || document.documentElement;
+
+  function setButtonsVisible(visible) {
+    const v = visible ? 'flex' : 'none';
+    buttons.forEach(b => { if (b) b.style.display = v; });
+  }
+
+  function isWindowScrollable() {
+    // >1 avoids off-by-one due to rounding
+    return (scroller.scrollHeight - scroller.clientHeight) > 1;
+  }
+
+  function updateButtons() {
+    setButtonsVisible(isWindowScrollable());
+  }
+
+  // Initial checks (run twice: after DOM ready and after full load)
+  updateButtons();
+  window.addEventListener('load', updateButtons);
+
+  // Recalculate on viewport changes
+  window.addEventListener('resize', updateButtons);
+  window.addEventListener('orientationchange', updateButtons);
+
+  // If you use Bootstrap tabs, re-check on tab switch
+  document.addEventListener('shown.bs.tab', updateButtons);
+  document.addEventListener('hidden.bs.tab', updateButtons);
+
+  // Watch for content size changes (expanding/collapsing sections, AJAX, tab swaps)
+  const ro = new ResizeObserver(updateButtons);
+  ro.observe(document.body);
+
+  // (Optional) If your app injects/removes DOM nodes, this catches structure changes
+  const mo = new MutationObserver(updateButtons);
+  mo.observe(document.body, { childList: true, subtree: true, attributes: true, characterData: false });
+
+  // Scroll handlers
+  scrollDownBtn?.addEventListener('click', function () {
+    window.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' });
+  });
+  scrollTopBtn?.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
     </script>
     <script src="{{ asset('assets/js/custom/autologout/autologout.js') }}"></script>
     <script>
