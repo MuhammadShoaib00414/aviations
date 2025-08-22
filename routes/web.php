@@ -857,6 +857,7 @@ Route::middleware(['authenticate.both'])->group(function () {
                 // Roster Setting Route
                 Route::get('/Roster-Setting', [RosterSettingController::class, 'index'])->name('roster.settings.index');
                 Route::post('/Roster-Setting-Store', [RosterSettingController::class, 'store'])->name('roster.settings.store');
+                Route::get('/Roster-Setting-Fetch', [RosterSettingController::class, 'fetch'])->name('roster.settings.fetch');
 
 
 
