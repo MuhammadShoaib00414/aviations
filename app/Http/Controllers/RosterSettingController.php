@@ -50,7 +50,7 @@ class RosterSettingController extends Controller
         $setting->allowed_overlapping_minutes = $request->allowed_overlapping == 'yes' ? $request->allowed_overlapping_minutes : 0;
         $setting->exclude_services = $request->exclude_service_id ? json_encode($request->exclude_service_id) : null;
         $setting->single_line_services = $request->single_line_service_id ? json_encode($request->single_line_service_id) : null;
-        $setting->assigned_services = $request->assigned_services ? $request->assigned_services : null;
+        $setting->assigned_services = $request->assigned_service_id ? $request->assigned_service_id : null;
         $setting->save();
 
         Flasher::addSuccess('Roster settings updated');
