@@ -3,45 +3,192 @@
         Roster Setting
     @endsection
     @include('pages.apps.inner-navbar')
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
+    <form id="roster-setting-form" method="post">
+        @csrf
+        <div class="row">
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Allowed Gap</label>
+                <input type="number" value="{{ $setting->allowed_gap ?? '' }}" name="allowed_gap" id="allowed_gap"
+                    class="input rounded h-25px">
+            </div>
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Minimum Duty Hours</label>
+                <input type="number" value="{{ $setting->minimum_duty_hours ?? '' }}" name="minimum_duty_hours"
+                    id="minimum_duty_hours" class="input rounded h-25px">
+            </div>
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Maximum Duty Hours</label>
+                <input type="number" value="{{ $setting->maximum_duty_hours ?? '' }}" name="maximum_duty_hours"
+                    id="maximum_duty_hours" class="input rounded h-25px">
+            </div>
 
-    <div class="row">
-        <div class="col-lg-3 col-sm-6 mt-6">
-            <label class="fs-7 mb-0 ms-2" for="">Allowed SLA Gap</label>
-            <input name="" id="" class="input rounded h-25px">
-        </div>
-        <div class="col-lg-3 col-sm-6 mt-6">
-            <label class="fs-7 mb-0 ms-2" for="">Total Duty Hours</label>
-            <input name="" id="" class="input rounded h-25px">
-        </div>
-        <div class="col-lg-3 col-sm-6 mt-6">
-            <label class="fs-7 mb-0 ms-2" for="">Overlapping Minutes</label>
-            <input name="" id="" class="input rounded h-25px">
-        </div>
-        <div class="col-lg-3 col-sm-6 mt-6">
+            {{-- <div class="col-lg-3 col-sm-6 mt-6">
             <label class="fs-7 mb-0 ms-2" for="">Extra Terminal Time</label>
             <input name="" id="" class="input rounded h-25px">
-        </div>
-        <div class="col-lg-3 col-sm-6 mt-6">
-            <label class="fs-7 mb-0 ms-2" for="">Break Time</label>
-            <input name="" id="" class="input rounded h-25px">
-        </div>
-        <div class="col-lg-3 col-sm-6 mt-6">
-            <label class="fs-7 mb-0 ms-2" for="">Allowed Overlapping</label>
-            <div class="d-flex" style="gap:15px;">
-                <div class="d-flex">
-                    <input class="h-25px" id="" name="contractor" type="radio" value="yes">
-                    <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">Yes</label>
+        </div> --}}
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Break Time</label>
+                <input name="break_time" value="{{ $setting->break_time ?? '' }}" id="break_time"
+                    class="input rounded h-25px">
+            </div>
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Allowed Overlapping</label>
+                <div class="d-flex" style="gap:15px;">
+                    <div class="d-flex">
+                        <input class="h-25px" id="allowed_overlapping_yes" name="allowed_overlapping" type="radio"
+                            value="yes" {{ $setting?->allowed_overlapping == 'yes' ? 'checked' : '' }}>
+                        <label for="allowed_overlapping_yes"
+                            class="form-check-label bg-transparent mt-2 ms-1 fs-5">Yes</label>
+                    </div>
+                    <div class="d-flex">
+                        <input class="h-25px" id="allowed_overlapping_no" name="allowed_overlapping" type="radio"
+                            value="no" {{ $setting?->allowed_overlapping == 'no' ? 'checked' : '' }}>
+                        <label for="allowed_overlapping_no"
+                            class="form-check-label bg-transparent mt-2 ms-1 fs-5">No</label>
+                    </div>
                 </div>
-                <div class="d-flex">
-                    <input class="h-25px" id="" name="contractor" type="radio" value="no">
-                    <label for="" class="form-check-label bg-transparent mt-2 ms-1 fs-5">No</label>
+
+            </div>
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Overlapping Minutes</label>
+                <input type="number" value="{{ $setting->allowed_overlapping_minutes ?? '' }}"
+                    name="allowed_overlapping_minutes" id="allowed_overlapping_minutes" class="input rounded h-25px">
+            </div>
+
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Exclude Services</label>
+                <select autocomplete="off" class="input rounded h-25px" id="exclude_service_id"
+                    name="exclude_service_id[]" data-allow-clear="true" data-close-on-select="false"
+                    data-placeholder="Select Service" multiple="multiple">
+                    <option value="select-all">Select all</option>
+                    @foreach ($services as $service)
+                        <option value="{{ $service->id }}"
+                            {{ in_array($service->id, json_decode($setting?->exclude_services, true) ?? []) ? 'selected' : '' }}>
+                            {{ $service->abbr }}</option>
+                    @endforeach
+
+                </select>
+            </div>
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Single Line Services</label>
+                <select autocomplete="off" class="input rounded h-25px" id="single_line_service_id"
+                    name="single_line_service_id[]" data-allow-clear="true" data-close-on-select="false"
+                    data-placeholder="Select Service" multiple="multiple">
+                    <option value="select-all">Select all</option>
+                    @foreach ($services as $service)
+                        <option value="{{ $service->id }}"
+                            {{ in_array($service->id, json_decode($setting?->single_line_services, true) ?? []) ? 'selected' : '' }}>
+                            {{ $service->abbr }}</option>
+                    @endforeach
+
+                </select>
+            </div>
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Assigned Services</label>
+                <select autocomplete="off" class="input rounded h-25px" id="assigned_service_id"
+                    name="assigned_service_id">
+                    <option value="">Select Service</option>
+                    @foreach ($services as $service)
+                        <option value="{{ $service->id }}"
+                            {{ $service->id == $setting?->assigned_services ? 'selected' : '' }}>
+                            {{ $service->abbr }}</option>
+                    @endforeach
+
+                </select>
+            </div>
+            <div class="col mt-6">
+                <div class="float-end">
+                    <button
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                            class="fa-save fa-solid"></i></button>
                 </div>
             </div>
-        </div>
-        <div class="col mt-6">
-            <div class="float-end">
-                <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i class="fa-save fa-solid"></i></button>
-            </div>
-        </div>
-    </div>
+    </form>
+
+    @push('scripts')
+        <script>
+            $(document).ready(function() {
+                function MultiSelect2(element) {
+                    $(element).select2({
+                        dropdownAutoWidth: true,
+                        closeOnSelect: false,
+                        templateSelection: function(data) {
+                            if (data.id === 'select-all') return data.text; // don't show × for select-all
+                            return data.text;
+                        }
+                    });
+
+                    $(element).on('select2:select', function(e) {
+                        const selectedValue = e.params.data.id;
+                        const $select = $(this);
+
+                        if (selectedValue === "select-all") {
+                            $select.find('option').not(':selected').not('[value="select-all"]').prop('selected',
+                                true);
+                            $select.trigger('change');
+                            $select.select2("close");
+                        }
+                    });
+
+                    $(element).on('change', function() {
+                        const $select = $(this);
+                        const allOptions = $select.find('option:not([value="select-all"])');
+                        const selectedOptions = $select.find('option:not([value="select-all"]):selected')
+                            .length;
+                        const allSelected = selectedOptions === allOptions.length;
+
+                        if (allSelected) {
+                            $select.find('option[value="select-all"]').prop('selected', true).text(
+                                "Select All");
+                        } else {
+                            $select.find('option[value="select-all"]').prop('selected', false).text(
+                                "Select All");
+                        }
+
+                        const anyOptionUnselected = allOptions.toArray().some(option => !option.selected);
+                        if (anyOptionUnselected) {
+                            $select.find('option[value="select-all"]').prop('selected', false).text(
+                                "Select All");
+                        }
+
+                        // Show count like "3 selected"
+                        if (selectedOptions > 0) {
+                            $select.next('span.select2').find('ul').html(
+                                `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                            );
+                        } else {
+                            $select.next('span.select2').find('ul').html('');
+                        }
+                    });
+                }
+
+                MultiSelect2('#exclude_service_id')
+                MultiSelect2('#single_line_service_id')
+                $('#assigned_service_id').select2()
+                $('#roster-setting-form').on('submit', function(e) {
+                    e.preventDefault();
+                    let formData = new FormData(this);
+
+                    $.ajax({
+                        url: "{{ route('hr.roster.settings.store') }}",
+                        method: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(response) {
+                            $('#flash-message-container').html(response.flasher);
+                        },
+                        error: function(xhr) {
+                            $('#response-message').text('Something went wrong.').css('color',
+                                'red');
+                        }
+                    });
+                });
+            })
+        </script>
+    @endpush
 </x-default-layout>

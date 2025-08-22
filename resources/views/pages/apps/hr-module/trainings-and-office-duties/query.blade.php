@@ -586,21 +586,23 @@
                                 name: 'actual_time_out'
                             },
                             {
+                                data: 'created_by',
+                                name: 'created_by'
+                            },
+                            {
                                 data: 'created_at',
                                 name: 'created_at'
                             },
+
                             {
-                                data: 'created_by',
-                                name: 'created_by'
+                                data: 'updated_by',
+                                name: 'updated_by'
                             },
                             {
                                 data: 'updated_at',
                                 name: 'updated_at'
                             },
-                            {
-                                data: 'updated_by',
-                                name: 'updated_by'
-                            },
+
                             {
                                 data: null,
                                 render: function(data, type, row) {
