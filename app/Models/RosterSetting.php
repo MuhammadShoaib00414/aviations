@@ -16,6 +16,7 @@ class RosterSetting extends Model
         'maximum_duty_hours',
         'allowed_overlapping',
         'allowed_overlapping_minutes',
+        'exclude_services',
         'created_at',
         'updated_at'
     ];

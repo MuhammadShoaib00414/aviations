@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\Service;
 use App\Models\RosterSetting;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
@@ -13,7 +14,8 @@ class RosterSettingController extends Controller
     {
 
         $setting = RosterSetting::first();
-        return view('pages.apps.hr-module.RosterSetting.index', compact('setting'));
+        $services = Service::orderBy('abbr', 'asc')->get();
+        return view('pages.apps.hr-module.RosterSetting.index', compact('setting', 'services'));
     }
 
     public function store(Request $request)
@@ -22,6 +24,7 @@ class RosterSettingController extends Controller
         $validation = Validator::make($request->all(), [
             'allowed_gap' => 'nullable|numeric',
             'break_time' => 'nullable|numeric',
+            'service_id' => 'nullable|array',
             'minimum_duty_hours' => 'nullable|numeric',
             'maximum_duty_hours' => 'nullable|numeric',
             'allowed_overlapping_minutes' => 'nullable|numeric',
@@ -45,6 +48,7 @@ class RosterSettingController extends Controller
         $setting->maximum_duty_hours = $request->maximum_duty_hours;
         $setting->allowed_overlapping = $request->allowed_overlapping;
         $setting->allowed_overlapping_minutes = $request->allowed_overlapping == 'yes' ? $request->allowed_overlapping_minutes : 0;
+        $setting->exclude_services = $request->service_id ? json_encode($request->service_id) : null;
         $setting->save();
 
         Flasher::addSuccess('Roster settings updated');
