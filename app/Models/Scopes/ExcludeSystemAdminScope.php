@@ -14,7 +14,9 @@ class ExcludeSystemAdminScope implements Scope
      */
     public function apply(Builder $builder, Model $model): void
     {
-        if (!Auth::user()->hasRole('System Admin')) {
+        $user = Auth::user();
+        $isSystemAdmin = $user->roles()->where('name', 'like', 'System Admin%')->exists();
+        if (!$isSystemAdmin) {
             $builder->whereHas('user', function ($query) {
                 $query->where('type', '!=', 'System Admin');
             });

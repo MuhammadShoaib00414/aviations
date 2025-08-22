@@ -29,7 +29,11 @@
             </li>
         @endcan
 
-        @if (\Auth::user()->hasRole('System Admin'))
+        @php
+            $user = \Auth::user();
+            $isSystemAdmin = $user->roles()->where('name', 'like', 'System Admin%')->exists();
+        @endphp
+        @if ($isSystemAdmin)
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#PermissionSettings" data-bs-toggle="tab"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-3 text-dark rounded border-0">
@@ -143,5 +147,5 @@
             }
         });
     </script>
-   
+
 </x-default-layout>
