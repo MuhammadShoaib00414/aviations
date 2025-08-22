@@ -7139,6 +7139,7 @@ class StaffWatchController extends Controller
         $lofos = StaffSequence::with('slaService.airlineSla')
             ->whereNull('employee_id')
             ->whereNotNull('sla_id')
+            ->where('row',498)
             ->when($department, function ($query) use ($department) {
                 $query->whereHas('slaService.airlineSla', function ($q) use ($department) {
                     $q->whereIn('service_id', $department);
