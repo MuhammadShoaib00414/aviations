@@ -80,7 +80,7 @@
                                     <td>
                                         {{ $template->template_name }}
                                     </td>
-                                    <td class="w-50">{{ $template->role->name }}</td>
+                                    <td class="w-50">{{ $template->role?->name }}</td>
                                     <td class="text-center">
                                         <div class="btn-group btn-group-sm" role="group">
                                             @can('Main Dashboard Edit')

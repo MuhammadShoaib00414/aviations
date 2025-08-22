@@ -33,8 +33,8 @@ class AdminFlightNumberController extends Controller
             'path' => $request->path(),
         ]);
 
-        $role = Role::findByName('Super Admin');
-        $permissions = $role->permissions;
+        // $role = Role::findByName('Super Admin');
+        // $permissions = $role?->permissions;
 
         try {
             if ($request->ajax()) {

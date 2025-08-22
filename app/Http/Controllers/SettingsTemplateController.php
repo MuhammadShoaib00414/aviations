@@ -202,8 +202,8 @@ class SettingsTemplateController extends Controller
                 $oldUser = User::where('email', $oldRoleEmail)->first();
                 if ($oldUser) {
                     $oldEmployee = Employee::where('user_id', $oldUser->id)->first();
-                    $oldEmployee->delete();
-                    $oldUser->delete();
+                    $oldEmployee?->delete();
+                    $oldUser?->delete();
                 }
 
                 if ($oldRole) {
