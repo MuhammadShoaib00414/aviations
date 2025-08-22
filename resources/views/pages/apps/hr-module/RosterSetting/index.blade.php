@@ -58,23 +58,53 @@
                 <input type="number" value="{{ $setting->allowed_overlapping_minutes ?? '' }}"
                     name="allowed_overlapping_minutes" id="allowed_overlapping_minutes" class="input rounded h-25px">
             </div>
+
             <div class="col-lg-3 col-sm-6 mt-6">
                 <label class="fs-7 mb-0 ms-2" for="">Exclude Services</label>
-                <select autocomplete="off" class="input rounded h-25px" id="service_id" name="service_id[]"
-                    data-allow-clear="true" data-close-on-select="false" data-placeholder="Select Service"
-                    multiple="multiple">
+                <select autocomplete="off" class="input rounded h-25px" id="exclude_service_id"
+                    name="exclude_service_id[]" data-allow-clear="true" data-close-on-select="false"
+                    data-placeholder="Select Service" multiple="multiple">
                     <option value="select-all">Select all</option>
                     @foreach ($services as $service)
-                        <option value="{{ $service->id }}" {{ in_array($service->id, json_decode($setting?->exclude_services, true) ?? []) ? 'selected' : '' }}>{{ $service->abbr }}</option>
+                        <option value="{{ $service->id }}"
+                            {{ in_array($service->id, json_decode($setting?->exclude_services, true) ?? []) ? 'selected' : '' }}>
+                            {{ $service->abbr }}</option>
                     @endforeach
 
                 </select>
-                <div class="col mt-6">
-                    <div class="float-end">
-                        <button
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
-                                class="fa-save fa-solid"></i></button>
-                    </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Single Line Services</label>
+                <select autocomplete="off" class="input rounded h-25px" id="single_line_service_id"
+                    name="single_line_service_id[]" data-allow-clear="true" data-close-on-select="false"
+                    data-placeholder="Select Service" multiple="multiple">
+                    <option value="select-all">Select all</option>
+                    @foreach ($services as $service)
+                        <option value="{{ $service->id }}"
+                            {{ in_array($service->id, json_decode($setting?->single_line_services, true) ?? []) ? 'selected' : '' }}>
+                            {{ $service->abbr }}</option>
+                    @endforeach
+
+                </select>
+            </div>
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Assigned Services</label>
+                <select autocomplete="off" class="input rounded h-25px" id="assigned_service_id"
+                    name="assigned_service_id">
+                    <option value="">Select Service</option>
+                    @foreach ($services as $service)
+                        <option value="{{ $service->id }}"
+                            {{ $service->id == $setting?->assigned_services ? 'selected' : '' }}>
+                            {{ $service->abbr }}</option>
+                    @endforeach
+
+                </select>
+            </div>
+            <div class="col mt-6">
+                <div class="float-end">
+                    <button
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i
+                            class="fa-save fa-solid"></i></button>
                 </div>
             </div>
     </form>
@@ -136,7 +166,9 @@
                     });
                 }
 
-                MultiSelect2('#service_id')
+                MultiSelect2('#exclude_service_id')
+                MultiSelect2('#single_line_service_id')
+                $('#assigned_service_id').select2()
                 $('#roster-setting-form').on('submit', function(e) {
                     e.preventDefault();
                     let formData = new FormData(this);
@@ -152,7 +184,7 @@
                         },
                         error: function(xhr) {
                             $('#response-message').text('Something went wrong.').css('color',
-                            'red');
+                                'red');
                         }
                     });
                 });

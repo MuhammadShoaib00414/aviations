@@ -17,6 +17,8 @@ class RosterSetting extends Model
         'allowed_overlapping',
         'allowed_overlapping_minutes',
         'exclude_services',
+        'single_line_services',
+        'assigned_services',
         'created_at',
         'updated_at'
     ];
