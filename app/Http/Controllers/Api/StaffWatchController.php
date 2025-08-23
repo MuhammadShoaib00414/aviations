@@ -1329,6 +1329,7 @@ class StaffWatchController extends Controller
         if ($roster_services) {
             $i = 0;
             $lastEmpId = null;
+            $encryptedMap = [];
             foreach ($roster_services as $roster_service) {
                 if ($roster_service->employee_id) {
                     if ($roster_service->employee_id !== $lastEmpId) {
@@ -1460,13 +1461,23 @@ class StaffWatchController extends Controller
                     $abbr    = 'bg-none';
                     $display = '';
                 }
+
+                if ($roster_service->employee_id) {
+                    if (!isset($encryptedMap[$roster_service->employee_id])) {
+                        $encryptedMap[$roster_service->employee_id] = Crypt::encrypt($roster_service->employee_id);
+                    }
+                    $encryptedEmployeeId = $encryptedMap[$roster_service->employee_id];
+                } else {
+                    $encryptedEmployeeId = null;
+                }
+
                 if ($roster_service->employee_id != 0 && $roster_service->employee_id != '') {
 
                     $context = 'context-menu-three';
                     $isEmployee = 1;
                     $row_id = $roster_service->employee_id;
                     $line_type = 'item-employee';
-                    $employee_link = "<a  target='_blank' href='".route('hr.profile.user', ["id" => Crypt::encrypt($roster_service->employee_id), "source" => 'service_tab'])."'>
+                    $employee_link = "<a  target='_blank' href='".route('hr.profile.user', ["id" => $encryptedEmployeeId, "source" => 'service_tab'])."'>
                                 <i class='fa fa-user'></i>
                                 </a>";
                 } else {
