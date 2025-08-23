@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\AircraftType;
 use DB;
 use Auth;
 use Carbon\Carbon;
@@ -5358,6 +5359,9 @@ class AirlineController extends Controller
                 ->where('airline_id', $id)
                 ->get();
 
+            $airline_Aircrafts = AircraftType::where('airline_id', $id)->get();
+
+
 
             // Get Save Serives in Sla
 
@@ -5404,6 +5408,7 @@ class AirlineController extends Controller
                     'engines' => $engines,
                     'master_aircraft_types' => $master_aircraft_types,
                     'mapping_airline_airports' => $mapping_airline_airports,
+                    'airline_Aircrafts' => $airline_Aircrafts,
                     //                    'save_service' => $save_service,
                 ]
             );
