@@ -1498,3 +1498,6 @@ div.dataTables_wrapper .bottom .dataTables_length {
 .StaffListTab .tableStandard td {
     padding: 3px 8px !important;
 }
+ #ticketTable_wrapper .dataTables_length {
+            padding-right: 0.75rem !important;
+        }

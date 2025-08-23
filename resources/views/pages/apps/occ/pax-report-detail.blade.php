@@ -31,7 +31,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Operations</a></li>
-                <li><a href="#" aria-current="page">Pax Report</a></li>
+                <li><a  href="{{url('Pax-report')}}" aria-current="page">Pax Report</a></li>
                 <li><a href="#">Details</a></li>
             </ul>
         </div>

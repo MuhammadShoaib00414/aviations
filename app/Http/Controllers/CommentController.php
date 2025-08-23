@@ -310,14 +310,14 @@ class CommentController extends Controller
                 ->addColumn('document', function ($row) {
                     if ($row->document) {
                         $docs = json_decode($row->document, true);
-                        $btn = '<button class="btn btn-sm btn-primary viewDocBtn" data-docs=\''.json_encode($docs).'\'>View</button>';
+                        $btn = '<button class="blueBtn rounded w-70px viewDocBtn" data-docs=\''.json_encode($docs).'\'>View</button>';
                         return $btn;
                     }
                     return 'No Document';
                 })
                 ->addColumn('action', function ($row) {
                     return '
-                    <button class="btn btn-sm btn-danger deleteTicketBtn" data-id="'.$row->id.'">Delete</button>
+                    <button class="deleteBtn w-70px rounded deleteTicketBtn" data-id="'.$row->id.'">Delete</button>
                 ';
                 })
                 ->rawColumns(['document', 'action'])
