@@ -100,6 +100,16 @@
 
                 </select>
             </div>
+            <div class="col-lg-3 col-sm-6 mt-6">
+                <label class="fs-7 mb-0 ms-2" for="">Break Type</label>
+                <select autocomplete="off" class="input rounded h-25px" id="break_type"
+                    name="break_type">
+                    <option value="">Select Break Type</option>
+                    <option value="shortest" {{ $setting->break_type == 'shortest' ? 'selected' : '' }}>Shortest</option>
+                    <option value="most_isolated" {{ $setting->break_type == 'most_isolated' ? 'selected' : '' }}>Most Isolated</option>
+
+                </select>
+            </div>
             <div class="col mt-6">
                 <div class="float-end">
                     <button
@@ -169,6 +179,7 @@
                 MultiSelect2('#exclude_service_id')
                 MultiSelect2('#single_line_service_id')
                 $('#assigned_service_id').select2()
+                $('#break_type').select2()
                 $('#roster-setting-form').on('submit', function(e) {
                     e.preventDefault();
                     let formData = new FormData(this);

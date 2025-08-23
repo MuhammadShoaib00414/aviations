@@ -19,6 +19,7 @@ class RosterSetting extends Model
         'exclude_services',
         'single_line_services',
         'assigned_services',
+        'break_type	',
         'created_at',
         'updated_at'
     ];

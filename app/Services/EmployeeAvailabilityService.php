@@ -104,7 +104,7 @@ class EmployeeAvailabilityService
                 0
             ],
             "group" => "<span class='tooltip-wrapper' tabindex='0'><a {$group} class='color-green' target='_blank' href="
-                . route('hr.profile.user', Crypt::encrypt($employeeId)) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', Crypt::encrypt($employeeId)) . "'>
+                . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
                                 <button class='tooltip-trigger'>i</button>
@@ -157,7 +157,7 @@ class EmployeeAvailabilityService
                         0
                     ],
                     "group" => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href="
-                        . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+                        . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . ">{$employee_name}</a>",
                     'className' => "leave",
                     'content' => "<div class='row fw-flight-item' 
                                         data-location='{$airport_name}' 
@@ -214,7 +214,7 @@ class EmployeeAvailabilityService
                             0
                         ],
                         "group" => " <span class='tooltip-wrapper' tabindex='0'><a {$group} class='color-green' target='_blank' href="
-                            . route('hr.profile.user', Crypt::encrypt($employeeId)) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', Crypt::encrypt($employeeId)) . "'>
+                            . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
                                 <button class='tooltip-trigger'>i</button>
