@@ -62,16 +62,16 @@
                         </div>
                         <div class="col-sm-2 mt-3">
                             <label class="mb-0 ps-2">Staff <span style="color: red">*</span></label>
-                            <select name="employee_id[]" id="employeeSelect" data-close-on-select="true"
-                                data-control="select2"
+                            <select name="employee_id[]" id="employeeSelect"
                                 class="employeeSelect input rounded h-25px border border-dark fs-8 border-opacity-50"
                                 data-placeholder="Select Staff" multiple="multiple">
-                                <option value="" selected disabled></option>
+                                {{-- <option value="select-all">Select All</option> --}}
+
                             </select>
                         </div>
                         <div class="col-sm-2 mt-3">
                             <div class="d-flex justify-content-between">
-                                <label class="mb-0 ps-2">Condition <span style="color: red">*</span></label>
+                                <label class="mb-0 ps-2">Condition </label>
                                 @can('Condition Create')
                                     <div class="d-flex align-items-center mt-n2">
                                         <button class="button bg-transparent border-0 pe-0" data-bs-toggle="modal"
@@ -131,15 +131,15 @@
                                 id="name">
                         </div>
                         <div class="col-sm-2 mt-3">
-                            <label class="mb-0 ps-2">Flights</label>
+                            <label class="mb-0 ps-2">Flight Numbers</label>
                             <select name="flight[]" id="flight" autocomplete="off" data-control="select2"
                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                 <option value="" selected>SELECT</option>
-                                @foreach ($flights as $flight)
+                                {{-- @foreach ($flights as $flight)
                                     <option value="{{ $flight->id }}">
                                         {{ $flight->flight_info }}
                                     </option>
-                                @endforeach
+                                @endforeach --}}
                             </select>
                         </div>
                         <div class="col-sm-2 mt-3">
@@ -298,32 +298,7 @@
             // When airline selection changes
             $('#airline').on('change', function() {
                 const selectedAirlineId = $(this).val();
-                const flightSelect = $('#flight');
 
-                // Clear current options
-                flightSelect.empty().append('<option value="" selected>SELECT</option>');
-
-                if (selectedAirlineId) {
-                    // Filter flights for selected airline
-                    const filteredFlights = airlineFlightsMap[selectedAirlineId] || [];
-
-                    // Add filtered flights to dropdown
-                    filteredFlights.forEach(flight => {
-                        flightSelect.append(
-                            `<option value="${flight.id}">${flight.flight_info}</option>`
-                        );
-                    });
-                } else {
-                    // Show all flights if no airline selected
-                    allFlights.forEach(flight => {
-                        flightSelect.append(
-                            `<option value="${flight.id}">${flight.flight_info}</option>`
-                        );
-                    });
-                }
-
-                // Trigger Select2 update
-                flightSelect.trigger('change');
             });
 
             // Trigger initial change in case an airline is pre-selected
@@ -531,23 +506,29 @@
                     }
                 });
             });
+
+            $('#employeeSelect').select2({
+                dropdownAutoWidth: true,
+                closeOnSelect: false
+            });
+
             $('#employeeSelect').on('change', function() {
                 const $select = $(this);
                 const allOptions = $select.find('option:not([value="select-all"])');
                 const selectedOptions = $select.val()?.length || 0;
                 const allSelected = selectedOptions === allOptions.length;
 
-                if (allSelected) {
-                    $select.find('option[value="select-all"]').prop('selected', true).text("Unselect All");
-                } else {
-                    $select.find('option[value="select-all"]').prop('selected', false).text("Select All");
-                }
+                $select.find('option[value="select-all"]')
+                    .prop('selected', allSelected)
+                    .text(allSelected ? "Unselect All" : "Select All");
 
                 if (selectedOptions > 0) {
                     $select.next('span.select2').find('ul').html(
-                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`);
+                        `<li class="select2-selection__choice">${selectedOptions} selected</li>`
+                    );
                 }
             });
+
             $('#airline').on('change', function() {
                 const airlineId = document.getElementById('airline').value;
                 const airportId = document.getElementById('handling_airport').value;
@@ -567,6 +548,9 @@
 
                         })
                         .catch(error => console.error("Error fetching SLA data:", error));
+
+
+                    loadFlight();
                 }
             });
             $('#sla_id').on('change', function() {
@@ -868,9 +852,12 @@
                 // Validate airport
                 var airportId = airportSelect.val();
                 if (!airportId) {
-                    airportSelect.addClass('input-error');
-                    airportSelect.after(
-                        '<div class="airport-error error-message">Airport is required.</div>');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Validation Error', // Title
+                        'Airport is required.' // Message
+                    );
+
                     return;
                 }
 
@@ -879,7 +866,7 @@
                 var selectedStaff = [];
 
                 staffSelects.each(function() {
-                    
+
                     $(this).find('option:selected').each(function() {
                         var $option = $(this);
                         var staffId = $option.val();
@@ -907,9 +894,11 @@
 
                 // Validate at least one staff selected
                 if (selectedStaff.length === 0) {
-                    staffSelects.first().addClass('input-error');
-                    staffSelects.first().after(
-                        '<div class="error-message">At least one staff is required.</div>');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Validation Error', // Title
+                        'At least one staff is required.' // Message
+                    );
                     return;
                 }
 
@@ -928,6 +917,19 @@
                 var slaName = slaSelect.find('option:selected').text();
                 if (slaName == 'SELECT') slaName = '';
 
+                if (!conditionId && !slaId) {
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Validation Error', // Title
+                        'Either Condition or SLA is required' // Message
+                    );
+                    return;
+
+
+                }
+
+
+
                 var remarks = $(this).closest('.data-row').find('input[name="remarks[]"]').val();
 
                 var airlineSelect = $(this).closest('.data-row').find('select[name="airline_id"]');
@@ -943,12 +945,24 @@
                 var time_in = $(this).closest('.data-row').find('input[name="time_in[]"]').val();
                 var time_out = $(this).closest('.data-row').find('input[name="time_out[]"]').val();
 
+                if (!time_in && !time_out) {
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Validation Error', // Title
+                        'Start Time  and End Time  are required.' // Message
+                    );
+                    return;
+                }
+
                 // Get selected dates
                 var selectedDates = $('#multiDatePicker').val();
                 if (!selectedDates) {
-                    $('#multiDatePicker').addClass('input-error');
-                    $('#multiDatePicker').after(
-                        '<div class="error-message">Please select at least one date.</div>');
+                    renderFlasher(
+                        'error', // Type (success/error/warning/info)
+                        'Validation Error', // Title
+                        'Please select at least one date.' // Message
+                    );
+
                     return;
                 }
                 selectedDates = selectedDates.split(',');
@@ -996,7 +1010,7 @@
                             <span class="d-none">x</span>
                         </i></button></td>
                 </tr>
-            `;
+                      `;
 
                         $('#previewTable tbody').append(previewRow);
 
@@ -1190,18 +1204,54 @@
 
                     // Update the employees dropdown
                     let employeeDropdown = $('select[name="employee_id[]"]');
+                    // var firstOption = $('select[name="employee_id[]"] option:first');
                     // console.log(employeeDropdown);
                     employeeDropdown.empty(); // Clear the dropdown
-                    employeeDropdown.append('<option>SELECT</option>'); // Add default option
+                    // employeeDropdown.append(
+                    //     '<option value="select-all">Select All</option>'); // Add default option
 
                     $.each(response.employees, function(key, employee) {
-                        employeeDropdown.append('<option value="' + employee.id + '" data-airport="' +
+                        employeeDropdown.append('<option value="' + employee.id +
+                            '" data-airport="' +
                             employee.user.airport.iata_code + '" data-name="' + employee
                             .first_name + ' ' + employee.last_name + '">' + employee.user
                             .airport.iata_code + ' - ' + employee.first_name + ' ' + employee
                             .last_name + '</option>');
                     });
 
+                }
+            });
+        }
+
+
+
+        function loadFlight() {
+            let airportId = $('#handling_airport').val();
+            let airlineId = $('#airline').val();
+
+            $.ajax({
+                url: '{{ route('admin.getFlightByAirportAndAirline') }}', 
+                type: 'GET',
+                data: {
+                    airport_id: airportId,
+                    airline_id: airlineId,
+                },
+                success: function(response) {
+                    let flightNumberDropDown = $('#flight');
+                    flightNumberDropDown.empty().append('<option value="" selected>SELECT</option>');
+
+                    $.each(response.flights, function(key, flight) {
+                        let depCode = flight?.departure_airport?.iata_code || 'N/A';
+                        let arrCode = flight?.arrival_airport?.iata_code || 'N/A';
+
+                        flightNumberDropDown.append(
+                            '<option value="' + flight.id + '">' +
+                            flight.flight_info + ' (' + depCode + '-' + arrCode + ')' +
+                            '</option>'
+                        );
+                    });
+
+                    flightNumberDropDown.trigger('change');
                 }
             });
         }

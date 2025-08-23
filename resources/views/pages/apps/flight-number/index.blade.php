@@ -772,6 +772,10 @@
                             url: "{{ route('admin.airline.flight-number.delete', ['id' => ':Id']) }}"
                                 .replace(':Id', Id),
                             type: 'DELETE',
+                            data: {
+                                module: "Operation",
+
+                            },
                             headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
@@ -930,6 +934,7 @@
 
                     if (flag == true) {
                         var requestData = {
+                            module: "Operation",
                             airline_id: airline_id,
                             departure_airport_id: departure_airport,
                             arrival_airport_id: arrival_airport,
@@ -1078,6 +1083,7 @@
                 $(document).on("submit", "#updateFlightNumberForm", function(e) {
                     e.preventDefault();
                     var flag = true;
+
                     var id = $("#e_id").val();
                     var flight_type_id = $("#e_flight_type_id").val();
                     var flight_type_name = $("#e_flight_type_name").val() ?? "";
@@ -1094,6 +1100,7 @@
                     if (flag == true) {
                         var requestData = {
                             id: id,
+                            module: "Operation",
                             airline_id: airline_id,
                             departure_airport_id: departure_airport,
                             arrival_airport_id: arrival_airport,

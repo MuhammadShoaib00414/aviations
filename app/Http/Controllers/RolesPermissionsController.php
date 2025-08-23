@@ -24,7 +24,9 @@ class RolesPermissionsController extends Controller
         // ::with('role', 'permission')->
         $roles = Role::whereNotNull('role_level');
 
-        if (!Auth::user()->hasRole('System Admin')) {
+        $user = Auth::user();
+        $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
+        if (!$isSystemAdmin) {
             $roles->where('name', '!=', 'System Admin');
         }
 

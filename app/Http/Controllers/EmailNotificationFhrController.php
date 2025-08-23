@@ -164,24 +164,20 @@ class EmailNotificationFhrController extends Controller
                     'created_by_time' => now(),
                 ]);
             }
+        }
+        
+        foreach ($request->airpot_ids as $item) {
+            if (!is_array($item)) continue;
 
+            $airport_id = key($item);
+            $email = current($item);
 
+            $airport = Airport::find($airport_id);
 
-
-
-            foreach ($request->airpot_ids as $item) {
-                if (!is_array($item)) continue;
-
-                $airport_id = key($item);
-                $email = current($item);
-
-                $airport = Airport::find($airport_id);
-
-                $CreatedValue[] = [
-                    'key' => $airport != null ? $airport->iata_code : '',
-                    'value' => $email,
-                ];
-            }
+            $CreatedValue[] = [
+                'key' => $airport != null ? $airport->iata_code : '',
+                'value' => $email,
+            ];
         }
 
         $CreatedValue[] = ['key' => 'ATA Minutes', 'value' => $request->filled('atd_minutes') ? $request->atd_minutes : 'N/A'];
