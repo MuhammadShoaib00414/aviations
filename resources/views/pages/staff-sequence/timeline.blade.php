@@ -606,7 +606,9 @@
                             var inputDate = $(".dateFilter").val();
                             var airlines = '';
                             var airport = jQuery('#airport').val();
-                            customMethod(inputDate, airlines, airport);
+                            var group_id = jQuery('#group_id').val();
+
+                            customMethod(inputDate, airlines, airport, group_id);
                             // toastr.success("Success", response.message, 'Success');
                             renderFlasher(
                                 'success', // Type (success/error/warning/info)
@@ -844,7 +846,9 @@
                             var inputDate = $(".dateFilter").val();
                             var airlines = '';
                             var airport = jQuery('#airport').val();
-                            customMethod(inputDate, airlines, airport);
+                            var group_id = jQuery('#group_id').val();
+
+                            customMethod(inputDate, airlines, airport, group_id);
                             $('#loader').hide();
                         },
                         error: function(xhr, status, error) {
@@ -2022,7 +2026,9 @@
                                 let inputDate = $(".dateFilter").val();
                                 let airlines = $("#airline").val();
                                 let airport = $("#airport").val();
-                                customMethod(inputDate, airlines, airport);
+                                var group_id = jQuery('#group_id').val();
+
+                                customMethod(inputDate, airlines, airport,group_id);
                                 toastr.success("Success", `${response.message}`, 'Success');
                                 $('#loader').hide();
                             }
