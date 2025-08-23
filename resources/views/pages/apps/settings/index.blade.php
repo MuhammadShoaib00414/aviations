@@ -31,7 +31,7 @@
 
         @php
             $user = \Auth::user();
-            $isSystemAdmin = $user->roles()->where('name', 'like', 'System Admin%')->exists();
+            $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
         @endphp
         @if ($isSystemAdmin)
             <li class="nav-item-inner" role="presentation">
@@ -119,8 +119,11 @@
                 @include('pages.apps.settings.companysettings')
             </div>
         @endcan
-
-        @if (\Auth::user()->hasRole('System Admin'))
+        @php
+            $user = \Auth::user();
+            $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
+        @endphp
+         @if ($isSystemAdmin)
             <div class="tab-pane fade" id="PermissionSettings">
                 @include('pages.apps.settings.permissionSetting', ['permissionData' => $permissionData])
             </div>

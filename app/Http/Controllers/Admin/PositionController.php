@@ -36,7 +36,9 @@ class PositionController extends Controller
         $roles = ModelsRole::whereNotNull('role_level')->orderBy('name');
         //         $roles = DB::table('hrm_roles')->select('id', 'name')->get();
 
-        if (!Auth::user()->hasRole('System Admin')) {
+        $user = Auth::user();
+        $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
+        if (!$isSystemAdmin) {
             $roles->where('name', '!=', 'System Admin');
         }
 
@@ -61,9 +63,12 @@ class PositionController extends Controller
         //        $roles = DB::table('hrm_roles')->select('id', 'name')->get();
         $roles = ModelsRole::whereNotNull('role_level')->orderBy('name', 'asc');
 
-        if (!Auth::user()->hasRole('System Admin')) {
+        $user = Auth::user();
+        $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
+        if (!$isSystemAdmin) {
             $roles->where('name', '!=', 'System Admin');
         }
+
 
         $roles = $roles->get();
 

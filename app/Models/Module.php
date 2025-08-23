@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 // use Spatie\Permission\Contracts\Permission;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -58,8 +59,10 @@ class Module extends Model
     public function permissions()
     {
         $query = $this->hasMany(Permission::class, 'module_id', 'id');
+        $user = Auth::user();
+        $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
 
-        if (!auth()->user()->hasRole('System Admin')) {
+        if (!$isSystemAdmin) {
             $query->where('is_show', 1);
         }
 
@@ -69,8 +72,10 @@ class Module extends Model
     public function permission()
     {
         $query = $this->hasOne(Permission::class, 'module_id', 'id');
+        $user = Auth::user();
+        $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
 
-        if (!auth()->user()->hasRole('System Admin')) {
+        if (!$isSystemAdmin) {
             $query->where('is_show', 1);
         }
 

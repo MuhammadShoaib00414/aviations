@@ -35,11 +35,17 @@ class SettingsTemplateController extends Controller
         $permissionData = $this->clientPermission();
 
         $query = SettingsTemplate::with('role')->latest();
-        if (!auth()->user()->hasRole('System Admin')) {
+
+        $user = Auth::user();
+        $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
+        
+
+        if (!$isSystemAdmin) {
             $query->whereDoesntHave('role', function ($q) {
                 $q->where('name', 'System Admin');
             });
         }
+        
         $templates = $query->get();
 
         $logo = ClientConfiguration::first();
@@ -274,7 +280,9 @@ class SettingsTemplateController extends Controller
         $usedRoleIds = SettingsTemplate::pluck('role_id')->toArray();
         $filteredRoles = ModelsRole::whereNotNull('role_level');
 
-        if (!Auth::user()->hasRole('System Admin')) {
+        $user = Auth::user();
+        $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
+        if (!$isSystemAdmin) {
             $filteredRoles->where('name', '!=', 'System Admin');
         }
 
@@ -422,7 +430,9 @@ class SettingsTemplateController extends Controller
         $usedRoleIds = SettingsTemplate::pluck('role_id')->toArray();
         $filteredRoles = ModelsRole::whereNotNull('role_level');
 
-        if (!Auth::user()->hasRole('System Admin')) {
+        $user = Auth::user();
+        $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
+        if (!$isSystemAdmin) {
             $filteredRoles->where('name', '!=', 'System Admin');
         }
 
