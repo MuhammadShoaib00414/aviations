@@ -713,6 +713,12 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::put('/comments-assign/{id}', [CommentController::class, 'update'])->name('comments.assign.update');
         Route::delete('/comments-assign/{id}/delete', [CommentController::class, 'destroy'])->name('comments.destroy');
 
+
+        Route::get('/tickets/data', [CommentController::class, 'getTicketsData']);
+        Route::get('/ticket-open', [CommentController::class, 'openTicket'])->name('openTicket');
+        Route::post('/tickets/store', [CommentController::class, 'storeTicket'])->name('ticket.store');
+        Route::get('/tickets/{id}', [CommentController::class, 'deleteTicket'])->name('tickets.destroy');
+
         Route::post('/equipment-types', [EquipmentsController::class, 'store']);
         Route::get('/equipment-types', [EquipmentsController::class, 'getEquipmentTypes']);
         Route::put('/equipment-types/{id}', [EquipmentsController::class, 'updatetype']);
@@ -1002,6 +1008,8 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('upload-aircraft', [AircraftController::class, 'uploadAircraft']);
             Route::post('aircraft-imports', [AircraftController::class, 'storeUploadAircraft']);
+
+            Route::post('/aircraft-codes', [AircraftController::class, 'storeSetData'])->name('aircraft-codes.store');
 
 
 

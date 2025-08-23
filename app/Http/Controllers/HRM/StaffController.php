@@ -134,7 +134,8 @@ class StaffController extends Controller
             'address',
             'designation_id',
             'staff_no',
-            'work_type'
+            'work_type',
+            'gender'
 
         ])
             ->with([
@@ -196,7 +197,7 @@ class StaffController extends Controller
             $leave_data = "{$used_leave_days}/{$annual_leave}";
 
 
-            $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender != null && $employee->gender->name === 'Female' ? 'female.jpg' : 'male.jpg')));
+            $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender != null && $employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')));
 
             $picture = "
             <span class='theme-avtar'>
@@ -3577,7 +3578,7 @@ class StaffController extends Controller
                 $startDate = $logo->bid_start_date;
                 $endDate = $logo->bid_end_date;
                 $current = Carbon::now();
-                
+
                 $start = Carbon::parse($startDate);
                 $end = Carbon::parse($endDate);
 
