@@ -4109,7 +4109,7 @@ class StaffWatchController extends Controller
         // $this->repackSlasFromTRC($airportId, $date, [37]);
         // $this->updateShortRowsTo498($airportId, $date);
         // $this->rowForEachSla($airportId, $date, $department);
-        if (empty($department)) {
+        // if (empty($department)) {
             // Case 1: No department provided → Run twice
             // 1st run: Normal (null department)
             $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id);
@@ -4125,10 +4125,10 @@ class StaffWatchController extends Controller
             // $this->fitLeftData($airportId, $date, $department);
             // $this->updateShortRowsTo498($airportId, $date);
             // $this->rowForEachSla($airportId, $date, $department);
-        } else {
-            // Case 2: Department provided → Normal single run
-            $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id);
-        }
+        // } else {
+        //     // Case 2: Department provided → Normal single run
+        //     $this->staffSequenceAutoAssign($airportId, $date, $employeeSLAs, $flightGroup, $airline_id);
+        // }
         // }
 
     }
