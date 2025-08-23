@@ -1480,7 +1480,7 @@ class StaffWatchController extends Controller
                     $isEmployee = 1;
                     $row_id = $roster_service->employee_id;
                     $line_type = 'item-employee';
-                    $employee_link = "<a  target='_blank' href='".route('hr.profile.user', ["id" => $encryptedEmployeeId, "source" => 'service_tab'])."'>
+                    $employee_link = "<a  target='_blank' href='" . route('hr.profile.user', ["id" => $encryptedEmployeeId, "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>";
                 } else {
@@ -4154,6 +4154,7 @@ class StaffWatchController extends Controller
         $assigned_services = $this->rosterSetting->assigned_services ?? 0;
         $this->allowedOverlappSla($airportId, $date, [$assigned_services]);
         // $this->rearrangeRowsBySlaTimeIn($airportId, $date, $employeeSLAs);
+        $this->rearrangeRowsSequentially($airportId, $date, $employeeSLAs);
 
         // $this->fitLeftData($airportId, $date, $department);
         // $this->updateShortRowsTo498($airportId, $date);
@@ -4165,6 +4166,116 @@ class StaffWatchController extends Controller
         // }
 
     }
+    
+    public function rearrangeRowsSequentially($airportId, $date, $department = null)
+{
+    try {
+        Log::info("🔧 Starting rearrangeRowsSequentially", [
+            'airport_id' => $airportId,
+            'date' => $date,
+            'department' => $department
+        ]);
+
+        // Get all rows except overflow row (498) and sort by current row number
+        $rows = StaffSequence::where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->whereNotNull('row')
+            ->where('row', '!=', 498)
+            ->when($department, function ($query) use ($department) {
+                $query->whereHas('slaService.airlineSla', function ($q) use ($department) {
+                    $q->whereIn('service_id', $department);
+                });
+            })
+            ->orderBy('row')
+            ->orderBy('sla_time_in')
+            ->get()
+            ->groupBy('row');
+
+        Log::info("📊 Current row distribution", [
+            'total_rows' => $rows->count(),
+            'row_numbers' => $rows->keys()->sort()->values()->toArray(),
+            'total_slas' => $rows->sum->count()
+        ]);
+
+        if ($rows->isEmpty()) {
+            Log::info("ℹ️ No rows found to rearrange");
+            return response()->json([
+                'success' => true,
+                'message' => 'No rows found to rearrange'
+            ]);
+        }
+
+        $currentRowNumber = 1;
+        $reassignmentLog = [];
+        $rowsToUpdate = [];
+
+        // Process rows in order of their current row number
+        foreach ($rows->keys()->sort() as $oldRowNumber) {
+            $slasInRow = $rows[$oldRowNumber];
+
+            if ($oldRowNumber != $currentRowNumber) {
+                Log::info("🔄 Renumbering row", [
+                    'from_row' => $oldRowNumber,
+                    'to_row' => $currentRowNumber,
+                    'sla_count' => $slasInRow->count(),
+                    'sla_ids' => $slasInRow->pluck('id')->toArray()
+                ]);
+
+                $reassignmentLog[] = [
+                    'from' => $oldRowNumber,
+                    'to' => $currentRowNumber,
+                    'sla_count' => $slasInRow->count()
+                ];
+            }
+
+            // Collect all SLAs that need to be updated
+            foreach ($slasInRow as $sla) {
+                $rowsToUpdate[] = [
+                    'id' => $sla->id,
+                    'old_row' => $sla->row,
+                    'new_row' => $currentRowNumber
+                ];
+            }
+
+            $currentRowNumber++;
+        }
+
+        // Perform bulk update
+        $updatedCount = 0;
+        foreach ($rowsToUpdate as $update) {
+            if ($update['old_row'] != $update['new_row']) {
+                StaffSequence::where('id', $update['id'])
+                    ->update(['row' => $update['new_row']]);
+                $updatedCount++;
+            }
+        }
+
+        Log::info("✅ Row rearrangement completed", [
+            'total_rows_after' => $currentRowNumber - 1,
+            'slas_updated' => $updatedCount,
+            'reassignments' => $reassignmentLog
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Rows rearranged sequentially',
+            'total_rows' => $currentRowNumber - 1,
+            'slas_updated' => $updatedCount,
+            'reassignments' => $reassignmentLog
+        ]);
+
+    } catch (\Exception $e) {
+        Log::error("❌ Error in rearrangeRowsSequentially", [
+            'error' => $e->getMessage(),
+            'trace' => $e->getTraceAsString()
+        ]);
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Error rearranging rows: ' . $e->getMessage()
+        ], 500);
+    }
+}
     public function assignShiftToStaffSequence($airportId, $date, $department, $airline_id)
     {
         $shifts = Shift::where('status', 1)->get();
@@ -4681,14 +4792,14 @@ class StaffWatchController extends Controller
         $ignoredRows = [498];
 
         $singleLineSlas = json_decode($singleLineSlas);
-
+        $lastRow = StaffSequence::where('airport_id', $airportId)
+            ->whereDate('date', $date)
+            ->whereNotIn('row', $ignoredRows)
+            ->max('row');
+        $newRowStart = $lastRow + 1;
         foreach ($singleLineSlas as $singleLine) {
             // $singleLine[];
-            $lastRow = StaffSequence::where('airport_id', $airportId)
-                ->whereDate('date', $date)
-                ->whereNotIn('row', $ignoredRows)
-                ->max('row');
-            $newRowStart = $lastRow + 1;
+
 
             $slas = StaffSequence::where('airport_id', $airportId)
                 ->whereDate('date', $date)
@@ -5560,14 +5671,14 @@ class StaffWatchController extends Controller
         // $this->rowForlofo($airportId, $date);
         // // $this->moveLofosToOneRow($airportId, $date, $department);
         // // // $this->informationSlaBar($airportId, $date);
+
+        $this->makingBreakTime($airportId, $date, $department);
+        $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
         if (!$flightGroup) {
             // $this->fitLeftData($airportId, $date, $department);
             // $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
             // $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
         }
-        $this->makingBreakTime($airportId, $date, $department);
-        $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
-
         // $this->generateTravelTimeForRows($airportId, $date, $department);
 
         $this->generateBreaksForRows($airportId, $date, $department);
@@ -5781,7 +5892,7 @@ class StaffWatchController extends Controller
     {
         $fromRows = [498];
         $excludedServices = json_decode($this->rosterSetting->exclude_services, true) ?? [];
-    
+
         $unassignedSequences = StaffSequence::with(['slaService.airlineSla.services'])
             ->whereNull('employee_id')
             ->where('airport_id', $airportId)
@@ -5790,9 +5901,9 @@ class StaffWatchController extends Controller
             ->whereNotNull('sla_id')
             ->orderBy('sla_time_in')
             ->get();
-    
+
         $ignoredRows = [498];
-    
+
         $lastRow = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotIn('row', $ignoredRows)
@@ -5805,11 +5916,11 @@ class StaffWatchController extends Controller
         $minTotalRowDuration = $this->rosterSetting->minimum_duty_hours ?? 0;
         $maxTotalRowDuration = $this->rosterSetting->maximum_duty_hours ?? 0;
         $minTerminalSwitchGap = 15;
-    
+
         $rowAssignments = [];
         $rowTerminals = [];
         $flightGroups = [];
-    
+
         // Group SLAs by flight number first
         foreach ($unassignedSequences as $sequence) {
             $flightNumber = $sequence->flight_no;
@@ -5820,14 +5931,14 @@ class StaffWatchController extends Controller
                 $flightGroups['NO_FLIGHT'][] = $sequence;
             }
         }
-    
+
         // Sort flight groups by earliest SLA time
         foreach ($flightGroups as $flightNumber => $sequences) {
             usort($flightGroups[$flightNumber], function ($a, $b) {
                 return Carbon::parse($a->sla_time_in) <=> Carbon::parse($b->sla_time_in);
             });
         }
-    
+
         // Process flight groups in order of earliest starting time
         $allFlights = array_keys($flightGroups);
         usort($allFlights, function ($a, $b) use ($flightGroups) {
@@ -5835,67 +5946,67 @@ class StaffWatchController extends Controller
             $bFirst = Carbon::parse($flightGroups[$b][0]->sla_time_in);
             return $aFirst <=> $bFirst;
         });
-    
+
         foreach ($allFlights as $flightNumber) {
             $sequences = $flightGroups[$flightNumber];
-            
+
             foreach ($sequences as $sequence) {
                 $sequenceStart = Carbon::parse($sequence->sla_time_in);
                 $sequenceEnd = Carbon::parse($sequence->sla_time_out);
                 $currentTerminal = optional($sequence)->terminal_name ?? null;
                 $isLoFo75 = in_array(optional($sequence->slaService->airlineSla)->service_id, $excludedServices);
-    
+
                 if ($isLoFo75) {
                     continue;
                 }
-    
+
                 $assigned = false;
-    
+
                 // FIRST PRIORITY: Try to assign to existing row with same flight
                 for ($row = $startingRow; $row <= $currentRow; $row++) {
                     if (!isset($rowAssignments[$row]) || empty($rowAssignments[$row])) {
                         continue;
                     }
-    
+
                     $slasInRow = $rowAssignments[$row];
                     $hasSameFlight = collect($slasInRow)->contains(function ($sla) use ($flightNumber) {
                         return $sla->flight_no === $flightNumber;
                     });
-    
+
                     if ($hasSameFlight) {
                         $lastSla = end($slasInRow);
                         $lastEnd = Carbon::parse($lastSla->sla_time_out);
                         $lastTerminal = $rowTerminals[$row]['last_terminal'];
                         $terminalSwitchCount = $rowTerminals[$row]['switch_count'];
-    
+
                         $gap = $lastEnd->diffInMinutes($sequenceStart, false);
                         $firstStart = Carbon::parse($slasInRow[0]->sla_time_in);
                         $newTotalDuration = $sequenceEnd->diffInMinutes($firstStart);
-    
+
                         $isSwitchingTerminal = $lastTerminal !== $currentTerminal;
-    
+
                         // Apply rules for same-flight assignment
                         if ($isSwitchingTerminal && $terminalSwitchCount >= 1) {
                             continue;
                         }
-    
+
                         if ($isSwitchingTerminal && $gap < $minTerminalSwitchGap) {
                             continue;
                         }
-    
+
                         if ($gap < -$allowedOverlap || $gap > $maxAllowedGap || $newTotalDuration > $maxTotalRowDuration) {
                             continue;
                         }
-    
+
                         // Valid assignment to same flight row
                         $rowAssignments[$row][] = $sequence;
                         $rowTerminals[$row]['last_terminal'] = $currentTerminal;
-    
+
                         if ($isSwitchingTerminal) {
                             $rowTerminals[$row]['switch_count']++;
                             $rowTerminals[$row]['terminal_history'][] = $currentTerminal;
                         }
-    
+
                         $assigned = true;
                         Log::info("✅ Same flight assignment", [
                             'flight' => $flightNumber,
@@ -5906,12 +6017,12 @@ class StaffWatchController extends Controller
                         break;
                     }
                 }
-    
+
                 // SECOND PRIORITY: Try to assign to any compatible row (time-wise)
                 if (!$assigned) {
                     for ($row = $startingRow; $row <= $currentRow; $row++) {
                         $slasInRow = $rowAssignments[$row] ?? [];
-    
+
                         if (empty($slasInRow)) {
                             // Empty row
                             $rowAssignments[$row][] = $sequence;
@@ -5932,33 +6043,33 @@ class StaffWatchController extends Controller
                             $lastEnd = Carbon::parse(end($slasInRow)->sla_time_out);
                             $lastTerminal = $rowTerminals[$row]['last_terminal'];
                             $terminalSwitchCount = $rowTerminals[$row]['switch_count'];
-    
+
                             $gap = $lastEnd->diffInMinutes($sequenceStart, false);
                             $newTotalDuration = $sequenceEnd->diffInMinutes($firstStart);
-    
+
                             $isSwitchingTerminal = $lastTerminal !== $currentTerminal;
-    
+
                             if ($isSwitchingTerminal && $terminalSwitchCount >= 1) {
                                 continue;
                             }
-    
+
                             if ($isSwitchingTerminal && $gap < $minTerminalSwitchGap) {
                                 continue;
                             }
-    
+
                             if ($gap < -$allowedOverlap || $gap > $maxAllowedGap || $newTotalDuration > $maxTotalRowDuration) {
                                 continue;
                             }
-    
+
                             // Valid assignment to compatible row
                             $rowAssignments[$row][] = $sequence;
                             $rowTerminals[$row]['last_terminal'] = $currentTerminal;
-    
+
                             if ($isSwitchingTerminal) {
                                 $rowTerminals[$row]['switch_count']++;
                                 $rowTerminals[$row]['terminal_history'][] = $currentTerminal;
                             }
-    
+
                             $assigned = true;
                             Log::info("✅ Compatible row assignment", [
                                 'flight' => $flightNumber,
@@ -5970,7 +6081,7 @@ class StaffWatchController extends Controller
                         }
                     }
                 }
-    
+
                 // THIRD PRIORITY: Create new row if no compatible row found
                 if (!$assigned) {
                     $currentRow++;
@@ -5988,14 +6099,14 @@ class StaffWatchController extends Controller
                 }
             }
         }
-    
+
         // Finalize rows (only those with duration ≥ 3 hours and ≤ 9 hours)
         $finalAssignedCount = 0;
         foreach ($rowAssignments as $row => $sequences) {
             $firstStart = Carbon::parse($sequences[0]->sla_time_in);
             $lastEnd   = Carbon::parse(end($sequences)->sla_time_out);
             $totalDuration = $lastEnd->diffInMinutes($firstStart);
-    
+
             if ($totalDuration >= $minTotalRowDuration && $totalDuration <= $maxTotalRowDuration) {
                 foreach ($sequences as $sequence) {
                     $sequence->row = $row;
@@ -6018,7 +6129,7 @@ class StaffWatchController extends Controller
                 ]);
             }
         }
-    
+
         return response()->json([
             'message' => "SLAs assigned with flight-wise priority",
             'assigned_count' => $finalAssignedCount,
@@ -7798,11 +7909,11 @@ class StaffWatchController extends Controller
         $rows = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotNull('row')
-            ->when($department, function ($query) use ($department) {
-                $query->whereHas('slaService.airlineSla', function ($q) use ($department) {
-                    $q->whereIn('service_id', $department);
-                });
-            })
+            // ->when($department, function ($query) use ($department) {
+            //     $query->whereHas('slaService.airlineSla', function ($q) use ($department) {
+            //         $q->whereIn('service_id', $department);
+            //     });
+            // })
             ->whereNotIn('row', [498])
             // ->whereHas('shift', function ($query) {
             //     $query->where('shift_name', '!=', 'Temp_shift');
@@ -7858,7 +7969,7 @@ class StaffWatchController extends Controller
                 $breakStart = $currentEnd;
                 $breakEnd = $nextStart;
                 // ->copy()->addMinute(); // adds 1 minute
-                if ($workTillNow <= 360 && $gap >= 25) {
+                if ($workTillNow <= 360 && $gap >= $breakTime-5) {
                     $breakStart = $nextStart->copy()->subMinutes($breakTime);
                     $nextSla = $slas->firstWhere('sla_time_in', $nextStart->toDateTimeString());
                     StaffSequence::create([
