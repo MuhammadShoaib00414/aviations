@@ -40,7 +40,7 @@
         @csrf
         <div class="row">
             <div class="col-12 text-center">
-                <img src="{{ image('logo/logo_client.png') }}" class="img-fluid mb-10 w-150px">
+                <img src="{{ asset('storage/uploads/sample/mainIcon.png') }}" class="img-fluid mb-10 w-150px">
             </div>
         </div>
         <div class="card">
