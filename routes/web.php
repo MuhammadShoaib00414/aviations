@@ -857,6 +857,7 @@ Route::middleware(['authenticate.both'])->group(function () {
                 // Roster Setting Route
                 Route::get('/Roster-Setting', [RosterSettingController::class, 'index'])->name('roster.settings.index');
                 Route::post('/Roster-Setting-Store', [RosterSettingController::class, 'store'])->name('roster.settings.store');
+                Route::get('/Roster-Setting-Fetch', [RosterSettingController::class, 'fetch'])->name('roster.settings.fetch');
 
 
 
@@ -1636,6 +1637,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('roster-data', [RosterController::class, 'indexData'])->name('roster.data');
 
             Route::get('/get-employees-by-airport', [RosterController::class, 'getEmployeesByAirport'])->name('getEmployeesByAirport');
+            Route::get('/get-flights-by-airport-and-airline', [RosterController::class, 'getFlightNumber'])->name('getFlightByAirportAndAirline');
 
             Route::get('/staff-roster-list', [RosterController::class, 'StaffRosterList'])->name('staff-roster-list');
             Route::get('/get-employee-off-days', [RosterController::class, 'getOffDays'])->name('get-employee-off-days');
