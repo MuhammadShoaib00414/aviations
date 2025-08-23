@@ -78,7 +78,8 @@ class RosterController extends Controller
         ]);
 
 
-        $listData = RosterServiceClient::with(['shift', 'airline'])
+        $listData = RosterServiceClient::where('roster_service_employee.airport_id', $request->airport)
+            ->with(['shift', 'airline'])
             ->leftJoin('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
             ->leftJoin('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
             ->leftJoin('positions', 'hrm_employees.designation_id', '=', 'positions.id')
@@ -1798,6 +1799,25 @@ class RosterController extends Controller
 
         return response()->json(['employees' => $employees]);
     }
+
+    public function getFlightNumber(Request $request)
+    {
+        $flights = Flight::select('id', 'flight_info', 'airline_id', 'departure_airport_id', 'arrival_airport_id')
+            ->where('airline_id', $request->airline_id)
+            ->when($request->filled('airport_id'), function ($q) use ($request) {
+                $q->where(function ($q) use ($request) {
+                    $q->where('departure_airport_id', $request->airport_id)
+                        ->orWhere('arrival_airport_id', $request->airport_id);
+                });
+            })
+            ->with(['airline', 'departureAirport', 'arrivalAirport'])
+
+            ->orderBy('flight_info')
+            ->get();
+
+
+        return response()->json(['flights' => $flights]);
+    }
     // public function getEmployeesByAirport(Request $request)
     // {
     //     $employees = Employee::with([
@@ -1989,7 +2009,7 @@ class RosterController extends Controller
                 $employee = \App\Models\Employee::find($empId);
                 $userId = $employee->user_id;
                 $departmentId = $employee->department_id;
-                
+
                 RosterServiceClient::create([
                     'employee_id' => $empId,
                     'condition_id' => $request->condition_id[$index],

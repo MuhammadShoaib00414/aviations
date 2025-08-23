@@ -25,7 +25,7 @@ class FlightNumberController extends Controller
                 $airlineId = $request->input('airline_id');
                 $data = FlightNumber::with('airline', 'departureAirport', 'arrivalAirport', 'flightType')
                     ->where('airline_id', $airlineId);
-                    
+
 
                 $data = $data->get();
 
@@ -199,13 +199,18 @@ class FlightNumberController extends Controller
                     ['key' => 'Flight type', 'value' =>  $flightType ? $flightType->code : 'N/A'],
                 ];
 
-                $module = Module::where('name', 'Airline Detail Flight Numbers')->first();
+                $module = null;
+                if ($request->filled('module') && $request->module == 'Operation') {
+                    $module = Module::where('name', 'Flight Numbers')->first();
+                } else if ($request->filled('module') && $request->module == 'Admin') {
+                    $module = Module::where('name', 'Airline Detail Flight Numbers')->first();
+                }
 
 
 
                 SaveUserActivity(
                     [
-                        'moduleId' =>  $module->id,
+                        'moduleId' =>  $module->id ?? null,
                         'action' =>  'Created',
                         'createdValue' =>  $CreatedValue,
                         'name' =>  $flight_info ? $flight_info : 'N/A',
@@ -411,7 +416,12 @@ class FlightNumberController extends Controller
 
 
                 if (!empty($changedValues)) {
-                    $module = Module::where('name', 'Airline Detail Flight Numbers')->first();
+                    $module = null;
+                    if ($request->filled('module') && $request->module == 'Operation') {
+                        $module = Module::where('name', 'Flight Numbers')->first();
+                    } else if ($request->filled('module') && $request->module == 'Admin') {
+                        $module = Module::where('name', 'Airline Detail Flight Numbers')->first();
+                    }
 
 
                     $previousValues = [];
@@ -431,7 +441,7 @@ class FlightNumberController extends Controller
 
                     SaveUserActivity(
                         [
-                            'moduleId' =>  $module->id,
+                            'moduleId' =>  $module->id ?? null,
                             'action' =>  'Updated',
                             'createdValue' =>  $previousValues,
                             'updatedValue' =>   $updatedValues,
@@ -484,7 +494,7 @@ class FlightNumberController extends Controller
         }
     }
 
-    public function delete($id)
+    public function delete($id, Request $request)
     {
         $msg    =   "";
         $reply  =   0;
@@ -498,11 +508,15 @@ class FlightNumberController extends Controller
 
                 // Save User Activity Here
 
-                $module = Module::where('name', 'Airline Detail Flight Numbers')->first();
-
+                $module = null;
+                if ($request->filled('module') && $request->module == 'Operation') {
+                    $module = Module::where('name', 'Flight Numbers')->first();
+                } else if ($request->filled('module') && $request->module == 'Admin') {
+                    $module = Module::where('name', 'Airline Detail Flight Numbers')->first();
+                }
                 SaveUserActivity(
                     [
-                        'moduleId' =>  $module->id,
+                        'moduleId' =>  $module->id ?? null,
                         'action' =>  'Deleted',
                         'name' =>  $FlightNumber->flight_info,
                         'airlineId' => $FlightNumber->airline_id,

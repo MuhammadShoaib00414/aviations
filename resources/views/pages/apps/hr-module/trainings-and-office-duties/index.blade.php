@@ -70,6 +70,21 @@
         <div class="tab-content">
             @can('Office Dutie List View')
                 <div class="tab-pane fade show active" id="List" role="tabpanel" aria-labelledby="flightsTab-tab">
+                    <ul class="nav nav-tabs nav-line-tabs ps-6" role="tablist">
+
+
+                        @foreach ($handling_airlines as $i => $airport)
+                            <li class="nav-item-inner cursor-pointer ms-2" role="presentation">
+                                <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2 text-dark border-0 position-relative filter-airport {{ $i == 0 ? 'active' : '' }}"
+                                    role="tab" aria-selected="false" data-id="{{ $airport->id }}">
+                                    {{ $airport->iata_code }}
+                                    <span class="underline"></span>
+                                </a>
+                            </li>
+                        @endforeach
+
+
+                    </ul>
                     <div class="row">
                         <div class="col">
                             @can('Office Dutie Create')
@@ -119,10 +134,14 @@
                             <thead class="text-center h-20px">
                                 <tr>
                                     <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">No</th>
-                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Staff No</th>
-                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">First Name</th>
-                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Last Name</th>
-                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Position</th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Staff No
+                                    </th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">First Name
+                                    </th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Last Name
+                                    </th>
+                                    <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Position
+                                    </th>
                                     <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Cost Center
                                     </th>
                                     <th class="px-5 align-middle text-nowrap" nowrap="nowrap" rowspan="2">Company</th>
@@ -344,8 +363,18 @@
                         getEquipmentDetails();
                     }
                 });
+                $(document).on('click', '.filter-airport', function() {
+                    var airportId = $(this).data('id'); // Get airport ID
+
+                    $('.filter-airport, .nav-link.subNav').removeClass('active').attr('aria-selected', 'false');
+
+                    $(this).addClass('active').attr('aria-selected', 'true');
+
+                    getEquipmentDetails(); // Call function
+                });
 
                 function getEquipmentDetails() {
+                    let airportId = $('a.subNav.active').data('id');
                     if ($.fn.DataTable.isDataTable('#rosterTable')) {
                         $('#rosterTable').DataTable().destroy();
                     }
@@ -369,7 +398,12 @@
                             const $scrollBody = $tableWrapper.find('.dataTables_scrollBody').first();
                             enableHorizontalScrollOnDrag($scrollBody);
                         },
-                        ajax: "{{ route('searchListReport') }}",
+                        ajax: {
+                            url: "{{ route('searchListReport') }}",
+                            data: {
+                                airport: airportId,
+                            }
+                        },
                         order: [
                             [2, 'asc']
                         ],
