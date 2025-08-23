@@ -713,6 +713,12 @@ Route::middleware(['authenticate.both'])->group(function () {
         Route::put('/comments-assign/{id}', [CommentController::class, 'update'])->name('comments.assign.update');
         Route::delete('/comments-assign/{id}/delete', [CommentController::class, 'destroy'])->name('comments.destroy');
 
+
+        Route::get('/tickets/data', [CommentController::class, 'getTicketsData']);
+        Route::get('/ticket-open', [CommentController::class, 'openTicket'])->name('openTicket');
+        Route::post('/tickets/store', [CommentController::class, 'storeTicket'])->name('ticket.store');
+        Route::get('/tickets/{id}', [CommentController::class, 'deleteTicket'])->name('tickets.destroy');
+
         Route::post('/equipment-types', [EquipmentsController::class, 'store']);
         Route::get('/equipment-types', [EquipmentsController::class, 'getEquipmentTypes']);
         Route::put('/equipment-types/{id}', [EquipmentsController::class, 'updatetype']);
@@ -857,6 +863,7 @@ Route::middleware(['authenticate.both'])->group(function () {
                 // Roster Setting Route
                 Route::get('/Roster-Setting', [RosterSettingController::class, 'index'])->name('roster.settings.index');
                 Route::post('/Roster-Setting-Store', [RosterSettingController::class, 'store'])->name('roster.settings.store');
+                Route::get('/Roster-Setting-Fetch', [RosterSettingController::class, 'fetch'])->name('roster.settings.fetch');
 
 
 
@@ -1003,6 +1010,8 @@ Route::middleware(['authenticate.both'])->group(function () {
 
             Route::get('upload-aircraft', [AircraftController::class, 'uploadAircraft']);
             Route::post('aircraft-imports', [AircraftController::class, 'storeUploadAircraft']);
+
+            Route::post('/aircraft-codes', [AircraftController::class, 'storeSetData'])->name('aircraft-codes.store');
 
 
 
@@ -1636,6 +1645,7 @@ Route::middleware(['authenticate.both'])->group(function () {
             Route::get('roster-data', [RosterController::class, 'indexData'])->name('roster.data');
 
             Route::get('/get-employees-by-airport', [RosterController::class, 'getEmployeesByAirport'])->name('getEmployeesByAirport');
+            Route::get('/get-flights-by-airport-and-airline', [RosterController::class, 'getFlightNumber'])->name('getFlightByAirportAndAirline');
 
             Route::get('/staff-roster-list', [RosterController::class, 'StaffRosterList'])->name('staff-roster-list');
             Route::get('/get-employee-off-days', [RosterController::class, 'getOffDays'])->name('get-employee-off-days');

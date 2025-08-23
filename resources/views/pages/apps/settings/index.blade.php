@@ -29,7 +29,11 @@
             </li>
         @endcan
 
-        @if (\Auth::user()->hasRole('System Admin'))
+        @php
+            $user = \Auth::user();
+            $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
+        @endphp
+        @if ($isSystemAdmin)
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#PermissionSettings" data-bs-toggle="tab"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab ms-3 text-dark rounded border-0">
@@ -80,7 +84,7 @@
                                     <td>
                                         {{ $template->template_name }}
                                     </td>
-                                    <td class="w-50">{{ $template->role->name }}</td>
+                                    <td class="w-50">{{ $template->role?->name }}</td>
                                     <td class="text-center">
                                         <div class="btn-group btn-group-sm" role="group">
                                             @can('Main Dashboard Edit')
@@ -115,8 +119,11 @@
                 @include('pages.apps.settings.companysettings')
             </div>
         @endcan
-
-        @if (\Auth::user()->hasRole('System Admin'))
+        @php
+            $user = \Auth::user();
+            $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
+        @endphp
+         @if ($isSystemAdmin)
             <div class="tab-pane fade" id="PermissionSettings">
                 @include('pages.apps.settings.permissionSetting', ['permissionData' => $permissionData])
             </div>
@@ -143,5 +150,5 @@
             }
         });
     </script>
-   
+
 </x-default-layout>

@@ -686,6 +686,10 @@
                         url: "{{ route('admin.airline.flight-number.delete', ['id' => ':Id']) }}"
                             .replace(':Id', Id),
                         type: 'DELETE',
+                        data: {
+                            module: "Admin",
+
+                        },
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
@@ -913,6 +917,7 @@
 
                 if (flag == true) {
                     var requestData = {
+                        module: "Admin",
                         airline_id: airline_id,
                         departure_airport_id: departure_airport,
                         arrival_airport_id: arrival_airport,
@@ -1128,6 +1133,7 @@
                 if (flag == true) {
                     var requestData = {
                         id: id,
+                        module: "Admin",
                         airline_id: airline_id,
                         departure_airport_id: departure_airport,
                         arrival_airport_id: arrival_airport,

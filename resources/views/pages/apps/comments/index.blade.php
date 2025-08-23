@@ -2,6 +2,10 @@
     @section('title')
         Comments
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
     <style>
         .red-row {
             background-color: red !important;
@@ -80,13 +84,13 @@
             <div class="col-sm-12 mt-1 ">
                 <div class="d-flex justify-content-end">
                     <button type="submit"
-                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6"
-                        fdprocessedid="8vi54g" id="reset-button">
+                            class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6"
+                            fdprocessedid="8vi54g" id="reset-button">
                         Reset
-                        <i class="fa-refresh  fa-solid"></i> </button>
+                        <i class="fa-refresh  fa-solid"></i></button>
                     <button type="submit"
-                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0"
-                        fdprocessedid="8lf33b" id="search-button">
+                            class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0"
+                            fdprocessedid="8lf33b" id="search-button">
                         Search<i class="fa-search  fa-solid"></i>
                     </button>
                 </div>
@@ -97,7 +101,7 @@
     <div class="row mt-2">
         <div class="add-button  col-11  col-lg-3 text-md-start">
             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                data-bs-target="#addNewComment">
+                    data-bs-target="#addNewComment">
                 <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                 Add New Comment
             </button>
@@ -106,7 +110,7 @@
         <div class="col ">
             <div class="d-flex justify-content-end exportBtns pe-3">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                    data-kt-menu-placement="bottom-end">
+                        data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
@@ -114,8 +118,8 @@
                     Export
                 </button>
                 <div id="kt_datatable_export_menu"
-                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                    data-kt-menu="true">
+                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                     data-kt-menu="true">
                     <div class="menu-item px-3">
                         <button class="menu-link px-3 tableExportBtns copyToClipboard">Copy to Clipboard</button>
                     </div>
@@ -136,19 +140,19 @@
     <div class="data-table table-responsive">
         <table class="table dataTable no-footer mt-4 tableStandard" id="commentsTable">
             <thead>
-                <tr>
-                    <th class="text-center align-middle text-nowrap px-5 ">No</th>
-                    <th class="text-center align-middle text-nowrap px-5">Module</th>
-                    <th class="text-center align-middle text-nowrap px-5">Date</th>
-                    <th class="text-center align-middle text-nowrap px-5">Comment</th>
-                    <th class="text-center align-middle text-nowrap px-5">Resource</th>
-                    <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
-                    <th class="text-center align-middle text-nowrap px-5">Document</th>
-                    <th class="text-center align-middle text-nowrap px-5">Deadline</th>
-                    <th class="text-center align-middle text-nowrap px-5">Done On</th>
-                    <th class="text-center align-middle text-nowrap px-5">Status</th>
-                    <th class="text-center align-middle text-nowrap px-5">Action</th>
-                </tr>
+            <tr>
+                <th class="text-center align-middle text-nowrap px-5 ">No</th>
+                <th class="text-center align-middle text-nowrap px-5">Module</th>
+                <th class="text-center align-middle text-nowrap px-5">Date</th>
+                <th class="text-center align-middle text-nowrap px-5">Comment</th>
+                <th class="text-center align-middle text-nowrap px-5">Resource</th>
+                <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
+                <th class="text-center align-middle text-nowrap px-5">Document</th>
+                <th class="text-center align-middle text-nowrap px-5">Deadline</th>
+                <th class="text-center align-middle text-nowrap px-5">Done On</th>
+                <th class="text-center align-middle text-nowrap px-5">Status</th>
+                <th class="text-center align-middle text-nowrap px-5">Action</th>
+            </tr>
             </thead>
         </table>
     </div>
@@ -175,7 +179,7 @@
     </div>
 
     <div class="modal fade" id="addNewComment" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
+         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -184,8 +188,8 @@
                         Add New Comment
                     </h5>
                     <button type="button"
-                        class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
-                        data-bs-dismiss="modal" aria-label="Close">
+                            class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
+                            data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -197,7 +201,7 @@
                                 <label class="w-175px">Modules</label>
                                 <div class="input-group">
                                     <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="modules">
+                                           value="" name="modules">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -205,7 +209,8 @@
                                 <!-- Hidden ID field -->
                                 <label class="w-175px">Comment</label>
                                 <div class="input-group">
-                                    <textarea required="" type="text" autocomplete="off" class="input rounded" value="" name="comment"></textarea>
+                                    <textarea required="" type="text" autocomplete="off" class="input rounded" value=""
+                                              name="comment"></textarea>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -240,7 +245,7 @@
                                 <label class="w-175px">Assign Date</label>
                                 <div class="input-group">
                                     <input required="" type="text" autocomplete="off"
-                                        class="input rounded datetimepicker" value="" name="date">
+                                           class="input rounded datetimepicker" value="" name="date">
                                 </div>
                             </div>
 
@@ -248,21 +253,22 @@
                                 <label class="w-175px">Deadline</label>
                                 <div class="input-group">
                                     <input required="" type="text" autocomplete="off"
-                                        class="input rounded datetimepicker" value="" name="deadline_date">
+                                           class="input rounded datetimepicker" value="" name="deadline_date">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Document</label>
                                 <div class="input-group">
                                     <input type="file" autocomplete="off" class="input rounded h-25px"
-                                        value="" name="document">
+                                           value="" name="document">
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="modal-footer pt-0">
                         <button type="submit" id="btnsubmit"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
+                            Save
                             <i class="fa-save fa-solid"></i></button>
                     </div>
                 </form>
@@ -322,9 +328,9 @@
     <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
 
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             // Handle form submission
-            $("#comments").submit(function(event) {
+            $("#comments").submit(function (event) {
                 event.preventDefault(); // Prevent default form submission
 
                 const form = $("#comments")[0];
@@ -347,7 +353,7 @@
                     data: formData,
                     processData: false,
                     contentType: false,
-                    success: function(response) {
+                    success: function (response) {
                         // Display success feedback
                         Swal.fire({
                             icon: 'success',
@@ -363,7 +369,7 @@
                         $('#comments')[0].reset();
                         $("#btnsubmit").prop("disabled", false);
                     },
-                    error: function(xhr) {
+                    error: function (xhr) {
                         $("#btnsubmit").prop("disabled", false);
 
                         if (xhr.status === 422) {
@@ -392,7 +398,7 @@
             });
 
             // Reset form and clear errors when modal is closed
-            $('#addNewComment').on('hidden.bs.modal', function() {
+            $('#addNewComment').on('hidden.bs.modal', function () {
                 $('#addEditModalTitle').text('Add New Comment');
                 $('#comments')[0].reset(); // Reset form fields
                 $('#commentId').val(''); // Clear the comment ID field
@@ -401,11 +407,11 @@
             });
 
             // Edit button logic
-            $('#commentsTable').on('click', '.editasset', function() {
+            $('#commentsTable').on('click', '.editasset', function () {
                 const commentId = $(this).data('id');
                 $('#addEditModalTitle').text('Edit Comment');
 
-                $.get(`/comments-assign/${commentId}/edit`, function(data) {
+                $.get(`/comments-assign/${commentId}/edit`, function (data) {
                     // Populate modal fields with fetched data
                     $('#commentId').val(data.id);
                     $('textarea[name="comment"]').val(data.comment);
@@ -422,7 +428,7 @@
         });
 
 
-        $('#commentsTable').on('change', '.statusDropdown, .resourceDropdown, .assignedDropdown', function() {
+        $('#commentsTable').on('change', '.statusDropdown, .resourceDropdown, .assignedDropdown', function () {
             const id = $(this).data('id'); // Get row ID
             const fieldName = $(this).attr('name'); // Determine which field is being updated
             const value = $(this).val(); // Get selected value
@@ -435,31 +441,29 @@
                     _token: $('meta[name="csrf-token"]').attr('content'), // Include CSRF token
                     [fieldName]: value // Dynamically update the correct field
                 },
-                success: function(response) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Status Updated',
-                        text: response.message,
-                    });
-                    $('#commentsTable').DataTable().ajax.reload(null, false);
+                success: function (response) {
+                    if (response.success) {
+                        $('#flash-message-container').html(response.flasher);
+                        $('#commentsTable').DataTable().ajax.reload(null, false);
+
+                    } else {
+                        alert('Error updating the status.');
+                    }
+
                 },
-                error: function(xhr) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: 'Unable to update the status.',
-                    });
+                error: function (xhr) {
+                   alert('Error updating the status.');
                 }
             });
         });
 
-        $(document).on('click', '.editDocument', function() {
+        $(document).on('click', '.editDocument', function () {
             const id = $(this).data('id');
             $('#documentId').val(id); // Populate the modal form with the document ID
             $('#editDocumentModal').modal('show');
         });
         // Save updated document
-        $('#saveDocument').on('click', function() {
+        $('#saveDocument').on('click', function () {
             const formData = new FormData($('#editDocumentForm')[0]);
 
             $.ajax({
@@ -468,7 +472,7 @@
                 data: formData,
                 processData: false,
                 contentType: false,
-                success: function(response) {
+                success: function (response) {
                     $('#editDocumentModal').modal('hide');
                     Swal.fire({
                         icon: 'success',
@@ -478,14 +482,14 @@
                     $('#commentsTable').DataTable().ajax.reload();
                     // location.reload(); // Optionally refresh the table
                 },
-                error: function(xhr) {
+                error: function (xhr) {
                     alert('Error updating the document.');
                 },
             });
         });
 
 
-        $(document).on('click', '.uploadDocument', function() {
+        $(document).on('click', '.uploadDocument', function () {
             const id = $(this).data('id');
             console.log('Upload document for ID:', id);
 
@@ -497,7 +501,7 @@
         });
 
         // Handle the file upload form submission
-        $('#uploadDocumentButton').on('click', function() {
+        $('#uploadDocumentButton').on('click', function () {
             const formData = new FormData($('#uploadDocumentForm')[0]);
 
             $.ajax({
@@ -506,18 +510,15 @@
                 data: formData,
                 processData: false,
                 contentType: false,
-                success: function(response) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Uploaded!',
-                        text: response.message,
-                    });
-                    // alert('Document uploaded successfully!');
-                    $('#uploadDocumentModal').modal('hide');
-                    $('#commentsTable').DataTable().ajax.reload(); // Reload the DataTable
+                success: function (response) {
+                    if (response.success) {
+                        $('#flash-message-container').html(response.flasher);
+                        $('#uploadDocumentModal').modal('hide');
+                        $('#commentsTable').DataTable().ajax.reload(); // Reload the DataTable
 
+                    }
                 },
-                error: function(xhr) {
+                error: function (xhr) {
                     alert('Error uploading the document.');
                 },
             });
@@ -530,7 +531,7 @@
         });
 
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             Comments = $('#commentsTable').DataTable({
                 processing: true,
                 serverSide: false,
@@ -543,13 +544,13 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 buttons: [{
-                        extend: 'excelHtml5',
-                        title: () => "Comments",
-                        filename: 'Comments_' + new Date().toISOString().slice(0, 10),
-                        exportOptions: {
-                            columns: ':visible' // Export only visible columns
-                        }
-                    },
+                    extend: 'excelHtml5',
+                    title: () => "Comments",
+                    filename: 'Comments_' + new Date().toISOString().slice(0, 10),
+                    exportOptions: {
+                        columns: ':visible' // Export only visible columns
+                    }
+                },
                     {
                         extend: 'csvHtml5',
                         text: 'CSV',
@@ -581,7 +582,10 @@
                 dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
-                ajax: function(data, callback) {
+                fixedColumns: {
+                    leftColumns: 3
+                },
+                ajax: function (data, callback) {
                     // Get filter values
                     var resource = $('#resourceFilter')
                         .val(); // Assuming you have an id for this filter
@@ -599,7 +603,7 @@
                             from_date: fromDate,
                             to_date: toDate,
                         },
-                        success: function(response) {
+                        success: function (response) {
                             callback({
                                 data: response.data
                             });
@@ -607,12 +611,12 @@
                     });
                 },
                 columns: [{
-                        data: null, // No direct data source
-                        name: 'index',
-                        render: function(data, type, row, meta) {
-                            return meta.row + 1; // meta.row starts from 0, so add 1
-                        }
-                    },
+                    data: null, // No direct data source
+                    name: 'index',
+                    render: function (data, type, row, meta) {
+                        return meta.row + 1; // meta.row starts from 0, so add 1
+                    }
+                },
                     {
                         data: 'module',
                         name: 'module'
@@ -624,7 +628,7 @@
                     {
                         data: 'comment',
                         name: 'comment',
-                        render: function(data, type, row) {
+                        render: function (data, type, row) {
                             return `<p class="text-wrap m-0"  style="white-space: normal; width:350px;">${data}</p>`;
                         },
                         // class: 'text-wrap',
@@ -633,37 +637,31 @@
                     {
                         data: 'resource_name',
                         name: 'resource_name',
-                        render: function(data, type, row) {
+                        render: function (data, type, row) {
                             return `
-                   <select class="input rounded w-100px resourceDropdown" data-id="${row.id}" name="resource_name">
-            <option disabled value="" ${!data ? 'selected' : ''}>Select</option>
-            <option value="Aleem" ${data === 'Aleem' ? 'selected' : ''}>Aleem</option>
-            <option value="Ammar" ${data === 'Ammar' ? 'selected' : ''}>Ammar</option>
-            <option value="Areeba" ${data === 'Areeba' ? 'selected' : ''}>Areeba</option>
-            <option value="Babar" ${data === 'Babar' ? 'selected' : ''}>Babar</option>
-            <option value="Fahad" ${data === 'Fahad' ? 'selected' : ''}>Fahad</option>
-            <option value="Farjad" ${data === 'Farjad' ? 'selected' : ''}>Farjad</option>
-            <option value="Jannat" ${data === 'Jannat' ? 'selected' : ''}>Jannat</option>
-            <option value="Junaid" ${data === 'Junaid' ? 'selected' : ''}>Junaid</option>
-            <option value="Osama" ${data === 'Osama' ? 'selected' : ''}>Osama</option>
-            <option value="Shoaib" ${data === 'Shoaib' ? 'selected' : ''}>Shoaib</option>
-            <option value="Waqar" ${data === 'Waqar' ? 'selected' : ''}>Waqar</option>
-        </select>
-        `;
+                                   <select class="input rounded w-100px resourceDropdown" data-id="${row.id}" name="resource_name">
+                                        <option disabled value="" ${!data ? 'selected' : ''}>Select</option>
+                                        <option value="Aleem" ${data === 'Aleem' ? 'selected' : ''}>Aleem</option>
+                                        <option value="Ammar" ${data === 'Ammar' ? 'selected' : ''}>Ammar</option>
+                                        <option value="Areeba" ${data === 'Areeba' ? 'selected' : ''}>Areeba</option>
+                                        <option value="Babar" ${data === 'Babar' ? 'selected' : ''}>Babar</option>
+                                        <option value="Fahad" ${data === 'Fahad' ? 'selected' : ''}>Fahad</option>
+                                        <option value="Farjad" ${data === 'Farjad' ? 'selected' : ''}>Farjad</option>
+                                        <option value="Jannat" ${data === 'Jannat' ? 'selected' : ''}>Jannat</option>
+                                        <option value="Junaid" ${data === 'Junaid' ? 'selected' : ''}>Junaid</option>
+                                        <option value="Osama" ${data === 'Osama' ? 'selected' : ''}>Osama</option>
+                                        <option value="Shoaib" ${data === 'Shoaib' ? 'selected' : ''}>Shoaib</option>
+                                        <option value="Waqar" ${data === 'Waqar' ? 'selected' : ''}>Waqar</option>
+                                    </select>
+                            `;
                         },
                         defaultContent: ''
                     },
                     {
                         data: 'assigned_by',
                         name: 'assigned_by',
-                        render: function(data, type, row) {
-                            return `
-                            <select class="input rounded w-100px assignedDropdown" data-id="${row.id}" name="assigned_by">
-                            <option disabled value="" ${!data ? 'selected' : ''}>Select</option>
-                            <option value="Ammar" ${data === 'Ammar' ? 'selected' : ''}>Ammar</option>
-                            <option value="Waqar" ${data === 'Waqar' ? 'selected' : ''}>Waqar</option>
-                            </select>
-                            `;
+                        render: function (data, type, row) {
+                            return data ? data : ''; // Show the stored name or empty if null
                         }
                     },
 
@@ -671,7 +669,7 @@
                         data: 'document',
                         name: 'document',
                         class: 'text-center',
-                        render: function(data, type, row) {
+                        render: function (data, type, row) {
                             if (row.resource_name && data && data !== 'N/A') {
                                 return `
                           <div class="btn-group btn-group-sm" role="group">
@@ -681,8 +679,8 @@
                           </div>`;
                             } else if (row.resource_name) {
                                 return `<button class="uploadBtn rounded uploadDocument" data-id="${row.id}"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-20px">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-</svg>Upload</button>`;
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                                </svg>Upload</button>`;
                             } else {
                                 return ''; // Return empty string if employee data is null
                             }
@@ -700,21 +698,21 @@
                     {
                         data: 'status',
                         name: 'status',
-                        render: function(data, type, row) {
+                        render: function (data, type, row) {
                             return `
-            <select class="input rounded w-100px statusDropdown" data-id="${row.id}"  name="status">
-                <option value="Done" ${data === 'Done' ? 'selected' : ''}>Done</option>
-                <option value="Pending" ${data === 'Pending' ? 'selected' : ''}>Pending</option>
-                <option value="In process" ${data === 'In process' ? 'selected' : ''}>In process</option>
-            </select>
-        `;
+                                <select class="input rounded w-100px statusDropdown" data-id="${row.id}"  name="status">
+                                    <option value="Done" ${data === 'Done' ? 'selected' : ''}>Done</option>
+                                    <option value="Pending" ${data === 'Pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="In process" ${data === 'In process' ? 'selected' : ''}>In process</option>
+                                </select>
+                            `;
                         },
                         defaultContent: ''
                     },
                     {
                         data: 'action',
                         name: 'action',
-                        render: function(data, type, row) {
+                        render: function (data, type, row) {
                             // Check if the asset is assigned
                             if (row.resource_name) {
                                 return `
@@ -733,7 +731,7 @@
                         defaultContent: ''
                     }
                 ],
-                createdRow: function(row, data, dataIndex) {
+                createdRow: function (row, data, dataIndex) {
                     // Debugging: Log the deadline and status values
                     console.log('Deadline:', data.deadline, 'Status:', data.status);
 
@@ -751,7 +749,7 @@
 
                     // Check if the deadline is older than the current date and status is either "Pending" or "In process"
                     if (deadlineDate < currentDate && (data.status === 'Pending' || data.status ===
-                            'In process')) {
+                        'In process')) {
                         $(row).addClass('red-row');
                         // console.log('Row colored red:', row);
                     }
@@ -760,49 +758,49 @@
                     }
 
                 },
-                initComplete: function() {
+                initComplete: function () {
                     const $tableWrapper = $('#commentsTable').closest(
                         '.dataTables_wrapper');
                     const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
                         .first(); // Use first to avoid multiple matches
                     enableHorizontalScrollOnDrag($scrollBody);
                 },
-                 drawCallback: function(settings) {
-                        var table = this.api();
-                        table.column(0, {
-                            order: 'applied'
-                        }).nodes().each(function(cell, i) {
-                            cell.innerHTML = i + 1;
-                        });
-                    }
+                drawCallback: function (settings) {
+                    var table = this.api();
+                    table.column(0, {
+                        order: 'applied'
+                    }).nodes().each(function (cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                }
             });
             // Export to CSV
-            $('.exportCsv').on('click', function() {
+            $('.exportCsv').on('click', function () {
                 Comments.button('.buttons-csv').trigger(); // Trigger CSV export
             });
 
             // Export to Excel
-            $('.exportExcel').on('click', function() {
+            $('.exportExcel').on('click', function () {
                 Comments.button('.buttons-excel').trigger(); // Trigger Excel export
             });
 
             // Export to PDF
-            $('.exportPdf').on('click', function() {
+            $('.exportPdf').on('click', function () {
                 Comments.button('.buttons-pdf').trigger(); // Trigger PDF export
             });
 
             // Trigger Copy to Clipboard
-            $('.copyToClipboard').on('click', function() {
+            $('.copyToClipboard').on('click', function () {
                 Comments.button('.buttons-copy').trigger();
             });
             // Search button click handler
-            $('#search-button').on('click', function() {
+            $('#search-button').on('click', function () {
 
                 table.ajax.reload();
             });
 
             // Reset button click handler
-            $('#reset-button').on('click', function() {
+            $('#reset-button').on('click', function () {
                 // Reset all filter inputs
                 $('#resourceFilter').val('');
                 $('#statusFilter').val('');
@@ -819,7 +817,7 @@
             // });
         });
 
-        $('#commentsTable').on('click', '.deleteasset', function() {
+        $('#commentsTable').on('click', '.deleteasset', function () {
             const id = $(this).data('id');
             Swal.fire({
                 title: 'Are you sure?',
@@ -835,7 +833,7 @@
                         data: {
                             _token: $('meta[name="csrf-token"]').attr('content'),
                         },
-                        success: function(response) {
+                        success: function (response) {
                             Swal.fire({
                                 icon: 'success',
                                 title: 'Deleted!',
@@ -843,7 +841,7 @@
                             });
                             $('#commentsTable').DataTable().ajax.reload(); // Reload DataTable
                         },
-                        error: function(xhr) {
+                        error: function (xhr) {
                             Swal.fire({
                                 icon: 'error',
                                 title: 'Error',
@@ -855,7 +853,7 @@
             });
         });
 
-        $(document).on('click', '.viewDocument', function() {
+        $(document).on('click', '.viewDocument', function () {
             const url = $(this).data('url');
             const comment = $(this).data('comment'); // Comment text
             $('#documentComment').text(comment || 'No comments available'); // Show comment or default text
@@ -863,7 +861,7 @@
             $('#documentModal').modal('show');
         });
 
-        $('#commentsTable').on('click', '.deleteDocument', function() {
+        $('#commentsTable').on('click', '.deleteDocument', function () {
             const id = $(this).data('id'); // Get the asset ID from the button's data-id attribute
 
             Swal.fire({
@@ -881,7 +879,7 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        success: function(response) {
+                        success: function (response) {
                             // alert(response.message); // Show success message
                             Swal.fire({
                                 icon: 'success',
@@ -891,7 +889,7 @@
                             $('#commentsTable').DataTable().ajax
                                 .reload(); // Reload the DataTable
                         },
-                        error: function(xhr) {
+                        error: function (xhr) {
                             alert('Error: Unable to delete the asset.');
                         }
                     });

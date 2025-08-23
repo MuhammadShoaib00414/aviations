@@ -190,7 +190,9 @@ class UserManagementController extends Controller
         $departments = Department::where('deleted_at', null)->orderBy('name', 'asc')->get();
         $filteredRoles = Role::select('id', 'name')->orderBy('name', 'asc')->whereNotNull('role_level');
 
-        if (!Auth::user()->hasRole('System Admin')) {
+        $user = Auth::user();
+        $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
+        if (!$isSystemAdmin) {
             $filteredRoles->where('name', '!=', 'System Admin');
         }
 
@@ -316,7 +318,7 @@ class UserManagementController extends Controller
                 'last_name' =>  '<a href="' . route('hr.profile.user', ['id' => Crypt::encrypt($employee->id)]) . '"
                                 target="_blank">' . $employee->last_name . '</a>',
                 'email' =>  $employee->email,
-                'base' => $employee->airport?->iata_code ?? '', 
+                'base' => $employee->airport?->iata_code ?? '',
                 'user_role' => $employee->user->type ?? '',
                 'department' => $employee->department ? $employee->department->name : '-',
                 'position' => $employee->position ? $employee->position->name : '-',
@@ -387,7 +389,9 @@ class UserManagementController extends Controller
 
         $filteredRoles = Role::select('id', 'name')->orderBy('name', 'asc')->whereNotNull('role_level');
 
-        if (!Auth::user()->hasRole('System Admin')) {
+        $user = Auth::user();
+        $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
+        if (!$isSystemAdmin) {
             $filteredRoles->where('name', '!=', 'System Admin');
         }
 
@@ -775,6 +779,7 @@ class UserManagementController extends Controller
         // Use only the new permissions instead of merging with current permissions
         $newRole->syncPermissions($permissions);
         $user = $employee->user;
+        $user->roles()->detach();
         $user->type = $role->name;
         $user->syncRoles([$newRole->name]);
         $user->save();

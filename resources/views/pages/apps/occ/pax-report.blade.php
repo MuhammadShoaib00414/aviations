@@ -5,7 +5,7 @@
         Pax Report
     @endsection
     <style>
-        a:hover {
+        #PaxTable a:hover {
             color: rgb(255, 0, 0) !important;
         }
 

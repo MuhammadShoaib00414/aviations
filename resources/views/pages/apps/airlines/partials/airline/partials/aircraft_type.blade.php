@@ -38,6 +38,10 @@
                 <div class="menu-item px-3">
                     <button class="menu-link px-3 tableExportBtns exportPdfAircraftType">Export to PDF</button>
                 </div>
+
+{{--                <div class="menu-item px-3">--}}
+{{--                    <button id="btn-set-data" class="menu-link px-3">Set Data</button>--}}
+{{--                </div>--}}
             </div>
         </div>
     </div>
@@ -337,10 +341,55 @@
 </div>
 <!-- Add Modal End-->
 
+<div class="modal fade" id="aircraftModalData" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add IATA/ICAO</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label>Name</label>
+                    <input type="text" id="aircraft_name" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label>IATA</label>
+                    <input type="text" id="iata" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label>ICAO</label>
+                    <input type="text" id="icao" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label>Aircraft Type</label>
+                    <select id="aircraft_data_id" name="aircraft_data_id[]" class="form-select" multiple>
+
+                        @foreach($airline_Aircrafts as $type)
+                            <option value="{{ $type->id }}">{{ $type->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="saveAircraftCode" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 
 @push('scripts')
     <script>
         $(document).ready(function() {
+            $('#aircraft_data_id').select2({
+                placeholder: "--Select Aircraft Type--",
+                allowClear: true,
+                width: '100%'
+            });
+
             $('#type_airline_id').select2({
                 dropdownParent: $('#addAircraftTypeModal'),
                 dropdownAutoWidth: true,
@@ -724,5 +773,61 @@
                 // }
             });
         }
+    </script>
+
+    <script>
+        $(document).on('click', '#btn-set-data', function() {
+            $('#aircraftModalData').modal('show');
+        });
+
+        $(document).on('click', '#saveAircraftCode', function () {
+            var name = $("#aircraft_name").val() ?? "";
+            var iata = $("#iata").val() ?? "";
+            var icao = $("#icao").val() ?? "";
+            var aircraft_type_id = $("#aircraft_data_id").val() ?? "";
+
+            if (iata === "" || icao === "" || aircraft_type_id === "") {
+                toastr.error("Error", "All fields are required.");
+            } else {
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ url('/aircraft-codes') }}",
+                    method: 'POST',
+                    data: {
+                        "name": name,
+                        "iata": iata,
+                        "icao": icao,
+                        "aircraft_type_id": aircraft_type_id
+                    },
+                    success: function (response) {
+                        // Reset form
+                        $("#aircraft_name").val("");
+                        $("#iata").val("");
+                        $("#icao").val("");
+                        $("#aircraft_data_id").val(null).trigger('change');
+
+                        // Close modal
+                        $("#aircraftModalData").modal('hide');
+                        $('#kt_table_handling_aircraft').DataTable().ajax.reload();
+
+
+
+                    },
+                    error: function (xhr) {
+                        if (xhr.status === 422) {
+                            let errors = xhr.responseJSON.errors;
+                            if (errors.iata) toastr.error("Error", errors.iata[0]);
+                            if (errors.icao) toastr.error("Error", errors.icao[0]);
+                            if (errors.aircraft_type_id) toastr.error("Error", errors.aircraft_type_id[0]);
+                        } else {
+                            toastr.error("Error", "Something went wrong!");
+                        }
+                    }
+                });
+            }
+        });
+
     </script>
 @endpush

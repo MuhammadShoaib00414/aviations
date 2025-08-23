@@ -879,7 +879,9 @@
 
                                     $sla_id = $duty->sla_id;
                                     $service = \App\Models\HRM\Service::where('id', $sla_id)->first();
-                                    $service_abbr = $duty->airlineSla?->services ? $duty->airlineSla?->services?->abbr : '-';
+                                    $service_abbr = $duty->airlineSla?->services
+                                        ? $duty->airlineSla?->services?->abbr
+                                        : '-';
 
                                     $rosterService = $duty->rosterService;
                                     $slaService = $rosterService ? $rosterService->slaService : null;
@@ -1078,15 +1080,15 @@
             @csrf
 
             <div class="card my-2">
-                <div class="card-body pb-3 pt-0 px-1">
+                <div class="card-body py-3 px-5">
                     <div class="row">
                         <div class="col-lg-2 col-sm-6 mt-4">
                             <label class=" fs-7 my-0 ms-2">From</label>
-                            <input class="datetimepicker-input w-100 rounded h-25px" name="fromDate" id="fromDate">
+                            <input class="datepicker input rounded h-25px" name="fromDate" id="fromDate">
                         </div>
                         <div class="col-lg-2 col-sm-6 mt-4">
                             <label class="my-0 ms-2">To </label>
-                            <input class="datetimepicker-input w-100  rounded h-25px" name="toDate" id="toDate">
+                            <input class="datepicker input  rounded h-25px" name="toDate" id="toDate">
                         </div>
                     </div>
                 </div>
