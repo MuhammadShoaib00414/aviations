@@ -8356,7 +8356,7 @@ class StaffWatchController extends Controller
     public function makingBreakTime($airportId, $date, $department, $strategy = null)
     {
         // If no strategy provided, use default
-        $selectedStrategy = $strategy ?? self::STRATEGY_DEFAULT;
+        $selectedStrategy = $this->rosterSetting?->break_type ?? self::STRATEGY_DEFAULT;
 
         // 1. Input Validation
         if (!$airportId || !$date) {
@@ -8575,8 +8575,10 @@ class StaffWatchController extends Controller
     /**
      * Attempts to reassign an SLA from a row to create a valid break.
      */
-    private function attemptReassignmentForRow($originalSlas, $originalRowNumber, $airportId, $date, &$allRows, $strategy = self::STRATEGY_DEFAULT)
+    private function attemptReassignmentForRow($originalSlas, $originalRowNumber, $airportId, $date, &$allRows, $strategy = null)
     {
+        $strategy = $this->rosterSetting?->break_type ?? self::STRATEGY_DEFAULT;
+
         $viableCandidates = [];
         $sortedSlas = $originalSlas->sortBy('sla_time_in')->values();
 

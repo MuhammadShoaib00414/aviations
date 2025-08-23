@@ -28,6 +28,7 @@ class RosterSettingController extends Controller
             'minimum_duty_hours' => 'nullable|numeric',
             'maximum_duty_hours' => 'nullable|numeric',
             'allowed_overlapping_minutes' => 'nullable|numeric',
+            'break_type' => 'nullable',
             'allowed_overlapping' => 'nullable|in:yes,no',
         ]);
 
@@ -51,6 +52,7 @@ class RosterSettingController extends Controller
         $setting->exclude_services = $request->exclude_service_id ? json_encode($request->exclude_service_id) : null;
         $setting->single_line_services = $request->single_line_service_id ? json_encode($request->single_line_service_id) : null;
         $setting->assigned_services = $request->assigned_service_id ? $request->assigned_service_id : null;
+        $setting->break_type = $request->break_type ? $request->break_type : null;
         $setting->save();
 
         Flasher::addSuccess('Roster settings updated');
