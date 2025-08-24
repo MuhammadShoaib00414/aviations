@@ -7540,103 +7540,251 @@ class StaffWatchController extends Controller
         return false;
     }
 
-
     public function updateTotalHoursByRow($airportId, $date)
     {
-        $sequences = StaffSequence::where('airport_id', $airportId)
-            ->whereDate('date', $date)
-            // ->whereNotNull('sla_id')
-            ->whereHas('shift', function ($query) {
-                $query->where('shift_name', '!=', 'Temp_shift');
-            })
-            ->get();
-
-        $grouped = $sequences->groupBy('shift_id')->map(function ($group) {
-            return $group->groupBy('row');
-        });
-
-        foreach ($grouped as $shiftId => $rows) {
+        try {
+            Log::info("🔄 Starting updateTotalHoursByRow", [
+                'airport_id' => $airportId,
+                'date' => $date
+            ]);
+    
+            $sequences = StaffSequence::where('airport_id', $airportId)
+                ->whereDate('date', $date)
+                ->whereNotNull('row')
+                ->whereNotIn('row', [498]) // Exclude special rows
+                ->orderBy('row')
+                ->orderBy('sla_time_in')
+                ->get();
+    
+            if ($sequences->isEmpty()) {
+                Log::info("ℹ️ No sequences found to update");
+                return response()->json([
+                    'status' => 'success',
+                    'message' => 'No sequences found to update.'
+                ]);
+            }
+    
+            // Group by row only (no shift grouping)
+            $rows = $sequences->groupBy('row');
+    
+            Log::info("📊 Processing rows", [
+                'total_rows' => $rows->count(),
+                'row_numbers' => $rows->keys()->sort()->values()->toArray(),
+                'total_sequences' => $sequences->count()
+            ]);
+    
+            $updatedRows = 0;
+            $updatedSequences = 0;
+    
             foreach ($rows as $rowNum => $rowSequences) {
-                // Skip invalid row numbers
-                if (!$rowNum || in_array($rowNum, [300, 499])) continue;
-
+                // Skip invalid row numbers (additional check)
+                if (!$rowNum || in_array($rowNum, [498])) {
+                    Log::debug("⏩ Skipping row", ['row' => $rowNum]);
+                    continue;
+                }
+    
+                // Filter out sequences without valid times
+                $validSequences = $rowSequences->filter(function ($seq) {
+                    return !empty($seq->sla_time_in) && !empty($seq->sla_time_out);
+                });
+    
+                if ($validSequences->isEmpty()) {
+                    Log::warning("⚠️ No valid time sequences in row", ['row' => $rowNum]);
+                    continue;
+                }
+    
                 // Get earliest start and latest end time in this row
-                $startTime = $rowSequences->min('sla_time_in');
-                $endTime   = $rowSequences->max('sla_time_out');
-
+                $startTime = $validSequences->min('sla_time_in');
+                $endTime   = $validSequences->max('sla_time_out');
+    
+                if (!$startTime || !$endTime) {
+                    Log::warning("⚠️ Invalid time range in row", ['row' => $rowNum]);
+                    continue;
+                }
+    
                 // Calculate total hours as float
                 $totalMinutes = Carbon::parse($startTime)->floatDiffInMinutes(Carbon::parse($endTime));
                 $totalHours = round($totalMinutes / 60, 2);
-
+    
                 // Update all sequences in this row with same total_hours
                 foreach ($rowSequences as $seq) {
                     $seq->total_hours = $totalHours;
                     $seq->save();
+                    $updatedSequences++;
                 }
-
-                // \Log::info("Updated Row #$rowNum of Shift #$shiftId: {$totalHours} hrs from $startTime to $endTime");
+    
+                $updatedRows++;
+                Log::debug("✅ Updated row", [
+                    'row' => $rowNum,
+                    'total_hours' => $totalHours,
+                    'start_time' => $startTime,
+                    'end_time' => $endTime,
+                    'sequences_count' => $rowSequences->count()
+                ]);
             }
+    
+            Log::info("✅ updateTotalHoursByRow completed", [
+                'rows_updated' => $updatedRows,
+                'sequences_updated' => $updatedSequences
+            ]);
+    
+            // Call other calculation functions
+            $this->calculateRowGapMinutes($airportId, $date);
+            $this->calculateRowWorkingHours($airportId, $date);
+    
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Total hours updated for all rows based on SLA time ranges.',
+                'rows_updated' => $updatedRows,
+                'sequences_updated' => $updatedSequences
+            ]);
+    
+        } catch (\Exception $e) {
+            Log::error("❌ Error in updateTotalHoursByRow", [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+    
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Error updating total hours: ' . $e->getMessage()
+            ], 500);
         }
-        $this->calculateRowGapMinutes($airportId, $date);
-        $this->calculateRowWorkingHours($airportId, $date);
-
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Total hours updated for all rows based on SLA time ranges.'
-        ]);
     }
+    // public function updateTotalHoursByRow($airportId, $date)
+    // {
+    //     $sequences = StaffSequence::where('airport_id', $airportId)
+    //         ->whereDate('date', $date)
+    //         // ->whereNotNull('sla_id')
+    //         ->whereHas('shift', function ($query) {
+    //             $query->where('shift_name', '!=', 'Temp_shift');
+    //         })
+    //         ->get();
+
+    //     $grouped = $sequences->groupBy('shift_id')->map(function ($group) {
+    //         return $group->groupBy('row');
+    //     });
+
+    //     foreach ($grouped as $shiftId => $rows) {
+    //         foreach ($rows as $rowNum => $rowSequences) {
+    //             // Skip invalid row numbers
+    //             if (!$rowNum || in_array($rowNum, [300, 499])) continue;
+
+    //             // Get earliest start and latest end time in this row
+    //             $startTime = $rowSequences->min('sla_time_in');
+    //             $endTime   = $rowSequences->max('sla_time_out');
+
+    //             // Calculate total hours as float
+    //             $totalMinutes = Carbon::parse($startTime)->floatDiffInMinutes(Carbon::parse($endTime));
+    //             $totalHours = round($totalMinutes / 60, 2);
+
+    //             // Update all sequences in this row with same total_hours
+    //             foreach ($rowSequences as $seq) {
+    //                 $seq->total_hours = $totalHours;
+    //                 $seq->save();
+    //             }
+
+    //             // \Log::info("Updated Row #$rowNum of Shift #$shiftId: {$totalHours} hrs from $startTime to $endTime");
+    //         }
+    //     }
+    //     $this->calculateRowGapMinutes($airportId, $date);
+    //     $this->calculateRowWorkingHours($airportId, $date);
+
+    //     return response()->json([
+    //         'status' => 'success',
+    //         'message' => 'Total hours updated for all rows based on SLA time ranges.'
+    //     ]);
+    // }
     public function calculateRowGapMinutes($airportId, $date)
-    {
-        $sequences = StaffSequence::where('airport_id', $airportId)
-            ->whereDate('date', $date)
-            ->whereNotNull('row')
-            ->whereHas('shift', function ($query) {
-                $query->where('shift_name', '!=', 'Temp_shift');
-            })
-            ->orderBy('row')
-            ->orderBy('sla_time_in')
-            ->get();
+{
+    $sequences = StaffSequence::where('airport_id', $airportId)
+        ->whereDate('date', $date)
+        ->whereNotNull('row')
+        ->whereNotIn('row', [498])
+        ->orderBy('row')
+    
+        ->orderBy('sla_time_in')
+        ->get();
 
-        $grouped = $sequences->groupBy('row');
+    $grouped = $sequences->groupBy('row');
 
-        foreach ($grouped as $row => $rowSequences) {
-            $rowSequences = $rowSequences->sortBy('sla_time_in')->values();
+    foreach ($grouped as $row => $rowSequences) {
+        $rowSequences = $rowSequences->sortBy('sla_time_in')->values();
 
-            $totalGapMinutes = 0;
+        $totalGapMinutes = 0;
 
-            for ($i = 0; $i < $rowSequences->count() - 1; $i++) {
-                $currentEnd   = Carbon::parse($rowSequences[$i]->sla_time_out);
-                $nextStart    = Carbon::parse($rowSequences[$i + 1]->sla_time_in);
+        for ($i = 0; $i < $rowSequences->count() - 1; $i++) {
+            $currentEnd   = Carbon::parse($rowSequences[$i]->sla_time_out);
+            $nextStart    = Carbon::parse($rowSequences[$i + 1]->sla_time_in);
 
-                $gap = $currentEnd->diffInMinutes($nextStart, false);
+            $gap = $currentEnd->diffInMinutes($nextStart, false);
 
-                if ($gap > 10) {
-                    $totalGapMinutes += $gap;
-                }
+            if ($gap > 10) {
+                $totalGapMinutes += $gap;
             }
-
-            // Save gap to first sequence of that row (or all of them, as needed)
-            foreach ($rowSequences as $seq) {
-                $seq->total_gap_minutes = $totalGapMinutes;
-                $seq->save();
-            }
-
-            // \Log::info("Row {$row} has total gap: {$totalGapMinutes} minutes");
         }
 
-        return response()->json([
-            'status' => 'gap_calculated',
-            'message' => 'Total gap per row has been calculated and stored.'
-        ]);
+        foreach ($rowSequences as $seq) {
+            $seq->total_gap_minutes = $totalGapMinutes;
+            $seq->save();
+        }
     }
+
+    return response()->json([
+        'status' => 'gap_calculated',
+        'message' => 'Total gap per row has been calculated and stored.'
+    ]);
+}
+    // public function calculateRowGapMinutes($airportId, $date)
+    // {
+    //     $sequences = StaffSequence::where('airport_id', $airportId)
+    //         ->whereDate('date', $date)
+    //         ->whereNotNull('row')
+    //         ->whereHas('shift', function ($query) {
+    //             $query->where('shift_name', '!=', 'Temp_shift');
+    //         })
+    //         ->orderBy('row')
+    //         ->orderBy('sla_time_in')
+    //         ->get();
+
+    //     $grouped = $sequences->groupBy('row');
+
+    //     foreach ($grouped as $row => $rowSequences) {
+    //         $rowSequences = $rowSequences->sortBy('sla_time_in')->values();
+
+    //         $totalGapMinutes = 0;
+
+    //         for ($i = 0; $i < $rowSequences->count() - 1; $i++) {
+    //             $currentEnd   = Carbon::parse($rowSequences[$i]->sla_time_out);
+    //             $nextStart    = Carbon::parse($rowSequences[$i + 1]->sla_time_in);
+
+    //             $gap = $currentEnd->diffInMinutes($nextStart, false);
+
+    //             if ($gap > 10) {
+    //                 $totalGapMinutes += $gap;
+    //             }
+    //         }
+
+    //         // Save gap to first sequence of that row (or all of them, as needed)
+    //         foreach ($rowSequences as $seq) {
+    //             $seq->total_gap_minutes = $totalGapMinutes;
+    //             $seq->save();
+    //         }
+
+    //         // \Log::info("Row {$row} has total gap: {$totalGapMinutes} minutes");
+    //     }
+
+    //     return response()->json([
+    //         'status' => 'gap_calculated',
+    //         'message' => 'Total gap per row has been calculated and stored.'
+    //     ]);
+    // }
     public function calculateRowWorkingHours($airportId, $date)
     {
         $sequences = StaffSequence::where('airport_id', $airportId)
             ->whereDate('date', $date)
             ->whereNotNull('row')
-            ->whereHas('shift', function ($query) {
-                $query->where('shift_name', '!=', 'Temp_shift');
-            })
+            ->whereNotIn('row', [498])
             ->orderBy('row')
             ->orderBy('sla_time_in')
             ->get();
