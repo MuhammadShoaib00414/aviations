@@ -311,10 +311,10 @@
 
             <!-- Group Flight Checkbox -->
             <div class="form-check align-items-center me-3 mt-3">
-                <input class="form-check-input me-1" type="checkbox" id="groupFlight">
+                {{-- <input class="form-check-input me-1" type="checkbox" id="groupFlight">
                 <label class="form-check-label mt-1" for="groupFlight">
                     Group Flight
-                </label>
+                </label> --}}
             </div>
             <!-- Generate Button -->
             <button id="autoGenerate" type="submit"

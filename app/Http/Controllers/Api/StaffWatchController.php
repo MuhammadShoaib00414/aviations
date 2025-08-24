@@ -8775,8 +8775,10 @@ class StaffWatchController extends Controller
      */
     private function getRequiredGap($currentTerminal, $nextTerminal, $airportId): int
     {
+        $break_time = $this->rosterSetting->break_time ?? 0;
+        $breakTimeRequired = $break_time - 5;
         if ($currentTerminal === $nextTerminal) {
-            return 25; // Minimum break time
+            return $breakTimeRequired; // Minimum break time
         }
 
         $distance = TerminalDistance::where('airport_id', $airportId)
@@ -8784,7 +8786,7 @@ class StaffWatchController extends Controller
             ->where('terminal_to', $nextTerminal)
             ->value('distance');
 
-        return $distance + 25; // Travel time + break time
+        return $distance + $breakTimeRequired; // Travel time + break time
     }
 
     /**
