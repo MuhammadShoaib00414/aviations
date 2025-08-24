@@ -359,10 +359,10 @@ class Employee extends Model
         return $this->hasOne('App\Models\Position', 'id', 'designation_id');
     }
 
-    public function gender()
-    {
-        return $this->hasOne('App\Models\Gender', 'id', 'gender_id');
-    }
+    // public function gender()
+    // {
+    //     return $this->hasOne('App\Models\Gender', 'id', 'gender_id');
+    // }
 
 
     public function salaryType()
