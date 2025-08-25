@@ -102,6 +102,30 @@ class MyRosterController extends Controller
         $todayDayName = now()->format('l');
 
 
+
+
+        $EmployeeBreaks = StaffBreak::query()
+            ->where('employee_id', $employee->id)
+            ->whereDate('date', $todayDate)
+            ->get();
+
+
+        $totalBreakMinutes = 0;
+
+
+        foreach ($EmployeeBreaks as $break) {
+            if ($break->from && $break->to) {
+                $start = Carbon::parse($break->from);
+                $end = Carbon::parse($break->to);
+                $totalBreakMinutes += $end->diffInMinutes($start);
+            }
+        }
+
+        // Calculate final hours and minutes
+        $breakHours = floor($totalBreakMinutes / 60);
+        $breakMinutes = $totalBreakMinutes % 60;
+
+
         $todayDuties = RosterServiceClient::select(
             'id', 'roster_id', 'roster_service_id', 'employee_id', 'date',
             'time_in','actual_time_in','time_out','actual_time_out', 'sla_id', 'airline_id', 'flight_id','condition_id',
@@ -232,6 +256,8 @@ class MyRosterController extends Controller
             'end_time' => $todayEndTime,
             'total_duty_minutes' => $totalDutyMinutes,
             'formatted_duty_time' => $formattedDutyTime,
+            'breakHours' => $breakHours,
+            'breakMinutes' => $breakMinutes,
             'duties' => $duties,
             'is_on_leave' => $onLeave,
             'is_day_off' => $hasDayOff,
@@ -337,6 +363,107 @@ class MyRosterController extends Controller
 
         return RESTAPIHelper::response($data, true, 'Duty marked successfully.');
     }
+
+    // Get Break Time
+
+
+    /**
+     * @OA\Post(
+     *     path="/api/v1/my-roster/get-break-time",
+     *     operationId="getbreakTime",
+     *     tags={"My Roster"},
+     *     summary="Get break times for an employee",
+     *     description="Get break times for an employee.",
+     *     security={{ "bearerAuth": {} }},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\MediaType(
+     *             mediaType="application/x-www-form-urlencoded",
+     *             @OA\Schema(
+     *                 required={"employee_Id"},
+     *                 @OA\Property(
+     *                      property="employee_Id",
+     *                      type="integer",
+     *                      description="Enter Employee ID",
+     *                      example="32"
+     *                  ),
+     *                  @OA\Property(
+     *                       property="date",
+     *                       type="string",
+     *                       format="date",
+     *                       description="Enter Date",
+     *                       example="2025-08-25"
+     *                   )
+     *
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Data get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Data get Successfully",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(
+     *         response=422,
+     *         description="Unprocessable Entity",
+     *         @OA\JsonContent()
+     *     ),
+     *     @OA\Response(response=400, description="Bad request"),
+     *     @OA\Response(response=404, description="Resource Not Found"),
+     * )
+     */
+
+    public function getBreakTime(Request $request)
+    {
+        
+
+        $validator = Validator::make($request->all(), [
+            'employee_Id' => 'required|integer',
+        ]);
+
+        if ($validator->fails()) {
+            $errors = $validator->errors()->toArray();
+            foreach ($errors as $error) {
+                return RESTAPIHelper::response($error[0], false, 'validation_error');
+            }
+        }
+
+
+
+        $employeeId = $request->employee_Id;
+        $date = $request->date;
+
+        $staffBreaks = StaffBreak::where('employee_id', $employeeId)
+            ->whereDate('date', $date)
+            ->get();
+
+        if ($staffBreaks->isEmpty()) {
+            return RESTAPIHelper::response([
+                'breaks' => []
+            ], true, 'No breaks found.');
+        }
+
+        $breaks = [];
+        foreach ($staffBreaks as $index => $break) {
+            $breaks[] = [
+                'break_no'   => $index + 1,
+                'start_time' => $break->from ? Carbon::parse($break->from)->format('H:i') : null,
+                'end_time'   => $break->to ? Carbon::parse($break->to)->format('H:i') : null,
+            ];
+        }
+
+        return RESTAPIHelper::response([
+            'breaks'     => $breaks
+        ], true, 'Break times fetched successfully.');
+
+
+    }
+
 
     // Store Break Time
 

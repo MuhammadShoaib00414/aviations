@@ -3600,6 +3600,79 @@
                 ]
             }
         },
+        "/api/v1/my-roster/get-break-time": {
+            "post": {
+                "tags": [
+                    "My Roster"
+                ],
+                "summary": "Get break times for an employee",
+                "description": "Get break times for an employee.",
+                "operationId": "getbreakTime",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "employee_Id"
+                                ],
+                                "properties": {
+                                    "employee_Id": {
+                                        "description": "Enter Employee ID",
+                                        "type": "integer",
+                                        "example": "32"
+                                    },
+                                    "date": {
+                                        "description": "Enter Date",
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2025-08-25"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Data get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Data get Successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request"
+                    },
+                    "404": {
+                        "description": "Resource Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
         "/api/v1/my-roster/add-break-time": {
             "post": {
                 "tags": [

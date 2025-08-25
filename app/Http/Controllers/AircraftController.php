@@ -914,7 +914,7 @@ class AircraftController extends Controller
 
         // Get Airline ID
 
-        $iata =  'JY';
+        $iata =  'WS';
         $airline = Airline::where('iata', $iata)->first();
         $airline_id = !empty($airline)?$airline->id:null;
         $country_id = !empty($airline)?$airline->country_id:null;
