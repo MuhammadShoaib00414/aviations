@@ -10848,7 +10848,7 @@ class StaffWatchController extends Controller
             ->whereDate('date', $date)
             ->whereNotNull('sla_id')
             ->whereNotNull('row')
-            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490, 484, 485, 486, 487, 488, 489, 501, 483, 482])
+            ->whereNotIn('row', [498])
             ->get();
 
         $groupedRows = $rawRows->groupBy('row');
@@ -10866,6 +10866,7 @@ class StaffWatchController extends Controller
 
         $employeeTypes = [
             'Full Time (F)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('airport_id', $airportId)
                 ->where('work_type', 'full_time')
                 ->where('is_active', 1)
                 ->when($request->group_id, function ($query) use ($request) {
@@ -10885,6 +10886,7 @@ class StaffWatchController extends Controller
                 }),
 
             'Part Time (P)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('airport_id', $airportId)
                 ->where('work_type', 'part_time')
                 ->where('is_active', 1)
                 ->when($request->group_id, function ($query) use ($request) {
@@ -10904,6 +10906,7 @@ class StaffWatchController extends Controller
                 }),
 
             'Mini Jobber (M)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('airport_id', $airportId)
                 ->where('work_type', 'mini_jobber')
                 ->where('is_active', 1)
                 ->when($request->group_id, function ($query) use ($request) {
@@ -10923,6 +10926,7 @@ class StaffWatchController extends Controller
                 }),
 
             'Student (S)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('airport_id', $airportId)
                 ->where('work_type', 'student')
                 ->where('is_active', 1)
                 ->when($request->group_id, function ($query) use ($request) {
