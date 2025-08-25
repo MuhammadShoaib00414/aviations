@@ -1329,7 +1329,24 @@ class StaffWatchController extends Controller
             ->whereBetween('date', [$startDateOnly, $endDateOnly])
             ->orderBy('row')
             ->get();
-        // dd($startDate,$endDate,$roster_services);
+
+        $AllEmployeeBreaks = $roster_services->whereNotNull('employee_id')->where('is_break', 1)->select('employee_id', 'sla_time_in', 'sla_time_out')->toArray();
+        $groupedByEmployee = array_reduce($AllEmployeeBreaks, function ($result, $item) {
+            $employeeId = $item['employee_id'];
+
+            if (!isset($result[$employeeId])) {
+                $result[$employeeId] = [];
+            }
+
+            $result[$employeeId] = [
+                'sla_time_in' => $item['sla_time_in'],
+                'sla_time_out' => $item['sla_time_out']
+            ];
+
+            return $result;
+        }, []);
+
+        // dd($groupedByEmployee);
         $airportId      = Airport::where('id', $airport_id)->first();
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $colorMap = [];
@@ -1353,21 +1370,34 @@ class StaffWatchController extends Controller
                     $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
                     $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
 
-                    $tooltipIconDetail = " <span class='tooltip-content tooltip-top'>
-                                   Name : {$employee_name} <br/>
-                                   Weekly: {$employee_weekly}h<br/>
-                                   Max Monthly: {$employee_monthly}h
-                                </span>";
 
                     // $employee_name    = $employee->first_name . ' ' . $employee->last_name;
                     $department_id  = $employee->department_id ?? 0;
+                    $breakTimeIn = 0;
+                    $breakTimeOut = 0;
+                    $break_time = 0;
+                    if (isset($groupedByEmployee[$roster_service->employee_id]) ) {
+                        $breakTimeIn =  $groupedByEmployee[$roster_service->employee_id]['sla_time_in'] ? Carbon::parse($groupedByEmployee[$roster_service->employee_id]['sla_time_in']) : 0;
+                        $breakTimeOut = $groupedByEmployee[$roster_service->employee_id]['sla_time_out'] ? Carbon::parse($groupedByEmployee[$roster_service->employee_id]['sla_time_out']) : 0;
+                        $break_time = $breakTimeIn->diffInMinutes($breakTimeOut);
+                    }
+
 
                     $formattedTime = $this->formatDecimalHoursToTime($roster_service->total_hours); // if inside the same class
                     $formattedworktime = $this->formatDecimalHoursToTime($roster_service->working_hours); // if inside the same class
                     $formattedGapTime = $this->formatMinutesToTime($roster_service->total_gap_minutes);
+                    $formattedBreakTime = $this->formatMinutesToTime($break_time);
                     $total_time = $formattedTime;
                     $total_gap = $formattedGapTime;
                     $total_working_Hours = $formattedworktime;
+
+                    $tooltipIconDetail = " <span class='tooltip-content tooltip-top'>
+                                  Duty Hour: {$total_time}h <br/>
+                                  Working Hour: {$total_working_Hours}h <br/>
+                                  Wastage Time: {$total_gap} <br/>
+                                  Break Time: {$formattedBreakTime} <br/>
+                                  Monthly Hour: {$employee_monthly}h
+                                </span>";
                 }
                 //  elseif ($roster_service->shift_id == null) {
                 //     $department_id  = 0;
@@ -1677,8 +1707,6 @@ class StaffWatchController extends Controller
                                 </a>
                                 <button class='tooltip-trigger'>i</button>
                                 <span class='tooltip-content tooltip-top'>
-                                    Name: {$employee_name} <br/>
-                                    Weekly: {$employee_weekly}h <br/>
                                     Max Monthly: {$employee_monthly}h
                                 </span>
                             </span>
@@ -4172,6 +4200,8 @@ class StaffWatchController extends Controller
 
         // $this->rearrangeRowsBySlaTimeIn($airportId, $date, $employeeSLAs);
         $this->rearrangeRowsSequentially($airportId, $date, $employeeSLAs);
+        $this->updateTotalHoursByRow($airportId, $date);
+
 
         // $this->fitLeftData($airportId, $date, $department);
         // $this->updateShortRowsTo498($airportId, $date);

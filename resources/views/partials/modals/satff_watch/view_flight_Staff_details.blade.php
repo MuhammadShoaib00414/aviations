@@ -103,6 +103,9 @@
     .addSla {
         cursor: pointer;
     }
+    .duty-color{
+        background-color: rgb(113, 245, 113) !important;
+    }
 </style>
 @php
     if (isset($employeeDetails->user) && !empty($employeeDetails->user->avatar)) {
@@ -420,12 +423,13 @@
                         const events = [];
                         $.each(data['serviceMinutes'], function(index, item) {
                             if (item.day === formattedDate) {
+                                info.el.classList.add('duty-color');
                                 events.push({
                                     title: `${item.first_sla_time_in} - ${item.last_sla_time_out}`,
                                     start: formattedDate,
-                                    backgroundColor: '#1fb935',
-                                    borderColor: '#1fb935',
-                                    textColor: '#fff',
+                                    backgroundColor: 'transparent',
+                                    borderColor: 'transparent',
+                                    textColor: '#000',
                                 });
                             }
                         });
@@ -564,13 +568,14 @@
                         const events2 = [];
                         $.each(data['serviceMinutesNextMounth'], function(index, item) {
                             if (item.day === formattedDate) {
+                                info.el.classList.add('duty-color');
                                 events2.push({
                                     // title: formatMinutes(item.total_difference_in_minutes),
                                     title: `${item.first_sla_time_in} - ${item.last_sla_time_out}`,
                                     start: formattedDate,
-                                    backgroundColor: '#1fb935',
-                                    borderColor: '#1fb935',
-                                    textColor: '#fff',
+                                    backgroundColor: 'transparent',
+                                    borderColor: 'transparent',
+                                    textColor: '#000',
                                 });
                             }
                         });
