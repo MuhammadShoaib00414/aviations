@@ -222,7 +222,7 @@
                         }
                     ],
                     order: [
-                        [1, 'asc']
+                        [2, 'asc']
                     ],
                     drawCallback: function(settings) {
                         var table = this.api();
