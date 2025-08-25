@@ -115,8 +115,6 @@ class EmployeeAvailabilityService
                                 </a>
                                 <button class='tooltip-trigger'>i</button>
                                 <span class='tooltip-content tooltip-top'>
-                                    Name: {$employee_name} <br/>
-                                    Weekly: {$employee_weekly}h <br/>
                                     Max Monthly: {$employee_monthly}h
                                 </span></a></span>",
             'className' => "not-available",
@@ -173,8 +171,6 @@ class EmployeeAvailabilityService
                                 </a>
                                 <button class='tooltip-trigger'>i</button>
                                 <span class='tooltip-content tooltip-top'>
-                                    Name: {$employee_name} <br/>
-                                    Weekly: {$employee_weekly}h <br/>
                                     Max Monthly: {$employee_monthly}h
                                 </span></a></span>",
                     'className' => "leave",
@@ -239,8 +235,6 @@ class EmployeeAvailabilityService
                                 </a>
                                 <button class='tooltip-trigger'>i</button>
                                 <span class='tooltip-content tooltip-top'>
-                                    Name: {$employee_name} <br/>
-                                    Weekly: {$employee_weekly}h <br/>
                                     Max Monthly: {$employee_monthly}h
                                 </span></a></span>",
                         'className' => "day_off",
