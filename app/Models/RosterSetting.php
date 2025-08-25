@@ -20,6 +20,7 @@ class RosterSetting extends Model
         'single_line_services',
         'assigned_services',
         'break_type	',
+        'flight_group',
         'created_at',
         'updated_at'
     ];

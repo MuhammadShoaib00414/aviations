@@ -29,6 +29,7 @@ class RosterSettingController extends Controller
             'maximum_duty_hours' => 'nullable|numeric',
             'allowed_overlapping_minutes' => 'nullable|numeric',
             'break_type' => 'nullable',
+            'group_flight' => 'nullable',
             'allowed_overlapping' => 'nullable|in:yes,no',
         ]);
 
@@ -53,6 +54,7 @@ class RosterSettingController extends Controller
         $setting->single_line_services = $request->single_line_service_id ? json_encode($request->single_line_service_id) : null;
         $setting->assigned_services = $request->assigned_service_id ? $request->assigned_service_id : null;
         $setting->break_type = $request->break_type ? $request->break_type : null;
+        $setting->flight_group = $request->group_flight ? true : false;
         $setting->save();
 
         Flasher::addSuccess('Roster settings updated');
