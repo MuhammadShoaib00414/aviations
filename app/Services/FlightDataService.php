@@ -222,6 +222,11 @@ class FlightDataService
             if (preg_match('/L\s+O\s+A\s+D\s+S\s+H\s+E\s+E\s+T/', $line, $matches)) {
                 $data['file_type'] = 'LOADSHEET';
             }
+            
+            // Extract APPROVED field
+            if (preg_match('/APPROVED\s+([A-Za-z\s]+)/', $line, $matches)) {
+                $data['approved_by'] = trim($matches[1]);
+            }
            
             // echo $line .'<br>';
             if (preg_match('/ALL WEIGHTS IN KILOGRAM(S?)\s+(.*?)\s+(\d+)/', $line, $matches)) {
@@ -282,6 +287,18 @@ class FlightDataService
                 $data['dry_operating_weight'] = (int) $matches[1];
             } elseif (preg_match('/DRY\s+OPERATING\s+WEIGHT\s+(\d+)/', $line, $matches)) {
                 $data['dry_operating_weight'] = (int) $matches[1];
+            } elseif (preg_match('/ZERO FUEL WEIGHT ACTUAL\s+(\d+)/', $line, $matches)) {
+                $data['zero_fuel_weight_actual'] = (int) $matches[1];
+            } elseif (preg_match('/TAKE OFF WEIGHT\s+ACTUAL\s+(\d+)/', $line, $matches)) {
+                $data['take_off_weight_actual'] = (int) $matches[1];
+            } elseif (preg_match('/LANDING WEIGHT\s+ACTUAL\s+(\d+)/', $line, $matches)) {
+                $data['landing_weight_actual'] = (int) $matches[1];
+            } elseif (preg_match('/ZERO FUEL WEIGHT.*?MAX\s+(\d+)/', $line, $matches)) {
+                $data['zero_fuel_weight_max'] = (int) $matches[1];
+            } elseif (preg_match('/TAKE OFF WEIGHT.*?MAX\s+(\d+)/', $line, $matches)) {
+                $data['take_off_weight_max'] = (int) $matches[1];
+            } elseif (preg_match('/LANDING WEIGHT.*?MAX\s+(\d+)/', $line, $matches)) {
+                $data['landing_weight_max'] = (int) $matches[1];
             }
 
             // Match seat zone patterns like A35.B45.C47 or 0A54.0B54.0C60.0D48
@@ -469,7 +486,9 @@ class FlightDataService
             '/LOAD IN COMPARTMENTS\s+(\d+)\s+1\/\s*(\d+)\s+3\/\s*(\d+)\s+4\/\s*(\d+)/',
             '/LOAD IN COMPARTMENTS\s+(\d+)\s+(\d+)\/\s*(\d+)\s+(\d+)\/\s*(\d+)\s+(\d+)\/\s*(\d+)/',
             '/LOAD IN COMPARTMENTS\s+T(\d+)\s+(\d+)\/(\d+)\s+(\d+)\/(\d+)\s+(\d+)\/(\d+)\s+(\d+)\/(\d+)\s+(\d+)\/(\d+)/',
-            '/LOAD IN COMPARTMENTS\s+(\d+)\s+(\d+)\/(\d+)\s+(\d+)\/(\d+)/'
+            '/LOAD IN COMPARTMENTS\s+(\d+)\s+(\d+)\/(\d+)\s+(\d+)\/(\d+)/',
+            // New pattern for the format: "LOAD IN COMPARTMENTS 2297 1/1767 3/499 4/0 5/31 0/0"
+            '/LOAD IN COMPARTMENTS\s+(\d+)\s+1\/(\d+)\s+3\/(\d+)\s+4\/(\d+)\s+5\/(\d+)\s+0\/(\d+)/'
         ];
         foreach ($patterns as $pattern) {
             if (preg_match($pattern, $line, $matches)) {
@@ -489,6 +508,8 @@ class FlightDataService
         $patterns = [
             '/PASSENGER\/CABIN BAG\s+(\d+)\s+(\d+)\/\s*(\d+)\/\s*(\d+)\/\s*(\d+)\s+TTL\s+(\d+)\s+CAB\s+(\d+)/',
             '/PASSENGER \/ CABIN BAG\s+(\d+)\s+(\d+)\/(\d+)\/(\d+)\s+TTL\s+(\d+)\+(\d+)/',
+            // New pattern for the format: "PASSENGER / CABIN BAG 12048 86/63/2/1 TTL 152 CAB"
+            '/PASSENGER\s*\/\s*CABIN\s*BAG\s+(\d+)\s+(\d+)\/(\d+)\/(\d+)\/(\d+)\s+TTL\s+(\d+)\s+CAB/',
         ];
 
         foreach ($patterns as $pattern) {
@@ -498,7 +519,7 @@ class FlightDataService
                 $data['male_cabin_bag'] = (int) $matches[3];
                 $data['female'] = (int) $matches[4];
                 $data['total_passengers'] = (int) $matches[5];
-                $data['extra'] = (int) $matches[6];
+                $data['extra'] = isset($matches[6]) ? (int) $matches[6] : 0;
                 break;
             }
         }
@@ -955,7 +976,7 @@ class FlightDataService
             }
 
         }
-
+        dd($data);
         return ($data);
 
         // $reorderedData = $this->reorderData($data);
