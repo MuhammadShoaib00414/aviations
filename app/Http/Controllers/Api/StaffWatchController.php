@@ -215,7 +215,7 @@ class StaffWatchController extends Controller
                                 $remark         = $roster_service_data->remark ?? '';
                                 $time_in        =  Carbon::parse($roster_service_data->time_in)->format('H:i');
                                 $time_out       =  Carbon::parse($roster_service_data->time_out)->format('H:i');
-
+// dd($roster_service_data);
                                 // $displayStdSta      = "<b>{$time_in}-{$time_out}</b>";
                                 if ($condition) {
                                     $abbr = "<b>{$condition} {$remark}</b>";
@@ -235,7 +235,7 @@ class StaffWatchController extends Controller
                                 $flight_service_type    = 3;
                                 // $displayStdSta = "<b>{$displayDepartureTime}" . ' - ' . "{$displayArrivalTime}</b>";
                             }
-                            if ($terminals->airline_id) {
+                            if ($terminals->airline_id && $roster_service_data->roster_type_id !== 2) {
                                 $airline = Airline::where('id', $terminals->airline_id)
                                     ->with([
                                         'airlineHandlingAirports.airlineAirportTerminals',
@@ -290,7 +290,7 @@ class StaffWatchController extends Controller
                                     data-arrivalTime='{$flight_end}' 
                                     data-flight_id='{$flight_id}' 
                                     data-item='employee' data-airline_id='{$airline_id}' 
-                                    data-sla_id='{$roster_service_data->servicesairline->airlineSla->services->id}'
+                                    data-sla_id='{$roster_service_data?->servicesairline?->airlineSla?->services->id}'
                                      data-service_id='{$roster_service->service_id}' 
                                      data-type='{$flight_service_type}'
                                       data-department_id='{$department_id}'
