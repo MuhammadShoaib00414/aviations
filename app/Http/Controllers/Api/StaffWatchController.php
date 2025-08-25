@@ -1334,6 +1334,7 @@ class StaffWatchController extends Controller
             $lastEmpId = null;
             $encryptedMap = [];
             foreach ($roster_services as $roster_service) {
+                $tooltipIconDetail = '';
                 if ($roster_service->employee_id) {
                     if ($roster_service->employee_id !== $lastEmpId) {
                         $i++;
@@ -1345,8 +1346,14 @@ class StaffWatchController extends Controller
                     $airport      = Airport::where('id', $employee->airport_id)->select('iata_code', 'icao_code')->first();
                     $airportname = $airport->iata_code ?? $airport->icao_code ?? "-";
                     $employee_name  = $airportname . " | " . $employee->first_name . ' ' . $employee->last_name;
+                    $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
+                    $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
 
-
+                    $tooltipIconDetail = " <span class='tooltip-content tooltip-top'>
+                                   Name : {$employee_name} <br/>
+                                   Weekly: {$employee_weekly}h<br/>
+                                   Max Monthly: {$employee_monthly}h
+                                </span>";
 
                     // $employee_name    = $employee->first_name . ' ' . $employee->last_name;
                     $department_id  = $employee->department_id ?? 0;
@@ -1365,6 +1372,7 @@ class StaffWatchController extends Controller
                 else {
                     $department_id  = 0;
                     // $employee_name    = $roster_service->row . ' ' . $roster_service->shift->shift_name;
+
                     $formattedTime = $this->formatDecimalHoursToTime($roster_service->total_hours); // if inside the same class
                     $formattedworktime = $this->formatDecimalHoursToTime($roster_service->working_hours); // if inside the same class
                     $formattedGapTime = $this->formatMinutesToTime($roster_service->total_gap_minutes);
@@ -1375,6 +1383,12 @@ class StaffWatchController extends Controller
                     $total_time = $formattedTime;
                     $total_gap = $formattedGapTime;
                     $total_working_Hours = $formattedworktime;
+
+                    $tooltipIconDetail = " <span class='tooltip-content tooltip-top'>
+                                    Total Time: {$total_time} <br/>
+                                    Total Gap Time: {$total_gap} <br/>
+                                    Total Working Time: {$total_working_Hours}
+                                </span>";
                     // $employee_name = 'Line ' . $roster_service->row;
                     // $employee_name    = 'shift' . ' ' . $roster_service->shift->shift_name;
                 }
@@ -1510,11 +1524,7 @@ class StaffWatchController extends Controller
                             <span data-id='{$row_id}' data-uname='{$employee_name}'  class='color-green context-menu-two {$line_type}' >{$employee_name} </span>     
                                 {$employee_link}
                                 <button class='tooltip-trigger'>i</button>
-                                <span class='tooltip-content tooltip-top'>
-                                    Name: {$employee_name} <br/>
-                                    Depart ID: {$department_id} <br/>
-                                    Email: alex@gmail.com
-                                </span>
+                                {$tooltipIconDetail}
                             </span> 
                             ",
                     // "group"         => "<span class='tooltip-wrapper' tabindex='0'>
@@ -1652,6 +1662,8 @@ class StaffWatchController extends Controller
             if ($is_unassigned === true) {
                 if (isset($roster_services) && $roster_services->count() == 0) {
                     $conut = $a + 1;
+                    $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
+                    $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
                     $jsonData[] = [
                         'start_date'    => $start_datetime,
                         'end_date'      => $unassigned_end_datetime,
@@ -1664,8 +1676,8 @@ class StaffWatchController extends Controller
                                 <button class='tooltip-trigger'>i</button>
                                 <span class='tooltip-content tooltip-top'>
                                     Name: {$employee_name} <br/>
-                                    Depart ID: {$department_id} <br/>
-                                    Email: alex@gmail.com
+                                    Weekly: {$employee_weekly}h <br/>
+                                    Max Monthly: {$employee_monthly}h
                                 </span>
                             </span>
                             ",
