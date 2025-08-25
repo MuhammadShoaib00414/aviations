@@ -262,6 +262,9 @@
                         searchable: false
                     }
                 ],
+                order: [
+                    [3, 'asc']
+                ],
                 drawCallback: function(settings) {
                     var table = this.api();
                     table.column(1, {

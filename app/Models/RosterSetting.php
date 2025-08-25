@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class RosterSetting extends Model
+{
+    use HasFactory;
+    protected $table = 'roster_setting';
+    protected $fillable = [
+        'allowed_gap',
+        'break_time',
+        'minimum_duty_hours',
+        'maximum_duty_hours',
+        'allowed_overlapping',
+        'allowed_overlapping_minutes',
+        'exclude_services',
+        'single_line_services',
+        'assigned_services',
+        'break_type	',
+        'created_at',
+        'updated_at'
+    ];
+}

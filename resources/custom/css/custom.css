@@ -1466,11 +1466,11 @@ div.dataTables_wrapper .bottom .dataTables_length {
     order: 3 !important;
 }
 .scroll-btn {
+    display: none; /* hidden until JS enables */
     position: fixed;
     right: 2px;
     height: 35px;
     width: 25px;
-    display: flex;
     justify-content: center;
     align-items: center;
     background-color: var(--bs-scrolltop-bg-color);
@@ -1498,3 +1498,6 @@ div.dataTables_wrapper .bottom .dataTables_length {
 .StaffListTab .tableStandard td {
     padding: 3px 8px !important;
 }
+ #ticketTable_wrapper .dataTables_length {
+            padding-right: 0.75rem !important;
+        }

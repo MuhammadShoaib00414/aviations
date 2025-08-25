@@ -246,11 +246,12 @@ class SLAReportController extends Controller
         if (!is_null($request->service_id)) {
             $query = StaffAirlineSla::whereIn('service_id', $request->service_id)
                 ->whereNull('deleted_at')
-                ->with([
+                ->whereHas('employee')->with([
                     'employee:id,airport_id,department_id',
                     'employee.department:id,name',
                     'employee.airport:id,iata_code',
                 ]);
+
 
 
             if (!is_null($request->airline_id)) {

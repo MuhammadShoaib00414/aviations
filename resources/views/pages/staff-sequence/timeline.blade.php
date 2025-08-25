@@ -193,7 +193,7 @@
         </div>
         <div style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
             <div class="row justify-content-between rounded">
-                <div class="col-lg-3s col-sm-12 d-flex">
+                <div class="col-lg-3 col-sm-12 d-flex">
                     <div class="upperDateCol mt-1">
                         <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
                             <div class="input-group input-group-sm upperDate">
@@ -311,10 +311,10 @@
 
             <!-- Group Flight Checkbox -->
             <div class="form-check align-items-center me-3 mt-3">
-                <input class="form-check-input me-1" type="checkbox" id="groupFlight">
+                {{-- <input class="form-check-input me-1" type="checkbox" id="groupFlight">
                 <label class="form-check-label mt-1" for="groupFlight">
                     Group Flight
-                </label>
+                </label> --}}
             </div>
             <!-- Generate Button -->
             <button id="autoGenerate" type="submit"
@@ -606,7 +606,9 @@
                             var inputDate = $(".dateFilter").val();
                             var airlines = '';
                             var airport = jQuery('#airport').val();
-                            customMethod(inputDate, airlines, airport);
+                            var group_id = jQuery('#group_id').val();
+
+                            customMethod(inputDate, airlines, airport, group_id);
                             // toastr.success("Success", response.message, 'Success');
                             renderFlasher(
                                 'success', // Type (success/error/warning/info)
@@ -723,6 +725,7 @@
             });
             jQuery('#autoGenerate').on('click', function() {
                 let airport_id = $('#airport').find(":selected").val();
+                let airline_id = $('#airline').val();
                 let group_id = jQuery('#group_id').val();
                 let flight_group = jQuery('#groupFlight').is(':checked') ? 1 : 0;
 
@@ -737,6 +740,7 @@
                             'group_id': group_id,
                             'date': date,
                             'flight_group': flight_group,
+                            'airline_id': airline_id,
                         },
                         success: function(data) {
                             var inputDate = $(".dateFilter").val();
@@ -801,7 +805,9 @@
                             var inputDate = $(".dateFilter").val();
                             var airlines = '';
                             var airport = jQuery('#airport').val();
-                            customMethod(inputDate, airlines, airport);
+                            var group_id = jQuery('#group_id').val();
+
+                            customMethod(inputDate, airlines, airport, group_id);
 
                             renderFlasher(
                                 'success', // Type (success/error/warning/info)
@@ -840,7 +846,9 @@
                             var inputDate = $(".dateFilter").val();
                             var airlines = '';
                             var airport = jQuery('#airport').val();
-                            customMethod(inputDate, airlines, airport);
+                            var group_id = jQuery('#group_id').val();
+
+                            customMethod(inputDate, airlines, airport, group_id);
                             $('#loader').hide();
                         },
                         error: function(xhr, status, error) {
@@ -2018,7 +2026,9 @@
                                 let inputDate = $(".dateFilter").val();
                                 let airlines = $("#airline").val();
                                 let airport = $("#airport").val();
-                                customMethod(inputDate, airlines, airport);
+                                var group_id = jQuery('#group_id').val();
+
+                                customMethod(inputDate, airlines, airport,group_id);
                                 toastr.success("Success", `${response.message}`, 'Success');
                                 $('#loader').hide();
                             }

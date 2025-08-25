@@ -14,6 +14,8 @@ class EmployeeAvailabilityService
     {
         $jsonData = [];
         $is_unassigned = true;
+        $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
+        $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
 
         $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
 
@@ -40,6 +42,8 @@ class EmployeeAvailabilityService
                             $group,
                             $employeeId,
                             $employee_name,
+                            $employee_weekly,
+                            $employee_monthly,
                             $airport_name,
                             $department_id
                         );
@@ -74,6 +78,8 @@ class EmployeeAvailabilityService
                     $group,
                     $employeeId,
                     $employee_name,
+                    $employee_weekly,
+                    $employee_monthly,
                     $airport_name,
                     $department_id
                 );
@@ -84,7 +90,7 @@ class EmployeeAvailabilityService
         return [$jsonData, $is_unassigned];
     }
 
-    private function employeeNotAvailableJson($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $airport_name, $department_id)
+    private function employeeNotAvailableJson($employee, $na_start, $na_end, $group, $employeeId, $employee_name, $employee_weekly, $employee_monthly,  $airport_name, $department_id)
     {
         return [
             'start_date' => [
@@ -104,13 +110,14 @@ class EmployeeAvailabilityService
                 0
             ],
             "group" => "<span class='tooltip-wrapper' tabindex='0'><a {$group} class='color-green' target='_blank' href="
-                . route('hr.profile.user', Crypt::encrypt($employeeId)) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', Crypt::encrypt($employeeId)) . "'>
+                . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
                                 <button class='tooltip-trigger'>i</button>
                                 <span class='tooltip-content tooltip-top'>
                                     Name: {$employee_name} <br/>
-                                    Email: alex@gmail.com
+                                    Weekly: {$employee_weekly}h <br/>
+                                    Max Monthly: {$employee_monthly}h
                                 </span></a></span>",
             'className' => "not-available",
             'content' => "<div id='employee-{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' 
@@ -129,6 +136,10 @@ class EmployeeAvailabilityService
     {
         $jsonData = [];
         $is_unassigned = true;
+        $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
+        $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
+        $group = "data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}'";
+
 
         foreach ($employee->leaves as $leave) {
             $leaveStart = Carbon::parse($leave->start_date);
@@ -156,8 +167,16 @@ class EmployeeAvailabilityService
                         59,
                         0
                     ],
-                    "group" => "<a data-uname='{$employee_name}' data-item='employee' data-id='{$employee->id}' class='color-green' target='_blank' href="
-                        . route('hr.profile.user', $employeeId) . ">{$employee_name}</a>",
+                    "group" => "<span class='tooltip-wrapper' tabindex='0'><a {$group} class='color-green' target='_blank' href="
+                        . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
+                                <i class='fa fa-user'></i>
+                                </a>
+                                <button class='tooltip-trigger'>i</button>
+                                <span class='tooltip-content tooltip-top'>
+                                    Name: {$employee_name} <br/>
+                                    Weekly: {$employee_weekly}h <br/>
+                                    Max Monthly: {$employee_monthly}h
+                                </span></a></span>",
                     'className' => "leave",
                     'content' => "<div class='row fw-flight-item' 
                                         data-location='{$airport_name}' 
@@ -174,7 +193,6 @@ class EmployeeAvailabilityService
                 ];
                 $is_unassigned = false;
             }
-           
         }
         return [$jsonData, $is_unassigned];
     }
@@ -184,6 +202,8 @@ class EmployeeAvailabilityService
     {
         $jsonData = [];
         $is_unassigned = true;
+        $employee_weekly = $employee->max_hours ? ($employee->max_hours / 4) : 0;
+        $employee_monthly = $employee->max_hours ? $employee->max_hours : 0;
 
         if ($employee->offDays && !empty($employee->offDays->off_days)) {
             $offDays = $employee->offDays->off_days;
@@ -214,13 +234,14 @@ class EmployeeAvailabilityService
                             0
                         ],
                         "group" => " <span class='tooltip-wrapper' tabindex='0'><a {$group} class='color-green' target='_blank' href="
-                            . route('hr.profile.user', Crypt::encrypt($employeeId)) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', Crypt::encrypt($employeeId)) . "'>
+                            . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "><span>{$employee_name}</span><a class='view-trigger' target='_blank' href='" . route('hr.profile.user', ["id" => Crypt::encrypt($employeeId), "source" => 'service_tab']) . "'>
                                 <i class='fa fa-user'></i>
                                 </a>
                                 <button class='tooltip-trigger'>i</button>
                                 <span class='tooltip-content tooltip-top'>
                                     Name: {$employee_name} <br/>
-                                    Email: alex@gmail.com
+                                    Weekly: {$employee_weekly}h <br/>
+                                    Max Monthly: {$employee_monthly}h
                                 </span></a></span>",
                         'className' => "day_off",
                         'content' => "<div id='employee-{$employee->id}' data-item='employee' 

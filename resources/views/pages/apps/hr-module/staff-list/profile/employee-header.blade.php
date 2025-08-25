@@ -212,20 +212,17 @@
                 <div class="my-3 d-flex justify-content-center align-items-center">
                     <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                         <div class="d-flex justify-content-center align-items-center flex-column">
-                            @php
-                                if (isset($employee->user) && !empty($employee->user->avatar)) {
-                                    $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
-                                } else {
-                                    // Check gender and set default image
-                                    if ($employee->gender != null && $employee->gender->name === 'Male') {
-                                        $profileImage = asset('uploads/avatar/male.jpg');
-                                    } elseif ($employee->gender != null && $employee->gender->name === 'Female') {
-                                        $profileImage = asset('uploads/avatar/female.jpg');
-                                    } else {
-                                        $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
-                                    }
-                                }
+                           @php
+                               \Log::info($employee->gender);
+                               \Log::info($employee->gender == 'Female');
+                                $profileImage = asset(
+                                    'uploads/avatar/' . (
+                                        $employee->user?->avatar
+                                            ?? ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')
+                                    )
+                                );
                             @endphp
+
                             <div
                                 class="profile-container position-relative w-150px symbol symbol-120px symbol-lg-130px flex-column">
                                 <!-- Profile Image -->
@@ -287,7 +284,7 @@
                         <h5 class="mb-3 text-muted p-1"> <i class="fa fa-envelope" aria-hidden="true"></i>
                             {{ $userDetail->email }}</h5>
                         <h5 class="mb-3 text-muted p-1"> <i class="fa fa-phone" aria-hidden="true"></i>
-                            {{ $userDetail->phone    }}</h5>
+                            {{ $userDetail->phone }}</h5>
                         <h5 class="mb-3 text-muted p-1">
                             <i class="fa fa-map-marker" aria-hidden="true"></i>
                             @php
@@ -357,7 +354,7 @@
                                     $positions = DB::table('positions')
                                         ->where('id', $employeesReportingTo->designation_id)
                                         ->select('name')
-                                         ->whereNull('deleted_at')
+                                        ->whereNull('deleted_at')
                                         ->first();
                                 }
                             @endphp
@@ -444,12 +441,12 @@
             </li>
         @endcan
         @can('Staff Profile Leave Information')
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
-                data-bs-toggle="tab" href="#LeaveManagement" role="tab" id="LeaveManagementTab">
-                {{ __('Leave Information') }}
-            </a>
-        </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#LeaveManagement" role="tab" id="LeaveManagementTab">
+                    {{ __('Leave Information') }}
+                </a>
+            </li>
         @endcan
         @can('Staff Profile Rosters / Hours')
             <li class="nav-item-inner px-0" role="presentation">
@@ -469,12 +466,12 @@
             </li>
         @endcan
         @can('Staff Profile Asset Management')
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
-                data-bs-toggle="tab" href="#AssetManagement" role="tab" id="AssetManagementTab">
-                {{ __('Assets Management') }}
-            </a>
-        </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-2 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#AssetManagement" role="tab" id="AssetManagementTab">
+                    {{ __('Assets Management') }}
+                </a>
+            </li>
         @endcan
     </ul>
 
@@ -606,6 +603,23 @@
                     }
                 }
             }, 10000); // 13 seconds delay to ensure everything is loaded
+        });
+        document.addEventListener("DOMContentLoaded", function() {
+            // URL path ko segments mein split karo
+            const pathSegments = window.location.pathname.split('/');
+
+            // Last segment check karo (service_tab)
+            const lastSegment = pathSegments[pathSegments.length - 1];
+
+            if (lastSegment === 'service_tab') {
+                setTimeout(() => {
+                    const serviceTabButton = document.querySelector(
+                        '.nav-link.top-button[href="#services"]');
+                    if (serviceTabButton) {
+                        serviceTabButton.click();
+                    }
+                }, 2000);
+            }
         });
     </script>
 

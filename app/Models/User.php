@@ -30,6 +30,7 @@ class User extends Authenticatable
         'name',
         'email',
         'gender',
+        'user_type',
         'dob',
         'doj',
         'airport_id',
