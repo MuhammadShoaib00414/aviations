@@ -893,13 +893,15 @@ if (!function_exists('createFlightSchedule')) {
                     $raw_msg = $message->message ?? null;
                     $parsed_div = (new ACDMMessageParser($raw_msg))->parse();
                     ACDMHandler($parsed_div, $message, $raw_msg);
-                } else if (trim($message->message_type) === 'LDS') {
+                } 
+                // else if (trim($message->message_type) === 'LDS') {
                  
-                    $raw_msg = $message->message ?? null;
-                    $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
+                //     $raw_msg = $message->message ?? null;
+                //     $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
                    
-                    LDSHandler($parsed_lds, $message, $raw_msg);
-                } else {
+                //     LDSHandler($parsed_lds, $message, $raw_msg);
+                // } 
+                else {
                     $raw_msg = $message->message;
                     $parsedMessage = (new MVTMessageParser($message->message))->parse();
                     MVTHandler($parsedMessage, $message, $raw_msg);
