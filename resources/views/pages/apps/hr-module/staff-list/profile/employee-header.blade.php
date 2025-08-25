@@ -213,6 +213,8 @@
                     <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                         <div class="d-flex justify-content-center align-items-center flex-column">
                            @php
+                               \Log::info($employee->gender);
+                               \Log::info($employee->gender == 'Female');
                                 $profileImage = asset(
                                     'uploads/avatar/' . (
                                         $employee->user?->avatar
