@@ -894,13 +894,13 @@ if (!function_exists('createFlightSchedule')) {
                     $parsed_div = (new ACDMMessageParser($raw_msg))->parse();
                     ACDMHandler($parsed_div, $message, $raw_msg);
                 } 
-                else if (trim($message->message_type) === 'LDS') {
+                // else if (trim($message->message_type) === 'LDS') {
                  
-                    $raw_msg = $message->message ?? null;
-                    $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
+                //     $raw_msg = $message->message ?? null;
+                //     $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
                    
-                    LDSHandler($parsed_lds, $message, $raw_msg);
-                } 
+                //     LDSHandler($parsed_lds, $message, $raw_msg);
+                // } 
                 else {
                     $raw_msg = $message->message;
                     $parsedMessage = (new MVTMessageParser($message->message))->parse();
@@ -4127,6 +4127,7 @@ if (!function_exists('LIRHandler')) {
 if (!function_exists('LDSHandler')) {
     function LDSHandler($parsed_LDS, $message, $raw_msg): bool
     {
+        // dd($parsed_LDS);
         if ((!isset($parsed_LDS) || empty($parsed_LDS)) || !isset($parsed_LDS['flight_date'])) {
             \Log::info('Flight details not found in LDS message ' . json_encode($message));
             return true;
@@ -4138,9 +4139,10 @@ if (!function_exists('LDSHandler')) {
         $flight_day = (int) $parsed_LDS['flight_day'] ?? '';
         $flight_date = $parsed_LDS['flight_date'] ?? date('Y-m-d');
 
-        $flight_datetime = Carbon::parse($message->received_datetime)->format('Y-m-d');
-        // $flight_datetime_carbon = Carbon::parse($flight_date)->setTimeFromTimeString($received_time);
-        // $flight_datetime = $flight_datetime_carbon->toDateTimeString();
+        $received_time = Carbon::parse($message->received_datetime)->format('H:i:s');
+       
+        $flight_datetime_carbon = Carbon::parse($flight_date)->setTimeFromTimeString($received_time);
+        $flight_datetime = $flight_datetime_carbon->toDateTimeString();
      
         $flightIdentifier = $flight_number . '/' . $flight_day;
         $flightInfo = $flight_number;
@@ -4161,6 +4163,7 @@ if (!function_exists('LDSHandler')) {
         }
         $flight_info_new = trim($db_airline_iata . ' ' . ltrim(substr($flightInfo, $charCount), 0));
         $airline_iata = $airline ? $airline->iata : null;
+     
         $flight = Flight::where('flight_info', $flight_info_new)
             ->where('flight_day', $flight_day)
             ->whereDate('flight_datetime', $flight_datetime)
@@ -4180,6 +4183,7 @@ if (!function_exists('LDSHandler')) {
                 }
             })
             ->first();
+       
         if ($flight) {
             // Update existing flight with LDS data
             if (isset($parsed_LDS['pax_adults_actual'])) {
@@ -4260,6 +4264,81 @@ if (!function_exists('LDSHandler')) {
         $existingRecord = Loadsheet::where('flight_id', $flight->id)->first();
       
         if ($existingRecord) {
+            $loadsheetData = [
+                'message_id' => $messageRecord->id,
+                'flight_id' => $flight->id,
+                'from' => $parsed_LDS['from'] ?? null,
+                'to' => $parsed_LDS['to'] ?? null,
+                'flight' => $parsed_LDS['flight'] ?? null,
+                'a_c_reg' => $parsed_LDS['a_c_reg'] ?? null,
+                'ac_type' => $parsed_LDS['aircraft_type'] ?? null,
+                'version' => $parsed_LDS['version'] ?? null,
+                'crew' => $parsed_LDS['crew'] ?? null,
+                'flight_date' => $parsed_LDS['flight_date'] ? Carbon::createFromFormat('dMY', $parsed_LDS['flight_date'])->format('Y-m-d') : null,
+                'time' => $parsed_LDS['time'] ?? null,
+                'file_type' => $parsed_LDS['file_type'] ?? null,
+                'edno' => $parsed_LDS['edno'] ?? null,
+                'prepared_by' => $parsed_LDS['prepared_by_name'] ?? null,
+                'checked_by' => $parsed_LDS['checked_by'] ?? null,
+                'approved_by' => $parsed_LDS['approved_by'] ?? null,
+                'captains_name' => $parsed_LDS['captains_name'] ?? null,
+                'trip_fuel' => $parsed_LDS['trip_fuel'] ?? null,
+                'take_off_fuel' => $parsed_LDS['take_off_fuel'] ?? null,
+                'taxi_fuel' => $parsed_LDS['taxi_fuel'] ?? null,
+                'total_traffic_load' => $parsed_LDS['total_traffic_load'] ?? null,
+                'dry_operating_weight' => $parsed_LDS['dry_operating_weight'] ?? null,
+                'zero_fuel_weight_actual' => $parsed_LDS['zero_fuel_weight_actual'] ?? null,
+                'zero_fuel_weight_max' => $parsed_LDS['zero_fuel_weight_max'] ?? null,
+                'take_off_weight_actual' => $parsed_LDS['take_off_weight_actual'] ?? null,
+                'take_off_weight_max' => $parsed_LDS['take_off_weight_max'] ?? null,
+                'landing_weight_actual' => $parsed_LDS['landing_weight_actual'] ?? null,
+                'landing_weight_max' => $parsed_LDS['landing_weight_max'] ?? null,
+                'load_in_compartments' => $parsed_LDS['load_in_compartments'] ?? null,
+                'compartment_1' => $parsed_LDS['compartment_1'] ?? null,
+                'compartment_2' => $parsed_LDS['compartment_2'] ?? null,
+                'compartment_3' => $parsed_LDS['compartment_3'] ?? null,
+                'compartment_4' => $parsed_LDS['compartment_4'] ?? null,
+                'compartment_5' => $parsed_LDS['compartment_5'] ?? null,
+                'compartment_0' => $parsed_LDS['compartment_0'] ?? null,
+                'passenger_cabin_bag' => $parsed_LDS['passenger_cabin_bag'] ?? null,
+                'male' => $parsed_LDS['male'] ?? null,
+                'female' => $parsed_LDS['female'] ?? null,
+                'male_cabin_bag' => $parsed_LDS['male_cabin_bag'] ?? null,
+                'total_passengers' => $parsed_LDS['total_passengers'] ?? null,
+                'extra' => $parsed_LDS['extra'] ?? null,
+                'zone_seat_a' => $parsed_LDS['zone_seat_a'] ?? null,
+                'zone_seat_b' => $parsed_LDS['zone_seat_b'] ?? null,
+                'zone_seat_c' => $parsed_LDS['zone_seat_c'] ?? null,
+                'zone_seat_d' => $parsed_LDS['zone_seat_d'] ?? null,
+                'bi' => $parsed_LDS['bi'] ?? null,
+                'doi' => $parsed_LDS['doi'] ?? null,
+                'dli' => $parsed_LDS['dli'] ?? null,
+                'lizfw' => $parsed_LDS['lizfw'] ?? null,
+                'macdlw' => $parsed_LDS['macdlw'] ?? null,
+                'maczfw' => $parsed_LDS['maczfw'] ?? null,
+                'litow' => $parsed_LDS['litow'] ?? null,
+                'mactow' => $parsed_LDS['mactow'] ?? null,
+                'lilaw' => $parsed_LDS['lilaw'] ?? null,
+                'maclaw' => $parsed_LDS['maclaw'] ?? null,
+                'zfmac_1' => $parsed_LDS['zfmac_1'] ?? null,
+                'zfmac_2' => $parsed_LDS['zfmac_2'] ?? null,
+                'zfmac_3' => $parsed_LDS['zfmac_3'] ?? null,
+                'tomac_1' => $parsed_LDS['tomac_1'] ?? null,
+                'tomac_2' => $parsed_LDS['tomac_2'] ?? null,
+                'tomac_3' => $parsed_LDS['tomac_3'] ?? null,
+                'smlaa_underload_before_lmc' => $parsed_LDS['smlaa_underload_before_lmc'] ?? null,
+                'smlaa_taxi_fuel' => $parsed_LDS['smlaa_taxi_fuel'] ?? null,
+                'smlaa_taxi_wgt' => $parsed_LDS['smlaa_taxi_wgt'] ?? null,
+                'smlaa_max' => $parsed_LDS['smlaa_max'] ?? null,
+                'smlaa_pantry_code' => $parsed_LDS['smlaa_pantry_code'] ?? null,
+                'smlaa_ioannis_1' => $parsed_LDS['smlaa_ioannis_1'] ?? null,
+                'smlaa_ioannis_2' => $parsed_LDS['smlaa_ioannis_2'] ?? null,
+                'smlaa_ioannis_3' => $parsed_LDS['smlaa_ioannis_3'] ?? null,
+                'raw_message' => $raw_msg ?? null,
+                'processed_at' => now(),
+            ];
+            
+           
             // Update existing record
             $existingRecord->update($parsed_LDS);
         } else {    

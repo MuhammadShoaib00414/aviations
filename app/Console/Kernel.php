@@ -57,8 +57,8 @@ class Kernel extends ConsoleKernel
 
         // }
         
-        $schedule->command('app:future-flight-sequences')->dailyAt('00:01');
-        
+        // $schedule->command('app:future-flight-sequences')->dailyAt('00:01');
+        $schedule->command('app:future-flight-sequences')->everyFifteenMinutes();
         $startDate1 = Carbon::now()->addDays(2)->format('Y-m-d');
         $endDate1   = Carbon::now()->addDays(30)->format('Y-m-d'); 
         $schedule->command("app:future-flight-sequences {$startDate1} {$endDate1}")->hourly();
