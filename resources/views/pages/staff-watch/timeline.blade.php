@@ -59,7 +59,7 @@
     }
 </style>
 <div class="flight_watch_container">
-    <div id="form_and_time_container" class="mt-0">
+    <div id="form_and_time_container" class="my-0">
         <div class="row align-items-center mb-3">
             <div class="col-lg-2 col-sm-6">
                 @php
@@ -93,7 +93,7 @@
         <div class="row justify-content-end rounded"
             style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
 
-            <div class="col-lg-2 col-xl-2 col-sm-12 px-0 d-flex justify-content-center">
+            <div class="col-lg-2 col-sm-12 d-flex">
                 <div class="upperDateCol mt-1">
                     <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
                         <div class="input-group input-group-sm upperDate">
@@ -104,7 +104,7 @@
                             </span>
 
                             <input
-                                class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
+                                class="form-control mw-xl-90px mw-lg-50px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
                                 value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
 
                             <span class="input-group-text rounded-end nextBtn" style="background: #016064d6 !important">
@@ -118,7 +118,7 @@
                     </form>
                 </div>
             </div>
-            <div class="col-lg-7 col-xl-7 col-sm-12 mt-md-2 displaynone">
+            <div class="col-lg-8 col-sm-12 displaynone">
                 <div class="d-flex flex-row weeklyDates">
                     <div class="d-flex gap-3 justify-content-center flex-grow-1">
                         @foreach ($dates as $date)
@@ -133,20 +133,25 @@
                     </div>
                 </div>
             </div>
-            <div class=" col-lg-1 col-xl-1 my-2 col-sm-6 ">
-                <div class="input-group">
-                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
-                        data-allow-clear="true" id="group_id" multiple="multiple">
-                        @foreach ($departments as $department)
-                            <option value="{{ $department->id }}" class="group-option">{{ $department->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                    <label class="user-label">Department</label>
-                </div>
+            <div class=" col-lg-2 my-2 col-sm-6 ">
             </div>
-            <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6">
-                <div class="input-group">
+        </div>
+
+    </div>
+    <div class="row align-items-center align-self-center">
+        <div class=" col-lg-5 my-2 col-sm-6 d-flex float-end">
+        </div>
+        <div class="col-lg-2 my-2 col-sm-6 d-flex justify-content-center align-items-center">
+            <select id="timeline_range" name="timeline_range"
+                class="form-control shadow-none w-115px px-2 py-1 border-0 border-top-0">
+                <option value="12">12 Hours View</option>
+                <option value="16">16 Hours View</option>
+                <option value="24" selected>24 Hours View</option>
+            </select>
+        </div>
+        <div class=" col-lg-5 my-2 col-sm-6">
+            <div class=" d-flex justify-content-end mt-2">
+                <div class="input-group w-100px mx-1">
                     <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
                         data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
@@ -158,9 +163,17 @@
                     </select>
                     <label class="user-label">Airline/Operator</label>
                 </div>
-            </div>
-            <div class="col-lg-1 col-xl-1 pe-0 my-2 col-sm-6">
-                <div class="input-group">
+                <div class="input-group w-100px mx-1">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
+                        data-allow-clear="true" id="group_id" multiple="multiple">
+                        @foreach ($departments as $department)
+                            <option value="{{ $department->id }}" class="group-option">{{ $department->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <label class="user-label">Department</label>
+                </div>
+                <div class="input-group w-100px ms-1">
                     <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
                         <option value="" disabled>Select Airport</option>
                         @foreach ($airports as $index => $airport)
@@ -175,17 +188,6 @@
                     <label class="user-label">Airport</label>
                 </div>
             </div>
-        </div>
-
-    </div>
-    <div class="row align-items-center align-self-center">
-        <div class="col d-flex justify-content-center align-items-center">
-            <select id="timeline_range" name="timeline_range"
-                class="form-control shadow-none w-115px px-2 py-1 border-0 border-top-0">
-                <option value="12">12 Hours View</option>
-                <option value="16">16 Hours View</option>
-                <option value="24" selected>24 Hours View</option>
-            </select>
         </div>
     </div>
     {{-- <div id="fleetwatch_message_block" style="clear: both"></div> --}}
@@ -232,7 +234,8 @@
             class="color_item flight_color w-50px FDOC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">FDOC</span>
         <span
             class="color_item flight_color w-50px OCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">OCC</span>
-        <span class="color_item flight_color w-50px GHBG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GHBG</span>
+        <span
+            class="color_item flight_color w-50px GHBG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GHBG</span>
         <span
             class="color_item flight_color w-50px ASVC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ASVC</span>
         <span

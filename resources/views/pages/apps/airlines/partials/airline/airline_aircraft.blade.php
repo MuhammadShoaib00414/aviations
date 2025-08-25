@@ -24,8 +24,6 @@
             $configColumns[] = $typeMap[$type];
         }
     }
-    //    dd(count($symbols));
-    //    dd($symbols);
 @endphp
 <ul class="nav nav-tabs nav-line-tabs ps-5" role="tablist" style="border-bottom: none;">
     @can('Airline Detail A/C Type View')
@@ -47,15 +45,6 @@
             </a>
         </li>
     @endCan
-    {{--    @can('Airline Detail A/c Registration') --}}
-    {{--        <li class="nav-item-inner ms-2 cursor-pointer" role="presentation"> --}}
-    {{--            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center" id="subTabRegistration" role="tab" --}}
-    {{--               aria-selected="false" href="#tabreg" data-bs-toggle="tab" tabindex="-1"> --}}
-    {{--                A/C Registration --}}
-    {{--                 <span class="underline"></span> --}}
-    {{--            </a> --}}
-    {{--        </li> --}}
-    {{--    @endCan --}}
 
     @can('Airline Detail A/c Registration')
         <li class="nav-item-inner ms-2 cursor-pointer" role="presentation">
@@ -125,13 +114,13 @@
                 fixedColumns: {
                     leftColumns: 4
                 },
-                // initComplete: function() {
-                //     const $tableWrapper = $('#kt_table_handling_aircraft').closest(
-                //         '.dataTables_wrapper');
-                //     const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
-                //         .first(); // Use first to avoid multiple matches
-                //     enableHorizontalScrollOnDrag($scrollBody);
-                // },
+                initComplete: function() {
+                    const $tableWrapper = $('#kt_table_handling_aircraft').closest(
+                        '.dataTables_wrapper');
+                    const $scrollBody = $tableWrapper.find('.dataTables_scrollBody')
+                        .first(); // Use first to avoid multiple matches
+                    enableHorizontalScrollOnDrag($scrollBody);
+                },
                 ajax: "{{ route('admin.airport-aircraft.index', ['id' => $id]) }}",
                       buttons: [{
                         extend: 'excelHtml5',

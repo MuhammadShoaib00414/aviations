@@ -346,7 +346,7 @@
                     <div class="modal-header darkbluebg text-white px-2 py-0">
                         <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroupLabel">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                            Edit Aircraft Registration
+                            Add Aircraft Registration
                         </h5>
                         <button type="button"
                                 class="close w-30px rounded-circle deleteBtn d-flex justify-content-center align-items-center"
@@ -714,7 +714,7 @@
             <div class="modal-content bg-light">
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroupLabel">
+                        <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroup">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Bulk Change
                         </h5>
@@ -1916,6 +1916,7 @@
                     url: '/aircraft_registration/edit/' + id,
                     type: 'GET',
                     success: function (response) {
+                        $("#editEmailGroupLabel").text("Edit Aircraft Registration")
                         var aircraftreg = response.aircraftreg;
                         var aircraftClasses = response.aircraftClass;
 

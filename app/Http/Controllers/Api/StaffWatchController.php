@@ -3967,7 +3967,7 @@ class StaffWatchController extends Controller
             StaffSequence::where('id', $staff_sequences_id)->update(['row' => $employee_id]);
 
             // Optional: Recalculate after reassigning
-            // $this->updateTotalHoursByRow($airportId, $date);
+            $this->updateTotalHoursByRow($airportId, $date);
             // $this->informationSlaBar($airportId, $date);
         }
 
@@ -4166,7 +4166,8 @@ class StaffWatchController extends Controller
         $date                   = Carbon::parse($request->get('date'))->toDateString();
         $department             = $request->group_id;
         $airline_id             = $request->airline_id;
-        $flightGroup            = $request->flight_group;
+        $flightGroup            = $this->rosterSetting->flight_group ?? 0;
+
         $startDate              = Carbon::parse($request->get('date'));
         $endDate                = Carbon::parse($request->get('date') . ' 11:59:59');
         $employeesQuery = Employee::where('airport_id', $airportId);
@@ -5473,294 +5474,294 @@ class StaffWatchController extends Controller
 
         return false;
     }
-    // public function repackSlasFromRow400($airportId, $date, $department, $airline_id)
-    // {
+    public function sequencebytimeroster($airportId, $date, $department, $airline_id)
+    {
 
-    //     $newRowStart = 1;
-    //     $maxGapMinutes = $this->rosterSetting->allowed_gap ?? 0;
-    //     $maxRowDuration = $this->rosterSetting->maximum_duty_hours ?? 0; // 10 hours
-    //     $allowedOverlap = $this->rosterSetting->allowed_overlapping_minutes ?? 0;
-    //     $excludedServices = json_decode($this->rosterSetting->exclude_services, true) ?? [];
+        $newRowStart = 1;
+        $maxGapMinutes = $this->rosterSetting->allowed_gap ?? 0;
+        $maxRowDuration = $this->rosterSetting->maximum_duty_hours ?? 0; // 10 hours
+        $allowedOverlap = $this->rosterSetting->allowed_overlapping_minutes ?? 0;
+        $excludedServices = json_decode($this->rosterSetting->exclude_services, true) ?? [];
 
-    //     $priorityServices = [34, 35, 39];
+        $priorityServices = [34, 35, 39];
 
-    //     $slas = StaffSequence::where('airport_id', $airportId)
-    //         ->whereNull('employee_id')
-    //         ->when($airline_id, function ($query) use ($airline_id) {
-    //             $query->whereIn('airline_id', $airline_id);
-    //         })
+        $slas = StaffSequence::where('airport_id', $airportId)
+            ->whereNull('employee_id')
+            ->when($airline_id, function ($query) use ($airline_id) {
+                $query->whereIn('airline_id', $airline_id);
+            })
 
-    //         ->whereDate('date', $date)
-    //         ->where('row', null)
-    //         ->whereNotNull('sla_id')
-    //         ->with(['slaService.airlineSla', 'shift'])
-    //         ->orderBy('sla_time_in')
-    //         ->get();
+            ->whereDate('date', $date)
+            ->where('row', null)
+            ->whereNotNull('sla_id')
+            ->with(['slaService.airlineSla', 'shift'])
+            ->orderBy('sla_time_in')
+            ->get();
 
-    //     $slas = $slas->filter(function ($sla) use ($excludedServices) {
-    //         return !in_array($sla->slaService?->airlineSla?->service_id, $excludedServices);
-    //     });
+        $slas = $slas->filter(function ($sla) use ($excludedServices) {
+            return !in_array($sla->slaService?->airlineSla?->service_id, $excludedServices);
+        });
 
-    //     Log::info("📋 Starting SLA repack", [
-    //         'total_slas' => $slas->count(),
-    //         'airport_id' => $airportId,
-    //         'date'       => $date,
-    //         'min_duration_rule' => self::MIN_DURATION_TO_STAND_ALONE . ' minutes'
-    //     ]);
+        Log::info("📋 Starting SLA repack", [
+            'total_slas' => $slas->count(),
+            'airport_id' => $airportId,
+            'date'       => $date,
+            'min_duration_rule' => self::MIN_DURATION_TO_STAND_ALONE . ' minutes'
+        ]);
 
-    //     $rows = [];
-    //     foreach ($slas as $sla) {
-    //         $inserted = false;
+        $rows = [];
+        foreach ($slas as $sla) {
+            $inserted = false;
 
-    //         $slaDuration = Carbon::parse($sla->sla_time_in)->diffInMinutes(Carbon::parse($sla->sla_time_out));
-    //         $flightNumber = $sla->flight_no;
+            $slaDuration = Carbon::parse($sla->sla_time_in)->diffInMinutes(Carbon::parse($sla->sla_time_out));
+            $flightNumber = $sla->flight_no;
 
-    //         // Rule: Short-duration SLAs (<20min) should stay with their flight
-    //         if ($slaDuration < self::MIN_DURATION_TO_STAND_ALONE && !empty($flightNumber)) {
-    //             Log::info("🔍 Short duration SLA detected", [
-    //                 'sla_id' => $sla->id,
-    //                 'flight' => $flightNumber,
-    //                 'duration' => $slaDuration,
-    //                 'service' => $sla->slaService?->airlineSla?->service_id
-    //             ]);
+            // Rule: Short-duration SLAs (<20min) should stay with their flight
+            if ($slaDuration < self::MIN_DURATION_TO_STAND_ALONE && !empty($flightNumber)) {
+                Log::info("🔍 Short duration SLA detected", [
+                    'sla_id' => $sla->id,
+                    'flight' => $flightNumber,
+                    'duration' => $slaDuration,
+                    'service' => $sla->slaService?->airlineSla?->service_id
+                ]);
 
-    //             // First pass: try to place with same flight in existing rows
-    //             foreach ($rows as $rowIndex => &$row) {
-    //                 $hasSameFlight = collect($row)->contains(function ($existingSla) use ($flightNumber) {
-    //                     return $existingSla->flight_no === $flightNumber;
-    //                 });
+                // First pass: try to place with same flight in existing rows
+                foreach ($rows as $rowIndex => &$row) {
+                    $hasSameFlight = collect($row)->contains(function ($existingSla) use ($flightNumber) {
+                        return $existingSla->flight_no === $flightNumber;
+                    });
 
-    //                 if ($hasSameFlight) {
-    //                     $conflict = $this->checkSlaConflict($sla, $row, $allowedOverlap);
+                    if ($hasSameFlight) {
+                        $conflict = $this->checkSlaConflict($sla, $row, $allowedOverlap);
 
-    //                     if (!$conflict) {
-    //                         $row[] = $sla;
-    //                         $inserted = true;
-    //                         Log::info("✅ Short SLA assigned to same flight row", [
-    //                             'sla_id' => $sla->id,
-    //                             'flight' => $flightNumber,
-    //                             'row' => $rowIndex + $newRowStart,
-    //                         ]);
-    //                         break;
-    //                     }
-    //                 }
-    //             }
+                        if (!$conflict) {
+                            $row[] = $sla;
+                            $inserted = true;
+                            Log::info("✅ Short SLA assigned to same flight row", [
+                                'sla_id' => $sla->id,
+                                'flight' => $flightNumber,
+                                'row' => $rowIndex + $newRowStart,
+                            ]);
+                            break;
+                        }
+                    }
+                }
 
-    //             // Second pass: if not placed with same flight, try adjacent time slots
-    //             if (!$inserted) {
-    //                 foreach ($rows as $rowIndex => &$row) {
-    //                     $hasAdjacentFlight = collect($row)->contains(function ($existingSla) use ($flightNumber, $sla) {
-    //                         if ($existingSla->flight_no === $flightNumber) {
-    //                             $existingTime = Carbon::parse($existingSla->sla_time_out);
-    //                             $slaTime = Carbon::parse($sla->sla_time_in);
-    //                             return abs($existingTime->diffInMinutes($slaTime)) <= 30; // Within 30 minutes
-    //                         }
-    //                         return false;
-    //                     });
+                // Second pass: if not placed with same flight, try adjacent time slots
+                if (!$inserted) {
+                    foreach ($rows as $rowIndex => &$row) {
+                        $hasAdjacentFlight = collect($row)->contains(function ($existingSla) use ($flightNumber, $sla) {
+                            if ($existingSla->flight_no === $flightNumber) {
+                                $existingTime = Carbon::parse($existingSla->sla_time_out);
+                                $slaTime = Carbon::parse($sla->sla_time_in);
+                                return abs($existingTime->diffInMinutes($slaTime)) <= 30; // Within 30 minutes
+                            }
+                            return false;
+                        });
 
-    //                     if ($hasAdjacentFlight) {
-    //                         $conflict = $this->checkSlaConflict($sla, $row, $allowedOverlap);
+                        if ($hasAdjacentFlight) {
+                            $conflict = $this->checkSlaConflict($sla, $row, $allowedOverlap);
 
-    //                         if (!$conflict) {
-    //                             $row[] = $sla;
-    //                             $inserted = true;
-    //                             Log::info("✅ Short SLA assigned to adjacent flight row", [
-    //                                 'sla_id' => $sla->id,
-    //                                 'flight' => $flightNumber,
-    //                                 'row' => $rowIndex + $newRowStart,
-    //                             ]);
-    //                             break;
-    //                         }
-    //                     }
-    //                 }
-    //             }
+                            if (!$conflict) {
+                                $row[] = $sla;
+                                $inserted = true;
+                                Log::info("✅ Short SLA assigned to adjacent flight row", [
+                                    'sla_id' => $sla->id,
+                                    'flight' => $flightNumber,
+                                    'row' => $rowIndex + $newRowStart,
+                                ]);
+                                break;
+                            }
+                        }
+                    }
+                }
 
-    //             if ($inserted) {
-    //                 continue;
-    //             }
-    //         }
+                if ($inserted) {
+                    continue;
+                }
+            }
 
-    //         // Normal processing for all SLAs (including short ones that couldn't be placed with their flight)
-    //         Log::info("➡️ Processing SLA", [
-    //             'sla_id'    => $sla->id,
-    //             'service_id' => $sla->slaService?->airlineSla?->service_id,
-    //             'time_in'   => $sla->sla_time_in,
-    //             'time_out'  => $sla->sla_time_out,
-    //             'terminal'  => $sla->terminal_name,
-    //             'duration'  => $slaDuration,
-    //             'flight'    => $flightNumber
-    //         ]);
+            // Normal processing for all SLAs (including short ones that couldn't be placed with their flight)
+            Log::info("➡️ Processing SLA", [
+                'sla_id'    => $sla->id,
+                'service_id' => $sla->slaService?->airlineSla?->service_id,
+                'time_in'   => $sla->sla_time_in,
+                'time_out'  => $sla->sla_time_out,
+                'terminal'  => $sla->terminal_name,
+                'duration'  => $slaDuration,
+                'flight'    => $flightNumber
+            ]);
 
-    //         foreach ($rows as $rowIndex => &$row) {
-    //             $conflict = false;
+            foreach ($rows as $rowIndex => &$row) {
+                $conflict = false;
 
-    //             foreach ($row as $existingSla) {
-    //                 $startA = Carbon::parse($sla->sla_time_in);
-    //                 $endA = Carbon::parse($sla->sla_time_out);
-    //                 $startB = Carbon::parse($existingSla->sla_time_in);
-    //                 $endB = Carbon::parse($existingSla->sla_time_out);
+                foreach ($row as $existingSla) {
+                    $startA = Carbon::parse($sla->sla_time_in);
+                    $endA = Carbon::parse($sla->sla_time_out);
+                    $startB = Carbon::parse($existingSla->sla_time_in);
+                    $endB = Carbon::parse($existingSla->sla_time_out);
 
-    //                 $overlap = $endA->lt($startB) || $startA->gt($endB)
-    //                     ? 0
-    //                     : min($endA->diffInMinutes($startB, false), $endB->diffInMinutes($startA, false)) * -1;
+                    $overlap = $endA->lt($startB) || $startA->gt($endB)
+                        ? 0
+                        : min($endA->diffInMinutes($startB, false), $endB->diffInMinutes($startA, false)) * -1;
 
-    //                 if ($overlap > $allowedOverlap) {
-    //                     Log::info("⛔ Overlap conflict", [
-    //                         'sla_id'        => $sla->id,
-    //                         'existing_sla'  => $existingSla->id,
-    //                         'overlap'       => $overlap,
-    //                         'allowed'       => $allowedOverlap,
-    //                     ]);
-    //                     $conflict = true;
-    //                     break;
-    //                 }
-    //             }
+                    if ($overlap > $allowedOverlap) {
+                        Log::info("⛔ Overlap conflict", [
+                            'sla_id'        => $sla->id,
+                            'existing_sla'  => $existingSla->id,
+                            'overlap'       => $overlap,
+                            'allowed'       => $allowedOverlap,
+                        ]);
+                        $conflict = true;
+                        break;
+                    }
+                }
 
-    //             if (!$conflict) {
-    //                 $sortedRow = collect($row)->sortBy('sla_time_in')->values();
-    //                 $lastSla = $sortedRow->last();
+                if (!$conflict) {
+                    $sortedRow = collect($row)->sortBy('sla_time_in')->values();
+                    $lastSla = $sortedRow->last();
 
-    //                 $gap = Carbon::parse($sla->sla_time_in)->diffInMinutes($lastSla->sla_time_out);
-    //                 $earliest = Carbon::parse($sortedRow->first()->sla_time_in);
-    //                 $latest = Carbon::parse($sortedRow->last()->sla_time_out);
+                    $gap = Carbon::parse($sla->sla_time_in)->diffInMinutes($lastSla->sla_time_out);
+                    $earliest = Carbon::parse($sortedRow->first()->sla_time_in);
+                    $latest = Carbon::parse($sortedRow->last()->sla_time_out);
 
-    //                 $newStart = min($earliest, Carbon::parse($sla->sla_time_in));
-    //                 $newEnd = max($latest, Carbon::parse($sla->sla_time_out));
-    //                 $newDuration = $newStart->diffInMinutes($newEnd);
+                    $newStart = min($earliest, Carbon::parse($sla->sla_time_in));
+                    $newEnd = max($latest, Carbon::parse($sla->sla_time_out));
+                    $newDuration = $newStart->diffInMinutes($newEnd);
 
-    //                 $rowTerminals = collect($row)->pluck('terminal_name')->unique()->values();
-    //                 $terminalGapOkay = true;
-    //                 $terminalConsistent = true;
+                    $rowTerminals = collect($row)->pluck('terminal_name')->unique()->values();
+                    $terminalGapOkay = true;
+                    $terminalConsistent = true;
 
-    //                 if ($rowTerminals->count() === 1) {
-    //                     if ($rowTerminals[0] !== $sla->terminal_name) {
-    //                         $terminalGap = Carbon::parse($sla->sla_time_in)->diffInMinutes(Carbon::parse($lastSla->sla_time_out));
-    //                         if ($terminalGap < 25) {
-    //                             $terminalGapOkay = false;
-    //                             Log::info("⚠️ Terminal switch gap too small", [
-    //                                 'sla_id'       => $sla->id,
-    //                                 'gap'          => $terminalGap,
-    //                                 'required_min' => 25,
-    //                             ]);
-    //                         }
-    //                     }
-    //                 } elseif ($rowTerminals->count() > 1) {
-    //                     if ($sla->terminal_name !== $rowTerminals->last()) {
-    //                         $terminalConsistent = false;
-    //                         Log::info("⚠️ Terminal consistency failed", [
-    //                             'sla_id'    => $sla->id,
-    //                             'terminals' => $rowTerminals,
-    //                         ]);
-    //                     }
-    //                 }
+                    if ($rowTerminals->count() === 1) {
+                        if ($rowTerminals[0] !== $sla->terminal_name) {
+                            $terminalGap = Carbon::parse($sla->sla_time_in)->diffInMinutes(Carbon::parse($lastSla->sla_time_out));
+                            if ($terminalGap < 25) {
+                                $terminalGapOkay = false;
+                                Log::info("⚠️ Terminal switch gap too small", [
+                                    'sla_id'       => $sla->id,
+                                    'gap'          => $terminalGap,
+                                    'required_min' => 25,
+                                ]);
+                            }
+                        }
+                    } elseif ($rowTerminals->count() > 1) {
+                        if ($sla->terminal_name !== $rowTerminals->last()) {
+                            $terminalConsistent = false;
+                            Log::info("⚠️ Terminal consistency failed", [
+                                'sla_id'    => $sla->id,
+                                'terminals' => $rowTerminals,
+                            ]);
+                        }
+                    }
 
-    //                 if ($gap <= $maxGapMinutes && $newDuration <= $maxRowDuration && $terminalGapOkay && $terminalConsistent) {
-    //                     $row[] = $sla;
-    //                     $inserted = true;
-    //                     Log::info("✅ SLA assigned to row", [
-    //                         'sla_id' => $sla->id,
-    //                         'row'    => $rowIndex + $newRowStart,
-    //                     ]);
-    //                     break;
-    //                 }
-    //             }
-    //         }
+                    if ($gap <= $maxGapMinutes && $newDuration <= $maxRowDuration && $terminalGapOkay && $terminalConsistent) {
+                        $row[] = $sla;
+                        $inserted = true;
+                        Log::info("✅ SLA assigned to row", [
+                            'sla_id' => $sla->id,
+                            'row'    => $rowIndex + $newRowStart,
+                        ]);
+                        break;
+                    }
+                }
+            }
 
-    //         if (!$inserted) {
-    //             $nextRow = $this->nextAvailableRow($airportId, $date, $department, $airline_id);
-    //             $sla->row = $newRowStart;   // assign the current row number
-    //             $sla->save();
+            if (!$inserted) {
+                $nextRow = $this->nextAvailableRow($airportId, $date, $department, $airline_id);
+                $sla->row = $newRowStart;   // assign the current row number
+                $sla->save();
 
-    //             $rows[] = [$sla];
+                $rows[] = [$sla];
 
-    //             Log::info("📌 SLA started and saved to new row", [
-    //                 'sla_id' => $sla->id,
-    //                 'row'    => $newRowStart,
-    //             ]);
+                Log::info("📌 SLA started and saved to new row", [
+                    'sla_id' => $sla->id,
+                    'row'    => $newRowStart,
+                ]);
 
-    //             $newRowStart++; // move to next row for future new rows
-    //         }
-    //     }
+                $newRowStart++; // move to next row for future new rows
+            }
+        }
 
-    //     $toReprocess = [];
-    //     foreach ($rows as &$rowSlas) {
-    //         $sorted = collect($rowSlas)->sortBy('sla_time_in')->values();
-    //         if ($sorted->count() >= 2) {
-    //             $last = Carbon::parse($sorted->last()->sla_time_in);
-    //             $secondLast = Carbon::parse($sorted->get($sorted->count() - 2)->sla_time_out);
-    //             $gap = $last->diffInMinutes($secondLast);
+        $toReprocess = [];
+        foreach ($rows as &$rowSlas) {
+            $sorted = collect($rowSlas)->sortBy('sla_time_in')->values();
+            if ($sorted->count() >= 2) {
+                $last = Carbon::parse($sorted->last()->sla_time_in);
+                $secondLast = Carbon::parse($sorted->get($sorted->count() - 2)->sla_time_out);
+                $gap = $last->diffInMinutes($secondLast);
 
-    //             if ($gap > 60) {
-    //                 $removed = $sorted->last();
-    //                 $toReprocess[] = $removed;
-    //                 $rowSlas = $sorted->slice(0, -1)->all();
+                if ($gap > 60) {
+                    $removed = $sorted->last();
+                    $toReprocess[] = $removed;
+                    $rowSlas = $sorted->slice(0, -1)->all();
 
-    //                 Log::info("🔄 SLA removed for reprocessing due to >60 min gap", [
-    //                     'sla_id' => $removed->id,
-    //                     'gap'    => $gap,
-    //                 ]);
-    //             }
-    //         }
-    //     }
+                    Log::info("🔄 SLA removed for reprocessing due to >60 min gap", [
+                        'sla_id' => $removed->id,
+                        'gap'    => $gap,
+                    ]);
+                }
+            }
+        }
 
-    //     foreach ($rows as $rowSlas) {
-    //         $rowNum = $newRowStart++;
-    //         foreach ($rowSlas as $s) {
-    //             $s->row = $rowNum;
-    //             $s->save();
-    //             Log::info("💾 SLA saved to row", [
-    //                 'sla_id' => $s->id,
-    //                 'row'    => $rowNum,
-    //             ]);
-    //         }
-    //     }
+        foreach ($rows as $rowSlas) {
+            $rowNum = $newRowStart++;
+            foreach ($rowSlas as $s) {
+                $s->row = $rowNum;
+                $s->save();
+                Log::info("💾 SLA saved to row", [
+                    'sla_id' => $s->id,
+                    'row'    => $rowNum,
+                ]);
+            }
+        }
 
-    //     foreach ($toReprocess as $s) {
-    //         $slaDuration = Carbon::parse($s->sla_time_in)->diffInMinutes(Carbon::parse($s->sla_time_out));
+        foreach ($toReprocess as $s) {
+            $slaDuration = Carbon::parse($s->sla_time_in)->diffInMinutes(Carbon::parse($s->sla_time_out));
 
-    //         if ($slaDuration < self::MIN_DURATION_TO_STAND_ALONE) {
-    //             Log::info("⚠️ Short SLA sent to overflow despite duration rule", [
-    //                 'sla_id' => $s->id,
-    //                 'duration' => $slaDuration,
-    //                 'flight' => $s->flight_no
-    //             ]);
-    //         }
+            if ($slaDuration < self::MIN_DURATION_TO_STAND_ALONE) {
+                Log::info("⚠️ Short SLA sent to overflow despite duration rule", [
+                    'sla_id' => $s->id,
+                    'duration' => $slaDuration,
+                    'flight' => $s->flight_no
+                ]);
+            }
 
-    //         $s->row = 498;
-    //         $s->save();
-    //         Log::info("🚨 SLA reprocessed to row 498", ['sla_id' => $s->id]);
-    //     }
+            $s->row = 498;
+            $s->save();
+            Log::info("🚨 SLA reprocessed to row 498", ['sla_id' => $s->id]);
+        }
 
-    //     $slas = StaffSequence::where('airport_id', $airportId)
-    //         ->whereNull('employee_id')
-    //         ->when($airline_id, function ($query) use ($airline_id) {
-    //             $query->whereIn('airline_id', $airline_id);
-    //         })
-    //         ->whereDate('date', $date)
-    //         ->where('row', null)
-    //         ->whereNotNull('sla_id')
-    //         ->with(['slaService.airlineSla', 'shift'])
-    //         ->orderBy('sla_time_in')
-    //         ->get();
+        $slas = StaffSequence::where('airport_id', $airportId)
+            ->whereNull('employee_id')
+            ->when($airline_id, function ($query) use ($airline_id) {
+                $query->whereIn('airline_id', $airline_id);
+            })
+            ->whereDate('date', $date)
+            ->where('row', null)
+            ->whereNotNull('sla_id')
+            ->with(['slaService.airlineSla', 'shift'])
+            ->orderBy('sla_time_in')
+            ->get();
 
-    //     $slas = $slas->filter(function ($sla) {
-    //         return in_array($sla->slaService?->airlineSla?->service_id, [36, 56, 38, 57, 37, 53, 75]);
-    //     });
+        $slas = $slas->filter(function ($sla) {
+            return in_array($sla->slaService?->airlineSla?->service_id, [36, 56, 38, 57, 37, 53, 75]);
+        });
 
-    //     foreach ($slas as $seq) {
-    //         $serviceId = optional($seq->slaService->airlineSla)->service_id;
-    //         if (in_array($serviceId, $excludedServices)) {
-    //             $seq->row = 498;
-    //             $seq->save();
-    //         }
-    //     }
+        foreach ($slas as $seq) {
+            $serviceId = optional($seq->slaService->airlineSla)->service_id;
+            if (in_array($serviceId, $excludedServices)) {
+                $seq->row = 498;
+                $seq->save();
+            }
+        }
 
-    //     return response()->json([
-    //         'success' => true,
-    //         'message' => 'SLAs repacked into rows with short-duration flight association rule applied.',
-    //         'short_duration_rule' => self::MIN_DURATION_TO_STAND_ALONE . ' minutes'
-    //     ]);
-    // }
+        return response()->json([
+            'success' => true,
+            'message' => 'SLAs repacked into rows with short-duration flight association rule applied.',
+            'short_duration_rule' => self::MIN_DURATION_TO_STAND_ALONE . ' minutes'
+        ]);
+    }
 
     private function checkShortSlaGap($sla, $rowSLAs, $maxGapMinutes = 2)
     {
@@ -6546,9 +6547,9 @@ class StaffWatchController extends Controller
         // $this->assignShiftToStaffSequenceGapPriority($airportId, $date, $department, $airline_id);
 
         if ($flightGroup) {
-            $this->groupByFlights($airportId, $date, $department);
-        } else {
             $this->repackSlasFromRow400($airportId, $date, $department, $airline_id);
+        } else {
+            $this->sequencebytimeroster($airportId, $date, $department, $airline_id);
         }
 
         $this->optimizeFlightGroupingWithGaps($airportId, $date, $department);
@@ -6572,11 +6573,11 @@ class StaffWatchController extends Controller
 
         $this->makingBreakTime($airportId, $date, $department);
         $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
-        if (!$flightGroup) {
+        // if ($flightGroup) {
             $this->fitLeftData($airportId, $date, $department);
             // $this->reassignSpecificRowsToNewSequences1($airportId, $date, $department);
             $this->assignLofoInRowGapsWithinShift($airportId, $date, $department);
-        }
+        // }
         // $this->generateTravelTimeForRows($airportId, $date, $department);
 
         $this->generateBreaksForRows($airportId, $date, $department);
@@ -10875,7 +10876,7 @@ class StaffWatchController extends Controller
             ->whereDate('date', $date)
             ->whereNotNull('sla_id')
             ->whereNotNull('row')
-            ->whereNotIn('row', [300, 499, 495, 494, 493, 492, 491, 497, 496, 498, 490, 484, 485, 486, 487, 488, 489, 501, 483, 482])
+            ->whereNotIn('row', [498])
             ->get();
 
         $groupedRows = $rawRows->groupBy('row');
@@ -10893,6 +10894,7 @@ class StaffWatchController extends Controller
 
         $employeeTypes = [
             'Full Time (F)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('airport_id', $airportId)
                 ->where('work_type', 'full_time')
                 ->where('is_active', 1)
                 ->when($request->group_id, function ($query) use ($request) {
@@ -10912,6 +10914,7 @@ class StaffWatchController extends Controller
                 }),
 
             'Part Time (P)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('airport_id', $airportId)
                 ->where('work_type', 'part_time')
                 ->where('is_active', 1)
                 ->when($request->group_id, function ($query) use ($request) {
@@ -10931,6 +10934,7 @@ class StaffWatchController extends Controller
                 }),
 
             'Mini Jobber (M)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('airport_id', $airportId)
                 ->where('work_type', 'mini_jobber')
                 ->where('is_active', 1)
                 ->when($request->group_id, function ($query) use ($request) {
@@ -10950,6 +10954,7 @@ class StaffWatchController extends Controller
                 }),
 
             'Student (S)' => Employee::with(['staffAirlineServices', 'leaves', 'notAvailable', 'offDays'])
+                ->where('airport_id', $airportId)
                 ->where('work_type', 'student')
                 ->where('is_active', 1)
                 ->when($request->group_id, function ($query) use ($request) {
