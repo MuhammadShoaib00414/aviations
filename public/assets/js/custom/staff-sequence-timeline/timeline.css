@@ -844,6 +844,12 @@ div.timeline-frame div.CKIN {
     border-width: 0 !important;
     padding: 0 !important;
 }
+.QH-CKI,
+div.timeline-frame div.QH-CKI {
+    background: #975e95;
+    border-width: 0 !important;
+    padding: 0 !important;
+}
 
 /*Trainees*/
 .CKIN-T,

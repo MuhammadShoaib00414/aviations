@@ -214,7 +214,7 @@
                     <h5 class="mb-0">
                         {{ dateTimeFormate($rosterService->sla_time_in ?? $rosterService->time_in, 'H:i') }} -
                         {{ dateTimeFormate($rosterService->sla_time_out ?? $rosterService->time_out, 'H:i') }}</h5>
-                    <div class="{{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? '') }} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
+                    <div class="{{ $rosterService->service->sla_service->abbr ?? ($rosterService->servicesairlinestaffwatch->abbr ?? 'bg-info') }} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"
                         style="min-width: max-content;padding:0.25rem 0.5rem !important">
                         <span class="d-flex">
                             <span class="IconCircle h-20px w-20px pt-0.5">
@@ -230,7 +230,7 @@
                             </span>
                             @php($airline = app\Models\Admin\Airline::with([
                                     'airlineHandlingAirports.airlineAirportTerminals',
-                                ])->where('id',$rosterService->service->flight->airline_id)->first())
+                                ])->where('id',$rosterService?->service?->flight?->airline_id)->first())
                             @if ($airline)
     
                             @php( $airlineHandlingAirport = $airline->airlineHandlingAirports

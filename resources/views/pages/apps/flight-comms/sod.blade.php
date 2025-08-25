@@ -245,7 +245,7 @@
                                                 <div class="fs-8 mt-2">
                                                     <span
                                                         class="label label-warning-ActStaff mt-2 p-1 text-light fw-normal me-0 fs-8" style="border-radius: 0.2rem">ACT</span>
-                                                    <span class="w-81px inline-flex">{{ $emp && $emp->actual_time_in ? \Carbon\Carbon::parse($emp->actual_time_in)->format('j-M-y H:i') : '' }}</span>
+                                                    <span class="w-87px inline-flex">{{ $emp && $emp->actual_time_in ? \Carbon\Carbon::parse($emp->actual_time_in)->format('j-M-y H:i') : '' }}</span>
                                                 </div>
                                             </td>
                                             <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;"
@@ -258,7 +258,7 @@
                                                 <div class="fs-8 mt-2">
                                                     <span
                                                         class="label label-warning-ActStaff mt-2 p-1 text-light fw-normal me-0 fs-8" style="border-radius: 0.2rem">ACT</span>
-                                                    <span class="w-81px inline-flex">{{ $emp && $emp->actual_time_out ? \Carbon\Carbon::parse($emp->actual_time_out)->format('j-M-y H:i') : '' }}</span>
+                                                    <span class="w-87px inline-flex">{{ $emp && $emp->actual_time_out ? \Carbon\Carbon::parse($emp->actual_time_out)->format('j-M-y H:i') : '' }}</span>
                                                 </div>
                                             </td>
 
