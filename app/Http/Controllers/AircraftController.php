@@ -914,7 +914,7 @@ class AircraftController extends Controller
 
         // Get Airline ID
 
-        $iata =  'A3';
+        $iata =  'JY';
         $airline = Airline::where('iata', $iata)->first();
         $airline_id = !empty($airline)?$airline->id:null;
         $country_id = !empty($airline)?$airline->country_id:null;
@@ -931,9 +931,9 @@ class AircraftController extends Controller
             $aircraft_reg = strtoupper($aircraft_reg);
 
             //            // convert  N266JB to this N-266JB
-            //            $aircraft_reg = $row['A']; // Example: "N266JB"
-            //            $aircraft_name = str_replace('-', '', $aircraft_reg);
-            //            $aircraft_name = substr($aircraft_reg, 0, 1) . '-' . substr($aircraft_name, 1);
+//                        $aircraft_reg = $row['A']; // Example: "N266JB"
+//                        $aircraft_name = str_replace('-', '', $aircraft_reg);
+//                        $aircraft_name = substr($aircraft_reg, 0, 1) . '-' . substr($aircraft_name, 1);
 
             //            dd($aircraft_reg,$aircraft_name);
 
