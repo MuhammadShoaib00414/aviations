@@ -1113,12 +1113,16 @@ class StaffWatchController extends Controller
 
         $airline_id  = $validated['airline_id'];
         $staff_id  = $request->staff_id;
+        $airport_id  = $request->airport_id;
+
+        $employee = Employee::where('user_id',$staff_id)->select('id')->first();
 
         $airline = Airline::where('id', $airline_id)->first();
         $sla = StaffAirlineSla::join('airline_sla', 'staff_airline_slas.service_id', '=', 'airline_sla.service_id')
             ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
-            ->where('staff_airline_slas.staff_id', $staff_id)
+            ->where('staff_airline_slas.staff_id', $employee->id)
             ->where('staff_airline_slas.airline_id', $airline_id)
+            ->where('staff_airline_slas.airport_id', $airport_id)
             ->select('airline_sla_services.abbr', 'staff_airline_slas.service_id')
             ->groupBy('staff_airline_slas.service_id', 'airline_sla_services.abbr')
             ->get();
