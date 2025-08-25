@@ -128,7 +128,7 @@
                 </a>
             </li>
         @endcan
-        @can('Roster Setting View')
+        {{-- @can('Roster Setting View') --}}
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 lightwatchTab me-2 text-dark rounded border-0
               {{ Request::is('Roster-Setting') ? 'active' : '' }}"
@@ -136,6 +136,6 @@
                     Roster Setting
                 </a>
             </li>
-        @endcan
+        {{-- @endcan --}}
     </ul>
 </div>
