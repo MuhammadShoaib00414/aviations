@@ -379,6 +379,7 @@
 
             .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
                 height: 11px !important;
+                margin-top:0px !important;
             }
 
             .h-15 {
@@ -632,7 +633,7 @@ function resetStaffClipboard() {
                     selector: '.context-menu-one',
                     callback: function(key, opt, e) {
 
-                        let dataEleme = opt.$trigger                       
+                        let dataEleme = opt.$trigger
 
                         let alredyCopied = $(dataEleme).hasClass("copied");
 
@@ -650,16 +651,16 @@ function resetStaffClipboard() {
                                 flight_id: opt.$trigger.attr('data-flight_id'),
                                 type: opt.$trigger.attr('data-type'),
                             };
-                            
+
                             isStaffEmployeeBox = true;
                             selectedStaffIds.push(dataId);
                             $(".color-green").removeClass("copied");
                             $(dataEleme).addClass("copied");
-                            
+
                             console.log("Cut: element ID:", dataId, selectedStaffIds );
                         }
 
-                        
+
 
                         if (key === "clear") {
                             let newArr = selectedStaffIds.filter(item => item !== dataId);
@@ -713,7 +714,7 @@ function resetStaffClipboard() {
 
                         }
 
-                        
+
                         if (key === "new") {
                             let airline_id = $(this).attr('data-airline_id');
                             let idString = $(this).attr('id'); // Get the id of the clicked element
@@ -826,7 +827,7 @@ function resetStaffClipboard() {
 
                         let dataElem = opt.$trigger
                         let childElem = opt.$trigger
-                        
+
                         let dataId = opt.$trigger.attr('data-id');
                         let alredyCopied = $(dataElem).hasClass("copied");
 
@@ -834,12 +835,12 @@ function resetStaffClipboard() {
                             $('#loader').hide();
 
                             let isEmployee = childElem?.attr('data-item') == "employee";
-                            
+
                             console.log("Paste action ids", selectedStaffIds, dataElem, isEmployee );
 
 
                             if(isEmployee) {
-                                    
+
                                 let fromItemPayLoad = {
                                     selectedStaffIds: selectedStaffIds,
                                     date: $('.dateFilter').val(),
