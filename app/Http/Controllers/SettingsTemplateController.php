@@ -38,14 +38,14 @@ class SettingsTemplateController extends Controller
 
         $user = Auth::user();
         $isSystemAdmin = $user && $user->roles()->where('name', 'like', 'System Admin%')->exists();
-        
+
 
         if (!$isSystemAdmin) {
             $query->whereDoesntHave('role', function ($q) {
                 $q->where('name', 'System Admin');
             });
         }
-        
+
         $templates = $query->get();
 
         $logo = ClientConfiguration::first();
@@ -59,6 +59,11 @@ class SettingsTemplateController extends Controller
     protected function clientPermission()
     {
         $role = ModelsRole::where('role_level', 12)->first();
+        $user = User::where('user_type', 'client_user')->first();
+        $employee = null;
+        if ($user) {
+            $employee = Employee::where('user_id', $user->id)->first();
+        }
 
 
 
@@ -174,6 +179,7 @@ class SettingsTemplateController extends Controller
         }
 
         return [
+            'employee' => $employee,
             'role' => $role,
             'permissionsByModule' => $permissionsByModule,
             'role_has_permissions' => $role_has_permissions,
@@ -184,7 +190,9 @@ class SettingsTemplateController extends Controller
     {
 
         $validation = Validator::make($request->all(), [
-            'name' => 'required',
+            'name' => 'required|min:2',
+            'user_name' => 'required|min:2',
+            'user_email' => 'required|email',
         ]);
 
         if ($validation->fails()) {
@@ -197,6 +205,36 @@ class SettingsTemplateController extends Controller
             ]);
         }
 
+        $AlreadyExistEmail = User::where('email', $request->user_email)->whereNull('user_type')->first();
+
+        if ($AlreadyExistEmail) {
+            Flasher::addError('This email already exists. Please use a different email address.');
+            return response()->json([
+                'success' => false,
+                'flasher' => Flasher::render(),
+            ]);
+        }
+
+
+        $NewUser = User::where('email', $request->user_email)->first();
+
+        if ($NewUser == null && !$request->filled('password')) {
+            Flasher::addError('Password Field is Required.');
+            return response()->json([
+                'success' => false,
+                'flasher' => Flasher::render(),
+            ]);
+        }
+
+        if ($request->filled('password') && strlen($request->input('password')) < 6) {
+            Flasher::addError('Password field  must be at least 6 characters.');
+            return response()->json([
+                'success' => false,
+                'flasher' => Flasher::render(),
+            ]);
+        }
+
+
         // Step 1 Create Client Role And Assigned Permission
 
         $oldClientRoles = ModelsRole::where('role_level', 12)->where('name', '!=', $request->input('name'))->get();
@@ -204,13 +242,7 @@ class SettingsTemplateController extends Controller
         if (!empty($oldClientRoles)) {
 
             foreach ($oldClientRoles as $oldRole) {
-                $oldRoleEmail = strtolower($oldRole->name) . '@avsysdev.com';
-                $oldUser = User::where('email', $oldRoleEmail)->first();
-                if ($oldUser) {
-                    $oldEmployee = Employee::where('user_id', $oldUser->id)->first();
-                    $oldEmployee?->delete();
-                    $oldUser?->delete();
-                }
+
 
                 if ($oldRole) {
                     if ($oldRole->permissions) {
@@ -219,6 +251,13 @@ class SettingsTemplateController extends Controller
                     $oldRole->delete();
                 }
             }
+        }
+
+        $oldUser = User::where('user_type', 'client_user')->where('email', '!=', $request->input('user_email'))->first();
+        if ($oldUser) {
+            $oldEmployee = Employee::where('user_id', $oldUser->id)->first();
+            $oldEmployee?->forceDelete();
+            $oldUser?->forceDelete();
         }
 
         $role = ModelsRole::updateOrCreate([
@@ -238,27 +277,37 @@ class SettingsTemplateController extends Controller
         Permission::whereNotIn('id', $permissionIds)->update(['is_show' => 0]);
         // Step 3 Create Client User
 
-        $email = strtolower(str_replace(' ', '', $request->input('name'))) . '@avsysdev.com';
+        $userData = [
+            'name' => $request->input('user_name'),
+            'type' => $role->name,
+            'user_type' => 'client_user',
+        ];
+
+        if ($request->filled('password')) {
+            $userData['password'] = Hash::make($request->input('password'));
+        }
 
         $user = User::updateOrCreate(
-            ['email' => $email],
-            [
-                'name' => $request->input('name'),
-                'password' => Hash::make(123456),
-                'type' => $role->name,
-            ]
+            ['email' => $request->user_email],
+            $userData
         );
 
-        $employee = Employee::updateOrCreate(
-            ['email' => $email],
-            [
-                'name' => $request->input('name'),
-                'first_name' => $request->input('name'),
-                'user_id' => $user->id,
-                'password' => Hash::make(123456),
-                'created_by' => Auth::user()->id
+        $employeeData = [
+            'name' => $request->input('user_name'),
+            'first_name' => $request->input('user_name'),
+            'user_id' => $user->id,
+            'created_by' => Auth::user()->id
 
-            ]
+        ];
+
+        if ($request->filled('password')) {
+            $employeeData['password'] = Hash::make($request->input('password'));
+        }
+
+
+        $employee = Employee::updateOrCreate(
+            ['email' => $request->user_email],
+            $employeeData
         );
 
         // Step 4 Assigned Role to Client User

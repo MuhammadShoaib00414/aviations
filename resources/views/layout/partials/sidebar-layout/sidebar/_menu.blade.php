@@ -1869,6 +1869,13 @@
             @php
             }
             @endphp --}}
+            @php
+                        $module = \App\Models\Module::where('name','Safety & Security')->with(['childModules.permission'])->first();
+                        $user = auth()->user();
+                        $hasPermission = $user->hasPermissionTo($module->name) ||
+                        $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                        if($hasPermission){
+                    @endphp
             <div data-kt-menu-trigger="click"
                  class="menu-item pt-1 menu-accordion pe-1 {{request()->is('Safety*') ? 'here show' : '' }}">
     <span class="menu-link border border-light pe-2 rounded-0">
@@ -1880,7 +1887,7 @@
     </span>
                 <div class="menu-sub menu-sub-accordion">
                     @php
-                        $module = \App\Models\Module::where('name','Safety & Security')->with(['childModules.permission'])->first();
+                        $module = \App\Models\Module::where('name','Safety Security')->with(['childModules.permission'])->first();
                         $user = auth()->user();
                         $hasPermission = $user->hasPermissionTo($module->name) ||
                         $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -1900,6 +1907,9 @@
                     @endphp
                 </div>
             </div>
+             @php
+                        }
+                    @endphp
             @canany(['Flight Comms', 'Flight Tracker', 'Flight Watch', 'Turnaround Watch', 'Staff Watch', 'My Duties'])
                 <div class="menu-item pt-1 pe-1 pt-5">
                     <div class="menu-content border-bottom border-light">
