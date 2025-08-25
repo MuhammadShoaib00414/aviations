@@ -933,6 +933,14 @@
                 var group_id = jQuery('#group_id').val();
                 customMethod(formatedDate, airlines, airport, group_id);
             });
+             // Auto-load data on page load
+    $(document).ready(function() {
+        var inputDate = $(".dateFilter").val();
+        var airlines = jQuery('#airline').val();
+        var airport = jQuery('#airport').val();
+        var group_id = jQuery('#group_id').val();
+        customMethod(inputDate, airlines, airport, group_id);
+    });
         });
 
 
