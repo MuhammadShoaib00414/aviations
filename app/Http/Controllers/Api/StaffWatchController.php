@@ -4200,6 +4200,8 @@ class StaffWatchController extends Controller
 
         // $this->rearrangeRowsBySlaTimeIn($airportId, $date, $employeeSLAs);
         $this->rearrangeRowsSequentially($airportId, $date, $employeeSLAs);
+        $this->updateTotalHoursByRow($airportId, $date);
+
 
         // $this->fitLeftData($airportId, $date, $department);
         // $this->updateShortRowsTo498($airportId, $date);
