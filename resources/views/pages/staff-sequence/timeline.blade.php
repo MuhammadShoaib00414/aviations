@@ -596,6 +596,7 @@
                         },
                         success: function(data) {
                             let list = `
+                                <li class="list-group-item"><strong>Total Employee:</strong> ${data.total_employee}</li>
                                 <li class="list-group-item"><strong>Head Count Required:</strong> ${data.head_count_required}</li>
                                 <li class="list-group-item"><strong>Total Available Employees Count:</strong> ${data.total_available}</li>
                                 <li class="list-group-item"><strong>Employee Leave Count:</strong> ${data.leave_count}</li>
@@ -676,6 +677,18 @@
                         },
                         success: function(data) {
                             $('#loader').hide();
+                            var inputDate = $(".dateFilter").val();
+                            var airlines = '';
+                            var airport = jQuery('#airport').val();
+                            var group_id = jQuery('#group_id').val();
+
+                            customMethod(inputDate, airlines, airport, group_id);
+
+                            renderFlasher(
+                                'success', // Type (success/error/warning/info)
+                                'Success', // Title
+                                `Roster published.` // Message
+                            );
                         },
                         error: function(xhr, status, error) {
                             $('#loader').hide();
@@ -2036,7 +2049,7 @@
                                 let airport = $("#airport").val();
                                 var group_id = jQuery('#group_id').val();
 
-                                customMethod(inputDate, airlines, airport,group_id);
+                                customMethod(inputDate, airlines, airport, group_id);
                                 toastr.success("Success", `${response.message}`, 'Success');
                                 $('#loader').hide();
                             }
