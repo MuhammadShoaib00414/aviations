@@ -584,7 +584,8 @@ class StaffController extends Controller
             'user_id',
             'gender_id',
             'address',
-            'designation_id'
+            'designation_id',
+            'gender'
         ])
             ->with([
                 'staffcompany:id,name',
@@ -681,8 +682,8 @@ class StaffController extends Controller
             $deleteRoutes[$employee->id] = route('hr.staff.destroy', $employee->id);
         }
 
-        $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit, $roleLevel, $request) {
-            $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender != null && $employee->gender->name === 'Female' ? 'female.jpg' : 'male.jpg')));
+        $data = $employees->map(function ($employee, $key) use ($editRoutes, $impersonateRoutes, $deleteRoutes, $canEdit,$EditPermission, $roleLevel, $request) {
+            $profileImage = asset('uploads/avatar/' . ($employee->user?->avatar ?? ($employee->gender != null && $employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')));
 
             $picture = "
             <span class='theme-avtar'>
@@ -744,7 +745,7 @@ class StaffController extends Controller
                 // ";
                 //     $actionButtons .= "</div>";
             }
-
+//            dd($EditPermission);
             return [
                 'sel' => '<input type="checkbox" class="select-Staff-checkbox" value="' . $employee->id . '">',
                 'no' => $key + 1,
@@ -3474,7 +3475,7 @@ class StaffController extends Controller
         $positionName = Department::get()->pluck('name', 'id');
         //        $employee = Employee::find($id);
         $shift = Shift::get();
-        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id', 'gender')->where('id', $id)->with(['user:id,type,avatar'])->first();
+        $employee = Employee::select('id', 'name', 'airport_id', 'employee_id', 'user_id', 'gender_id','gender')->where('id', $id)->with(['user:id,type,avatar', 'gender:id,name'])->first();
         $role = Role::where('name', $employee->user->type)->select('id', 'name')->first();
         $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
         $userDetail = Employee::with('user', 'airports')->find($id);

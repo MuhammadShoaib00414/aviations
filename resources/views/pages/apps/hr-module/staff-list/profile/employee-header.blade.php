@@ -217,8 +217,8 @@
                                \Log::info($employee->gender == 'Female');
                                 $profileImage = asset(
                                     'uploads/avatar/' . (
-                                        $employee->user?->avatar 
-                                            ?? ($employee->gender == 'Female' ? 'female.jpg' : 'male.jpg')
+                                        $employee->user?->avatar
+                                            ?? ($employee->gender === 'Female' ? 'female.jpg' : 'male.jpg')
                                     )
                                 );
                             @endphp
