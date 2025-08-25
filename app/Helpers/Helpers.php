@@ -894,13 +894,13 @@ if (!function_exists('createFlightSchedule')) {
                     $parsed_div = (new ACDMMessageParser($raw_msg))->parse();
                     ACDMHandler($parsed_div, $message, $raw_msg);
                 } 
-                // else if (trim($message->message_type) === 'LDS') {
+                else if (trim($message->message_type) === 'LDS') {
                  
-                //     $raw_msg = $message->message ?? null;
-                //     $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
+                    $raw_msg = $message->message ?? null;
+                    $parsed_lds = (new LDSMessageParser($raw_msg))->parse();
                    
-                //     LDSHandler($parsed_lds, $message, $raw_msg);
-                // } 
+                    LDSHandler($parsed_lds, $message, $raw_msg);
+                } 
                 else {
                     $raw_msg = $message->message;
                     $parsedMessage = (new MVTMessageParser($message->message))->parse();
@@ -4127,7 +4127,6 @@ if (!function_exists('LIRHandler')) {
 if (!function_exists('LDSHandler')) {
     function LDSHandler($parsed_LDS, $message, $raw_msg): bool
     {
-        // dd($parsed_LDS);
         if ((!isset($parsed_LDS) || empty($parsed_LDS)) || !isset($parsed_LDS['flight_date'])) {
             \Log::info('Flight details not found in LDS message ' . json_encode($message));
             return true;
@@ -4139,10 +4138,9 @@ if (!function_exists('LDSHandler')) {
         $flight_day = (int) $parsed_LDS['flight_day'] ?? '';
         $flight_date = $parsed_LDS['flight_date'] ?? date('Y-m-d');
 
-        $received_time = Carbon::parse($message->received_datetime)->format('H:i:s');
-       
-        $flight_datetime_carbon = Carbon::parse($flight_date)->setTimeFromTimeString($received_time);
-        $flight_datetime = $flight_datetime_carbon->toDateTimeString();
+        $flight_datetime = Carbon::parse($message->received_datetime)->format('Y-m-d');
+        // $flight_datetime_carbon = Carbon::parse($flight_date)->setTimeFromTimeString($received_time);
+        // $flight_datetime = $flight_datetime_carbon->toDateTimeString();
      
         $flightIdentifier = $flight_number . '/' . $flight_day;
         $flightInfo = $flight_number;
@@ -4163,10 +4161,9 @@ if (!function_exists('LDSHandler')) {
         }
         $flight_info_new = trim($db_airline_iata . ' ' . ltrim(substr($flightInfo, $charCount), 0));
         $airline_iata = $airline ? $airline->iata : null;
-     
         $flight = Flight::where('flight_info', $flight_info_new)
             ->where('flight_day', $flight_day)
-            ->where('flight_datetime', $flight_datetime)
+            ->whereDate('flight_datetime', $flight_datetime)
             ->where(function ($query) use ($arrival_airportId) {
                 if ($arrival_airportId) {
                     $query->where('arrival_airport_id', $arrival_airportId)
@@ -4183,7 +4180,6 @@ if (!function_exists('LDSHandler')) {
                 }
             })
             ->first();
-       
         if ($flight) {
             // Update existing flight with LDS data
             if (isset($parsed_LDS['pax_adults_actual'])) {
